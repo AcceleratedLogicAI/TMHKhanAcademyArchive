@@ -1,0 +1,377 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2025-06-30T08:30:37.688318Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1078378520650574901650073",
+    "kaid": "kaid_1078378520650574901650073",
+    "nickname": "1001programmer1001",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/programmer1001/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4564532283424768",
+  "imagePath": "/computer-programming/cards-idea-02/4564532283424768/4660725745303552.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMfqr-2NCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n\n\n/** upgrade list\n * \n * wallet 200, 500, 999 if hearts[1] [0, 16, 36]\n * key ring 6, 10, 20 if hearts[1] [0, 16, 20]\n * \n * quiver 10, 20, 35, 50 // if arrows[2]\n * bomb bag 10, 20, 35, 50 // if bombs[2]\n * \n * attack 0, 1, 2 if hearts[1] [0, 24, 40]\n * defense 0, 1, 2 if hearts[1] [0, 32, 48]\n * shield 0, 1, 2, 3? if hearts[1] [0, 16, 32, 44]\n * \n * items list in dungeons\n * \n * 0 wooden boomerang - kills red moblin instead of damage\n * 1 candle - burn bush for random prize usually good\n * 1 faerie bottle - num of bottles ++\n * 2 bomb - kills dodongo instead of damage\n * \n * 3 blue boomerang - kills blue moblin instead of damage\n * 4 bow - kills pol monsters instead of taking damage\n * 5 Letter \n * 5 Bottle 2\n * \n * 6 master key - gives unlimited keys\n * 7 Bottle 3\n * 8 whistle - kills eye type monster instead of damage\n * 8 Bottle 4\n * \n * \n * \n * 4 bottle upgrades\n * bow hits target unlocking treasure\n * bomb opens wall revealing treasure\n * candle burns bush for treasure spot\n * \n * 9 levels!\n * \n * draw :\n * \n * \n * fix button harvest all\n * \n * add button buy key\n * add button buy bombs\n * add button buy blue meds\n * add button buy red meds\n * \n * \n * spaces:\n\n * level 0\n * monsters\n * keese 1 dmg\n * stalfos 2 dmg\n * gel 1 dmg\n * goriya (boomerang monster) 2 dmg\n * \n * big treasure requires key\n * wooden Boomerang\n * heart container\n * fae bottle\n * \n * \n * small treasure - all unlocked\n * rupees [1, 5, 20]\n * key\n \n * level 1\n * monsters\n * rope 3 dmg\n * moldorm 4 dmg\n * gel 1 dmg\n * goriya (boomerang monster) 2 dmg\n * \n * big treasure requires key\n * candle\n * heart container\n * \n * if item collected / heart container collected\n * big chest locked\n * rupees [20 50]\n * hearts [12, 16]\n * \n * small treasure unlocked\n * rupees [1, 5, 20]\n * key\n * \n * candle bush - candle\n * rupees [5, 20]\n * keys 2\n \n \n * level 2\n * monsters\n * rope 3 dmg\n * dodongo 4 dmg unless bombs\n * gel 1 dmg // small blob\n * zol 3 dmg // big blue blob\n * goriya (boomerang monster) 2 dmg\n * darknut 4 dmg // red knight\n * \n * big treasure requires key\n * bomb bag\n * heart container\n * \n * if item collected / heart container collected\n * big chest locked\n * rupees [20 50]\n * hearts [8, 12]\n * \n * small treasure unlocked\n * rupees [1, 5, 20]\n * key\n * \n * candle bush - candle\n * rupees [5, 20]\n * keys 2\n * \n * bomb rock - bombs\n * rupees [10, 20, 40]\n * keys 3\n\n\n * level 3\n * monsters\n * rope 3 dmg\n * dodongo 4 dmg unless bombs\n * zol 3 dmg // big blue blob\n * blue goriya // if no blue boomerang 4 dmg\n * darknut 6 dmg // red knight\n * \n * \n * \n * big treasure requires key\n * blue boomerang\n * heart container\n * \n * if item collected / heart container collected\n * big chest locked\n * rupees [20 50]\n * hearts [8, 12]\n * \n * small treasure unlocked\n * rupees [1, 5, 20]\n * key\n * \n * candle bush - candle\n * rupees [5, 20]\n * keys 2\n * \n * bomb rock - bombs\n * rupees [10, 20, 50]\n * keys 3\n\n\n\n\n\n * \n * \n * \n * \n * \n * \n * \n * \n**/\n\n\n\n\n// ===== Scene Variables =====\nvar scenes = [\"title\", \"level select\", \"farm\", \"gameCard\", \"resultsScratch\", \"resultsCard\", \"win\"];\nvar currentScene = scenes[1];\nvar buttons = [];\nvar currentCard = null; // represents the current level card grid\nvar makeShape = function(x, y, arr) {\n    beginShape();\n    translate(x, y);\n    for (var i = 0; i < arr.length; i++) {\n        vertex(arr[i][0], arr[i][1]);\n    }\n    endShape(CLOSE);\n};\n\n// green blue red\n// wooden white master\n\nvar plotSize = 40;\nvar spacing = 5;\nvar xGrass = 25;\nvar xLand = 360;\nvar yStart = 140;\n\n// ===== Grass and Land Arrays =====\nvar grassPlots = [];\nvar landPlots = [];\nvar telegraphFunction = function(x, y) {\n    this.x = x;\n    this.y = y;\n    this.w = 100;\n    this.h = 60;\n    this.messages = [];\n};\ntelegraphFunction.prototype.addMessage = function(msg) {\n    this.messages.push(msg);\n    if (this.messages.length > 3) {\n        this.messages.shift(); // keep only the last 3 messages\n    }\n};\ntelegraphFunction.prototype.run = function() {\n    fill(20, 20, 20, 180);\n    stroke(255);\n    strokeWeight(1);\n    rectMode(CORNER);\n    rect(this.x, this.y, this.w, this.h, 6);\n    \n    fill(255);\n    noStroke();\n    textAlign(LEFT, TOP);\n    textSize(10);\n    for (var i = 0; i < this.messages.length; i++) {\n        text(this.messages[i], this.x + 4, this.y + 4 + i * 18);\n    }\n};\n\nvar telegraph = new telegraphFunction(10, height - 70); // bottom-left corner\n\n\n// ===== Utility Triangle =====\nvar superT = function(x, y, w, h, r) {\n    pushMatrix();\n    translate(x, y);\n    rotate(r);\n    beginShape();\n    vertex(0, -h/2);\n    vertex(-w/2, h/2);\n    vertex(w/2, h/2);\n    endShape(CLOSE);\n    popMatrix();\n};\nvar superR = function(x, y, w, h, r) {\n    pushMatrix();\n    translate(x, y);\n    rotate(r);\n    rect(0, 0, w, h);\n    popMatrix();\n};\nvar superA = function(x, y, w, h, start, stop, r) {\n    pushMatrix();\n    translate(x, y);\n    rotate(r);\n    arc(0, 0, w, h, start, stop);\n    popMatrix();\n};\n\n// ===== Player =====\nvar player = {\n    hearts: [12, 12],\n    rupees: [25, 99],\n    wallet: 0,\n    attack: 0,\n    shield: 0,\n    numOfBottles: 0,\n    medBottles: [0, 0, 0],\n    faeBottle: false,\n    defenseColors: [\n        color(34, 212, 58),\n        color(39, 214, 202),\n        color(242, 39, 39)],\n    boomerang: 0, // type obtained\n    candle: 0,\n    whistle: 0,\n    highestLevelCompleted: 0,\n    defense: 0,\n    hasMasterKey: false,\n    keys: [0, 3],\n    arrows: [0, 10, true],\n    bombs: [0, 10, true], // current max unlocked\n    inventory: [],\n    currentLevel: null,\n};\n\n// === Heart Drawing Helper ===\nvar drawHearts = function(x, y) {\n    var current = player.hearts[0]; // quarters\n    var max = player.hearts[1] / 4; // hearts\n    var spacingX = 30;\n    var spacingY = 33;\n    var coverColor = player.defenseColors[player.defense];\n    var heartsPerRow = 6;\n    var hpr = heartsPerRow;\n    \n    pushMatrix();\n    translate(x, y);\n    textSize(40);\n    textAlign(CENTER, CENTER);\n\n    // Draw full red hearts\n    for (var i = 0; i < max; i++) {\n        var row = floor(i / 10);\n        var col = i % 10;\n        \n        var row = floor(i / hpr);\n        var col = i % hpr;\n        \n        var hx = col * spacingX;\n        var hy = row * spacingY;\n        fill(255, 0, 0);\n        text(\"♥\", hx, hy);\n    }\n\n    // Draw cover rectangles for *missing* heart quarters\n    fill(coverColor);\n    var missing = player.hearts[1] - current;\n    for (var i = 0; i < missing; i++) {\n        var heartIndex = floor((player.hearts[1] - 1 - i) / 4);\n        var quarter = (player.hearts[1] - 1 - i) % 4;\n        var row = floor(heartIndex / hpr);\n        var col = heartIndex % hpr;\n        var hx = 6 + col * spacingX;\n        var hy = 9 + row * spacingY;\n\n        pushMatrix();\n        translate(hx, hy);\n        if (quarter === 0) { // top-left\n            rect(-10, -12, 14, 14);\n        } else if (quarter === 1) { // top-right\n            rect(2, -12, 14, 14);\n        } else if (quarter === 2) { // bottom-left\n            rect(-10, 0, 14, 14);\n        } else if (quarter === 3) { // bottom-right\n            rect(2, 0, 14, 14);\n        }\n        popMatrix();\n    }\n\n    popMatrix();\n};\n\nvar drawWoodenSword = function() {\n    rectMode(CENTER);\n    fill(181, 101, 4);\n    rect(0, -4, 4, 26);\n    superT(0, -19, 4, 4, 0);\n    fill(15, 140, 38);\n    rect(0, 10, 18, 2);\n    rect(0, 16, 4, 12);\n    rect(-8, 12, 2, 2);\n    rect(8, 12, 2, 2);\n    fill(255, 247, 0);\n    rect(0, 13, 4, 2);\n    rect(0, 20, 4, 2);\n    \n};\nvar drawWhiteSword = function() {\n    rectMode(CENTER);\n    fill(191, 191, 191);\n    rect(0, -4, 4, 26);\n    superT(0, -19, 4, 4, 0);\n    fill(74, 86, 217);\n    rect(0, 10, 18, 2);\n    rect(0, 16, 4, 12);\n    rect(-8, 12, 2, 2);\n    rect(8, 12, 2, 2);\n    fill(214, 214, 214);\n    rect(0, 13, 4, 2);\n    rect(0, 20, 4, 2);\n};\nvar drawMasterSword = function() {\n    rectMode(CENTER);\n    fill(191, 191, 191);\n    rect(0, -4, 6, 26);\n    superT(0, -20, 6, 6, 0);\n    superT(4, 5, 8, 6, 90);\n    superT(-4, 5, 8, 6, -90);\n    \n    \n    fill(171, 171, 171);\n    rect(0, -4, 4, 26);\n    superT(0, -19, 4, 4, 0);\n    superT(4, 5, 4, 4, 90);\n    superT(-4, 5, 4, 4, -90);\n    \n    \n    fill(14, 99, 179);\n    rect(0, 11, 6, 4);\n    superT(0, 16, 6, 6, 180);\n    \n    \n    superT(0, 19, 4, 4, 0);\n    superT(0, 23, 4, 4, 180);\n    rect(0, 18, 2, 4);\n    \n    superR(-3, 13, 2, 6, 20);\n    superR(3, 13, 2, 6, -20);\n    \n    superR(-7, 13, 2, 8, -60);\n    superR(7, 13, 2, 6, 60);\n    fill(115, 79, 8);\n    superR(0, 18, 2, 4, 0);\n    fill(237, 233, 0);\n    superT(0, 10, 4, 3);\n    \n};\n\nvar drawTunic = function() {\n    rectMode(CENTER);\n    fill(player.defenseColors[player.defense]);\n    rect(0, 0, 20, 30);\n    \n    fill(224, 198, 132);\n    superT(0, -9, 9, 12, 180);\n    \n    \n    fill(166, 119, 25);\n    rect(0, 7, 20, 4);\n    superR(1, -3, 4, 25, 36);\n    rect(8, -13, 4, 4);\n    \n    \n    fill(122, 84, 15);\n    rect(0, 7, 20, 1);\n    superR(1, -4, 1, 28, 36);\n    \n    \n    fill(player.defenseColors[player.defense]);\n    rect(-5, 7, 2, 4);\n    rect(5, 7, 2, 4);\n    fill(0, 0, 0, 120);\n    rect(-5, 7, 2, 4);\n    rect(5, 7, 2, 4);\n    \n    \n    \n    noFill();\n    stroke(255, 221, 0);\n    rect(0, 7, 6, 4);\n    noStroke();\n    fill(255, 221, 0);\n    rect(2, 7, 2, 1);\n    \n    \n};\n\nvar drawWoodenShield = function() {\n    fill(163, 163, 163);\n    ellipse(0, 0, 30, 30);\n    fill(105, 105, 105);\n    for (var i = 0; i < 8; i++) {\n        pushMatrix();\n        translate(0, 0);\n        rotate(0 + i * 45);\n        ellipse(13, 0, 2, 2);\n        popMatrix();\n    }\n    fill(232, 142, 16);\n    ellipse(0, 0, 23, 23);\n    fill(171, 124, 15);\n    rect(-10, 0, 1, 13, 5);\n    rect(-6, 0, 1, 19);\n    rect(-2, 0, 1, 22);\n    \n    rect(2, 0, 1, 22);\n    rect(6, 0, 1, 19);\n    rect(9, 0, 1, 10, 5);\n};\nvar drawIronShield = function() {\n    fill(199, 199, 199);\n    rect(0, -2, 30, 20);\n    arc(0, 8, 30, 25, 0, 180);\n    \n    \n    fill(148, 101, 40);\n    rect(0, -1, 24, 15);\n    arc(0, 7, 24, 20, 0, 180);\n    \n    fill(242, 255, 0);\n    superT(0, -4, 4, 4, 0);\n    superT(-2, 0, 4, 4, 0);\n    superT(2, 0, 4, 4, 0);\n    \n    fill(219, 219, 219);\n    superA(-8, -4, 7, 5, 0, 180, 118);\n    superA(8, -4, 7, 5, 0, 180, -118);\n    \n    superA(-6, -1, 5, 3, 0, 180, 118);\n    superA(6, -1, 5, 3, 0, 180, -118);\n    \n    rect(0, 9, 6, 4);\n    superT(0, 6, 6, 2, 0);\n    superT(0, 12, 6, 2, 180);\n    \n    ellipse(-3, 5, 2, 2);\n    ellipse(-5, 8, 2, 2);\n    ellipse(3, 5, 2, 2);\n    ellipse(5, 8, 2, 2);\n    \n    fill(112, 112, 112);\n    var spots = [[-13, -10], [-7, -10], [7, -10], [0, -10], [13, -10], [-13.5, -3], [13.5, 4], [-13, 11], [13.5, -3], [-13.5, 4], [13, 11], [-8, 16], [8, 16], [0, 19]];\n    for (var i = 0; i < spots.length; i++) {\n        \n        ellipse(spots[i][0], spots[i][1], 2, 2);\n    }\n    \n    \n    \n    \n    fill(255, 0, 0);\n    //ellipse(0, 0, 2, 2);\n};\nvar drawMasterShield = function() {\n    fill(163, 163, 163);\n    arc(0, -9, 30, 53, 0, 180);\n    superT(0, 18, 12, 5, 180);\n    superT(0, -13, 30, 8, 0);\n    \n    fill(0, 180, 240);\n    arc(0, -8, 24, 46, 0, 180);\n    superT(0, 16, 9, 5, 180);\n    superT(0, -11, 24, 6, 0);\n    \n    fill(163, 163, 163); // heading stuff\n    ellipse(0, -12, 8, 8);\n    \n    fill(82, 82, 82);\n    superT(-2, -12, 2, 4, 145);\n    superT(2, -12, 2, 4, -145);\n    superT(0, -13, 3, 5, 180);\n    \n    fill(255);\n    for (var i = 0; i < 7; i++) {\n        var s = 1;\n        if (i === 0) {s = 2;}\n        var l = 0;\n        if (i === 6) {l = 2;}\n        superR(5 + i, -8 + i % 2 + l, s, s, 45);\n        \n        superR(-5 - i, -8 + i % 2 + l, s, s, 45);\n    }\n    \n    \n    \n    \n    \n    \n    fill(255, 238, 0); // triforce\n    superT(0, -6, 4, 4, 0);\n    superT(-2, -2, 4, 4, 0);\n    superT(2, -2, 4, 4, 0);\n    \n    \n    \n    \n    fill(255, 0, 0); // red stuff\n    superR(0, 4, 2, 2, 45);\n    \n    superR(0, 10, 4, 4, 45);\n    superR(0, 14, 2, 2, 45);\n    \n    \n    \n    noFill();\n    strokeWeight(1);\n    stroke(255, 0, 0);\n    superA(2, 4, 4, 6, -90, 90);\n    superA(-2, 4, 4, 6, 90, 270);\n    \n    \n    \n    \n    \n    \n    var spots = [\n        [[-4, 2], [-9, 2], [-8, 3], [-5, 2]], \n        [[-4, 5], [-8, 6], [-7, 7], [-5, 5]], \n        [[-4, 7], [-6, 10], [-5, 11], [-4, 7]]\n    ];\n    \n    for (var inverse = 1; inverse < 3; inverse++) {\n        var inverseAmount = 1;\n        if (inverse === 2) {inverseAmount = -1;}\n    for (var i = 0; i < spots.length; i++) {\n        var temp = spots[i];\n        beginShape();\n        for (var j = 0; j < temp.length; j++) {\n            var t = temp[j];\n            vertex(t[0] * inverseAmount, t[1]);\n        }\n        endShape();\n    }\n    }\n    \n    \n};\n\n\nvar drawShield = function(x, y) {\n    rectMode(CENTER);\n    stroke(255);\n    pushMatrix();\n    translate(x, y);\n    fill(0, 0, 0);\n    rect(0, 0, 50, 50, 5);\n    noStroke();\n    fill(0, 0, 0);\n    textAlign(CENTER, CENTER);\n    textSize(14);\n    switch(player.shield) {\n        case 0 : break;\n        case 1 : drawWoodenShield(); break;\n        case 2 : drawIronShield(); break;\n        case 3 : drawMasterShield(); break;\n    }\n    \n    fill(0, 0, 0);\n    text(\"Shield\", 0, -34);\n    popMatrix();\n};\n\n\n// === Sword Drawing Helper ===\nvar drawSword = function(x, y) {\n    stroke(255);\n    pushMatrix();\n    translate(x, y);\n    fill(0, 0, 0);\n    rect(0, 0, 50, 50, 5);\n    noStroke();\n    fill(0, 0, 0);\n    textAlign(CENTER, CENTER);\n    textSize(14);\n    switch(player.attack) {\n        case 0 : drawWoodenSword(); break;\n        case 1 : drawWhiteSword(); break;\n        case 2 : drawMasterSword(); break;\n    }\n    \n    fill(0, 0, 0);\n    text(\"Sword\", 0, -34);\n    popMatrix();\n    \n};\n\n// === Armor Drawing Helper ===\nvar drawArmor = function(x, y, level) {\n    stroke(255);\n    pushMatrix();\n    translate(x, y);\n    fill(0, 0, 0);\n    rect(0, 0, 50, 50, 5);\n    noStroke();\n    fill(0, 0, 0);\n    textAlign(CENTER, CENTER);\n    textSize(14);\n    drawTunic();\n    fill(0, 0, 0);\n    text(\"Armor\", 0, -34);\n    popMatrix();\n    \n    \n};\n\n\n// Define base colors by ID: 0 = green, 1 = blue, 2 = red\nvar rupeeColors = [\n    color(0, 255, 60),   // green\n    color(0, 150, 255),  // blue\n    color(255, 50, 50)   // red\n];\n\nvar drawRupee = function(x, y) {\n    noStroke();\n    pushMatrix();\n    translate(x, y);\n    scale(0.75);\n    \n    var baseColor = rupeeColors[player.wallet];\n    \n    var t0 = [8, 13, 6];\n    fill(baseColor);\n    makeShape(0, 0, [\n        [0, -t0[1]],\n        [t0[0], -t0[2]],\n        [t0[0], t0[2]],\n        [0, t0[1]],\n        [-t0[0], t0[2]],\n        [-t0[0], -t0[2]]\n    ]);\n    \n    // Dark top-left\n    fill(0, 0, 0, 60);\n    var t1 = [8, 13, 6];\n    var t2 = [6, 11, 6];\n    makeShape(0, 0, [\n        [0, -t1[1]], \n        [0, -t2[1]], \n        [-t2[0], -t2[2]], \n        [-t1[0], -t2[2]]\n    ]);\n    \n    // Dark top-right\n    fill(0, 0, 0, 60);\n    makeShape(0, 0, [\n        [0, -t1[1]], \n        [0, -t2[1]], \n        [t2[0], -t2[2]], \n        [t1[0], -t2[2]]\n    ]);\n    \n    // Central highlights (vertical sides)\n    fill(0, 0, 0, 40);\n    rect(-7, 0, 2, 12);  // left stripe\n    rect(7, 0, 2, 12);   // right stripe\n    \n    // Dark bottom-left\n    fill(0, 0, 0, 60);\n    makeShape(0, 0, [\n        [0, t1[1]], \n        [0, t2[1]], \n        [-t2[0], t2[2]], \n        [-t1[0], t2[2]]\n    ]);\n    \n    // Dark bottom-right\n    fill(0, 0, 0, 90);\n    makeShape(0, 0, [\n        [0, t1[1]], \n        [0, t2[1]], \n        [t2[0], t2[2]], \n        [t1[0], t2[2]]\n    ]);\n    \n    popMatrix();\n};\nvar drawBoomerang = function(x, y) {\n    noStroke();\n    pushMatrix();\n    translate(x, y);\n    strokeWeight(4);\n    if (player.boomerang === 0) {\n        noStroke();\n    } else if (player.boomerang === 1) {\n        stroke(204, 150, 43);\n    } else if (player.boomerang === 2) {\n        stroke(45, 146, 204);\n    }\n    arc(-3, 0, 9, 17, -90, 89);\n    strokeWeight(1);\n    noStroke();\n    popMatrix();\n};\nvar redCandle = function() {\n    fill(255);\n    rect(0, 2, 2, 8);\n    \n    fill(255, 255, 0);\n    rect(0, 6, 6, 1);\n    rect(0, 7, 4, 1);\n    rect(2, 4, 1, 4);\n    \n    fill(224, 16, 16);\n    rect(0, -3, 2, 1);\n    rect(0, -4, 4, 1);\n    rect(0, -5, 4, 1);\n    rect(0, -6, 4, 1);\n    rect(0, -7, 2, 1);\n    rect(0, -8, 1, 1);\n    \n    fill(255, 51, 51);\n    rect(0, -4, 2, 1);\n    rect(0, -5, 1, 1);\n    rect(-1, -6, 1, 1);\n};\nvar blueCandle = function() {\n    fill(255);\n    rect(0, 2, 2, 8);\n    \n    fill(0, 191, 255);\n    rect(0, 6, 6, 1);\n    rect(0, 7, 4, 1);\n    rect(2, 4, 1, 4);\n    \n    fill(0, 47, 255);\n    rect(0, -3, 2, 1);\n    rect(0, -4, 4, 1);\n    rect(0, -5, 4, 1);\n    rect(0, -6, 4, 1);\n    rect(0, -7, 2, 1);\n    rect(0, -8, 1, 1);\n    \n    fill(0, 191, 255);\n    rect(0, -4, 2, 1);\n    rect(0, -5, 1, 1);\n    rect(-1, -6, 1, 1);\n};\nvar drawCandle = function(x, y) {\n    noStroke();\n    pushMatrix();\n    translate(x, y);\n    if (player.candle === 1) {\n        blueCandle();\n    } else if (player.candle === 2) {\n        redCandle();\n    }\n    strokeWeight(1);\n    noStroke();\n    popMatrix();\n    \n    \n};\nvar drawWhistle = function(x, y) {\n    noStroke();\n    pushMatrix();\n    translate(x, y);\n    if (player.whistle === 1) {\n        fill(255, 145, 0);\n        rect(0, -2, 3, 12);\n        rect(0, 4, 1, 1);\n        rect(0, 6, 3, 3);\n        \n        fill(255, 26, 0);\n        rect(0, -9, 3, 1);\n        \n        \n        fill(0, 0, 0);\n        rect(0, 6, 1, 1);\n        for (var i = 0; i < 5; i++) {\n            rect(0, -7 + i * 2, 1, 1);\n        }\n    }\n    strokeWeight(1);\n    noStroke();\n    popMatrix();\n    \n    \n};\nvar drawKey = function(x, y) {\n    \n    noStroke();\n    pushMatrix();\n    translate(x, y);\n    fill(230, 255, 0);\n    rect(0, 2, 2, 10);\n    rect(-2, 2, 2, 1);\n    rect(-2, 6, 2, 2);\n    \n    rect(0, -4, 8, 1);\n    \n    noFill();\n    stroke(230, 255, 0);\n    arc(0, -4, 7, 6, 180, 360);\n    popMatrix();\n    \n    \n};\nvar drawMasterKey = function(x, y) {\n    noStroke();\n    pushMatrix();\n    translate(x, y);\n    \n    fill(230, 255, 0);\n    \n    ellipse(0, -4, 8, 8);\n    rect(0, 3, 2, 8);\n    rect(1, 3, 1, 1);\n    rect(2, 6, 2, 1);\n    \n    \n    arc(3, -7, 4, 6, -90, 90);\n    arc(-3, -7, 4, 6, 90, 270);\n    \n    fill(255, 0, 0);\n    ellipse(1, -4, 1, 2);\n    ellipse(-1, -4, 1, 2);\n    popMatrix();\n};\nvar drawBomb = function(x, y) {\n    noStroke();\n    pushMatrix();\n    translate(x, y);\n    fill(0, 115, 255);\n    \n    ellipse(0, 0, 10, 10);\n    \n    fill(181, 181, 181);\n    ellipse(0, -3.5, 4, 2);\n    noFill();\n    stroke(237, 184, 104);\n    arc(2, -4, 4, 6, -180, -90);\n    \n    noStroke();\n    popMatrix();\n};\nvar drawWoodenArrow = function() {\n    fill(237, 182, 31);\n    rect(-5, 0, 2, 12);\n    fill(153, 117, 9);\n    superT(-5, -7, 4, 3);\n    fill(148, 130, 13);\n    beginShape();\n    vertex(-4, 0);\n    vertex(-2, 3);\n    vertex(-2, 7);\n    vertex(-4, 5);\n    endShape();\n    \n    beginShape();\n    vertex(-6, 0);\n    vertex(-8, 3);\n    vertex(-8, 7);\n    vertex(-6, 5);\n    endShape();\n};\nvar drawIronArrow = function() {\n    fill(207, 207, 207);\n    rect(-5, 0, 2, 12);\n    fill(156, 156, 156);\n    superT(-5, -7, 4, 3);\n    fill(209, 186, 35);\n    beginShape();\n    vertex(-4, 0);\n    vertex(-2, 3);\n    vertex(-2, 7);\n    vertex(-4, 5);\n    endShape();\n    \n    beginShape();\n    vertex(-6, 0);\n    vertex(-8, 3);\n    vertex(-8, 7);\n    vertex(-6, 5);\n    endShape();\n};\nvar drawLightArrow = function() {\n    fill(212, 222, 22);\n    rect(-5, 0, 2, 12);\n    fill(255, 255, 38);\n    superT(-5, -7, 4, 3);\n    fill(219, 196, 48);\n    beginShape();\n    vertex(-4, 0);\n    vertex(-2, 3);\n    vertex(-2, 7);\n    vertex(-4, 5);\n    endShape();\n    \n    beginShape();\n    vertex(-6, 0);\n    vertex(-8, 3);\n    vertex(-8, 7);\n    vertex(-6, 5);\n    endShape();\n};\nvar drawBow = function(x, y) {\n    noStroke();\n    pushMatrix();\n    translate(x, y);\n    noFill();\n    stroke(0, 115, 255);\n    arc(2, 0, 9, 15, -90, 90);\n    noStroke();\n    fill(255, 255, 255);\n    rect(2, 0, 2, 16);\n    // quiver 10, 20, 35, 50\n    if (player.arrows[1] === 10) {\n        drawWoodenArrow();\n    } else if (player.arrows[1] === 20) {\n        drawIronArrow();\n    } else if (player.arrows[1] === 35) {\n        drawLightArrow();\n    } else if (player.arrows[1] === 50) {\n        drawLightArrow();\n    }\n    noStroke();\n    popMatrix();\n};\n\nvar drawFairyBottle = function() {\n    fill(178, 255, 182);\n    rect(0, 8, 16, 1);\n    rect(0, 9, 12, 1);\n    \n    rect(-7, 7, 2, 1);\n    rect(7, 7, 2, 1);\n    rect(7, 3, 1, 8);\n    rect(-8, 3, 1, 8);\n    \n    for (var i = 0; i < 5; i++) {\n        rect(7 - i, -2 - i, 2, 1);\n        rect(-7 + i, -2 - i, 2, 1);\n    }\n    \n    rect(2, -8, 1, 4);\n    rect(-3, -8, 1, 4);\n    rect(0, -10, 4, 1);\n    \n    \n    \n};\nvar drawEmptyBottle = function(removeStopper) {\n    fill(255, 255, 255);\n    rect(0, 8, 16, 1);\n    rect(0, 9, 12, 1);\n    \n    rect(-7, 7, 2, 1);\n    rect(7, 7, 2, 1);\n    rect(7, 3, 1, 8);\n    rect(-8, 3, 1, 8);\n    \n    for (var i = 0; i < 5; i++) {\n        rect(7 - i, -2 - i, 2, 1);\n        rect(-7 + i, -2 - i, 2, 1);\n    }\n    \n    rect(2, -8, 1, 4);\n    rect(-3, -8, 1, 4);\n    rect(0, -10, 4, 1);\n    \n    // stopper\n    if (!removeStopper) {\n        fill(255, 191, 0);\n        for (var i = 0; i < 4; i++) {\n            rect(0, -9 + i, 2, 1);\n        }\n        rect(0, -11, 6, 1);\n        fill(201, 146, 18);\n        rect(0, -12, 8, 2);\n    }\n    \n};\nvar drawRedMedicine = function() {\n    drawEmptyBottle();\n    \n    fill(184, 6, 6);\n    rect(0, 7, 12, 1);\n    rect(0, 3, 14, 8);\n    \n    fill(255, 0, 0);\n    rect(-3, 6, 1, 1);\n    rect(3, 2, 1, 1);\n    rect(-5, 1, 1, 1);\n    rect(-1, 3, 1, 1);\n};\nvar drawBlueMedicine = function() {\n    drawEmptyBottle();\n    \n    fill(38, 0, 255);\n    rect(0, 7, 12, 1);\n    rect(0, 3, 14, 8);\n    \n    fill(0, 230, 255);\n    rect(-3, 6, 1, 1);\n    rect(3, 2, 1, 1);\n    rect(-5, 1, 1, 1);\n    rect(-1, 3, 1, 1);\n    \n};\nvar faerie = function() {\n    this.x = 5;\n    this.y = 0;\n    this.x2 = 5;\n    this.y2 = 0;\n    this.speed = 0.2;\n    \n    this.limitX = [-5, 5];\n    this.limitY = [0, 7];\n    \n    this.draw = function() {\n        pushMatrix();\n        translate(this.x, this.y);\n        fill(255, 255, 0, 120);\n        ellipse(0, -1, 6, 8);\n        \n        \n        fill(255, 255, 255);\n        ellipse(-1, -1.5, 2, 1 + sin(frameCount * 40) * 0.5);\n        ellipse(1, -1.5, 2, 1 + sin(frameCount * 40) * 0.5);\n        \n        fill(255, 148, 148);\n        ellipse(0, 0, 2, 2);\n        \n        popMatrix();\n    };\n    this.update = function() {\n        if (this.x > this.x2) {\n            this.x -= this.speed;\n        } else if (this.x < this.x2) {\n            this.x += this.speed;\n            if (this.x > this.x2) {\n                this.x = this.x2;\n            }\n        } else if (this.x === this.x2) {\n            var t = this.limitX;\n            this.x2 = floor(random(t[0], t[1]));\n        }\n        \n        \n        if (this.y > this.y2) {\n            this.y -= this.speed;\n        } else if (this.y < this.y2) {\n            this.y += this.speed;\n            if (this.y > this.y2) {\n                this.y = this.y2;\n            }\n        } else if (this.y === this.y2) {\n            var t = this.limitY;\n            this.y2 = floor(random(t[0], t[1]));\n        }\n    };\n    this.run = function() {\n        this.draw();\n        this.update();\n    };\n};\nvar navi = new faerie();\n\nvar drawFaerieBottle = function() {\n    fill(25, 110, 31);\n    rect(0, 0, 30, 30);\n    \n    fill(41, 217, 64);\n    rect(0, 7, 15, 5); // soft grass\n    \n    fill(212, 148, 21);\n    rect(4, 3, 2, 10);\n    rect(2, 1, 4, 2); // twig\n    \n    fill(24, 158, 39);\n    rect(4, 5, 4, 5); // leaf \n    \n    drawFairyBottle();\n    navi.run();\n};\n\nvar drawBottle0 = function(x, y) {\n    pushMatrix();\n    translate(x, y);\n    fill(11, 194, 39);\n    rect(0, 0, 30, 30);\n    if (player.faeBottle === 0) {\n        drawEmptyBottle();\n    } else if (player.faeBottle === 1) {\n        drawFaerieBottle();\n    }\n    popMatrix();\n};\nvar drawBottle1 = function(x, y) {\n    pushMatrix();\n    translate(x, y);\n    fill(11, 194, 39);\n    rect(0, 0, 30, 30);\n    if (player.medBottles[0] === 0) {\n        drawEmptyBottle();\n    } else if (player.medBottles[0] === 1) {\n        drawRedMedicine();\n    } else if (player.medBottles[0] === 2) {\n        drawBlueMedicine();\n    }\n    popMatrix();\n};\nvar drawBottle2 = function(x, y) {\n    pushMatrix();\n    translate(x, y);\n    fill(11, 194, 39);\n    rect(0, 0, 30, 30);\n    \n    if (player.medBottles[1] === 0) {\n        drawEmptyBottle();\n    } else if (player.medBottles[1] === 1) {\n        drawRedMedicine();\n    } else if (player.medBottles[1] === 2) {\n        drawBlueMedicine();\n    }\n    \n    popMatrix();\n};\nvar drawBottle3 = function(x, y) {\n    pushMatrix();\n    translate(x, y);\n    fill(11, 194, 39);\n    rect(0, 0, 30, 30);\n    \n    if (player.medBottles[2] === 0) {\n        drawEmptyBottle();\n    } else if (player.medBottles[2] === 1) {\n        drawRedMedicine();\n    } else if (player.medBottles[2] === 2) {\n        drawBlueMedicine();\n    }\n    \n    popMatrix();\n    \n    \n    \n    \n    \n};\n\n\n\nvar drawBottles = function(x, y) {\n    pushMatrix();\n    translate(x, y);\n    fill(8, 107, 26);\n    rect(0, 0, 70, 70);\n    \n    if (player.numOfBottles > 0) {\n        drawBottle0(-18, -18);\n    }\n    if (player.numOfBottles > 1) {\n        drawBottle1(18, -18);\n    }\n    if (player.numOfBottles > 2) {\n        drawBottle2(-18, 18);\n    }\n    if (player.numOfBottles > 3) {\n        drawBottle3(18, 18);\n    }\n    \n    popMatrix();\n};\n\n\n\n// === Info Bar Drawing ===\nvar drawPlayerInfoBar = function() {\n    \n    var barX = width / 2;\n    var barY = 45;\n    var barW = width - 15;\n    var barH = 80;\n\n    // Background shifts by defense level\n    fill(player.defenseColors[player.defense]);\n    stroke(255);\n    strokeWeight(2);\n    rectMode(CENTER);\n    rect(barX, barY, barW, barH, 10);\n\n    // Stat text\n    fill(0);\n    textAlign(LEFT, CENTER);\n    textSize(14);\n    var xStart = 33;\n    var yMid = barY;\n    \n    // Draw rupees, keys, etc.\n    fill(0);\n    rect(xStart + 45, yMid + -25, 135, 24, 5);\n    rect(xStart + 45, yMid + 13, 135, 45, 5);\n    fill(255);\n    \n    if (player.hasMasterKey) {\n        drawMasterKey(20, 73);\n        fill(255);\n        text(\": \" + \"M /\" + \" M\", xStart + -3, yMid + 26);\n    } else {\n        drawKey(20, 73);\n        fill(255);\n        text(\": \" + player.keys[0] + \" /\" + player.keys[1], xStart + -3, yMid + 26);\n    }\n    \n    text(\"Rupees: \" + player.rupees[0] + \" /\" + player.rupees[1], xStart + 5, yMid + -25);\n    if (player.arrows[2]) {\n        drawBow(25, 50);\n        fill(255);\n        text(\": \" + player.arrows[0] + \" /\" + player.arrows[1], xStart + -3, yMid + 5);\n    }\n    if (player.bombs[2]) {\n        drawBomb(95, 50);\n        \n        fill(255);\n        text(\": \" + player.bombs[0] + \" /\" + player.bombs[1], xStart + 70, yMid + 5);\n    }\n    \n    // Sword + Armor\n    drawSword(410, yMid + 7, player.attack);\n    drawArmor(465, yMid + 7, player.defense);\n    \n    // Hearts\n    drawHearts(xStart + 130, yMid + -18, player.hearts[0], player.hearts[1]);\n    \n    drawShield(355, 52);\n    drawRupee(20, 20);\n    drawBoomerang(83, 70);\n    drawCandle(107, 70);\n    drawWhistle(131, 70);\n    \n    drawBottles(550, 45);\n};\n\n\n\nvar goToLevelSelect = function() {\n    currentScene = \"level select\";\n};\n\nvar healPlayer = function() {\n    if (player.rupees[0] >= 5 && player.hearts[0] < player.hearts[1]) {\n        player.rupees[0] -= 5;\n        player.hearts[0] = min(player.hearts[0] + 4, player.hearts[1]); // heals 1 full heart (4 quarters)\n    }\n};\n\n\n\n\n// Grid space prototype for all interactive level tiles\nvar gridSpace = function(arr) {\n    this.w = 20;\n    this.flipped = [false, 1];\n    var spacing = this.w + 2;\n    this.x = 30 + arr[0] * spacing;\n    this.y = 30 + arr[1] * spacing;\n\n    this.types = [\"HeartContainer\", \"Special Item\", \"Big Chest\", \"Small Chest\", \"Monster\", \"Empty\"];\n    this.type = 5;\n    this.spaceClicks = 0;\n\n    this.mouseIn = function() {\n        return (mouseX > this.x - this.w/2 && mouseX < this.x + this.w/2 &&\n                mouseY > this.y - this.w/2 && mouseY < this.y + this.w/2);\n    };\n\n    this.type0Click = function() {\n        if (this.spaceClicks === 0) {\n            player.hearts[1] += 4;\n            telegraph.addMessage(\"You found a Heart Container!\");\n            this.spaceClicks = 1;\n        }\n    };\n\n    this.type1Click = function() {\n        if (this.spaceClicks === 0) {\n            player.inventory.push(\"bow\");\n            telegraph.addMessage(\"You got the bow!\");\n            this.spaceClicks = 1;\n        }\n    };\n\n    this.type2Click = function() {\n        if (this.spaceClicks === 0) {\n            this.spaceClicks = 1;\n            telegraph.addMessage(\"A big chest! Use a key to open it.\");\n        } else if (this.spaceClicks === 1) {\n            if (player.keys[0] > 0) {\n                player.keys[0]--;\n                player.rupees[0] += 150;\n                player.hearts[1] = min(player.hearts[1] + 4, player.hearts[0]);\n                player.keys[0] += floor(random(1, 3));\n                telegraph.addMessage(\"Big chest opened! Rupees, keys, and healing!\");\n                this.spaceClicks = 2;\n            } else {\n                telegraph.addMessage(\"You are out of keys.\");\n            }\n        }\n    };\n\n    this.type3Click = function() {\n        if (this.spaceClicks === 0) {\n            var rupeeGain = [1, 5, 10, 20][floor(random(4))];\n            player.rupees[0] += rupeeGain;\n            telegraph.addMessage(\"Found a small chest with \" + rupeeGain + \" rupees!\");\n            this.spaceClicks = 1;\n        }\n    };\n\n    this.type4Click = function() {\n        if (this.spaceClicks === 0) {\n            var damage = 2;\n            if (player.defense[0] === 1) { damage = 1; }\n            if (player.defense[0] >= 2) { damage = 1; }\n            if (this.types[this.type] === \"pol\" && player.inventory.indexOf(\"bow\") !== -1) {\n                damage = 0;\n                telegraph.addMessage(\"The bow protected you from the pol!\");\n            } else {\n                telegraph.addMessage(\"Monster attacks! You lose \" + damage + \" hearts.\");\n            }\n            player.hearts[1] -= damage;\n            if (player.hearts[1] <= 0) {\n                player.rupees[0] = floor(player.rupees[0] / 2);\n                telegraph.addMessage(\"You fainted! Back to the farm...\");\n                currentScene = \"farm\";\n            }\n            this.spaceClicks = 1;\n        }\n    };\n\n    this.type5Click = function() {};\n\n    this.onClick = function() {\n        if (!this.flipped[0] && this.mouseIn()) {\n            this.flipped[0] = true;\n            this[\"type\" + this.type + \"Click\"]();\n        }\n    };\n\n    this.nonFlipped = function() {\n        fill(138);\n        rect(0, 0, this.w, this.w);\n    };\n\n    this.draw0Flipped = function() { fill(255, 0, 0); text(\"♥\", 0, 0); };\n    this.draw1Flipped = function() { fill(255, 255, 0); text(\"Bow\", 0, 0); };\n    this.draw2Flipped = function() { fill(200); text(\"Chest\", 0, 0); };\n    this.draw3Flipped = function() { fill(180); text(\"Small\", 0, 0); };\n    this.draw4Flipped = function() { fill(255, 50, 50); text(\"Enemy\", 0, 0); };\n    this.draw5Flipped = function() { fill(100); text(\"Empty\", 0, 0); };\n\n    this.hasFlippedDrawn = function() {\n        this[\"draw\" + this.type + \"Flipped\"]();\n    };\n\n    this.drawSpace = function() {\n        if (!this.flipped[0]) {\n            this.nonFlipped();\n        } else {\n            this.hasFlippedDrawn();\n        }\n    };\n\n    this.draw = function() {\n        pushMatrix();\n        translate(this.x, this.y);\n        scale(this.flipped[1], 1);\n        textAlign(CENTER, CENTER);\n        this.drawSpace();\n        popMatrix();\n    };\n\n    this.update = function() {\n        if (this.flipped[0]) {\n            this.flipped[1] = lerp(this.flipped[1], 1, 0.1);\n        }\n    };\n\n    this.run = function() {\n        this.draw();\n        this.update();\n    };\n};\n\nvar Level = function(index) {\n    this.index = index;\n    this.cost = 0;\n    this.unlocked = (index === 0);\n    this.heartContainerFound = false;\n    this.uniqueItemRewarded = false;\n    this.uniqueItem = \"\";\n    this.gridLayout = [];\n    this.grid = [];\n    this.gridWidth = 6;\n    this.gridHeight = 6;\n\n    this.setSize = function(w, h) {\n        this.gridWidth = w;\n        this.gridHeight = h;\n    };\n\n    this.addHeartContainer = function() {\n        if (!this.heartContainerFound) {\n            var space = this.getRandomUsableSpace();\n            if (space) {\n                space.type = 0;\n                telegraph.addMessage(\"A Heart Container has been hidden...\");\n            }\n        }\n    };\n\n    this.addUniqueItem = function() {\n        if (this.uniqueItem && !player.inventory.includes(this.uniqueItem) && !this.uniqueItemRewarded) {\n            var space = this.getRandomUsableSpace();\n            if (space) {\n                space.type = 1;\n                telegraph.addMessage(\"A special item has been placed...\");\n            }\n        }\n    };\n\n    this.addBossSpaces = function() {\n        for (var i = 0; i < 3; i++) {\n            var space = this.getRandomUsableSpace();\n            if (space) {\n                space.type = 4;\n            }\n        }\n        telegraph.addMessage(\"A Boss lurks in the level...\");\n    };\n\n    this.addBigChests = function() {\n        var count = max(1, floor(this.getAllUsableSpaces().length * 0.2));\n        for (var i = 0; i < count; i++) {\n            var space = this.getRandomUsableSpace();\n            if (space) {\n                space.type = 2;\n            }\n        }\n    };\n\n    this.addSmallChests = function() {\n        var count = max(1, floor(this.getAllUsableSpaces().length * 0.25));\n        for (var i = 0; i < count; i++) {\n            var space = this.getRandomUsableSpace();\n            if (space) {\n                space.type = 3;\n            }\n        }\n    };\n\n    this.addMonsters = function() {\n        var pols = (this.uniqueItem === \"bow\");\n        while (true) {\n            var space = this.getRandomUsableSpace();\n            if (!space) { break; }\n            space.type = (pols && random() < 0.2) ? 6 : 4; // pol = 6\n        }\n    };\n\n    this.getAllUsableSpaces = function() {\n        var list = [];\n        for (var r = 0; r < this.grid.length; r++) {\n            for (var c = 0; c < this.grid[r].length; c++) {\n                if (this.gridLayout[r][c] === 1 && this.grid[r][c].type === 5) {\n                    list.push(this.grid[r][c]);\n                }\n            }\n        }\n        return list;\n    };\n\n    this.getRandomUsableSpace = function() {\n        var list = this.getAllUsableSpaces();\n        if (list.length === 0) { return null; }\n        return list.splice(floor(random(list.length)), 1)[0];\n    };\n\n    this.buildGrid = function() {\n        this.grid = [];\n        for (var r = 0; r < this.gridLayout.length; r++) {\n            var row = [];\n            for (var c = 0; c < this.gridLayout[r].length; c++) {\n                var space = new gridSpace([c, r]);\n                row.push(space);\n            }\n            this.grid.push(row);\n        }\n    };\n\n    this.makeLevel0 = function() {\n        this.cost = 3;\n        this.uniqueItem = \"bow\";\n        this.setSize(6, 6);\n        this.gridLayout = [\n            [0, 1, 1, 0, 0, 0],\n            [0, 0, 1, 0, 1, 1],\n            [1, 1, 1, 1, 1, 0],\n            [0, 1, 1, 1, 0, 0],\n            [0, 0, 1, 0, 0, 0],\n            [0, 1, 1, 1, 0, 0]\n        ];\n        this.buildGrid();\n        this.addHeartContainer();\n        this.addUniqueItem();\n        this.addBossSpaces();\n        this.addBigChests();\n        this.addSmallChests();\n        this.addMonsters();\n    };\n    \n    this.makeLevel1 = function() {\n        this.cost = 3;\n        this.uniqueItem = \"?\";\n        this.setSize(4, 8);\n        this.gridLayout = [\n            [0, 1, 1, 0],\n            [0, 0, 1, 1],\n            [0, 0, 1, 1],\n            [0, 0, 1, 1],\n            [0, 0, 1, 1],\n            [0, 0, 1, 1],\n            [1, 1, 1, 1],\n            [0, 1, 1, 0]\n        ];\n        this.buildGrid();\n        this.addHeartContainer();\n        this.addUniqueItem();\n        this.addBossSpaces();\n        this.addBigChests();\n        this.addSmallChests();\n        this.addMonsters();\n    };\n    \n    this.makeLevel2 = function() {\n        this.cost = 3;\n        this.uniqueItem = \"?\";\n        this.setSize(5, 6);\n        this.gridLayout = [\n            [0, 1, 1, 0, 0],\n            [0, 0, 1, 0, 1],\n            [1, 1, 1, 1, 1],\n            [1, 1, 1, 1, 1],\n            [1, 0, 1, 0, 0],\n            [0, 0, 1, 1, 0]\n        ];\n        this.buildGrid();\n        this.addHeartContainer();\n        this.addUniqueItem();\n        this.addBossSpaces();\n        this.addBigChests();\n        this.addSmallChests();\n        this.addMonsters();\n    };\n    \n    this.makeLevel3 = function() {\n        this.cost = 3;\n        this.uniqueItem = \"?\";\n        this.setSize(4, 8);\n        this.gridLayout = [\n            [1, 1, 1, 1],\n            [1, 1, 1, 1],\n            [1, 1, 0, 0],\n            [1, 1, 1, 0],\n            [1, 0, 0, 0],\n            [1, 1, 0, 0],\n            [0, 1, 1, 0],\n            [1, 1, 0, 0]\n        ];\n        this.buildGrid();\n        this.addHeartContainer();\n        this.addUniqueItem();\n        this.addBossSpaces();\n        this.addBigChests();\n        this.addSmallChests();\n        this.addMonsters();\n    };\n    \n    this.makeLevel4 = function() {\n        this.cost = 3;\n        this.uniqueItem = \"?\";\n        this.setSize(4, 8);\n        this.gridLayout = [\n            [0, 1, 1, 0],\n            [1, 1, 1, 1],\n            [1, 1, 1, 1],\n            [1, 0, 0, 1],\n            [0, 0, 1, 1],\n            [0, 1, 1, 1],\n            [1, 1, 1, 1],\n            [0, 0, 1, 1]\n        ];\n        this.buildGrid();\n        this.addHeartContainer();\n        this.addUniqueItem();\n        this.addBossSpaces();\n        this.addBigChests();\n        this.addSmallChests();\n        this.addMonsters();\n    };\n    \n    this.makeLevel5 = function() {\n        this.cost = 3;\n        this.uniqueItem = \"?\";\n        this.setSize(6, 8);\n        this.gridLayout = [\n            [0, 1, 1, 1, 1, 0],\n            [1, 1, 1, 1, 1, 1],\n            [1, 1, 0, 0, 1, 1],\n            [1, 1, 1, 0, 1, 0],\n            [1, 0, 0, 0, 0, 0],\n            [1, 0, 0, 0, 0, 0],\n            [1, 0, 1, 0, 0, 0],\n            [1, 1, 1, 0, 0, 0]\n        ];\n        this.buildGrid();\n        this.addHeartContainer();\n        this.addUniqueItem();\n        this.addBossSpaces();\n        this.addBigChests();\n        this.addSmallChests();\n        this.addMonsters();\n    };\n    \n    this.makeLevel6 = function() {\n        this.cost = 3;\n        this.uniqueItem = \"?\";\n        this.setSize(6, 8);\n        this.gridLayout = [\n            [1, 1, 1, 1, 1, 1],\n            [1, 1, 1, 1, 1, 0],\n            [1, 1, 1, 1, 0, 0],\n            [1, 1, 1, 0, 0, 0],\n            [1, 1, 0, 0, 0, 0],\n            [1, 1, 1, 1, 0, 0],\n            [1, 1, 1, 1, 1, 1],\n            [1, 1, 1, 0, 0, 0]\n        ];\n        this.buildGrid();\n        this.addHeartContainer();\n        this.addUniqueItem();\n        this.addBossSpaces();\n        this.addBigChests();\n        this.addSmallChests();\n        this.addMonsters();\n    };\n    \n    this.makeLevel7 = function() {\n        this.cost = 3;\n        this.uniqueItem = \"?\";\n        this.setSize(5, 8);\n        this.gridLayout = [\n            [0, 0, 0, 1, 0],\n            [0, 0, 1, 1, 1],\n            [0, 1, 1, 1, 0],\n            [1, 1, 1, 1, 1],\n            [1, 1, 1, 1, 0],\n            [0, 1, 1, 1, 1],\n            [0, 0, 0, 1, 0],\n            [0, 1, 1, 1, 1],\n        ];\n        this.buildGrid();\n        this.addHeartContainer();\n        this.addUniqueItem();\n        this.addBossSpaces();\n        this.addBigChests();\n        this.addSmallChests();\n        this.addMonsters();\n    };\n    \n    this.makeLevel8 = function() {\n        this.cost = 3;\n        this.uniqueItem = \"?\";\n        this.setSize(8, 8);\n        this.gridLayout = [\n            [0, 1, 1, 1, 1, 1, 1, 0],\n            [1, 1, 1, 1, 1, 1, 1, 1],\n            [1, 1, 1, 1, 1, 1, 1, 1],\n            [1, 1, 1, 1, 1, 1, 1, 1],\n            [1, 1, 1, 1, 1, 1, 1, 1],\n            [1, 1, 1, 1, 1, 1, 1, 1],\n            [0, 1, 1, 1, 1, 1, 1, 0],\n            [0, 1, 0, 1, 1, 0, 1, 0],\n        ];\n        this.buildGrid();\n        this.addHeartContainer();\n        this.addUniqueItem();\n        this.addBossSpaces();\n        this.addBigChests();\n        this.addSmallChests();\n        this.addMonsters();\n    };\n    \n\n    this.geti = function() {\n        if (this.index === 0) {\n            this.makeLevel0();\n        }\n        // Add more levels as needed here later\n    };\n\n    this.draw = function() {\n        for (var r = 0; r < this.grid.length; r++) {\n            for (var c = 0; c < this.grid[r].length; c++) {\n                this.grid[r][c].run();\n            }\n        }\n    };\n};\n\nvar levelControl = function() {\n    this.levels = [];\n    this.numberOfLevels = 3;\n\n    // Create levels and initialize their data\n    for (var i = 0; i < this.numberOfLevels; i++) {\n        var lvl = new Level(i);\n        lvl.geti(); // Build the level data and grid here\n        this.levels.push(lvl);\n    }\n\n    this.currentLevelIndex = 0;\n    this.currentLevel = this.levels[this.currentLevelIndex];\n\n    // Switch to a level by index if player has enough rupees and level is unlocked\n    this.enterLevel = function(index) {\n        if (index < 0 || index >= this.levels.length) {\n            telegraph.addMessage(\"Invalid level selection.\");\n            return false;\n        }\n\n        var lvl = this.levels[index];\n        if (!lvl.unlocked) {\n            telegraph.addMessage(\"Level \" + (index + 1) + \" is locked.\");\n            return false;\n        }\n\n        if (player.rupees[0] < lvl.cost) {\n            telegraph.addMessage(\"Not enough rupees to enter Level \" + (index + 1) + \".\");\n            return false;\n        }\n\n        player.rupees[0] -= lvl.cost;\n        this.currentLevelIndex = index;\n        this.currentLevel = lvl;\n\n        telegraph.addMessage(\"Entering Level \" + (index + 1) + \".\");\n        // You can reset or setup level-specific states here as needed\n\n        return true;\n    };\n\n    // Draw the current level's grid and info\n    this.run = function() {\n        background(40, 40, 80);\n\n        fill(255);\n        textAlign(CENTER, TOP);\n        textSize(20);\n        text(\"Level \" + (this.currentLevelIndex + 1), width / 2, 20);\n        textSize(12);\n        text(\"Cost: \" + this.currentLevel.cost + \" rupees\", width / 2, 45);\n\n        this.currentLevel.draw();\n    };\n};\nlevelControl.prototype.enterLevel = function(index) {\n    var level = this.levels[index];\n    if (!level.unlocked) {\n        return false;\n    }\n    if (player.rupees[0] < level.cost) {\n        return false;\n    }\n    player.rupees[0] -= level.cost;\n    this.currentLevel = index;\n    level.geti();          // Prepare level layout & data\n    level.resetSpaces();   // Reset active spaces on grid\n    return true;\n};\n\nvar levelController = new levelControl();\n\n\n\n// ===== Grass Function Object =====\nvar Grass = function(col, row) {\n    this.col = col;\n    this.row = row;\n    this.growth = floor(random(1000, 3000));\n    this.growthMax = 3000;\n};\nGrass.prototype.update = function() {\n    if (this.growth < this.growthMax) {\n        this.growth++;\n    }\n};\nGrass.prototype.draw = function() {\n    rectMode(CENTER);\n    var centerX = xGrass + this.col * (plotSize + spacing) + plotSize / 2;\n    var centerY = yStart + this.row * (plotSize + spacing) + plotSize / 2;\n    var pct = constrain(this.growth / this.growthMax, 0, 1);\n    \n    \n    fill(100, 70, 20);\n    stroke(80);\n    rect(centerX, centerY, plotSize, plotSize, 5);\n    \n    \n    fill(34, 139, 34);\n    if (pct === 1) {fill(0, 255, 55);}\n    noStroke();\n    rect(centerX, centerY + plotSize * (0.5 - pct / 2), plotSize, plotSize * pct, 5);\n};\nGrass.prototype.isHarvestable = function() {\n    return this.growth >= this.growthMax;\n};\nGrass.prototype.cut = function() {\n    this.growth = 0;\n    player.rupees[0] = min(player.rupees[0] + 1, player.rupees[1]);\n};\n\n\n\n// ===== FarmPlot Function Object =====\nvar farmLandData = [\n    { unlock: 5, plant: 1, harvest: 5 },\n    { unlock: 20, plant: 5, harvest: 20 },\n    { unlock: 50, plant: 10, harvest: 50 },\n    { unlock: 100, plant: 20, harvest: 100 },\n    { unlock: 200, plant: 40, harvest: 200 }\n];\nvar FarmPlot = function(type, col, row) {\n    this.type = type;\n    this.col = col;\n    this.row = row;\n    this.unlocked = false;\n    this.state = \"empty\";\n    this.growth = 0;\n    this.growthMax = 2000;\n};\nFarmPlot.prototype.isHarvestable = function() {\n    return this.growth >= this.growthMax;\n};\nFarmPlot.prototype.cut = function(reward) {\n    player.rupees[0] = min(player.rupees[0] + reward, player.rupees[1]);\n        this.state = \"empty\";\n        this.growth = 0;\n};\n\nFarmPlot.prototype.update = function() {\n    if (this.state === \"planted\") {\n        this.growth++;\n        if (this.growth >= this.growthMax) {\n            this.state = \"ready\";\n        }\n    }\n};\nFarmPlot.prototype.click = function() {\n    if (!this.unlocked) {\n        return;\n    }\n    \n    if (this.state === \"ready\") {\n        var reward = farmLandData[this.type].harvest;\n        this.cut(reward);\n    } else if (this.state === \"empty\") {\n        var cost = farmLandData[this.type].plant;\n        if (player.rupees[0] >= cost) {\n            player.rupees[0] -= cost;\n            this.state = \"planted\";\n            this.growth = 0;\n        }\n    }\n};\nFarmPlot.prototype.draw = function() {\n    rectMode(CENTER);\n    var centerX = xLand + this.col * (plotSize + spacing) + plotSize / 2;\n    var centerY = yStart + this.row * (plotSize + spacing) + plotSize / 2;\n\n    if (!this.unlocked) {\n        fill(60);\n    } else if (this.state === \"empty\") {\n        fill(170, 120, 90);\n    } else if (this.state === \"planted\") {\n        fill(150, 200, 100);\n    } else if (this.state === \"ready\") {\n        fill(0, 200, 50);\n    }\n\n    stroke(80);\n    rect(centerX, centerY, plotSize, plotSize, 5);\n\n    if (!this.unlocked) {\n        fill(255);\n        textSize(10);\n        textAlign(CENTER, CENTER);\n        text(\"💰\" + farmLandData[this.type].unlock, centerX, centerY);\n    }\n};\n\n\nfor (var i = 0; i < 5; i++) {\n    for (var j = 0; j < 5; j++) {\n        grassPlots.push(new Grass(i, j));\n        landPlots.push(new FarmPlot(i, i, j));\n    }\n}\n\n\n\n\n\n// ===== Run Farm Logic =====\nvar runFarm = function() {\n    for (var i = 0; i < grassPlots.length; i++) {\n        grassPlots[i].update();\n    }\n    for (var i = 0; i < landPlots.length; i++) {\n        landPlots[i].update();\n    }\n};\n\n// ====== Button Drawer ======\nvar drawButtons = function() {\n    for (var i = 0; i < buttons.length; i++) {\n        var btn = buttons[i];\n        if (btn.scene === currentScene) {\n            fill(btn.fill || color(200));\n            stroke(btn.stroke || color(0));\n            rectMode(CENTER);\n            rect(btn.x, btn.y, btn.w, btn.h, 10);\n\n            fill(btn.textColor || color(0));\n            textAlign(CENTER, CENTER);\n            textSize(btn.textSize || 16);\n            text(btn.label, btn.x, btn.y);\n        }\n    }\n};\n\n\n\n// ====== SCENES ======\n\nvar drawSceneTitle = function() {\n    background(0, 100, 0);\n    var centerX = width / 2;\n    var centerY = height / 2;\n\n    fill(34, 139, 34);\n    stroke(212, 175, 55);\n    strokeWeight(4);\n    rectMode(CENTER);\n    rect(centerX, centerY, 300, 120, 15);\n\n    fill(212, 175, 55);\n    noStroke();\n    textAlign(CENTER, CENTER);\n    textSize(36);\n    text(\"Link's\\nCardventure\", centerX, centerY);\n\n    fill(212, 175, 55);\n    superT(centerX, centerY + 100, 60, 60, 0);\n\n    textSize(20);\n    text(\"Start\", centerX, centerY + 135);\n};\n\n// Store one onClick handler for all level buttons\nvar handleLevelClick = function(index) {\n    if (levelController.enterLevel(index)) {\n        println(\"Entered level \" + index);\n        currentScene = \"gameCard\";\n    } else {\n        println(\"Cannot enter level \" + index + \": Not enough rupees or locked.\");\n        // Optionally: telegraph.addMessage(\"Not enough rupees to enter this level.\");\n    }\n};\n\nvar drawSceneLevelSelect = function() {\n    background(20, 60, 20);\n\n    \n    drawPlayerInfoBar();\n\n    \n    \n    \n    \n    \n    // === Farm Button ===\n    var farmX = width / 2;\n    var farmY = 120;\n    fill(34, 139, 34);\n    stroke(212, 175, 55);\n    rect(farmX, farmY, 140, 40, 10);\n    fill(255);\n    noStroke();\n    textAlign(CENTER, CENTER);\n    textSize(18);\n    text(\"Go to Farm\", farmX, farmY);\n\n    // Add farm button once\n    var farmButtonExists = false;\n    for (var i = 0; i < buttons.length; i++) {\n        if (buttons[i].scene === \"level select\" && buttons[i].label === \"Go to Farm\") {\n            farmButtonExists = true;\n        }\n    }\n    if (!farmButtonExists) {\n        buttons.push({\n            scene: \"level select\",\n            x: farmX,\n            y: farmY,\n            w: 140,\n            h: 40,\n            label: \"Go to Farm\",\n            textSize: 18,\n            textColor: color(255),\n            fill: color(34, 139, 34),\n            stroke: color(212, 175, 55),\n            onClick: function() {\n                currentScene = \"farm\";\n            }\n        });\n    }\n\n    // === Level List ===\n    var listX = 40;\n    var listY = 180;\n    var buttonHeight = 40;\n    var gap = 10;\n    var buttonWidth = 220;\n\n    for (var i = 0; i < levelController.levels.length; i++) {\n        var level = levelController.levels[i];\n        var y = listY + i * (buttonHeight + gap);\n        var label = level.unlocked ? (\"Level \" + (i + 1) + \" - 💰\" + level.cost) : \"???\";\n\n        // Draw button background\n        if (level.unlocked) {\n            fill(70, 100, 70);\n            stroke(255);\n        } else {\n            fill(50);\n            stroke(100);\n        }\n        rectMode(CENTER);\n        rect(width / 2, y, buttonWidth, buttonHeight, 8);\n\n        // Draw text\n        fill(255);\n        noStroke();\n        textAlign(CENTER, CENTER);\n        textSize(16);\n        text(label, width / 2, y);\n\n        // Only add level button if unlocked and not already added\n        if (level.unlocked) {\n            var found = false;\n            for (var j = 0; j < buttons.length; j++) {\n                if (buttons[j].scene === \"level select\" && buttons[j].label === \"Level \" + (i + 1)) {\n                    found = true;\n                    break;\n                }\n            }\n            if (!found) {\n                buttons.push({\n                    scene: \"level select\",\n                    x: width / 2,\n                    y: y,\n                    w: buttonWidth,\n                    h: buttonHeight,\n                    label: \"Level \" + (i + 1),\n                    textSize: 16,\n                    textColor: color(255),\n                    fill: color(70, 100, 70),\n                    stroke: color(255),\n                    levelIndex: i // pass index for shared handler\n                });\n            }\n        }\n    }\n};\n\nvar drawSceneFarm = function() {\n    background(60, 40, 20);\n    drawPlayerInfoBar();\n\n    for (var i = 0; i < grassPlots.length; i++) {\n        grassPlots[i].draw();\n    }\n    for (var i = 0; i < landPlots.length; i++) {\n        landPlots[i].draw();\n    }\n\n    fill(40, 40, 90);\n    rectMode(CENTER);\n    rect(width / 2, height - 60, width - 40, 80, 10);\n    fill(255);\n    textAlign(LEFT, TOP);\n    textSize(14);\n    text(\"Upgrades (locked):\", 60, height - 90);\n    text(\"Wallet Upgrade [max rupees → 200, 500, 999]\", 80, height - 70);\n};\n\nvar drawSceneGameCard = function() {\n    background(20, 20, 60);\n\n    // Call level controller to render the current level's card grid\n    levelController.run();\n\n    fill(255);\n    textAlign(CENTER, BOTTOM);\n    textSize(16);\n    text(\"Game Card Scene\", width / 2, height - 10);\n    telegraph.run();\n};\n\nvar drawSceneResultsScratch = function() {\n    background(60, 30, 30);\n\n    fill(255);\n    textAlign(CENTER, CENTER);\n    textSize(24);\n    text(\"Results: Scratch Cards\", width / 2, height / 2);\n};\n\nvar drawSceneResultsCard = function() {\n    background(30, 60, 30);\n\n    fill(255);\n    textAlign(CENTER, CENTER);\n    textSize(24);\n    text(\"Results: Battle Cards\", width / 2, height / 2);\n};\n\nvar drawSceneWin = function() {\n    background(255, 215, 0);\n\n    fill(0);\n    textAlign(CENTER, CENTER);\n    textSize(32);\n    text(\"YOU WIN!\", width / 2, height / 2);\n};\n\n\n\n\n\n// ===== Start Button =====\nbuttons.push({\n    scene: \"title\",\n    x: width / 2,\n    y: height / 2 + 100,\n    w: 60,\n    h: 60,\n    label: \"Start\",\n    textSize: 18,\n    fill: color(0, 0),\n    stroke: color(0, 0),\n    textColor: color(212, 175, 55),\n    onClick: function() {\n        currentScene = \"level select\";\n    }\n});\n// === FARM BUTTONS SETUP (RUN ONCE) ===\nvar setupFarmButtons = function() {\n    var farmButtons = [\n        \n        \n        {\n            label: \"Harvest Farm\",\n            x: 524,\n            y: 113,\n            onClick: function() {\n                for (var i = 0; i < grassPlots.length; i++) {\n                    var t = landPlots[i];\n                    if (t.isHarvestable()) {\n                        t.cut();\n                    }\n                }\n            },\n            fill: color(156, 125, 59)\n        },\n        \n        \n        \n        {\n            label: \"Harvest Grass\",\n            x: 236,\n            y: 113,\n            onClick: function() {\n                for (var i = 0; i < grassPlots.length; i++) {\n                    var t = grassPlots[i];\n                    if (t.isHarvestable()) {\n                        t.cut();\n                    }\n                }\n            },\n            fill: color(60, 158, 78)\n        },\n        \n        {\n            label: \"Level Select\",\n            x: 91,\n            y: 113,\n            onClick: function() {\n                currentScene = \"level select\";\n            },\n            fill: color(60, 100, 160)\n        },\n        {\n            label: \"Heal (5 rupees)\",\n            x: 380,\n            y: 113,\n            onClick: function() {\n                if (player.rupees[0] >= 5 && player.hearts[0] < player.hearts[1]) {\n                    player.rupees[0] -= 5;\n                    player.hearts[0] = min(player.hearts[0] + 4, player.hearts[1]);\n                }\n            },\n            fill: color(160, 60, 60)\n        }\n    ];\n\n    for (var i = 0; i < farmButtons.length; i++) {\n        var b = farmButtons[i];\n        buttons.push({\n            scene: \"farm\",\n            x: b.x,\n            y: b.y,\n            w: 140,\n            h: 40,\n            label: b.label,\n            textSize: 16,\n            textColor: color(255),\n            fill: b.fill,\n            stroke: color(255),\n            onClick: b.onClick\n        });\n    }\n};\nsetupFarmButtons();\n\n\n\n\n\n\n// ===== Main Draw Loop =====\ndraw = function() {\n    background(255); // Clear the canvas first\n    if (currentScene === \"title\") {\n        drawSceneTitle();\n    } else if (currentScene === \"level select\") {\n        drawSceneLevelSelect();\n    } else if (currentScene === \"farm\") {\n        drawSceneFarm();\n    } else if (currentScene === \"gameCard\") {\n        drawSceneGameCard();\n    } else if (currentScene === \"resultsScratch\") {\n        drawSceneResultsScratch();\n    } else if (currentScene === \"resultsCard\") {\n        drawSceneResultsCard();\n    } else if (currentScene === \"win\") {\n        drawSceneWin();\n    }\n\n    runFarm();       // keep grass/plots simulating\n    drawButtons();   // draw scene-specific buttons\n};\n\n\n\n\n// ===== Mouse Clicks =====\nvar mouseClicked = function() {\n    for (var i = 0; i < buttons.length; i++) {\n        var btn = buttons[i];\n        if (btn.scene === currentScene &&\n            mouseX > btn.x - btn.w / 2 &&\n            mouseX < btn.x + btn.w / 2 &&\n            mouseY > btn.y - btn.h / 2 &&\n            mouseY < btn.y + btn.h / 2) {\n            if (typeof btn.onClick === \"function\") {\n                btn.onClick();\n            }\n            else if (btn.levelIndex !== undefined) {\n                handleLevelClick(btn.levelIndex);\n            }\n        }\n    }\n    if (currentScene === \"farm\") {\n        for (var i = 0; i < grassPlots.length; i++) {\n            var g = grassPlots[i];\n            var centerX = xGrass + g.col * (plotSize + spacing) + plotSize / 2;\n            var centerY = yStart + g.row * (plotSize + spacing) + plotSize / 2;\n            if (mouseX > centerX - plotSize / 2 && mouseX < centerX + plotSize / 2 &&\n                mouseY > centerY - plotSize / 2 && mouseY < centerY + plotSize / 2 &&\n                g.isHarvestable()) {\n                g.cut();\n            }\n        }\n\n        for (var i = 0; i < landPlots.length; i++) {\n            var plot = landPlots[i];\n            var centerX = xLand + plot.col * (plotSize + spacing) + plotSize / 2;\n            var centerY = yStart + plot.row * (plotSize + spacing) + plotSize / 2;\n            if (mouseX > centerX - plotSize / 2 && mouseX < centerX + plotSize / 2 &&\n                mouseY > centerY - plotSize / 2 && mouseY < centerY + plotSize / 2) {\n                if (!plot.unlocked) {\n                    var cost = farmLandData[plot.type].unlock;\n                    if (player.rupees[0] >= cost) {\n                        player.rupees[0] -= cost;\n                        plot.unlocked = true;\n                    }\n                } else {\n                    plot.click();\n                }\n            }\n        }\n    }\n};\n\n\n\nvar drawingOverwrite = [false];\n\nif (drawingOverwrite[0]) {\n    draw = function() {\n    background(49, 36, 199);\n    pushMatrix();\n    translate(300, 300);\n    scale(4);\n    drawArmor(0, 0);\n    popMatrix();\n    };\n}\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+    "configVersion": 0,
+    "created": "2025-08-21T17:05:16.833665Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        180,
+        187
+      ],
+      [
+        201,
+        207
+      ],
+      [
+        208,
+        213
+      ],
+      [
+        214,
+        228
+      ],
+      [
+        234,
+        244
+      ],
+      [
+        245,
+        251
+      ],
+      [
+        252,
+        258
+      ],
+      [
+        261,
+        285
+      ],
+      [
+        288,
+        342
+      ],
+      [
+        344,
+        358
+      ],
+      [
+        359,
+        372
+      ],
+      [
+        373,
+        408
+      ],
+      [
+        410,
+        447
+      ],
+      [
+        449,
+        470
+      ],
+      [
+        471,
+        514
+      ],
+      [
+        515,
+        598
+      ],
+      [
+        601,
+        622
+      ],
+      [
+        626,
+        646
+      ],
+      [
+        649,
+        665
+      ],
+      [
+        669,
+        673
+      ],
+      [
+        675,
+        738
+      ],
+      [
+        739,
+        755
+      ],
+      [
+        756,
+        777
+      ],
+      [
+        778,
+        799
+      ],
+      [
+        800,
+        814
+      ],
+      [
+        815,
+        840
+      ],
+      [
+        841,
+        859
+      ],
+      [
+        860,
+        880
+      ],
+      [
+        881,
+        897
+      ],
+      [
+        898,
+        917
+      ],
+      [
+        918,
+        937
+      ],
+      [
+        938,
+        957
+      ],
+      [
+        958,
+        980
+      ],
+      [
+        982,
+        1003
+      ],
+      [
+        1004,
+        1034
+      ],
+      [
+        1035,
+        1047
+      ],
+      [
+        1048,
+        1061
+      ],
+      [
+        1062,
+        1118
+      ],
+      [
+        1121,
+        1137
+      ],
+      [
+        1139,
+        1150
+      ],
+      [
+        1151,
+        1164
+      ],
+      [
+        1165,
+        1180
+      ],
+      [
+        1181,
+        1201
+      ],
+      [
+        1205,
+        1225
+      ],
+      [
+        1230,
+        1294
+      ],
+      [
+        1298,
+        1300
+      ],
+      [
+        1302,
+        1307
+      ],
+      [
+        1313,
+        1445
+      ],
+      [
+        1447,
+        1771
+      ],
+      [
+        1773,
+        1828
+      ],
+      [
+        1829,
+        1842
+      ],
+      [
+        1849,
+        1854
+      ],
+      [
+        1855,
+        1859
+      ],
+      [
+        1860,
+        1876
+      ],
+      [
+        1877,
+        1879
+      ],
+      [
+        1880,
+        1883
+      ],
+      [
+        1888,
+        1894
+      ],
+      [
+        1895,
+        1903
+      ],
+      [
+        1904,
+        1906
+      ],
+      [
+        1907,
+        1911
+      ],
+      [
+        1913,
+        1920
+      ],
+      [
+        1921,
+        1937
+      ],
+      [
+        1938,
+        1962
+      ],
+      [
+        1965,
+        1970
+      ],
+      [
+        1977,
+        1984
+      ],
+      [
+        1987,
+        2002
+      ],
+      [
+        2008,
+        2030
+      ],
+      [
+        2033,
+        2041
+      ],
+      [
+        2043,
+        2147
+      ],
+      [
+        2149,
+        2168
+      ],
+      [
+        2170,
+        2181
+      ],
+      [
+        2183,
+        2190
+      ],
+      [
+        2192,
+        2199
+      ],
+      [
+        2201,
+        2208
+      ],
+      [
+        2215,
+        2229
+      ],
+      [
+        2231,
+        2306
+      ],
+      [
+        2342,
+        2356
+      ],
+      [
+        2357,
+        2386
+      ],
+      [
+        2393,
+        2402
+      ]
+    ],
+    "id": "4660725745303552"
+  },
+  "slug": "cards-idea-02",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 3,
+  "title": "Cards idea 0.2",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Cards idea 0.2",
+  "upVoted": false,
+  "url": "/computer-programming/cards-idea-02/4564532283424768",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

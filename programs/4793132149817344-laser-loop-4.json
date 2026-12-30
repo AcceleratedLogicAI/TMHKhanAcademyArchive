@@ -1,0 +1,349 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-24T14:51:26.050385Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_392376572178111917340371",
+    "kaid": "kaid_392376572178111917340371",
+    "nickname": "Logix Indie",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/logixindie/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4793132149817344",
+  "imagePath": "/computer-programming/laser-loop-4/4793132149817344/5991094393683968.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvZwOrBCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var STATS = [\n    // short\n    {\n        bestTime: null,\n        completeCount: 0,\n    },\n    // medium\n    {\n        bestTime: null,\n        completeCount: 0,\n    },\n    // long\n    {\n        bestTime: null,\n        completeCount: 0,\n    },\n];\nvar COLORS = {\n    BG: [54, 0, 37],\n    GRID: [250, 118, 186],\n    LASER: [20, 237, 96],\n    REFLECTOR: [205, 55, 133],\n    YELLOW: [255, 255, 0],\n};\nvar SPHERE_SCALE = 280;\nvar DRAG_SPEED = 0.4;\nvar REPEL = 25;\nvar ELASTICITY = 0.15;\nvar CHECK_COLOR_SPEED = 0.06;\nvar CLICK_EFFECT_SPEED = 0.06;\nvar PARTICLE_SPEED = 1.2;\nvar LASER_SPEED = 0.2;\nvar MAX_STEPS = 5;\nvar NEXT_REFLECTOR_RANGE = 8; // max range\nvar SKIP_CHANCE_FACTOR = 0.15;\nvar UNIQUE_PERCENTAGES = [0.62, 0.79];\nvar SPHERE_TRANSITION_SPEED = 0.05;\nvar BUTTON_TRANSITION_SPEED = 0.3;\n\nvar generator;\nfunction initiateStarterLaserPath(){}\nfunction resetChecksIsHit(){}\nfunction getLaserPathIndexOf(){}\nfunction makeNewLaserPath(){}\nfunction nextModalPage(){}\nfunction renderUI(){}\nfunction renderWinAnimation(){}\nfunction getAdjacentSF(){}\nfunction openModal(){}\n\n\nvar scene = \"TITLE\";\nvar sphereInfo = {\n    rVel: [0, 0],\n    pos: [-1000, 1000],\n    scale: 1,\n    light: 0,\n};\nvar generateCountdown = 0;\nvar sounds = {};\nfunction _playSound(sound, rate){\n  sound.audio.currentTime = 0;\n  sound.audio.playbackRate = 1 + rate;\n  playSound(sound);\n}\n\n\n// GAMEPLAY DATA\n// smallFace {vertices[3], adjacents[3], isVisible}\nvar mainFaces = [];\nvar allSmallFaces = [];\nvar uniqueEdges = []; // {v0, v1, smallFaces[2]}\nvar uniqueVertices = [];\nvar reflectors = []; // smallFace[]\nvar walls = []; // smallFace[]\n// ap = animation progress (set 0 on laser hit)\nvar checks = []; // {sf, isHit, ap}[]\nvar maxReflectorsAllowed = 0;\nvar laserParticles = []; // {rPos, vPos, s}[]\nvar laserPaths = [];\nvar laserSourceSF = null;\nvar isLooped = false;\nvar laserAP = 0;\nvar solutionReflectors = [];\nvar hasCompleted = false;\nvar winAP = 0;\nvar startTime;\nvar timeElapsed;\nvar isBestTime = false;\nvar difficultyLevel = 0;\nvar hasSkipped = false;\nvar traveler = {\n    ap: 0,\n    laserPathIndex: 0,\n};\nvar yUI = 0;\nvar reflectorsCountAP = 0;\n// INPUTS\nvar hoveredSF = null;\nvar touchCountdown = 0;\nvar isDragging = false;\nvar touchPos = [0, 0];\nvar clickEffect = {\n    sf: null,\n    ap: 1,\n};\nvar targetingEffect = {\n    sf: null,\n    renderVertices: [\n        [0, 0],\n        [0, 0],\n        [0, 0],\n    ],\n};\n\nfunction startGame(d) {\n    difficultyLevel = d;\n    generator.generate();\n    generateCountdown = 100;\n}\nvar GameButton = function (x, y, w, h, ts, t, clicked) {\n    this.x = x;\n    this.y = y;\n    this.w = w;\n    this.h = h;\n    this.ts = ts;\n    this.t = t;\n    this.clicked = function () {\n        _playSound(sounds.click, 4);\n        clicked();\n    };\n    this.isHovered = false;\n    this.ap = 0; // hovered is towards 1\n};\nGameButton.prototype.render = function () {\n    // check hover\n    if (mouseX > this.x - this.w / 2 &&\n        mouseX < this.x + this.w / 2 &&\n        mouseY > this.y - this.h / 2 &&\n        mouseY < this.y + this.h / 2) {\n        this.isHovered = true;\n        cursor(HAND);\n    }\n    else {\n        this.isHovered = false;\n    }\n    // update .ap\n    if (this.isHovered)\n        {this.ap += (1 - this.ap) * BUTTON_TRANSITION_SPEED;}\n    else\n        {this.ap += (0 - this.ap) * BUTTON_TRANSITION_SPEED;}\n    this.ap = constrain(this.ap, 0, 1);\n    // render\n    noStroke();\n    fill.apply(void 0, COLORS.GRID);\n    rect(this.x, this.y, this.w, this.h);\n    fill.apply(void 0, COLORS.LASER);\n    rect(this.x, this.y, this.w * this.ap, this.h);\n    textSize(this.ts);\n    fill.apply(void 0, COLORS.BG);\n    text(this.t, this.x, this.y);\n};\n\n\nvar easyBtn = new GameButton(120, 150, 200, 60, 38, \"Short\", function () {\n    startGame(0);\n});\nvar mediumBtn = new GameButton(120, 250, 200, 60, 38, \"Medium\", function () {\n    startGame(1);\n});\nvar hardBtn = new GameButton(120, 350, 200, 60, 38, \"Long\", function () {\n    startGame(2);\n});\n\n\nvar skipBtn = new GameButton(60, 560, 100, 40, 28, \"Skip\", function () {\n    if (!hasCompleted)\n        {openModal(\"SKIP\");}\n    else {\n        scene = \"SELECT\";\n        easyBtn.ap = 0;\n        mediumBtn.ap = 0;\n        hardBtn.ap = 0;\n    }\n});\nvar helpBtn = new GameButton(540, 560, 100, 40, 28, \"Help\", function () {\n    openModal(\"HELP\");\n});\nvar resetBtn = new GameButton(60, 40, 100, 40, 28, \"Reset\", function () {\n    reflectorsCountAP = 1;\n    reflectors.length = 0;\n    laserPaths.length = 1;\n    resetChecksIsHit();\n});\n\nvar __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {\n    var ar;\n    if (pack || arguments.length === 2) {\n        for (var i = 0, l = from.length, ar; i < l; i++) {\n            if (ar || !(i in from)) {\n                if (!ar) {ar = Array.prototype.slice.call(from, 0, i);}\n                ar[i] = from[i];\n            }\n        }\n    }\n    return to.concat(ar || Array.prototype.slice.call(from));\n};\n\n\n// HELPERS\nfunction sign(p1, p2, p3) {\n    return (p1[0] - p3[0]) * (p2[1] - p3[1]) - (p2[0] - p3[0]) * (p1[1] - p3[1]);\n}\nfunction pointInTriangle(pt, v1, v2, v3) {\n    var d1 = sign(pt, v1, v2);\n    var d2 = sign(pt, v2, v3);\n    var d3 = sign(pt, v3, v1);\n    var has_neg = d1 < 0 || d2 < 0 || d3 < 0;\n    var has_pos = d1 > 0 || d2 > 0 || d3 > 0;\n    return !(has_neg && has_pos);\n}\nfunction getTriangleCenter(vertices) {\n    return [\n        (vertices[0][0] + vertices[1][0] + vertices[2][0]) / 3,\n        (vertices[0][1] + vertices[1][1] + vertices[2][1]) / 3,\n    ];\n}\nfunction randomInt(end) {\n    return Math.floor(Math.random() * end);\n}\nfunction getRandomItem(arr) {\n    return arr[randomInt(arr.length)];\n}\nfunction popRandomItem(arr) {\n    return arr.splice(randomInt(arr.length), 1)[0];\n}\nfunction nti(newIndex) {\n    // only fixes one cycle\n    if (newIndex >= 3)\n        {return newIndex - 3;}\n    if (newIndex <= -1)\n        {return newIndex + 3;}\n    return newIndex;\n}\nfunction easeOutQuint(x) {\n    return 1 - Math.pow(1 - x, 5);\n}\n\n\nfunction crossProduct(v1, v2) {\n    return [\n        v1[1] * v2[2] - v1[2] * v2[1],\n        v1[2] * v2[0] - v1[0] * v2[2],\n        v1[0] * v2[1] - v1[1] * v2[0],\n    ];\n}\nfunction dotProduct(v1, v2) {\n    return v1[0] * v2[0] + v1[1] * v2[1] + v1[2] * v2[2];\n}\nfunction subtract(v1, v2) {\n    return [v1[0] - v2[0], v1[1] - v2[1], v1[2] - v2[2]];\n}\n// function to determine if the triangle is facing the canvas\nfunction isFacingCanvas(vertices) {\n    var v0 = vertices[0], v1 = vertices[1], v2 = vertices[2];\n    var edge1 = subtract(v1, v0);\n    var edge2 = subtract(v2, v0);\n    return dotProduct(crossProduct(edge1, edge2), [0, 0, 1]) > 0;\n}\nfunction applyRotation(angleY, angleX) {\n    var sinY = sin(angleY);\n    var cosY = cos(angleY);\n    var sinX = sin(angleX);\n    var cosX = cos(angleX);\n    // apply rotation to all unique vertices\n    for (var i = 0; i < uniqueVertices.length; i++) {\n        var uv = uniqueVertices[i];\n        var c = uv.slice(0); // copy\n        var z = c[2] * cosY - c[0] * sinY;\n        uv[0] = c[0] * cosY + c[2] * sinY;\n        uv[1] = c[1] * cosX - z * sinX;\n        uv[2] = z * cosX + c[1] * sinX;\n    }\n    // set .isVisible\n    for (var sfi = 0; sfi < allSmallFaces.length; sfi++) {\n        allSmallFaces[sfi].isVisible = isFacingCanvas(allSmallFaces[sfi].vertices);\n    }\n}\nfunction checksIncludes(sf) {\n    return checks.some(function (check) { return check.sf === sf; });\n}\nfunction triangleClicked(sf) {\n    if (walls.includes(sf))\n        {return;} // clicked wall?\n    if (checksIncludes(sf))\n        {return;} // clicked check?\n    // set up click effect\n    clickEffect.sf = sf;\n    clickEffect.ap = 0;\n    // clicked source?\n    if (laserSourceSF === sf) {\n        _playSound(sounds.splat, 5);\n        var firstPath = laserPaths[0];\n        // going clockwise? go counterclockwise (same adjacent, different dir)\n        if (nti(firstPath.e1i + 1) === firstPath.e2i) {\n            firstPath.e2i = nti(firstPath.e2i + 1);\n        }\n        // go to next adjacent\n        else {\n            firstPath.e1i = nti(firstPath.e1i + 1);\n            firstPath.e2i = nti(firstPath.e1i + 1);\n        }\n        laserPaths.length = 1; // reset laser\n        resetChecksIsHit();\n        return;\n    }\n    reflectorsCountAP = 1;\n    _playSound(sounds.splat, 3.5);\n    // clicked reflector? remove reflector\n    var reflectorIndex = reflectors.indexOf(sf);\n    if (reflectorIndex !== -1) {\n        reflectors.splice(reflectorIndex, 1); // remove reflector\n        // for each adjacent sf of this sf\n        for (var i = 0; i < sf.adjacents.length; i++) {\n            var asf = sf.adjacents[i];\n            // check all laser paths on this asf\n            for (var li = 0; li < laserPaths.length; li++) {\n                // skip if not on this asf\n                if (laserPaths[li].sf !== asf)\n                    {continue;}\n                // was this laser going towards the removed reflector?\n                if (laserPaths[li].e2i === asf.adjacents.indexOf(sf)) {\n                    laserPaths.length = li + 1;\n                    resetChecksIsHit();\n                }\n            }\n        }\n        return;\n    }\n    // clicked empty? place reflector if still have more\n    if (maxReflectorsAllowed > reflectors.length) {\n        reflectors.push(sf);\n        var laserPathIndex = getLaserPathIndexOf(sf);\n        if (laserPathIndex !== -1) {\n            laserPaths.length = laserPathIndex; // cut laser paths\n            resetChecksIsHit();\n        }\n    }\n}\nfunction updateTargetSF() {\n    // target changed?\n    if (targetingEffect.sf !== hoveredSF)\n        {targetingEffect.sf = hoveredSF;}\n    var targetVertices = [];\n    // follow cursor:\n    // if mouse is down\n    // OR if no targeted SF\n    // OR if hovered on a wall\n    // OR if hovered on a check\n    if (mouseIsPressed ||\n        targetingEffect.sf === null ||\n        walls.includes(targetingEffect.sf) ||\n        checksIncludes(targetingEffect.sf)) {\n        var pos = [mouseX - width / 2, mouseY - height / 2];\n        targetVertices = [pos, pos, pos];\n    }\n    // follow targeted SF vertices\n    else {\n        cursor(HAND);\n        var sfv = targetingEffect.sf.vertices;\n        for (var i = 0; i < sfv.length; i++) {\n            var newPos = [sfv[i][0], sfv[i][1]];\n            targetVertices[i] = newPos;\n            // Repel from mouse position\n            var dx = mouseX - width / 2 - newPos[0];\n            var dy = mouseY - height / 2 - newPos[1];\n            var distance = Math.sqrt(dx * dx + dy * dy);\n            newPos[0] += (dx / distance) * REPEL;\n            newPos[1] += (dy / distance) * REPEL;\n        }\n    }\n    // update renderVertices\n    for (var i = 0; i < targetingEffect.renderVertices.length; i++) {\n        var rv = targetingEffect.renderVertices[i];\n        var tv = targetVertices[i];\n        rv[0] += (tv[0] - rv[0]) * ELASTICITY * (0.6 + 0.15 * (i + 1));\n        rv[1] += (tv[1] - rv[1]) * ELASTICITY * (0.6 + 0.15 * (i + 1));\n    }\n}\nfunction checkWin() {\n    if (!hasCompleted && generator.isDoneGenerating) {\n        hasCompleted = true;\n        for (var i = 0; i < checks.length; i++) {\n            if (!checks[i].isHit) {\n                hasCompleted = false;\n                break;\n            }\n        }\n        // win!\n        if (hasCompleted) {\n            skipBtn.t = \"Exit\";\n            // set best time\n            var prevBestTime = STATS[difficultyLevel].bestTime;\n            isBestTime = prevBestTime === null || prevBestTime > timeElapsed;\n            if (isBestTime) {\n                STATS[difficultyLevel].bestTime = timeElapsed;\n            }\n            STATS[difficultyLevel].completeCount++; // complete count up\n        }\n    }\n}\ngenerator = {\n    DIFFICULTY_OPTIONS: [\n        // easy\n        {\n            REFLECTORS_AMOUNT: 4,\n            WALL_GROUPS_AMOUNT: 3,\n            LASER_LENGTH: [20, 30],\n        },\n        // medium\n        {\n            REFLECTORS_AMOUNT: 5,\n            WALL_GROUPS_AMOUNT: 4,\n            LASER_LENGTH: [35, 45],\n        },\n        // hard\n        {\n            REFLECTORS_AMOUNT: 6,\n            WALL_GROUPS_AMOUNT: 5,\n            LASER_LENGTH: [50, 60],\n        },\n    ],\n    diffOps: null,\n    resetGame: function () {\n        this.isDoneGenerating = false;\n        clickEffect.sf = null;\n        isLooped = false;\n        laserPaths.length = 0;\n        walls.length = 0;\n        checks.length = 0;\n    },\n    generate: function () {\n        \n        scene = \"GENERATING\";\n        this.diffOps = this.DIFFICULTY_OPTIONS[difficultyLevel];\n        this.resetGame();\n        this.generateWalls();\n        this.spawnLaserSource();\n        this.startGenerateLaser();\n        \n    },\n    // returns a list of given SFs plus other SFs close to them\n    getCloseBySFs: function (givenSFs) {\n        var returnSFs = givenSFs.slice(0);\n        for (var gsfi = 0; gsfi < givenSFs.length; gsfi++) {\n            // 1st adjacents\n            for (var ai1 = 0; ai1 < givenSFs[gsfi].adjacents.length; ai1++) {\n                var a1 = givenSFs[gsfi].adjacents[ai1];\n                if (!returnSFs.includes(a1))\n                    {returnSFs.push(a1);} // add 1st adjacent\n                // 2nd adjacents\n                for (var ai2 = 0; ai2 < a1.adjacents.length; ai2++) {\n                    var a2 = a1.adjacents[ai2];\n                    if (!returnSFs.includes(a2))\n                        {returnSFs.push(a2);} // add 2nd adjacent\n                    \n                    // 3rd adjacents\n                    for (var ai3 = 0; ai3 < a2.adjacents.length; ai3++) {\n                        var a3 = a2.adjacents[ai3];\n                        if (!returnSFs.includes(a3))\n                            {returnSFs.push(a3);} // add 3rd adjacent\n                    }\n                }\n            }\n        }\n        return returnSFs;\n    },\n    generateWalls: function () {\n        var availableSFs = allSmallFaces.slice(0);\n        wallGroupsLoop: for (var wi = 0; wi < this.diffOps.WALL_GROUPS_AMOUNT; wi++) {\n            // pick random starting sf as first wall\n            var newWalls = [popRandomItem(availableSFs)];\n            // each group is 4 walls\n            while (newWalls.length < 4) {\n                // make a list of sfs adjacent to all added walls\n                var potentialNextWalls = [];\n                newWallsLoop: for (var nwi = 0; nwi < newWalls.length; nwi++) {\n                    newWallsAdjacentsLoop: for (var nwai = 0; nwai < newWalls[nwi].adjacents.length; nwai++) {\n                        var nwaSF = newWalls[nwi].adjacents[nwai];\n                        // skip if already in potentialNextWalls or newWalls\n                        if (potentialNextWalls.includes(nwaSF) || newWalls.includes(nwaSF))\n                            {continue;}\n                        if (availableSFs.indexOf(nwaSF) !== -1) {\n                            potentialNextWalls.push(nwaSF);\n                        }\n                    }\n                }\n                // if can't get enough walls then skip\n                if (potentialNextWalls.length === 0)\n                    {continue wallGroupsLoop;}\n                // pick one as a new wall\n                newWalls.push(popRandomItem(potentialNextWalls));\n            }\n            \n            walls.push.apply(walls, newWalls);\n            // remove new walls and close by sfs from availableSFs\n            \n            var sfsToRemove = this.getCloseBySFs(newWalls);\n            for (var ri = 0; ri < sfsToRemove.length; ri++) {\n                var removeIndex = availableSFs.indexOf(sfsToRemove[ri]);\n                \n                if (removeIndex !== -1) {\n                    availableSFs.splice(removeIndex, 1);\n                }\n            }\n        }\n    },\n    \n    spawnLaserSource: function () {\n        laserSourceSF = null;\n        spawnSourceLoop: while (laserSourceSF === null) {\n            var randomSF = getRandomItem(allSmallFaces);\n            // check if is a wall\n            if (walls.includes(randomSF))\n                {continue;}\n            // check if is next to a wall\n            for (var ai = 0; ai < randomSF.adjacents.length; ai++) {\n                var asf = randomSF.adjacents[ai];\n                if (walls.includes(asf))\n                    {continue spawnSourceLoop;}\n                for (var ai2 = 0; ai2 < asf.adjacents.length; ai2++) {\n                    if (walls.includes(asf.adjacents[ai2]))\n                        {continue spawnSourceLoop;}\n                }\n            }\n            laserSourceSF = randomSF;\n        }\n    },\n    /*\n      generatedHistory: {\n        pathsAhead\n        reachedReflector (also wall)\n        reachedSource\n        laserSegmentLength (set after placing, used to cut visitedSFs when undo)\n        nextOnePopped\n        doesPlacing\n      }[]\n      pathsAhead: {\n        sf\n        e1i\n        e2i\n        canPlaceHere (false if sf is already visited, become false on undo)\n      }[]\n    */\n    generatedHistory: [],\n    visitedSFs: [],\n    isGeneratingLaser: false,\n    laserInfo: { e1i: 0, e2i: 0 },\n    startGenerateLaser: function () {\n        \n        reflectors.length = 0;\n        this.isGeneratingLaser = true;\n        this.generatedHistory.length = 0;\n        this.visitedSFs.length = 0;\n        var e1i = randomInt(3);\n        var goingClockwise = Math.random() > 0.5;\n        var e2i = nti(goingClockwise ? e1i + 1 : e1i - 1);\n        this.addNewHistory({\n            sf: laserSourceSF,\n            e1i: e1i,\n            e2i: e2i,\n            canPlaceHere: false,\n            goingClockwise: goingClockwise,\n        });\n        this.laserInfo = { e1i: e1i, e2i: e2i };\n    },\n    // results in placing a reflector\n    stepGenerateLaser: function () {\n        var gHistory = this.generatedHistory[this.generatedHistory.length - 1];\n        var pathsAhead = gHistory.pathsAhead;\n        var placeablePathIndices = [];\n        // if still allow to place more reflectors\n        if (reflectors.length < this.diffOps.REFLECTORS_AMOUNT) {\n            // skip first 2 as they for sure can't be placed\n            for (var i = 2; i < pathsAhead.length; i++) {\n                if (pathsAhead[i].canPlaceHere) {\n                    // add multiple copies by how far\n                    for (var j = 0; j < i; j++) {\n                        placeablePathIndices.push(i);\n                    }\n                }\n            }\n        }\n        // can't place more? if skipping is not possible OR already too long\n        else if (!gHistory.reachedReflector ||\n            this.diffOps.LASER_LENGTH[1] < this.visitedSFs.length) {\n            gHistory.nextOnePopped = true;\n        }\n        // if long enough & reachedSource & exact reflectors count then finish laser generation\n        if (gHistory.reachedSource &&\n            this.diffOps.LASER_LENGTH[0] <= this.visitedSFs.length &&\n            this.diffOps.LASER_LENGTH[1] >= this.visitedSFs.length &&\n            reflectors.length === this.diffOps.REFLECTORS_AMOUNT) {\n            // regenerate if not within unique perentage\n            var uniqueSFs = [];\n            for (var i = 0; i < this.visitedSFs.length; i++) {\n                var sf = this.visitedSFs[i];\n                if (!uniqueSFs.includes(sf))\n                    {uniqueSFs.push(sf);}\n            }\n            var uniquePercentage = uniqueSFs.length / this.visitedSFs.length;\n            if (uniquePercentage < UNIQUE_PERCENTAGES[0] ||\n                uniquePercentage > UNIQUE_PERCENTAGES[1]) {\n                this.startGenerateLaser();\n                return;\n            }\n            // FINALIZE LASER GENERATION\n            // add the remaining to visited sfs (NOTE: the laser length could be longer than max)\n            for (var i = 0; i < pathsAhead.length; i++) {\n                this.visitedSFs.push(pathsAhead[i].sf);\n            }\n            this.isGeneratingLaser = false;\n            this.generateChecks();\n            return;\n        }\n        // if no spot to place & cannot skip placing\n        if (placeablePathIndices.length === 0 &&\n            !(gHistory.reachedReflector && !gHistory.nextOnePopped)) {\n            // if no previous history then restart laser generation\n            if (this.generatedHistory.length - 2 < 0) {\n                this.startGenerateLaser();\n                return;\n            }\n            var prevHistory = this.generatedHistory[this.generatedHistory.length - 2];\n            this.generatedHistory.pop(); // undo history\n            // set previous history to know that this one popped\n            prevHistory.nextOnePopped = true;\n            if (prevHistory.doesPlacing)\n                {reflectors.pop();} // remove last reflector\n            // cut the previously visited sfs\n            var laserSegmentLength = prevHistory.laserSegmentLength;\n            this.visitedSFs.length = this.visitedSFs.length - laserSegmentLength;\n            return;\n        }\n        // from now it's safe to pick a slot\n        var doesPlacing = true;\n        var visitedAmount = pathsAhead.length; // by default add all\n        var reflectedPath = pathsAhead[pathsAhead.length - 1]; // by default last one\n        // if reachedReflector (& next one not popped) then chance* to skip placing\n        if (gHistory.reachedReflector && !gHistory.nextOnePopped) {\n            doesPlacing = Math.random() < SKIP_CHANCE_FACTOR * placeablePathIndices.length;\n        }\n        if (doesPlacing) {\n            gHistory.doesPlacing = doesPlacing;\n            var pickedIndex = getRandomItem(placeablePathIndices);\n            var pickedPA = pathsAhead[pickedIndex];\n            reflectors.push(pickedPA.sf); // add reflector\n            pickedPA.canPlaceHere = false; // mark this to ignore later when undoing\n            visitedAmount = pickedIndex;\n            reflectedPath = pathsAhead[pickedIndex - 1];\n        }\n        // add to visitedSFs\n        for (var i = 0; i < visitedAmount; i++) {\n            this.visitedSFs.push(pathsAhead[i].sf);\n        }\n        gHistory.laserSegmentLength = visitedAmount; // set segment length\n        // add new one to history for the new direction\n        var e1i = reflectedPath.e2i;\n        this.addNewHistory({\n            sf: reflectedPath.sf,\n            e1i: e1i,\n            e2i: reflectedPath.goingClockwise ? nti(e1i + 1) : nti(e1i - 1),\n            canPlaceHere: false,\n            goingClockwise: reflectedPath.goingClockwise,\n        });\n    },\n    addNewHistory: function (startingPath) {\n        var pathsAhead = [startingPath];\n        var reachedSource = false;\n        var reachedReflector = false;\n        // keep going until reaching reflector/wall/source\n        for (var i = 0; i < NEXT_REFLECTOR_RANGE; i++) {\n            var currentPath = pathsAhead[pathsAhead.length - 1];\n            var nextSF = currentPath.sf.adjacents[currentPath.e2i];\n            // reach source?\n            if (nextSF === laserSourceSF) {\n                reachedSource = true;\n                break;\n            }\n            // reach reflector/wall?\n            if (walls.includes(nextSF) || reflectors.includes(nextSF)) {\n                reachedReflector = true;\n                break;\n            }\n            var goingClockwise = (currentPath.e1i === 0 && currentPath.e2i === 1) ||\n                (currentPath.e1i === 1 && currentPath.e2i === 2) ||\n                (currentPath.e1i === 2 && currentPath.e2i === 0);\n            // nextSF is ahead of current SF? add to pathsAhead\n            var e1i = nextSF.adjacents.indexOf(currentPath.sf);\n            pathsAhead.push({\n                sf: nextSF,\n                e1i: e1i,\n                e2i: goingClockwise ? nti(e1i - 1) : nti(e1i + 1),\n                // not too early & not visited = true\n                canPlaceHere: i > 1 && !this.visitedSFs.includes(nextSF),\n                goingClockwise: !goingClockwise,\n            });\n        }\n        // add to generatedHistory\n        this.generatedHistory.push({\n            pathsAhead: pathsAhead,\n            reachedReflector: reachedReflector,\n            reachedSource: reachedSource,\n            laserSegmentLength: null,\n            nextOnePopped: false,\n            doesPlacing: false,\n        });\n    },\n    generateChecks: function () {\n        var lastCheckIndex = 0;\n        // filling in the checks until the end\n        while (lastCheckIndex + MAX_STEPS < this.visitedSFs.length) {\n            var nextCheckIndex = lastCheckIndex + MAX_STEPS;\n            // if is first one then randomly be 0-2 shorter\n            // goal: make the starting more varied\n            if (lastCheckIndex === 0) {\n                nextCheckIndex -= randomInt(3);\n            }\n            var countBacks = 0; // goal: prevents too short jump\n            lookForEmptySF: while (true) {\n                for (var ci = 0; ci < checks.length; ci++) {\n                    // if there is a check on this sf already or laser already got here\n                    var alreadyHasCheck = checks[ci].sf === this.visitedSFs[nextCheckIndex];\n                    var laserAlreadyVisited = this.visitedSFs\n                        .slice(0, nextCheckIndex)\n                        .includes(this.visitedSFs[nextCheckIndex]);\n                    if (alreadyHasCheck || laserAlreadyVisited) {\n                        nextCheckIndex--;\n                        countBacks++;\n                        // if counted back too much then restart all\n                        if (countBacks > 2) {\n                            this.generate(this.DIFFICULTY_OPTIONS.indexOf(this.diffOps));\n                            return;\n                        }\n                        continue lookForEmptySF;\n                    }\n                }\n                break; // no check here\n            }\n            lastCheckIndex = nextCheckIndex;\n            checks.push({\n                sf: this.visitedSFs[nextCheckIndex],\n                isHit: false,\n                ap: 0,\n            });\n        }\n        this.finalizeGeneration();\n    },\n    finalizeGeneration: function () {\n        // check for solvability\n        laserPaths.length = [0];\n        laserPaths.push({\n            stepsLeft: MAX_STEPS,\n            sf: laserSourceSF,\n            e1i: this.laserInfo.e1i,\n            e2i: this.laserInfo.e2i,\n        });\n        var isSolvable = false;\n        for (var i = 0; i < 100; i++) {\n            makeNewLaserPath();\n            if (isLooped) {\n                // check if all checks are hit\n                var allChecksHit = true;\n                for (var ci = 0; ci < checks.length; ci++) {\n                    if (!checks[ci].isHit) {\n                        allChecksHit = false;\n                        break;\n                    }\n                }\n                isSolvable = allChecksHit;\n                break;\n            }\n        }\n        if (!isSolvable) {\n            this.generate(this.DIFFICULTY_OPTIONS.indexOf(this.diffOps));\n            return;\n        }\n        // is solvable: set up gameplay\n        initiateStarterLaserPath();\n        resetChecksIsHit();\n        laserAP = 0;\n        laserParticles.length = 0;\n        hasCompleted = false;\n        skipBtn.t = \"Skip\";\n        hasSkipped = false;\n        winAP = 0;\n        yUI = 1000;\n        isBestTime = false;\n        solutionReflectors = reflectors.slice(0);\n        maxReflectorsAllowed = reflectors.length;\n        reflectors.length = 0;\n        this.isDoneGenerating = true;\n    },\n};\n// LaserPath {stepsLeft, sf, e1i, e2i}\n// e1i: edge 1 index\nfunction initiateStarterLaserPath() {\n    var e1i = randomInt(3);\n    laserPaths = [\n        {\n            stepsLeft: MAX_STEPS,\n            sf: laserSourceSF,\n            e1i: e1i,\n            e2i: nti(Math.random() > 0.5 ? e1i + 1 : e1i - 1),\n        },\n    ];\n}\nfunction resetChecksIsHit() {\n    for (var ci = 0; ci < checks.length; ci++) {\n        checks[ci].isHit = getLaserPathIndexOf(checks[ci].sf) !== -1;\n    }\n    // reset other stuffs too\n    isLooped = false;\n    laserAP = 1;\n}\n// return -1 if not found\nfunction getLaserPathIndexOf(sf) {\n    for (var i = 0; i < laserPaths.length; i++) {\n        if (laserPaths[i].sf === sf)\n            {return i;}\n    }\n    return -1;\n}\nfunction makeNewLaserPath() {\n    // always has at least 1 path\n    var currentPath = laserPaths[laserPaths.length - 1];\n    var nextSF = currentPath.sf.adjacents[currentPath.e2i];\n    // out of steps AND not reaching source?\n    if (currentPath.stepsLeft <= 0 && nextSF !== laserSourceSF) {\n        return;\n    }\n    // currently e2i === e1i + 1?\n    var goingClockwise = (currentPath.e1i === 0 && currentPath.e2i === 1) ||\n        (currentPath.e1i === 1 && currentPath.e2i === 2) ||\n        (currentPath.e1i === 2 && currentPath.e2i === 0);\n    // hitting a reflector or wall?\n    if (reflectors.includes(nextSF) || walls.includes(nextSF)) {\n        // does nothing if only one laser path\n        if (laserPaths.length === 1) {\n            isLooped = true;\n            return;\n        }\n        var e1i = currentPath.e2i;\n        laserPaths.push({\n            stepsLeft: currentPath.stepsLeft - 1,\n            sf: currentPath.sf,\n            e1i: e1i,\n            e2i: goingClockwise ? nti(e1i + 1) : nti(e1i - 1),\n        });\n    }\n    // go straight?\n    else {\n        // reaching source?\n        if (nextSF === laserSourceSF) {\n            isLooped = true;\n            checkWin();\n            return;\n        }\n        var reachingCheck = false;\n        for (var ci = 0; ci < checks.length; ci++) {\n            // reached a check that is not hit yet?\n            if (checks[ci].sf === nextSF && !checks[ci].isHit) {\n                checks[ci].isHit = true;\n                reachingCheck = true;\n                if (generator.isDoneGenerating)\n                    {_playSound(sounds.bubble, 8);}\n                break;\n            }\n        }\n        var e1i = nextSF.adjacents.indexOf(currentPath.sf);\n        laserPaths.push({\n            // restore steps?\n            stepsLeft: reachingCheck ? MAX_STEPS : currentPath.stepsLeft - 1,\n            sf: nextSF,\n            e1i: e1i,\n            e2i: goingClockwise ? nti(e1i - 1) : nti(e1i + 1),\n        });\n    }\n    laserAP = 0;\n}\nfunction resetTraveler() {\n    if (laserPaths.length < traveler.laserPathIndex) {\n        traveler.laserPathIndex = 1;\n        traveler.ap = 0;\n    }\n}\nfunction renderLaser() {\n    // update laser\n    laserAP = min(laserAP + LASER_SPEED, 1);\n    if (laserAP === 1)\n        {makeNewLaserPath();}\n    // Draw laser\n    strokeWeight(10);\n    stroke.apply(void 0, COLORS.LASER);\n    for (var i = 0; i < laserPaths.length; i++) {\n        var lp = laserPaths[i];\n        if (!lp.sf.isVisible)\n            {continue;}\n        var midV1 = [\n            (lp.sf.vertices[lp.e1i][0] + lp.sf.vertices[nti(lp.e1i + 1)][0]) / 2,\n            (lp.sf.vertices[lp.e1i][1] + lp.sf.vertices[nti(lp.e1i + 1)][1]) / 2,\n        ];\n        var midV2 = [\n            (lp.sf.vertices[lp.e2i][0] + lp.sf.vertices[nti(lp.e2i + 1)][0]) / 2,\n            (lp.sf.vertices[lp.e2i][1] + lp.sf.vertices[nti(lp.e2i + 1)][1]) / 2,\n        ];\n        // first path? starts from inside the triangle\n        if (i === 0) {\n            midV1 = [(midV1[0] + midV2[0]) / 2, (midV1[1] + midV2[1]) / 2];\n        }\n        if (i < laserPaths.length - 1) {\n            line(midV1[0], midV1[1], midV2[0], midV2[1]);\n        }\n        // last path is animated & add particles\n        else {\n            var laserTipPos = [\n                midV1[0] + (midV2[0] - midV1[0]) * laserAP,\n                midV1[1] + (midV2[1] - midV1[1]) * laserAP,\n            ];\n            line(midV1[0], midV1[1], laserTipPos[0], laserTipPos[1]);\n            // add particles\n            var v0 = lp.sf.vertices[lp.e2i];\n            var v1 = lp.sf.vertices[nti(lp.e2i + 1)];\n            var randomDeg = random(0, 360);\n            laserParticles.push({\n                rPos: laserTipPos,\n                vPos: [\n                    cos(randomDeg) * PARTICLE_SPEED,\n                    sin(randomDeg) * PARTICLE_SPEED,\n                ],\n                s: 1,\n            });\n        }\n    }\n    // Draw traveler\n    traveler.ap += isLooped ? 0.2 : 0.05;\n    if (traveler.ap >= 1) {\n        traveler.ap = 0;\n        traveler.laserPathIndex++;\n        resetTraveler();\n    }\n    // head\n    var headLP = laserPaths[traveler.laserPathIndex];\n    var tailLP = laserPaths[traveler.laserPathIndex - 1];\n    stroke(255);\n    if (headLP && headLP.sf.isVisible) {\n        var midV1 = [\n            (headLP.sf.vertices[headLP.e1i][0] +\n                headLP.sf.vertices[nti(headLP.e1i + 1)][0]) /\n                2,\n            (headLP.sf.vertices[headLP.e1i][1] +\n                headLP.sf.vertices[nti(headLP.e1i + 1)][1]) /\n                2,\n        ];\n        var midV2 = [\n            (headLP.sf.vertices[headLP.e2i][0] +\n                headLP.sf.vertices[nti(headLP.e2i + 1)][0]) /\n                2,\n            (headLP.sf.vertices[headLP.e2i][1] +\n                headLP.sf.vertices[nti(headLP.e2i + 1)][1]) /\n                2,\n        ];\n        var tipPos = [\n            midV1[0] + (midV2[0] - midV1[0]) * traveler.ap,\n            midV1[1] + (midV2[1] - midV1[1]) * traveler.ap,\n        ];\n        line(midV1[0], midV1[1], tipPos[0], tipPos[1]);\n    }\n    if (tailLP && tailLP.sf.isVisible && traveler.laserPathIndex > 1) {\n        var midV1 = [\n            (tailLP.sf.vertices[tailLP.e1i][0] +\n                tailLP.sf.vertices[nti(tailLP.e1i + 1)][0]) /\n                2,\n            (tailLP.sf.vertices[tailLP.e1i][1] +\n                tailLP.sf.vertices[nti(tailLP.e1i + 1)][1]) /\n                2,\n        ];\n        var midV2 = [\n            (tailLP.sf.vertices[tailLP.e2i][0] +\n                tailLP.sf.vertices[nti(tailLP.e2i + 1)][0]) /\n                2,\n            (tailLP.sf.vertices[tailLP.e2i][1] +\n                tailLP.sf.vertices[nti(tailLP.e2i + 1)][1]) /\n                2,\n        ];\n        var tipPos = [\n            midV1[0] + (midV2[0] - midV1[0]) * traveler.ap,\n            midV1[1] + (midV2[1] - midV1[1]) * traveler.ap,\n        ];\n        line(tipPos[0], tipPos[1], midV2[0], midV2[1]);\n    }\n    // Draw laser particles\n    stroke.apply(void 0, COLORS.LASER);\n    for (var i = laserParticles.length - 1; i >= 0; i--) {\n        var lp = laserParticles[i];\n        // apply vPos to rPos\n        lp.rPos[0] += lp.vPos[0];\n        lp.rPos[1] += lp.vPos[1];\n        strokeWeight(lp.s * 12); // particle size\n        point(lp.rPos[0], lp.rPos[1]);\n        lp.s -= 0.05;\n        if (lp.s <= 0) {\n            laserParticles.splice(i, 1);\n        }\n    }\n}\nvar modalType = null; // null | \"HELP\" | \"SKIP\"\nvar modalPageIndex = 0;\nvar bgImage;\nvar modalAP = 0;\nvar continueBtn = new GameButton(420, 400, 120, 50, 28, \"Continue\", function () {\n    // 4 help pages\n    if (modalType === \"HELP\" && modalPageIndex < 3) {\n        nextModalPage();\n    }\n    else {\n        modalType = null;\n        this.isHovered = false;\n    }\n});\nvar yesBtn = new GameButton(200, 360, 100, 50, 32, \"Yes\", function () {\n    this.isHovered = false;\n    hasCompleted = true;\n    skipBtn.t = \"Exit\";\n    hasSkipped = true;\n    winAP = 100; // skip animation\n    nextModalPage();\n});\nvar noBtn = new GameButton(400, 360, 100, 50, 32, \"No\", function () {\n    this.isHovered = false;\n    modalType = null;\n});\nfunction nextModalPage() {\n    modalPageIndex++;\n    modalAP = 1;\n}\nfunction renderModal() {\n    image(bgImage, 0, 0, width, height);\n    var rectInfo = [300, 300, 450, 300];\n    noStroke();\n    textSize(32);\n    fill(0, 0, 0, 220); // rect color\n    if (modalType === \"HELP\") {\n        rect.apply(void 0, rectInfo);\n        fill(255);\n        if (modalPageIndex === 0) {\n            text(\"Drag to move.\\nClick the big green\\ntriangle to turn the laser.\", 300, 255);\n        }\n        else if (modalPageIndex === 1) {\n            text(\"Click an empty tile to place\\na wall, click again to remove.\\nYou only have a few\\nof these to place.\", 300, 255);\n        }\n        else if (modalPageIndex === 2) {\n            text(\"The laser only has enough\\nenergy to go 5 steps.\\nHit the yellow thing\\nto restore energy.\", 300, 255);\n        }\n        else if (modalPageIndex === 3) {\n            text(\"Hit all yellow things and return\\nto the big green triangle\\nto complete the loop.\\nFeel free to skip if stuck.\", 300, 255);\n        }\n        continueBtn.render();\n    }\n    else if (modalType === \"SKIP\") {\n        if (modalPageIndex === 0) {\n            rectInfo = [300, 300, 400, 220];\n            rect(300, 300, 400, 220);\n            fill(255);\n            text(\"Skip this puzzle and\\nreveal solution?\", 300, 255);\n            yesBtn.render();\n            noBtn.render();\n        }\n        else if (modalPageIndex === 1) {\n            rect.apply(void 0, rectInfo);\n            fill(255);\n            text(\"To see the solution, place\\nwalls on the numbers and\\nmake the laser hit\\neach one in that order.\", 300, 255);\n            continueBtn.render();\n        }\n    }\n    // draw cover\n    modalAP = max(modalAP - 0.05, 0);\n    fill(255, 255, 255, modalAP * 140);\n    rect.apply(void 0, rectInfo);\n}\nfunction openModal(mType) {\n    bgImage = get(0, 0, width, height);\n    modalType = mType;\n    modalAP = 1;\n    modalPageIndex = 0;\n    yesBtn.ap = 0;\n    noBtn.ap = 0;\n    continueBtn.ap = 0;\n}\nfunction playSceneMouseDragged() {\n    if (modalType !== null)\n        {return;}\n    applyRotation((mouseX - pmouseX) * DRAG_SPEED, // angleY\n    (mouseY - pmouseY) * -DRAG_SPEED // angleX\n    );\n}\nfunction playSceneTouchEnded() {\n    // modal click?\n    if (modalType !== null) {\n        if (modalType === \"SKIP\" && modalPageIndex === 0) {\n            if (yesBtn.isHovered)\n                {yesBtn.clicked();}\n            if (noBtn.isHovered)\n                {noBtn.clicked();}\n        }\n        else {\n            if (continueBtn.isHovered)\n                {continueBtn.clicked();}\n        }\n        return;\n    }\n    // sf clicked?\n    if (hoveredSF) {\n        triangleClicked(hoveredSF);\n        return;\n    }\n    if (resetBtn.isHovered)\n        {resetBtn.clicked();}\n    if (helpBtn.isHovered)\n       {helpBtn.clicked();}\n    if (skipBtn.isHovered)\n        {skipBtn.clicked();}\n}\nfunction playScene() {\n    if (modalType !== null) {\n        renderModal();\n        return;\n    }\n    hoveredSF = null;\n    pushMatrix();\n    translate(width / 2, height / 2);\n    // Draw reflectors\n    fill.apply(void 0, COLORS.REFLECTOR);\n    noStroke();\n    for (var i = 0; i < reflectors.length; i++) {\n        if (!reflectors[i].isVisible)\n            {continue;}\n        var vertices = reflectors[i].vertices;\n        triangle(vertices[0][0], vertices[0][1], vertices[1][0], vertices[1][1], vertices[2][0], vertices[2][1]);\n    }\n    // Draw walls\n    fill.apply(void 0, COLORS.GRID);\n    for (var i = 0; i < walls.length; i++) {\n        if (!walls[i].isVisible)\n            {continue;}\n        var vertices = walls[i].vertices;\n        triangle(vertices[0][0], vertices[0][1], vertices[1][0], vertices[1][1], vertices[2][0], vertices[2][1]);\n    }\n    // Draw checks\n    for (var i = 0; i < checks.length; i++) {\n        var check = checks[i];\n        // update ap\n        if (check.isHit)\n            {check.ap += CHECK_COLOR_SPEED;}\n        else\n            {check.ap -= CHECK_COLOR_SPEED;}\n        check.ap = constrain(check.ap, 0, 1);\n        if (!check.sf.isVisible)\n            {continue;} // skip if not visible\n        if (check.isHit) {\n            fill(lerpColor(color.apply(void 0, COLORS.BG), color.apply(void 0, COLORS.LASER), check.ap));\n        }\n        else {\n            fill(lerpColor(color.apply(void 0, COLORS.YELLOW), color.apply(void 0, COLORS.LASER), check.ap));\n        }\n        var cvs = check.sf.vertices;\n        triangle((cvs[0][0] + cvs[1][0]) / 2, (cvs[0][1] + cvs[1][1]) / 2, (cvs[1][0] + cvs[2][0]) / 2, (cvs[1][1] + cvs[2][1]) / 2, (cvs[2][0] + cvs[0][0]) / 2, (cvs[2][1] + cvs[0][1]) / 2);\n    }\n    // Draw laserSource\n    if (laserSourceSF.isVisible) {\n        fill.apply(void 0, COLORS.LASER);\n        noStroke();\n        triangle(laserSourceSF.vertices[0][0], laserSourceSF.vertices[0][1], laserSourceSF.vertices[1][0], laserSourceSF.vertices[1][1], laserSourceSF.vertices[2][0], laserSourceSF.vertices[2][1]);\n    }\n    // Draw click effect\n    if (clickEffect.sf) {\n        clickEffect.ap += CLICK_EFFECT_SPEED;\n        fill.apply(void 0, __spreadArray(__spreadArray([], COLORS.GRID, false), [min(1 - clickEffect.ap, 1) * 255], false));\n        triangle(clickEffect.sf.vertices[0][0], clickEffect.sf.vertices[0][1], clickEffect.sf.vertices[1][0], clickEffect.sf.vertices[1][1], clickEffect.sf.vertices[2][0], clickEffect.sf.vertices[2][1]);\n        if (clickEffect.ap >= 1)\n            {clickEffect.sf = null;}\n    }\n    // Draw edges\n    stroke.apply(void 0, COLORS.GRID);\n    strokeWeight(3.5);\n    for (var _i = 0, uniqueEdges_1 = uniqueEdges; _i < uniqueEdges_1.length; _i++) {\n        var ue = uniqueEdges_1[_i];\n        if (ue.smallFaces[0].isVisible || ue.smallFaces[1].isVisible) {\n            line(ue.v0[0], ue.v0[1], ue.v1[0], ue.v1[1]);\n        }\n    }\n    renderLaser.apply(void 0, COLORS.LASER);\n    // check hover\n    for (var sfi = 0; sfi < allSmallFaces.length; sfi++) {\n        var sf = allSmallFaces[sfi];\n        if (!sf.isVisible)\n            {continue;}\n        if (!hoveredSF && pointInTriangle([mouseX - width / 2, mouseY - height / 2], sf.vertices[0], sf.vertices[1], sf.vertices[2])) {\n            hoveredSF = sf;\n            break;\n        }\n    }\n    updateTargetSF();\n    // Draw targeting effect\n    noFill();\n    strokeWeight(6);\n    stroke.apply(void 0, COLORS.GRID);\n    var rv = targetingEffect.renderVertices;\n    triangle(rv[0][0], rv[0][1], rv[1][0], rv[1][1], rv[2][0], rv[2][1]);\n    // Draw light up transition\n    if (sphereInfo.light > 0) {\n        noStroke();\n        fill.apply(void 0, __spreadArray(__spreadArray([], COLORS.GRID, false), [255 * sphereInfo.light], false));\n        for (var i = 0; i < allSmallFaces.length; i++) {\n            var sf = allSmallFaces[i];\n            if (!sf.isVisible)\n                {continue;}\n            var vs = sf.vertices;\n            triangle(vs[0][0], vs[0][1], vs[1][0], vs[1][1], vs[2][0], vs[2][1]);\n        }\n        sphereInfo.light = max(sphereInfo.light - 0.05, 0);\n    }\n    // Draw solution numbers\n    if (hasCompleted) {\n        fill(255);\n        noStroke();\n        textSize(32);\n        for (var sri = 0; sri < solutionReflectors.length; sri++) {\n            var sf = solutionReflectors[sri];\n            if (!sf.isVisible)\n                {continue;}\n            text(sri + 1, (sf.vertices[0][0] + sf.vertices[1][0] + sf.vertices[2][0]) / 3, (sf.vertices[0][1] + sf.vertices[1][1] + sf.vertices[2][1]) / 3);\n        }\n    }\n    popMatrix();\n    renderUI();\n    renderWinAnimation();\n}\n\nfunction renderUI() {\n    yUI -= yUI * 0.1;\n    pushMatrix();\n    translate(0, yUI);\n    skipBtn.render();\n    helpBtn.render();\n    resetBtn.render();\n    // reflectors count\n    reflectorsCountAP = max(reflectorsCountAP - 0.1, 0);\n    fill(lerpColor(color.apply(void 0, COLORS.GRID), color(255), reflectorsCountAP));\n    textSize(52);\n    text(maxReflectorsAllowed - reflectors.length, 30, 90);\n    // timer\n    textSize(36);\n    fill.apply(void 0, COLORS.GRID);\n    if (hasSkipped) {\n        text(\"Skipped\", 540, 40);\n    }\n    else {\n        if (!hasCompleted) {\n            timeElapsed = Date.now() - startTime;\n        }\n        var minute = floor(timeElapsed / 60000);\n        var sec = floor((timeElapsed % 60000) / 1000) + \"\";\n        if (sec.length === 1) {\n            sec = \"0\" + sec;\n        }\n        text(\"\".concat(minute, \":\").concat(sec), 540, 40);\n        if (isBestTime) {\n            textSize(26);\n            text(\"Best time!\", 540, 80);\n        }\n    }\n    popMatrix();\n}\nfunction renderWinAnimation() {\n    if (!hasCompleted || winAP > 4)\n        {return;}\n    winAP += 0.02;\n    textSize(90);\n    // pink rects appear\n    noStroke();\n    if (winAP < 3) {\n        fill.apply(void 0, COLORS.GRID);\n        for (var i = 0; i < 5; i++) {\n            rect(300 + (i - 2) * 100, 300, 100, 160 * constrain(easeOutQuint(min(winAP - i * 0.12, 1)), 0, 1));\n        }\n    }\n    if (winAP < 2) {\n        fill.apply(void 0, __spreadArray(__spreadArray([], COLORS.BG, false), [min(winAP, 1 / 2) * 2 * 255], false));\n        text(\"LOOP\", 300, 300);\n    }\n    // green rects appear\n    if (winAP < 3) {\n        fill.apply(void 0, COLORS.LASER);\n        for (var i = 0; i < 5; i++) {\n            rect(300 - (i - 2) * 100, 300, 100, 160 * constrain(easeOutQuint(min(winAP - 1.5 - i * 0.12, 1)), 0, 1));\n        }\n    }\n    // green rects disappear\n    if (winAP >= 3) {\n        fill.apply(void 0, COLORS.LASER);\n        for (var i = 0; i < 5; i++) {\n            rect(300 - (i - 2) * 100, 300, 100, 160 * constrain(1 - easeOutQuint(min(winAP - 3 - i * 0.12, 1)), 0, 1));\n        }\n    }\n    if (winAP > 1.5) {\n        if (winAP < 3) {\n            fill.apply(void 0, __spreadArray(__spreadArray([], COLORS.BG, false), [min(winAP - 1.8, 1 / 2) * 2 * 255], false));\n        }\n        else {\n            fill.apply(void 0, __spreadArray(__spreadArray([], COLORS.BG, false), [(1 / 2 - min(winAP - 3, 1 / 2)) * 2 * 255], false));\n        }\n        text(\"COMPLETE\", 300, 300);\n    }\n}\n\nfunction updateSphere(rVel, pos, scale, lightUp) {\n    sphereInfo.rVel[0] += (rVel[0] - sphereInfo.rVel[0] < 0 ? -1 : 1) * 0.01;\n    sphereInfo.rVel[1] += (rVel[1] - sphereInfo.rVel[1] < 0 ? -1 : 1) * 0.01;\n    applyRotation(rVel[0], rVel[1]);\n    sphereInfo.pos[0] += (pos[0] - sphereInfo.pos[0]) * SPHERE_TRANSITION_SPEED;\n    sphereInfo.pos[1] += (pos[1] - sphereInfo.pos[1]) * SPHERE_TRANSITION_SPEED;\n    var scaleChange = (scale - sphereInfo.scale) * SPHERE_TRANSITION_SPEED;\n    sphereInfo.scale += scaleChange > 0.1 ? 0.1 : scaleChange;\n    if (lightUp) {\n        sphereInfo.light = min(sphereInfo.light + 0.012, 1);\n    }\n}\nfunction renderSphere() {\n    pushMatrix();\n    translate(sphereInfo.pos[0], sphereInfo.pos[1]);\n    scale(sphereInfo.scale);\n    stroke.apply(void 0, COLORS.GRID);\n    strokeWeight(3.5);\n    for (var _i = 0, uniqueEdges_2 = uniqueEdges; _i < uniqueEdges_2.length; _i++) {\n        var ue = uniqueEdges_2[_i];\n        if (ue.smallFaces[0].isVisible || ue.smallFaces[1].isVisible) {\n            line(ue.v0[0], ue.v0[1], ue.v1[0], ue.v1[1]);\n        }\n    }\n    if (sphereInfo.light > 0) {\n        noStroke();\n        fill.apply(void 0, __spreadArray(__spreadArray([], COLORS.GRID, false), [255 * sphereInfo.light], false));\n        for (var i = 0; i < allSmallFaces.length; i++) {\n            var sf = allSmallFaces[i];\n            if (!sf.isVisible)\n                {continue;}\n            var vs = sf.vertices;\n            triangle(vs[0][0], vs[0][1], vs[1][0], vs[1][1], vs[2][0], vs[2][1]);\n        }\n    }\n    popMatrix();\n}\nvar playBtn = new GameButton(500, 480, 140, 50, 36, \"Play\", function () {\n    scene = \"SELECT\";\n});\nfunction titleScene() {\n    updateSphere([0.2, 0.2], [90, 650], 1.2);\n    playBtn.render();\n    noStroke();\n    textSize(120);\n    fill.apply(void 0, COLORS.GRID);\n    text(\"LASER\", 300, 100);\n    text(\"LOOP\", 300, 220);\n    fill.apply(void 0, COLORS.LASER);\n    textSize(220);\n    text(\"4\", 500, 260);\n}\nfunction titleSceneTouchEnded() {\n    if (playBtn.isHovered)\n        {playBtn.clicked();}\n}\n\n\nfunction selectScene() {\n    updateSphere([0, -0.1], [300, 900], 1.5);\n    easyBtn.render();\n    mediumBtn.render();\n    hardBtn.render();\n    // Draw stats\n    fill.apply(void 0, COLORS.GRID);\n    textSize(28);\n    text(\"Completed\", 330, 80);\n    text(\"Best time\", 500, 80);\n    textSize(36);\n    for (var i = 0; i < STATS.length; i++) {\n        text(STATS[i].completeCount, 330, 150 + i * 100);\n        var bt = STATS[i].bestTime;\n        var displayTime = \"-\";\n        if (bt !== null) {\n            var minute = floor(bt / 60000);\n            var sec = floor((bt % 60000) / 1000) + \"\";\n            if (sec.length === 1)\n                {sec = \"0\" + sec;}\n            displayTime = \"\".concat(minute, \":\").concat(sec);\n        }\n        text(displayTime, 500, 150 + i * 100);\n    }\n}\nfunction selectSceneTouchEnded() {\n    if (easyBtn.isHovered)\n        {easyBtn.clicked();}\n    else if (mediumBtn.isHovered)\n        {mediumBtn.clicked();}\n    else if (hardBtn.isHovered)\n        {hardBtn.clicked();}\n}\n\nfunction generatingScene() {\n    generateCountdown--;\n    if (generateCountdown > 0 || !generator.isDoneGenerating) {\n        updateSphere([8, 0], [300, 300], 0.5);\n        \n        if (!generator.isDoneGenerating) {\n            // multi stepping\n            if (generator.isGeneratingLaser) {\n                \n                for (var i = 0; i < 70; i++) {\n                    if (!generator.isGeneratingLaser)\n                        {break;}\n                    generator.stepGenerateLaser();\n                }\n            }\n        }\n    }\n    else {\n        updateSphere([(1 - sphereInfo.scale) * 15, 0], [300, 300], 1, true);\n        // done fake timer & sphere normal size?\n        if (1 - sphereInfo.scale < 0.001) {\n            scene = \"PLAY\";\n            startTime = Date.now();\n        }\n    }\n}\n/*\n  MainFace {\n    subVertices: {\n      p01a, p01b, p12a, p12b,\n      p20a, p20b, pCenter\n    },\n    smallFaces: SmallFace[9]\n  }\n  SmallFace {\n    vertices: [x, y, z][3],\n    adjacents: SmallFace[3],\n    isVisible: boolean\n  }\n*/\nvar MF_ADJ = [\n    // follows mainFaces index order (first item => first MF)\n    // [adjMainFaceIndex, dir][3]\n    // 3 adjacent main faces (left, right, bottom)\n    [\n        [1, 1],\n        [4, 0],\n        [6, 1],\n    ],\n    [\n        [2, 1],\n        [0, 0],\n        [5, 1],\n    ],\n    [\n        [3, 1],\n        [1, 0],\n        [9, 1],\n    ],\n    [\n        [4, 1],\n        [2, 0],\n        [8, 1],\n    ],\n    [\n        [0, 1],\n        [3, 0],\n        [7, 1],\n    ],\n    [\n        [19, 0],\n        [1, 2],\n        [15, 2],\n    ],\n    [\n        [15, 0],\n        [0, 2],\n        [16, 2],\n    ],\n    [\n        [16, 0],\n        [4, 2],\n        [17, 2],\n    ],\n    [\n        [17, 0],\n        [3, 2],\n        [18, 2],\n    ],\n    [\n        [18, 0],\n        [2, 2],\n        [19, 2],\n    ],\n    [\n        [11, 1],\n        [14, 0],\n        [15, 1],\n    ],\n    [\n        [12, 1],\n        [10, 0],\n        [16, 1],\n    ],\n    [\n        [13, 1],\n        [11, 0],\n        [17, 1],\n    ],\n    [\n        [14, 1],\n        [12, 0],\n        [18, 1],\n    ],\n    [\n        [10, 1],\n        [13, 0],\n        [19, 1],\n    ],\n    [\n        [6, 0],\n        [10, 2],\n        [5, 2],\n    ],\n    [\n        [7, 0],\n        [11, 2],\n        [6, 2],\n    ],\n    [\n        [8, 0],\n        [12, 2],\n        [7, 2],\n    ],\n    [\n        [9, 0],\n        [13, 2],\n        [8, 2],\n    ],\n    [\n        [5, 0],\n        [14, 2],\n        [9, 2],\n    ], // 19\n];\nfunction buildMainFaces() {\n    \n    function buildIcosahedron() {\n        var GR = (1 + Math.sqrt(5)) / 2;\n        var s = SPHERE_SCALE / 2;\n        var vecs = [\n            [-s, GR * s, 0],\n            [s, GR * s, 0],\n            [-s, -GR * s, 0],\n            [s, -GR * s, 0],\n            [0, -s, GR * s],\n            [0, s, GR * s],\n            [0, -s, -GR * s],\n            [0, s, -GR * s],\n            [GR * s, 0, -s],\n            [GR * s, 0, s],\n            [-GR * s, 0, -s],\n            [-GR * s, 0, s],\n        ];\n        var faces = [\n            // 5 faces around point 0\n            [vecs[0], vecs[11], vecs[5]],\n            [vecs[0], vecs[5], vecs[1]],\n            [vecs[0], vecs[1], vecs[7]],\n            [vecs[0], vecs[7], vecs[10]],\n            [vecs[0], vecs[10], vecs[11]],\n            // 5 adjacent faces\n            [vecs[1], vecs[5], vecs[9]],\n            [vecs[5], vecs[11], vecs[4]],\n            [vecs[11], vecs[10], vecs[2]],\n            [vecs[10], vecs[7], vecs[6]],\n            [vecs[7], vecs[1], vecs[8]],\n            // 5 faces around point 3\n            [vecs[3], vecs[9], vecs[4]],\n            [vecs[3], vecs[4], vecs[2]],\n            [vecs[3], vecs[2], vecs[6]],\n            [vecs[3], vecs[6], vecs[8]],\n            [vecs[3], vecs[8], vecs[9]],\n            // 5 adjacent faces\n            [vecs[4], vecs[9], vecs[5]],\n            [vecs[2], vecs[4], vecs[11]],\n            [vecs[6], vecs[2], vecs[10]],\n            [vecs[8], vecs[6], vecs[7]],\n            [vecs[9], vecs[8], vecs[1]],\n        ];\n        return faces;\n    }\n    function buildAMainFace(icoFace) {\n        var v0 = icoFace[0], v1 = icoFace[1], v2 = icoFace[2];\n        var subVertices = {\n            v0: v0,\n            v1: v1,\n            v2: v2,\n            p01a: pv(v0, v1, 1 / 3),\n            p01b: pv(v0, v1, 2 / 3),\n            p12a: pv(v1, v2, 1 / 3),\n            p12b: pv(v1, v2, 2 / 3),\n            p20a: pv(v2, v0, 1 / 3),\n            p20b: pv(v2, v0, 2 / 3),\n        };\n        // center vertex\n        subVertices.pCenter = pv(subVertices.p01a, subVertices.p12b, 1 / 2);\n        return {\n            subVertices: subVertices,\n            smallFaces: [],\n        };\n    }\n    function pv(v1, v2, t) {\n        return [\n            v1[0] + t * (v2[0] - v1[0]),\n            v1[1] + t * (v2[1] - v1[1]),\n            v1[2] + t * (v2[2] - v1[2]),\n        ];\n    }\n    function buildSmallFaces(mainFace) {\n        var _a = mainFace.subVertices, v0 = _a.v0, v1 = _a.v1, v2 = _a.v2, p01a = _a.p01a, p01b = _a.p01b, p12a = _a.p12a, p12b = _a.p12b, p20a = _a.p20a, p20b = _a.p20b, pCenter = _a.pCenter;\n        var smallTriangles = [\n            [p20b, v0, p01a],\n            [p20a, p20b, pCenter],\n            [p20b, p01a, pCenter],\n            [pCenter, p01a, p01b],\n            [v2, p20a, p12b],\n            [p20a, pCenter, p12b],\n            [p12b, pCenter, p12a],\n            [pCenter, p01b, p12a],\n            [p12a, p01b, v1], // 8\n        ];\n        mainFace.smallFaces = smallTriangles.map(function (vertices) { return ({\n            vertices: vertices,\n            adjacents: [],\n            isVisible: false,\n        }); });\n        allSmallFaces.push.apply(allSmallFaces, mainFace.smallFaces);\n    }\n    // set up .adjacents to small faces\n    function addAdjacents() {\n        function getAdjacentSF(mfi, amfi, asfi) {\n            var _a = MF_ADJ[mfi][amfi], target_mfi = _a[0], dir = _a[1];\n            \n            return mainFaces[target_mfi].smallFaces[EDGE_DIRS[dir][asfi]];\n        }\n        var EDGE_DIRS = [\n            // clockwise\n            [4, 1, 0],\n            [0, 3, 8],\n            [8, 6, 4],\n        ];\n        for (var mfi = 0; mfi < mainFaces.length; mfi++) {\n            var sfs = mainFaces[mfi].smallFaces;\n            sfs[0].adjacents = [\n                getAdjacentSF(mfi, 0, 0),\n                getAdjacentSF(mfi, 1, 2),\n                sfs[2],\n            ];\n            sfs[1].adjacents = [getAdjacentSF(mfi, 0, 1), sfs[2], sfs[5]];\n            sfs[2].adjacents = [sfs[0], sfs[3], sfs[1]];\n            sfs[3].adjacents = [sfs[2], getAdjacentSF(mfi, 1, 1), sfs[7]];\n            sfs[4].adjacents = [\n                getAdjacentSF(mfi, 0, 2),\n                sfs[5],\n                getAdjacentSF(mfi, 2, 0),\n            ];\n            sfs[5].adjacents = [sfs[1], sfs[6], sfs[4]];\n            sfs[6].adjacents = [sfs[5], sfs[7], getAdjacentSF(mfi, 2, 1)];\n            sfs[7].adjacents = [sfs[3], sfs[8], sfs[6]];\n            sfs[8].adjacents = [\n                sfs[7],\n                getAdjacentSF(mfi, 1, 0),\n                getAdjacentSF(mfi, 2, 2),\n            ];\n        }\n        \n    }\n    function shareEdgeVerticesAndSphericalize() {\n        var SV_ORDER = [\n            [\"p20a\", \"p20b\"],\n            [\"p01a\", \"p01b\"],\n            [\"p12a\", \"p12b\"],\n        ];\n        for (var mfi = 0; mfi < mainFaces.length; mfi++) {\n            var sv = mainFaces[mfi].subVertices;\n            // first adjacent MF\n            var _a = MF_ADJ[mfi][0], amfi0 = _a[0], dir0 = _a[1];\n            sv.p20b = mainFaces[amfi0].subVertices[SV_ORDER[dir0][0]];\n            sv.p20a = mainFaces[amfi0].subVertices[SV_ORDER[dir0][1]];\n            // second adjacent MF\n            var _b = MF_ADJ[mfi][1], amfi1 = _b[0], dir1 = _b[1];\n            sv.p01b = mainFaces[amfi1].subVertices[SV_ORDER[dir1][0]];\n            sv.p01a = mainFaces[amfi1].subVertices[SV_ORDER[dir1][1]];\n            // first adjacent MF\n            var _c = MF_ADJ[mfi][2], amfi2 = _c[0], dir2 = _c[1];\n            sv.p12b = mainFaces[amfi2].subVertices[SV_ORDER[dir2][0]];\n            sv.p12a = mainFaces[amfi2].subVertices[SV_ORDER[dir2][1]];\n            // sphericalize & add to unique\n            for (var svName in sv) {\n                projectToSphere(sv[svName]);\n                addToUniqueVertices(sv[svName]);\n            }\n        }\n    }\n    function projectToSphere(v) {\n        var length = Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);\n        v[0] = (v[0] / length) * SPHERE_SCALE;\n        v[1] = (v[1] / length) * SPHERE_SCALE;\n        v[2] = (v[2] / length) * SPHERE_SCALE;\n    }\n    function addToUniqueVertices(v) {\n        if (!uniqueVertices.includes(v)) {\n            uniqueVertices.push(v);\n        }\n    }\n    function makeUniqueEdges() {\n        for (var i = 0; i < mainFaces.length; i++) {\n            var smallFaces = mainFaces[i].smallFaces;\n            for (var _i = 0, smallFaces_1 = smallFaces; _i < smallFaces_1.length; _i++) {\n                var sf = smallFaces_1[_i];\n                for (var vi = 0; vi < sf.vertices.length; vi++) {\n                    var v0 = sf.vertices[vi];\n                    var v1 = sf.vertices[nti(vi + 1)];\n                    var newUniqueEdge = void 0;\n                    for (var ei = 0; ei < uniqueEdges.length; ei++) {\n                        if (uniqueEdges[ei].v0 === v1 && uniqueEdges[ei].v1 === v0) {\n                            newUniqueEdge = uniqueEdges[ei];\n                            break;\n                        }\n                    }\n                    // already exists?\n                    if (newUniqueEdge) {\n                        newUniqueEdge.smallFaces.push(sf);\n                    }\n                    else {\n                        uniqueEdges.push({ v0: v0, v1: v1, smallFaces: [sf] });\n                    }\n                }\n            }\n        }\n    }\n    \n    var icoFaces = buildIcosahedron();\n    mainFaces = icoFaces.map(function (icoFace) { return buildAMainFace(icoFace); });\n    shareEdgeVerticesAndSphericalize();\n    mainFaces.forEach(function (mf) { return buildSmallFaces(mf); });\n    addAdjacents(); // add adjacents to each smallFace\n    makeUniqueEdges();\n}\n\nfunction draw() {\n    \n    touchCountdown--;\n    cursor(ARROW);\n    background.apply(void 0, COLORS.BG);\n    if (scene === \"PLAY\")\n        {playScene();}\n    else {\n        renderSphere();\n        if (scene === \"TITLE\")\n            {titleScene();}\n        else if (scene === \"SELECT\")\n            {selectScene();}\n        else if (scene === \"GENERATING\")\n            {generatingScene();}\n    }\n}\nfunction mouseDragged() {\n    isDragging = true;\n    if (scene === \"PLAY\")\n        {playSceneMouseDragged();}\n}\nfunction mousePressed() {\n    touchPos[0] = mouseX;\n    touchPos[1] = mouseY;\n}\nfunction mouseReleased() {\n    // was dragging?\n    if (isDragging) {\n        isDragging = false;\n        // ignore short drag\n        if (dist(mouseX, mouseY, touchPos[0], touchPos[1]) > 5) {\n            return;\n        }\n    }\n    if (touchCountdown > 0) {\n        return;\n    }\n    else {\n        touchCountdown = 5;\n    }\n    if (scene === \"PLAY\")\n        {playSceneTouchEnded();}\n    else if (scene === \"SELECT\")\n        {selectSceneTouchEnded();}\n    else if (scene === \"TITLE\")\n        {titleSceneTouchEnded();}\n}\n\n(function(){\n\tthis[\"document\" || 0].body.setAttribute(\"style\", \"touch-action: manipulation;\");\n})();\n\nsize(600, 600, P2D);\ntextFont(createFont(\"agency fb\"));\nangleMode = \"degrees\";\ntextAlign(CENTER, CENTER);\nrectMode(CENTER);\nstrokeJoin(ROUND);\nbuildMainFaces();\napplyRotation(0, 0);\n\nsounds.click = getSound(\"rpg/battle-swing\");\nsounds.splat = getSound(\"rpg/hit-splat\");\nsounds.bubble = getSound(\"rpg/water-bubble\");\nsounds.click.audio.preservesPitch = false;\nsounds.splat.audio.preservesPitch = false;\nsounds.bubble.audio.preservesPitch = false;",
+    "configVersion": 0,
+    "created": "2024-07-24T14:54:38.47615Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        52,
+        57
+      ],
+      [
+        60,
+        64
+      ],
+      [
+        102,
+        105
+      ],
+      [
+        106,
+        113
+      ],
+      [
+        115,
+        119
+      ],
+      [
+        120,
+        133
+      ],
+      [
+        134,
+        161
+      ],
+      [
+        164,
+        166
+      ],
+      [
+        167,
+        169
+      ],
+      [
+        170,
+        172
+      ],
+      [
+        175,
+        184
+      ],
+      [
+        188,
+        193
+      ],
+      [
+        195,
+        206
+      ],
+      [
+        210,
+        212
+      ],
+      [
+        213,
+        220
+      ],
+      [
+        221,
+        226
+      ],
+      [
+        227,
+        229
+      ],
+      [
+        230,
+        232
+      ],
+      [
+        233,
+        235
+      ],
+      [
+        236,
+        243
+      ],
+      [
+        244,
+        246
+      ],
+      [
+        249,
+        255
+      ],
+      [
+        256,
+        258
+      ],
+      [
+        259,
+        261
+      ],
+      [
+        263,
+        268
+      ],
+      [
+        269,
+        287
+      ],
+      [
+        288,
+        290
+      ],
+      [
+        291,
+        348
+      ],
+      [
+        349,
+        388
+      ],
+      [
+        389,
+        410
+      ],
+      [
+        433,
+        440
+      ],
+      [
+        441,
+        450
+      ],
+      [
+        452,
+        476
+      ],
+      [
+        477,
+        516
+      ],
+      [
+        518,
+        537
+      ],
+      [
+        558,
+        575
+      ],
+      [
+        577,
+        675
+      ],
+      [
+        676,
+        717
+      ],
+      [
+        718,
+        757
+      ],
+      [
+        758,
+        802
+      ],
+      [
+        806,
+        816
+      ],
+      [
+        817,
+        824
+      ],
+      [
+        826,
+        832
+      ],
+      [
+        833,
+        889
+      ],
+      [
+        890,
+        895
+      ],
+      [
+        896,
+        1015
+      ],
+      [
+        1020,
+        1029
+      ],
+      [
+        1030,
+        1037
+      ],
+      [
+        1038,
+        1041
+      ],
+      [
+        1042,
+        1045
+      ],
+      [
+        1046,
+        1089
+      ],
+      [
+        1090,
+        1098
+      ],
+      [
+        1099,
+        1105
+      ],
+      [
+        1106,
+        1132
+      ],
+      [
+        1133,
+        1247
+      ],
+      [
+        1249,
+        1283
+      ],
+      [
+        1284,
+        1324
+      ],
+      [
+        1326,
+        1337
+      ],
+      [
+        1338,
+        1362
+      ],
+      [
+        1363,
+        1365
+      ],
+      [
+        1366,
+        1377
+      ],
+      [
+        1378,
+        1381
+      ],
+      [
+        1384,
+        1408
+      ],
+      [
+        1409,
+        1416
+      ],
+      [
+        1418,
+        1443
+      ],
+      [
+        1458,
+        1562
+      ],
+      [
+        1563,
+        1767
+      ],
+      [
+        1769,
+        1785
+      ],
+      [
+        1786,
+        1790
+      ],
+      [
+        1791,
+        1794
+      ],
+      [
+        1795,
+        1816
+      ],
+      [
+        1818,
+        1820
+      ]
+    ],
+    "id": "5991094393683968"
+  },
+  "slug": "laser-loop-4",
+  "spinoffCount": 4,
+  "sumVotesIncremented": 90,
+  "title": "Laser Loop 4",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Laser Loop 4",
+  "upVoted": false,
+  "url": "/computer-programming/laser-loop-4/4793132149817344",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}
