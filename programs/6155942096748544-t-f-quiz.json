@@ -1,0 +1,89 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-15T01:26:28.235441Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_418498279246866585470809",
+    "kaid": "kaid_418498279246866585470809",
+    "nickname": "GreenLeafStudio",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/GreenLeafStudio/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6155942096748544",
+  "imagePath": "/computer-programming/tf-quiz/6155942096748544/4930297110937600.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgL2vv9n3Cgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/******************************************************************************************************************************************************************************\n* It's been a year or two atleast since I've last been active on Khan Academy.\n*\n* I decided to get back on after awhile and make a program.\n*\n* This is a T/F quiz about some interesting things that you may have not known.\n*\n* If you have any more interesting facts that you would like to tell me about and add to the program then please let me know below in the comments.\n*\n* I hope you have fun with this program and make sure to let me know what your scores are at the end.\n*\n* Thanks!\n*\n* Thanks!\n*\n* Thanks!\n*\n* Thanks!\n* \n* Here is a Link to my subpage: https://www.khanacademy.org/computer-programming/greenleafstudio-sub-page/4725116519677952 \n******************************************************************************************************************************************************************************/\nvar questions = [\"GreenLeafStudio is back\", \"The NFL team in Washington DC is called the Washington Redskins\", \"There are 219 episodes of F.R.I.E.N.D.S out right now\", \"The Tampa Bay Buccaneers won the superbowl in 2021\", \"We landed on the moon for the first time on June 20, 1969\", \"404 is an error message meaning that the internet is down.\", \"Muscles make up 30-50% of our body weight\", \"Our body is about 80% water.\", \"The author of Harry Potter was J. K. Rowling.\", \"As of May 14, 2021, the humans beaten the amount of ants on Earth\", \"Beyblades were made in China\", \"Federal Minimum wage is $7.25 per hour\", \"Addison Rae is 20 years old\", \"The salary of a president is $500,000\", \"Clouds cover up 67% of the Earth at any time\", \"Carrots help with your eyesight\", \"The average person in the US spends about two weeks of their life waiting for the red light to turn green\", \"Turkeys can fly\", \"Saturn has 7 rings\", \"The sweet potato is very closely related to the potato.\", \"France won the world cup in 2020\", \"Domesticated cats don't have night vision.\", \"Xbox has sold over 2.8 million consoles\", \"The Star Wars movies were released in order 1, 2, 3, 4, 5 and 6.\", \"Birthdays are good for you; the more birthdays you have, the longer you live.\", \"Nike originally wanted to call its company Dimension 6.\", \"The Panthers won the superbowl in 2016\", \"M&M stands for mars and moordale\", \"The Great Wall of China is longer than the distance from London to Bejing\", \"The only thing stronger than spider's silk is steel.\", \"If you touch a baby bird, the mother will reject it from that point on.\", \"Math isn't short for mathematics.\", \"Ss is short for screenshot\", \"Michael Jackson had a sister who also sang, named Jennifer.\", \"Part of April is in winter.\", \"Carbon dioxide is worse for our atmosphere than methane.\", \"Khan Academy is terrible\", \"You are awesome\"];\n{\n    var answers = [true, false, false, true, false, false, true, true, true, false, false, true, true, false, true, false, true, false, true, false, false, false, true, false, true, true, false, false, true, false, false, false, true, false, false, true, false, true];\n}\n\nvar questionOn = 0;\nvar gameState = \"mainscreen\";\nvar answer = \"\";\nvar timer = 10;\nvar timer2 = 75;\nvar needsReseting = false;\nvar score = 0;\ntextAlign(CENTER, BOTTOM);\n\nvar checkMark = function(x, y) {\n    \n    stroke(0, 255, 0);\n    strokeWeight(20);\n    line(x, y, x+18, y+15);\n    line(x+54, y-34, x+18, y+15);\n    \n};\n\nvar bigX = function(x, y) {\n    \n    stroke(255, 0, 0);\n    strokeWeight(20);\n    line(x, y, x+36, y+42);\n    line(x+36, y, x, y+42);\n    \n};\n\nvar mainMenu = function() {\n   \n    background(255, 255, 255);\n    \n    checkMark(174, 78);\n    bigX(182, 162);\n    \n    fill(0, 0, 0);\n    textSize(62);\n    text(\"TRUE\", 200, 103);\n    text(\"FALSE\", 200, 218);\n    text(\"?\", 200, 299);\n    textSize(29);\n    text(\"or\", 200, 142);\n    \n    noStroke();\n    if(mouseX >= 100 && mouseX <= 300 && mouseY >= 312 && mouseY <= 365) {\n        fill(0, 187, 255);\n        cursor(HAND);\n        if(mouseIsPressed) {\n            gameState = \"quizmode\";\n        }\n    } else {\n        cursor(ARROW);\n        fill(0, 213, 255);\n    }\n    rect(100, 312, 200, 53, 10);\n    fill(0, 0, 0);\n    textSize(30);\n    text(\"Play\", 200, 354);\n    \n};\n\nvar quizMode = function() {\n    \n    if(needsReseting) {\n        timer2 = 50;\n        needsReseting = false;\n    }\n    cursor(ARROW);\n    timer--;\n    background(255, 255, 255);\n    fill(0, 0, 0);\n    textSize(25);\n    text(questions[questionOn], 34, 11, 334, 400);\n    \n    checkMark(175, 275);\n    bigX(182, 318);\n    noStroke();\n    \n    fill(0, 0, 0);\n    if(mouseX >= 156 && mouseX <= 156+87 && mouseY >= 257 && mouseY <= 257+20 && answer === \"\") {\n        textSize(45);\n        cursor(HAND);\n        if(mouseIsPressed) {\n            answer = true;\n        }\n    } else {\n        textSize(36);\n    }\n    if(answer) {\n        textSize(45);\n    }\n    text(\"TRUE\", 200, 288);\n    if(mouseX >= 151 && mouseX <= 151+98 && mouseY >= 330 && mouseY <= 330+20 && answer === \"\") {\n        textSize(45);\n        cursor(HAND);\n        if(mouseIsPressed && timer < 0) {\n            answer = false;\n        }\n    } else {\n        textSize(36);\n    }\n    if(answer === false) {\n        textSize(45);\n    }\n    text(\"FALSE\", 200, 360);\n    \n    if(answer === answers[questionOn]) {\n        timer2--;\n        fill(0, 255, 0, 100);\n        rect(0, 0, width, height);\n        fill(0, 0, 0);\n        textSize(50);\n        text(\"Correct!\", 200, 226);\n        if(timer2 < 0) {\n            score++;\n            if(questionOn === questions.length-1) {\n                gameState = \"endscreen\";\n            } else {\n                questionOn++;\n                answer = \"\";\n            }\n            needsReseting = true;\n        }\n    }\n    if(answer !== answers[questionOn] && answer !== \"\") {\n        timer2--;\n        fill(255, 0, 0, 100);\n        rect(0, 0, width, height);\n        fill(0, 0, 0);\n        textSize(50);\n        text(\"Incorrect!\", 200, 226);\n        if(timer2 < 0) {\n            if(questionOn === questions.length-1) {\n                gameState = \"endscreen\";\n            } else {\n                questionOn++;\n                answer = \"\";\n            }\n            needsReseting = true;\n        }\n    }\n    \n};\n\nvar endScreen = function() {\n    \n    background(255, 255, 255);\n    textSize(31);\n    fill(0, 0, 0);\n    text(\"Your final score was\\n\" + score + \" out of \" + questions.length + \".\\nThat's \" + round(score/questions.length*100) + \"%!\", 200, 134);\n    if(round(score/questions.length*100) >= 75) {\n        text(\"Great job!\", 200, 170);\n    }\n    \n    noStroke();\n    if(mouseX >= 100 && mouseX <= 300 && mouseY >= 194 && mouseY <= 194+53) {\n        fill(0, 187, 255);\n        cursor(HAND);\n        if(mouseIsPressed) {\n            gameState = \"mainscreen\";\n            questionOn = 0;\n            answer = \"\";\n            timer = 10;\n            timer2 = 75;\n            needsReseting = false;\n            score = 0;\n        }\n    } else {\n        cursor(ARROW);\n        fill(0, 213, 255);\n    }\n    rect(100, 194, 200, 53, 10);\n    fill(0, 0, 0);\n    textSize(30);\n    text(\"Play Again\", 200, 236);\n    imageMode(CENTER);\n    image(getImage(\"avatars/old-spice-man\"), 200, 323, 100, 100);\n    \n};\n\nvar x = -300;\nvar y = 200;\nvar s = 0;\nvar s2 = 0;\nvar t = 200;\nvar t2 = 170;\nvar ty = 0;\nvar ty2 = 0;\nvar r = 0;\n\nvar draw = function() {\n    textAlign(CENTER, BOTTOM);\n        if(s > 6) {\n            s2+=0.3;    \n        }\n        if(t > 0 && s2 > 30) {\n            t-=3;    \n        }\n        if(t2 < 360 && t < 90) {\n            t2+=3;\n        }\n        if(x < 195 && t2 > 350) {\n            x+=10;\n            ty-=0.6;\n            ty2+=1.1;\n        }\n        if(s2 > 100) {\n            noStroke();\n            fill(0, 0, 0, r);\n            rect(0, 0, width, height);\n            r+=2;\n        }\n        if(r > 255) {\n            gameState = \"mainscreen\";\n        }\n     if(gameState === \"mainscreen\") {\n        mainMenu();\n    } else if (gameState === \"quizmode\") {\n        quizMode();\n    } else {\n        endScreen();\n    }\n};\n",
+    "configVersion": 4,
+    "created": "2021-05-17T22:52:28.410745Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        22,
+        24
+      ],
+      [
+        35,
+        42
+      ],
+      [
+        44,
+        51
+      ],
+      [
+        53,
+        84
+      ],
+      [
+        86,
+        167
+      ],
+      [
+        169,
+        203
+      ],
+      [
+        215,
+        247
+      ]
+    ],
+    "id": "4930297110937600"
+  },
+  "slug": "tf-quiz",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 71,
+  "title": "T/F Quiz",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "T/F Quiz",
+  "upVoted": false,
+  "url": "/computer-programming/tf-quiz/6155942096748544",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

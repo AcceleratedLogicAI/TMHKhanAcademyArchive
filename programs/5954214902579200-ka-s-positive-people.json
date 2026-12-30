@@ -1,0 +1,121 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-04-13T13:13:20.140393Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1140468037740861634522242",
+    "kaid": "kaid_1140468037740861634522242",
+    "nickname": "NHBubba✝",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/NHBubba/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5954214902579200",
+  "imagePath": "/computer-programming/kas-positive-people/5954214902579200/4711061615755264.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgL2Bu-rJCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/*\n \n Credit to:\n \n LP and Gray Wolf for buttons\n \n AFpants for the layout and design\n \n*/\n//Setup\nsmooth();\nnoStroke();\n\n//Click variable\nvar clicked = false;\nmousePressed = function() {\n    clicked = true;\n};\nvar Button = function(x, y, w, h, txtSize, txt, func, comeFrom) {\n    \n    //Define button variables\n    this.comeFrom = comeFrom;\n    \n    if(this.comeFrom === 0) {\n        this.x = -195;\n    }\n    else if(this.comeFrom === 1) {\n        this.x = width;\n    }\n    this.realX = x;\n    this.y = y;\n    this.w = w;\n    this.h = h;\n    this.txtSize = txtSize;\n    this.txt = (txt.toUpperCase());\n    this.func = func;\n    this.b = color(245, 227, 139);\n    this.tCol = color(155, 155, 155)/*245, 227, 139*/;\n    \n};\nButton.prototype.draw = function() {\n    \n    fill(this.b);\n    strokeWeight(8);\n    stroke(155, 155, 155);\n    rect(this.x, this.y, this.w, this.h); \n    pushStyle();\n    textSize(this.txtSize);\n    textAlign(CENTER, CENTER);\n    fill(this.tCol);\n    text(this.txt, (this.x + this.w / 2), this.y + 28);\n    popStyle();\n    \n    noStroke();\n    \n};\nButton.prototype.update = function() {\n    \n    //Change x position to the defined variable\n    this.x = lerp(this.x, this.realX, 0.1 / 2);\n    \n    //Function to check if the mouse if on the button\n    function mouseHovered(x, y, w, h) {\n        return (mouseX > x && mouseX < (x + w) && mouseY > y && mouseY < (y + h));\n    }\n\n    //If clicked and hovered\n    if(clicked && mouseHovered(this.x, this.y, this.w, this.h)) {\n        this.func();\n    }\n    \n    //If hovered\n    if(mouseHovered(this.x, this.y, this.w, this.h)) {\n        this.b = lerpColor(this.b, color(2000, 2000, 2000), 0.1);\n        this.tCol = lerpColor(this.tCol, color(0, 0, 0), 0.1);\n    }\n    else {\n        this.b = lerpColor(this.b, color(245, 227, 139), 0.1);\n        this.tCol = lerpColor(this.tCol, color(2000, 2000, 2000), 0.5);\n    }\n    \n};\n\n//Page Text – Syntax : ['TITLE_HERE', 'PAGE_CONTENT_HERE'],\nvar pages = [\n    //Why Page\n    [\n        'WHY',\n        '\\nWhy was this group created? Short answer:\\n K-Love radio station. Long answer: I was listening to\\nK-Love radio station and a few lines from a couple\\nsongs just really stood out to me. The first two\\nare from \"Mean Girls\" by Leanna Crawford\\n\\nMean girls don\\'t remeber what they said\\nWell it\\'s funny cause I can\\'t seem to forget\\n\\n and four are from Revolutionary by Josh Wilson\\n\\nWhy does kindness seem revolutionary\\nWhen did we let hate get so ordinary\\nLet\\'s turn it around flip the script\\nJudge slow love quick\\n\\nI think you understand now   : )'\n    ],\n    \n    //Join Page\n    [\n        'JOIN',\n        'Don\\'t worry, you don\\'t have to fill out a form\\nwith a bunch of questions. Joining is very\\neasy, just type a comment in tips and thanks\\nsaying you would like to join, and we\\'ll add\\nyou to the members page ASAP! Of course,\\nyou will still be expected to follow the\\nguidelines and if you repeatedly break the\\nguidelines we have the right to ask you to\\nleave.\\n\\nWe sincerely hope that you decide to join!'\n    ],\n    \n    //Members Page\n    [\n        'MEMBERS',\n        [\n            'AFpants', \n            'NHBubba#JesusIsKing', \n            'TobyTheCoder', \n            'AlphaSierra', \n            'LP The Code Guy',\n            'Challenge',\n            'Samwise',\n            'leaf ₮he ⋐ool ↁude',\n            'NYXisNIGHT12',\n            'RavioliBudgie12',\n            'Krisha Nayak',\n            'arden.shi2012',\n            'Neoilluitom',\n            '🌽 pudding 🌻',\n            'Разведка',\n            'legooolas',\n            '𝕌𝕛𝕚𝕔𝕠 𝕄.',\n            'Electric Dolphin ⚡️🐬 ',\n            'PiCeraDragonite ₮he ⋐ool ↁude',\n            'RW Holmes',\n            'Bubbles #LovedByJesus!',\n            'βlank ΣxpressioͶ',\n            'քʀօӼɨʍǟ ₮he ⋐ool ↁudette',\n            'Andrew Killillay',\n            'James ₮he ⋐ool ↁude#vortanFTW',\n        \n             'ᏣᎥᎡᎡUᏕ',\n             '\\/\\/ |-| /- T ` $ |_| P Y 0 |_|ඞ',\n             '☆*: .｡.Ͼŀøυďʏ.｡.:*☆',\n             'ᑕake 卂nd Cookies ₮he ⋐ool ᘜirl',\n             'Moonshadow🐶',\n             '∂яαgσηqυεεη',\n             'Pikachu!!',\n             'Bertha L.',\n             'Zachary K.',\n             '✶Aleena!✶ {FROSTINE}',\n             '𝕏𝕩𝕊𝕠𝕝𝕠ℕ𝕦𝕘𝕘𝕖𝕥𝕩𝕏',\n             'ℤ𝕖𝕍𝕠𝕚𝕚𝕕 [Frostine]',\n             'Xavi Guarneros',\n             'TechnoBlad',\n             'Ram Izach Simbre',\n             '【A d i t y a】←',\n             'Mila-Ala-Yara Ali🕊✡✝☪🕉☸',\n             'DittoGirl {TWL}',\n             'Anna ₮he ⋐ool Girl#STCFA',\n             'Ultimate #TeamAviconazul',\n             'Pippin 24',\n             'elizabeth',\n             'Crafter #Team Lappa',\n             '𝔹𝕠𝕠𝕞𝕤𝕝𝕒𝕟𝕘',\n             'Eᴍᴀᴀɴ (BIO)',\n             \n\n        ]\n    ],\n    \n    //About Page\n    [\n        'ABOUT',\n        'This is a group of programmers dedicated to\\nmaking Khan Academy a better place.\\nWhether by just thinking before commenting,\\nor doing something big as a massive project\\nhighlighting awesome things people on and\\noff Khan Academy have been  doing. We\\nhope to make Khan Academy a place where\\npeople come to be encouraged, a place that\\nhighlights the good, but most of all a place\\nfor everyone to come together, and enjoy it.'\n    ]\n];\n\n//Scene\nvar scene = \"Home\";\nvar homeButtons = [\n    new Button(50, 235, 130, 60, 25, 'Join', function() {\n        scene = 'Join';\n    }, 0),\n    new Button(211, 235, 130, 60, 25, 'Why', function() {\n        scene = 'Why';\n    }, 0),\n    new Button(50, 323, 130, 60, 25, 'About', function() {\n        scene = 'About';\n    }, 1),\n    new Button(211, 323, 130, 60, 21, 'Members', function() {\n        scene = 'Members';\n    }, 1)\n];\nvar backButton = new Button(10, 10, 108, 60, 25, '<––', function() {\n    scene = 'Home';\n}, 0);\n\n//Scenes\nvar Home = function() {\n\n    background(245, 227, 139);\n    fill(155, 155, 155);\n    textSize(55);\n    textAlign(CENTER, TOP);\n    text(\"KA's\\nPositive People\", 200, 30);\n    \n    for(var h = 0; h < homeButtons.length; h++) {\n        homeButtons[h].draw();\n        homeButtons[h].update();\n    }\n    \n};\n{\nvar whyScroll = 5;\nvar upSpeedTransition = false;\nvar downSpeedTransition = false;\nvar scrollingSpeed = 0;\n}//Variables for why page\nvar Why = function() {\n    \n    background(245, 237, 139);\n    \n    textSize(17);\n    fill(155, 155, 155);\n    text(pages[0][1], 200, 100 + whyScroll);\n    \n    \n    fill(245, 237, 139);\n    rect(-1, -1, width + 1, 124);\n    \n    textAlign(CENTER, TOP);\n    \n    textSize(55);\n    \n    fill(155, 155, 155);\n    text(pages[0][0], 200, -3);\n    \n    //Increasing & Decreasing speed for scroll\n    if(keyIsPressed && keyCode === UP) {\n        upSpeedTransition = true;\n        downSpeedTransition = false;\n    }\n    else if(keyIsPressed && keyCode === DOWN) {\n        upSpeedTransition = false;\n        downSpeedTransition = true;\n    }\n    else {\n        upSpeedTransition = false;\n        downSpeedTransition = false;\n        scrollingSpeed = lerp(scrollingSpeed, 0, 0.1 / 2);\n    }\n    \n    if(upSpeedTransition) {\n        scrollingSpeed = lerp(scrollingSpeed, -5, 0.1);\n    }\n    else if(downSpeedTransition) {\n        scrollingSpeed = lerp(scrollingSpeed, 5, 0.1);\n    }\n    \n    if(whyScroll >= 38) {\n        whyScroll = 38;\n    }\n    else if(whyScroll <= -108) {\n        whyScroll = -108;\n    }\n    \n};\nvar Join = function() {\n    \n    background(245, 237, 139);\n\n    fill(155, 155, 155);\n    \n    textAlign(CENTER, TOP);\n    \n    textSize(55);\n    \n    fill(155, 155, 155);\n    text(pages[1][0], 200, 3);\n    \n    textSize(20);\n    \n    text(pages[1][1], 200, 100);\n\n    \n};\n\n{\nvar mScroll = 0;\nvar mupSpeedTransition = false;\nvar mdownSpeedTransition = false;\nvar mscrollingSpeed = 0;\n}//Variables for members page\nvar Members = function() {\n    \n    background(245, 237, 139);\n    \n    fill(155, 155, 155);\n    textSize(20);\n    \n    textAlign(LEFT, TOP);\n    for(var m = 0; m < pages[2][1].length; m++) {\n        text('• ' + pages[2][1][m], 37, mScroll + 120 + m * 27);\n    }\n    \n    fill(245, 237, 139);\n    rect(-1, -21, width + 1, 142);\n    \n    fill(155, 155, 155);\n    textAlign(CENTER, TOP);\n    textSize(55);\n    text(\"Members\", 200, 14);\n    \n    \n    //Increasing & Decreasing speed for scroll\n    if(keyIsPressed && keyCode === UP) {\n        mupSpeedTransition = true;\n        mdownSpeedTransition = false;\n    }\n    else if(keyIsPressed && keyCode === DOWN) {\n        mupSpeedTransition = false;\n        mdownSpeedTransition = true;\n    }\n    else {\n        mupSpeedTransition = false;\n        mdownSpeedTransition = false;\n        mscrollingSpeed = lerp(mscrollingSpeed, 0, 0.1 / 2);\n    }\n    \n    if(mupSpeedTransition) {\n        mscrollingSpeed = lerp(mscrollingSpeed, -5, 0.1);\n    }\n    else if(mdownSpeedTransition) {\n        mscrollingSpeed = lerp(mscrollingSpeed, 5, 0.1);\n    }\n    \n    if(mScroll >= 38) {\n        mScroll = 38;\n    }\n    \n};\nvar About = function() {\n    background(245, 237, 139);\n    \n    fill(155, 155, 155);\n    \n    textAlign(CENTER, TOP);\n    \n    textSize(55);\n    \n    text(pages[3][0], 230, 3);\n    \n    textSize(20);\n    \n    text(pages[3][1], 200, 100);\n};\n\ndraw = function() {\n    \n    whyScroll += scrollingSpeed;\n    mScroll += mscrollingSpeed;\n    \n    switch(scene) {\n        \n        case \"Home\" :\n        Home();\n        break;\n        \n        case \"Why\" :\n        Why();\n        break;\n        \n        case \"Join\" :\n        Join();\n        break;\n        \n        case \"Members\" :\n        Members();\n        break;\n        \n        case \"About\" :\n        About();\n        break;\n        \n    }\n    \n    if(scene !== 'Home') {\n        backButton.draw();\n        backButton.update();\n    }\n    \n    clicked = false;\n    \n};\n",
+    "configVersion": 4,
+    "created": "2021-05-23T00:19:43.624839Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        15,
+        17
+      ],
+      [
+        18,
+        39
+      ],
+      [
+        40,
+        55
+      ],
+      [
+        56,
+        81
+      ],
+      [
+        84,
+        162
+      ],
+      [
+        166,
+        179
+      ],
+      [
+        180,
+        182
+      ],
+      [
+        185,
+        198
+      ],
+      [
+        199,
+        204
+      ],
+      [
+        205,
+        253
+      ],
+      [
+        254,
+        272
+      ],
+      [
+        274,
+        279
+      ],
+      [
+        280,
+        327
+      ],
+      [
+        328,
+        342
+      ],
+      [
+        344,
+        380
+      ]
+    ],
+    "id": "4711061615755264"
+  },
+  "slug": "kas-positive-people",
+  "spinoffCount": 2,
+  "sumVotesIncremented": 103,
+  "title": "KA's Positive People",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "KA's Positive People",
+  "upVoted": false,
+  "url": "/computer-programming/kas-positive-people/5954214902579200",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

@@ -1,0 +1,102 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-10-14T14:38:24.576268Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5439277552418816",
+  "imagePath": "/computer-programming/spin-off-of-animation-station-1-khantober/5439277552418816/5080849044783104.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOPy59_UCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Animation Station #1 [Khantober]",
+    "url": "/computer-programming/animation-station-1-khantober/5431324850044928"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**Started 10/6/22 \n Finished 10/9/22\n Released 10/12/22\nDid you notice that oh-noes is keep on not working?\nSub or you will explode!\nhttps://www.khanacademy.org/computer-programming/subpage-for-the-multiverse-hero/4953095865843712**/\n// Variables and Setup\nsize(400, 400, P3D); // Hahaha 3D\n// Time Vars\nvar time = 1900;\nvar timePlus = 1;\nvar framerRate = 100; // Speed\nvar paused = false; // If you want to pause it\nvar thumbnail = false;\nframeRate(framerRate);\n// Scope Vars for second scene\nvar scopeZone = 0;\nvar scopeZonePlus = 1;\nvar scopeY = 0;\nvar scopeYPlus = 1;\nvar tree = function(x, y, s){\n    pushMatrix();\n    translate(x, y);\n    scale(s);\n    // Trunk\n    fill(171, 48, 48);\n    rect(0, 0, 30, 100);\n    // Top\n    fill(0, 173, 52);\n    triangle(-20, 0, 50, 0, 10, -100);\n    popMatrix();\n    };\nvar textX2 = 0;\nvar subtitleBox = function(x, y, w, h, t){\n    textX2 += 0.1;\n    // Subtitle Box\nfill(0, 0, 0, 130);\nrect(x, y, w, h);\n// Text\nfill(255, 255, 255);\ntextSize(20);\ntext(t.substring(0, textX2), x + 10, y + 20);\n\n};\nvar fireX = 10;\nvar fire = function(x, y, s){\n    // Fire\n    pushMatrix();\n    noStroke();\n    translate(x, y);\n    scale(s);\n    fill(255, 64, 64);\n    triangle(fireX, 0, 0, 20, 20, 20);\n    fill(255, 136, 0);\n    triangle(fireX, 5, 5, 20, 15, 20);\n    fill(255, 230, 0);\n    triangle(fireX, 10, 15, 20, 10, 20);\n    fireX += 0.5;\n    if (fireX >= 15){\n        fireX = 5;\n    }\n    popMatrix();};\nvar stickMan = function(x, y, scene, color, face, r, g, b, t){ \n// Stick Man\nnoFill();\n// Coloring\nswitch (color){\n    case \"black\":\n    stroke(0);\n    break;\n    case \"white\":\n    stroke(255, 255, 255);\n    break;\n    case \"red\":\n    stroke(255, 0, 0);\n    break;\n    case \"blue\":\n    stroke(0, 0, 255);\n    break;\n    case \"green\":\n    stroke(0, 255, 0);\n    break;\n    case \"blue-green\":\n    stroke(0, 255, 255);\n    break;\n    case \"custom\":\n    stroke(r, g, b, t);\n    break;\n}\n\nstrokeWeight(5);\npushMatrix();\ntranslate(x, y);\nswitch (face){\n    case \"smile\":\n        point(-5, -5);\n        point(5, -5);\n        arc(0, 5, 10, 5, 0, 180);\n        break;\n        case \"frown\":\n        point(-5, -5);\n        point(5, -5);\n        arc(0, 5, 10, -5, 0, 180);\n        break;\n        case \"blank\":\n        point(-5, -5);\n        point(5, -5);\n        line(-5, 5, 5, 5);\n        break;\n}\nswitch (scene){\n    case 1:\n// Head\nellipse(0, 0, 30, 30);\n// Back, Which is 50 pixels down\nline(0, 15, 0, 50);\n// Right-hand Leg 30 pixels down, 20 pixels right\nline(20, 80, 0, 50);\n// Left-hand Leg 30 pixels down, 20 pixels left\nline(-20, 80, 0, 50);\n// Right-hand Hand 20 pixels down, 30 right\nline(30, 40, 0, 20);\n// Left-hand Hand 20 pixels down, 30 left\nline(-30, 40, 0, 20);\npopMatrix();\nbreak;\n    case 2:\n// Head\nellipse(0, 0, 30, 30);\n// Back, Which is 50 pixels down\nline(0, 15, 0, 50);\n// Right-hand Leg 30 pixels down, 20 pixels right\nline(20, 80, 0, 50);\n// Left-hand Leg 30 pixels down, 20 pixels left\nline(-20, 80, 0, 50);\n// Right-Hand Hand 0 pixels down, 30 right\nline(30, 20, 0, 20);\n// Left-hand Hand 20 pixels down, 30 left\nline(-30, 40, 0, 20);\npopMatrix();\nbreak;\ncase 3:\n// Head\nellipse(0, 0, 30, 30);\n// Back, Which is 50 pixels down\nline(0, 15, 0, 50);\n// Right-hand Leg 30 pixels down, 20 pixels right\nline(20, 80, 0, 50);\n// Left-hand Leg 30 pixels down, 20 pixels left\nline(-20, 80, 0, 50);\n// Right-Hand Hand 20 pixels down, 30 right\nline(30, 40, 0, 20);\n// Left-hand Hand 0 pixels down, 30 left\nline(-30, 20, 0, 20);\npopMatrix();\nbreak;\ncase 4:\n// Head\nellipse(0, 0, 30, 30);\n// Back, Which is 50 pixels down\nline(0, 15, 0, 50);\n// Right-hand Leg 30 pixels down, 20 pixels right\nline(20, 80, 0, 50);\n// Left-hand Leg 30 pixels down, 20 pixels left\nline(-20, 80, 0, 50);\n// Right-Hand Hand 20 pixels down, 30 right\nline(30, 20, 0, 20);\n// Left-hand Hand 0 pixels down, 30 left\nline(-30, 20, 0, 20);\npopMatrix();\nbreak;\n}\n};\nnoStroke();    \ntextFont(createFont(\"Roboto Medium\"));\n// Draw Function\ndraw = function() {\nmouseReleased = function(){\nthumbnail = false;\n};\n    if (thumbnail === true){\n        // Background\n        background(255, 255, 255);\n        // Stickman\n        stickMan(50, 50, 2, \"black\", \"frown\");\n        \n       \n// Title\nfill(0, 0, 0);\ntextSize(20);\ntext(\"ANIMATION STATION EPISODE #2:\\n           The Beginning Part 2\\n\\n\\n\\n\\n\\n\\n\\n\\n Click to Begin!\", 20, 20);\nfill(255, 0, 0);\ntext(\"***SOUND WARNING***\", 170, 400);\n    }\n    if (thumbnail === false){\n    // timer goes tick\n    if (paused === false){\n    time += timePlus;}\n \n\n    if (mouseIsPressed){\n        timePlus = 1;\n    }\n    // Logo\n    if (time >= 0 && time <= 400){\n        // Background\n        background(255, 255, 255);\n        // Head\n        noFill();\n        stroke(0, 0, 0);\n        strokeWeight(5);\n        ellipse(100, 200, 50, 50);\n        // Eyes\n        point(100, 185);\n    point(110, 185);\n    // Mouth\n    arc(100, 200, 20, 20, 0, 180);\n    // Body\n    line(100, 225, 100, 300);\n    // Hands starting with left-hand\n    line(100, 260, 75, 240); \n    line(100, 260, 150, 210);\n    // Legs\n    line(75, 350, 100, 300);\n    line(125, 350, 100, 300);\n    // Text\n    fill(0, 0, 0);\n    textSize(100);\n    text(\"TMH\", 100, 180);\n    noStroke();\n    }\n    if (time >= 400 && time <= 800){ \n        noStroke();\n    // Background\n    background(0, 200, 255);\n    // Back\n    fill(201, 201, 201);\n    rect(height/4, width/2, height/2, width/2);\n    // Roof \n    triangle(75, 200, 325, 200, 200, 75);\n    // Logo\n    // Back\n    fill(0, 106, 255);\n    rect(100, 200, 200, 50);\n    // Text\n    fill(255, 255, 0);\n    textSize(30);\n    text(\"Codemart\", 100, 240);\n    // Logo\n    stroke(255, 255, 0);\n    line(270, 210, 270, 220);\n    line(270, 230, 270, 240);\n    line(250, 225, 260, 225);\n    line(290, 225, 280, 225);\n    // Doors\n    noStroke();\n    fill(255, 255, 255);\n    rect(150, 300, 100, 100);\n    // Line\n    strokeWeight(1);\n    stroke(0, 0, 0);\n    line(200, 300, 200, 400);\n    // Handles\n    line(210, 340, 210, 360);\n    line(190, 340, 190, 360);\n    }\n    if (time >= 800 && time <= 1800){ \n        noStroke();\n    // Background\n    background(0, 200, 255);\n    // Back\n    fill(201, 201, 201);\n    rect(height/4, width/2, height/2, width/2);\n    // Roof \n    triangle(75, 200, 325, 200, 200, 75);\n    // Logo\n    // Back\n    fill(0, 106, 255);\n    rect(100, 200, 200, 50);\n    // Text\n    fill(255, 255, 0);\n    textSize(30);\n    text(\"Codemart\", 100, 240);\n    // Logo\n    strokeWeight(2);\n    stroke(255, 255, 0);\n    line(270, 210, 270, 220);\n    line(270, 230, 270, 240);\n    line(250, 225, 260, 225);\n    line(290, 225, 280, 225);\n    // Doors\n    noStroke();\n    fill(255, 255, 255);\n    rect(150, 300, 100, 100);\n    // Line\n    stroke(0, 0, 0);\n    line(200, 300, 200, 400);\n    // Handles\n    line(210, 340, 210, 360);\n    line(190, 340, 190, 360);\n    // Circle \n    noFill();\n    strokeWeight(400);\n    ellipse(width/2, height/2 + scopeY, 1000 - scopeZone, 1000 - scopeZone);\n    scopeZone += scopeZonePlus;\n    if (scopeZone >= 500){\n        scopeZonePlus = 0;\n        scopeY += scopeYPlus;\n    }\n    if (scopeY >= 150){\n        scopeYPlus = 0;\n    }\n    }\n    if (time >= 1800 && time <= 2400){ \n        noStroke();\n    // Background\n    background(0, 200, 255);\n    // Back\n    fill(201, 201, 201);\n    rect(height/4, width/2, height/2, width/2);\n    // Roof \n    triangle(75, 200, 325, 200, 200, 75);\n    // Logo\n    // Back\n    fill(0, 106, 255);\n    rect(100, 200, 200, 50);\n    // Text\n    fill(255, 255, 0);\n    textSize(30);\n    text(\"Codemart\", 100, 240);\n    // Logo\n    strokeWeight(2);\n    stroke(255, 255, 0);\n    line(270, 210, 270, 220);\n    line(270, 230, 270, 240);\n    line(250, 225, 260, 225);\n    line(290, 225, 280, 225);\n    // Doors\n    noStroke();\n    fill(255, 255, 255);\n    rect(150, 300, 100, 100);\n    // Line\n    stroke(0, 0, 0);\n    line(200, 300, 200, 400);\n    // Handles\n    line(210, 340, 210, 360);\n    line(190, 340, 190, 360);\n    // Circle \n    noFill();\n    strokeWeight(400);\n    ellipse(width/2, height/2 + scopeY, 1000 - scopeZone, 1000 - scopeZone);\n    scopeZone += scopeZonePlus;\n    if (scopeZone >= 500){\n        scopeZonePlus = 0;\n        scopeY += scopeYPlus;\n    }\n    if (scopeY >= 150){\n        scopeYPlus = 0;\n    }\n    }\n   \n    \n    }\n};\n\n\n// Longest Program Yet!!",
+    "configVersion": 4,
+    "created": "2022-12-06T15:16:00.014901Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        20,
+        31
+      ],
+      [
+        33,
+        43
+      ],
+      [
+        45,
+        61
+      ],
+      [
+        62,
+        172
+      ],
+      [
+        180,
+        193
+      ],
+      [
+        196,
+        197
+      ],
+      [
+        204,
+        230
+      ],
+      [
+        231,
+        265
+      ],
+      [
+        266,
+        312
+      ]
+    ],
+    "id": "5080849044783104"
+  },
+  "slug": "spin-off-of-animation-station-1-khantober",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"Animation Station #1 [Khantober]\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"Animation Station #1 [Khantober]\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-animation-station-1-khantober/5439277552418816",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

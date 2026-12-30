@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI GAME</title>
+    <style>
+        canvas {
+            border: 1px solid black;
+            display: block;
+            margin: auto;
+            background: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="gameCanvas" width="600" height="400"></canvas>
+    <script>
+        var canvas = document.getElementById('gameCanvas');
+        var ctx = canvas.getContext('2d');
+
+        var player;
+        var obstacles = [];
+        var playerBullets = [];
+        var enemyBullets = [];
+        var enemies = [];
+        var gunTypes = [
+            { name: 'normal', range: 500 },
+            { name: 'scatter', range: 300 },
+            { name: 'explosive', range: 200 }
+        ];
+        var currentGun = 0;
+        var gunCooldown = 0;
+        var cooldownTime = 500;
+        var isFiring = false;
+
+        var cameraOffsetX = 0;
+        var cameraOffsetY = 0;
+
+        function setup() {
+            player = new Player(canvas.width / 2, canvas.height / 2);
+            generateObstacles();
+            generateEnemies();
+            requestAnimationFrame(gameLoop);
+        }
+
+        function gameLoop() {
+            update();
+            draw();
+            requestAnimationFrame(gameLoop);
+        }
+
+        function update() {
+            if (gunCooldown > 0) {
+                gunCooldown -= 16; // Assuming ~60fps
+            }
+
+            player.update();
+            createBullets();
+
+            playerBullets.forEach(function(bullet) {
+                bullet.update();
+            });
+
+            enemies.forEach(function(enemy) {
+                enemy.update();
+                enemy.shoot();
+            });
+
+            enemyBullets.forEach(function(bullet) {
+                bullet.update();
+            });
+
+            handleCollisions();
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillText('Health: ' + player.health, 10, 20);
+            ctx.save();
+            ctx.translate(-cameraOffsetX, -cameraOffsetY);
+            player.display();
+
+            playerBullets.forEach(function(bullet) {
+                bullet.display();
+            });
+
+            enemies.forEach(function(enemy) {
+                enemy.display();
+            });
+
+            enemyBullets.forEach(function(bullet) {
+                bullet.display();
+            });
+
+            obstacles.forEach(function(obstacle) {
+                obstacle.display();
+            });
+
+            ctx.restore();
+        }
+
+        function mousePressed() {
+            isFiring = true;
+        }
+
+        function mouseReleased() {
+            isFiring = false;
+        }
+
+        function keyPressed(event) {
+            if (event.key === '1') currentGun = 0;
+            if (event.key === '2') currentGun = 1;
+            if (event.key === '3') currentGun = 2;
+        }
+
+        function generateObstacles() {
+            obstacles = [
+                new Obstacle('circle', 200, 200, 50, 50),
+                new Obstacle('rectangle', 400, 300, 100, 50),
+                new Obstacle('rotated', 600, 150, 80, 80),
+                new Obstacle('slowing', 300, 400, 150, 30),
+                new Obstacle('slowing', 500, 450, 200, 30)
+            ];
+        }
+
+        function generateEnemies() {
+            for (var i = 0; i < 3; i++) {
+                var x = Math.random() * canvas.width;
+                var y = Math.random() * canvas.height;
+                enemies.push(new Enemy(x, y));
+            }
+        }
+
+        function createBullets() {
+            if (isFiring && gunCooldown <= 0) {
+                var bullet = new Bullet(player.x, player.y, mouseX + cameraOffsetX, mouseY + cameraOffsetY, gunTypes[currentGun], "player");
+                playerBullets.push(bullet);
+                gunCooldown = cooldownTime;
+            }
+        }
+
+        function handleCollisions() {
+            // Check player bullets against obstacles and enemies
+            playerBullets.forEach(function(bullet) {
+                // Check collision with obstacles
+                obstacles.forEach(function(obstacle) {
+                    if (obstacle.collides(bullet.x, bullet.y, bullet.size)) {
+                        bullet.remove = true;
+                    }
+                });
+
+                enemies.forEach(function(enemy) {
+                    if (enemy.collides(bullet.x, bullet.y, bullet.size)) {
+                        enemy.takeDamage(bullet.type);
+                        bullet.remove = true;
+                    }
+                });
+            });
+
+            enemyBullets.forEach(function(bullet) {
+                if (bullet.collides(player.x, player.y, player.size)) {
+                    player.takeDamage(10);
+                    bullet.remove = true;
+                }
+
+                obstacles.forEach(function(obstacle) {
+                    if (obstacle.collides(bullet.x, bullet.y, bullet.size)) {
+                        bullet.remove = true;
+                    }
+                });
+            });
+
+            playerBullets = playerBullets.filter(function(b) { return !b.remove; });
+            enemyBullets = enemyBullets.filter(function(b) { return !b.remove; });
+            enemies = enemies.filter(function(e) { return e.health > 0; });
+        }
+
+        function Player(x, y) {
+            this.x = x;
+            this.y = y;
+            this.speed = 1;
+            this.size = 20;
+            this.health = 100;
+        }
+
+        Player.prototype.update = function() {
+            var nextX = this.x;
+            var nextY = this.y;
+
+            if (keys['w']) nextY -= this.speed;
+            if (keys['s']) nextY += this.speed;
+            if (keys['a']) nextX -= this.speed;
+            if (keys['d']) nextX += this.speed;
+
+            if (!this.isColliding(nextX, this.y)) this.x = nextX;
+            if (!this.isColliding(this.x, nextY)) this.y = nextY;
+        };
+
+        Player.prototype.isColliding = function(nextX, nextY) {
+            return obstacles.some(function(obstacle) {
+                return obstacle.collides(nextX, nextY, this.size);
+            }, this);
+        };
+
+        Player.prototype.takeDamage = function(amount) {
+            this.health -= amount;
+            if (this.health < 0) this.health = 0;
+        };
+
+        Player.prototype.display = function() {
+            ctx.fillStyle = 'blue';
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fill();
+        };
+
+        function Bullet(x, y, targetX, targetY, gunType, owner) {
+            this.x = x;
+            this.y = y;
+            this.size = 10;
+            this.remove = false;
+            this.type = gunType.name;
+            this.range = gunType.range;
+            this.travelDistance = 0;
+
+            var dir = {
+                x: (targetX - x),
+                y: (targetY - y)
+            };
+            var length = Math.sqrt(dir.x * dir.x + dir.y * dir.y);
+            this.velocity = { x: (dir.x / length) * 1, y: (dir.y / length) * 1 }; // Speed of the bullet
+        }
+
+        Bullet.prototype.update = function() {
+            this.x += this.velocity.x;
+            this.y += this.velocity.y;
+            this.travelDistance += Math.sqrt(this.velocity.x * this.velocity.x + this.velocity.y * this.velocity.y);
+
+            if (this.travelDistance >= this.range || this.x < 0 || this.x > canvas.width * 2 || this.y < 0 || this.y > canvas.height * 2) {
+                this.remove = true;
+            }
+        };
+
+        Bullet.prototype.display = function() {
+            ctx.fillStyle = this.type === 'normal' ? 'red' : this.type === 'scatter' ? 'green' : 'blue';
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fill();
+        };
+
+        Bullet.prototype.collides = function(px, py, size) {
+            return Math.hypot(px - this.x, py - this.y) < (this.size / 2 + size / 2);
+        };
+
+        function Enemy(x, y) {
+            this.x = x;
+            this.y = y;
+            this.size = 30;
+            this.health = 100;
+            this.shootCooldown = 0;
+            this.shootTime = 2000;
+        }
+
+        Enemy.prototype.update = function() {
+            if (this.shootCooldown > 0) {
+                this.shootCooldown -= 16; // Assuming ~60fps
+            }
+        };
+
+        Enemy.prototype.display = function() {
+            ctx.fillStyle = 'magenta';
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fill();
+        };
+
+        Enemy.prototype.collides = function(px, py, bulletSize) {
+            return Math.hypot(px - this.x, py - this.y) < (this.size / 2 + bulletSize / 2);
+        };
+
+        Enemy.prototype.shoot = function() {
+            if (this.shootCooldown <= 0) {
+                var bullet = new Bullet(this.x, this.y, player.x + Math.random() * 100 - 50, player.y + Math.random() * 100 - 50, gunTypes[currentGun], "enemy");
+                enemyBullets.push(bullet);
+                this.shootCooldown = this.shootTime;
+            }
+        };
+
+        Enemy.prototype.takeDamage = function(damage) {
+            this.health -= damage;
+            if (this.health < 0) this.health = 0;
+        };
+
+        function Obstacle(type, x, y, width, height) {
+            this.type = type;
+            this.x = x;
+            this.y = y;
+            this.width = width;
+            this.height = height;
+        }
+
+        Obstacle.prototype.display = function() {
+            ctx.fillStyle = '#666';
+            if (this.type === 'circle') {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.width / 2, 0, Math.PI * 2);
+                ctx.fill();
+            } else if (this.type === 'rectangle') {
+                ctx.fillRect(this.x, this.y, this.width, this.height);
+            } else if (this.type === 'rotated') {
+                ctx.save();
+                ctx.translate(this.x + this.width / 2, this.y + this.height / 2);
+                ctx.rotate(Math.PI / 4);
+                ctx.fillRect(-this.width / 2, -this.height / 2, this.width, this.height);
+                ctx.restore();
+            } else if (this.type === 'slowing') {
+                ctx.fillStyle = 'rgba(150, 0, 0, 0.5)';
+                ctx.fillRect(this.x, this.y, this.width, this.height);
+            }
+        };
+
+        Obstacle.prototype.collides = function(px, py, bulletSize) {
+            if (this.type === 'circle') {
+                return Math.hypot(px - this.x, py - this.y) < (this.width / 2 + bulletSize / 2);
+            } else if (this.type === 'rectangle') {
+                return px > this.x && px < this.x + this.width && py > this.y && py < this.y + this.height;
+            }
+            return false;
+        };
+
+        var keys = {};
+        window.addEventListener('keydown', function(event) {
+            keys[event.key] = true;
+        });
+
+        window.addEventListener('keyup', function(event) {
+            keys[event.key] = false;
+        });
+
+        canvas.addEventListener('mousedown', mousePressed);
+        canvas.addEventListener('mouseup', mouseReleased);
+        canvas.addEventListener('mousemove', function(event) {
+            var rect = canvas.getBoundingClientRect();
+            mouseX = event.clientX - rect.left;
+            mouseY = event.clientY - rect.top;
+        });
+
+        var mouseX = canvas.width / 2;
+        var mouseY = canvas.height / 2;
+
+        setup();
+    </script>
+</body>
+</html>

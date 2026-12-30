@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-25T16:07:22.000253Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4780539733524480",
+  "imagePath": "/computer-programming/kas-first-169-game/4780539733524480/5739131982757888.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJulgvy-CAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\nStarted 7/21/24\nFinished 7/25/24\n**/\n\n// Variables\nframeRate(60);\nvar health = 100; \nvar rightPressed = false;\nvar leftPressed = false;\nvar upPressed = false;\nvar downPressed = false;\nvar keys = [];\nvar charSpeed = 2;\nvar charX = 177;\nvar charY = 145;\nvar charW = 20;\nvar charH = 20;\nvar colW = 90;\nvar colH = 40;\nvar colX = 200;\nvar colY = 200;\nvar t = 0;\nvar g = 210;\nvar gPlus = 0;\nvar plus1 = 0;\nvar plus1a = 1;\nvar level = 0;\nvar move = 1;\n// Draw\ndraw = function() {\n    if (width < 1200 || height < 675){\n\n\nprintln(\"https://www.khanacademy.orgcomputer-programming/kas-first-169-game/4780539733524480?height=675&width=1200&editor=no\");\n}\nbackground(10, 10, g);\ng += 0.1;\n if (g >= 250){\ng = 210;\n}\n\nvar collision = function(colX, colY, colW, colH){\nthis.colX = colX;\nthis.colY = colY;\nthis.colW = colW;\nthis.colH = colH;\n\ncollision.prototype.draw = function() {\n    fill(38, 255, 0);\n    rect(this.colX, this.colY, this.colW, this.colH);\n};\ncollision.prototype.collide = function() {\n    // TOP\n    if (charY + charH >= this.colY &&  charY + charH <= this.colY + charSpeed &&  charX + charW >= colX && charX <= colX + this.colW){\n        charY = this.colY - charH;\n        health--;\n    } else {\n        charSpeed = 2;\n    }\n    // Bottom\n    if (charY >= this.colY + this.colH - charSpeed && charY <= this.colY + this.colH && charX + charW >= this.colX && charX <= this.colX + this.colW){\n        charY = this.colY + this.colH+charSpeed;\n        health--;\n    } else {\n        charSpeed = 2;\n    }\n    // Left\n    if (charX + charW >= this.colX &&  charX + charW <= this.colX + charSpeed &&  charY + charH >= this.colY && charY <= this.colY + this.colH){\n        charX = this.colX - charW;\n        health--;\n    } else {\n        charSpeed = 2;\n    }\n    // Right\n    if (charX >= this.colX + this.colW - charSpeed && charX <= this.colX + this.colW && charY + charH >= this.colY && charY <= this.colY + this.colH){\n        charX = this.colX + this.colW+charSpeed;\n        health--;\n    } else {\n        charSpeed = 2;\n    }\n};\ncollision.prototype.levelUp = function() {\n    // TOP\n    if (charY + charH >= this.colY &&  charY + charH <= this.colY + charSpeed &&  charX + charW >= colX && charX <= colX + this.colW){\n        charY = this.colY - charH;\n    } else {\n        charSpeed = 2;\n    }\n    // Bottom\n    if (charY >= this.colY + this.colH - charSpeed && charY <= this.colY + this.colH && charX + charW >= this.colX && charX <= this.colX + this.colW){\n        charY = this.colY + this.colH+charSpeed;\n    } else {\n        charSpeed = 2;\n    }\n    // Left\n    if (charX + charW >= this.colX &&  charX + charW <= this.colX + charSpeed &&  charY + charH >= this.colY && charY <= this.colY + this.colH){\n        charX = this.colX - charW;\n    } else {\n        charSpeed = 2;\n    }\n    // Right\n    if (charX >= this.colX + this.colW - charSpeed && charX <= this.colX + this.colW && charY + charH >= this.colY && charY <= this.colY + this.colH){\n        charX = this.colX + this.colW+charSpeed;\n    } else {\n        charSpeed = 2;\n    }\n};\n};\n\n\n    keyPressed = function() {keys[keyCode] = true;};\n   keyReleased = function(){keys[keyCode] = false;};\n   // laser Loops\n   for (var level1 = 0; level1 <= level; level1++){\n    var collision2 = new collision(0 + level1 + move, 0 + level1, random(1, 20), random(1, 20));\n    collision2.draw();\n    collision2.collide();\n    } \n\n    for (var level1 = 0; level1 <= level; level1 += 10){\n    var collision2 = new collision(0 + level1 + move, 0 - level1 + 1000, random(1, 20), random(1, 20));\n    collision2.draw();\n    collision2.collide();\n    } \n        for (var level1 = 0; level1 <= level; level1 += 10){\n    var collision2 = new collision(410 + level1 + move, + 405, random(1, 20), random(1, 20));\n    collision2.draw();\n    collision2.collide();\n    } \n    for (var level1 = 0; level1 <= level; level1 += 5){\n    var collision2 = new collision(689 + move, 0 + level1, random(1, 20), random(1, 20));\n    collision2.draw();\n    collision2.collide();\n    } \n    noStroke();\n    if (plus1 <= 20){\n    plus1 += level;}\n    else{\n        plus1 = 0;\n    }\n    // Movement Ifs\n    \n    if (keys[UP] === true) {\n        upPressed = true;\n    } else {\n        upPressed = false;\n    }\n    \n    if (keys[DOWN] === true) {\n        downPressed = true;\n    } else {\n        downPressed = false;\n    }\n    \n    if (keys[LEFT] === true) {\n        leftPressed = true;\n    } else {\n        leftPressed = false;\n    }\n    \n    if (keys[RIGHT] === true) {\n        rightPressed = true;\n    } else {\n        rightPressed = false;\n    }\n    //Movement\n    if (upPressed === true){\n        charY -= charSpeed;\n    }\n    if (downPressed === true){\n        charY += charSpeed;\n    }\n    if (rightPressed === true){\n        charX += charSpeed;\n    }\n    if (leftPressed === true){\n        charX -= charSpeed;\n    }\n  if (level <= 675){\n   level+= 3;}\n   else {\n       level-=3;\n   }\n\n   if (move <= random(0, 1150)) {\n       move += random(-10, 10);\n   }\n    // Character\n    fill(255, 255, 255);\n    rect(charX, charY, charW, charH);\n    fill(0, 0, 0);\n    textSize(20);\n\n    \n    if (charX >= width){\n        // Sub for free FPS \n// https://www.khanacademy.org/computer-programming/subpage-for-the-multiverse-hero/4953095865843712\n// Sub to my Youtube Channel called Multzinity for a free RTX 4090.\n\n// Variables\nvar rtD = 1; // Change the density of light\n\nvar t = 0;\nvar f = this.__frameRate;\nvar bolt = function(x, y, x1, y1, s, c1, c2, c3, s){\nthis.x = x1  + random(0, 600);\nthis.y = y1  + random(0, 600);\nthis.x1 = x1;\nthis.y1 = y1;\nthis.s = s;\nthis.c1 = c1;\nthis.c2 = c2;\nthis.c3 = c3;\nthis.s = s;\n};\nbolt.prototype.rand = function(){};\nbolt.prototype.draw = function() {\n    fill(0, 255, 4);\n    strokeWeight(this.s);\n    stroke(this.c1, this.c2, this.c3);\n    line(this.x, this.y, this.x1, this.y1);\n    line(this.x, this.y, this.x1 + random(this.x1, 0), this.y1);\n    \n};\ndraw = function() { \n    {var rArray = [\"never gonna give you up\", \"never gonna let you down\", \"never gonna save goodbye\"];}\n    background(0, 0, 0);\nfor (var i = 0; i <= rtD; i++){\n    var bolt1 = new bolt(0, 0, 0, 0, 255, random(0,255), random(255, 0),random(255, 0), random(1,50));\n    bolt1.draw();}\n    rtD += 5;\n        fill(255, 255, 255);\n        textSize(20);\n        text(this.__frameRate +\"FPS\", 20, 20);\n        \n        if (this.__frameRate <= 40){\n            background(255, 0, 0);\n        bolt.prototype.draw = function() {\n            i = 10;\n            fill(this.c1, this.c2, this.c3);\n    text(rArray, this.x, this.y);\n    \n};\nfor (var i = 0; i <= 20; i++){\n    var bolt1 = new bolt(0, 0, 0, 0, 255, random(0,255), random(255, 0),random(255, 0), random(1,50));\n    bolt1.draw();}\n    fill(255, 255, 255);\n        text(\"Sigma\" +\"FPS\", 20, 20);\n\n      }\n};\n\n        \n    }\n    \n    textSize(20);\n    text(this.__frameRate, 20, 20);\n};\n",
+    "configVersion": 0,
+    "created": "2024-07-25T16:16:12.32965Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5739131982757888"
+  },
+  "slug": "kas-first-169-game",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 3,
+  "title": "KA's First 16:9 Game",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "KA's First 16:9 Game",
+  "upVoted": false,
+  "url": "/computer-programming/kas-first-169-game/4780539733524480",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

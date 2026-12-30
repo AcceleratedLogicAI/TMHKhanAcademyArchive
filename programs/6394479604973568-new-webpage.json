@@ -1,0 +1,77 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-12-21T01:06:33.729014Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_3409445036296964226947053",
+    "kaid": "kaid_3409445036296964226947053",
+    "nickname": "Nightwaves [INACTIVE]",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/NightwaveStudios/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6394479604973568",
+  "imagePath": "/computer-programming/new-webpage/6394479604973568/5713422015578112.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIPr7PetCww",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n<html>\n    <head>\n    <link href=\"https://fonts.googleapis.com/css?family=Material+Icons|Oswald|EB+Garamond|Bangers|Lato|\" rel=\"stylesheet\">\n        <meta charset=\"utf-8\">\n        <title></title>\n            <style>\n             header {\n                background-color: rgb(250, 164, 5);\n                position: -webkit-sticky; \n                position:sticky;\n                z-index: 10;\n            }\n             header nav {\n                list-style-type: none;\n                margin: 0;\n                padding: 0;\n                overflow: hidden;\n                display:flex;\n                justify-content:center;\n            }\n            \n            header nav a {\n                display: block;\n                color: rgb(255, 255, 255);\n                text-align: center;\n                padding: 8px 30px 4px 30px;\n                text-decoration: none;\n                transition: background-color 0.5s linear;\n            }\n            \n            header nav a:hover {\n                background-color: rgb(0, 0, 0);\n            }\n            </style> <!-- Nav Styling -->\n            <style>\n    * {\n        overflow-x:hidden;\n    }\n    .GeoImg {\n        position:absolute;\n        margin-top:-240px;\n        margin-left:330px;\n        border-radius:30px;\n    }\n    .GeoImg:hover {\n        border-radius:50px;\n    }\n    .background2 {\n        background:lightblue;\n        position:absolute;\n        width:100%;\n        height:469px;\n        padding-top:10px;\n        margin-left:-7px;\n        font-family:roboto;\n        padding-bottom:10px;\n    }\n    .background2 h1,p {\n        text-align:center;\n    }\n      button {\n        \n                background:dodgerblue;\n               border:none;\n                font-size: 15px;\n                font-family: \"Montserrat\", sans-serif;\n                color: white;\n                padding: 10px 20px 10px 20px;\n                border-radius: 5px;\n                width:200px;\n                height:40px;\n                cursor: pointer;\n                box-shadow: 0 4px 4px lightgray;\n    }\n    #prem-buy {\n        background:rgb(224, 224, 224);\n        width:250px;\n        margin:10px;\n        height:200px;\n        border-radius:15px;\n        \n    }\n      .big-num {\n          font-family:roboto;\n          font-size:25px;\n      }\n      ::-webkit-scrollbar {\n        width:15px;\n        background:lightgray;\n      }\n       ::-webkit-scrollbar-thumb {\n         background:rgb(79, 79, 79);\n      }\n        ::-webkit-scrollbar-thumb:hover {\n         background:black;\n      }\n      .header {\n        width: 32%;\n        text-align: center;\n        padding: 0px;\n      }\n       #header-info {\n        position: absolute;\n        top: 75%;\n        left: 50%;\n        transform: translate(-50%, -30%);\n        width: 70%;\n        background-color: rgba(250, 250, 250, 0.5);\n        border-radius: 10px;\n        box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.1);\n        padding: 3% 0px;\n         display:flex;\n        \n      }\n      .Head-Text {\n          font-family:mono;\n          text-align:center;\n          position:absolute;\n          margin-top:-380px;\n          color:black;\n          background:white;\n      }\n      .features {\n                width:100%;\n                padding-right:16px;\n                padding-bottom:5px;\n                background:orange;\n                margin-top:-35px;\n                margin-left:-8px;\n                text-align:center;\n                font-family:sans;\n                position:absolute;\n                padding-bottom:15px;\n            }\n            #features-custom-1 {\n                background:black;\n                color:white;\n                  position:absolute;\n                  margin-top:140px;\n            }\n            .premium {\n                text-align:center;\n                  margin-top:350px;\n                  color:black;\n                  \n            }\n              #navTool {\n    text-align:right;\n                padding: 10px 100px;\n                background-color:lightgray;\n              \n            }\n#navTool a {\n                color:#444;\n                text-decoration: none;\n                padding: 5px 34px;\n                background:ghostWhite;\n            }\n#navTool a:hover {\n                background-color:orange;\n            }\n            .pricing {\n        text-align: center;\n        font-size: 3em;\n        font-family:arial black;\n      }\n      .back-white {\n          background:white;\n      }\n    </style> <!-- Page 1 -->\n    </head>\n    <body>\n    <header>\n  <nav>\n<a class='material-icons' alt=\"Home\" href=\"javascript:changePage(1);\">home</a>\n      <a class='material-icons' href=\"javascript:changePage(2);\">book\n      </a>\n      <a class='material-icons' href=\"javascript:changePage(3);\">leaderboard</a>\n      <a class='material-icons' href=\"javascript:changePage(4);\">photo</a>\n    <a class='material-icons'>chair</a>\n          <a class='material-icons' href=\"javascript:changePage(5);\">map</a>\n                <a class='material-icons' href=\"javascript:changePage(6);\">more</a>\n  </nav>\n</header>\n<div class=\"page\">\n<div>\n<img src=\"https://cdn.kastatic.org/third_party/javascript-khansrc/live-editor/build/images/animals/retriever.png\" class=\"head-img\" style=\"width:111%; height:100%; margin-left:0px;\"></div> <!-- Dog-Img [Header] -->\n  \n    <div class=\"Head-Text\">\n    <h1 style=\"font-family:georgia;\">Welcome</h1><p>Explore templates to help you develope the perfect website while using the free lessons to expand your knowledge on Web Development!</p></div>  <!-- Header-Text -->\n    <div id=\"header-info\"><br>\n<div class=\"head-info display header\">Over<div class=\"big-num\">1+</div>Templates</div>\n<div class=\"head-info display header\">Trusted by over<div class=\"big-num\">5</div>Developers</div>\n<div class=\"head-info display header\">More than<div class=\"big-num\">5+</div>Lessons</div>\n</div> <!-- Header-Info -->\n    <div>\n<div class=\"features\"><h2>Templates</h2><p>Discover templates for footers, headers, and even full webpages to customize your site and make it look amazing, all for free!</p><a href=\"javascript:changePage(2);\"><button title=\"NightwavesCoding.com/templates\">Templates</button></a></div>\n    <div class=\"features\" id=\"features-custom-1\"><h2>Lessons</h2><p>Expand your knowledge on Web Developmet and discover more things to improve your website.</p><a href=\"javascript:changePage(1);\"><button title=\"NightwavesCoding.com/learn\">Lessons</button></a></div>\n</div><!-- Features -->\n\n<div class=\"premium back-white\"><h1 style=\"font-family:georgia;\">Discover Premium</h1><p style=\"font-family:mono;\">Bored of the old features? Well your in luck! Get premium to unlock more templates, more lessons, and more tools!</p>\n <div style=\" display:flex; margin:10px;\">   <div> <div class='pricing-item' id=\"prem-buy\">\n          <div class='pricing'>\n            $5<span style=\"font-size: 0.45em; font-family:sans;\">/mo</span>\n          </div>\n          <div style=\"margin-left:0px;\">\n            <br>Get acess to all templates and<br>lessons, plus more features!\n          </div>\n          <br><button title=\"NightwavesCoding.com/premium\">BUY NOW</button></div>\n        </div>\n        <div> <div class='pricing-item' id=\"prem-buy\">\n          <div class='pricing'>\n            $55<span style=\"font-size: 0.45em; font-family:sans;\">/yr</span>\n          </div>\n          <div style=\"margin-left:0px;\">\n            <br>Get acess to all templates and<br>lessons, plus more features!\n          </div>\n          <br><button title=\"NightwavesCoding.com/premium\">BUY NOW</button></div>\n        </div><br>\n        </div>\n</div><!-- Premium -->\n<div class=\"background2\">\n<h1>Feeling bored?</h1>\n<p>Discover a list of things to do outside of screens and your house!</p><br><br>\n<li>Go Geocaching</li>\n<li>Train and enter a race/event</li>\n<li>Write a story/book</li>\n<li>Learn A New Sport</li>\n<li>Create a Card or Board Game</li>\n<li>Have a Game Night</li>\n<li>Make a Firepit/Fire and Invite People</li>\n<li>Train Your Pet</li>\n<li>Make Something...</li><br>\n<em>- Nightwaves Coding</em><br><br>\n<img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Classic_Geocache.jpg/225px-Classic_Geocache.jpg\" class=\"GeoImg\" alt=\"Geocache Ammo Can Box\">\n<button style=\"margin-left:30%;\" title=\"NightwavesCoding.com/bored-list\">View The Full List</button>\n</div><!-- Bored List -->\n</div> <!-- Home [1] -->\n\n<script src=\"https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js\"></script>\n<script>\n        document.querySelector('.burger').addEventListener('click', function() {\n            document.querySelector('.buttons').classList.toggle('buttons-active');\n        });\n    </script>\n<script>\n var page = document.getElementsByClassName('page');\n            function changePage(index) {\n                for ( var i = 0; i < page.length; i++ ) {\n                    page[i].style.display = 'none';\n                }\n                \n                page[index-1].style.display = 'block';\n                window.scroll(0, 0);\n            }\n            changePage(1);\n        </script><!-- Javascript -->\n    </body>\n</html>\n",
+    "configVersion": 4,
+    "created": "2022-04-09T20:28:47.769457Z",
+    "editorType": "ace_webpage",
+    "folds": [
+      [
+        2,
+        171
+      ],
+      [
+        185,
+        238
+      ],
+      [
+        241,
+        245
+      ],
+      [
+        246,
+        257
+      ]
+    ],
+    "id": "5713422015578112"
+  },
+  "slug": "new-webpage",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 6,
+  "title": "New webpage",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New webpage",
+  "upVoted": false,
+  "url": "/computer-programming/new-webpage/6394479604973568",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

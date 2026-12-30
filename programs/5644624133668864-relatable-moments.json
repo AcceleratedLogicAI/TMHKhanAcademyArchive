@@ -1,0 +1,117 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-12-10T04:48:14.18817Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_307253494732113319906984",
+    "kaid": "kaid_307253494732113319906984",
+    "nickname": "Zak ☆",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/shipplordd/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5644624133668864",
+  "imagePath": "/computer-programming/relatable-moments/5644624133668864/6550385964662784.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIPDl7iDCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//{\n/*\n    Made by - Addison\n    \n    Relatable Moments are fun to read, so I just thought, \"Why not?\" and here we are.\n    \n    I'm terribly sorry if it seems very low-quality. I meant to do this last Tuesday, but I ran out of time aaand, yeah. Sorry.\n    \n    Any more ideas would be appreciated!\n    \n    Hope you like it! - Addison\n*/\n//} PLEASE READ\n\n//{\nfill(0, 0, 0);\ntextSize(20);\ntextAlign(CENTER, CENTER);\ntextFont(createFont(\"Arial Black\"));\n\nvar currentScene;\n\nvar drawScene1 =function(){\n    currentScene = 1;\n    background(69, 255, 205);\n    textSize(38);\n    fill(255, 255, 255);\n    text(\"Funny/relatable\\nmoments :)\",200,200);\n    fill(0, 0, 0);\n    text(\"Funny/relatable\\nmoments :)\",202,199);\n};\n\nvar drawScene2 =function() {\n    currentScene = 2;\n    background(161, 227, 214);\n    textSize(19);\n    fill(255, 255, 255);\n    text(\"That moment on ur unit test when ur\\ndoing so well and then u get one\\nquestion wrong for the stupidest\\nreason\\n\\nMe: NOOOOOOOOOOOOOOO!!\",200,193);\n    fill(0, 0, 0);\n    text(\"That moment on ur unit test when ur\\ndoing so well and then u get one\\nquestion wrong for the stupidest\\nreason\\n\\nMe: NOOOOOOOOOOOOOOO!!\",202,192);\n};\n\nvar drawScene3 =function() {\n    currentScene = 3;\n    background(47, 219, 222);\n    fill(255, 255, 255);\n    text(\"When u become so done w/ spoilers\\nand u just don't care anymore\",200,200);\n    fill(0, 0, 0);\n    text(\"When u become so done w/ spoilers\\nand u just don't care anymore\",202,199);\n};\n\nvar drawScene4 =function() {\n    currentScene = 4;\n    background(173, 209, 250);\n    textSize(19);\n    fill(255, 255, 255);\n    text(\"When u realize ur about to finish a\\ngame which took you forever to play\\n\\n*starts thinking about life*\",200,200);\n    fill(0, 0, 0);\n    text(\"When u realize ur about to finish a\\ngame which took you forever to play\\n\\n*starts thinking about life*\",202,199);\n};\n\nvar drawScene5 =function(){\n    currentScene = 5;\n    background(84, 238, 255);\n    fill(255, 255, 255);\n    text(\"That moment when u were little\\nand u thought just knowing the\\nnames of some important scientists\\nmade u a super genius\",200,200);\n    fill(0, 0, 0);\n    text(\"That moment when u were little\\nand u thought just knowing the\\nnames of some important scientists\\nmade u a super genius\",202,199);\n};\n\nvar drawScene6 =function(){\n    currentScene = 6;\n    background(0, 184, 245);\n    fill(255, 255, 255);\n    text(\"When u realize ur about to watch the\\nfinal episode of ur fave show\",200,200);\n    fill(0, 0, 0);\n    text(\"When u realize ur about to watch the\\nfinal episode of ur fave show\",202,199);\n};\n\nvar drawScene7 =function() {\n    currentScene = 7;\n    background(79, 204, 202);\n    fill(255, 255, 255);\n    text(\"That moment u try to get ur mom\\nto watch a movie trailer u saw\\nand she says she'll see it just now\\nbut then she takes forever\\n\\n*unhappy arm crossing*\\n\\n(idk if this is just me)\",200,200);\n    fill(0, 0, 0);\n    text(\"That moment u try to get ur mom\\nto watch a movie trailer u saw\\nand she says she'll see it just now\\nbut then she takes forever\\n\\n*unhappy arm crossing*\\n\\n(idk if this is just me)\",202,199);\n};\n\nvar drawScene8 =function() {\n    currentScene = 8;\n    background(16, 201, 230);\n    fill(255, 255, 255);\n    text(\"When the sequel to a movie/s u really\\nlove is gonna be released soon but\\nu still have to wait an agonizing week\\ntil u get there\\n\\n\\n#SpidermanNWH\",200,192);\n    fill(0, 0, 0);\n    text(\"When the sequel to a movie/s u really\\nlove is gonna be released soon but\\nu still have to wait an agonizing week\\ntil u get there\\n\\n\\n#SpidermanNWH\",202,191);\n};\n\nvar drawScene9 =function() {\n    currentScene = 9;\n    background(99, 224, 255);\n    fill(255, 255, 255);\n    text(\"That moment when ur fave\\nship comes true\\n\\nMe: OHHHHHHHHHHHH!\",200,200);\n    fill(0, 0, 0);\n    text(\"That moment when ur fave\\nship comes true\\n\\nMe: OHHHHHHHHHHHH!\",202,199);\n};\n\nvar drawScene10 =function(){\n    currentScene = 10;\n    background(122, 226, 255);\n    fill(255, 255, 255);\n    text(\"When you get a new toothbrush and\\nyou brush your teeth for the first\\ntime with it and the bristles are hard\",200,200);\n    fill(0, 0, 0);\n    text(\"When you get a new toothbrush and\\nyou brush your teeth for the first\\ntime with it and the bristles are hard\",202,199);\n};\n\nvar drawScene11 =function(){\n    currentScene = 11;\n    background(175, 197, 199);\n    fill(255, 255, 255);\n    text(\"That moment when u wake up but ur\\nstill tired but u know u have to get up\",200,200);\n    fill(0, 0, 0);\n    text(\"That moment when u wake up but ur\\nstill tired but u know u have to get up\",202,199);\n};\n\nvar drawScene12 =function() {\n    currentScene = 12;\n    background(79, 181, 204);\n    fill(255, 255, 255);\n    text(\"The sun at 5 AM: *nonexistent*\\n\\nThe sun at 5:15: hELLOOOOOOO\",200,200);\n    fill(0, 0, 0);\n    text(\"The sun at 5 AM: *nonexistent*\\n\\nThe sun at 5:15: hELLOOOOOOO\",202,199);\n};\n\nvar drawScene13 =function() {\n    currentScene = 13;\n    background(79, 226, 255);\n    fill(255, 255, 255);\n    text(\"That moment u remember the name\\nof one of ur favourite childhood\\nTV shows\\n\\n*nostalgia x100000*\",200,200);\n    fill(0, 0, 0);\n    text(\"That moment u remember the name\\nof one of ur favourite childhood\\nTV shows\\n\\n*nostalgia x100000*\",202,199);\n};\n\nvar drawScene14 =function() {\n    currentScene = 14;\n    background(136, 218, 240);\n    fill(255, 255, 255);\n    text(\"When u start sympathizing\\nw/ the villain\",200,200);\n    fill(0, 0, 0);\n    text(\"When u start sympathizing\\nw/ the villain\",202,199);\n};\n\n/**\nvar drawScene15 =function(){\n    currentScene = 15;\n    background(113, 172, 201);\n    text(\"\",200,200);\n};\n\nvar drawScene16 =function(){\n    currentScene = 16;\n    background(127, 219, 240);\n    fill(0, 0, 0);\n    text(\"\",200,200);\n};\n\nvar drawScene17 =function() {\n    currentScene = 17;\n    background(79, 187, 204);\n    text(\"\",200,200);\n};\n\nvar drawScene18 =function() {\n    currentScene = 18;\n    background(23, 152, 181);\n    fill(255, 255, 255);\n    text(\"\",200,200);\n};\n\nvar drawScene19 =function() {\n    currentScene = 19;\n    background(2, 161, 158);\n    text(\"\",200,200);\n};\n\nvar drawScene20 =function(){\n    currentScene = 20;\n    background(9, 146, 161);\n    fill(0, 0, 0);\n    text(\"\",200,200);\n};\n\nvar drawScene21 =function(){\n    currentScene = 21;\n    background(42, 178, 199);\n    text(\"\",200,200);\n};\n\nvar drawScene22 =function(){\n    currentScene = 21;\n    background(65, 221, 224);\n    text(\"\",200,200);\n};\n**///Just in case\n\ndrawScene1();\n\nmouseClicked=function(){\n    if (currentScene === 1) {\n        drawScene2();\n    }\n    \n    else if(currentScene === 2) {\n        drawScene3();\n    }\n    \n    else if(currentScene === 3) {\n        drawScene4();\n    }\n    \n    else if(currentScene === 4) {\n        drawScene5();\n    }\n    \n    else if(currentScene === 5) {\n        drawScene6();\n    }\n    else if (currentScene === 6) {\n        drawScene7();\n    }\n    \n    else if(currentScene === 7) {\n        drawScene8();\n    }\n    \n    else if(currentScene === 8) {\n        drawScene9();\n    }\n    \n    else if(currentScene === 9) {\n        drawScene10();\n    }\n    \n    else if(currentScene === 10) {\n        drawScene11();\n    }\n    \n    if (currentScene === 11) {\n        drawScene12();\n    }\n    \n    else if(currentScene === 12) {\n        drawScene13();\n    }\n    \n    \n    else if(currentScene === 13) {\n        drawScene14();\n    }\n    /**\n    else if(currentScene === 14) {\n        drawScene15();\n    }\n    \n    else if(currentScene === 15) {\n        drawScene16();\n    }\n    else if (currentScene === 16) {\n        drawScene17();\n    }\n    \n    else if(currentScene === 17) {\n        drawScene18();\n    }\n    \n    else if(currentScene === 18) {\n        drawScene19();\n    }\n    \n    else if(currentScene === 19) {\n        drawScene20();\n    }\n    \n    else if(currentScene === 20) {\n        drawScene21();\n    }\n    \n    else if(currentScene === 21) {\n        drawScene22();\n    }\n    \n    else if(currentScene === 22) {\n        drawScene1();\n    }\n    **///Precautions, precautions\n};\n//} THE EXTREMELY SHORT CODE (FOR ME AT LEAST)\n",
+    "configVersion": 4,
+    "created": "2022-02-01T06:28:14.471406Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        22,
+        30
+      ],
+      [
+        32,
+        40
+      ],
+      [
+        42,
+        49
+      ],
+      [
+        51,
+        59
+      ],
+      [
+        61,
+        68
+      ],
+      [
+        70,
+        77
+      ],
+      [
+        79,
+        86
+      ],
+      [
+        88,
+        95
+      ],
+      [
+        97,
+        104
+      ],
+      [
+        106,
+        113
+      ],
+      [
+        115,
+        122
+      ],
+      [
+        124,
+        131
+      ],
+      [
+        133,
+        140
+      ],
+      [
+        142,
+        149
+      ]
+    ],
+    "id": "6550385964662784"
+  },
+  "slug": "relatable-moments",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 21,
+  "title": "Relatable Moments",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Relatable Moments",
+  "upVoted": false,
+  "url": "/computer-programming/relatable-moments/5644624133668864",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

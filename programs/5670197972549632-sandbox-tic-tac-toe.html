@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--dont worry about it lol
+1. Host clicks 1 · Create invite, then sends the generated code to the guest privately.
+2. Guest pastes that code into the other-player box and clicks 2 · Join as guest. Send the new code back to the host.
+3. Host pastes the guest’s code into that same box and clicks 3 · Finish connection.
+4. When the status says Connected, X goes first. Click the squares to play.
+You can test alone using two browser tabs, one as host and one as guest. Keep the codes private;
+
+ideas:
+Khan Academy’s security protocols block all traditional multiplayer connections (ws:// and wss://). However, they do not block HTTPS requests to pre-approved data addresses.
+By leveraging a completely free, unlimited public API infrastructure, you can use the online server as a rapid data buffer. One option is Nostr Relays—a global, open network of thousands of free servers used by developers worldwide to build decentralised, serverless software.-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandbox Tic-Tac-Toe</title>
+<style>
+:root{color-scheme:dark;--ink:#edf1ff;--muted:#a1acc6;--line:#ffffff20;--mint:#9be6d4;--pink:#ff9cbb;--blue:#aac1ff}*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:28px 16px 48px;background:radial-gradient(ellipse at 50% -10%,#2b3e70 0,transparent 50%),linear-gradient(145deg,#0c1120,#111a2e 62%,#11172a);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{max-width:950px;margin:auto}.brand{color:#c9d6ff;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:12px;margin:0 0 14px 3px}.card{border:1px solid var(--line);border-radius:22px;background:#141d33;overflow:hidden;box-shadow:0 24px 70px #0006}.top{padding:24px 26px 20px;background:linear-gradient(125deg,#1d2b4d,#1b233b 64%,#1c3140)}.head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}h1{margin:0;font-size:28px;letter-spacing:-.04em}.sub{margin:5px 0 0;color:var(--muted)}.badge{padding:6px 10px;border:1px solid #9be6d45a;border-radius:999px;color:var(--mint);font-size:11px;font-weight:700;white-space:nowrap}.how{margin:18px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:#10182a;color:#dce4fa;font-size:13px}.how b{color:var(--mint)}.how ol{margin:7px 0 0;padding-left:20px}.how li{margin:4px 0}.network-note{margin:10px 2px 0;color:#e9d49b;font-size:12px}.layout{display:grid;grid-template-columns:minmax(290px,1fr) minmax(280px,1fr);gap:22px;padding:22px}.play{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px}.status{min-height:26px;margin:0 0 13px;color:var(--mint);font-weight:650;text-align:center}.status.bad{color:#ffb2c3}.board{display:grid;grid-template-columns:repeat(3,100px);grid-template-rows:repeat(3,100px);gap:9px}.cell{border:1px solid #a9bdff35;border-radius:17px;background:linear-gradient(145deg,#202d4c,#18233c);color:var(--ink);font:750 48px/1 system-ui;cursor:pointer;box-shadow:0 7px 16px #0002}.cell:hover:not(:disabled){border-color:#a9bdffb0;transform:translateY(-1px)}.cell:disabled{cursor:default}.cell.x{color:var(--blue)}.cell.o{color:var(--pink)}.newgame{margin-top:16px;padding:10px 16px;border:1px solid var(--line);border-radius:11px;background:#263655;color:var(--ink);font-weight:650;cursor:pointer}.side{display:flex;flex-direction:column;gap:12px}.side h2{margin:0;font-size:18px}.small{margin:-6px 0 0;color:var(--muted);font-size:12px}.actions{display:flex;flex-wrap:wrap;gap:8px}.action{padding:9px 12px;border:1px solid #9ab3ff44;border-radius:10px;background:#243452;color:#e6edff;font-weight:650;cursor:pointer}.action.primary{border:0;background:linear-gradient(135deg,#b2c3ff,#91e0d0);color:#101a2a}.action:disabled{opacity:.5;cursor:wait}.label{display:block;margin:2px 0 5px;color:#cbd5ee;font-size:12px;font-weight:700}textarea{width:100%;min-height:86px;max-height:170px;resize:vertical;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:#0e1526;color:#e4eaff;font:11px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace}textarea::placeholder{color:#74809a}.hint{margin:-6px 0 0;color:#8f9bb6;font-size:11px}.divider{height:1px;background:var(--line);margin:1px 0}.footer{padding:12px 20px;border-top:1px solid var(--line);color:#8e9ab6;font-size:11px}.xmark{color:var(--blue)}.omark{color:var(--pink)}
+@media(max-width:740px){body{padding:14px 9px 28px}.top{padding:20px 16px}.head{display:block}.badge{display:inline-block;margin-top:12px}.layout{grid-template-columns:1fr;padding:16px;gap:20px}.play{padding:0}.board{grid-template-columns:repeat(3,92px);grid-template-rows:repeat(3,92px)}.cell{font-size:42px}.side{max-width:550px;width:100%;margin:auto}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="brand">A Khan Academy sandbox experiment</div>
+<section class="card">
+<header class="top">
+<div class="head"><div><h1>Tic-Tac-Toe</h1><p class="sub">Play locally or invite a friend. Follow the three steps below to connect.</p></div><span class="badge">FRIEND INVITE</span></div>
+<div class="how"><b>Play online · 3 steps</b><ol><li><strong>Host:</strong> click <strong>1 · Create invite</strong> and send the code.</li><li><strong>Guest:</strong> paste the invite, click <strong>2 · Join as guest</strong>, then send the reply code back.</li><li><strong>Host:</strong> paste the reply and click <strong>3 · Finish connection</strong>.</li></ol></div>
+<p class="network-note">Only send connection codes to your opponent. Some school or work networks block direct play. If that happens, local two-player mode still works.</p>
+</header>
+<div class="layout">
+<div class="play">
+<p id="status" class="status" role="status" aria-live="polite">Local game ready · X starts</p>
+<div class="board" id="board" role="group" aria-label="Tic-Tac-Toe board">
+<button class="cell" type="button" data-cell="0" aria-label="Top left"></button><button class="cell" type="button" data-cell="1" aria-label="Top middle"></button><button class="cell" type="button" data-cell="2" aria-label="Top right"></button>
+<button class="cell" type="button" data-cell="3" aria-label="Middle left"></button><button class="cell" type="button" data-cell="4" aria-label="Center"></button><button class="cell" type="button" data-cell="5" aria-label="Middle right"></button>
+<button class="cell" type="button" data-cell="6" aria-label="Bottom left"></button><button class="cell" type="button" data-cell="7" aria-label="Bottom middle"></button><button class="cell" type="button" data-cell="8" aria-label="Bottom right"></button>
+</div>
+<button id="localGame" class="newgame" type="button">New local game</button>
+</div>
+<aside class="side">
+<h2>Invite a friend</h2><p class="small">Both players open this project. The host sends the first code; the guest sends a reply.</p>
+<div class="actions"><button id="host" class="action primary" type="button">1 · Create invite</button><button id="join" class="action" type="button">2 · Join as guest</button><button id="apply" class="action" type="button">3 · Finish connection</button></div>
+<label id="shareLabel" class="label" for="share">Generated code to send</label><textarea id="share" readonly placeholder="Click Create invite or Join as guest"></textarea>
+<div class="actions"><button id="copy" class="action" type="button">Copy code to send</button></div>
+<p class="hint">If copy is blocked, select the code box and press Ctrl+A, then Ctrl+C.</p>
+<label id="incomingLabel" class="label" for="incoming">Code from the other player</label><textarea id="incoming" placeholder="Paste the other player’s code here"></textarea>
+<div class="actions"><button id="clearCodes" class="action" type="button">Clear connection codes</button></div>
+<div class="divider"></div>
+<p class="small"><span class="xmark">X</span> is the host; <span class="omark">O</span> is the guest. The board shows whose turn it is.</p>
+</aside>
+</div>
+<footer class="footer">If the connection fails, try a different network or use local play.</footer>
+</section>
+</main>
+<script>
+(function(){
+ var cells=document.querySelectorAll('[data-cell]');
+ var status=document.getElementById('status');
+ var share=document.getElementById('share');
+ var incoming=document.getElementById('incoming');
+ var shareLabel=document.getElementById('shareLabel');
+ var incomingLabel=document.getElementById('incomingLabel');
+ var board=['','','','','','','','',''];
+ var turn='X',winner='',mode='local',myMark='X',role='',pc=null,channel=null,iceTimer=null;
+ var wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+ function say(text,bad){status.textContent=text;status.className=bad?'status bad':'status';}
+ function setInstructions(which){if(which==='host'){shareLabel.textContent='STEP 1 · Send this invite to your guest';incomingLabel.textContent='STEP 3 · Paste the guest reply here';}else if(which==='guest'){shareLabel.textContent='STEP 2 · Send this reply back to the host';incomingLabel.textContent='STEP 2 · Paste the host invite here';}else if(which==='connected'){shareLabel.textContent='Connected · you can clear these codes';incomingLabel.textContent='Connection established';}else{shareLabel.textContent='Generated code to send';incomingLabel.textContent='Code from the other player';}}
+ function resultFor(b){var found='';wins.forEach(function(a){if(!found&&b[a[0]]&&b[a[0]]===b[a[1]]&&b[a[1]]===b[a[2]])found=b[a[0]];});if(found)return found;var empty=false;b.forEach(function(cell){if(!cell)empty=true;});return empty?'':'tie';}
+ function render(){cells.forEach(function(cell,i){cell.textContent=board[i];cell.className='cell'+(board[i]==='X'?' x':board[i]==='O'?' o':'');cell.disabled=!!winner||mode==='connecting'||(mode==='online'&&(!channel||channel.readyState!=='open'||turn!==myMark));});if(winner==='tie')say('It’s a draw · start a new game to play again',false);else if(winner)say(winner+' wins! · start a new game to play again',false);else if(mode==='connecting')say('Connecting peer…',false);else if(mode==='online'&&channel&&channel.readyState==='open')say(turn+' to move · you are '+myMark,false);else if(mode==='online')say('Waiting for peer connection…',false);else say(turn+' to move · local two-player game',false);}
+ function resetBoard(){board=['','','','','','','','',''];turn='X';winner='';render();}
+ function sendState(){if(channel&&channel.readyState==='open'){channel.send(JSON.stringify({type:'state',board:board,turn:turn,winner:winner}));}}
+ function onMove(index){if(winner||board[index])return;if(mode==='online'&&(!channel||channel.readyState!=='open'||turn!==myMark))return;board[index]=turn;winner=resultFor(board);if(!winner)turn=turn==='X'?'O':'X';render();if(mode==='online')sendState();}
+ function closePeer(){if(iceTimer){clearTimeout(iceTimer);iceTimer=null;}if(channel){try{channel.close();}catch(e){}channel=null;}if(pc){try{pc.close();}catch(e){}pc=null;}}
+ function wireChannel(ch){channel=ch;ch.onopen=function(){mode='online';setInstructions('connected');resetBoard();say('Connected · '+(role==='host'?'you are X':'you are O'),false);if(role==='host')sendState();};ch.onclose=function(){say('Peer disconnected · local game still works',true);};ch.onerror=function(){say('Data channel error',true);};ch.onmessage=function(event){try{var data=JSON.parse(event.data);if(data.type==='state'&&data.board&&data.board.length===9){board=data.board;turn=data.turn;winner=data.winner||'';render();}}catch(e){say('Could not read a move from the other player',true);}};}
+ function newPeer(which){closePeer();if(!window.RTCPeerConnection){say('This browser frame does not expose WebRTC. Local play is ready.',true);return false;}try{role=which;pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});pc.onconnectionstatechange=function(){if(pc&&pc.connectionState==='failed')say('Peer connection failed. Your network may block direct WebRTC; try local play or another network.',true);else if(pc&&pc.connectionState==='disconnected')say('Peer disconnected',true);};pc.oniceconnectionstatechange=function(){if(pc&&pc.iceConnectionState==='failed')say('ICE could not find a direct route. This demo has no TURN relay.',true);};pc.ondatachannel=function(event){wireChannel(event.channel);};return true;}catch(e){say('Could not start WebRTC: '+e.message,true);return false;}}
+ function whenIceComplete(callback){if(!pc)return;if(pc.iceGatheringState==='complete'){callback(true);return;}var finished=false;function done(ok){if(finished)return;finished=true;if(iceTimer){clearTimeout(iceTimer);iceTimer=null;}if(pc)pc.removeEventListener('icegatheringstatechange',check);callback(ok);}function check(){if(pc&&pc.iceGatheringState==='complete')done(true);}pc.addEventListener('icegatheringstatechange',check);iceTimer=setTimeout(function(){done(pc&&pc.iceGatheringState==='complete');},18000);}
+ function hostGame(){setInstructions('host');if(!newPeer('host'))return;mode='connecting';myMark='X';resetBoard();channel=pc.createDataChannel('tic-tac-toe');wireChannel(channel);say('Making an invite…',false);pc.createOffer().then(function(offer){return pc.setLocalDescription(offer);}).then(function(){whenIceComplete(function(ok){share.value=JSON.stringify(pc.localDescription);say(ok?'Invite ready · send it to your friend':'Invite ready, but ICE timed out · it may not connect',!ok);});}).catch(function(error){say('Could not create invite: '+error.message,true);});}
+ function joinGame(){setInstructions('guest');var offer;try{offer=JSON.parse(incoming.value);if(!offer||offer.type!=='offer'||!offer.sdp)throw new Error('Paste the host’s invite first.');}catch(error){say(error.message,true);return;}if(!newPeer('guest'))return;mode='connecting';myMark='O';resetBoard();say('Reading invite…',false);pc.setRemoteDescription(offer).then(function(){return pc.createAnswer();}).then(function(answer){return pc.setLocalDescription(answer);}).then(function(){whenIceComplete(function(ok){share.value=JSON.stringify(pc.localDescription);say(ok?'Answer ready · send it back to the host':'Answer ready, but ICE timed out · it may not connect',!ok);});}).catch(function(error){say('Could not join: '+error.message,true);});}
+ function applyAnswer(){var answer;try{answer=JSON.parse(incoming.value);if(!answer||answer.type!=='answer'||!answer.sdp)throw new Error('Paste the guest’s answer first.');if(!pc||role!=='host')throw new Error('Start Host game before applying an answer.');}catch(error){say(error.message,true);return;}pc.setRemoteDescription(answer).then(function(){say('Answer applied · waiting for peer connection…',false);}).catch(function(error){say('Could not apply answer: '+error.message,true);});}
+ function copyCode(){share.focus();share.select();var copied=false;try{copied=document.execCommand('copy');}catch(e){}say(copied?'Code copied · send it only to your opponent':'Code selected · press Ctrl+C to copy',false);}
+ function localGame(){setInstructions('');closePeer();mode='local';role='';myMark='X';share.value='';incoming.value='';resetBoard();say('Local game ready · X starts',false);}
+ cells.forEach(function(cell,index){cell.addEventListener('click',function(){onMove(index);});});
+ document.getElementById('host').addEventListener('click',hostGame);
+ document.getElementById('join').addEventListener('click',joinGame);
+ document.getElementById('apply').addEventListener('click',applyAnswer);
+ document.getElementById('copy').addEventListener('click',copyCode);
+ document.getElementById('localGame').addEventListener('click',localGame);
+ document.getElementById('clearCodes').addEventListener('click',function(){share.value='';incoming.value='';say('Connection codes cleared',false);});
+ setInstructions('');
+ render();
+ if(window.RTCPeerConnection)say('WebRTC API available · host a game when ready',false);else say('WebRTC is unavailable in this frame; local play still works',true);
+})();
+</script>
+</body>
+</html>

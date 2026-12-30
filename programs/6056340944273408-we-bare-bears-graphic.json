@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-03T11:56:22.069325Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_895153030663451325908868",
+    "kaid": "kaid_895153030663451325908868",
+    "nickname": "sam",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/sam.j820/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6056340944273408",
+  "imagePath": "/computer-programming/we-bare-bears-graphic/6056340944273408/5302486798221312.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2U3IbhCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n reference: We bare bears cartoon\n * \n * \n * \n * */\n\n\nvar x=95;\nvar y=187;\nvar t=187;\nvar v=95;\nvar k=93;\nvar o=187;\nbackground(193, 238, 245);\nfill(255, 255, 255);\nnoStroke();\nellipse(237, 184, 20, 20);\nellipse(78, 95, 30, 30);\nellipse(23, 26, 15, 15);\nellipse(147, 70, 15, 15);\nellipse(19, 191, 15, 15);\nellipse(17, 274, 18, 18);\nellipse(156, 222, 18, 18);\nellipse(82, 189, 9, 9);\nellipse(282, 47, 15, 15);\nellipse(335, 38, 15, 15);\nellipse(335, 111, 17, 17);\nellipse(269, 113, 15, 15);\nellipse(376, 159, 15, 15);\nellipse(355, 241, 30, 30);\nellipse(345, 301, 15, 15);\nellipse(401, 324, 15, 15);\nnoFill();\nstrokeWeight(2);\nfill(207, 174, 124);\nnoStroke();\nrect(113, 302, 40, 50, 40);\nstroke(0, 0, 0);\n\n\n//panda\nstrokeWeight(2);\nfill(255, 255, 255);\nnoStroke();\nrect(v+94, 230, 44, 123, 30);\nrect(v+71, 223, 44, 77, 30);\nrect(v+51, 245, 44, 46, 30);\nrect(v+79, 304, 71, 48, 30);\nrect(v+83, 280, 62, 41, 38);\nrect(v+79, 235, 62, 78, 38);\nellipse(v+129, 229, 18, 20);\nellipse(v+92, 233, 61, 20);\nellipse(v+69, 234, 19, 27);\nellipse(v+66, 251, 19, 27);\nellipse(v+137, 251, 6, 27);\nellipse(v+141, 265,6, 27);\nellipse(v+143, 265,6, 27);\nellipse(v+142, 276, 6, 27);\nellipse(v+145, 309, 8, 27);\nellipse(v+142, 309, 8, 27);\nellipse(v+147, 312, 8, 27);\nellipse(v+148, 319, 11, 13);\nellipse(v+57, 286, 15, 13);\nellipse(v+65, 286, 15, 13);\nellipse(v+58, 294, 15, 13);\nellipse(v+71, 294, 35, 13);\n\nstroke(0, 0, 0);\nnoFill();\narc(x+129, 231, 18, 22, -157, 58);\narc(x+68, 232, 19, 25, -213, -21);\narc(x+98, 231, 52, 16, -147, -20);\narc(x+79, 274, 55, 94, -185, -95);\narc(x+57, 288, 15, 24, 93, 232);\narc(x+106, 268, 75, 97, -36, -9);\n\nnoStroke();\nfill(105, 101, 101);\nellipse(162, 270, 20, 24);\nellipse(192, 275, 20, 24);\nellipse(224, 230, 17, 19);\nellipse(227, 231, 8, 19);\nellipse(163, 225, 14, 10);\nellipse(158, 230, 8, 10);\nellipse(156, 233, 4, 10);\nrect(165, 311, 91, 68, 15);\nnoFill();\nstrokeWeight(9);\nstroke(105, 101, 101);\narc(193, 294, 95, 33, 5, 106);\nfill(105, 101, 101);\nrect(229, 304.5, 13, 13);\n\n\n\nnoStroke();\nfill(255, 229, 150);\ntriangle(k+84, 320, k+70, 348, k+55, 316);\nnoStroke();\nfill(255, 248, 237);\nellipse(165, 311, 26, 26);\n\n\nstrokeWeight(2);\nstroke(0, 0, 0);\nfill(0, 0, 0);\nellipse(x+68, 274, 6, 6);\nellipse(x+96, 277, 6, 6);\n\nnoFill();\narc(x+97, 324, 35, 12, 13, 132);\n\narc(x+93, 341, 36, 20, 92, 140);\narc(x+85, 334, 29, 29, -250, -161);\narc(x+96, 321, 38, 18, 105, 152);\narc(x+81, 335, 22, 21, -150, -103);\n\n\narc(x+66, 329, 20, 19, 93, 248);\narc(x+66, 329, 6, 17, -113, 93);\narc(x+63, 329, 6, 17, -115, -68);\n\n\narc(x+83, 291, 16, 13, 7, 134);\narc(x+71, 312, 29, 29, -226, 52);\n\n    triangle(x+68, 348, x+61, 317, x+82, 318);\n\nstrokeWeight(9);\nstroke(105, 101, 101);\nellipse(158, 329, 3, 7);\nellipse(175, 336, 3, 7);\nellipse(173, 335, 3, 7);\nnoStroke();\nfill(179, 140, 98);\nellipse(163, 306, 8, 6);\nellipse(175, 313, 6, 6);\nellipse(157, 313, 6, 6);\nellipse(173, 303, 6, 6);\n//next\n\n\n\n\n//icebear\nnoStroke();\nfill(255, 229, 150);\ntriangle(o+116, 329, o+68, 359, o+69, 316);\nstrokeWeight(2);\nfill(255, 255, 255);\nnoStroke();\nrect(t+94, 230, 44, 123, 30);\nrect(t+71, 223, 44, 77, 30);\nrect(t+51, 245, 44, 46, 30);\nrect(t+79, 304, 71, 48, 30);\nrect(t+83, 280, 62, 41, 38);\nrect(t+79, 235, 62, 78, 38);\nellipse(t+129, 229, 18, 20);\nellipse(t+92, 233, 61, 20);\nellipse(t+69, 234, 19, 27);\nellipse(t+66, 251, 19, 27);\nellipse(t+137, 251, 6, 27);\nellipse(t+141, 265,6, 27);\nellipse(t+143, 265,6, 27);\nellipse(t+142, 276, 6, 27);\nellipse(t+145, 309, 8, 27);\nellipse(t+142, 309, 8, 27);\nellipse(t+147, 312, 8, 27);\nellipse(t+148, 319, 11, 13);\nellipse(t+57, 286, 15, 13);\nellipse(t+65, 286, 15, 13);\nellipse(t+58, 294, 15, 13);\nellipse(264, 305, 34, 40);\n\nfill(255, 181, 220);\nellipse(258, 315, 26, 20);//////////\nellipse(260, 316, 26, 20);\nnoFill();\nstroke(255, 130, 188);\narc(272, 302, 40, 50, 114, 169);\narc(265, 302, 40, 50, 114, 158);\narc(279, 302, 40, 50, 116, 175);\narc(287, 306, 40, 50, 139, 175);\n\nstroke(0, 0, 0);\narc(y+129, 231, 18, 22, -157, 58);\narc(y+68, 232, 19, 25, -213, -21);\narc(y+98, 231, 52, 16, -147, -20);\narc(y+79, 274, 55, 94, -185, -95);\narc(y+57, 288, 15, 24, 93, 232);\n\narc(y+65, 298, 19, -12, -152, -62);\n\narc(y+106, 268, 77, 97, -37, -10);\nfill(0, 0, 0);\nellipse(y+69, 276, 6, 6);\nellipse(y+94, 279, 6, 6);\n\nnoFill();\narc(y+97, 324, 35, 12, 13, 132);\n\narc(y+93, 341, 36, 20, 92, 140);\narc(y+85, 334, 29, 29, -250, -161);\narc(y+96, 321, 38, 18, 105, 152);\narc(y+81, 335, 22, 21, -150, -103);\n\n\narc(y+66, 329, 20, 19, 93, 248);\narc(y+66, 329, 6, 17, -113, 93);\narc(y+63, 329, 6, 17, -115, -68);\n\n\n\narc(y+71, 318, 29, 29, -226, 52);\n    triangle(y+70, 356, y+62, 324, y+82, 324);\n    noStroke();\n      fill(255, 255, 255);\n    \n    ellipse(t+79, 335, 15, 13);\n    ellipse(t+86, 342, 15, 13);\nellipse(t+82, 340, 15, 13);\nellipse(t+63, 329, 12, 15);\nellipse(t+64, 330, 7, 15);\n    ellipse(t+75, 335, 6, 15);\n    ellipse(t+78, 333, 6, 15);\nstroke(0, 0, 0);\nnoFill();\narc(322, 272, 20, 57, -34, 26);\narc(341, 276, 20, 53, -215, -200);\n\nfill(0, 0, 0);\nellipse(264, 297, 1.5, 1.2);\n\n\nfill(255, 255, 255);\nnoStroke();\nrect(317, 322, 27, 39, 20);\n\n\n\n\n\n//next\n\n\n\n\n//grizz\n\nfill(255, 229, 150);\ntriangle(104, 321, 68, 346, 62, 316);\n    \nnoStroke();\nfill(201, 157, 91);\nrect(94, 230, 44, 123, 30);\nrect(71, 223, 44, 77, 30);\nrect(51, 245, 44, 46, 30);\nrect(79, 304, 71, 48, 30);\nrect(83, 280, 62, 41, 38);\nrect(79, 235, 62, 78, 38);\nellipse(129, 229, 18, 20);\nellipse(92, 233, 61, 20);\nellipse(69, 234, 19, 27);\nellipse(66, 251, 19, 27);\nellipse(137, 251, 6, 27);\nellipse(141, 265, 6, 27);\nellipse(143, 265, 6, 27);\nellipse(142, 276, 6, 27);\nellipse(145, 309, 8, 27);\nellipse(142, 309, 8, 27);\nellipse(147, 312, 8, 27);\nellipse(148, 319, 11, 13);\nellipse(57, 286, 15, 13);\nellipse(65, 286, 15, 13);\nellipse(58, 294, 15, 13);\n\n\n\n\n\nstroke(0, 0, 0);\nnoFill();\narc(129, 231, 18, 22, -157, 58);\narc(68, 232, 19, 25, -213, -21);\narc(98, 231, 52, 16, -147, -20);\narc(79, 274, 55, 94, -185, -95);\narc(57, 288, 15, 24, 93, 232);\narc(106, 268, 77, 97, -37, -4);////\nfill(0, 0, 0);\nellipse(68, 274, 6, 6);\nellipse(96, 277, 6, 6);\n\nnoFill();\narc(97, 324, 35, 12, 13, 132);\n\narc(93, 341, 36, 20, 92, 140);\narc(85, 334, 29, 29, -250, -161);\narc(96, 321, 38, 18, 105, 152);\narc(81, 335, 22, 21, -150, -103);\n\n\narc(66, 329, 20, 19, 93, 248);\narc(66, 329, 6, 17, -113, 93);\narc(63, 329, 6, 17, -115, -68);\n\n\narc(102, 302, 34, 25, 187, 220);\narc(71, 307, 29, 29, -226, 52);\n\n    triangle(68, 349, 61, 317, 82, 318);\n    noStroke();\n   fill(201, 157, 91);\n    \nellipse(79, 335, 15, 13);\nellipse(86, 342, 15, 13);\nellipse(82, 340, 15, 13);\nellipse(63, 329, 12, 15);\nellipse(64, 330, 7, 15);\nellipse(75, 335, 6, 15);\nellipse(78, 333, 6, 15);\n    \n     fill(120, 87, 20);\n    ellipse(71, 307, 28, 27);\n    noFill();\n    stroke(0, 0, 0);\nstrokeWeight(1.7);\narc(148, 323, 7, 58, -52, 61);\n    \n//rotates\nrotate(-6);   \nrotate(15);\nfill(0, 0, 0);\narc(119, 270, 12, 5, 18, 387);\narc(213, 255, 12, 5, 18, 387);\narc(306, 242, 12, 5, 18, 387);\nnoFill();\narc(213.2, 179, 40, 160, 72, 108);\narc(306, 166, 40, 160, 72, 108);\narc(119, 194, 40, 160, 72, 108);\nfill(0, 0, 0);\n\n\n\nrotate(-23);\nnoFill();\nstroke(0, 0, 0);\narc(250, 378, 9, 57, -33, 66);\nrotate(14);\narc(328, 339, 30, 57, -18, 16);\n\n\nrotate(0);\nnoStroke();\nfill(207, 207, 207);\nrect(-12, 346, 413, 70);\n    \n\n\n",
+    "configVersion": 4,
+    "created": "2022-05-18T14:05:35.691614Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5302486798221312"
+  },
+  "slug": "we-bare-bears-graphic",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 108,
+  "title": "We Bare Bears graphic",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "We Bare Bears graphic",
+  "upVoted": false,
+  "url": "/computer-programming/we-bare-bears-graphic/6056340944273408",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

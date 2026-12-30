@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-17T17:52:37.49796Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6470488664522752",
+  "imagePath": "/computer-programming/new-webpage/6470488664522752/4991798304784384.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3SgJy_Cww",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Subpage for The Multiverse Hero! ",
+    "url": "/computer-programming/subpage-for-the-multiverse-hero/4953095865843712"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n<!--For the transforming navbutton, I used this:\nhttps://www.khanacademy.org/computer-programming/cool-transforming-navbutton-with-curtain-menu-to-go-along-with-it/6455856632643584. \n\nYes, the CSS could be more effecient, it's just when I tried making the navbutton from scratch, it didn't work, I still have some bits of CSS leftover from that. \n\nTMH, if you're out there, tell me how I could improve this. Also, no need to add a credit in the comments as long as you keep the footer as is.\n\nI also got the up icon from Gray Wolf. Not the onclick stuff, but the SVG. I also got the getNiceDate function from him. \n\nCredit to Bertha for the changePage function\n\n-->\n<html>\n<head>\n        <link href=\"https://fonts.googleapis.com/css2?family=Kufam&family=EngraversOldEnglishBT&display=swap\" rel=\"stylesheet\">\n\t<meta charset=\"utf-8\">\n\t<title></title>\n\n\t<style>\n\tbody{\n\t    \t    font-family:Engravers'-Old-English-BT;\n\t    scroll-behaviour:smooth;\n\t}\n\t.page{\n\t    animation:animate 1.5s;\n\t}\n\t@keyframes animate{\n\t    0%{\n\t        margin-left:-1296px;\n\t    }\n\t}\nheader{\n    background:url(\"https://www.courant.com/community/manchester/hc-news-manchester-digitized-newspapers-20191223-dmindoyjwrbrdoc555az7cxmr4-story.html\");\n    width:100%;\n    height:134px;\n    position:absolute;\n    left:0;\n    top:0;\n    color:white;\n    font-weight:bold;\n    align-items:center;\n    text-align:center;\n    display:flex;\n    font-size:2em;\n}\nheader span{\n    margin-left:39px;\n}\n.nav-holder{\n    background:red;\n    width:100%;\n    height:39px;\n    position:absolute;\n    top:133px;\n    left:0;\n}\n\n#opener{\n    margin-left:-5px;\n    margin-top:3px;\n}\n.circle{\n    cursor:pointer;\n    width:100px;\n    height:100px;\n    position:relative;\n    transform:scale(0.3) translate(-90px,-51px);\n    transition:0.5s;\n    z-index:2;\n    top:-19px;\n}\n\n.line{\n  position:absolute;\n  height:12px;\n  width:100%;\n  background:white;\n  transition:all cubic-bezier(3.03, 0.1,0.27,1.55) 0.35s;\n  \n\n}\n.top{\n    top:18%;\n}\n.middle{\n    top:48%;\n}\n.bottom{\n    top:78%;\n}\n.icon.close .top{\ntransform:rotate(45deg) ;\ntop:48%;\n}\n.icon.close .middle, .icon.close .bottom{\ntransform:rotate(-45deg);\ntop:48%;\n}\n.nav{\n    z-index:1000;\n    position:fixed;\n    top:172px;\n    margin-left:-7px;\n    background:#006666;\n    width:99.6%;\n    height:0px;\n    overflow:hidden;\n    transition:0.35s;\n    \n}\n.nav a{\n    \ntext-decoration:none;\ncolor:white;\nwidth:100%;\nfont-family:raleway;\nmargin-left:10px;\n}\n.nav.fullwidth{\n    height:115px;\n}\nfooter{\n    position:fixed;\n    bottom:-18px;\n    left:-1px;\n    border:1px solid gray;\n    width:99.5%;\n    height:50px;\n    padding:10px;\n    background:white;\n}\nfooter span{\n    position:absolute;\n    top:19px;\n    left:100px;\n}\n.page{\n    position:absolute;\n    top:195px;\n}\n\n\n\t</style>\n\n</head>\n<body>\n\n<header>\n    <span>The Multiverse Gazette Homepage</span>\n</header>\n<div class = \"nav-holder\">\n<div id = \"opener\">\n    <div class = \"circle icon\" onclick = \"toggleNav();\">\n        <span class = \"line top\"></span>\n        <span class = \"line middle\"></span>\n        <span class = \"line bottom\"></span>\n    </div>\n</div>\n</div>\n<div class = \"nav\">\n\n<a href = \"javascript:changePage(1)\" onclick = \"toggleNav();\">HOME</a><br>\n<a href = \"javascript:changePage(2)\" onclick = \"toggleNav();\">ABOUT ME</a><br>\n<a href = \"javascript:changePage(3)\" onclick = \"toggleNav();\">WHY</a><br>\n<a href = \"javascript:changePage(4)\" onclick = \"toggleNav();\">HOW</a><br>\n<a href = \"javascript:changePage(5)\" onclick = \"toggleNav();\">Programs</a><br>\n<a href = \"javascript:changePage(6)\" onclick = \"toggleNav();\">Memberse</a>\n</div>\n<div class = \"page\">\nThe Multiverse News is a news channel which offers the occasional newsapaper and episodes each week.\n</div>\n<div class = \"page\">\nI love programming and wanted people to get notified when I make programs, so <a href = \"https://www.khanacademy.org/profile/kaid_368807217514435885544200\">Cool Coding</a> made this for me. \n</div>\n<div class = \"page\">\n<a href = \"https://www.khanacademy.org/computer-programming/the-multiverse-programmers-homepagenew/5298504583823360\"></a>\n</div>\n<div class = \"page\">\nJust post a period in the sub thread in the tips and thanks.\n</div>\n<div class = \"page\">\nHere's a list of our programs:\n<a href=\"https://www.khanacademy.org/computer-programming/the-zombie-survivor-2-game/4773294661648384\"><img src=\"https://www.khanacademy.org/computer-programming/the-zombie-survivor-2-game/4773294661648384/latest.png\" alt=\"The Zombie Survivor 2\"></a>\n<a href=\"https://www.khanacademy.org/computer-programming/battlebots-arena-v11/6279643262304256\"><img src=\"https://www.khanacademy.org/computer-programming/battlebots-arena-v11/6279643262304256/latest.png\" alt=\"Battlebots Arena v1.1\"></a>\n<a href=\"https://www.khanacademy.org/computer-programming/avatar-sniper-sht/4637435243741184\"><img src=\"https://www.khanacademy.org/computer-programming/avatar-sniper-sht/4637435243741184/latest.png\" alt=\"Avatar Sniper Shot\"></a>\n</div>\n\n<div class = \"page\" id = \"something\"></div>\n<footer>\n      <svg width=\"2em\" height=\"2em\" viewBox=\"0 0 16 16\" class=\"bi bi-arrow-up-circle\" fill=\"black\" xmlns=\"http://www.w3.org/2000/svg\" onclick = \"window.scroll(0,0);\">\n                    <path fill-rule=\"evenodd\" d=\"M8 15A7 7 0 1 0 8 1a7 7 0 0 0 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z\"/>\n                    <path fill-rule=\"evenodd\" d=\"M4.646 8.354a.5.5 0 0 0 .708 0L8 5.707l2.646 2.647a.5.5 0 0 0 .708-.708l-3-3a.5.5 0 0 0-.708 0l-3 3a.5.5 0 0 0 0 .708z\"/>\n                    <path fill-rule=\"evenodd\" d=\"M8 11.5a.5.5 0 0 0 .5-.5V6a.5.5 0 0 0-1 0v5a.5.5 0 0 0 .5.5z\"/>\n                </svg>\n                <span>\n                &copy; The Multiverse Hero, this page was created by <a href = \"https://www.khanacademy.org/computer-programming/sub-to-cool-coding/5212473868632064\">Cool Coding</a>.\n                </span>\n</footer>\n</body>\n<script src = 'https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js'> </script>\n<script>\n        function toggleNav(){\n         $(\".icon\").toggleClass('close')\n             $(\".nav\").toggleClass(\"fullwidth\")\n     \n\n    }\n     function getPrettyDate(dt) {\n                var arr = dt.split('-');\n                var y = arr[0];\n                var m = arr[1];\n                var d = arr[2].substring(0, 2);\n                \n                var month = \"\";\n                \n                switch(m) {\n                    case \"01\":\n                        month = \"Jan\";\n                        break;\n                    case \"02\":\n                        month = \"Feb\";\n                        break;\n                    case \"03\":\n                        month = \"Mar\";\n                        break;\n                    case \"04\":\n                        month = \"Apr\";\n                        break;\n                    case \"05\":\n                        month = \"May\";\n                        break;\n                    case \"06\":\n                        month = \"Jun\";\n                        break;\n                    case \"07\":\n                        month = \"Jul\";\n                        break;\n                    case \"08\":\n                        month = \"Aug\";\n                        break;\n                    case \"09\":\n                        month = \"Sep\";\n                        break;\n                    case \"10\":\n                        month = \"Oct\";\n                        break;\n                    case \"11\":\n                        month = \"Nov\";\n                        break;\n                    case \"12\":\n                        month = \"Dec\";\n                        break;\n                }\n                \n                return d + \" \" + month + \" \" + y;\n            }\n    \t    //get formatted month\n            function getMonth(m) {\n                switch(m) {\n                    case \"01\":\n                        return \"January\";\n                    case \"02\":\n                        return \"February\";\n                    case \"03\":\n                        return \"March\";\n                    case \"04\":\n                        return \"April\";\n                    case \"05\":\n                        return \"May\";\n                    case \"06\":\n                        return \"June\";\n                    case \"07\":\n                        return \"July\";\n                    case \"08\":\n                        return \"August\";\n                    case \"09\":\n                        return \"September\";\n                    case \"10\":\n                        return \"October\";\n                    case \"11\":\n                        return \"November\"\n                    case \"12\":\n                        return \"December\";\n                }\n            }\n    \t    //get formatted date\n            function getNiceDate(date) {\n                var d = new Date(date);\n                \n                var year = d.getFullYear();\n                var day = (\"0\" + d.getDate()).slice(-2);\n                var month = (\"0\" + (d.getMonth() + 1)).slice(-2);\n                month = getMonth(month);\n    \n                return day + \" \" + month + \", \" + year;\n            }\n    \t    \n    var results = $(\"#something\")\n     $.getJSON('https://www.khanacademy.org/api/internal/user/profile?username=MohidMirza5&format=pretty&callback=?', function(data) {\nresults.html(\"<h2>My showcase</h2><img src = '\" + data.publicBadges[0].icons.email + \"'><img src = '\" + data.publicBadges[1].icons.email + \"'><img src = '\" + data.publicBadges[2].icons.email + \"'><img src = '\" + data.publicBadges[3].icons.email + \"'><img src = '\" + data.publicBadges[4].icons.email + \"'><br> <h2>General info about me</h2><img src = '\" +data.avatar.thumbnailSrc+\"' width = '70' height = '70'><br>Joined: \" + getNiceDate(data.dateJoined) + \"<br>Avatar: \" + data.avatar.displayName +\"<br><br><br><br>\")\n    });\n        \n</script>\n<script>\n            var page = document.getElementsByClassName('page')\n        function changePage(pageNum) {\n            for(var i = 0; i < page.length; i++) {\n                page[i].style.display = 'none'\n            }\n            page[pageNum-1].style.display = 'block'\n            window.scroll(0, 0)\n        }\n        changePage(1);\n</script>\n<script src=\"https://cdn.jsdelivr.net/processing.js/1.4.8/processing.min.js\"></script> \n \n</html>\n",
+    "configVersion": 4,
+    "created": "2021-08-08T16:09:24.818447Z",
+    "editorType": "ace_webpage",
+    "folds": [],
+    "id": "4991798304784384"
+  },
+  "slug": "new-webpage",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 2,
+  "title": "New webpage",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New webpage",
+  "upVoted": false,
+  "url": "/computer-programming/new-webpage/6470488664522752",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

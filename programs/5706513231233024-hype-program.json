@@ -1,0 +1,113 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-10-14T21:27:17.383454Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1078378520650574901650073",
+    "kaid": "kaid_1078378520650574901650073",
+    "nickname": "1001programmer1001",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/programmer1001/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5706513231233024",
+  "imagePath": "/computer-programming/hype-program/5706513231233024/5346435789602816.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgLewssGRCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// We are coming back together. Feel free to subscribe to see the best coding we can do together as a team again.\n\n\n\n\n\n\nrectMode(CENTER);\ntextAlign(CENTER, CENTER);\nvar idea = floor(random(0, 3));\n\n\nvar img0 = 0;\n\n\nvar tiltedText = function(arr) {\n    pushMatrix();\n    translate(arr[1], arr[2]);\n    rotate(arr[3]);\n    for (var i = 0; i < 8; i++) {\n        if (i === 0) {\n            fill(0);\n        } else {\n            fill(0, 20 + i * 20, 20 + i * 30);\n        }\n        text(arr[0], i, i);\n    }\n    \n    noFill();\n    strokeWeight(4);\n    stroke(84, 181, 222);\n    rect(4, 4, arr[4], arr[5], 20);\n    \n    \n    popMatrix();\n};\nvar variance = random(0);\n\n\nvar bouncers = [];\n\nvar bouncer = function(i) {\n    this.p = new PVector(width / 2, height / 2);\n\n    this.v = new PVector(0, 0);\n\n    this.size = 10;\n    this.speed = floor(i / 8) + 1;\n    \n    \n    var angle = (i % 8) * 45;\n\n    this.v.x = cos(angle + variance) * this.speed;\n    this.v.y = sin(angle) * this.speed;\n    \n    this.c0 = color(0, 238, 255);\n    this.c1 = color(0, 13, 255);\n    \n    this.lFactor = [10 + i, 100, 0.01];\n    \n    this.draw = function() {\n        var t = lerpColor(this.c0, this.c1, this.lFactor[0]);\n        fill(t);\n        noStroke();\n        ellipse(this.p.x, this.p.y, this.size, this.size);\n    };\n\n    this.update = function() {\n        this.p.add(this.v);\n\n        if (this.p.x < 0 || this.p.x > width) {this.v.x *= -1;}\n        if (this.p.y < 0 || this.p.y > height) {this.v.y *= -1;}\n        \n        \n        this.lFactor[0] += this.lFactor[2];\n        if (this.lFactor[0] < 0 || this.lFactor[0] > this.lFactor[1]) {\n            this.lFactor[2] *= -1;\n        }\n    };\n\n    this.run = function() {\n        this.update();\n        this.draw();\n    };\n};\n\nfor (var i = 0; i < 32; i++) {\n    bouncers.push(new bouncer(i));\n}\n\nvar racers = [];\n\nvar racer = function(i, mag, r, r2) {\n    \n    this.r = r;\n    this.r2 = r2;\n    this.size = 10;\n    this.mag = mag;\n    \n    this.c0 = color(0, 238, 255);\n    this.c1 = color(0, 13, 255);\n    \n    this.lFactor = [10 + i, 100, 0.01];\n    \n    this.draw = function() {\n        var t = lerpColor(this.c0, this.c1, this.lFactor[0]);\n        fill(t);\n        noStroke();\n        pushMatrix();\n        translate(200, 200);\n        rotate(r2 + frameCount + i * this.r);\n        if (idea === 0) {\n            ellipse(0, this.mag + sin(30 * i + frameCount * 5) * 8, this.size, this.size);\n        } else if (idea === 1) {\n            ellipse(0, this.mag, this.size, this.size);\n        }\n        popMatrix();\n    };\n\n    this.update = function() {\n        this.lFactor[0] += this.lFactor[2];\n        if (this.lFactor[0] < 0 || this.lFactor[0] > this.lFactor[1]) {\n            this.lFactor[2] *= -1;\n        }\n        \n    };\n\n    this.run = function() {\n        this.update();\n        this.draw();\n    };\n};\n\nfor (var i = 0; i < 5; i++) {\n    racers.push(new racer(i, 20, 70, 0));\n}\nfor (var i = 0; i < 8; i++) {\n    racers.push(new racer(i, 37, 44.5, 45));\n}\nfor (var i = 0; i < 12; i++) {\n    racers.push(new racer(i, 62, 30.0, 0));\n}\nfor (var i = 0; i < 24; i++) {\n    racers.push(new racer(i, 87, 15, 0));\n}\n\nvar runArr = function(arr) {\n    for (var i = 0; i < arr.length; i++) {\n        arr[i].run();\n    }\n};\n\n\n\n\n\nvar dnas = [];\n\nvar dna = function(i, width, spacing, offset, offsetY) {\n    \n    this.y = offsetY + i * spacing;\n    this.x = 0 + sin(offset + i * 30) * width;\n    this.size = 10;\n    \n    \n    this.c0 = color(255, 0, 34);\n    this.c1 = color(4, 255, 0);\n    \n    this.lFactor = [10 + i, 100, 0.001];\n    \n    this.draw = function() {\n        var t = lerpColor(this.c0, this.c1, this.lFactor[0]);\n        fill(t);\n        noStroke();\n        pushMatrix();\n        translate(279, 52);\n        ellipse(this.x, this.y, this.size, this.size);\n        \n        popMatrix();\n    };\n\n    this.update = function() {\n        this.lFactor[0] += this.lFactor[2];\n        if (this.lFactor[0] < 0 || this.lFactor[0] > this.lFactor[1]) {\n            this.lFactor[2] *= -1;\n        }\n        \n        this.x = 0 + sin(frameCount + offset + i * 30) * width;\n        \n    };\n\n    this.run = function() {\n        this.update();\n        this.draw();\n    };\n};\n\nfor (var i = 0; i < 10; i++) {\n    dnas.push(new dna(i, 60, 20, 0, 0));\n    dnas.push(new dna(i, 60, 20, 90, 0));\n    dnas.push(new dna(i, 60, 20, 180, 0));\n    dnas.push(new dna(i, 60, 20, 270, 0));\n    \n    \n    dnas.push(new dna(i, 20, 10, 0, 0));\n    dnas.push(new dna(i, 20, 10, 180, 0));\n    \n    dnas.push(new dna(i, 20, 10, 0, 90));\n    dnas.push(new dna(i, 20, 10, 180, 90));\n}\n\nvar animated = function() {\n    \n    runArr(bouncers);\n    \n    if (idea < 2) {\n        runArr(racers);\n    } else if (idea === 2) {\n        runArr(dnas);\n    }\n    if (frameCount % 500 < 250) {\n            textSize(25 + sin(6 * frameCount) * 5);\n        } else {\n            textSize(25);\n        }\n        tiltedText([\"Re-Introducing\", 84, 84, -42, 200, 60]);\n        \n        if (frameCount % 500 > 250) {\n            textSize(45 + sin(6 * frameCount) * 5);\n        } else {\n            textSize(45);\n        }\n        if (frameCount > 280) {\n            tiltedText([\"The Multiverse\\nProgrammers\", 200, 310, 0, 370, 140]);\n        }\n};\n\ndraw = function() {\n    if (img0 === 0) {\n        background(0, 0, 0);\n        pushMatrix();\n        noStroke();\n        translate(width/2, 0);\n        rotate(-45);\n        for (var i = 0; i < 200; i++) {\n            fill(255, 30 + i * 0.7);\n            rect(-200, 0 + i * 3, 800, 3);\n        }\n        popMatrix();\n        \n        \n        img0 = get();\n    } else {\n        image(img0, 0, 0);\n        animated();\n    }\n};\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+    "configVersion": 0,
+    "created": "2026-10-14T22:07:00.664028Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        15,
+        35
+      ],
+      [
+        41,
+        84
+      ],
+      [
+        86,
+        88
+      ],
+      [
+        92,
+        131
+      ],
+      [
+        133,
+        135
+      ],
+      [
+        136,
+        138
+      ],
+      [
+        139,
+        141
+      ],
+      [
+        142,
+        144
+      ],
+      [
+        146,
+        150
+      ],
+      [
+        158,
+        195
+      ],
+      [
+        197,
+        209
+      ],
+      [
+        211,
+        235
+      ],
+      [
+        237,
+        256
+      ]
+    ],
+    "id": "5346435789602816"
+  },
+  "slug": "hype-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 13,
+  "title": "Hype Program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Hype Program",
+  "upVoted": false,
+  "url": "/computer-programming/hype-program/5706513231233024",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

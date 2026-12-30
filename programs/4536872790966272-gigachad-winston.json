@@ -1,0 +1,73 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-09-24T17:50:56.912684Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_148226712859579271860375",
+    "kaid": "kaid_148226712859579271860375",
+    "nickname": "Cobra Coder",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/COOLBRO43219/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4536872790966272",
+  "imagePath": "/computer-programming/gigachad-winston/4536872790966272/5461406117314560.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOOYsMiHCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//GIGACHAD WINSTON!!!\n//this is an absolute abomination lol\n//Made with Khanvas https://www.khanacademy.org/computer-programming/khanvas-graphics-making-program/6011998980063232?width=820&height=800\n/* (can you feel my heart parody)\nCan you write the program?\nCan you make my face?\nCan you fix me doughnuts?\nCan you add-\nCan you add a glaze?\n*/\n//I should clarify that Gigachad Winston's doughnuts are made of protein. He eats them after working out\n//And if you want more cursed content from me, here's my sub page https://www.khanacademy.org/computer-programming/cobras-sub-page/4713962679451648\n//haha jk I don't usually make cursed stuff like this, but I mean if you want I could...\n\n//Wholly molly 100 votes! You people clearly like memes too much. Obviously I can relate because I made this meme after all...\n\nstrokeJoin(ROUND);\nvar t = 1000;\nvar sideWinston = function(x, y, sx, sy){\n    pushMatrix(); //shadow\n    scale(sx, sy);\n    translate(x, y);\n    pushMatrix();\n    translate(-20, 10);\n    \n    noStroke();\n    fill(120);\n    beginShape();\n    vertex(472, 599);\n    bezierVertex(442, 585, 402, 576, 383, 558);\n    bezierVertex(364, 539, 378, 513, 375, 491);\n    vertex(375, 466);\n    bezierVertex(457, 360, 470, 381, 488, 339);\n    bezierVertex(483, 252, 495, 228, 495, 207);\n    bezierVertex(495, 194, 486, 186, 477, 174);\n    bezierVertex(510, 161, 458, 59, 448, 1);\n    bezierVertex(350, -12, 350, -36, 137, 2);\n    bezierVertex(120, 5, 97, -1, 90, 57);\n    bezierVertex(89, 99, 90, 141, 88, 184);\n    bezierVertex(34, 182, 44, 269, 92, 311);\n    bezierVertex(98, 350, 95, 433, 90, 484);\n    bezierVertex(85, 521, 73, 561, 64, 599);\n    endShape();\n    popMatrix();\n    \n    fill(255, 255, 0); //skin\n    stroke(0);\n    strokeWeight(1);\n    beginShape();\n    vertex(472, 599);\n    bezierVertex(442, 585, 402, 576, 383, 558);\n    bezierVertex(364, 539, 378, 513, 375, 491);\n    vertex(375, 466);\n    bezierVertex(394, 469, 413, 472, 433, 475);\n    bezierVertex(457, 360, 470, 381, 488, 339);\n    bezierVertex(483, 252, 495, 228, 495, 207);\n    bezierVertex(495, 194, 486, 186, 477, 174);\n    bezierVertex(510, 161, 458, 59, 448, 1);\n    vertex(137, 2);\n    vertex(90, 57);\n    bezierVertex(89, 99, 90, 141, 88, 184);\n    bezierVertex(34, 182, 44, 269, 92, 311);\n    bezierVertex(98, 350, 95, 433, 90, 484);\n    bezierVertex(85, 521, 73, 561, 64, 599);\n    endShape();\n    \n    fill(53); //beard\n    beginShape();\n    vertex(435, 476);\n    bezierVertex(402, 487, 335, 481, 323, 474);\n    bezierVertex(315, 471, 305, 444, 247, 414);\n    bezierVertex(211, 394, 156, 384, 141, 362);\n    bezierVertex(134, 343, 150, 322, 156, 298);\n    bezierVertex(162, 264, 174, 254, 163, 116);\n    bezierVertex(173, 149, 185, 188, 193, 217);\n    bezierVertex(211, 282, 273, 328, 334, 327);\n    bezierVertex(356, 287, 355, 280, 391, 274);\n    bezierVertex(415, 271, 455, 275, 468, 286);\n    bezierVertex(480, 304, 481, 324, 487, 343);\n    bezierVertex(470, 387, 469, 462, 435, 476);\n    endShape();\n    \n    beginShape(); //hair\n    vertex(469, 76);\n    bezierVertex(475, 50, 462, 19, 449, 0);\n    bezierVertex(442, -95, 82, -62, 84, 50);\n    bezierVertex(84, 75, 76, 157, 88, 175);\n    bezierVertex(101, 189, 148, 172, 179, 171);\n    bezierVertex(183, 102, 222, 57, 278, 67);\n    endShape();\n    \n    fill(255, 0, 0); //nose\n    ellipse(420, 381, 102, 118);\n    \n    fill(0); //eyes\n    ellipse(328, 156, 38, 38);\n    ellipse(458, 165, 36, 36);\n    \n    noFill(); //nose\n    strokeWeight(19);\n    beginShape();\n    vertex(390, 272);\n    vertex(450, 273);\n    vertex(399, 171);\n    endShape();\n    \n    strokeWeight(9); //ear\n    beginShape();\n    vertex(65, 235);\n    bezierVertex(66, 195, 94, 190, 110, 195);\n    bezierVertex(129, 201, 134, 221, 133, 242);\n    bezierVertex(133, 265, 114, 266, 111, 297);\n    endShape();\n    \n    beginShape();\n    vertex(86, 222);\n    bezierVertex(95, 210, 112, 217, 111, 234);\n    bezierVertex(110, 251, 103, 263, 89, 278);\n    endShape();\n    \n    beginShape(); //neck lines\n    vertex(371, 486);\n    vertex(352, 598);\n    endShape();\n    \n    beginShape();\n    vertex(148, 372);\n    vertex(117, 596);\n    endShape();\n    \n    beginShape();\n    vertex(314, 471);\n    bezierVertex(291, 495, 269, 538, 244, 542);\n    bezierVertex(215, 508, 218, 448, 205, 401);\n    endShape();\n    popMatrix();\n};\nvar frontWinston = function(x, y, sx, sy){\n    pushMatrix();\n    scale(sx, sy);\n    translate(x, y);\n    noStroke();\n    fill(120);\n    pushMatrix();\n    translate(-20, 0);\n    beginShape(); //body\n    vertex(50, 376);\n    vertex(59, 599);\n    vertex(399, 599);\n    vertex(399, 316);\n    bezierVertex(365, 307, 305, 297, 297, 289);\n    bezierVertex(288, 275, 292, 232, 289, 203);\n    bezierVertex(297, 188, 305, 177, 313, 159);\n    bezierVertex(340, 132, 330, 108, 317, 110);\n    bezierVertex(318, 81, 319, 38, 320, 2);\n    bezierVertex(200, -53, 154, -37, 141, 1);\n    bezierVertex(142, 36, 143, 82, 143, 107);\n    bezierVertex(120, 106, 120, 128, 147, 154);\n    bezierVertex(155, 173, 158, 191, 164, 209);\n    bezierVertex(161, 241, 165, 297, 155, 305);\n    endShape(CLOSE);\n    popMatrix();\n    \n    stroke(0);\n    strokeWeight(1);\n    fill(255, 255, 0);\n    beginShape(); //body\n    vertex(50, 376);\n    vertex(59, 601);\n    vertex(401, 601);\n    vertex(401, 316);\n    bezierVertex(365, 307, 305, 297, 297, 289);\n    bezierVertex(288, 275, 292, 232, 289, 203);\n    bezierVertex(297, 188, 305, 177, 313, 159);\n    bezierVertex(340, 132, 330, 108, 317, 110);\n    bezierVertex(318, 81, 319, 38, 320, 2);\n    vertex(141, 1);\n    bezierVertex(142, 36, 143, 82, 143, 107);\n    bezierVertex(120, 106, 120, 128, 147, 154);\n    bezierVertex(155, 173, 158, 191, 164, 209);\n    bezierVertex(161, 241, 165, 297, 155, 305);\n    bezierVertex(145, 311, 91, 312, 59, 316);\n    endShape(CLOSE);\n    \n    beginShape();//arm\n    vertex(60, 316);\n    bezierVertex(26, 320, 12, 325, -1, 344);\n    vertex(-1, 601);\n    vertex(62, 601);\n    bezierVertex(65, 559, 65, 520, 59, 475);\n    bezierVertex(61, 461, 62, 412, 58, 369);\n    endShape();\n    \n    fill(53);\n    beginShape(); //beard\n    vertex(251, 161);\n    bezierVertex(288, 162, 314, 116, 319, 64);\n    bezierVertex(322, 95, 307, 152, 314, 195);\n    bezierVertex(314, 200, 312, 204, 306, 207);\n    bezierVertex(295, 215, 279, 233, 277, 244);\n    bezierVertex(276, 247, 275, 252, 271, 253);\n    bezierVertex(251, 260, 199, 260, 184, 256);\n    bezierVertex(178, 255, 180, 254, 179, 247);\n    bezierVertex(177, 234, 163, 220, 153, 210);\n    bezierVertex(150, 208, 144, 205, 144, 202);\n    bezierVertex(150, 153, 140, 100, 140, 60);\n    bezierVertex(145, 79, 161, 163, 192, 161);\n    bezierVertex(193, 148, 203, 142, 219, 142);\n    bezierVertex(230, 142, 248, 146, 251, 161);\n    endShape();\n    \n    beginShape(); //head hair\n    vertex(319, 80);\n    bezierVertex(322, 53, 323, 19, 320, 0);\n    bezierVertex(320, -43, 152, -58, 142, 0);\n    bezierVertex(139, 23, 138, 55, 141, 77);\n    bezierVertex(143, 61, 165, 52, 176, 48);\n    bezierVertex(187, 44, 267, 47, 283, 52);\n    bezierVertex(295, 57, 313, 65, 319, 80);\n    endShape();\n    \n    fill(0); //eyes\n    ellipse(195, 84, 18, 18);\n    ellipse(262, 87, 18, 18);\n    \n    fill(255, 0, 0); //mouth\n    ellipse(220, 201, 58, 74);\n    \n    fill(255, 0, 0, 0); //nose\n    strokeWeight(7);\n    beginShape();\n    vertex(230, 88);\n    vertex(202, 143);\n    vertex(231, 144);\n    endShape();\n    \n    beginShape(); //neck line\n    vertex(258, 310);\n    bezierVertex(247, 328, 239, 356, 224, 363);\n    bezierVertex(207, 357, 204, 328, 194, 310);\n    endShape();\n    \n    noStroke();\n    fill(214, 214, 0); //abs\n    strokeWeight(1);\n    beginShape();\n    vertex(236, 479);\n    vertex(398, 476);\n    vertex(399, 357);\n    vertex(237, 357);\n    endShape(CLOSE);\n    \n    beginShape();\n    vertex(213, 358);\n    vertex(213, 475);\n    vertex(71, 476);\n    vertex(68, 361);\n    endShape(CLOSE);\n    \n    beginShape();\n    vertex(235, 544);\n    vertex(234, 489);\n    vertex(354, 488);\n    vertex(349, 544);\n    endShape(CLOSE);\n    \n    beginShape();\n    vertex(234, 553);\n    vertex(347, 555);\n    vertex(351, 598);\n    vertex(236, 593);\n    endShape(CLOSE);\n    \n    beginShape();\n    vertex(216, 487);\n    vertex(219, 543);\n    vertex(106, 542);\n    vertex(108, 487);\n    endShape(CLOSE);\n    \n    beginShape();\n    vertex(106, 594);\n    vertex(222, 594);\n    vertex(220, 554);\n    vertex(106, 554);\n    endShape(CLOSE);\n    popMatrix();\n};\ndraw = function(){\n    background(255);\n    if(t < 250){\n        sideWinston((t-250)*0.5, 0, 1, 1);\n    }else if(t < 500){\n        frontWinston(0, (t-250)*-0.5+130, 1, 1);\n    }else if(t < 750){\n        sideWinston((t-500)*0.5 -600, 0, -1, 1);\n    }else if(t <= 1000){\n        frontWinston(0, (t-750)*0.5, 1, 1);\n    }\n    if(t >= 1000){\n        t = 0;\n    }\n    \n    fill(0);\n    textSize(40);\n    textAlign(CENTER);\n    text(\"Yes, I use\\nKhan Academy\", 200, 50);\n    text(\"How could you tell?\", 200, 570);\n    \n    t ++;\n};\n",
+    "configVersion": 4,
+    "created": "2022-10-08T03:11:18.393193Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        18,
+        136
+      ],
+      [
+        137,
+        287
+      ],
+      [
+        288,
+        310
+      ]
+    ],
+    "id": "5461406117314560"
+  },
+  "slug": "gigachad-winston",
+  "spinoffCount": 7,
+  "sumVotesIncremented": 169,
+  "title": "Gigachad Winston",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Gigachad Winston",
+  "upVoted": false,
+  "url": "/computer-programming/gigachad-winston/4536872790966272",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

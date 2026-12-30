@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Simple Block World (AI!!!)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!--THIS IS AI!!! PLEASE DON'T VOTE-->
+<style>
+  * {
+    box-sizing: border-box;
+    user-select: none;
+  }
+
+  html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #7ec8ff;
+    font-family: Arial, sans-serif;
+  }
+
+  canvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(#76c7ff, #d8f2ff);
+  }
+
+  #hud {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    background: rgba(0, 0, 0, 0.55);
+    color: white;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  #hotbar {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+    background: rgba(0, 0, 0, 0.55);
+    padding: 8px;
+    border-radius: 10px;
+  }
+
+  .slot {
+    width: 48px;
+    height: 48px;
+    border: 3px solid #333;
+    border-radius: 6px;
+    background: #222;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .slot.active {
+    border-color: white;
+    box-shadow: 0 0 12px white;
+  }
+
+  .slot span {
+    position: absolute;
+    top: 2px;
+    left: 5px;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+  }
+
+  .block-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 3px;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="game"></canvas>
+
+<div id="hud">
+  <b>Simple Block World</b><br>
+  WASD / Arrow Keys: Move camera<br>
+  Click: Break top block<br>
+  Right Click or Shift + Click: Place block<br>
+  1-5: Select block<br>
+  Drag mouse: Pan camera<br>
+  <span id="info">Selected: Grass</span>
+</div>
+
+<div id="hotbar">
+  <div class="slot active" data-id="1"><span>1</span><div class="block-icon" style="background:#45b83f"></div></div>
+  <div class="slot" data-id="2"><span>2</span><div class="block-icon" style="background:#8b5a2b"></div></div>
+  <div class="slot" data-id="3"><span>3</span><div class="block-icon" style="background:#888"></div></div>
+  <div class="slot" data-id="4"><span>4</span><div class="block-icon" style="background:#e6d28a"></div></div>
+  <div class="slot" data-id="5"><span>5</span><div class="block-icon" style="background:#ffffff"></div></div>
+</div>
+
+<script>
+(function () {
+  var canvas = document.getElementById("game");
+  var ctx = canvas.getContext("2d");
+
+  var info = document.getElementById("info");
+  var slots = document.querySelectorAll(".slot");
+
+  var W = 0;
+  var H = 0;
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+
+  window.addEventListener("resize", resize);
+  resize();
+
+  var TILE_W = 64;
+  var TILE_H = 32;
+  var BLOCK_H = 28;
+
+  var WORLD_SIZE = 28;
+  var world = [];
+
+  var camera = {
+    x: W / 2,
+    y: 120
+  };
+
+  var keys = {};
+  var selectedBlock = 1;
+  var hoveredTile = null;
+
+  var blockNames = {
+    1: "Grass",
+    2: "Dirt",
+    3: "Stone",
+    4: "Sand",
+    5: "Snow",
+    6: "Wood",
+    7: "Leaves"
+  };
+
+  var blockColors = {
+    1: {
+      top: "#45b83f",
+      left: "#347a2f",
+      right: "#3d9536"
+    },
+    2: {
+      top: "#9b6636",
+      left: "#704522",
+      right: "#825229"
+    },
+    3: {
+      top: "#999999",
+      left: "#666666",
+      right: "#777777"
+    },
+    4: {
+      top: "#e6d28a",
+      left: "#bca867",
+      right: "#d0bd78"
+    },
+    5: {
+      top: "#ffffff",
+      left: "#cfddeb",
+      right: "#e6f1ff"
+    },
+    6: {
+      top: "#8b5a2b",
+      left: "#5f3c1d",
+      right: "#714821"
+    },
+    7: {
+      top: "#2fa83c",
+      left: "#1d6b26",
+      right: "#258331"
+    }
+  };
+
+  function makeStack(height, biome) {
+    var stack = [];
+
+    for (var y = 0; y < height; y++) {
+      if (y < height - 3) {
+        stack.push(3);
+      } else if (y < height - 1) {
+        stack.push(2);
+      } else {
+        if (biome === "sand") stack.push(4);
+        else if (biome === "snow") stack.push(5);
+        else stack.push(1);
+      }
+    }
+
+    return stack;
+  }
+
+  function generateWorld() {
+    for (var x = 0; x < WORLD_SIZE; x++) {
+      world[x] = [];
+
+      for (var z = 0; z < WORLD_SIZE; z++) {
+        var hill =
+          Math.sin(x * 0.45) * 1.5 +
+          Math.cos(z * 0.4) * 1.5 +
+          Math.sin((x + z) * 0.25);
+
+        var height = 4 + Math.floor(hill);
+
+        if (height < 2) height = 2;
+        if (height > 8) height = 8;
+
+        var biome = "grass";
+
+        if (x < 8) biome = "sand";
+        if (z > 19) biome = "snow";
+
+        world[x][z] = makeStack(height, biome);
+      }
+    }
+
+    addTrees();
+  }
+
+  function addTrees() {
+    for (var i = 0; i < 24; i++) {
+      var x = 8 + Math.floor(Math.random() * 13);
+      var z = 4 + Math.floor(Math.random() * 13);
+
+      if (!world[x] || !world[x][z]) continue;
+
+      var top = world[x][z][world[x][z].length - 1];
+
+      if (top !== 1) continue;
+
+      world[x][z].push(6);
+      world[x][z].push(6);
+      world[x][z].push(6);
+      world[x][z].push(7);
+
+      if (world[x + 1] && world[x + 1][z]) world[x + 1][z].push(7);
+      if (world[x - 1] && world[x - 1][z]) world[x - 1][z].push(7);
+      if (world[x] && world[x][z + 1]) world[x][z + 1].push(7);
+      if (world[x] && world[x][z - 1]) world[x][z - 1].push(7);
+    }
+  }
+
+  generateWorld();
+
+  function project(x, y, z) {
+    return {
+      x: camera.x + (x - z) * TILE_W / 2,
+      y: camera.y + (x + z) * TILE_H / 2 - y * BLOCK_H
+    };
+  }
+
+  function drawPolygon(points, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(points[0].x, points[0].y);
+
+    for (var i = 1; i < points.length; i++) {
+      ctx.lineTo(points[i].x, points[i].y);
+    }
+
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.strokeStyle = "rgba(0,0,0,0.18)";
+    ctx.stroke();
+  }
+
+  function drawCube(x, y, z, id) {
+    var p = project(x, y, z);
+    var c = blockColors[id] || blockColors[1];
+
+    var top = [
+      { x: p.x, y: p.y },
+      { x: p.x + TILE_W / 2, y: p.y + TILE_H / 2 },
+      { x: p.x, y: p.y + TILE_H },
+      { x: p.x - TILE_W / 2, y: p.y + TILE_H / 2 }
+    ];
+
+    var left = [
+      { x: p.x - TILE_W / 2, y: p.y + TILE_H / 2 },
+      { x: p.x, y: p.y + TILE_H },
+      { x: p.x, y: p.y + TILE_H + BLOCK_H },
+      { x: p.x - TILE_W / 2, y: p.y + TILE_H / 2 + BLOCK_H }
+    ];
+
+    var right = [
+      { x: p.x + TILE_W / 2, y: p.y + TILE_H / 2 },
+      { x: p.x, y: p.y + TILE_H },
+      { x: p.x, y: p.y + TILE_H + BLOCK_H },
+      { x: p.x + TILE_W / 2, y: p.y + TILE_H / 2 + BLOCK_H }
+    ];
+
+    drawPolygon(left, c.left);
+    drawPolygon(right, c.right);
+    drawPolygon(top, c.top);
+  }
+
+  function drawHighlight(tile) {
+    if (!tile) return;
+
+    var stack = world[tile.x][tile.z];
+    var y = stack.length - 1;
+    var p = project(tile.x, y, tile.z);
+
+    var top = [
+      { x: p.x, y: p.y },
+      { x: p.x + TILE_W / 2, y: p.y + TILE_H / 2 },
+      { x: p.x, y: p.y + TILE_H },
+      { x: p.x - TILE_W / 2, y: p.y + TILE_H / 2 }
+    ];
+
+    ctx.strokeStyle = "white";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(top[0].x, top[0].y);
+
+    for (var i = 1; i < top.length; i++) {
+      ctx.lineTo(top[i].x, top[i].y);
+    }
+
+    ctx.closePath();
+    ctx.stroke();
+    ctx.lineWidth = 1;
+  }
+
+  function pointInPolygon(px, py, poly) {
+    var inside = false;
+
+    for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      var xi = poly[i].x;
+      var yi = poly[i].y;
+      var xj = poly[j].x;
+      var yj = poly[j].y;
+
+      var intersect =
+        yi > py !== yj > py &&
+        px < ((xj - xi) * (py - yi)) / (yj - yi) + xi;
+
+      if (intersect) inside = !inside;
+    }
+
+    return inside;
+  }
+
+  function getTileAtMouse(mx, my) {
+    var best = null;
+    var bestY = -999999;
+
+    for (var x = 0; x < WORLD_SIZE; x++) {
+      for (var z = 0; z < WORLD_SIZE; z++) {
+        var stack = world[x][z];
+        var y = stack.length - 1;
+        var p = project(x, y, z);
+
+        var top = [
+          { x: p.x, y: p.y },
+          { x: p.x + TILE_W / 2, y: p.y + TILE_H / 2 },
+          { x: p.x, y: p.y + TILE_H },
+          { x: p.x - TILE_W / 2, y: p.y + TILE_H / 2 }
+        ];
+
+        if (pointInPolygon(mx, my, top)) {
+          if (p.y > bestY) {
+            bestY = p.y;
+            best = { x: x, z: z };
+          }
+        }
+      }
+    }
+
+    return best;
+  }
+
+  function render() {
+    ctx.clearRect(0, 0, W, H);
+
+    drawSun();
+    drawGroundShadow();
+
+    for (var s = 0; s <= WORLD_SIZE * 2; s++) {
+      for (var x = 0; x < WORLD_SIZE; x++) {
+        var z = s - x;
+
+        if (z < 0 || z >= WORLD_SIZE) continue;
+
+        var stack = world[x][z];
+
+        for (var y = 0; y < stack.length; y++) {
+          drawCube(x, y, z, stack[y]);
+        }
+      }
+    }
+
+    drawHighlight(hoveredTile);
+
+    requestAnimationFrame(render);
+  }
+
+  function drawSun() {
+    ctx.fillStyle = "#ffd966";
+    ctx.beginPath();
+    ctx.arc(W - 100, 90, 42, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawGroundShadow() {
+    ctx.fillStyle = "rgba(0,0,0,0.08)";
+    ctx.beginPath();
+
+    var p1 = project(0, 0, 0);
+    var p2 = project(WORLD_SIZE - 1, 0, 0);
+    var p3 = project(WORLD_SIZE - 1, 0, WORLD_SIZE - 1);
+    var p4 = project(0, 0, WORLD_SIZE - 1);
+
+    ctx.moveTo(p1.x, p1.y + BLOCK_H + 40);
+    ctx.lineTo(p2.x, p2.y + BLOCK_H + 40);
+    ctx.lineTo(p3.x, p3.y + BLOCK_H + 40);
+    ctx.lineTo(p4.x, p4.y + BLOCK_H + 40);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function updateCamera() {
+    var speed = 8;
+
+    if (keys["KeyW"] || keys["ArrowUp"]) camera.y += speed;
+    if (keys["KeyS"] || keys["ArrowDown"]) camera.y -= speed;
+    if (keys["KeyA"] || keys["ArrowLeft"]) camera.x += speed;
+    if (keys["KeyD"] || keys["ArrowRight"]) camera.x -= speed;
+
+    requestAnimationFrame(updateCamera);
+  }
+
+  window.addEventListener("keydown", function (e) {
+    keys[e.code] = true;
+
+    if (e.code >= "Digit1" && e.code <= "Digit5") {
+      selectedBlock = Number(e.code.replace("Digit", ""));
+      updateHotbar();
+    }
+  });
+
+  window.addEventListener("keyup", function (e) {
+    keys[e.code] = false;
+  });
+
+  function updateHotbar() {
+    slots.forEach(function (slot) {
+      var id = Number(slot.dataset.id);
+
+      if (id === selectedBlock) {
+        slot.classList.add("active");
+      } else {
+        slot.classList.remove("active");
+      }
+    });
+
+    info.textContent = "Selected: " + blockNames[selectedBlock];
+  }
+
+  slots.forEach(function (slot) {
+    slot.addEventListener("click", function () {
+      selectedBlock = Number(slot.dataset.id);
+      updateHotbar();
+    });
+  });
+
+  canvas.addEventListener("mousemove", function (e) {
+    hoveredTile = getTileAtMouse(e.clientX, e.clientY);
+  });
+
+  canvas.addEventListener("mouseleave", function () {
+    hoveredTile = null;
+  });
+
+  canvas.addEventListener("mousedown", function (e) {
+    var tile = getTileAtMouse(e.clientX, e.clientY);
+
+    if (!tile) return;
+
+    var stack = world[tile.x][tile.z];
+
+    if (e.button === 2 || e.shiftKey) {
+      if (stack.length < 14) {
+        stack.push(selectedBlock);
+      }
+    } else {
+      if (stack.length > 1) {
+        stack.pop();
+      }
+    }
+
+    hoveredTile = tile;
+  });
+
+  canvas.addEventListener("contextmenu", function (e) {
+    e.preventDefault();
+  });
+
+  var dragging = false;
+  var lastMouseX = 0;
+  var lastMouseY = 0;
+
+  canvas.addEventListener("mousedown", function (e) {
+    dragging = true;
+    lastMouseX = e.clientX;
+    lastMouseY = e.clientY;
+  });
+
+  window.addEventListener("mouseup", function () {
+    dragging = false;
+  });
+
+  window.addEventListener("mousemove", function (e) {
+    if (!dragging) return;
+
+    if (e.buttons === 4) {
+      camera.x += e.clientX - lastMouseX;
+      camera.y += e.clientY - lastMouseY;
+    }
+
+    lastMouseX = e.clientX;
+    lastMouseY = e.clientY;
+  });
+
+  render();
+  updateCamera();
+})();
+</script>
+
+</body>
+</html>

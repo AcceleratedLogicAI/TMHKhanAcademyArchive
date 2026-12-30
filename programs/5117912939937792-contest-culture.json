@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": "OFFICIAL",
+  "created": "2024-07-12T18:53:01.126951Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1173497530379971182404232",
+    "kaid": "kaid_1173497530379971182404232",
+    "nickname": "Evan Lewis",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/lewis.evan/"
+  },
+  "deleted": null,
+  "description": "<p>From the vibrant traditions of festivals to the subtle nuances of daily customs, culture shapes our world in myriad ways. This contest invites you to explore and celebrate the rich tapestry of human culture! Whether it's an interactive guide to traditional dances, a visual representation of historical landmarks, or a digital story of cultural heritage, we want to see how you bring culture to life through code.</p>\n\n<p>For this contest, create a program that showcases any aspect of culture. Dive into the makeup of cultural symbols, the stories behind traditional attire, or even a futuristic interpretation of cultural evolution!</p>\n\n<p>We will be accepting PJS and HTML/CSS entries for this contest! To submit an HTML entry, visit the <a href=\"https://www.khanacademy.org/computer-programming/contest-culture-html-submissions/6499161453543424\">HTML Entry Page</a>.</p>\n\n<p><b>The deadline for this contest is August 31, 2024.</b> We will judge in the week after that and award based on creativity, complexity, and clean, commented code. The selected winners will receive a unique badge exclusive to this contest.</p>\n\n<p>Remember to attribute any parts of your code that you didn't write, and most importantly, have fun!</p>\n\n<p>For additional questions, visit the <a href=\"https://www.khanacademy.org/computer-programming/welcome-to-contests/5745407636209664\" target=\"_blank\">FAQ page</a> or post a new question below this project if your question is not yet listed.</p>",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5117912939937792",
+  "imagePath": "/computer-programming/contest-culture/5117912939937792/4784019565101056.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJu279aLCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n        \n                   Contest: Culture\n                \n         I have completed __% of Khan Academy's \n        'Intro to JS' and have been programming \n                    for __ months.\n    \n          I would prefer to be placed in the\n          [Beginner, Intermediate, Advanced]\n                       bracket\n                       \n    \n    TODO:\n     - Fill out statements above\n     - Save your entry as a spin-off of this program\n     - Have fun!\n     \n**/\n\ntextAlign(CENTER, CENTER);\nrectMode(CENTER);\nimageMode(CENTER);\n\n\nvar n = 12;\nvar title = \"Contest:\";\nvar title2 = \"Culture\";\n\nfunction hand(x, y, r, s, col){\n    /*\nRoughly traced from this image using a tool made by Cavan P:\nhttps://www.shutterstock.com/image-vector/diverse-circle-hands-background-vector-260nw-25464424.jpg\n\nManually adjusted to smooth things out\n    */\n    noStroke();\n    fill(col);\n    pushMatrix();\n    scale(s);\n    translate(x, y);\n    rotate(r);\n    pushMatrix();\n    translate(-387, 52);\n    rotate(-37);\n    beginShape();\n    curveVertex(66, 556);\n    curveVertex(72, 550);\n    curveVertex(76, 544);\n    curveVertex(84, 538);\n    curveVertex(94, 531);\n    curveVertex(104, 520);\n    curveVertex(118, 506);\n    curveVertex(127, 493);\n    curveVertex(135, 481);\n    curveVertex(146, 464);\n    curveVertex(162, 445);\n    curveVertex(169, 437);\n    curveVertex(177, 424);\n    curveVertex(184, 414);\n    curveVertex(192, 410);\n    curveVertex(195, 410);\n    curveVertex(206, 409);\n    curveVertex(216, 408);\n    curveVertex(225, 404);\n    curveVertex(232, 402);\n    curveVertex(245, 400);\n    curveVertex(243, 393);\n    curveVertex(238, 390);\n    curveVertex(236, 390);\n    curveVertex(230, 389);\n    curveVertex(224, 390);\n    curveVertex(220, 392);\n    curveVertex(216, 394);\n    curveVertex(214, 394);\n    curveVertex(214, 392);\n    curveVertex(215, 388);\n    curveVertex(218, 384);\n    curveVertex(223, 378);\n    curveVertex(227, 375);\n    curveVertex(229, 373);\n    curveVertex(237, 366);\n    curveVertex(241, 362);\n    curveVertex(246, 357);\n    curveVertex(249, 351);\n    curveVertex(249, 348);\n    curveVertex(246, 347);\n    curveVertex(242, 349);\n    curveVertex(239, 351);\n    curveVertex(237, 353);\n    curveVertex(231, 360);\n    curveVertex(225, 365);\n    curveVertex(222, 368);\n    curveVertex(217, 368);\n    curveVertex(217, 365);\n    curveVertex(221, 360);\n    curveVertex(224, 355);\n    curveVertex(227, 352);\n    curveVertex(229, 349);\n    curveVertex(232, 344);\n    curveVertex(235, 340);\n    curveVertex(237, 336);\n    curveVertex(238, 333);\n    curveVertex(237, 330);\n    curveVertex(234, 330);\n    curveVertex(233, 330);\n    curveVertex(229, 334);\n    curveVertex(227, 338);\n    curveVertex(224, 342);\n    curveVertex(222, 346);\n    curveVertex(219, 350);\n    curveVertex(217, 354);\n    curveVertex(213, 360);\n    curveVertex(210, 360);\n    curveVertex(210, 357);\n    curveVertex(212, 353);\n    curveVertex(214, 348);\n    curveVertex(216, 344);\n    curveVertex(218, 340);\n    curveVertex(220, 336);\n    curveVertex(222, 333);\n    curveVertex(224, 329);\n    curveVertex(224, 327);\n    curveVertex(222, 325);\n    curveVertex(219, 325);\n    curveVertex(216, 328);\n    curveVertex(214, 332);\n    curveVertex(211, 337);\n    curveVertex(209, 341);\n    curveVertex(206, 346);\n    curveVertex(205, 348);\n    curveVertex(203, 352);\n    curveVertex(201, 357);\n    curveVertex(198, 359);\n    curveVertex(197, 356);\n    curveVertex(197, 354);\n    curveVertex(197, 350);\n    curveVertex(198, 345);\n    curveVertex(199, 339);\n    curveVertex(200, 334);\n    curveVertex(200, 330);\n    curveVertex(199, 326);\n    curveVertex(196, 326);\n    curveVertex(194, 328);\n    curveVertex(193, 332);\n    curveVertex(192, 337);\n    curveVertex(190, 345);\n    curveVertex(189, 353);\n    curveVertex(188, 358);\n    curveVertex(185, 364);\n    curveVertex(182, 367);\n    curveVertex(179, 371);\n    curveVertex(176, 375);\n    curveVertex(170, 386);\n    curveVertex(166, 392);\n    curveVertex(158, 402);\n    curveVertex(150, 408);\n    curveVertex(143, 412);\n    curveVertex(133, 422);\n    curveVertex(116, 440);\n    curveVertex(107, 448);\n    curveVertex(94, 466);\n    curveVertex(84, 479);\n    curveVertex(75, 493);\n    curveVertex(64, 504);\n    curveVertex(59, 508);\n    curveVertex(56, 513);\n    curveVertex(51, 517);\n    curveVertex(36, 532);\n    curveVertex(21, 547);\n    curveVertex(11, 557);\n    curveVertex(9, 557);\n    endShape();\n    popMatrix();\n    popMatrix();\n}\n\nvar colors = [\n    color(255, 229, 204),\n    color(255, 224, 189),\n    color(255, 205, 148),\n    color(241, 194, 125),\n    color(198, 134, 66),\n    color(141, 85, 36)\n];\n\ncolorMode(HSB);\nfor(var i = 0; i < width; i++){\n    strokeWeight(15);\n    stroke(i/3%360, 255, 255);\n    line(i, 0, i, height);\n}\nvar bk = get(0, 0, width, height);\n\ncolorMode(RGB);\n\nbackground(0);\nfill(255);\ntextSize(85);\ntext(\"Contest:\", 200, 250);\nvar txt = get(0, 0, width, height);\n\nbk.mask(txt);\n\ncolorMode(HSB);\nfor(var i = 0; i < width; i++){\n    strokeWeight(15);\n    stroke(i/3%360, 255, 255);\n    line(i, 0, i, height);\n}\nvar bk2 = get(0, 0, width, height);\n\ncolorMode(RGB);\n\nbackground(0);\nfill(255);\ntextSize(85);\ntext(\"Culture\", 400, 350);\nvar txt2 = get(0, 0, width, height);\n\nbk2.mask(txt2);\n\nbackground(0);\n\nfor(var i = 0; i < 360; i += 360 / n){\n    hand(300, 300, i, 1, colors[(i / (360 / n)) % colors.length]);\n}\n\nimage(bk, 400, 300);\nimage(bk2, 200, 300);\n\nfill(255, 100);\nstrokeWeight(4);\nstroke(115);\nrect(300, 530, 525, 100, 15);\nfill(0, 0, 0);\ntextSize(45);\ntext(\"Deadline: Aug. 31, 2024\", 300, 530);\n",
+    "configVersion": 4,
+    "created": "2024-07-12T19:03:39.011096Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        29,
+        175
+      ]
+    ],
+    "id": "4784019565101056"
+  },
+  "slug": "contest-culture",
+  "spinoffCount": 30,
+  "sumVotesIncremented": 2,
+  "title": "Contest: Culture",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Contest: Culture",
+  "upVoted": false,
+  "url": "/computer-programming/contest-culture/5117912939937792",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

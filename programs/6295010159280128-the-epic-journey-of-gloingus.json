@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-13T21:12:30.785791Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_457072502044489729095001",
+    "kaid": "kaid_457072502044489729095001",
+    "nickname": "LovelyPetals",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/LovelyPetals/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6295010159280128",
+  "imagePath": "/computer-programming/the-epic-journey-of-gloingus/6295010159280128/4657450848796672.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJuj9KiXCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//done,\n//by the way i didn't intend for it to be creepy, because this monster is friendly\n/**\n * Name: LovelyPetals\n * Link: https://khanacademy.org/cs/i/4528330295787520\n * Feedback: Nice job, I could instantly tell who this was! You did a good job avoiding orphan pixels (single pixels without any neighbors)! In the future try making your lines a little cleaner and more symmetrical. Nice work! :)\n**/\n\n//Template\nbackground(0, 0, 0);\nvar pixelSize = 5; // Change pixel size here\n\nvar palette = { // Change colors here\n    \".\" : color(255, 255, 255),\n    \"1\" : color(251, 255, 171),\n    \"2\" : color(235, 240, 135),\n    \"3\" : color(249, 252, 189),\n    \"4\" : color(125, 166, 85),\n   \"5\" : color(128, 22, 22),\n    \"6\" : color(51, 14, 14),\n    \"7\" : color(163, 49, 49),\n    \"8\" : color(232, 183, 7),\n    \"9\" : color(247, 199, 67),\n    //orange\n    \"m\" : color(247, 182, 77),\n   \"/\" : color(0, 0, 0),\n   \"a\" : color(224, 163, 78),\n   \"b\" : color(87, 49, 0),\n     \"c\" : color(133, 37, 27),\n   \n};\ntranslate(179,63);\nvar bitmap = [ // Change art here\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"////////bbbbbbbbb////////////bbbbbbbbb\",\n    \"//////bbmmmmmaaaabb////////bbmmmmmaaaabb\",\n    \"/////bbm11111222aabb//////bbm11111222aabb\",\n    \"////bbm11111122222abb////bbm11111122222abb\",\n    \"////bm1111198822222ab////bm1111198822222ab\",\n    \"////bm11119./882222ab////bm11119./882222ab\",\n    \"////bm111199/882222ab////bm111199/882222ab\",\n    \"////bm111199/882222ab////bm111199/882222ab\",\n    \"////bm111199/882222ab////bm111199/882222ab\",\n    \"////bm1111198822222ab////bm1111198822222ab\",\n    \"////bm1111112222222ab////bm1111112222222ab\",\n    \"////bbm11111222222abb////bbm11111222222abb\",\n    \"/////bbm111122222abbccccccbbm111122222abb\",\n    \"//////bbmmmmmaaaabbc777775cbbmmmmmaaaabbb\",\n    \"////bbmmmmbbmmabbbc77777755cbbbmmabbaaaabb\",\n    \"////bm6666mmmmab/c7777777555c/bmmaaa6666ab\",\n    \"////bm99966mmmab/c7777777555c/bmmaa66888ab\",\n    \"////bm99996666abccccccccccccccbm66668888ab\",     \n    \"////bm99999666aac7c7c77c75c55cmm66688888ab\",\n    \"////bm999996666aacc7c77c75c5cmm666688888ab\",\n    \"////bbm999969666aaccccccccccmm666868888abb\",\n    \"/////bm99996996666aaaaammmmm66668868888abb\",\n    \"/////bbm999699996666666666666688886888abb\",\n    \"//////bm999699999969999888868888886888abb\",\n    \"//////bbm9969999996999988886888888688abb\",\n    \"///////bbm96999999699998888888888868abb\",\n    \"////////bbm699999969999888888888886abb\",\n    \"/////////bbmm99999699998888888888aabb\",\n    \"//////////bbmm999969999888888888aabb/\",\n    \"///////////bbbmm99699998888688aabb/\",\n    \"/////////////bbmmm6996988886aaabb/\",\n    \"//////////////bbbbmmmmmaaaaabbb/\",\n    \"////////////////bbbbbmmaabbbbb/\",\n    \"//////////////bbmmmmmmmmaaaaaabb//\",\n    \"/////////////bbmmmmmmmmmaaaaaaabb/\",\n    \"////////////bbmmmmmmmmmmaaaaaaaabb\",\n    \"///////////bbmmmmmmmmmmmaaaaaaaaabb\",\n    \"///////////bmmmmmmmmmmmmaaaaaaaaaabb\",\n    \"///////////bmmmmbmmmmmaaaaaaabbaaaab/\",\n    \"///////////bmmmbbmmmmmmmaaaaab/baaab\",\n    \"///////////bmmm/bmmmmmmmaaaaab/baaab/\",\n    \"///////////bmmmb/bmmmmmmaaaab/bbaaab\",\n    \"///////////bmmmmbbmmmmmaaaaab/baaaab\",\n    \"///////////bmmmmbbmmmmmaaaaab/baaaab\",\n    \"//////////bbmmmmbbmmmmaaaaaab/baaaabb\",\n    \"//////////bmmmmmbbbmmmaaaaabb/baaaaab\",\n    \"//////////bbmmbb/bmmmmmmaaaab/bbaabbb\",\n    \"///////////bbbb/bmmmmmmmaaaaab/bbbbb\",\n    \"///////////////bbmmmmmmaaaaaabb/\",\n    \"///////////////bmmmmmmmbaaaaaabb/\",\n    \"//////////////bbmmmmmmb/baaaaabb\",\n    \"//////////////bmmmmmmmb/baaaaaabb\",\n    \"/////////////bbmmmmmmmb/baaaaaabb\",\n    \"/////////////bmmmmmmmmb/baaaaaaab\",\n    \"/////////////bbmmmmmmmb/baaaaaabb\",\n    \"/////////////bmmmmmmmmb/baaaaaaab\",\n    \"/////////////bbbbbbbbb///bbbbbbbb\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n     \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n     \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n     \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n     \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n     \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n     \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n     \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n     \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n     \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n     \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n     \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \n];\n\nnoStroke(); \nfor (var i = 5; i < bitmap.length; i++) {\n    for (var j = 1; j < bitmap[i].length; j++) {\n        fill(palette[bitmap[i].charAt(j)]);\n        rect(j * pixelSize, i * pixelSize, pixelSize, pixelSize);\n    }\n}\n\n\n",
+    "configVersion": 0,
+    "created": "2024-08-14T19:05:39.59314Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        32,
+        457
+      ]
+    ],
+    "id": "4657450848796672"
+  },
+  "slug": "the-epic-journey-of-gloingus",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 3,
+  "title": "The Epic Journey of Gloingus",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "The Epic Journey of Gloingus",
+  "upVoted": false,
+  "url": "/computer-programming/the-epic-journey-of-gloingus/6295010159280128",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

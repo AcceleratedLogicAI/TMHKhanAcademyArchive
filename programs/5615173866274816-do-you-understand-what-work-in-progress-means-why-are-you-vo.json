@@ -1,0 +1,69 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-06T23:11:56.184617Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_312040000225853665820004",
+    "kaid": "kaid_312040000225853665820004",
+    "nickname": "katite #SaveKA",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/bobakatite/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5615173866274816",
+  "imagePath": "/computer-programming/do-you-understand-what-work-in-progress-means-why-are-you-voting-this/5615173866274816/4849522599968768.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvdiN_8CQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// if you're here you might as well know it's not done.\n\n// go here for something else https://www.khanacademy.org/computer-programming/happy-international-cat-day-d/4906335328452608\n\n\n\n\n\n// I BROKE IT\n\n\n\n\n/**\n * Ends:october 3 2024\n * Note that programs will be judged by cleanliness and complexity \n * Season contest:\n * To enter spin-off this page and enter this out: \n * Season: spring\n * I would prefer to be placed in:\n * [intermediate (or beginner)] Bracket\n * If you have questions tell us and we'll answer\n * \n * \n * \n * \n * \n * \n * \n * \n * \n * \n * \n * \n * \n * \n * \n * \n */\n//{\nvar season = \"spring\";\nvar colors = function(){\n        if (season === \"winter\"){\n\t\tfill(255, 255, 255);\n        }\n\t    if (season === \"spring\"){\n\t\tfill(255, random(127, 242), random(178, 255));\n        }\n         if (season === \"summer\"){\n\t\tfill(random(135,180), random(205,255), random(105,155));\n        }\n         if (season === \"fall\"){\n\t\tfill(255, random(100,200), 0);\n        }   \n};\nvar cluster = function(x, y, w, h) {\n\tpushMatrix();\n\ttranslate(x, y);\n\tscale(w, h);\n\t// craziness\n\n\tcolors();\n\tellipse(random(0, 50), random(0, 50), 10, 10);\n\tellipse(random(0, 50), random(0, 50), 10, 10);\n\tellipse(random(0, 50), random(0, 50), 10, 10);\n\tcolors();\n\tellipse(random(0, 50), random(0, 50), 10, 10);\n\tellipse(random(0, 50), random(0, 50), 10, 10);\n\tellipse(random(0, 50), random(0, 50), 10, 10);\n\tcolors();\n\tellipse(random(0, 50), random(0, 50), 10, 10);\n\tellipse(random(0, 50), random(0, 50), 10, 10);\n\tellipse(random(0, 50), random(0, 50), 10, 10);\n\tcolors();\n\tellipse(random(0, 50), random(0, 50), 10, 10);\n\tellipse(random(0, 50), random(0, 50), 10, 10);\n\tellipse(random(0, 50), random(0, 50), 10, 10);\n\tcolors();\n\tellipse(random(0, 50), random(0, 50), 10, 10);\n\tellipse(random(0, 50), random(0, 50), 10, 10);\n\n\tpopMatrix();\n};\nrandomSeed(1);\nbackground(191, 214, 255);\nnoStroke();\n// background mountains\nfill(164, 189, 245);\ntriangle(200,254,-57,249,90,189);\ntriangle(300,254,35,249,195,189);\ntriangle(400,254,135,249,251,193);\ntriangle(434,254,235,249,405,194);\ntriangle(578,254,335,249,498,200);\ntriangle(650,254,435,249,555,196);\nfilter(BLUR);\nfill(121, 146, 209);\ntriangle(200,254,-57,249,20,196);\ntriangle(300,254,35,249,162,189);\ntriangle(400,254,135,249,218,193);\ntriangle(400,254,235,249,334,174);\ntriangle(500,254,335,249,455,200);\ntriangle(650,254,435,249,591,196);\nfilter(BLUR);\nfill(87, 100, 133);\ntriangle(200,262,-57,249,36,219);\ntriangle(300,254,35,249,136,209);\ntriangle(400,254,135,249,236,216);\ntriangle(400,254,235,249,336,195);\ntriangle(500,254,335,249,436,218);\ntriangle(650,254,440,253,555,219);\nfilter(BLUR);\n\nfill(89, 79, 65);\nrect(0, 250, 600, 150);\nvar cherrytree = function(x,y,w,h){\npushMatrix();\ntranslate(x,y);\nscale(w,h);\npushMatrix();\nscale(0.8, 1);\ntranslate(73, 0);\nfill(77, 40, 0);\nbeginShape();\n// leftmost root\nvertex(138, 291);\nvertex(-25, 316);\nvertex(145, 314);\nvertex(185, 303);\n\n// left-middle root\nvertex(172, 317);\nvertex(150, 340);\nvertex(117, 361);\nvertex(19, 381);\nvertex(154, 377);\nvertex(166, 372);\nvertex(196, 362);\nvertex(208, 352);\nvertex(231, 337);\nvertex(243, 322);\nvertex(250, 312);\n\n// right-middle root\nvertex(263, 318);\nvertex(312, 354);\nvertex(342, 368);\nvertex(376, 377);\nvertex(446, 393);\nvertex(385, 365);\nvertex(365, 356);\nvertex(332, 332);\nvertex(318, 316);\nvertex(313, 303);\n\n// rightmost root\n\nvertex(330, 304);\nvertex(382, 313);\nvertex(414, 324);\nvertex(452, 334);\nvertex(528, 341);\nvertex(554, 341);\nvertex(595, 340);\nvertex(512, 330);\nvertex(445, 319);\nvertex(412, 308);\nvertex(379, 293);\n\n// right side of trunk\nvertex(350, 267);\nvertex(334, 243);\nvertex(336, 234);\nvertex(336, 224);\nvertex(333, 200);\nvertex(340, 175);\n\n// main right branch\nvertex(350, 152);\nvertex(407, 92);\nvertex(469, 80);\nvertex(541, 47);\nvertex(702, 26);\nvertex(508, 31);\nvertex(484, 42);\nvertex(468, 49);\nvertex(445, 61);\n\n// small extra branch\nvertex(454, 35);\nvertex(464, 14);\nvertex(460, 5);\nvertex(438, 24);\nvertex(432, 40);\nvertex(434, 50);\nvertex(420, 56);\n\n// right branch towards the left (lol)\nvertex(400, 61);\nvertex(384, 68);\nvertex(354, 44);\nvertex(320, 20);\nvertex(161, 7);\nvertex(307, 41);\nvertex(335, 52);\nvertex(351, 69);\n\n// a little more of the main branch\nvertex(328, 96);\nvertex(310, 109);\nvertex(293, 117);\n\n// left branch\nvertex(248, 99);\nvertex(212, 79);\nvertex(172, 58);\nvertex(-48, 37);\nvertex(179, 90);\nvertex(220, 107);\nvertex(250, 128);\nvertex(244, 165);\nvertex(236, 181);\n\n// left side of trunk\nvertex(234, 221);\nvertex(226, 244);\nvertex(200, 263);\nendShape(CLOSE);\n\npopMatrix();\ndraw = function(){\n    randomSeed(1);\n// i have no idea how this works but it does\nfor (var j = -17; j < 4; j++) {\n\n\tfor (var i = 50; i < 100; i++) {\n         \n\t\tcluster(random(i * 10, 1 * 87) - 130, j * 41 + 10, 1, 1);\n\t}\n\n}\n\n};\n// extra blossoms so it's not a rectangle\ncluster(20, 179, 1, 1);\ncluster(107, 151, 1, 1);\ncluster(10, 173, 1, 1);\ncluster(229, 165, 1, 1);\ncluster(538, 163, 1, 1);\ncluster(368, 162, 1, 1);\ncluster(447, 157, 1, 1);\n\nfill(107, 70, 31);\n// highlight on trunk and rightmost root\nbeginShape();\nvertex(320,196);\nvertex(321,241);\nvertex(341,275);\nvertex(356,293);\nvertex(385,310);\nvertex(423,324);\nvertex(508,338);\nvertex(413,327);\nvertex(341,292);\nvertex(314,248);\nvertex(310,208);\nvertex(310,181);\nvertex(317,181);\nendShape(CLOSE);\n\n// highlight on middle-right root\nbeginShape();\nvertex(299,289);\nvertex(307,314);\nvertex(311,323);\nvertex(325,340);\nvertex(338,349);\nvertex(361,364);\nvertex(373,373);\nvertex(395,383);\nvertex(371,376);\nvertex(349,365);\nvertex(323,346);\nvertex(304,326);\nvertex(290,292);\nvertex(293,271);\nendShape(CLOSE);\n\n// highlight on middle-left root\nbeginShape();\nvertex(251,311);\nvertex(227,337);\nvertex(205,358);\nvertex(184,370);\nvertex(212,359);\nvertex(236,340);\nvertex(247,325);\nvertex(254,304);\nendShape(CLOSE);\n\nfill(48, 25, 0);\n// shadow of trunk and leftmost root\nbeginShape();\nvertex(256,188);\nvertex(256,218);\nvertex(254,238);\nvertex(250,253);\nvertex(239,263);\nvertex(221,277);\nvertex(205,284);\nvertex(190,290);\nvertex(172,301);\nvertex(149,302);\nvertex(112,308);\nvertex(67,314);\nvertex(94,305);\nvertex(121,302);\nvertex(139,300);\nvertex(158,298);\nvertex(178,292);\nvertex(199,279);\nvertex(220,269);\nvertex(239,252);\nvertex(247,230);\nendShape(CLOSE);\n\n// shading on middle-left root\nbeginShape();\nvertex(228,280);\nvertex(216,299);\nvertex(206,313);\nvertex(198,322);\nvertex(192,331);\nvertex(184,341);\nvertex(174,349);\nvertex(158,361);\nvertex(147,367);\nvertex(128,370);\nvertex(89,377);\nvertex(117,374);\nvertex(152,373);\nvertex(169,366);\nvertex(176,357);\nvertex(203,331);\nvertex(234,281);\nvertex(239,265);\npopMatrix();\nendShape(CLOSE);\n};\ncherrytree(0,0,1,1);\n\ncluster(19,326,1,1);\ncluster(103,303,1,1);\ncluster(232,326,1,1);\ncluster(379,319,1,1);\ncluster(507,355,1,1);\ncluster(63,326,1,1);\ncluster(-2,258,1,1);\ncluster(319,311,1,1);\ncluster(438,354,1,1);\ncluster(552,318,1,1);\ncluster(264,354,1,1);\ncluster(61,256,1,1);\ncluster(123,245,1,1);\ncluster(372,249,1,1);\ncluster(444,280,1,1);\ncluster(510,267,1,1);\n//}",
+    "configVersion": 0,
+    "created": "2024-08-22T22:56:27.063895Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        13,
+        38
+      ],
+      [
+        39,
+        366
+      ]
+    ],
+    "id": "4849522599968768"
+  },
+  "slug": "do-you-understand-what-work-in-progress-means-why-are-you-voting-this",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 16,
+  "title": "do you understand what work in progress means? why are you voting this",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "do you understand what work in progress means? why are you voting this",
+  "upVoted": false,
+  "url": "/computer-programming/do-you-understand-what-work-in-progress-means-why-are-you-voting-this/5615173866274816",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

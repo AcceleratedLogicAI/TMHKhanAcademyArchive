@@ -1,0 +1,97 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-08-04T16:39:39.38426Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5337147565359104",
+  "imagePath": "/computer-programming/new-program/5337147565359104/4883464482406400.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2FuMO9CQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n * ɛʀɮɨʊʍ ǟաɛֆօʍɛռɛֆֆ\n * for the for loop in the car scene\nhttps://www.khanacademy.org/profile/kaid_270324217177970614332206/**/\n// Variables and Setup\nframeRate(100);\nvar timer = 0;\nvar cX = 10;\nvar cY = 300;\nvar laserX = 0;\nvar scopeY = 0;\nvar ciX = 0;\nvar buX = 0;\nvar elliX = 0;\nvar elliM = 20;\nvar tf = function(x, y, s){\npushMatrix();\ntranslate(x, y);\nscale(s);\n// The T\nfill(51, 51, 51);\nstrokeWeight(5);\nstroke(124, 148, 148);\nquad(125 + 30, 119, 81 + 30, 119, 81 + 30, 218, 124 + 30, 268);\n// The F\nquad(235, 136, 302, 136, 280, 171, 235, 171);\nquad(125 + 70, 119, 81 + 160, 119, 81 + 160, 218, 124 + 70, 268);\n// The Big Header\nquad(303, 117, 329, 75, 29, 75, 71, 117);\nfilter(BLUR, 2);\npopMatrix();\n};\nvar bumblebee = function(x, y, s){\npushMatrix();\ntranslate(x, y);\nscale(s);\n// Seats\nfill(0, 0, 0);\nrect(150, 257, 24, 10, 20);\nrect(150, 233, 10, 28, 10);\nrect(240, 257, 24, 10, 20);\nrect(240, 233, 10, 28, 10);\n// The Front\nfill(209, 209, 4);\nnoStroke();\nquad(426, 299, 426, 271, 317, 255, 317, 299);\n// The Windshield\nquad(320, 290, 289, 284, 289, 228, 314, 226);\n// The Seats\nrect(114, 263, 180, 20);\n// The Wheels\nfill(181, 181, 181);\nrect(117, 282, 200, 20);\nfill(0, 0, 0);\nellipse(299, 302, 30, 30);\nellipse(162, 302, 30, 30);\n// The Wheel Things\nfill(209, 209, 4);\nrect(117, 277, 29, 25);\nrect(180, 277, 100, 25);\npopMatrix();\n};\nvar hash = function(x, y, s){\npushMatrix();\ntranslate(x, y);\nscale(s);\nstroke(0, 0, 0);\nline(10, 0, 10, 23);\nline(20, 0, 19, 28);\nline(1, 15, 25, 15);\nline(5, 8, 30, 5);\npopMatrix();\nnoStroke();\n};\ndraw = function() {\n// Timer ticks\ntimer++;\nvar scene1 = function(){\n// Background\nbackground(140, 232, 255);\n// Ground\nfill(125, 125, 125);\nnoStroke();\nrect(0, height/2, width, height/2);\n// Smoke\nfill(156, 156, 156, cY);\nstrokeWeight(2);\nellipse(width/2, height/2, cX, cX);\ncX++;\ncY = cY - 0.6;\n// The Chest\nnoStroke();\nfill(255, 255, 0);\nrect(61, 132, 120, 157);\n// Legs\nrect(61, 288, 40, 90);\nrect(140.5, 288, 40, 90);\n// Things on legs\nstroke(0, 0, 0);\narc(81, 379, 40, 28, -180, 0);\narc(161, 379, 40, 28, -180, 0);\n// The Grill\nstroke(0, 0, 0);\nfill(166, 166, 166);\nbeginShape();\n// The Right Side Top\nvertex(175, 150);\n// The Right Side Bottom \nvertex(175, 170);\n// The Right Middle Bottom\nvertex(165, 180);\n// The Left Middle Bottom\nvertex(80, 180);\n// The Left Side Bottom\nvertex(70, 170);\n// The Left Side Top\nvertex(70, 150);\n// The Left Middle Top\nvertex(80, 140);\nvertex(165, 140);\nendShape(CLOSE);\nline(170, 150, 80, 150);\nline(170, 160, 80, 160);\nline(170, 170, 80, 170);\n// The Head\n// The Antennae\npushMatrix();\nfill(255, 255, 0);\nstroke(0, 0, 0);\nrotate(20);\ntranslate(105, 20);\nrect(0, 0, 20, 20);\nrotate(-35);\ntranslate(37, 16);\nrect(0, 0, 20, 20);\npopMatrix();\n// The Head\npushMatrix();\nnoStroke();\nfill(255, 255, 0);\nellipse(121, 93, 68, -115);\npopMatrix();\n// The Eyes\npushMatrix();\nfill(0, 0, 0);\nrotate(20);\nellipse(163, 39, 20, 30);\nrotate(-40);\nellipse(65, 123, 20, 30);\npopMatrix();\n// Hands\nfill(255, 255, 0);\nnoStroke();\nquad(61, 133, 61, 171, -18, 213, 11, 173);\nnoStroke();\nquad(181, 133, 181, 171, 259, 190, 257, 178);\n// The Hashes\nhash(72, 346, 0.45);\nhash(128, 109, 0.7);\nhash(210, 162, 0.6);\nhash(91, 268, 0.3);\n// Scratch\nfill(0, 0, 0);\nbeginShape();\nvertex(78, 163);\nvertex(85, 167);\nvertex(121, 164);\nvertex(101, 164);\nvertex(154, 169);\nvertex(148, 164);\nvertex(86, 154);\nendShape();\n// Holes\nstroke(0, 0, 0);\nstrokeWeight(4);\npoint(172, 215);\npoint(84, 145);\npoint(57, 168);\n// Jagged\nfill(140, 232, 255);\nnoStroke( );\ntriangle(57, 223, 65, 211, 50, 197);\ntriangle(181, 268, 169, 264, 181, 257);\n};\nvar scene2 = function(){\n// Background\nbackground(140, 232, 255);\n// Ground\nfill(125, 125, 125);\nnoStroke();\nrect(0, height/2, width, height/2);\n// Smoke\nfill(156, 156, 156, cY);\nstrokeWeight(2);\nellipse(width/2, height/2, cX, cX);\ncX++;\ncY = cY - 0.6;\n// The Chest\nnoStroke();\nfill(255, 255, 0);\nrect(61, 132, 120, 157);\n// Legs\nrect(61, 288, 40, 90);\nrect(140.5, 288, 40, 90);\n// Things on legs\nstroke(0, 0, 0);\narc(81, 379, 40, 28, -180, 0);\narc(161, 379, 40, 28, -180, 0);\n// The Grill\nstroke(0, 0, 0);\nfill(166, 166, 166);\nbeginShape();\n// The Right Side Top\nvertex(175, 150);\n// The Right Side Bottom \nvertex(175, 170);\n// The Right Middle Bottom\nvertex(165, 180);\n// The Left Middle Bottom\nvertex(80, 180);\n// The Left Side Bottom\nvertex(70, 170);\n// The Left Side Top\nvertex(70, 150);\n// The Left Middle Top\nvertex(80, 140);\nvertex(165, 140);\nendShape(CLOSE);\nline(170, 150, 80, 150);\nline(170, 160, 80, 160);\nline(170, 170, 80, 170);\n// The Head\n// The Antennae\npushMatrix();\nfill(255, 255, 0);\nstroke(0, 0, 0);\nrotate(20);\ntranslate(105, 20);\nrect(0, 0, 20, 20);\nrotate(-35);\ntranslate(37, 16);\nrect(0, 0, 20, 20);\npopMatrix();\n// The Head\npushMatrix();\nnoStroke();\nfill(255, 255, 0);\nellipse(121, 93, 68, -115);\npopMatrix();\n// The Eyes\npushMatrix();\nfill(0, 0, 0);\nrotate(20);\nellipse(163, 39, 20, 30);\nrotate(-40);\nellipse(65, 123, 20, 30);\npopMatrix();\n// Hands\nfill(255, 255, 0);\nnoStroke();\nquad(61, 133, 61, 171, -18, 213, 11, 173);\nnoStroke();\nquad(181, 133, 181, 171, 259, 190, 257, 178);\n// The Hashes\nhash(72, 346, 0.45);\nhash(128, 109, 0.7);\nhash(210, 162, 0.6);\nhash(91, 268, 0.3);\n// Scratch\nfill(0, 0, 0);\nbeginShape();\nvertex(78, 163);\nvertex(85, 167);\nvertex(121, 164);\nvertex(101, 164);\nvertex(154, 169);\nvertex(148, 164);\nvertex(86, 154);\nendShape();\n// Holes\nstroke(0, 0, 0);\nstrokeWeight(4);\npoint(172, 215);\npoint(84, 145);\npoint(57, 168);\n// Jagged\nfill(140, 232, 255);\nnoStroke( );\ntriangle(57, 223, 65, 211, 50, 197);\ntriangle(181, 268, 169, 264, 181, 257);\n// The Sniper View\npushMatrix();\ntranslate(-66, scopeY);\nstrokeWeight(width + 80);\nnoFill();\nstroke(0, 0, 0);\nellipse(189, 198, 870, 870);\n// The Little Thing\nstrokeWeight(3);\nstroke(255, 0, 0);\nellipse(190, 190, 20, 20);\nline(190, 170, 190, 160);\nline(190, 210, 190, 220);\nscopeY--;\nif (scopeY <= -91){\nscopeY++;\n}\npopMatrix();\n};\nvar scene3 = function(){\n// Background\nbackground(0, 0, 0);\n// The Outer Circle\nstroke(0, 0, 0);\nstrokeWeight(100);\nfill(163, 163, 163);\nellipse(width/2, height/2, width/1.2, height/1.2);\n// Laser\nfill(0, 115, 255);\nnoStroke();\nellipse(width/2, height/2, ciX, ciX);\nciX = ciX + 6;\n};\nvar scene4 = function(){\n// The Background\nbackground(0, 115, 255);\ntf(104, 146, 1);\ntextSize(15);\ntext(\"T   R   A   N   S   F   O   R   M   E   R   S\", 158, 563);\ntextSize(12);\ntext(\"The Series\", 254, 575);\n};\nvar scene5 = function(){\n// The Background\nbackground(140, 232, 255);\n// The Ground\n// Bumblebee Animation\nbumblebee(buX, 359, 0.5);\nbuX = buX + 5;\n// The Loop\nfor (var elliX = -100;elliX <= buX;elliX+=50){\nfill(140, 140, 140);\nellipse(elliX, 503, elliM, elliM);\n}\nelliM = elliM + 0.1;\n};\nvar scene6 = function(){\n// The Background\nbackground(140, 232, 255);\npushMatrix();\n// The Chassis\nvar pX = random(0, 20);\ntranslate(pX, pX);\nfill(0, 44, 64);\nnoStroke();\nbeginShape();\nvertex(500, 512);\nvertex(490, 490);\nvertex(394, 420);\nvertex(253, 395);\nvertex(57, 293);\nvertex(93, 400);\nendShape();\n// The Cockpit\nfill(0, 196, 255);\nquad(253, 394, 252, 399, 392, 453, 394, 419);\n// Gun\nfill(0, 44, 64);\nrect(306, 441, 30, 55, 20);\nrect(315, 481, 54, 15);\nfill(255, 0, 0);\nrect(367, 481, laserX, 15);\nlaserX = laserX + 2;\npopMatrix();\n};\nif (timer >= 0 && timer <= 500){\n    scene1();\n}\nif (timer >= 500 && timer <= 1000){\n    scene2();\n}\nif (timer >= 1000 && timer <= 1500){\n    scene3();\n}\nif (timer >= 1500 && timer <= 2000){\n    scene4();\n}\nif (timer >= 2000 && timer <= 2500){\n    scene5();\n}\nif (timer >= 2500 && timer <= 3000){\n    scene6();\n}\n};\n",
+    "configVersion": 4,
+    "created": "2021-08-17T14:20:40.501016Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        15,
+        31
+      ],
+      [
+        32,
+        61
+      ],
+      [
+        62,
+        73
+      ],
+      [
+        77,
+        183
+      ],
+      [
+        184,
+        308
+      ],
+      [
+        309,
+        322
+      ],
+      [
+        323,
+        331
+      ],
+      [
+        332,
+        345
+      ],
+      [
+        346,
+        374
+      ]
+    ],
+    "id": "4883464482406400"
+  },
+  "slug": "new-program",
+  "spinoffCount": 2,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/5337147565359104",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

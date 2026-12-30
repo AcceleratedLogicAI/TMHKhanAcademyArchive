@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-03-12T15:49:04.338964Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_855128410991347753694987",
+    "kaid": "kaid_855128410991347753694987",
+    "nickname": "Bean #KeepKhanSocial",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/PicklesaurusMcHairyToes.ka/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4735733591556096",
+  "imagePath": "/computer-programming/kitten-nuggets/4735733591556096/4969890779348992.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOez_uO0CAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n\nHey yall I'm goanna be inactive for bout 5 days.\n\n\ncan someone rech out to AwesomeOrion?\n\n\n\n\n\n@awesomeOrion\nCan yout sart on my subpage pleaes?\n\n\n\n\n\n\n\n**/\n\n\n//{\nbackground(247, 234, 193);\n\nstrokeWeight(3);\n\nfill(255, 254, 214);\nbeginShape();\nvertex(69, 232);\nvertex(202, 183);\nvertex(190, 146);\nbezierVertex(156, 155, 101, 175, 57, 193);\nendShape();\n\nfill(255, 222, 168);\nbeginShape();\nvertex(198, 170);\nvertex(223, 124);\nbezierVertex(226, 62, 216, 73, 214, 84);\nvertex(190, 147);\nendShape(2);\n\nbeginShape();\nvertex(189, 146);\nvertex(87, 180);\nvertex(94, 109);\nvertex(216, 75);\nendShape();\n\nfill(255, 254, 214);\nbeginShape();\nvertex(86, 115);\nbezierVertex(86, 107, 90, 105, 206, 72);\nbezierVertex(214, 70, 219, 72, 221, 78);\nbezierVertex(217, 77, 213, 74, 206, 76);\nbezierVertex(91, 112, 98, 113, 98, 120);\nendShape();\n\nfill(240, 135, 104);\nbeginShape();\nvertex(99, 114);\nvertex(92, 182);\nvertex(69, 231);\nvertex(47, 203);\nvertex(86, 114);\nendShape();\n\nfill(255, 235, 163);\nbeginShape();\nvertex(69, 231);\nvertex(195, 178);\nvertex(208, 188);\nvertex(325, 226);\nvertex(252, 287);\nvertex(157, 291);\nendShape(2);\n\nfill(227, 144, 61);\nbeginShape();\nvertex(163, 216);\nbezierVertex(165, 192, 176, 174, 179, 172);\nbezierVertex(185, 159, 189, 158, 191, 172);\nbezierVertex(192, 176, 196, 177, 199, 173);\nbezierVertex(207, 166, 209, 169, 208, 181);\nbezierVertex(214, 185, 214, 198, 210, 216);\nendShape();\n\nbeginShape();\nvertex(129, 231);\nbezierVertex(132, 210, 129, 200, 128, 199);\nbezierVertex(127, 184, 120, 189, 139, 189);\nbezierVertex(142, 189, 151, 187, 156, 177);\nbezierVertex(160, 183, 161, 187, 161, 189);\nbezierVertex(173, 205, 176, 217, 175, 225);\nendShape();\n\nbeginShape();\nvertex(208, 215);\nbezierVertex(212, 203, 215, 199, 219, 197);\nbezierVertex(221, 183, 224, 181, 230, 190);\nbezierVertex(235, 189, 240, 191, 242, 192);\nbezierVertex(250, 189, 253, 190, 251, 201);\nbezierVertex(255, 202, 256, 217, 240, 236);\nendShape();\n\nbeginShape();\nvertex(268, 242);\nbezierVertex(266, 218, 266, 205, 274, 197);\nbezierVertex(278, 192, 278, 194, 284, 199);\nbezierVertex(289, 198, 294, 198, 296, 199);\nbezierVertex(304, 194, 307, 195, 307, 206);\nbezierVertex(311, 208, 311, 212, 311, 214);\nbezierVertex(316, 219, 315, 225, 315, 233);\nendShape();\n\nbeginShape();\nvertex(237, 252);\nvertex(244, 221);\nbezierVertex(243, 215, 247, 211, 248, 211);\nbezierVertex(254, 196, 258, 196, 263, 206);\nbezierVertex(264, 205, 270, 206, 273, 206);\nbezierVertex(281, 201, 283, 203, 282, 216);\nbezierVertex(285, 221, 284, 228, 284, 231);\nbezierVertex(284, 235, 283, 248, 278, 254);\nendShape();\n\nbeginShape();\nvertex(151, 225);\nbezierVertex(164, 205, 167, 207, 168, 207);\nbezierVertex(171, 202, 176, 201, 178, 205);\nvertex(181, 213);\nendShape();\n\nbeginShape();\nvertex(174, 235);\nbezierVertex(171, 220, 168, 216, 183, 213);\nbezierVertex(187, 203, 190, 203, 194, 208);\nbezierVertex(205, 207, 212, 212, 213, 213);\nbezierVertex(217, 213, 220, 215, 216, 222);\nvertex(210, 282);\nendShape();\n\nbeginShape();\nvertex(169, 243);\nbezierVertex(175, 226, 177, 225, 179, 230);\nvertex(186, 229);\nbezierVertex(190, 223, 195, 224, 200, 258);\nendShape();\n\nbeginShape();\nvertex(88, 244);\nbezierVertex(88, 224, 96, 216, 99, 215);\nbezierVertex(105, 205, 107, 204, 110, 212);\nvertex(116, 214);\nbezierVertex(122, 211, 125, 213, 126, 226);\nvertex(124, 285);\nendShape();\n\nbeginShape();\nvertex(115, 255);\nbezierVertex(118, 237, 128, 222, 135, 221);\nbezierVertex(141, 209, 144, 209, 147, 219);\nvertex(158, 221);\nbezierVertex(173, 218, 174, 220, 171, 228);\nbezierVertex(172, 245, 160, 271, 149, 281);\nvertex(109, 259);\nendShape();\n\nbeginShape();\nvertex(206, 277);\nbezierVertex(206, 252, 211, 239, 213, 236);\nbezierVertex(218, 217, 221, 216, 228, 225);\nvertex(239, 224);\nbezierVertex(248, 214, 251, 214, 255, 233);\nbezierVertex(264, 238, 263, 242, 263, 247);\nbezierVertex(265, 252, 264, 268, 264, 251);\nendShape();\n\nbeginShape();\nvertex(152, 272);\nbezierVertex(155, 261, 161, 257, 164, 253);\nbezierVertex(167, 233, 171, 233, 177, 243);\nvertex(189, 244);\nbezierVertex(200, 233, 201, 236, 203, 252);\nbezierVertex(207, 262, 213, 272, 205, 289);\nendShape();\n\nbeginShape();\nvertex(193, 191);\nvertex(198, 191);\nbezierVertex(198, 197, 191, 197, 192, 190);\nendShape();\n\nfill(0);\nbeginShape();\nvertex(154, 209);\nbezierVertex(155, 205, 159, 208, 159, 204);\nendShape();\n\nbeginShape();\nvertex(233, 211);\nvertex(235, 207);\nvertex(237, 211);\nendShape();\n\nbeginShape();\nvertex(267, 224);\nvertex(271, 224);\nendShape();\n\nbeginShape();\nvertex(291, 218);\nvertex(294, 215);\nvertex(296, 218);\nendShape();\n\nbeginShape();\nvertex(105, 228);\nbezierVertex(105, 230, 108, 230, 111, 229);\nendShape();\n\nbeginShape();\nvertex(142, 235);\nvertex(144, 237);\nvertex(144, 241);\nvertex(145, 236);\nvertex(149, 236);\nendShape();\n\nbeginShape();\nvertex(180, 260);\nvertex(183, 260);\nendShape();\n\nbeginShape();\nvertex(200, 224);\nvertex(205, 224);\nendShape();\n\nbeginShape();\nvertex(234, 252);\nvertex(243, 251);\nendShape();\n\nstroke(0);\npoint(104,224);\npoint(113,225);\npoint(141,224);\npoint(157,233);\npoint(176,257);\npoint(191,257);\npoint(228,249);\npoint(176,257);\npoint(247,245);\npoint(276,222);\npoint(258,219);\npoint(287,211);\npoint(300,213);\npoint(242,207);\npoint(228,204);\npoint(208,219);\npoint(195,222);\npoint(203,185);\npoint(189,184);\npoint(142,206);\npoint(154,200);\n\nfill(255, 254, 214);\nbeginShape();\nvertex(69, 231);\nvertex(99, 245);\nbezierVertex(105, 248, 106, 251, 107, 255);\nbezierVertex(115, 257, 128, 261, 138, 266);\nbezierVertex(142, 267, 144, 261, 154, 265);\nvertex(184, 277);\nvertex(224, 261);\nvertex(235, 260);\nvertex(268, 247);\nvertex(271, 241);\nvertex(327, 227);\nvertex(326, 280);\nvertex(180, 337);\nvertex(67, 284);\nendShape(2);\n\nbeginShape();\nvertex(183, 287);\nvertex(183, 331);\nendShape();\n\nfill(240, 135, 104);\nnoStroke();\nbeginShape();\nvertex(69, 268);\nvertex(181, 318);\nvertex(181, 328);\nvertex(69, 278);\nendShape();\n\nvar KittenNugget = get();\n\nvar loadGoogleFont = (function () {\n    return this.Function(\"gfName\", \"gfName = gfName.replace(/\\\\s+/g, '+'); var subsets = Array.prototype.slice.call(arguments, 1, arguments.length - 1), url = 'https://fonts.googleapis.com/css?family=' + gfName + ':wght@800' + (subsets.length > 0 ? '&amp;subset=' + subsets : ''), callback = arguments[arguments.length - 1], gfs = document.querySelectorAll('link[href=\\\"'+url+'\\\"]'); if(!gfs.length){ var f=document.createElement('link'); f.setAttribute('rel', 'stylesheet'); f.setAttribute('type', 'text/css'); f.onload=callback; f.setAttribute('href', url); document.head.appendChild(f); } else if (typeof callback === 'function') { callback.call(gfs[0]); }\");\n})();\nvar fontloaded = false;\nif (!fontloaded) {\n    loadGoogleFont('Permanent Marker');\n}\n\nimage(KittenNugget, 0, 0, width, height);\ntextAlign(CENTER, CENTER);\ntextFont(createFont('Permanent Marker'),14.5);\nfill(0);\n\nrotate(24);\ntext('Kitten  Nuggets', 230, 209);\n//}code",
+    "configVersion": 4,
+    "created": "2026-03-12T20:58:54.830542Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        23,
+        318
+      ]
+    ],
+    "id": "4969890779348992"
+  },
+  "slug": "kitten-nuggets",
+  "spinoffCount": 2,
+  "sumVotesIncremented": 68,
+  "title": "Kitten Nuggets",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Kitten Nuggets",
+  "upVoted": false,
+  "url": "/computer-programming/kitten-nuggets/4735733591556096",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

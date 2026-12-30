@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-29T19:14:43.47582Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_720231245930693650041325",
+    "kaid": "kaid_720231245930693650041325",
+    "nickname": "RandomKhan",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/kaid_720231245930693650041325/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": true,
+  "id": "4510064209510400",
+  "imagePath": "/computer-programming/my-sub-page/4510064209510400/5692991911968768.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP24kryBCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/** Coded by SuperNova for Anish **/\n\nvar delag = true; // turn on if needed\n\nvar username = \"Pingu007\";\nvar avatar = getImage(\"avatars/aqualine-tree\");\n\nvar aboutContent = \"Not made yet\";\nvar whyContent = \"To get notified when my new programs get released!\";\nvar howContent = \"Post anything under 3 characters in the sub thread.\";\n\n\n// Stuff {\nvar scene = \"home\";\ntextAlign(CENTER, CENTER);\nsmooth();\n// }\n\n// The transition {\nvar Transition = function() {\n    this.on = false; \n    this.transTo = null;\n    this.vel = 0.2;\n    this.left = null;\n    this.right = null;\n    this.lX = 0;\n    this.rX = width/2;\n    \n    this.start = function(whereTo) {\n        this.on = true;\n        this.transTo = whereTo;\n        this.scenePc1 = get(0, 0, width/2, height);\n        this.scenePc2 = get(width/2, 0, width, height);\n        scene = this.transTo;\n        this.vel = 0;\n        this.lX = 0;\n        this.rX = width/2;\n    };\n    this.display = function() {\n        image(this.scenePc1, this.lX, 0);\n        image(this.scenePc2, this.rX, 0);\n    };\n    this.update = function() {\n        if (this.on) {\n            this.vel += 0.1;\n            this.lX -= this.vel;\n            this.rX += this.vel;\n            if (this.lX <= -width/2) {\n                this.on = false;\n                this.vel = 0;\n                this.lX = 0;\n                this.rX = width/2;\n            }\n               \n        }\n    };\n    this.run = function() {\n        this.update();\n        if (this.on) {\n            this.display();   \n        }\n    };\n};\nvar transition = new Transition();\n// }\n\n// Buttons {\nvar defC = {\n    x: 0,\n    y: 0,\n    w: 200,\n    h: 80,\n    shape: \"rect\",\n    txt: \"\",\n    init: color(100, 0, 0, 150),\n    hover: color(120, 20, 20, 150),\n    click: color(50, 0, 0, 150),\n    border: color(255, 255, 255, 0),\n    borderT: 3,\n    borderR: 10,\n    textColor: color(255, 255, 255, 200),\n    txtSize: 30,\n    action: function() {}\n};\n\nvar Button = function(config) {\n    this.x = config.x || defC.x;\n    this.y = config.y || defC.y;\n    this.w = config.w || defC.w;\n    this.h = config.h || defC.h;\n    this.shape = config.shape || defC.shape;\n    this.txt = config.txt || defC.txt;\n    this.init = config.init || defC.init;\n    this.hover = config.hover || defC.hover;\n    this.click = config.click || defC.click;\n    this.border = config.border || defC.border;\n    this.borderT = config.borderT || defC.borderT;\n    this.borderR = config.borderR || defC.borderR;\n    this.textColor = config.textColor || defC.textColor;\n    this.txtSize = config.txtSize || defC.txtSize;\n    this.hoverCursor = config.hoverCursor || defC.hoverCursor;\n    this.action = config.action || defC.action;\n    \n    this.draw = function() {\n        if (this.shape === \"circle\") {\n            if (dist(mouseX, mouseY, this.x, this.y) < this.w/2) {\n                \n                cursor(HAND);\n                \n                fill(this.hover);\n                stroke(this.border);\n                strokeWeight(this.borderT);\n                ellipse(this.x, this.y, this.w, this.w);\n                \n                fill(this.textColor);\n                textSize(this.txtSize);\n                text(this.txt, this.x, this.y);\n                \n                if (mouseIsPressed) {\n                    fill(this.click);\n                    ellipse(this.x, this.y, this.w, this.w);\n                    \n                    fill(this.textColor);\n                    textSize(this.txtSize);\n                    text(this.txt, this.x, this.y);\n                    this.action();\n                }\n            }\n            \n            else {\n                fill(this.init);\n                stroke(this.border);\n                strokeWeight(this.borderT);\n                ellipse(this.x, this.y, this.w, this.w);\n                \n                fill(this.textColor);\n                textSize(this.txtSize);\n                text(this.txt, this.x, this.y);\n            }\n        }\n        else {\n            if (mouseX > this.x && mouseX < this.x + this.w &&\n                mouseY > this.y && mouseY < this.y + this.h) {\n                \n                cursor(HAND);\n                \n                fill(this.hover);\n                stroke(this.border);\n                strokeWeight(this.borderT);\n                rect(this.x, this.y, this.w, this.h, this.borderR);\n                \n                fill(this.textColor);\n                textSize(this.txtSize);\n                text(this.txt, this.x+this.w/2, this.y+this.h/2);\n                \n                if (mouseIsPressed) {\n                    fill(this.click);\n                    rect(this.x, this.y, this.w, this.h, this.borderR);\n                    \n                    fill(this.textColor);\n                    text(this.txt, this.x+this.w/2, this.y+this.h/2);\n                    this.action();\n                }\n            }\n            \n            else {\n                fill(this.init);\n                stroke(this.border);\n                strokeWeight(this.borderT);\n                rect(this.x, this.y, this.w, this.h, this.borderR);\n                \n                fill(this.textColor);\n                textSize(this.txtSize);\n                text(this.txt, this.x+this.w/2, this.y+this.h/2);\n            }\n        }\n    };\n};\n\nvar homeButtons = [\n    new Button({\n        x: 50,\n        y: 280,\n        txt: \"About\",\n        action: function() { transition.start(\"about\"); }\n        }),\n    new Button({\n        x: 200,\n        y: 400,\n        txt: \"Why\",\n        action: function() { transition.start(\"why\"); }\n        }),\n    new Button({\n        x: 350,\n        y: 280,\n        txt: \"How\",\n        action: function() { transition.start(\"how\"); }\n        }),\n    ];\nvar backButton = new Button({\n        x: 200,\n        y: 480,\n        txt: \"Back\",\n        action: function() { transition.start(\"home\"); }\n        });\n// }\n\n// Cool particles {\nvar Particle = function(config) {\n    this.x = config.x || 0;\n    this.y = config.y || 0;\n    this.xVel = config.xVel || 0;\n    this.yVel = config.yVel || 0;\n    this.xAccel = config.xAccel || 0;\n    this.yAccel = config.yAccel || 0;\n    this.model = config.model || \"square\";\n    this.size = config.size || 0;\n    this.color = config.color || color(0);\n    this.delay = config.delay || 0;\n    \n    this.draw = function() {\n        noStroke();\n        if (this.model === \"square\") {\n            fill(this.color);\n            pushStyle();\n            rectMode(CENTER);\n            rect(this.x, this.y, this.size, this.size);\n            popStyle();\n        }\n        else if (this.model === \"circle\") {\n            fill(this.color);\n            ellipse(this.x, this.y, this.size, this.size);\n        }\n    };\n    \n    this.update = function() {\n        this.x += this.xVel;\n        this.y += this.yVel;\n        this.xVel += this.xAccel;\n        this.yVel += this.yAccel;\n    };\n    \n    this.reset = function() {\n        this.x = config.x || 0;\n        this.y = config.y || 0;\n        this.xVel = config.xVel || 0;\n        this.yVel = config.yVel || 0;\n        this.xAccel = config.xAccel || 0;\n        this.yAccel = config.yAccel || 0;\n        this.model = config.model || \"square\";\n        this.size = config.size || 0;\n        this.color = config.color || color(0);\n    };\n};\n// }\n\n// Background {\n\nvar particles = [];\n\nvar a = 10;\nvar b = 20;\n\nfor (var i = 0; i < a+1; i++) {\n    for (var j = 0; j < b; j++) {\n        particles.push(new Particle({\n            x: i * width / a,\n            y: height,\n            xVel: random(-1, 1),\n            yVel: -1,\n            xAccel: 0,\n            yAccel: -0.1,\n            size: 10,\n            color: color(random(200, 255), random(100, 128), 0),\n            delay: random(200)\n            }));\n    }\n}\n\nvar drawBackground = function() {\n    background(0);\n    for (var i = 0; i < particles.length; i++) {\n        if (particles[i].delay >= 0) {\n            particles[i].delay--;\n        }\n        else {\n            particles[i].draw();\n            particles[i].update();\n        }\n        \n        if (particles[i].y <= 0) {\n            particles[i].reset();\n        }\n    }\n    fill(0, 150);\n    rect(0, 0, width, height);\n};\n\n// }\n\n// Main scenes {\n\nvar home = function() {\n    textSize(50);\n    fill(255, 255, 255);\n    text(\"Sub To\\n\\n\\n\" + username, width/2, height/5);\n    pushStyle();\n    imageMode(CENTER);\n    image(avatar, width/2, height/5);\n    popStyle();\n    for (var i = 0; i < homeButtons.length; i++) {\n        homeButtons[i].draw();\n    }\n};\n\nvar about = function() {\n    fill(255, 255, 255);\n    textSize(20);\n    text(aboutContent, width/2, height/2);\n    backButton.draw();\n};\n\nvar why = function() {\n    fill(255, 255, 255);\n    textSize(20);\n    text(whyContent, width/2, height/2);\n    backButton.draw();\n};\n\nvar how = function() {\n    fill(255, 255, 255);\n    textSize(20);\n    text(howContent, width/2, height/2);\n    backButton.draw();\n};\n\n// }\n\ndraw = function() {\n    cursor(ARROW);\n    if (!delag) { drawBackground(); }\n    else { background(0); }\n    \n    switch(scene) {\n        case \"home\":\n            home();\n            break;\n        case \"about\":\n            about();\n            break;\n        case \"why\":\n            why();\n            break;\n        case \"how\":\n            how();\n            break;\n    }\n    \n    imageMode(CORNER);\n    transition.run();\n};\n",
+    "configVersion": 4,
+    "created": "2021-06-03T00:53:44.685118Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5692991911968768"
+  },
+  "slug": "my-sub-page",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 12,
+  "title": "My Sub Page!",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "My Sub Page!",
+  "upVoted": false,
+  "url": "/computer-programming/my-sub-page/4510064209510400",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

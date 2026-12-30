@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-16T14:58:23.374618Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_84498845308759117190636",
+    "kaid": "kaid_84498845308759117190636",
+    "nickname": "Ayman Farhad",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/Briskyboi/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5762339691249664",
+  "imagePath": "/computer-programming/aymans-project-build-a-house-last-challenge/5762339691249664/5626244861214720.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2SlJqeCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/*\nAyman Farhad\nJune 21st\nMy final challenge is to build a house that includes some repeating elements. I have also added an interactive door and a background\n*/\n\n//sky\nnoStroke();  // no outline for the rect\n\nvar count = 1;  // keep track of door knocks\n\nfor(var y = 0; y<height; y++){\n    fill(y/470*255, y/255*255, 255);\n    rect(0, y, width, 1);  //\n}\n\n//grass\nfor(var x=0; x<400; x+=100) {\n    image(getImage(\"cute/GrassBlock\"),x,234);\n}\nfor(var x=0; x<400; x+=100) {\n    image(getImage(\"cute/GrassBlock\"),x,269);\n}\n    \n//trees and buildings\nimage(getImage(\"cute/TreeTall\"),8,124,81,227);\nimage(getImage(\"cute/TreeTall\"),338,114,34,227);\nimage(getImage(\"cute/ShadowSouth\"),371,235,50,167);\nimage(getImage(\"cute/WallBlockTall\"),367,192,56,130);\n\n//shading\nimage(getImage(\"cute/ShadowEast\"),-96,147,175,227);\nimage(getImage(\"cute/ShadowWest\"),0,176,136,202);\nimage(getImage(\"cute/ShadowWest\"),338,196,73,168);\nimage(getImage(\"cute/ShadowEast\"),244,160,124,216);\n\n//lines to hide the grass\nstroke(97, 191, 76);\nstrokeWeight(6);\nline(101,322,101,400);\nline(201,324,201,400);\nimage(getImage(\"cute/ShadowNorth\"),0,200,343,275);\n\n//driveway\nstrokeWeight(1);\nstroke(148, 148, 148);\nfill(232, 232, 232);\nquad(238,320,341,320,378,400,200,400);\nbeginShape();\nvertex(230,339);\nvertex(205,334);\nvertex(201,320);\nvertex(184,320);\nvertex(180,350);\nvertex(221,359);\nendShape();\n\n//random chunk of wall\nimage(getImage(\"cute/ShadowSouth\"),69,184,62,253);\nstroke(212, 212, 212);\nfill(245, 245, 245);\nrect(127,174,10,157);\nstroke(138, 138, 138);\nfill(189, 189, 189);\nquad(138,175,149,196,149,320,138,332);\n\n//master bedroom \nstrokeWeight(1);\nstroke(138, 138, 138);\nfill(189, 189, 189);\nquad(244,168,234,176,234,244,244,244);\nstroke(148, 148, 148);\nfill(245, 245, 245);\nbeginShape();\nvertex(244,168);\nvertex(244,244);\nvertex(307,244);\nvertex(307,188);\nvertex(290,168);\nendShape(CLOSE);\n\n//master bedroom (roof and windows)\nstroke(212, 212, 212);\nbeginShape();\nvertex(240,159);\nvertex(240,164);\nvertex(291,164);\nvertex(316,194);\nvertex(316,187);\nvertex(292,159);\nendShape(CLOSE);\nstroke(138, 138, 138);\nfill(189, 189, 189);\nquad(239,159,239,164,228,172,228,166);\nstroke(212, 212, 212);\nfill(48, 48, 48);\nbeginShape();\nvertex(229,172);\nvertex(234,175);\nvertex(244,168);\nvertex(290,168);\nvertex(308,189);\nvertex(311,188);\nvertex(291,164);\nvertex(239,165);\nendShape(CLOSE);\nnoStroke();\ntriangle(307,184,315,194,307,197);\nstroke(0, 0, 0);\nstrokeWeight(2);\nfill(125, 203, 255);\nrect(270,174,12,30);\nrect(270,209,12,30);\n\n//master balcony\nstroke(227, 157, 77);\nline(308,235,342,235);\nline(340,235,340,243);\nfor(var x=310; x<339; x+=5) {\n    stroke(0, 0, 0);\n    strokeWeight(1);\n    line(x,236,x,243);\n}\n\n//main entrance\nimage(getImage(\"cute/ShadowNorth\"),138,178,107,284);\nstrokeWeight(1);\nfill(227, 227, 227);\nnoStroke();\nrect(159,249,66,60);\nstroke(148, 148, 148);\nfill(245, 245, 245);\nquad(236,239,224,249,224,310,236,320);\nquad(236,239,224,249,159,249,148,239);\nquad(159,249,148,239,148,320,159,310);\nrect(159,304,65,5);\nrect(154,309,75,6);\nrect(148,313,88,7);\nimage(getImage(\"cute/ShadowNorth\"),148,233,87,29);\n\n//window of main entrance\nstroke(0, 0, 0);\nfill(125, 203, 255);\nrect(165,264,12,33);\nrect(205,264,12,33);\n\n//door\nstroke(107, 48, 0);\nfill(240, 177, 101);\nrect(181,264,20,40);\nfill(166, 166, 166);\nstroke(0, 0, 0);\nellipse(184,287,3,3);\nvar y = 269;\nwhile(y<301) {\n    stroke(0, 0, 0);\n    line(185,y,197,y);\n    y+=7;\n}\n\n//left bedroom\nstroke(212, 212, 212);\nfill(245, 245, 245);\nrect(59,195,68,12);\nfill(48, 48, 48);\nquad(59,207,75,214,127,214,127,207);\nstroke(158, 158, 158);\nfill(227, 227, 227);\nrect(75,214,51,30);\nstroke(0, 0, 0);\nfill(125, 203, 255);\nimage(getImage(\"cute/ShadowSouth\"),75,123,51,175);\nimage(getImage(\"cute/ShadowNorthEast\"),75,183,51,97);\n\n//sliding door\nstroke(0, 0, 0);\nfill(125, 203, 255);\nrect(82,223,12,20);\nrect(95,223,12,20);\nstroke(255, 255, 255);\nstrokeWeight(2.0);\nline(95,224,95,242);\n\n//left balcony\nstrokeWeight(1);\nstroke(212, 212, 212);\nfill(245, 245, 245);\nrect(58,244,68,5);\nfill(48, 48, 48);\nquad(58,249,68,253,127,253,127,249);\nstrokeWeight(2);\nstroke(227, 157, 77);\nline(58,237,125,237);\nline(63,237,63,243);\nfor(var x=65; x<126; x+=5) {\n    stroke(0, 0, 0);\n    strokeWeight(1);\n    line(x,238,x,244);\n}\n\n//living room\nstroke(158, 158, 158);\nfill(235, 235, 235);\nrect(69,253,57,68);\nstroke(0, 0, 0);\nstrokeWeight(2);\nfill(125, 203, 255);\nrect(79,265,12,36);\nrect(92,265,12,36);\nrect(105,265,12,36);\nimage(getImage(\"cute/ShadowSouth\"),69,197,57,109);\nimage(getImage(\"cute/ShadowNorthEast\"),75,199,51,182);\n\n//middle bedroom\nstrokeWeight(1);\nstroke(212, 212, 212);\nfill(245, 245, 245);\nrect(146,195,93,10);\nfill(48, 48, 48);\nquad(146,206,150,211,234,211,240,206);\nstroke(158, 158, 158);\nstrokeWeight(0.5);\nfill(227, 227, 227);\nrect(149,211,85,28);\nstrokeWeight(1);\nstroke(0, 0, 0);\nfill(125, 203, 255);\nrect(173,215,15,23);\nrect(189,215,15,23);\nstroke(255, 255, 255);\nstrokeWeight(2.0);\nline(189,216,189,234);\nimage(getImage(\"cute/ShadowSouth\"),148,155,86,109);\n\n//middle balcony\nstrokeWeight(1);\nstroke(212, 212, 212);\nfill(245, 245, 245);\nrect(144,236,95,4);\nstrokeWeight(2);\nstroke(227, 157, 77);\nline(144,230,239,230);\nstroke(227, 157, 77);\nline(149,231,149,235);\nline(234,231,234,235);\nfor(var x=151; x<232; x+=5) {\n    stroke(0, 0, 0);\n    strokeWeight(1);\n    line(x,231,x,236);\n}\n\n//top balcony\nstrokeWeight(2);\nstroke(227, 157, 77);\nline(144,188,237,188);\nstroke(227, 157, 77);\nline(149,188,149,194);\nline(234,188,234,194);\nfor(var x=151; x<232; x+=5) {\n    stroke(0, 0, 0);\n    strokeWeight(1);\n    line(x,189,x,194);\n}\n\n//garage\nstroke(148, 148, 148);\nfill(245, 245, 245);\nimage(getImage(\"cute/ShadowSouth\"),235,181,108,271);\nrect(236,244,106,80);\nstroke(69, 69, 69);\nfill(171, 171, 171);\nrect(249,255,80,69);\nquad(250,256,257,260,257,318,250,325);\nquad(257,318,322,318,329,324,250,324);\nquad(251,256,257,261,322,261,329,256);\nquad(329,256,322,260,322,318,329,324);\n\n//garage door\nstroke(212, 212, 212);\nfill(240, 177, 101);\nrect(257,261,64,62);\nfor(var y=265; y<320; y+=9) {\n    stroke(0, 0, 0);\n    line(257,y,321,y);\n}\n\n//sun\nnoStroke();\nfill(255, 255, 0);\nellipse(0,0,175,175);\nstroke(255, 255, 0);\nstrokeWeight(3);\nline(30,95,40,131);\nline(52,86,81,122);\nline(80,62,127,109);\nline(105,39,147,71);\nline(106,20,155,20);\n\n\n//clouds\nvar x = 71;\nnoStroke();\nwhile(x<400) {\n    noStroke();\n    fill(200, 228, 230);\n    ellipse(x-28,96,20,30);\n    ellipse(x-8,96,30,40);\n    ellipse(x+10,98,15,25);\n    arc(x-10,106,48,20,0,180);\n    x+=139;\n}\n\n//more trees and bushes\nimage(getImage(\"cute/TreeTall\"),-24,191,64,171);\nimage(getImage(\"cute/TreeShort\"),53,284,45,53);\nimage(getImage(\"cute/TreeUgly\"),334,284,45,53);\n\n//bug and rock\nimage(getImage(\"cute/EnemyBug\"),350,306,8,10);\nimage(getImage(\"cute/Rock\"),207,315,20,20);\n\n//knocking on the door\nmouseClicked = function() {\n    if (mouseX>181 && mouseX<201 && mouseY>264 && mouseY<304 && count<=5) {\n        playSound(getSound(\"rpg/hit-thud\"));\n        count++;\n    }\n    \n    if (mouseX>181 && mouseX<201 && mouseY>264 && mouseY<304 && count===6) {\n        //house owner will get mad and yell at you\n        playSound(getSound(\"rpg/door-open\"));\n        image(getImage(\"cute/CharacterBoy\"), 85,300,60,100);\n        stroke(0, 0, 0);\n        strokeWeight(1);\n        fill(255, 255, 255);\n        triangle(136,355,145,330,170,346);\n        ellipse(185,310,100,75);\n        var f = createFont(\"monospace\");\n        textFont(f,10);\n        fill(0, 0, 0);\n        text(\"HEY STOP THAT!\", 145, 300);\n        text(\"IT'S ANNOYING!\",145,315);\n        count++;\n    }\n};\n",
+    "configVersion": 4,
+    "created": "2021-06-21T14:30:49.313885Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5626244861214720"
+  },
+  "slug": "aymans-project-build-a-house-last-challenge",
+  "spinoffCount": 2,
+  "sumVotesIncremented": 61,
+  "title": " Ayman's \"Project: Build-a-House\" (last challenge)",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "x2f8e35eb",
+    "kaLocale": "en",
+    "nodeSlug": "looping",
+    "relativeUrl": "/computing/computer-programming/programming/looping",
+    "slug": "looping",
+    "translatedTitle": "Looping"
+  },
+  "translatedTitle": " Ayman's \"Project: Build-a-House\" (last challenge)",
+  "upVoted": false,
+  "url": "/computer-programming/aymans-project-build-a-house-last-challenge/5762339691249664",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<!-- You Guys -->
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>HTCS 2022</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Lato:wght@400;700;900&family=Montserrat:wght@100;200;300;400;500;600&family=Poppins:wght@100;200;300;400;500;600;700;800;900&family=Google+Sans:wght@100;200;300;400;500;600;700;800;900&family=Source+Sans+Pro:wght@200;300;400;600;700;900&family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+            <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@800&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css?family=Google+Sans|Lato|Material+Icons|Material+Icons+Outlined" rel="stylesheet">
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            ::-webkit-scrollbar {
+                width: 10px;
+            }
+            ::-webkit-scrollbar-thumb {
+                background: black;
+            }
+            .text-shadow-red {
+                text-shadow: 2px 2px 2px 5px #FF0000;
+            }
+            html {
+                overflow-x: hidden;
+            }
+            .w3-sidebar {
+                font-family: "Oxanium";
+                background-image: linear-gradient(#000,#000, #0000FF, #000);
+            }
+            button {
+                border: none;
+                font-family: "Oxanium";
+                color: #FFFFFF;
+                background: #000;
+                width: 100px;
+                height: 50px;
+                border-radius: 50px 1px; 
+            }
+            button:hover {
+                color: black;
+                background: white;
+                border-radius: 1px 50px; 
+                transition-duration: 0.1s;
+            }
+            h2 {
+                font-family: "Montserrat";
+            }
+            h4 {
+                font-family: "Ubuntu";
+            }
+            div {
+                text-align: center;
+            }
+            p {
+                font-family: "Lato";
+            }
+            .large {
+                width: 711px;
+                background: Aliceblue;
+                color: black;
+                height: 150px;
+                font-size: 50px;
+                border-radius: 0px;
+            }
+            .large:hover {
+                background: black;
+                color: white;
+                transition-duration: 1s;
+                border-radius: 0px;
+            }
+            .w3-teal,.w3-hover-teal:hover {
+                color:#fff!important;
+                background-color:#009688!important;
+            }
+            .w3-sidebar {
+                height:100%;
+                width:200px;
+                background-color:#fff;
+                position:fixed!important;
+                z-index:1;
+                overflow:auto;          
+                background-color:#fff;
+                position:fixed!important;
+                z-index:1;
+                overflow:auto;            
+            }
+            .w3-bar-block {
+                width:100%;
+                display:block;
+                padding:8px 16px;
+                text-align:left;
+                border:none;
+                white-space:normal;
+                float:none;
+                outline:0;
+            }
+            .w3-card {
+                box-shadow:0 2px 5px 0 rgba(0,0,0,0.16),0 2px 10px 0 rgba(0,0,0,0.12);
+            }
+            @keyframes animateleft {
+                    from {
+                        left:-300px;
+                        opacity:0;
+                    } 
+                    to {left:0;
+                        opacity:1;
+                    }
+            }
+            .w3-animate-left {
+                position:relative;
+                animation:animateleft 1s;
+            }
+            .w3-bar-item {
+                font-family: "Google Sans";
+                display: block;
+                text-decoration: none;
+                background: black;
+                text-align: center;
+                color: white;
+                border: none;
+                transition-duration: 4s;
+            }
+            .tiny {
+                font-size: 10px;
+            }
+            .small {
+                font-size: 12px;
+            }
+            .meduim {
+                font-size: 15px;
+            }
+            .large {
+                font-size: 18px;
+            }
+            .w3-xlarge {
+                font-size: 24px;
+            }
+            .xxlarge {
+                font-size: 36px;
+            }
+            .xxxlarge {
+                font-size: 48px;
+            }
+            .jumbo {
+                font-size: 60px;
+            }
+            .xjumbo {
+                font-size: 72px;
+            }
+            .xxjumbo {
+                font-size: 100px;
+            }
+            .Tab {
+                text-align: center;
+            }
+            .w3-bar-item:hover {
+                transition-duration: 1s;
+            } 
+            .header {
+                color: white;
+                background: black;
+                font-family: "Google Sans";
+                width: 724px;
+                height: 300px;
+                position: absolute;
+                left: 0px;
+                top: 0px;
+                z-index: 0;
+            }
+            .text {
+                font-size: 90px;
+                position: absolute;
+                bottom: 90px;
+                left: 65px;
+                animation: animate 4s;
+                animation-iteration-count: infinite;
+                user-select: none;
+            }
+            #openNav {
+                z-index: 10;
+                position: relative;
+                left: -250px;
+                border-radius: 0px;
+            }
+            @keyframes animate {
+                from {
+                    transform: rotateZ(15deg);
+                }
+                25% {
+                    transform: rotateZ(-15deg);
+                }
+                50% {
+                    transform: rotate(15deg);
+                }
+                75% {
+                    transform: rotateZ(-15deg);
+                }
+                100% {
+                    transform: rotateZ(15deg);
+                }
+            }
+            .About {
+                position: relative;
+                bottom: 131px;
+                color: black;
+                text-align: center;
+            }
+        </style>
+    </head>
+    <body>
+        <nav>
+            <div class="w3-sidebar w3-bar-block w3-card w3-animate-left" style="display:none" id="mySidebar">
+      <button class="w3-bar-item w3-button w3-large"
+      onclick="w3close()">Close &times;</button>
+      <br>
+      <button onclick = "openTab('Home')" class="w3-bar-item w3-button">Home</button><br>
+      <button onclick = "openTab('About')" class="w3-bar-item w3-button">About</button><br>
+      <button onclick = "openTab('Teams')" class="w3-bar-item w3-button">Teams</button><br>
+      <button onclick = "openTab('Challenges')" class="w3-bar-item w3-button">Challenges</button><br>
+      <button onclick = "openTab('Standings')" class="w3-bar-item w3-button">Standings</button><br>
+      <button onclick = "openTab('Judges')" class="w3-bar-item w3-button">Judges</button><br>
+    </div>
+        </nav>
+        
+        <div id = "main">
+            <div id = "Home" class = "Tab">
+                <h1 class = "header"><span class = "text">HTCS 2022</span></h1>
+                
+            </div>
+            <button id="openNav" class="w3-button w3-teal w3-large" onclick="w3open()">&#9776;</button>
+           <div id = "About" class = "Tab" hidden>
+           <h1 class = "header"><br><br><span class = "xxjumbo">About</span></h1>
+            <br>
+            <p class = "About">Team </p>
+            </div>
+        <div id = "Teams" class = "Tab" hidden>
+        <h1 class = "header"><br><br><span class = "xxjumbo">Teams</span></h1>
+        <h2>Teams</h2>
+            <button class = "large" id = "team-stelly" onclick = "openTab('Stelly-members')"><img id = "Stelly-avatar" src = "https://cdn.kastatic.org/images/avatars/svg/stelly-blue.svg" width = "100"><span class = "jumbo">Stelly</span></button>
+            <br>
+            <button class = "large" id = "team-leaf" onclick = "openTab('leaf-members')"><img class = "Team-avatar" src = "https://cdn.kastatic.org/third_party/javascript-khansrc/live-editor/build/images/avatars/leaf-orange.png" width = "100"><span class = "jumbo">21262</span></button>
+             <button class = "large" id = "team-picreatops" onclick = "openTab('picreatops-members')"><img class = "Team-avatar" src = "https://cdn.kastatic.org/third_party/javascript-khansrc/live-editor/build/images/avatars/piceratops-seedling.png" width = "100"><span class = "jumbo">Piceratops</span></button>
+             <button class = "large" id = "team-cacteye" onclick= "openTab('cacteye-members')"><img class = "Team-avatar" src = "https://cdn.kastatic.org/images/avatars/svg/cacteye-yellow.svg" width = "100"><span class = "jumbo">Cacteye</span></button>
+        </div>
+        <div id = "Challenges" class = "Tab" hidden>
+            <h1 class = "header"><br><br><span class = "xxjumbo">Challenges</span></h1>
+            <h4 id = "Homepage">Homepage Challenge<br><p>Every Team Needs A Leader Make A Homepage For Us To Judge<br> The Best Home Pages Will Be Awarded 15 / 10 / 5 Points</p></h4>
+            <h4 id = "Learn">Learn A Language<br><p>Are You A Game Devloper Learn Some HTML!<br>If You Are A Web Devloper Learn Some PJS In This Challenge We Want You To Learn Somthing New!</p></h4>
+            <h4 id = "Homepage">Homepage Challenge<br><p>Every Team Needs A Leader Make A Homepage For Us To Judge<br> The Best Home Pages Will Be Awarded 15 / 10 / 5 Points</p></h4>
+            <h4 id = "Homepage">Homepage Challenge<br><p>Every Team Needs A Leader Make A Homepage For Us To Judge<br> The Best Home Pages Will Be Awarded 15 / 10 / 5 Points</p></h4>
+            <h4 id = "Homepage">Homepage Challenge<br><p>Every Team Needs A Leader Make A Homepage For Us To Judge<br> The Best Home Pages Will Be Awarded 15 / 10 / 5 Points</p></h4>
+            <h4 id = "Homepage">Homepage Challenge<br><p>Every Team Needs A Leader Make A Homepage For Us To Judge<br> The Best Home Pages Will Be Awarded 15 / 10 / 5 Points</p></h4>
+        </div>
+        <div id = "Judges" class = "Tab" hidden>
+            <h1 class = "header"><br><br><span class = "xxjumbo">Judges</span></h1>
+        </div>
+        </div>
+        <script>
+            // page changing
+            function openTab(tabName) {
+              var i;
+              var x = document.getElementsByClassName("Tab");
+              for (i = 0; i < x.length; i++) {
+                x[i].style.display = "none";  
+              }
+              document.getElementById(tabName).style.display = "block";  
+            }
+            function w3open() {
+              document.getElementById("main").style.marginLeft = "25%";
+              document.getElementById("mySidebar").style.width = "25%";
+              document.getElementById("mySidebar").style.display = "block";
+              document.getElementById("openNav").style.display = 'none';
+            }
+            function w3close() {
+              document.getElementById("main").style.marginLeft = "0%";
+              document.getElementById("mySidebar").style.display = "none";
+              document.getElementById("openNav").style.display = "inline-block";
+            }
+        </script>
+        <!--import this line-->
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.0.0-rc.3/dist/html2canvas.min.js"></script>
+        <!-- CREDIT TO BlueBird@BirdWatcher03 FOR THE AMAZING SAVE FUNCTION -->
+        
+        <!--keep the following script same-->
+        <script>
+        var save = function(){
+            html2canvas(document.body,{
+                allowTaint : false,
+                useCORS: true,
+                width:579,
+                height:566,
+            })
+            .then(function(canvas){
+                b64Img = canvas.toDataURL();
+                window.top.postMessage(b64Img, "https://www.khanacademy.org/");
+            });
+        };
+        var handleSave = function(e) {
+            if (JSON.parse(e.data).screenshot) {
+                setTimeout(function() {
+                    console.log("Saving...");
+                    save();
+                }, 1000)
+            }
+        };
+        window.parent.savers = window.parent.savers || 0;
+        window.parent.addEventListener('message', handleSave);
+        window.parent.savers += 1;
+        for (window.parent.savers; window.parent.savers > 1; window.parent.savers -= 1) {
+            window.parent.removeEventListener('message', handleSave)
+        }
+        </script>   
+        
+        <!--this script is to be changed a bit-->
+        <script type="application/javascript">
+            document.body.addEventListener("keydown", function(e) {
+                if (e.code === "Escape") {
+                    /**
+                    Here , inside `` write the HTML you want to be displayed as thumbnail.
+                    **/
+                    document.body.innerHTML = `
+                        <div style="margin: 0;
+                padding: 0;
+                background-image: url(https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Cascading_Style_Sheets.jpg/1024px-Cascading_Style_Sheets.jpg);
+                background-position: -380px 600px;
+                width: vw;
+                height:100vh;">
+    <div style="display: grid;
+                align-items: center;
+                justify-content: center;">
+<h1 style="font-size: 100px;
+                color: #fff;
+                font-family: 'Montserrat';">HTCS 2023<h1>
+</div>
+
+<div style="display: grid;
+                align-items: center;
+                justify-content: center;">
+<h2 style="color: #fff;
+                font-family: 'Montserrat';
+                font-size: 35px;
+                position:relative;
+                top: 73px;
+                text-align: center;
+                ">Contest Of The Year</h2>
+</div>
+
+                    `;
+                }
+                
+                if (e.code === "Enter") {
+                    e.preventDefault();
+                }
+            });
+        </script>   
+    </body>
+</html>

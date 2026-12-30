@@ -1,0 +1,105 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-14T17:54:25.573261Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_374784959369341769540336",
+    "kaid": "kaid_374784959369341769540336",
+    "nickname": "Bailey",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/DeerSanta/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5833764682809344",
+  "imagePath": "/computer-programming/among-us-season-1-ep-1-the-voyage/5833764682809344/5089503955861504.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP388riuCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//Started 6/14/21\n//Finished -/-/--/\n//Released -/-/--/\n\n/*Milestone\n\n6/13/21 TFD Productions is founded by TheFireDragos.\n6/14/21 ANDROID Programming is founded.\n6/14/21 The AMONG US show is started.\n6/14/21 TFD Productions start production on AMONG US!\n6/14/21 My first program to have over 100 lines of code!\n6/14/21 Accidentially released early.\n6/15/21 My first program to reach over 200 lines of code!\n6/17/21 God Bless all the 14 who have voted on this project! God Bless You all!\n6/17/21 It has been out for 3 days and we now have 15 votes, averaging 5 votes a day!!!\n6/17/21 My first program to have over 300 lines of code\n\n*/\n\nvar currentScene;\n\nvar drawScene1 = function() {\n\ncurrentScene = 1;\n\nbackground(0, 0, 0);\n\n//SHADY FIGURE 1\nfill(66, 49, 49);\nnoStroke();\nrect(151, 218, 39, 60);\nstroke(0, 0, 0);\nrect(118, 218, 37, 60);\nnoStroke();\nellipse(155, 196, 80, 100);\nstroke(0, 0, 0);\nfill(7, 87, 80);\nrect(131, 168, 50, 40);\n\n//SHADY FIGURE 2\nfill(66, 49, 49);\nnoStroke();\nrect(251, 218, 39, 60);\nstroke(0, 0, 0);\nrect(218, 218, 37, 60);\nnoStroke();\nellipse(255, 196, 80, 100);\nstroke(0, 0, 0);\nfill(7, 87, 80);\nrect(231, 168, 50, 40);\n\n//TITLE\nfill(250, 250, 250);\ntextSize(50);\ntext(\"AMONG US\", 67, 125);\n\n//SEASON NUMBER\ntextSize(30);\ntext(\"SEASON 1\", 132, 330);\n\n//EPISODE NUMBER\ntextSize(20);\ntext(\"EPISODE 1 : THE VOYAGE\", 80, 370);\n\n};\n\nvar drawScene2 = function() {\n  \n  currentScene = 2;\n  \n  background(0, 0, 0);\n  fill(130, 126, 126);\ntextSize(50);\ntext(\"ANDROID\", 95, 134);\ntextSize(30);\ntext(\"PROGRAMMING\", 100, 200);\ntext(\"PRESENTS...\", 125, 248);\n\n};\n\nvar drawScene3 = function() {\n\ncurrentScene = 3;\n\nbackground(0, 0, 0);\nfill(255, 166, 0);\ntext(\"A\", 100, 130);\ntextSize(60);\ntext(\"TFD\", 100, 200);\ntextSize(30);\ntext(\"PRODUCTIONS\", 110, 250);\ntext(\"SHOW\", 110, 300);\n\n};\n\nvar drawScene4 = function() {\n\ncurrentScene = 4;\n\nbackground(0, 0, 0);\nfill(250, 250, 250);\ntextSize(50);\ntext(\"AMONG US\", 60, 200);\nplaySound(getSound(\"retro/whistle1\"));\n\n};\n\nvar drawScene5 = function(){\n\ncurrentScene = 5;\n\nbackground(0, 0, 0);\n\ntextSize(30);\ntext(\"IN THE SKELD...\", 100, 200);\n\n};\n\nvar drawScene6 = function() {\n\ncurrentScene = 6;\n\nbackground(94, 83, 83);\n\n//MOON\nfill(0, 0, 0);\nellipse(200, 200, 300, 300);\nfill(163, 158, 158);\nellipse(200, 200, 90, 90);\nfill(115, 110, 110);\nellipse(210, 190, 30, 30);\n//STAR\nnoStroke();\nfill(250, 250, 250);\nellipse(250, 250, 10, 10);\n//ENGINE\nplaySound(getSound(\"retro/thruster-long\"));\n\n};\n\nvar drawScene7 = function() {\n\ncurrentScene = 7;\n\n//WALL\nbackground(117, 100, 100);\n//WINDOW\nfill(0, 0, 0);\nellipse(200, 200, 40, 40);\n//FLOOR\nfill(135, 124, 124);\nrect(0, 266, 400, 160);\n//BLUE\nfill(0, 21, 255);\nstroke(0, 0, 0);\nrect(101, 268, 19, 40);\nrect(84, 268, 17, 40);\nellipse(102, 256, 60, 80);\nstroke(0, 0, 0);\nfill(0, 255, 234);\nrect(100, 232, 30, 20);\n\n//YELLOW\nfill(255, 242, 0);\nstroke(0, 0, 0);\nrect(301, 268, 19, 40);\nrect(284, 268, 17, 40);   \nellipse(302, 256, 60, 80);\nstroke(0, 0, 0);\nfill(0, 255, 234);\nrect(275, 232, 30, 20);\n\n//CHATBOX 1\nline(120, 200, 160, 180);\nfill(250, 250, 250);\nellipse(210, 155, 100, 80);\nfill(0, 0, 0);\ntextSize(10);\ntext(\"Yet another\", 185, 145);\ntext(\"successful launch.\", 170, 155); \n\n//CHATBOX 2\nline(275, 220, 250, 225);\nfill(250, 250, 250);\nellipse(200, 240, 100, 80);\nfill(0, 0, 0);\ntext(\"Yes Indeed.\", 175, 240);\n\n//PICTURE()\nfill(255, 255, 255);\nrect(20, 100, 40, 50);\nfill(255, 0, 0);\nellipse(35, 115, 15, 15);\n\n};\n\nvar drawScene8 = function(){\n\n//INSIDE YELLOWS SUIT 1\nbackground(122, 121, 112);\n\ncurrentScene = 8;\n\n//VIEW FROM YELLOWS SUIT\nstroke(0, 0, 0);\nfill(117, 100, 100);\nrect(110, 150, 200, 200);\nstroke(0, 255, 255);\nellipse(200, 200, 50, 50);\nfill(0, 0, 0);\nstroke(0, 0, 0);\nellipse(250, 260, 40, 40);\nfill(135, 124, 124);\ntriangle(310, 350, 110, 350, 110, 236);\nfill(252, 252, 252);\nrect(190, 185, 20, 30);\nfill(255, 0, 0);\nellipse(198, 196, 10, 10);\n\n};\n\nvar drawScene9 = function(){\n\ncurrentScene = 9;\n\n//WALL\nbackground(117, 100, 100);\n\n//WINDOW\nfill(0, 0, 0);\nellipse(200, 200, 40, 40);\n\n//FLOOR\nfill(135, 124, 124);\nrect(0, 266, 400, 160);\n\n//BLUE\nfill(0, 21, 255);\nstroke(0, 0, 0);\nrect(101, 268, 19, 40);\nrect(84, 268, 17, 40);\nellipse(102, 256, 60, 80);\nstroke(0, 0, 0);\nfill(0, 255, 234);\nrect(75, 225, 30, 20);\n\n//YELLOW\nfill(255, 242, 0);\nstroke(0, 0, 0);\nrect(301, 268, 19, 40);\nrect(284, 268, 17, 40);   \nellipse(302, 256, 60, 80);\nstroke(0, 0, 0);\nfill(0, 255, 234);\nrect(275, 225, 30, 20);\n\n//CHATBOX 3\nline(275, 220, 250, 225);\nfill(250, 250, 250);\nellipse(200, 240, 100, 80);\nfill(0, 0, 0);\ntext(\"Hello,\", 185, 240);\ntext(\"Whats that?\", 171, 250);\n\n//PICTURE()\nfill(255, 255, 255);\nrect(20, 100, 40, 50);\nfill(255, 0, 0);\nellipse(35, 115, 15, 15);\n\n\n}; \n\nvar drawScene10 = function() {\n    \n    \n//WALL\nbackground(117, 100, 100);\n\n//WINDOW\nfill(0, 0, 0);\nellipse(200, 200, 40, 40);\n\n//FLOOR\nfill(135, 124, 124);\nrect(0, 266, 400, 160);\n\n//PICTURE()\nfill(255, 255, 255);\nrect(20, 100, 40, 50);\nfill(255, 0, 0);\nellipse(35, 115, 15, 15);\n\n//YELLOW\nfill(0, 255, 234);\nrect(35, 215, 30, 20);\nfill(255, 242, 0);\nstroke(0, 0, 0);\nrect(51, 268, 19, 40);\nrect(34, 268, 17, 40);   \nellipse(52, 256, 60, 80);\nstroke(0, 0, 0);\nellipse(50, 115, 30, 30);\n\n//BLUE\nfill(0, 21, 255);\nstroke(0, 0, 0);\nrect(101, 268, 19, 40);\nrect(84, 268, 17, 40);\nellipse(102, 256, 60, 80);\nstroke(0, 0, 0);\nfill(0, 255, 234);\nrect(75, 225, 30, 20);\n\n};\n\nvar drawScene11 = function() {\n\ncurrentScene = 11;\n\nbackground(252, 252, 252);\nfill(8, 4, 4);\nrect(50, 338, 124, 26);\nfill(8, 4, 4);\nrect(50, 163, 124, 26);\nfill(252, 252, 252);\nrect(70, 189, 85, 149);\ntextSize(30);\ntext(\"Cloak 1 Virus\", 200, 200);\ntext(\"All must DIE!\", 200, 241);\nfill(242, 83, 83);\nellipse(97, 218, 50, 50);\nellipse(99, 254, 50, 50);\nellipse(125, 216, 50, 50);\nellipse(126, 312, 50, 50);\nellipse(97, 300, 50, 50);\nellipse(126, 265, 50, 50);\nellipse(106, 232, 50, 50);\nfill(0, 0, 0);\n\n};\n\nvar drawScene12 = function() {};\n\nmouseClicked = function() {\n    if (currentScene === 1) {\n        drawScene2();\n    } else if (currentScene === 2) {\n        drawScene3();\n    } else if (currentScene === 3) {\n        drawScene4();\n    } else if (currentScene === 4) {\n        drawScene5();\n    } else if (currentScene === 5) {\n        drawScene6();\n    } else if (currentScene === 6) {\n        drawScene7();\n    } else if (currentScene === 7) {\n        drawScene8();\n    } else if (currentScene === 8) {\n        drawScene9();\n    } else if (currentScene === 9) {\n        drawScene10();\n    } else if (currentScene === 10) {\n        drawScene11();\n    } else if (currentScene === 11) {\n        drawScene12();\n    } else if (currentScene === 12) {\n        drawScene1();\n    }\n};\n\ndrawScene1();\n//drawScene2();\n//drawScene3();\n//drawScene4();\n//drawScene5();\n//drawScene6();\n//drawScene7();\n//drawScene8();\n//drawScene9();\n//drawScene10();\n//drawScene11();",
+    "configVersion": 4,
+    "created": "2021-06-30T16:55:06.545371Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        21,
+        64
+      ],
+      [
+        66,
+        78
+      ],
+      [
+        80,
+        93
+      ],
+      [
+        95,
+        105
+      ],
+      [
+        107,
+        116
+      ],
+      [
+        118,
+        138
+      ],
+      [
+        140,
+        194
+      ],
+      [
+        196,
+        219
+      ],
+      [
+        221,
+        271
+      ],
+      [
+        273,
+        314
+      ],
+      [
+        316,
+        340
+      ]
+    ],
+    "id": "5089503955861504"
+  },
+  "slug": "among-us-season-1-ep-1-the-voyage",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 19,
+  "title": "AMONG US Season 1 Ep 1 : THE VOYAGE",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "AMONG US Season 1 Ep 1 : THE VOYAGE",
+  "upVoted": false,
+  "url": "/computer-programming/among-us-season-1-ep-1-the-voyage/5833764682809344",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

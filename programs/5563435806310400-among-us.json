@@ -1,0 +1,89 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-03-05T22:05:56.248699Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_51339589643237903664373",
+    "kaid": "kaid_51339589643237903664373",
+    "nickname": "Magma",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/MagmaProgramming/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5563435806310400",
+  "imagePath": "/computer-programming/among-us/5563435806310400/5376185030098944.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgN23pf3wCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\nAmong Us Game Poster\n\nNo, this is not for Team Among Us. It's just a poster I found online and tried to duplicate.\nI guess I tried to do this because Among Us is pretty popular these days.\n**/\nbackground(0, 0);\nfor (var i = 0; i < 500; i++) {\n    noStroke();\n    var randomX = random(20, 380);\n    var randomY = random(150, 250);\n    fill(88, 81, 75, 40);\n    if(((randomX - 200) * (randomX - 200)) / sq(390 / 2) + ((randomY - 200) * (randomY - 200)) / sq(150 / 2) < 1) {\n        ellipse(randomX, randomY, 30, 30);\n    }\n}\nfor (var i = 0; i < 500; i++) {\n    noStroke();\n    var randomX = random(20, 380);\n    var randomY = random(150, 250);\n    fill(68, 43, 28, 40);\n    if(((randomX - 200) * (randomX - 200)) / sq(320 / 2) + ((randomY - 200) * (randomY - 200)) / sq(50 / 2) < 1) {\n        ellipse(randomX, randomY, 30, 30);\n    }\n}\nfilter(BLUR, 3);\nvar img = img || get();\nbackground(0, 0);\nfor (var i = 0; i < 100; i++) {\n    var elSize = random(1, 5);\n    fill(255);\n    ellipse(random(400), random(400), elSize, elSize);\n}\nvar stars = stars || get();\nvar bean = function(c, c2, x, y, r, sw, sh) {\n    pushMatrix();\n    translate(x, y);\n    scale(sw, sh);\n    rotate(r);\n    fill(c);\n    stroke(0);\n    strokeWeight(5);\n    beginShape();\n        curveVertex(188, 309);\n        curveVertex(188, 309);\n        curveVertex(198, 312);\n        curveVertex(205, 312);\n        curveVertex(214, 316);\n        curveVertex(218, 321);\n        curveVertex(212, 332);\n        curveVertex(212, 338);\n        curveVertex(212, 342);\n        curveVertex(224, 346);\n        curveVertex(228, 346);\n        curveVertex(237, 336);\n        curveVertex(247, 321);\n        curveVertex(258, 300);\n        curveVertex(265, 284);\n        curveVertex(272, 267);\n        curveVertex(275, 249);\n        curveVertex(269, 239);\n        curveVertex(258, 234);\n        curveVertex(237, 230);\n        curveVertex(224, 230);\n        curveVertex(216, 234);\n        curveVertex(210, 238);\n        curveVertex(200, 245);\n        curveVertex(196, 252);\n        curveVertex(194, 260);\n        curveVertex(188, 274);\n        curveVertex(182, 288);\n        curveVertex(179, 300);\n        curveVertex(176, 312);\n        curveVertex(172, 319);\n        curveVertex(173, 323);\n        curveVertex(180, 325);\n        curveVertex(185, 326);\n        curveVertex(189, 327);\n        curveVertex(193, 320);\n        curveVertex(196, 315);\n        curveVertex(197, 312);\n    endShape();\n    stroke(c2);\n    fill(c2);\n    beginShape();\n        curveVertex(189, 271);\n        curveVertex(189, 271);\n        curveVertex(190, 286);\n        curveVertex(196, 296);\n        curveVertex(212, 307);\n        curveVertex(232, 309);\n        curveVertex(244, 304);\n        curveVertex(251, 295);\n        curveVertex(258, 283);\n        curveVertex(265, 272);\n        curveVertex(270, 266);\n        curveVertex(272, 264);\n        curveVertex(272, 266);\n        curveVertex(272, 274);\n        curveVertex(265, 282);\n        curveVertex(261, 292);\n        curveVertex(258, 300);\n        curveVertex(250, 312);\n        curveVertex(246, 321);\n        curveVertex(242, 327);\n        curveVertex(231, 342);\n        curveVertex(224, 346);\n        curveVertex(216, 343);\n        curveVertex(211, 340);\n        curveVertex(213, 335);\n        curveVertex(214, 330);\n        curveVertex(218, 321);\n        curveVertex(218, 318);\n        curveVertex(211, 313);\n        curveVertex(204, 312);\n        curveVertex(198, 311);\n        curveVertex(192, 310);\n        curveVertex(190, 309);\n        curveVertex(187, 306);\n        curveVertex(188, 312);\n        curveVertex(192, 313);\n        curveVertex(192, 317);\n        curveVertex(192, 322);\n        curveVertex(188, 326);\n        curveVertex(185, 327);\n        curveVertex(177, 324);\n        curveVertex(174, 322);\n        curveVertex(175, 319);\n        curveVertex(177, 310);\n        curveVertex(178, 306);\n        curveVertex(179, 298);\n        curveVertex(182, 295);\n        curveVertex(186, 288);\n        curveVertex(184, 282);\n        curveVertex(189, 271);\n        curveVertex(189, 271);\n    endShape(CLOSE);\n    noFill();\n    stroke(0);\n    beginShape();\n        curveVertex(188, 309);\n        curveVertex(188, 309);\n        curveVertex(198, 312);\n        curveVertex(205, 312);\n        curveVertex(214, 316);\n        curveVertex(218, 321);\n        curveVertex(212, 332);\n        curveVertex(212, 338);\n        curveVertex(212, 342);\n        curveVertex(224, 346);\n        curveVertex(228, 346);\n        curveVertex(237, 336);\n        curveVertex(247, 321);\n        curveVertex(258, 300);\n        curveVertex(265, 284);\n        curveVertex(272, 267);\n        curveVertex(275, 249);\n        curveVertex(269, 239);\n        curveVertex(258, 234);\n        curveVertex(237, 230);\n        curveVertex(224, 230);\n        curveVertex(216, 234);\n        curveVertex(210, 238);\n        curveVertex(200, 245);\n        curveVertex(196, 252);\n        curveVertex(194, 260);\n        curveVertex(188, 274);\n        curveVertex(182, 288);\n        curveVertex(179, 300);\n        curveVertex(176, 312);\n        curveVertex(172, 319);\n        curveVertex(173, 323);\n        curveVertex(180, 327);\n        curveVertex(185, 327);\n        curveVertex(189, 327);\n        curveVertex(193, 320);\n        curveVertex(196, 315);\n        curveVertex(197, 312);\n    endShape();\n    fill(c);\n    beginShape();\n        curveVertex(268, 270);\n        curveVertex(271, 268);\n        curveVertex(278, 271);\n        curveVertex(286, 279);\n        curveVertex(288, 288);\n        curveVertex(280, 304);\n        curveVertex(275, 316);\n        curveVertex(266, 326);\n        curveVertex(262, 330);\n        curveVertex(252, 331);\n        curveVertex(250, 331);\n        curveVertex(244, 329);\n        curveVertex(244, 326);\n        curveVertex(248, 319);\n        curveVertex(253, 308);\n        curveVertex(259, 298);\n        curveVertex(264, 286);\n        curveVertex(267, 278);\n        curveVertex(270, 271);\n    endShape(CLOSE);\n    fill(c2);\n    noStroke();\n    beginShape();\n        curveVertex(264, 279);\n        curveVertex(264, 274);\n        curveVertex(276, 283);\n        curveVertex(282, 287);\n        curveVertex(285, 292);\n        curveVertex(284, 300);\n        curveVertex(279, 311);\n        curveVertex(276, 306);\n        curveVertex(272, 316);\n        curveVertex(267, 323);\n        curveVertex(259, 328);\n        curveVertex(247, 331);\n        curveVertex(241, 328);\n        curveVertex(242, 318);\n        curveVertex(250, 308);\n        curveVertex(257, 296);\n        curveVertex(263, 283);\n    endShape();\n    noFill();\n    stroke(0);\n    beginShape();\n        curveVertex(268, 270);\n        curveVertex(271, 268);\n        curveVertex(278, 271);\n        curveVertex(286, 279);\n        curveVertex(288, 288);\n        curveVertex(280, 304);\n        curveVertex(275, 316);\n        curveVertex(266, 326);\n        curveVertex(262, 330);\n        curveVertex(252, 331);\n        curveVertex(250, 331);\n        curveVertex(244, 329);\n        curveVertex(244, 326);\n        curveVertex(248, 319);\n        curveVertex(253, 308);\n        curveVertex(259, 298);\n        curveVertex(264, 286);\n        curveVertex(267, 278);\n        curveVertex(270, 271);\n    endShape(CLOSE);\n    fill(72, 101, 109);\n    pushMatrix();\n    translate(2, 4);\n    beginShape();\n        curveVertex(247, 250);\n        curveVertex(247, 250);\n        curveVertex(249, 262);\n        curveVertex(244, 273);\n        curveVertex(238, 277);\n        curveVertex(227, 275);\n        curveVertex(215, 269);\n        curveVertex(200, 261);\n        curveVertex(194, 254);\n        curveVertex(194, 242);\n        curveVertex(201, 235);\n        curveVertex(210, 234);\n        curveVertex(219, 233);\n        curveVertex(232, 239);\n        curveVertex(241, 245);\n        curveVertex(247, 250);\n        curveVertex(247, 250);\n    endShape();\n    popMatrix();\n    noStroke();\n    fill(150, 200, 216);\n    beginShape();\n        curveVertex(235, 263);\n        curveVertex(235, 263);\n        curveVertex(224, 263);\n        curveVertex(215, 259);\n        curveVertex(204, 254);\n        curveVertex(199, 250);\n        curveVertex(196, 246);\n        curveVertex(203, 241);\n        curveVertex(212, 238);\n        curveVertex(223, 238);\n        curveVertex(240, 245);\n        curveVertex(246, 254);\n        curveVertex(244, 259);\n        curveVertex(244, 259);\n    endShape();\n    fill(255);\n    pushMatrix();\n    rotate(23);\n    ellipse(301, 142, 30, 8);\n    popMatrix();\n    noFill();\n    stroke(0);\n    pushMatrix();\n    translate(2, 4);\n    beginShape();\n        curveVertex(247, 250);\n        curveVertex(247, 250);\n        curveVertex(249, 262);\n        curveVertex(244, 273);\n        curveVertex(238, 277);\n        curveVertex(227, 275);\n        curveVertex(215, 269);\n        curveVertex(200, 261);\n        curveVertex(194, 254);\n        curveVertex(194, 242);\n        curveVertex(201, 235);\n        curveVertex(210, 234);\n        curveVertex(219, 233);\n        curveVertex(232, 239);\n        curveVertex(241, 245);\n        curveVertex(247, 250);\n        curveVertex(247, 250);\n    endShape();\n    popMatrix();\n    popMatrix();\n};\nvar beans = function() {\n    bean(color(192, 44, 40), color(123, 19, 57));\n    bean(color(24, 128, 66), color(10, 78, 42), 297, 83, 0, -1, 1);\n    bean(color(211, 220, 235), color(129, 148, 184), 413, 148, -55, -1, 1);\n    bean(color(233, 123, 34), color(177, 64, 41), 487, 70, -65, -0.9, 0.8);\n    bean(color(213, 93, 156), color(156, 68, 149), -65, 103, -55, 1, 1);\n};\nvar amongUsText = function() {\n    image(img, 0, 0);\n    noFill();\n    strokeWeight(3);\n    stroke(255);\n    beginShape();\n        curveVertex(29, 226);\n        curveVertex(29, 226);\n        curveVertex(44, 225);\n        curveVertex(44, 225);\n        curveVertex(44, 211);\n        curveVertex(44, 211);\n        curveVertex(57, 212);\n        curveVertex(57, 212);\n        curveVertex(57, 226);\n        curveVertex(57, 226);\n        curveVertex(73, 226);\n        curveVertex(73, 226);\n        curveVertex(73, 203);\n        curveVertex(72, 194);\n        curveVertex(70, 182);\n        curveVertex(65, 173);\n        curveVertex(58, 166);\n        curveVertex(50, 165);\n        curveVertex(42, 166);\n        curveVertex(38, 174);\n        curveVertex(32, 186);\n        curveVertex(31, 206);\n        curveVertex(29, 214);\n        curveVertex(29, 226);\n        curveVertex(29, 226);\n    endShape();\n    beginShape();\n        curveVertex(68, 177);\n        curveVertex(74, 178);\n        curveVertex(77, 184);\n        curveVertex(79, 191);\n        curveVertex(80, 199);\n        curveVertex(80, 203);\n        curveVertex(74, 207);\n        curveVertex(73, 208);\n        curveVertex(72, 194);\n        curveVertex(70, 187);\n        curveVertex(68, 178);\n        curveVertex(68, 178);\n    endShape();\n    strokeWeight(2);\n    rect(39, 176, 23, 15, 5);\n    strokeWeight(3);\n    beginShape();\n        vertex(84, 227);\n        vertex(96, 166);\n        vertex(110, 224);\n        vertex(122, 167);\n        vertex(132, 227);\n    endShape();\n    ellipse(149, 196, 20, 58);\n    beginShape();\n        vertex(168, 227);\n        vertex(172, 172);\n        vertex(190, 223);\n        vertex(191, 164);\n    endShape();\n    beginShape();\n        curveVertex(217, 165);\n        curveVertex(217, 165);\n        curveVertex(211, 166);\n        curveVertex(205, 170);\n        curveVertex(202, 176);\n        curveVertex(200, 186);\n        curveVertex(200, 198);\n        curveVertex(200, 210);\n        curveVertex(203, 222);\n        curveVertex(211, 226);\n        curveVertex(216, 225);\n        curveVertex(219, 219);\n        curveVertex(221, 213);\n        curveVertex(221, 206);\n        curveVertex(221, 202);\n        curveVertex(221, 202);\n        curveVertex(231, 201);\n        curveVertex(231, 201);\n    endShape();\n    beginShape();\n        curveVertex(268, 166);\n        curveVertex(268, 166);\n        curveVertex(268, 177);\n        curveVertex(271, 198);\n        curveVertex(273, 219);\n        curveVertex(280, 224);\n        curveVertex(287, 226);\n        curveVertex(291, 221);\n        curveVertex(294, 212);\n        curveVertex(296, 204);\n        curveVertex(296, 166);\n        curveVertex(296, 166);\n    endShape();\n    beginShape();\n        curveVertex(327, 166);\n        curveVertex(327, 166);\n        curveVertex(317, 164);\n        curveVertex(313, 166);\n        curveVertex(308, 169);\n        curveVertex(306, 176);\n        curveVertex(305, 181);\n        curveVertex(309, 189);\n        curveVertex(316, 193);\n        curveVertex(323, 198);\n        curveVertex(328, 202);\n        curveVertex(329, 206);\n        curveVertex(331, 209);\n        curveVertex(330, 216);\n        curveVertex(325, 223);\n        curveVertex(321, 226);\n        curveVertex(314, 226);\n        curveVertex(309, 225);\n        curveVertex(306, 222);\n        curveVertex(304, 218);\n        curveVertex(304, 213);\n        curveVertex(304, 204);\n        curveVertex(304, 204);\n    endShape();\n};\nvar starBackground = function() {\n    background(11, 18, 27);\n    image(stars, 0, 0);\n};\nscale(1.5);\nstarBackground();\npushMatrix();\ntranslate(10, 0);\nbeans();\namongUsText();\npopMatrix();",
+    "configVersion": 4,
+    "created": "2021-03-05T22:08:51.781602Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        7,
+        15
+      ],
+      [
+        16,
+        24
+      ],
+      [
+        28,
+        32
+      ],
+      [
+        34,
+        316
+      ],
+      [
+        317,
+        323
+      ],
+      [
+        324,
+        446
+      ],
+      [
+        447,
+        450
+      ]
+    ],
+    "id": "5376185030098944"
+  },
+  "slug": "among-us",
+  "spinoffCount": 4,
+  "sumVotesIncremented": 262,
+  "title": "Among Us",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Among Us",
+  "upVoted": false,
+  "url": "/computer-programming/among-us/5563435806310400",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

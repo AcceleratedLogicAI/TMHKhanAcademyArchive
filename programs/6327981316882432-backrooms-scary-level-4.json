@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2025-09-21T14:47:35.047255Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_99544344933995332458775",
+    "kaid": "kaid_99544344933995332458775",
+    "nickname": "𝓛𝓮𝓸𝓷𝓲𝓭𝓨𝟚",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/LeonidY2/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6327981316882432",
+  "imagePath": "/computer-programming/backrooms-scary-level-4/6327981316882432/5910432582320128.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKe0v-ieCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Use arrow keys or WASD to move\n// Every 10 seconds, The Ghost gets faster\n// Survive as long as possible\n// Good Luck\n\n// Character movement variables\nvar characterX = -55;\nvar characterY = 0;\nvar velocityX = 0;\nvar velocityY = 0;\nvar accel = 0.5;\nvar maxSpeed = 3;\nvar friction = 1;\nvar time = 0;\nvar timer = 0;\n// Movement flags\nvar moveUp = false, moveDown = false, moveLeft = false, moveRight = false;\n\n// Flashlight toggle\nvar lightSetting = \"Off\";\nmouseClicked = function(){\n    playSound(getSound(\"rpg/metal-clink\"));\n    lightSetting = (lightSetting === \"Off\") ? \"On\" : \"Off\";\n};\n\n// Monster setup\nvar monsterX = 184;\nvar monsterY = 0;\nvar monsterSpeed = 0;\nvar monsterVisible = false;\n\ndraw = function() {\n    time += 1;\n    timer += 1;\n    if(time>600){\n    monsterSpeed += 0.75;\n    time = 0;\n    }\n    noStroke();\n    background(209, 207, 202); // Backrooms tone\n\n    // Movement logic\n    if (moveUp) { velocityY -= accel; }\n    if (moveDown) { velocityY += accel; }\n    if (moveLeft) { velocityX -= accel; }\n    if (moveRight) { velocityX += accel; }\n\n    if (!moveLeft && !moveRight) { velocityX *= (1 - friction); }\n    if (!moveUp && !moveDown) { velocityY *= (1 - friction); }\n\n    velocityX = constrain(velocityX, -maxSpeed, maxSpeed);\n    velocityY = constrain(velocityY, -maxSpeed, maxSpeed);\n\n    // Wall setup\n    var wallWidth = 200;\n    var wallHeight = 100;\n    var spacingX = 260;\n    var spacingY = 260;\n\n    fill(230, 229, 227);\n\n    var cols = ceil(width / spacingX) + 2;\n    var rows = ceil(height / spacingY) + 2;\n\n    var offsetX = characterX % spacingX;\n    var offsetY = characterY % spacingY;\n\n    var wallRects = [];\n    noStroke();\n    for (var i = -1; i < cols; i++) {\n        for (var j = -1; j < rows; j++) {\n            var x = i * spacingX - offsetX;\n            var y = j * spacingY - offsetY;\n            rect(x, y, wallWidth, wallHeight);\n            wallRects.push({x: x, y: y, w: wallWidth, h: wallHeight});\n        }\n    }\n\n    // Collision detection\n    var nextX = characterX + velocityX;\n    var nextY = characterY + velocityY;\n    var buffer = 15;\n    var collided = false;\n\n    for (var i = 0; i < wallRects.length; i++) {\n        var wall = wallRects[i];\n        var wallX = wall.x + characterX - nextX;\n        var wallY = wall.y + characterY - nextY;\n\n        var charX = width / 2;\n        var charY = height / 2;\n\n        if (charX + buffer > wallX && charX - buffer < wallX + wall.w &&\n            charY + buffer > wallY && charY - buffer < wallY + wall.h) {\n            collided = true;\n            break;\n        }\n    }\n\n    if (!collided) {\n        characterX = nextX;\n        characterY = nextY;\n    } else {\n        velocityX = 0;\n        velocityY = 0;\n    }\n\n    // Monster movement toward player\n    var dx = characterX - monsterX;\n    var dy = characterY - monsterY;\n    var distToPlayer = sqrt(dx*dx + dy*dy);\n\n    if (distToPlayer > 1) {\n        monsterX += (dx / distToPlayer) * monsterSpeed;\n        monsterY += (dy / distToPlayer) * monsterSpeed;\n    }\n\n    // Flashlight beam ray tracing\n    var angle = atan2(mouseY - height/2, mouseX - width/2);\n    var beamLength = 150;\n    var beamSpread = radians(2000);\n    var rays = 100;\n\n    var originX = width/2 + cos(angle) * 25;\n    var originY = height/2 + sin(angle) * 25;\n\n    var beamBlocked = false;\n    for (var i = 0; i < wallRects.length; i++) {\n        var wall = wallRects[i];\n        if (originX > wall.x && originX < wall.x + wall.w &&\n            originY > wall.y && originY < wall.y + wall.h) {\n            beamBlocked = true;\n            break;\n        }\n    }\n\n    monsterVisible = false;\n\n    if (lightSetting === \"On\" && !beamBlocked) {\n        noStroke();\n        beginShape();\n        var flicker = noise(frameCount * 0.05) * 80 + 60;\n        fill(255, 255, 180, flicker);\n        vertex(originX, originY);\n\n        for (var i = 0; i <= rays; i++) {\n            var rayAngle = angle - beamSpread/2 + (beamSpread * i / rays);\n            var rayX = originX;\n            var rayY = originY;\n\n            for (var j = 0; j < beamLength; j++) {\n                rayX += cos(rayAngle);\n                rayY += sin(rayAngle);\n\n                var hitWall = false;\n                for (var k = 0; k < wallRects.length; k++) {\n                    var wall = wallRects[k];\n                    if (rayX > wall.x && rayX < wall.x + wall.w &&\n                        rayY > wall.y && rayY < wall.y + wall.h) {\n                        hitWall = true;\n                        break;\n                    }\n                }\n\n                var monsterScreenX = monsterX - characterX + width/2;\n                var monsterScreenY = monsterY - characterY + height/2;\n                var distToMonster = dist(rayX, rayY, monsterScreenX, monsterScreenY);\n                if (distToMonster < 20) {\n                    monsterVisible = true;\n                }\n\n                if (hitWall) { break; }\n            }\n            vertex(rayX, rayY);\n        }\n        endShape(CLOSE);\n    }\n\n    // Flashlight graphic\n    var flashlightTipX = width/2 + cos(angle) * 25;\n    var flashlightTipY = height/2 + sin(angle) * 25;\n    var flashlightBlocked = false;\n\n    for (var i = 0; i < wallRects.length; i++) {\n        var wall = wallRects[i];\n        if (flashlightTipX > wall.x && flashlightTipX < wall.x + wall.w &&\n            flashlightTipY > wall.y && flashlightTipY < wall.y + wall.h) {\n            flashlightBlocked = true;\n            break;\n        }\n    }\n\n    if (!flashlightBlocked) {\n        pushMatrix();\n        translate(width/2, height/2);\n        rotate(angle);\n        rotate(-90);\n        translate(-2.5, 22);\n        scale(0.1);\n        fill(0, 0, 0);\n        triangle(25, 11, -25, 100, 75, 100);\n        rect(0, -134, 50, 200);\n        rect(-25, 100, 100, 50);\n        fill(0, 102, 255);\n        ellipse(25, 37, 15, 15);\n        popMatrix();\n    }\n\n    // Draw The Duller \n    var monsterScreenX = monsterX - characterX + width/2;\n    var monsterScreenY = monsterY - characterY + height/2;\n    var flickerAlpha = noise(frameCount * 0.1) * 80;\n\n    fill(212, 210, 212);\n    ellipse(monsterScreenX, monsterScreenY, 40, 40);\n\n    if (monsterVisible) {\n        fill(207, 207, 207, 255);\n        ellipse(monsterScreenX, monsterScreenY, 40, 40);\n    }\n\n    // Game over if caught\n    if (distToPlayer < 30) {\n        fill(255, 0, 0);\n        textSize(32);\n        text(\"You've been consumed by The Duller\", width/2 - 259,height/2-33);\n        text(\"You survived \" + round(timer/60) + \" secounds\", width/2 - 193, height/2+75);\n        noLoop();\n        \n    }\n    if (timer>-1){\n    textSize(20);\n    fill(255, 0, 0);\n    text(round(timer/60), 195, 194);\n    text(\"The Duller's speed is \" + monsterSpeed, 353, 194);\n}\n    // Draw character\n    noStroke();\n    fill(255, 255, 0);\n    ellipse(width/2, height/2, 30, 30);\n    \n};\n// Key press handlers\nkeyPressed = function() {\n    if (keyCode === UP) { moveUp = true; }\n    if (keyCode === DOWN) { moveDown = true; }\n    if (keyCode === LEFT) { moveLeft = true; }\n    if (keyCode === RIGHT) { moveRight = true; }\n    if (key.toString().toLowerCase() === \"w\"){ moveUp = true; }\n    if (key.toString().toLowerCase() === \"s\"){ moveDown = true; }\n    if (key.toString().toLowerCase() === \"a\"){ moveLeft = true; }\n    if (key.toString().toLowerCase() === \"d\"){ moveRight = true; }\n};\n\nkeyReleased = function() {\n    if (keyCode === UP) { moveUp = false; }\n    if (keyCode === DOWN) { moveDown = false; }\n    if (keyCode === LEFT) { moveLeft = false; }\n    if (keyCode === RIGHT) { moveRight = false; }\n    if (key.toString().toLowerCase() === \"w\"){ moveUp = false; }\n    if (key.toString().toLowerCase() === \"s\"){ moveDown = false; }\n    if (key.toString().toLowerCase() === \"a\"){ moveLeft = false; }\n    if (key.toString().toLowerCase() === \"d\"){ moveRight = false; }\n};\n",
+    "configVersion": 0,
+    "created": "2025-09-21T15:14:34.012458Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5910432582320128"
+  },
+  "slug": "backrooms-scary-level-4",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "Backrooms Scary (level 4)",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Backrooms Scary (level 4)",
+  "upVoted": false,
+  "url": "/computer-programming/backrooms-scary-level-4/6327981316882432",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

@@ -1,0 +1,69 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2014-10-11T00:00:32.21204Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_716488551714127278797372",
+    "kaid": "kaid_716488551714127278797372",
+    "nickname": "Cavan P",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/loyaltyKA/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5891553925267456",
+  "imagePath": "/computer-programming/hello-in-50-languagesrecently-updated/5891553925267456/5434188118966272.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJDX5Mq7Cgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//This was made in 2017 when I had no clue how to do anything cool.  Go look at something that's actually good.\n//Updated on 7-9-2020 to add this message\n\n//Vars   VVVVVVVVVV\n{\nvar Bground = function(){\nvar horizon = 247;\nvar sunSize = 290;\n   background(255, 255, 255);\n     var sky1 = color(255, 10, 235);\n     var sky2 = color(255, 247, 0);\n     for (var y = -12 ; y < sunSize ; y++) {\n       noStroke();\n        fill(lerpColor(sky2,sky1,y/sunSize));\n        rect(-8,y,454,114);\n}\n       };\nvar pgs =0;\nvar mousePressed = function(){\n    if(mouseIsPressed){\n        pgs+=1;\n    }\n};\nvar hello = function(hi){\n    fill(0);\n    textSize(45);\n    text(hi,96,50);\n};}\n//Vars  /\\/\\/\\/\\/\\/\\\n//DRAW FUNCTION  VVVVVVV\n{\ndraw= function() {\n    if(pgs===0){\n        Bground();\n        textSize(30);\n        fill(0);\n        text(\" HOW TO SAY, 'HELLO' in\\n\\n\\n\\n\\n\\n     different languages!\",32,66);\n        textSize(239);\n        text(\"50\",94,245);\n        textSize(15);\n        text(\"Plus some you KA users came up with!\",79,307);\n        textSize(28);\n        text(\"CLICK TO BEGIN\",85,378);\n    }\n    if(pgs===1){\n    Bground();\n    hello(\"Hello in...\\n\\nAfrikaans\\n\\nis...\\nGoeie dag\");\n    }\n    if(pgs===2){\n    Bground();\n    hello(\"Hello in...\\n\\nAlbanian\\n\\nis...\\nTungjatjeta\");\n    }\n    if(pgs===3){\n        Bground();\n        hello(\"Hello in...\\n\\nApache\\n\\nis...\\nYatasay\");\n    }\n    if(pgs===4){\n        Bground();\n        hello(\"Hello in...\\n\\nArabic\\n\\nis...\\nAhlan bik\");\n    }\n    if(pgs===5){\n        Bground();\n        hello(\"Hello in...\\n\\nArmenian\\n\\nis...\\nVoghdzuyin\");\n    }\n    if(pgs===6){\n        Bground();\n        hello(\"Hello in...\\n\\nAsturian\\n\\nis...\\nHola\");\n    }\n    if(pgs===7){\n        Bground();\n        hello(\"Hello in...\\n\\nBasque\\n\\nis...\\nKaixo\");\n    }\n    if(pgs===8){\n        Bground();\n        hello(\"Hello in...\\n\\nBatak\\n\\nis...\\nHoras\");\n    }\n    if(pgs===9){\n        Bground();\n        hello(\"Hello in...\\n\\nBelarusian\\n\\nis...\\nPryvitańnie \");\n    }\n    if(pgs===10){\n        Bground();\n        hello(\"Hello in...\\n\\nBengali \\n\\nis...\\nHello\");\n    }\n    if(pgs===11){\n        Bground();\n        hello(\"Hello in...\\n\\nBlackfoot\\n\\nis...\\nOki\");\n    }\n    if(pgs===12){\n        Bground();\n        hello(\"Hello in...\\n\\nBosnian \\n\\nis...\\nSelam\");\n    }\n    if(pgs===13){\n        Bground();\n        hello(\"Hello in...\\n\\nBreton\\n\\nis...\\nDez-mat\");\n    }\n    if(pgs===14){\n        Bground();\n        hello(\"Hello in...\\n\\nBulgarian\\n\\nis...\\nЗдравейте\");\n    }\n    if(pgs===15){\n        Bground();\n        hello(\"Hello in...\\n\\nBurmese\\n\\nis...\\nMingala ba \");\n    }\n    if(pgs===16){\n        Bground();\n        hello(\"Hello in...\\n\\nCatalan \\n\\nis...\\nHola\");\n    }\n    if(pgs===17){\n        Bground();\n        hello(\"Hello in...\\n\\nChamorro \\n\\nis...\\nHafa dai \");\n    }\n    if(pgs===18){\n        Bground();\n        hello(\"Hello in...\\n\\nCherokee\\n\\nis...\\nOh-see-YOH \");\n    }\n    if(pgs===19){\n        Bground();\n        hello(\"Hello in...\\n\\nChinese \\n\\nis...\\nnÍ hao \");\n    }\n    if(pgs===20){\n        Bground();\n        hello(\"Hello in...\\n\\nCreole\\n\\nis...\\nBonjou\");\n    }\n    if(pgs===21){\n        Bground();\n        hello(\"Hello in...\\n\\nCroatian \\n\\nis...\\nZdravo \");\n    }\n    if(pgs===23){\n        Bground();\n        hello(\"Hello in...\\n\\nCzech \\n\\nis...\\nNazdar \");\n    }\n    if(pgs===24){\n        Bground();\n        hello(\"Hello in...\\n\\nDanish \\n\\nis...\\nHallo \");\n    }\n    if(pgs===25){\n        Bground();\n        hello(\"Hello in...\\n\\nDutch \\n\\nis...\\nHallo \");\n    }\n    if(pgs===26){\n        Bground();\n        hello(\"Hello in...\\n\\nEgyptian\\n\\nis...\\nIti\");\n    }\n    if(pgs===27){\n        Bground();\n        hello(\"Hello in...\\n\\nEnga\\n\\nis...\\nKotáka \");\n    }\n    if(pgs===28){\n        Bground();\n        hello(\"Hello in...\\n\\nFrench \\n\\nis...\\nBonjour \");\n    }\n    if(pgs===29){\n        Bground();\n        hello(\"Hello in...\\n\\nEsperanto \\n\\nis...\\nSaluton \");\n    }\n    if(pgs===30){\n        Bground();\n        hello(\"Hello in...\\n\\nEstonian \\n\\nis...\\nTere \");\n    }\n    if(pgs===31){\n        Bground();\n        hello(\"Hello in...\\n\\nFaroese\\n\\nis...\\nHallo \");\n    }\n    if(pgs===32){\n        Bground();\n        hello(\"Hello in...\\n\\nThai\\n\\nis...\\nSawdee\");\n    }\n    if(pgs===33){\n        Bground();\n        hello(\"Hello in...\\n\\nFijian \\n\\nis...\\nBula \");\n    }\n    if(pgs===34){\n        Bground();\n        hello(\"Hello in...\\n\\nFilipino \\n\\nis...\\nHelo \");\n    }\n    if(pgs===35){\n        Bground();\n        hello(\"Hello in...\\n\\nFinnish\\n\\nis...\\nHei \");\n    }\n    if(pgs===36){\n        Bground();\n        hello(\"Hello in...\\n\\nFlemish\\n\\nis...\\nGoede morgen \");\n    }\n    if(pgs===37){\n        Bground();\n        hello(\"Hello in...\\n\\nFrisian \\n\\nis...\\nHoi \");\n    }\n    if(pgs===38){\n        Bground();\n        hello(\"Hello in...\\n\\nGalician \\n\\nis...\\nOla\");\n    }\n    if(pgs===39){\n        Bground();\n        hello(\"Hello in...\\n\\nGeorgian \\n\\nis...\\nGamardžoba \");\n    }\n    if(pgs===40){\n        Bground();\n        hello(\"Hello in...\\n\\nGerman \\n\\nis...\\nHallo\");\n    }\n    if(pgs===41){\n        Bground();\n        hello(\"Hello in...\\n\\nGilbertese \\n\\nis...\\nMauri\");\n    }\n    if(pgs===42){\n        Bground();\n        hello(\"Hello in...\\n\\nGreek\\n\\nis...\\nGeia! \");\n    }\n    if(pgs===43){\n        Bground();\n        hello(\"Hello in...\\n\\nGreenlandic\\n\\nis...\\nInuugujoq \");\n    }\n    if(pgs===44){\n        Bground();\n        hello(\"Hello in...\\n\\nGujarati\\n\\nis...\\nKem cho\");\n    }\n    if(pgs===45){\n        Bground();\n        hello(\"Hello in...\\n\\nHausa\\n\\nis...\\nSannu\");\n    }\n    if(pgs===46){\n        Bground();\n        hello(\"Hello in...\\n\\nHawaiian\\n\\nis...\\nAloha\");\n    }\n    if(pgs===47){\n        Bground();\n        hello(\"Hello in...\\n\\nHebrew\\n\\nis...\\nShalóm\");\n    }\n    if(pgs===48){\n        Bground();\n        hello(\"Hello in...\\n\\nHindi\\n\\nis...\\nNamasté\");\n    }\n    if(pgs===49){\n        Bground();\n        hello(\"Hello in...\\n\\nHungarian\\n\\nis...\\nSzia\");\n    }\n    if(pgs===50){\n        Bground();\n        hello(\"Hello in...\\n\\nIcelandic\\n\\nis...\\nHalló\");\n    }\n    if(pgs===51){\n        Bground();\n        hello(\"Here are some\\n\\nThat you came\\nup with!\\n\\nKeep Clicking!\");\n    }\n    if(pgs===52){\n        Bground();\n        hello(\"Hello in...\\n\\nRomanian\\n\\nis...\\nBunozewa\");\n    }\n    if(pgs===53){\n        Bground();\n        hello(\"Hello in...\\n\\nAmerica\\n\\nis...\\nHello\");\n    }\n    if(pgs===54){\n        Bground();\n        hello(\"Hello in...\\n\\nSlovak\\n\\nis...\\nAhoj\");\n    }\n    if(pgs===55){\n        Bground();\n        hello(\"Hello in...\\n\\nKorean\\n\\nis...\\n안녕하세요\");\n    }\n    if(pgs===56){\n        Bground();\n        hello(\"Hello in \\nLojban is coi. \");\n    }\n    if(pgs===57){\n        Bground();\n        hello(\"Japanese:\\nKanichiwa \");\n    }\n    if(pgs===58){\n        Bground();\n        hello(\"Hello in \\ntelepathy \\nis <Hello>\");\n    }\n    if(pgs===59){\n        Bground();\n        hello(\"Hello in Pig\\n Latin is \\nellohay \");\n    }\n    if(pgs===60){\n        Bground();\n        hello('Hello in...\\n\\nJava Script\\nis...\\ntext(\"He\"+,\\n\"llo\",200,200);');\n    }\n    if(pgs>=61){\n        Bground();\n        textSize(25);\n        textAlign(CENTER,CENTER);\n        fill(0);\n        text(\"KEEP IT UP!!! MY GOAL IS 100 VOTES!!\",3,-25,400,400);\n    }\n};}\n//DRAW FUNCTION  /\\/\\/\\/\\/\\/\\",
+    "configVersion": 3,
+    "created": "2020-07-09T16:53:13.178373Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        4,
+        27
+      ],
+      [
+        30,
+        287
+      ]
+    ],
+    "id": "5434188118966272"
+  },
+  "slug": "hello-in-50-languagesrecently-updated",
+  "spinoffCount": 5,
+  "sumVotesIncremented": 132,
+  "title": "Hello in 50 languages(Recently Updated!)",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Hello in 50 languages(Recently Updated!)",
+  "upVoted": false,
+  "url": "/computer-programming/hello-in-50-languagesrecently-updated/5891553925267456",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

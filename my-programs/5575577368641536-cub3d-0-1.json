@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-03-10T14:08:35.366786Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5575577368641536",
+  "imagePath": "/computer-programming/cub3d-01/5575577368641536/4643885179060224.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOej1N7zCQw",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n<html>\n<head>\n    <title>CUB3D 0.1</title>\n    <style>\n        body { margin: 0; overflow: hidden; background: #000; font-family: sans-serif; }\n        #instructions {\n            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);\n            color: white; text-align: center; background: rgba(0,0,0,0.8); padding: 30px;\n            border: 2px solid #ff006e; cursor: pointer; border-radius: 10px;\n        }\n        #crosshair {\n            position: absolute; top: 50%; left: 50%; width: 6px; height: 6px;\n            background: rgba(255,255,255,0.7); transform: translate(-50%, -50%);\n            border-radius: 50%; pointer-events: none; display: none;\n        }\n    </style>\n</head>\n<body>\n\n    <div id=\"instructions\">\n        <h1 style=\"margin-top:0; color: #ffeb3b;\">Solid 3D Platformer</h1>\n        <p>CLICK TO PLAY</p>\n        <p style=\"color: #ccc; font-size: 14px;\">(W,A,S,D to Move | SPACE to Jump | MOUSE to Look)</p>\n    </div>\n    \n    <div id=\"crosshair\"></div>\n\n    <script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"></script>\n\n    <script>\n        var scene, camera, renderer, player;\n        var moveForward = false, moveBackward = false, moveLeft = false, moveRight = false, canJump = false;\n        var velocity = new THREE.Vector3();\n        var rotationY = 0;\n        var isLocked = false;\n        \n        var collidables = []; \n        var playerBox = new THREE.Box3(); \n\n        var instructions = document.getElementById('instructions');\n        var crosshair = document.getElementById('crosshair');\n\n        function init() {\n            scene = new THREE.Scene();\n            scene.background = new THREE.Color(0x1a1a2e);\n            scene.fog = new THREE.Fog(0x1a1a2e, 0, 80);\n\n            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);\n\n            renderer = new THREE.WebGLRenderer({ antialias: true });\n            renderer.setSize(window.innerWidth, window.innerHeight);\n            document.body.appendChild(renderer.domElement);\n\n            scene.add(new THREE.HemisphereLight(0xeeeeff, 0x777788, 0.75));\n            var dirLight = new THREE.DirectionalLight(0xffffff, 0.5);\n            dirLight.position.set(20, 40, 20);\n            scene.add(dirLight);\n\n            var playerGeo = new THREE.BoxGeometry(1, 2, 1);\n            var playerMat = new THREE.MeshPhongMaterial({ color: 0x00bbf9 });\n            player = new THREE.Mesh(playerGeo, playerMat);\n            player.position.set(0, 1, 0);\n            scene.add(player);\n\n            function createPlatform(x, y, z, w, h, d, color) {\n                var geo = new THREE.BoxGeometry(w, h, d);\n                var mat = new THREE.MeshPhongMaterial({ color: color });\n                var mesh = new THREE.Mesh(geo, mat);\n                mesh.position.set(x, y, z);\n                scene.add(mesh);\n                \n                mesh.updateMatrixWorld();\n                mesh.userData.box = new THREE.Box3().setFromObject(mesh);\n                collidables.push(mesh);\n            }\n\n            // Level\n            createPlatform(0, -0.5, 0, 100, 1, 100, 0x222222);\n            createPlatform(0, 0.5, -10, 8, 1, 4, 0x3a86ff);\n            createPlatform(0, 1.5, -14, 8, 1, 4, 0x3a86ff);\n            createPlatform(0, 2.5, -18, 8, 1, 4, 0x3a86ff);\n            createPlatform(0, 3.5, -28, 12, 1, 12, 0x8338ec);\n            createPlatform(12, 3.5, -28, 4, 1, 4, 0xff006e);\n            createPlatform(20, 4.5, -28, 4, 1, 4, 0xffbe0b);\n            createPlatform(28, 5.5, -28, 4, 1, 4, 0x00f5d4);\n            createPlatform(-10, 5, -28, 2, 10, 20, 0x4caf50);\n\n            window.addEventListener('resize', onWindowResize, false);\n        }\n\n        instructions.addEventListener('click', function() {\n            var el = document.body;\n            var req = el.requestPointerLock || el.mozRequestPointerLock || el.webkitRequestPointerLock;\n            req.call(el);\n        });\n\n        document.addEventListener('pointerlockchange', function() {\n            isLocked = (document.pointerLockElement === document.body);\n            instructions.style.display = isLocked ? 'none' : 'block';\n            crosshair.style.display = isLocked ? 'block' : 'none';\n        });\n\n        document.addEventListener('mousemove', function(e) {\n            if (isLocked) {\n                var movementX = e.movementX || e.mozMovementX || e.webkitMovementX || 0;\n                rotationY -= movementX * 0.002;\n            }\n        });\n\n        document.addEventListener('keydown', function(e) {\n            switch (e.keyCode) {\n                case 87: moveForward = true; break; // W\n                case 65: moveLeft = true; break;    // A\n                case 83: moveBackward = true; break;// S\n                case 68: moveRight = true; break;   // D\n                case 32: if (canJump) { velocity.y = 18; canJump = false; } break; // Space\n            }\n        }, false);\n\n        document.addEventListener('keyup', function(e) {\n            switch (e.keyCode) {\n                case 87: moveForward = false; break;\n                case 65: moveLeft = false; break;\n                case 83: moveBackward = false; break;\n                case 68: moveRight = false; break;\n            }\n        }, false);\n\n        var prevTime = performance.now();\n\n        function animate() {\n            requestAnimationFrame(animate);\n\n            if (isLocked) {\n                var time = performance.now();\n                var delta = (time - prevTime) / 1000;\n                if (delta > 0.1) delta = 0.1;\n\n                // 1. Calculate Intent & Physics (FIXED LOGIC)\n                velocity.x -= velocity.x * 10.0 * delta; \n                velocity.z -= velocity.z * 10.0 * delta;\n                velocity.y -= 9.8 * 4.5 * delta; \n\n                // Correctly map inputs to vector axes\n                var inputX = Number(moveRight) - Number(moveLeft);       // Right is positive X\n                var inputZ = Number(moveBackward) - Number(moveForward); // Backward is positive Z\n\n                // Normalize diagonal movement so we don't move faster when pressing W and D together\n                var inputLength = Math.sqrt(inputX * inputX + inputZ * inputZ);\n                if (inputLength > 0) {\n                    inputX /= inputLength;\n                    inputZ /= inputLength;\n                }\n\n                // Apply cleanly to our velocity\n                velocity.x += inputX * 150.0 * delta;\n                velocity.z += inputZ * 150.0 * delta;\n\n                // --- 2. Y-Axis (Vertical) Collisions ---\n                player.position.y += velocity.y * delta;\n                player.updateMatrixWorld();\n                playerBox.setFromObject(player);\n                playerBox.expandByVector(new THREE.Vector3(-0.1, 0, -0.1)); \n\n                var isGrounded = false;\n                for(var i = 0; i < collidables.length; i++) {\n                    var cBox = collidables[i].userData.box;\n                    if (playerBox.intersectsBox(cBox)) {\n                        if (velocity.y < 0) { \n                            player.position.y = cBox.max.y + 1; \n                            velocity.y = 0;\n                            isGrounded = true;\n                        } else if (velocity.y > 0) { \n                            player.position.y = cBox.min.y - 1;\n                            velocity.y = 0;\n                        }\n                        player.updateMatrixWorld();\n                        playerBox.setFromObject(player);\n                        playerBox.expandByVector(new THREE.Vector3(-0.1, 0, -0.1));\n                    }\n                }\n                canJump = isGrounded;\n\n                // --- 3. X & Z-Axis (Horizontal) Collisions ---\n                var localDx = velocity.x * delta;\n                var localDz = velocity.z * delta;\n                var worldMoveX = localDx * Math.cos(rotationY) + localDz * Math.sin(rotationY);\n                var worldMoveZ = -localDx * Math.sin(rotationY) + localDz * Math.cos(rotationY);\n\n                player.position.x += worldMoveX;\n                player.updateMatrixWorld();\n                playerBox.setFromObject(player);\n                playerBox.expandByVector(new THREE.Vector3(0, -0.1, 0)); \n                for(var i = 0; i < collidables.length; i++) {\n                    if (playerBox.intersectsBox(collidables[i].userData.box)) {\n                        player.position.x -= worldMoveX; \n                        velocity.x = 0;\n                        break;\n                    }\n                }\n\n                player.position.z += worldMoveZ;\n                player.updateMatrixWorld();\n                playerBox.setFromObject(player);\n                playerBox.expandByVector(new THREE.Vector3(0, -0.1, 0)); \n                for(var i = 0; i < collidables.length; i++) {\n                    if (playerBox.intersectsBox(collidables[i].userData.box)) {\n                        player.position.z -= worldMoveZ; \n                        velocity.z = 0;\n                        break;\n                    }\n                }\n\n                // Update Rotation & Camera\n                player.rotation.y = rotationY;\n                var relativeCameraOffset = new THREE.Vector3(0, 3, 8);\n                var cameraOffset = relativeCameraOffset.applyMatrix4(player.matrixWorld);\n                camera.position.lerp(cameraOffset, 0.2);\n                camera.lookAt(player.position);\n\n                prevTime = time;\n            }\n            renderer.render(scene, camera);\n        }\n\n        function onWindowResize() {\n            camera.aspect = window.innerWidth / window.innerHeight;\n            camera.updateProjectionMatrix();\n            renderer.setSize(window.innerWidth, window.innerHeight);\n        }\n\n        init();\n        animate();\n    </script>\n</body>\n</html>",
+    "configVersion": 0,
+    "created": "2026-03-12T18:16:24.184041Z",
+    "editorType": "webpage",
+    "folds": [],
+    "id": "4643885179060224"
+  },
+  "slug": "cub3d-01",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "CUB3D 0.1",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "CUB3D 0.1",
+  "upVoted": false,
+  "url": "/computer-programming/cub3d-01/5575577368641536",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

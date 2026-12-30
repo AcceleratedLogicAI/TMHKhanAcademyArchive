@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-03-12T14:32:54.748093Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5673683716259840",
+  "imagePath": "/computer-programming/animation-maker/5673683716259840/4951700640743424.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOfz9oWKCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Precision Freehand Animator (Dynamic Size)\nvar scenes = [];\nvar currentFrame = []; \nvar currentStroke = []; \nvar currentColor = [0, 0, 0]; \nvar currentWeight = 5; // Brush thickness\nvar toolMode = \"FREE\"; // \"FREE\" or \"LINE\"\nvar startX = 0, startY = 0; // For the straight line tool\nvar isDrawing = false;\n\nvar mode = \"EDIT\";\nvar currentScene = 0;\nvar timer = 0;\nvar holdTime = 10; \nvar onionSkin = true; \n\nvar palette = [\n    [0, 0, 0], [255, 0, 0], [255, 165, 0], [255, 255, 0], \n    [0, 200, 0], [0, 0, 255], [160, 32, 240], [255, 255, 255]\n];\n\n// Draw a complete frame (now supports dynamic thickness)\nvar drawScene = function(frame, alphaVal) {\n    for (var s = 0; s < frame.length; s++) {\n        var strk = frame[s];\n        \n        if (alphaVal !== undefined) {\n            stroke(strk[0], strk[1], strk[2], alphaVal); \n        } else {\n            stroke(strk[0], strk[1], strk[2]); \n        }\n        \n        strokeWeight(strk[3]); // Apply the saved brush size\n        \n        // Coordinates now start at index 4\n        for (var i = 4; i < strk.length; i += 4) {\n            line(strk[i], strk[i+1], strk[i+2], strk[i+3]);\n        }\n    }\n};\n\nvar checkButton = function(bx, by, bw, bh) {\n    return (mouseX >= bx && mouseX <= bx + bw && mouseY >= by && mouseY <= by + bh);\n};\n\nvar drawButton = function(label, bx, by, bw, bh) {\n    fill(220, 220, 220);\n    if (checkButton(bx, by, bw, bh)) { fill(170, 170, 170); }\n    stroke(0, 0, 0);\n    strokeWeight(1.5);\n    rect(bx, by, bw, bh);\n    \n    fill(0, 0, 0);\n    textSize(12);\n    textAlign(CENTER, CENTER);\n    text(label, bx + bw/2, by + bh/2);\n    textAlign(LEFT, BASELINE); \n};\n\nmouseClicked = function() {\n    if (mouseY <= 70) {\n        \n        // --- TOP ROW ---\n        if (checkButton(10, 10, 50, 25)) { \n            if (mode === \"EDIT\") { scenes.push(currentFrame.slice()); currentFrame = []; }\n        }\n        else if (checkButton(70, 10, 50, 25)) { \n            if (mode === \"EDIT\") { scenes.push(currentFrame.slice()); }\n        }\n        else if (checkButton(130, 10, 50, 25)) { \n            if (mode === \"EDIT\") { currentFrame = []; }\n        }\n        else if (checkButton(190, 10, 50, 25)) { \n            if (mode === \"EDIT\") {\n                if (currentFrame.length > 0) { scenes.push(currentFrame.slice()); currentFrame = []; }\n                if (scenes.length > 0) { mode = \"PLAY\"; currentScene = 0; timer = 0; }\n            } else {\n                mode = \"EDIT\";\n                if (scenes.length > 0) { currentFrame = scenes.pop(); }\n            }\n        }\n        else if (checkButton(250, 10, 60, 25)) { \n            println(\"/* === COPY EVERYTHING BELOW THIS LINE === */\");\n            println(\"var animationData = [\");\n            for (var i = 0; i < scenes.length; i++) {\n                println(\"  [\");\n                for (var s = 0; s < scenes[i].length; s++) {\n                    println(\"    [\" + scenes[i][s].join(\", \") + \"],\");\n                }\n                println(\"  ],\");\n            }\n            println(\"];\");\n            println(\"var currentScene = 0; var timer = 0; var holdTime = \" + holdTime + \";\");\n            println(\"var drawScene = function(frame) {\");\n            println(\"    for (var s = 0; s < frame.length; s++) {\");\n            println(\"        var strk = frame[s];\");\n            println(\"        stroke(strk[0], strk[1], strk[2]);\");\n            println(\"        strokeWeight(strk[3]);\");\n            println(\"        for (var i = 4; i < strk.length; i += 4) {\");\n            println(\"            line(strk[i], strk[i+1], strk[i+2], strk[i+3]);\");\n            println(\"        }\");\n            println(\"    }\");\n            println(\"};\");\n            println(\"draw = function() {\");\n            println(\"    background(255, 255, 255);\");\n            println(\"    if (animationData.length > 0) {\");\n            println(\"        drawScene(animationData[currentScene]);\");\n            println(\"        timer++;\");\n            println(\"        if (timer > holdTime) {\");\n            println(\"            currentScene++; timer = 0;\");\n            println(\"            if (currentScene >= animationData.length) { currentScene = 0; }\");\n            println(\"        }\");\n            println(\"    }\");\n            println(\"};\");\n            println(\"/* === COPY EVERYTHING ABOVE THIS LINE === */\");\n        }\n        else if (checkButton(320, 10, 75, 25)) { \n            if (mode === \"EDIT\") { onionSkin = !onionSkin; }\n        }\n        \n        // --- BOTTOM ROW ---\n        var cx = 10;\n        for (var c = 0; c < palette.length; c++) {\n            if (checkButton(cx, 40, 20, 20)) {\n                currentColor = [palette[c][0], palette[c][1], palette[c][2]];\n            }\n            cx += 30;\n        }\n        \n        // Size and Tool Buttons\n        if (checkButton(260, 40, 20, 20) && currentWeight > 1) { currentWeight--; }\n        if (checkButton(330, 40, 20, 20) && currentWeight < 50) { currentWeight++; }\n        if (checkButton(360, 40, 80, 20)) { \n            toolMode = (toolMode === \"FREE\") ? \"LINE\" : \"FREE\"; \n        }\n    }\n};\n\nmousePressed = function() {\n    if (mode === \"EDIT\" && mouseY > 70) {\n        // Start stroke with [R, G, B, Thickness]\n        currentStroke = [currentColor[0], currentColor[1], currentColor[2], currentWeight];\n        startX = mouseX;\n        startY = mouseY;\n        isDrawing = true;\n    }\n};\n\nmouseDragged = function() {\n    if (mode === \"EDIT\" && isDrawing) {\n        // If freehand, push segments as we drag\n        if (toolMode === \"FREE\") {\n            currentStroke.push(pmouseX, pmouseY, mouseX, mouseY);\n        }\n    }\n};\n\nmouseReleased = function() {\n    if (mode === \"EDIT\" && isDrawing) {\n        // If line tool, only push the start and end coordinates upon release\n        if (toolMode === \"LINE\") {\n            currentStroke.push(startX, startY, mouseX, mouseY);\n        }\n        // Save the stroke if it has coordinate data\n        if (currentStroke.length > 4) {\n            currentFrame.push(currentStroke);\n        }\n        currentStroke = [];\n        isDrawing = false;\n    }\n};\n\nkeyPressed = function() {\n    if (keyCode === UP && holdTime > 2) { holdTime -= 2; }\n    if (keyCode === DOWN) { holdTime += 2; }\n};\n\ndraw = function() {\n    background(255, 255, 255);\n    \n    if (mode === \"EDIT\") {\n        if (onionSkin && scenes.length > 0) {\n            drawScene(scenes[scenes.length - 1], 60); \n        }\n        \n        drawScene(currentFrame);\n        \n        // Draw the live preview of the tool being used\n        if (isDrawing) {\n            stroke(currentColor[0], currentColor[1], currentColor[2]);\n            strokeWeight(currentWeight);\n            \n            if (toolMode === \"FREE\" && currentStroke.length > 4) {\n                for (var i = 4; i < currentStroke.length; i += 4) {\n                    line(currentStroke[i], currentStroke[i+1], currentStroke[i+2], currentStroke[i+3]);\n                }\n            } else if (toolMode === \"LINE\") {\n                line(startX, startY, mouseX, mouseY);\n            }\n        }\n        \n        fill(100, 100, 100);\n        textSize(13);\n        text(\"Click & drag to draw. Size adjusts brush. Tool changes mode.\", 10, height - 20); \n    } \n    else if (mode === \"PLAY\" && scenes.length > 0) {\n        drawScene(scenes[currentScene]);\n        timer++;\n        if (timer > holdTime) {\n            currentScene++; timer = 0;\n            if (currentScene >= scenes.length) { currentScene = 0; }\n        }\n        fill(100, 100, 100);\n        textSize(13);\n        text(\"UP/DOWN arrows change speed. Delay: \" + holdTime, 10, height - 20);\n    }\n\n    // --- UI MENU BAR ---\n    fill(240, 240, 240);\n    noStroke();\n    rect(0, 0, width, 70); \n    stroke(0, 0, 0);\n    strokeWeight(2);\n    line(0, 70, width, 70);\n\n    // Top Row\n    drawButton(\"Save\", 10, 10, 50, 25);\n    drawButton(\"Dupe\", 70, 10, 50, 25);\n    drawButton(\"Clear\", 130, 10, 50, 25);\n    drawButton(mode === \"EDIT\" ? \"Play\" : \"Edit\", 190, 10, 50, 25);\n    drawButton(\"Export\", 250, 10, 60, 25);\n    if (mode === \"EDIT\") {\n        drawButton(onionSkin ? \"Onion: ON\" : \"Onion: OFF\", 320, 10, 75, 25);\n    }\n    \n    // Bottom Row (Colors)\n    var cx = 10;\n    for (var c = 0; c < palette.length; c++) {\n        fill(palette[c][0], palette[c][1], palette[c][2]);\n        if (currentColor[0] === palette[c][0] && currentColor[1] === palette[c][1] && currentColor[2] === palette[c][2]) {\n            strokeWeight(3); stroke(0, 0, 0);\n        } else {\n            strokeWeight(1); stroke(100, 100, 100);\n        }\n        rect(cx, 40, 20, 20);\n        cx += 30;\n    }\n    fill(0, 0, 0);\n    textSize(10);\n    text(\"Eraser\", cx - 30, 70);\n    \n    // Bottom Row (Size and Tools)\n    if (mode === \"EDIT\") {\n        drawButton(\"-\", 260, 40, 20, 20);\n        fill(0, 0, 0);\n        textSize(12);\n        textAlign(LEFT, BASELINE);\n        text(\"Size: \" + currentWeight, 285, 55);\n        drawButton(\"+\", 330, 40, 20, 20);\n        \n        drawButton(\"Tool: \" + toolMode, 360, 40, 80, 20);\n    }\n};",
+    "configVersion": 4,
+    "created": "2026-03-12T14:59:30.225351Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "4951700640743424"
+  },
+  "slug": "animation-maker",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Animation Maker",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Animation Maker",
+  "upVoted": false,
+  "url": "/computer-programming/animation-maker/5673683716259840",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

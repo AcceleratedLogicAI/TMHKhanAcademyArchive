@@ -1,0 +1,89 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-02-15T12:08:52.67581Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_258756185573910764264460",
+    "kaid": "kaid_258756185573910764264460",
+    "nickname": "Fork",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/JosiahWestendorf/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6688222817501184",
+  "imagePath": "/computer-programming/subscribe-page-to-fork/6688222817501184/6245061359616000.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgN3J89zwCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**@CREDITS\n * Green Ghost: For rainbow text\n * @WHAT_IS_THIS?\n * My Sub Page!\n**/\n\n//{\n    var scene = \"home\";\n    \n    var mouseInside = false;\n//}--Global Variables\n\n//{\n    function rText (txt, x, y, w, h, size, Fill, Font) {\n        textFont(createFont(Font));\n        textAlign(CENTER, CENTER);\n        fill(Fill);\n        \n        pushMatrix();\n        translate(-100, 0);\n        for(var i = 0; i < txt.length; i++) {\n            if(Fill === \"r\") {\n                colorMode(HSB);\n                fill((frameCount + i * 10) % 255, 150, 255);\n                colorMode(RGB);\n            }\n            textSize(size);\n            text(txt.toUpperCase().charAt(i), x+5, y+5, 400, 400);\n            fill(0, 20);\n            text(txt.toUpperCase().charAt(i), x+9, y+9, 400, 400);\n            translate(size/1.6, 0);\n            \n        }\n        popMatrix();\n        \n    }\n    \n    var isMouseInside = function(x, y, w, h) {\n        if (mouseX >= x && mouseX <= (x+w) && mouseY >= y && mouseY <= (y+h)) {\n            return true;\n        }\n    };\n    \n    function Smooth(p, d, t) {\n        return (d-p) / t;\n    }\n//}--Global Functions\n\n//{\n    var Button = function(x, y, w, h, sx, sy, s, text, nScene) {\n        this.x = x;\n        this.y = y;\n        this.w = w;\n        this.h = h;\n        this.sx = sx;\n        this.sy = sy;\n        this.s = s;\n        this.text = text;\n        this.nScene = nScene;\n        this.x2 = x;\n        this.y2 = y;\n        \n        this.stroke = null;\n    };\n    \n    Button.prototype.draw = function() {\n        this.inside = isMouseInside(this.x, this.y, this.w, this.h);\n        mouseInside = this.inside?true: mouseInside;\n        \n        this.x += Smooth(this.x, this.inside?this.x2+5:this.x2, 10);\n        this.y += Smooth(this.y, this.inside?this.y2+5:this.y2, 10);\n        this.stroke = this.inside?color(0):color(255, 0, 0);\n        \n        stroke(this.stroke);\n        fill(255, 100);\n        beginShape();\n        vertex(this.x+this.w, this.y);\n        vertex(this.x2+this.w+5, this.y2+5);\n        vertex(this.x2+this.w+5, this.y2+this.h+5);\n        vertex(this.x2+5, this.y2+this.h+5);\n        vertex(this.x, this.y+this.h);\n        endShape();\n        \n        beginShape(LINES);\n        vertex(this.x2+this.w+5, this.y2+this.h+5);\n        vertex(this.x+this.w, this.y+this.h);\n        endShape();\n        \n        fill(255);\n        rect(this.x, this.y, this.w, this.h);\n        fill(0);\n        textSize(this.s);\n        text(this.text, this.x+this.sx, this.y+this.sy);\n    };\n    \n    var sb = new Button(150, 250, 100, 50, 7, 32, 20, \"Subscribe\", \"sub\");\n    \n    var ab = new Button(270, 300, 100, 50, 25, 31, 20, \"About\", \"about\");\n    \n    var pb = new Button(30, 300, 100, 50, 7, 32, 20, \"Programs\", \"programs\");\n    \n    var hb = new Button(150, 336, 100, 50, 24, 32, 20, \"Home\", \"home\");\n    \n    //var sbb = new Button(150, 339, 100, 50, 11, 32, 20, \"Subbers\", \"subbers\");\n    \n    var pro = {\n        p1: new Button(50, 12, 300, 41, 63, 30, 25, \"Geometry Dash\", \"print1\"),\n        p2: new Button(50, 175, 300, 41, 80, 30, 25, \"The Journey\", \"not\"),\n        p3: new Button(50, 229, 300, 41, 125, 30, 25, \"Ping\", \"not\"),\n        p4: new Button(50, 121, 300, 41, 45, 30, 25, \"Winston's Escape 2\", \"n\"),\n        p5: new Button(50, 66, 300, 41, 81, 30, 25, \"Painting Pro\", null),\n        p6: new Button(50, 283, 300, 41, 73, 30, 25, \"Global Tutorials\", null),\n    };\n    \n    var BS = [\n        sb, \n        ab, \n        pb, \n        hb,\n        //sbb,\n    ];\n    var BP = [\n        pro.p1,\n        pro.p2,\n        pro.p3,\n        pro.p4,\n        pro.p5,\n        pro.p6,\n    ];\n//}--Button Functions\n\n//{\n    var Confetti = function() {\n        this.x = random(170, 230);\n        this.y = 0;\n        this.ySpeed = 3;\n        this.xSpeed = random(-3, 3);\n        this.rSpeed = random(-4, 4);\n        \n        this.r = random(0, 90);\n        this.c = random(0, 255);\n        this.c2 = random(0, 255);\n        this.c3 = random(0, 255);\n    \n    };\n    \n    Confetti.prototype.draw = function() {\n        noStroke();\n        fill(this.c, this.c2, this.c3);\n        pushMatrix();\n        translate(this.x, this.y);\n        rotate(this.r);\n        translate(-this.x, -this.y);\n        rect(this.x, this.y, 15, 15);\n        popMatrix();\n        this.y += this.ySpeed;\n        this.x += this.xSpeed;\n        this.r += this.rSpeed;\n    };\n    \n    var confetti = [];\n    \n    function bg () {\n        background(163+100*cos(frameCount), 106, 0);\n    \n        noStroke();\n        if(frameCount%5===0) {\n            confetti.push(new Confetti());\n        }\n        \n        for(var i = 0; i < confetti.length-1; i++) {\n            confetti[i].draw();\n            if(confetti[i].y > 415) {\n                confetti.splice(i, 1);\n            }\n        }\n        fill(255, 10);\n        \n        for(var i = 100; i < 481; i+=13) {\n            ellipse(200, 200, i, i); \n        }\n    }\n//}--Fancy Background\n\n//{\n    var nTransition = {\n    f: 0,\n    s: 400,\n    r: 0,\n    x: -200,\n    speed: 10,\n    tAllow: false,\n    sAllow: false,\n    nScene: null,\n    transfer: function() {\n        if(this.tAllow) {\n            if(this.sAllow) {\n                cursor(\"progress\");\n            } else if (!this.sAllow) {\n                cursor(\"wait\");\n            } \n            noStroke();\n    \n            fill(255, 183, 0, 20);\n            \n            for(var i = 100; i < this.f; i+=13) {\n                ellipse(200, 200, i, i); \n            }\n            if(this.f>1120.9) {\n                \n                scene = this.nScene;\n                for(var i in BS) {\n                    BS[i].inside = false;\n                }\n                this.sAllow = true;\n            }\n            this.f += Smooth(this.f, this.sAllow?0:1155, this.speed);\n            if(this.f<1) {\n                this.f = 0;\n                //this.x = -200;\n                this.sAllow = false;\n                this.tAllow = false;\n            }\n        }\n    }\n};\n//}--Transition\n\n//{\n    function home () {\n        bg();\n        sb.draw();\n        ab.draw();\n        pb.draw();\n        //sbb.draw();\n        \n        rText(\"Subscribe to\", -52, -170, 400, 400, 45, \"r\", \"cursive\");\n        \n        rText(\"Fork\", 28, -70, 400, 400, 72, 'r', 'cursive');\n        \n        textAlign(LEFT, BASELINE);\n    }\n    \n    function subbers () {\n        bg();\n        pushMatrix();\n        translate(0, -40);\n        rText(\"chloe148\", 17, -150, 400, 400, 36, \"r\", \"cursive\");\n        rText(\"challenge\", 4, -109, 400, 400, 36, \"r\", \"cursive\");\n        rText(\"da master coder\", -64, -68, 400, 400, 36, \"r\", \"cursive\");\n        rText(\"the multiverse hero\", -81, -29, 400, 400, 31, \"r\", \"cursive\");\n        rText(\"leaf\", 62, 4, 400, 400, 36, \"r\", \"cursive\");\n        rText(\"emaan\", 49, 43, 400, 400, 36, \"r\", \"cursive\");\n        rText(\"Diamond darkheart\", -84, 78, 400, 400, 36, \"r\", \"cursive\");\n        rText(\"Starky Seed/Tristan\", -84, 118, 400, 400, 32, \"r\", \"cursive\");\n        popMatrix();\n        textAlign(LEFT, BASELINE);\n        hb.draw();\n    }\n    \n    function sub () {\n        bg();\n        pushMatrix();\n        translate(18, -7);\n        scale(0.9);\n        rText(\"Post a dot in the\", -84, -166, 400, 400, 36, 'r', 'cursive');\n        rText(\"Subscribe thread\", -74, -126, 400, 400, 36, 'r', 'cursive');\n        rText(\"in the T&T and I\", -74, -89, 400, 400, 36, 'r', 'cursive');\n        rText(\"will alert you \", -48, -53, 400, 400, 36, 'r', 'cursive');\n        rText(\"when i release a\", -73, -17, 400, 400, 36, 'r', 'cursive');\n        rText(\"new game or other\", -84, 22, 400, 400, 36, 'r', 'cursive');\n        rText(\"program.\", 31, 58, 400, 400, 36, 'r', 'cursive');\n        rText(\"(You have to tell me that\", -73, 91, 400, 400, 22, 'r', 'cursive');\n        rText(\"you subbed in a different\", -73, 120, 400, 400, 22, 'r', 'cursive');\n        rText(\"Tips & Thanks thread)\", -38, 145, 400, 400, 22, 'r', 'cursive');\n        textAlign(LEFT, BASELINE);\n        popMatrix();\n        hb.draw();\n    }\n    \n    function programs () {\n        bg();\n        pro.p1.draw();\n        pro.p2.draw();\n        pro.p3.draw();\n        pro.p4.draw();\n        pro.p5.draw();\n        pro.p6.draw();\n        \n        hb.draw();\n    }\n    \n    function about () {\n        bg();\n        pushMatrix();\n        translate(18, -7);\n        scale(0.9);\n        rText(\"I am a coder who\", -74, -166, 400, 400, 36, 'r', 'cursive');\n        rText(\"  likes coding.\", -74, -126, 400, 400, 36, 'r', 'cursive');\n        rText(\"I am better at pjs\", -95, -53, 400, 400, 36, 'r', 'cursive');\n        rText(\"than HTML.\", 2, -15, 400, 400, 36, 'r', 'cursive');\n        //rText(\"\", -73, -17, 400, 400, 36, 'r', 'cursive');\n        //rText(\"new game or other\", -84, 22, 400, 400, 36, 'r', 'cursive');\n        //rText(\"program.\", 31, 58, 400, 400, 36, 'r', 'cursive');\n        rText(\"My favorite School subject\", -73, 91, 400, 400, 22, 'r', 'cursive');\n        rText(\"        is algebra.\", -73, 120, 400, 400, 22, 'r', 'cursive');\n        //rText(\"Tips & Thanks thread)\", -38, 145, 400, 400, 22, 'r', 'cursive');\n        textAlign(LEFT, BASELINE);\n        popMatrix();\n        hb.draw();\n    }\n//}--Scenes\n\n//{\n    draw = function() {\n        switch(scene) {\n            case \"home\":\n                home();\n            break;    \n            case \"sub\":\n                sub();\n            break;\n            case 'programs':\n                programs();\n            break;    \n            case 'about':\n                about();\n            break;    \n            case \"subbers\":\n                subbers();\n    }\n        \n        cursor(mouseInside?HAND:ARROW);\n        mouseInside = false;\n        nTransition.transfer();\n    };\n    \n    function mouseClicked () {\n        for(var i in BS) {\n            for(var j in BP) {\n                if(BS[i].inside) {\n                    nTransition.nScene = BS[i].nScene;\n                    nTransition.tAllow = true;\n                } \n                if(BP[j].inside) {\n                    if(BP[j] === pro.p1) {\n                        println(\"-----------------------------------https://www.khanacademy.org/computer-programming/geometry-dash-v01/4876997834620928\");\n                    } else if (BP[j] === pro.p2) {\n                        println(\"-----------------------------------https://www.khanacademy.org/computer-programming/the-journey-game/6671961194184704\");\n                    } else if (BP[j] === pro.p3) {\n                        println(\"-----------------------------------https://www.khanacademy.org/computer-programming/ping-game/5968237202194432\");\n                    } else if (BP[j] === pro.p4) {\n                        println(\"-----------------------------------https://www.khanacademy.org/computer-programming/winstons-escape-2-game/6626154129080320\");\n                    } else if (BP[j] === pro.p5) {\n                        println(\"-----------------------------------https://www.khanacademy.org/computer-programming/painting-pro-v27/5411574644686848\");\n                    } else if (BP[j] === pro.p6) {\n                        println(\"-----------------------------------https://www.khanacademy.org/computer-programming/global-tutorials/4808696602247168\");\n                    }\n                }\n            }    \n        }\n    }\n//}--Scene Management\n\n",
+    "configVersion": 4,
+    "created": "2022-05-06T12:50:26.042823Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        6,
+        10
+      ],
+      [
+        12,
+        46
+      ],
+      [
+        48,
+        129
+      ],
+      [
+        131,
+        182
+      ],
+      [
+        184,
+        226
+      ],
+      [
+        228,
+        311
+      ],
+      [
+        313,
+        362
+      ]
+    ],
+    "id": "6245061359616000"
+  },
+  "slug": "subscribe-page-to-fork",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 40,
+  "title": "Subscribe Page to Fork",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Subscribe Page to Fork",
+  "upVoted": false,
+  "url": "/computer-programming/subscribe-page-to-fork/6688222817501184",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

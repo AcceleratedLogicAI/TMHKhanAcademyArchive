@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-05-06T01:48:41.739406Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4596543042994176",
+  "imagePath": "/computer-programming/spider-man-game-wip/4596543042994176/5060608521519104.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJeagZGVCAw",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Spider-Man Game WIP</title>\n    <style>\n        body { margin: 0; overflow: hidden; background: #1a1a2e; font-family: sans-serif; cursor: crosshair; }\n        #instructions {\n            position: absolute; top: 20px; left: 20px; color: white;\n            text-shadow: 2px 2px 0 #000; pointer-events: none; z-index: 10;\n        }\n        .key { background: #ff3333; padding: 2px 6px; border-radius: 4px; color: #fff; font-weight: bold; }\n    </style>\n</head>\n<body>\n\n    <div id=\"instructions\">\n        <h1>Elder War 3: Elastic Web</h1>\n        <p>Move: <span class=\"key\">W A S D</span> | Web: <span class=\"key\">Hold Left Click</span></p>\n        <p>The web is loose until it reaches its limit, then it snaps back!</p>\n    </div>\n\n    <script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"></script>\n\n    <script>\n        // --- GLOBALS ---\n        var scene, camera, renderer, player, elderCube, webLine;\n        var keys = { w: false, a: false, s: false, d: false };\n        \n        var isGrappling = false;\n        var grapplePoint = new THREE.Vector3();\n        var restLength = 0;\n        \n        // Physics variables\n        var velocity = new THREE.Vector3(0, 0, 0);\n        var gravity = -0.015;\n        var friction = 0.98; // Air resistance\n        var springStiffness = 0.05; // How hard the web pulls back\n        var playerRadius = 0.5;\n\n        var raycaster = new THREE.Raycaster();\n        var mouse = new THREE.Vector2();\n\n        function init() {\n            scene = new THREE.Scene();\n            scene.background = new THREE.Color(0x050510);\n\n            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);\n            \n            renderer = new THREE.WebGLRenderer({ antialias: true });\n            renderer.setSize(window.innerWidth, window.innerHeight);\n            document.body.appendChild(renderer.domElement);\n\n            scene.add(new THREE.AmbientLight(0x404060));\n            var light = new THREE.DirectionalLight(0xffffff, 1);\n            light.position.set(10, 20, 10);\n            scene.add(light);\n\n            // Platform\n            var floor = new THREE.Mesh(\n                new THREE.BoxGeometry(200, 1, 200), \n                new THREE.MeshPhongMaterial({ color: 0x111122 })\n            );\n            floor.position.y = -0.5;\n            scene.add(floor);\n\n            // Anchor Cube\n            elderCube = new THREE.Mesh(\n                new THREE.BoxGeometry(6, 6, 6), \n                new THREE.MeshPhongMaterial({ color: 0xa166ff, emissive: 0x220044 })\n            );\n            elderCube.position.set(0, 20, 0); \n            scene.add(elderCube);\n\n            // Player\n            player = new THREE.Mesh(\n                new THREE.SphereGeometry(playerRadius, 16, 16), \n                new THREE.MeshPhongMaterial({ color: 0xff3333 })\n            );\n            player.position.set(10, 2, 0);\n            scene.add(player);\n\n            // Web Line\n            var lineGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);\n            webLine = new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: 0xffffff }));\n            webLine.visible = false;\n            scene.add(webLine);\n\n            camera.position.set(0, 10, 30);\n\n            // Listeners\n            window.addEventListener('keydown', function(e) { handleKeys(e, true); });\n            window.addEventListener('keyup', function(e) { handleKeys(e, false); });\n            window.addEventListener('mousedown', onMouseDown);\n            window.addEventListener('mouseup', onMouseUp);\n            window.addEventListener('resize', onWindowResize);\n\n            animate();\n        }\n\n        function onMouseDown(event) {\n            mouse.x = (event.clientX / window.innerWidth) * 2 - 1;\n            mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;\n            raycaster.setFromCamera(mouse, camera);\n            var intersects = raycaster.intersectObject(elderCube);\n\n            if (intersects.length > 0) {\n                isGrappling = true;\n                grapplePoint.copy(intersects[0].point);\n                // The length at which the \"slack\" ends\n                restLength = player.position.distanceTo(grapplePoint) * 0.8;\n                webLine.visible = true;\n            }\n        }\n\n        function onMouseUp() {\n            isGrappling = false;\n            webLine.visible = false;\n        }\n\n        function handleKeys(e, isDown) {\n            var key = e.key.toLowerCase();\n            if (key === 'w') keys.w = isDown;\n            if (key === 'a') keys.a = isDown;\n            if (key === 's') keys.s = isDown;\n            if (key === 'd') keys.d = isDown;\n        }\n\n        function updatePhysics() {\n            // 1. Manual WASD Thrust (helps guide the swing)\n            if (keys.w) velocity.z -= 0.005;\n            if (keys.s) velocity.z += 0.005;\n            if (keys.a) velocity.x -= 0.005;\n            if (keys.d) velocity.x += 0.005;\n\n            // 2. Gravity\n            velocity.y += gravity;\n\n            // 3. Elastic Web Logic\n            if (isGrappling) {\n                var currentDist = player.position.distanceTo(grapplePoint);\n                \n                // Hooke's Law: Force = stiffness * displacement\n                if (currentDist > restLength) {\n                    var displacement = currentDist - restLength;\n                    var pullDir = new THREE.Vector3().subVectors(grapplePoint, player.position).normalize();\n                    var springForce = pullDir.multiplyScalar(displacement * springStiffness);\n                    velocity.add(springForce);\n                }\n\n                // Update Visuals (Line connects player and anchor)\n                webLine.geometry.setFromPoints([player.position, grapplePoint]);\n            }\n\n            // 4. Apply Velocity & Friction\n            velocity.multiplyScalar(friction);\n            player.position.add(velocity);\n\n            // 5. Floor Collision\n            if (player.position.y < playerRadius) {\n                player.position.y = playerRadius;\n                velocity.y *= -0.2; // Small bounce\n            }\n\n            // 6. Camera Follow\n            var camTarget = new THREE.Vector3(player.position.x, player.position.y + 8, player.position.z + 25);\n            camera.position.lerp(camTarget, 0.05);\n            camera.lookAt(player.position);\n        }\n\n        function animate() {\n            requestAnimationFrame(animate);\n            updatePhysics();\n            renderer.render(scene, camera);\n        }\n\n        function onWindowResize() {\n            camera.aspect = window.innerWidth / window.innerHeight;\n            camera.updateProjectionMatrix();\n            renderer.setSize(window.innerWidth, window.innerHeight);\n        }\n\n        init();\n    </script>\n</body>\n</html>",
+    "configVersion": 4,
+    "created": "2026-05-06T01:48:41.3797Z",
+    "editorType": "webpage",
+    "folds": [],
+    "id": "5060608521519104"
+  },
+  "slug": "spider-man-game-wip",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "Spider-Man Game WIP",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spider-Man Game WIP",
+  "upVoted": false,
+  "url": "/computer-programming/spider-man-game-wip/4596543042994176",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

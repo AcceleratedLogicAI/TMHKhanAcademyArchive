@@ -1,0 +1,81 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-04-28T01:42:35.878421Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1184710932010152733005988",
+    "kaid": "kaid_1184710932010152733005988",
+    "nickname": "Chromedog",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/Chromedog11/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 500,
+  "hideFromHotlist": false,
+  "id": "4694326872326144",
+  "imagePath": "/computer-programming/ghost-teletubby/4694326872326144/5814869377892352.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgL2t8q6rCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "function aline(x,y,x2,y2) {\n    if(frameCount%5===round(random(5))) {\n    line(x+random(-5,5),y+random(-5,5),x2+random(-5,5),y2+random(-5,5));      }else{\n    line(x,y,x2,y2);     \n    }\n}\nimageMode(3);\nvar imgp = function(x,y) {\n    this.x = x;\n    this.y = y;\n    this.img = get(x,y,50,50);\n};\nimgp.prototype.display = function() {\n    image(this.img,this.x,this.y);\n    this.y+=2;\n    this.x+=cos(this.y);\n    //fill(255,50);\n    //rect(this.x,this.y,50,50);\n};\n//{\nbackground(0,0);\npushMatrix();\nstrokeWeight(2);\nstroke(255,15);\naline(0, 224, 15, 232);\naline(21, 234, 48, 241);\naline(36, 231, 77, 242);\naline(21, 244, 79, 246);\naline(68, 251, 120, 249);\naline(87, 240, 145, 246);\naline(132, 247, 182, 247);\naline(173, 244, 210, 244);\naline(210, 244, 215, 222);\naline(215, 222, 207, 203);\naline(197, 188, 178, 167);\naline(178, 167, 197, 104);\naline(197, 104, 214, 104);\naline(214, 104, 223, 118);\naline(223, 118, 201, 171);\naline(201, 171, 204, 128);\naline(204, 128, 219, 118);\naline(211, 130, 206, 142);\naline(206, 133, 210, 142);\naline(228, 125, 244, 102);\naline(244, 102, 277, 95);\naline(277, 95, 302, 94);\naline(302, 94, 330, 103);\naline(330, 103, 340, 95);\naline(340, 95, 330, 71);\naline(330, 71, 319, 48);\naline(319, 48, 316, 29);\naline(313, 38, 327, 18);\naline(327, 18, 319, 20);\naline(345, 26, 345, 26);\naline(339, 22, 371, 30);\naline(359, 20, 393, 44);\naline(386, 30, 424, 67);\naline(390, 54, 422, 57);\naline(425, 63, 437, 77);\naline(435, 68, 431, 91);\naline(438, 91, 411, 91);\naline(421, 88, 402, 104);\naline(410, 104, 375, 96);\naline(385, 96, 365, 107);\naline(374, 107, 353, 107);\naline(349, 55, 352, 69);\naline(352, 69, 362, 76);\naline(362, 76, 354, 86);\naline(354, 86, 397, 77);\naline(397, 77, 347, 50);\naline(349, 115, 374, 144);\naline(374, 148, 380, 187);\naline(380, 187, 373, 213);\naline(417, 220, 373, 210);\naline(418, 221, 409, 240);\naline(409, 240, 396, 254);\naline(396, 254, 396, 254);\naline(375, 265, 394, 256);\naline(372, 268, 348, 267);\naline(348, 267, 334, 255);\naline(346, 249, 392, 223);\naline(392, 223, 368, 247);\naline(368, 247, 356, 247);\naline(352, 251, 336, 260);\naline(331, 261, 315, 265);\naline(315, 265, 361, 309);\naline(361, 309, 412, 346);\naline(358, 321, 407, 331);\naline(367, 326, 337, 273);\naline(404, 344, 442, 382);\naline(147, 341, 91, 317);\naline(100, 317, 87, 326);\naline(95, 326, 71, 299);\naline(71, 299, 82, 301);\naline(42, 304, 60, 308);\naline(38, 291, 77, 309);\naline(71, 317, 68, 293);\naline(61, 300, 26, 284);\naline(31, 296, 7, 269);\naline(144, 348, 135, 352);\naline(125, 355, 122, 376);\naline(145, 348, 193, 342);\naline(182, 342, 219, 347);\naline(214, 341, 209, 375);\naline(216, 364, 201, 380);\naline(216, 155, 234, 127);\naline(234, 127, 254, 112);\naline(254, 112, 293, 102);\naline(298, 103, 329, 116);\naline(329, 116, 343, 140);\naline(343, 140, 350, 170);\naline(350, 170, 337, 210);\naline(337, 210, 307, 223);\naline(284, 224, 298, 224);\naline(278, 224, 235, 212);\naline(235, 212, 211, 181);\naline(211, 181, 210, 159);\naline(267, 169, 277, 171);\naline(260, 182, 244, 185);\naline(244, 185, 232, 182);\naline(232, 182, 247, 207);\naline(279, 213, 279, 213);\naline(270, 198, 270, 198);\naline(263, 186, 268, 195);\naline(120, 379, 204, 379);\naline(209, 380, 450, 379);\naline(3, 229, 3, 270);\naline(250, 208, 280, 213);\naline(280, 213, 279, 206);\naline(279, 206, 273, 200);\naline(334, 215, 317, 225);\naline(317, 225, 294, 218);\nstroke(255, 0, 0,15);\nstrokeWeight(1);\naline(313, 185, 315, 173);\naline(315, 173, 329, 174);\naline(329, 174, 326, 186);\naline(326, 186, 317, 185);\naline(317, 180, 321, 180);\naline(323, 185, 318, 176);\naline(247, 148, 256, 155);\naline(256, 155, 265, 144);\naline(265, 144, 253, 139);\naline(253, 139, 247, 149);\naline(256, 154, 256, 143);\naline(249, 150, 263, 146);\naline(250, 161, 258, 154);\naline(258, 154, 264, 154);\naline(264, 154, 264, 132);\naline(264, 132, 264, 132);\naline(253, 136, 246, 136);\naline(256, 136, 244, 139);\naline(240, 150, 240, 150);\naline(239, 153, 246, 152);\naline(307, 178, 306, 192);\naline(321, 192, 321, 192);\naline(331, 184, 331, 178);\naline(318, 166, 303, 166);\naline(253, 136, 259, 136);\npopMatrix();\n//}\nvar p = [];\nfor(var x = 0; x < 400; x+=20) {\n    for(var y = 0; y < 400; y+=20) {\n        if((color(get(x,y)))!==color(0)) {\n        p.push(new imgp(x,y));\n        }\n    }\n}\nfunction draw() {\n    fill(0,20);\n    //noLoop();\n    noStroke();\n    rect(0,0,500,500);\n    for(var i in p) {\n    \n    p[i].display();    \n    if(p[i].y>520) {\n    p[i].y = -20;\n    }\n}\n//{\n\npushMatrix();\ntranslate(0,115);\nstrokeWeight(2);\nstroke(255,frameCount);\naline(0, 224, 15, 232);\naline(21, 234, 48, 241);\naline(36, 231, 77, 242);\naline(21, 244, 79, 246);\naline(68, 251, 120, 249);\naline(87, 240, 145, 246);\naline(132, 247, 182, 247);\naline(173, 244, 210, 244);\naline(210, 244, 215, 222);\naline(215, 222, 207, 203);\naline(197, 188, 178, 167);\naline(178, 167, 197, 104);\naline(197, 104, 214, 104);\naline(214, 104, 223, 118);\naline(223, 118, 201, 171);\naline(201, 171, 204, 128);\naline(204, 128, 219, 118);\naline(211, 130, 206, 142);\naline(206, 133, 210, 142);\naline(228, 125, 244, 102);\naline(244, 102, 277, 95);\naline(277, 95, 302, 94);\naline(302, 94, 330, 103);\naline(330, 103, 340, 95);\naline(340, 95, 330, 71);\naline(330, 71, 319, 48);\naline(319, 48, 316, 29);\naline(313, 38, 327, 18);\naline(327, 18, 319, 20);\naline(345, 26, 345, 26);\naline(339, 22, 371, 30);\naline(359, 20, 393, 44);\naline(386, 30, 424, 67);\naline(390, 54, 422, 57);\naline(425, 63, 437, 77);\naline(435, 68, 431, 91);\naline(438, 91, 411, 91);\naline(421, 88, 402, 104);\naline(410, 104, 375, 96);\naline(385, 96, 365, 107);\naline(374, 107, 353, 107);\naline(349, 55, 352, 69);\naline(352, 69, 362, 76);\naline(362, 76, 354, 86);\naline(354, 86, 397, 77);\naline(397, 77, 347, 50);\naline(349, 115, 374, 144);\naline(374, 148, 380, 187);\naline(380, 187, 373, 213);\naline(417, 220, 373, 210);\naline(418, 221, 409, 240);\naline(409, 240, 396, 254);\naline(396, 254, 396, 254);\naline(375, 265, 394, 256);\naline(372, 268, 348, 267);\naline(348, 267, 334, 255);\naline(346, 249, 392, 223);\naline(392, 223, 368, 247);\naline(368, 247, 356, 247);\naline(352, 251, 336, 260);\naline(331, 261, 315, 265);\naline(315, 265, 361, 309);\naline(361, 309, 412, 346);\naline(358, 321, 407, 331);\naline(367, 326, 337, 273);\naline(404, 344, 442, 382);\naline(147, 341, 91, 317);\naline(100, 317, 87, 326);\naline(95, 326, 71, 299);\naline(71, 299, 82, 301);\naline(42, 304, 60, 308);\naline(38, 291, 77, 309);\naline(71, 317, 68, 293);\naline(61, 300, 26, 284);\naline(31, 296, 7, 269);\naline(144, 348, 135, 352);\naline(125, 355, 122, 376);\naline(145, 348, 193, 342);\naline(182, 342, 219, 347);\naline(214, 341, 209, 375);\naline(216, 364, 201, 380);\naline(216, 155, 234, 127);\naline(234, 127, 254, 112);\naline(254, 112, 293, 102);\naline(298, 103, 329, 116);\naline(329, 116, 343, 140);\naline(343, 140, 350, 170);\naline(350, 170, 337, 210);\naline(337, 210, 307, 223);\naline(284, 224, 298, 224);\naline(278, 224, 235, 212);\naline(235, 212, 211, 181);\naline(211, 181, 210, 159);\naline(267, 169, 277, 171);\naline(260, 182, 244, 185);\naline(244, 185, 232, 182);\naline(232, 182, 247, 207);\naline(279, 213, 279, 213);\naline(270, 198, 270, 198);\naline(263, 186, 268, 195);\naline(120, 379, 204, 379);\naline(209, 380, 450, 379);\naline(3, 229, 3, 270);\naline(250, 208, 280, 213);\naline(280, 213, 279, 206);\naline(279, 206, 273, 200);\naline(334, 215, 317, 225);\naline(317, 225, 294, 218);\nif(frameCount>255) {\nstroke(255, 0, 0);\nstrokeWeight(1);\n}else{\nstroke(255,frameCount);\nstrokeWeight(2);\n}\naline(313, 185, 315, 173);\naline(315, 173, 329, 174);\naline(329, 174, 326, 186);\naline(326, 186, 317, 185);\naline(317, 180, 321, 180);\naline(323, 185, 318, 176);\naline(247, 148, 256, 155);\naline(256, 155, 265, 144);\naline(265, 144, 253, 139);\naline(253, 139, 247, 149);\naline(256, 154, 256, 143);\naline(249, 150, 263, 146);\naline(250, 161, 258, 154);\naline(258, 154, 264, 154);\naline(264, 154, 264, 132);\naline(264, 132, 264, 132);\naline(253, 136, 246, 136);\naline(256, 136, 244, 139);\naline(240, 150, 240, 150);\naline(239, 153, 246, 152);\naline(307, 178, 306, 192);\naline(321, 192, 321, 192);\naline(331, 184, 331, 178);\naline(318, 166, 303, 166);\naline(253, 136, 259, 136);\npopMatrix();\n//}\n\n}\n\n\n\n//my friend is scared of teletubbies... then again who isn't?",
+    "configVersion": 4,
+    "created": "2021-04-29T01:01:35.367936Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        0,
+        5
+      ],
+      [
+        7,
+        11
+      ],
+      [
+        12,
+        18
+      ],
+      [
+        19,
+        160
+      ],
+      [
+        162,
+        168
+      ]
+    ],
+    "id": "5814869377892352"
+  },
+  "slug": "ghost-teletubby",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 81,
+  "title": "Ghost Teletubby",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Ghost Teletubby",
+  "upVoted": false,
+  "url": "/computer-programming/ghost-teletubby/4694326872326144",
+  "userAuthoredContentType": "PJS",
+  "width": 500
+}

@@ -1,0 +1,70 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-15T13:43:30.540993Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_574576985099042639713735",
+    "kaid": "kaid_574576985099042639713735",
+    "nickname": "GᴀʟᴀxʏRᴀɴɢᴇʀ",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/CedricMCA/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5771996149760000",
+  "imagePath": "/computer-programming/my-time-on-ka/5771996149760000/5341837689012224.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJuhmbOgCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": true,
+    "translatedTitle": "Celebrate your khan birthday with me!",
+    "url": "/computer-programming/celebrate-your-khan-birthday-with-me/6328249756336128"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n    My story:\n    I started when I was six. =)    (I learned how to code shapes) \n    \n    about five years later I came back and learned all of Intro to JS\n**/\n\n\nbackground(71, 54, 25);\n\n\n\nvar monkie_kid = function(x,y,s){\npushMatrix();\ntranslate(x,y);\nscale(s);\n\n//hair\n{\nfill(0, 0, 0);\nbeginShape();\nvertex(99,106);\nvertex(86,142);\nvertex(81,140);\nvertex(78,156);\nvertex(77,172);\nvertex(79,181);\nvertex(85,219);\nvertex(180,175);\nvertex(185,154);\nvertex(201,132);\nvertex(167,137);\nvertex(167,119);\nvertex(175,89);\nvertex(140,102);\nvertex(116,120);\nvertex(112,129);\nvertex(107,123);\nendShape(CLOSE);\n\n\npushMatrix();\ntranslate(-41,11);\nscale(0.62);\n\nfill(240, 191, 152,100);\nbeginShape();\nvertex(198,208);\nvertex(205,213);\nvertex(210,221);\nvertex(223,226);\nvertex(237,227);\nvertex(245,226);\nvertex(251,226);\nvertex(249,231);\nvertex(243,228);\nvertex(236,230);\nvertex(224,230);\nvertex(216,229);\nvertex(205,222);\nvertex(200,215);\nvertex(194,220);\nendShape(CLOSE);\nbeginShape();\nvertex(197,254);\nvertex(197,267);\nvertex(200,282);\nvertex(202,277);\nvertex(207,274);\nvertex(212,282);\nvertex(216,274);\nvertex(217,262);\nvertex(213,254);\nvertex(209,257);\nvertex(200,259);\nendShape(CLOSE);\n\nbeginShape();\nvertex(231,164);\nvertex(240,185);\nvertex(249,194);\nvertex(254,177);\nvertex(288,150);\nvertex(337,129);\nvertex(325,149);\nvertex(307,168);\nvertex(302,183);\nvertex(294,201);\nvertex(296,199);\nvertex(314,195);\nvertex(314,204);\nvertex(312,210);\nvertex(306,220);\nvertex(301,223);\nvertex(301,217);\nvertex(302,210);\nvertex(302,207);\nvertex(291,209);\nvertex(278,214);\nvertex(274,225);\nvertex(268,212);\nvertex(267,200);\nvertex(269,191);\nvertex(273,182);\nvertex(267,187);\nvertex(259,192);\nvertex(251,199);\nvertex(245,209);\nvertex(239,221);\nvertex(228,195);\nvertex(223,198);\nvertex(220,203);\nvertex(217,212);\nvertex(215,199);\nvertex(218,186);\nvertex(226,172);\nendShape(CLOSE);\n\npopMatrix();\n}\n\n//pants\n{\nfill(212, 30, 30);\nbeginShape();\nvertex(202,294);\nvertex(245,311);\nvertex(236,365);\nvertex(188,365);\nvertex(190,330);\nvertex(176,326);\nvertex(148,324);\nvertex(128,325);\nvertex(88,331);\nvertex(91,365);\nvertex(43,365);\nvertex(28,316);\nvertex(52,302);\nvertex(90,289);\nendShape(CLOSE); \nnoStroke();\nfill(0, 0, 0,50);\nbeginShape();\nvertex(80,356);\nvertex(76,324);\nvertex(82,321);\nvertex(82,316);\nvertex(86,318);\nvertex(88,314);\nvertex(104,305);\nvertex(116,312);\nvertex(146,312);\nvertex(154,309);\nvertex(161,301);\nvertex(172,307);\nvertex(174,314);\nvertex(175,316);\nvertex(193,309);\nvertex(206,320);\nvertex(201,353);\nvertex(188,357);\nvertex(188,329);\nvertex(158,324);\nvertex(117,326);\nvertex(89,337);\nvertex(90,355);\nendShape(CLOSE);\nstroke(0, 0, 0);\n}\n\n//left hand\n{\nstrokeWeight(1);\nfill(245, 200, 0);\nbeginShape();\nvertex(12,212);\nvertex(4,211);\nvertex(-9,214);\nvertex(-17,221);\nvertex(-7,228);\nvertex(4,238);\nvertex(11,249);\nvertex(15,268);\nvertex(20,265);\nvertex(29,256);\nvertex(32,249);\nvertex(20,216);\nendShape(CLOSE);    \n}\n\n//shirt\n{\nfill(255, 255, 255);\nbeginShape();\nvertex(104,306);\nvertex(119,313);\nvertex(131,313);\nvertex(142,313);\nvertex(153,311);\nvertex(157,306);\nvertex(161,302);\nvertex(163,303);\nvertex(150,268);\nvertex(145,247);\nvertex(144,241);\nvertex(142,245);\nvertex(138,247);\nvertex(132,246);\nvertex(127,243);\nvertex(121,243);\nvertex(121,252);\nvertex(122,263);\nvertex(113,287);\nendShape(CLOSE);\nnoFill();\nstroke(0, 0, 0);\nstrokeWeight(5);\nellipse(134,281,57,46);\nstroke(255, 0, 0);\nellipse(134,281,41,30);\nstroke(0, 0, 0);\n\nstrokeWeight(1);\nfill(255, 157, 0);\nbeginShape();\nvertex(173,202);\nvertex(213,199);\nvertex(247,220);\nvertex(228,258);\nvertex(224,293);\nvertex(201,252);\nvertex(195,252);\nvertex(190,247);\nvertex(183,244);\nvertex(183,256);\nvertex(202,264);\nvertex(200,273);\nvertex(206,277);\nvertex(202,294);\nvertex(193,308);\nvertex(176,317);\nvertex(172,308);\nvertex(164,303);\nvertex(151,267);\nvertex(145,245);\nvertex(156,204);\nendShape(CLOSE); \n\nbeginShape();\nvertex(120,241);\nvertex(122,263);\nvertex(117,279);\nvertex(101,311);\nvertex(89,313);\nvertex(87,319);\nvertex(78,310);\nvertex(71,300);\nvertex(68,286);\nvertex(68,265);\nvertex(74,263);\nvertex(82,253);\nvertex(86,251);\nvertex(87,239);\nvertex(70,238);\nvertex(46,240);\nvertex(30,252);\nvertex(18,247);\nvertex(12,239);\nvertex(13,230);\nvertex(19,219);\nvertex(40,202);\nvertex(54,195);\nvertex(81,194);\nvertex(89,219);\nvertex(96,197);\nendShape(CLOSE);\n\nfill(255, 255, 255);\nstrokeWeight(1.8);\nbeginShape();\nvertex(162,301);\nvertex(156,304);\nvertex(141,266);\nvertex(149,260);\nendShape(CLOSE);\nstrokeWeight(1);\nstroke(0, 0, 0);\nline(151, 272, 144, 275);\nline(155, 282, 147, 284);\nline(158, 290, 152, 292);\n\nline(200, 272, 191, 292);\nline(183, 302, 191, 292);\nline(183, 302, 172, 308);\n\nline(75, 263, 76, 284);\nline(81, 301, 76, 284);\nline(81, 301, 91, 312);\n}\n\n//shirt shading\n{\nnoStroke();\nfill(0, 0, 0,50);\nbeginShape();\nvertex(85,262);\nvertex(94,250);\nvertex(93,228);\nvertex(56,226);\nvertex(50,218);\nvertex(48,227);\nvertex(41,234);\nvertex(32,240);\nvertex(28,243);\nvertex(23,243);\nvertex(13,239);\nvertex(16,247);\nvertex(30,251);\nvertex(50,240);\nvertex(63,239);\nvertex(76,239);\nvertex(88,238);\nendShape(CLOSE);\nbeginShape();\nvertex(183,245);\nvertex(182,251);\nvertex(177,262);\nvertex(167,246);\nvertex(164,236);\nvertex(171,232);\nvertex(189,229);\nvertex(198,226);\nvertex(196,234);\nvertex(211,244);\nvertex(219,266);\nvertex(220,277);\nvertex(222,287);\nvertex(200,251);\nvertex(196,253);\nvertex(190,246);\nendShape(CLOSE);\nstroke(0, 0, 0);\n}\n\n//right hand\n{\nfill(245, 200, 0);\nbeginShape();\nvertex(241,314);\nvertex(228,305);\nvertex(220,278);\nvertex(221,257);\nvertex(228,237);\nvertex(243,218);\nvertex(249,211);\nvertex(280,224);\nvertex(307,235);\nvertex(337,242);\nvertex(344,256);\nvertex(345,272);\nvertex(343,284);\nvertex(287,265);\nvertex(273,264);\nvertex(252,263);\nvertex(248,239);\nvertex(246,233);\nvertex(239,239);\nvertex(233,259);\nvertex(231,277);\nvertex(236,297);\nvertex(239,298);\nvertex(247,289);\nvertex(299,301);\nvertex(329,303);\nvertex(321,317);\nvertex(308,327);\nvertex(288,321);\nvertex(259,316);\nendShape(CLOSE);\nfill(220, 175, 0);\nbeginShape();\nvertex(252,263);\nvertex(248,240);\nvertex(246,233);\nvertex(239,239);\nvertex(233,258);\nvertex(231,276);\nvertex(236,297);\nvertex(239,297);\nvertex(249,289);\nvertex(299,300);\nvertex(299,291);\nvertex(300,286);\nvertex(301,281);\nvertex(309,272);\nvertex(287,263);\nendShape(CLOSE);\n}\n\n//head band\n{\nfill(255, 0, 0);\nbeginShape();\nvertex(97,182);\nvertex(103,165);\nvertex(117,154);\nvertex(134,154);\nvertex(150,158);\nvertex(166,167);\nvertex(177,175);\nvertex(176,188);\nvertex(159,177);\nvertex(146,170);\nvertex(125,170);\nvertex(116,172);\nendShape(CLOSE);\nstrokeWeight(1);\nstroke(0, 0, 0);\nline(133, 156, 133, 162);\nline(116, 160, 124, 159);\nline(117, 160, 109, 164);\nline(152, 165, 168, 175);\nline(171, 178, 168, 175);\n}\n\n//face\n{\nfill(220, 175, 0);\nellipse(133,237,26,20);\nfill(245, 200, 0);\nbeginShape();\nvertex(93,207);\nvertex(94,220);\nvertex(96,233);\nvertex(101,237);\nvertex(123,241);\nvertex(146,241);\nvertex(162,237);\nvertex(172,231);\nvertex(175,187);\nvertex(154,174);\nvertex(146,169);\nvertex(138,166);\nvertex(125,164);\nvertex(113,165);\nvertex(100,172);\nendShape(CLOSE);\nnoStroke();\nfill(0, 0, 0,50);\nbeginShape();\nvertex(116,155);\nvertex(95,223);\nvertex(92,208);\nvertex(101,164);\nendShape(CLOSE);\nbeginShape();\nvertex(178,174);\nvertex(169,170);\nvertex(167,182);\nvertex(167,225);\nvertex(165,229);\nvertex(157,234);\nvertex(150,235);\nvertex(141,238);\nvertex(108,238);\nvertex(121,243);\nvertex(143,241);\nvertex(160,238);\nvertex(171,231);\nendShape(CLOSE);\nstroke(0, 0, 0);\n}\n\n//eyes\n{\nfill(0, 0, 0);\nellipse(117,193,10,20); \nellipse(146,193,10,20); \nfill(255, 255, 255);\nellipse(118,193,8,14); \nellipse(145,193,8,14);\n}\n\n//mouth\n{\nfill(0, 0, 0);\nbeginShape();\nvertex(138,211);\nvertex(147,211);\nvertex(150,214);\nvertex(153,227);\nvertex(141,225);\nvertex(134,222);\nvertex(110,227);\nvertex(114,218);\nvertex(117,214);\nvertex(133,214);\nendShape(CLOSE);\nfill(255, 255, 255);\nbeginShape();\nvertex(117,214);\nvertex(135,214);\nvertex(138,211);\nvertex(147,211);\nvertex(150,214);\nvertex(151,217);\nvertex(144,220);\nvertex(143,218);\nvertex(121,219);\nvertex(120,221);\nvertex(114,218);\nendShape(CLOSE);\nfill(255, 0, 0);\nellipse(135,222,20,6); \nfill(255, 255, 255);\nbeginShape();\nvertex(116,225);\nvertex(117,223);\nvertex(146,222);\nvertex(145,225);\nendShape(CLOSE);\nnoFill();\n\n}\n\n//left eye brow\n{\nfill(0, 0, 0);\nbeginShape();\nvertex(129,157);\nvertex(131,168);\nvertex(128,173);\nvertex(108,180);\nvertex(112,172);\nvertex(116,169);\nvertex(126,163);\nendShape(CLOSE);   \n}\n\n//right eye brow\n{\nfill(0, 0, 0);\nbeginShape();\nvertex(137,156);\nvertex(137,168);\nvertex(149,174);\nvertex(158,179);\nvertex(156,172);\nvertex(145,163);\nendShape(CLOSE);   \n}\n\n//left shoe\n{\nfill(0, 0, 0);\nbeginShape();\nvertex(41,359);\nvertex(89,355);\nvertex(95,384);\nvertex(77,396);\nvertex(38,397);\nvertex(36,379);\nvertex(45,375);\nendShape(CLOSE);\nstrokeWeight(1);\nstroke(255, 255, 255);\nline(77, 380, 78, 396);\nline(34, 380, 77, 379);\nline(84, 374, 77, 379);\nline(84, 374, 81, 355);\nfill(252, 252, 252);\narc(55, 398, 24, 18, 182, 356);\n}\n\n//right shoe\n{\nfill(0, 0, 0);\nstroke(0, 0, 0);\nbeginShape();\nvertex(188,354);\nvertex(186,384);\nvertex(202,398);\nvertex(244,396);\nvertex(245,378);\nvertex(235,371);\nvertex(238,355);\nendShape(CLOSE);\nstrokeWeight(1);\nstroke(255, 255, 255);\nline(204, 380, 203, 398);\nline(204, 380, 244, 377);\nline(204, 380, 199, 374);\nline(200, 355, 199, 374);\nfill(252, 252, 252);\narc(224, 398, 24, 18, 179, 356);\n}\n\n//pockets\n{\nstrokeWeight(2);\nstroke(0, 0, 0);\nline(84, 267, 98, 284);\nline(190, 267, 176, 281);  \nnoStroke();\nfill(255, 0, 0);\nbeginShape();\nvertex(85,269);\nvertex(77,274);\nvertex(87,291);\nvertex(96,282);\nendShape(CLOSE);\nbeginShape();\nvertex(189,269);\nvertex(194,277);\nvertex(182,288);\nvertex(178,280);\nendShape(CLOSE);\n}\n\npopMatrix();\n};\n\nmonkie_kid(46, -45, 1.0);\n\ntextSize(20);\nfill(252, 224, 63);\ntextFont(createFont(\"Impact\"));\ntextAlign(CENTER,CENTER);\ntext(\"Celebrating 10 years on khan\", 200, 36);\ntextSize(13);\ntext(\"this was my first big program on the hotlist -->\", -2, 17,128,200);\n\ntextSize(20);\ntext(\"Happy 10th khan birthday me!\", 200, 368);\n",
+    "configVersion": 0,
+    "created": "2024-08-19T20:46:17.220328Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        12,
+        620
+      ]
+    ],
+    "id": "5341837689012224"
+  },
+  "slug": "my-time-on-ka",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 22,
+  "title": "My time on KA",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "My time on KA",
+  "upVoted": false,
+  "url": "/computer-programming/my-time-on-ka/5771996149760000",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

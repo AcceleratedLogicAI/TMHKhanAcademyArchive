@@ -1,0 +1,129 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-17T23:11:53.14717Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_335279540512177885166674",
+    "kaid": "kaid_335279540512177885166674",
+    "nickname": "hza",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/yk.hza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6248946006441984",
+  "imagePath": "/computer-programming/true-or-false/6248946006441984/6414729465610240.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgL33oeyMCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//credit to Vortex for letting me use his code for this! For those of you who don't know what ^ means, it means to the power of\n\nvar creator = \"Winter\";\n\n//modes: easy, normal, hard\nvar mode = \"normal\";\n\nvar questions = [\"6 × 5 = 30\", \"10 - 5 = 4\", \"(5 × 7) / 5 = 7\", \"10 × 9 × 3 = 243\", \"11 × 11 = 121\", \"12 × 12 / 12 × 12 = 144\", \"3 ^ 3 = 26\", \"2 × 2 + 8 = 12\", \"7 ^ 2 + 1 =  50\", \"9 / 2 + 0.5 = 4.5\"];\nvar answers = [true, false, true, false, true, false, false, true, true, false];\nvar timeSpeed = 2.5;\n\nvar clicked = false;\n\nvar scene = \"home\";\n\nvar time = 250;\n\nvar question = 0;\n\nvar Button = function(x, y, s, txt, txts, sceneSwitch){\n    this.x = x;\n    this.y = y;\n    this.s = s;\n    this.txt = txt;\n    this.txts = txts;\n    this.sceneSwitch = sceneSwitch;\n};\n\nButton.prototype.display = function() {\n    fill(0, 0, 0);\n    strokeWeight(0.01);\n    if(dist(mouseX, mouseY, this.x, this.y) < this.s/2){\n        fill(255, 255, 255);\n        strokeWeight(5);\n        this.s+=15;\n        this.txts+=5;\n        cursor(\"pointer\");\n    }\n    ellipse(this.x, this.y, this.s, this.s);\n    fill(100, 100, 100);\n    textSize(this.txts);\n    textAlign(CENTER, CENTER);\n    text(this.txt, this.x, this.y);\n};\n\nButton.prototype.whenClicked = function() {\n    if(clicked && (dist(mouseX, mouseY, this.x, this.y) < this.s/2)){\n        scene = this.sceneSwitch;\n    }\n};\n\nvar TrueButton = function(x, y){\n    this.x = x;\n    this.y = y;\n    this.s = 90;\n    this.txt = \"true\";\n};\n\nTrueButton.prototype.display = function(){\n    fill(0);\n    if(dist(mouseX, mouseY, this.x, this.y) < this.s/2){\n        fill(50);\n        cursor(\"pointer\");\n    }\n    ellipse(this.x, this.y, this.s, this.s);\n    fill(255);\n    textAlign(CENTER, CENTER);\n    textSize(27);\n    text(this.txt, this.x, this.y);\n};\n\nTrueButton.prototype.whenClicked = function(){\n    if(clicked && dist(mouseX, mouseY, this.x, this.y) < this.s/2){\n        if(answers[question] === true){\n            question++;\n            time=450;\n        } else{\n            scene = \"wrong\";\n        }\n    }\n};\n\nvar FalseButton = function(x, y){\n    this.x = x;\n    this.y = y;\n    this.s = 90;\n    this.txt = \"False\";\n    \n};\n\nFalseButton.prototype.display = function(){\n    fill(0);\n    if(dist(mouseX, mouseY, this.x, this.y) < this.s/2){\n        fill(50);\n        cursor(\"pointer\");\n    }\n    ellipse(this.x, this.y, this.s, this.s);\n    fill(255);\n    textAlign(CENTER, CENTER);\n    textSize(27);\n    text(this.txt, this.x, this.y);\n};\n\nFalseButton.prototype.whenClicked = function(){\n    if(clicked && dist(mouseX, mouseY, this.x, this.y) < this.s/2){\n        if(answers[question] === false){\n            question++;\n            time=450;\n        } else{\n            scene = \"wrong\";\n        }\n    }\n};\n\nvar drawSceneHome = function(){\n    background(255, 255, 255);\n    textAlign(CENTER, CENTER);\n    textSize(50);\n    fill(0, 0, 0);\n    text(\"True or False?\", 200, 100);\n    fill(100, 100, 100);\n    textSize(15);\n    text(\"By: Winter\", 200, 160);\n    \n    var startButton = new Button(200, 250, 90, \"Play\", 23, \"play\");\n    startButton.display();\n    startButton.whenClicked();\n    \n    var howButton = new Button(115, 325, 100, \"How\", 25, \"how\");\n    howButton.display();\n    howButton.whenClicked();\n    \n    var difficultyButton = new Button(285, 325, 100, \"Difficulty\", 22.6, \"difficulty\");\n    difficultyButton.display();\n    difficultyButton.whenClicked();\n    \n    fill(0);\n    textSize(15);\n    text(\"Current Difficulty: \"+mode, 200, 35);\n};\n\nvar drawScenePlay = function(){\n    rectMode(CENTER);\n    \n    background(255, 255, 255);\n    fill(0);\n    textSize(30);\n    text(questions[question], 200, 175);\n    textSize(12.5);\n    text(question + 1 + \"/\" + questions.length, 50, 40);\n    rect(200, 90, time, 15, 10);\n    \n    var trueButton = new TrueButton(125, 300);\n    trueButton.display();\n    trueButton.whenClicked();\n    \n    var falseButton = new FalseButton(275, 300);\n    falseButton.display();\n    falseButton.whenClicked();\n    \n    time -= timeSpeed;\n    if(time<0){\n        scene = \"wrong\";\n    }\n    if(question + 1 > questions.length){\n        scene = \"win\";\n    }\n};\n\nvar drawSceneGameOver = function() { background(255);\n    fill(0);\n    textSize(50);    \n    text(\"Game Over!\", 200, 199);\n    \n    var backButton = new Button(200, 300, 70, \"Menu\", 20, \"home\");\n    backButton.display();\n    backButton.whenClicked();\n};\n\nvar drawSceneWin = function() { background(255);\n    fill(0);\n    textSize(50);    \n    text(\"You Win!\", 200, 199);\n    \n    var backButton = new Button(200, 300, 70, \"Menu\", 20, \"home\");\n    backButton.display();\n    backButton.whenClicked();\n};\n\nvar drawSceneHow = function(){\n    background(255, 255, 255);\n    textAlign(CENTER, CENTER);\n    textSize(45);\n    fill(0, 0, 0);\n    text(\"How\", 200, 100);\n    fill(75, 75, 75);\n    textSize(20);\n    text(\"Just answer each question before\\nthe time runs out. Try getting the answer\\nfor each question right!\", 200, 200);\n    \n    var backButton = new Button(350, 350, 70, \"Menu\", 20, \"home\");\n    backButton.display();\n    backButton.whenClicked();\n};\n\nvar drawSceneDifficulty = function(){\n    background(255, 255, 255);\n    fill(0);\n    if(dist(mouseX, mouseY, 100, 300) < 40){\n        fill(100);\n        if(clicked){\n            mode=\"easy\";\n        }\n    }\n    ellipse(100, 300, 80, 80);\n    textAlign(CENTER, CENTER);\n    textSize(20);\n    fill(255);\n    text(\"Easy\", 100, 300);\n    fill(0);\n    if(dist(mouseX, mouseY, 200, 300) < 40){\n        fill(100);\n        if(clicked){\n            mode=\"normal\";\n        }\n    }\n    ellipse(200, 300, 80, 80);\n    fill(255);\n    text(\"Normal\", 200, 300);\n    fill(0);\n    if(dist(mouseX, mouseY, 300, 300) < 40){\n        fill(100);\n        if(clicked){\n            mode=\"hard\";\n        }\n    }\n    ellipse(300, 300, 80, 80);\n    fill(255);\n    text(\"Hard\", 300, 300);\n    fill(0);\n    textSize(30);\n    text(\"Current Difficulty: \"+mode, 200, 125);\n    \n    var backButton = new Button(350, 50, 60, \"Menu\", 16, \"home\");\n    backButton.display();\n    backButton.whenClicked();\n};\n\ndraw = function() {\n    cursor(\"default\");\n    switch(scene) {\n    case \"home\":\n        drawSceneHome();\n    break;\n    case \"play\":\n        drawScenePlay();\n    break;\n    case \"how\":\n        drawSceneHow();\n    break;\n    case \"wrong\":\n        drawSceneGameOver();\n    break;\n    case \"win\":\n        drawSceneWin();\n    break;\n    case \"difficulty\":\n        drawSceneDifficulty();\n    break;\n    }\n    clicked = false;\n    if(mode === \"easy\"){\n        timeSpeed = 0.5;\n    } else if(mode === \"normal\"){\n        timeSpeed = 2.5;\n    } else if(mode === \"hard\"){\n        timeSpeed = 6;\n    }\n};\n\nmouseClicked = function() {\n    clicked = true;\n};\n\n",
+    "configVersion": 4,
+    "created": "2021-11-21T14:59:27.60361Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        19,
+        26
+      ],
+      [
+        28,
+        43
+      ],
+      [
+        45,
+        49
+      ],
+      [
+        51,
+        56
+      ],
+      [
+        58,
+        69
+      ],
+      [
+        71,
+        80
+      ],
+      [
+        82,
+        88
+      ],
+      [
+        90,
+        101
+      ],
+      [
+        103,
+        112
+      ],
+      [
+        114,
+        139
+      ],
+      [
+        141,
+        167
+      ],
+      [
+        169,
+        177
+      ],
+      [
+        179,
+        187
+      ],
+      [
+        189,
+        202
+      ],
+      [
+        204,
+        245
+      ],
+      [
+        247,
+        277
+      ],
+      [
+        279,
+        281
+      ]
+    ],
+    "id": "6414729465610240"
+  },
+  "slug": "true-or-false",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 11,
+  "title": "True or False?",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "True or False?",
+  "upVoted": false,
+  "url": "/computer-programming/true-or-false/6248946006441984",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

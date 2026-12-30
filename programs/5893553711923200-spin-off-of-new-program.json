@@ -1,0 +1,78 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-10-19T16:45:45.057105Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1078378520650574901650073",
+    "kaid": "kaid_1078378520650574901650073",
+    "nickname": "1001programmer1001",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/programmer1001/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5893553711923200",
+  "imagePath": "/computer-programming/spin-off-of-new-program/5893553711923200/4779895493672960.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNu7_oS8Cgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "New program",
+    "url": "/computer-programming/new-program/6578938444169216"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n// Variables\n\n\n// Functions\nvar slopeY = function(y1, y2){\n    return (y2 - y1);\n};\n\nvar slopeX = function(x1, x2){\n    return (x2 - x1);\n};\n\n// Shooting\nvar bullets = [];\nvar Bullet0 = function(x, y, xVel, yVel){\n    this.x = x;\n    this.y = y;\n    this.xVel = xVel || 0;\n    this.yVel = yVel || -1;\n    \n    this.draw = function() {\n        ellipse(this.x, this.y, 20, 20);\n    };\n    this.update = function() {\n        this.x += this.xVel;\n        this.y += this.yVel;\n    };\n    this.run = function() {\n        this.draw();\n    };\n};\n// option 0 simply put the bullets into the array with a given velocity\n\n\n\n\n\nvar Bullet1 = function(p, a) {\n    // p is a PVector that marks the position of the bullet\n    // a is the PVector that causes the acceleration of the bullet\n    this.position = p;\n    this.acceleration = a;\n    \n    this.velocity = new PVector(0, 0); // velocity is null\n    this.velocity.add(this.acceleration); // then we add our initial acceleration\n    \n    this.lifeTime = 80; // how long the bullet will live\n    \n    this.dead = [false, this.lifeTime]; // dead array [1] counts down to 0 than 0 is true\n    \n    \n    \n    this.draw = function() { // Bullet.protocal.draw works fine, and it works exceptionally well when you want to declare the draw function later because of other things, but for simple we can this. the draw function like it was any other variable\n        pushMatrix();\n        translate(this.position.x, this.position.y); // translate to position\n        rotate(this.velocity.heading()); // we can rotate based on the velocities heading\n        fill(255, 0, 0);\n        ellipse(0, 0, 10, 3); // just a simple bullet\n        popMatrix();\n    };\n    \n    this.update = function() {\n        this.position.add(this.velocity); // looks fancy but it does just as it says\n        \n        this.dead[1]--; // our countdown to removal\n        if (this.dead[1] <= 0) {this.dead[0] = true;}\n        \n    };\n    \n    this.run = function() {\n        this.draw();\n        this.update();\n    };\n};\nvar guntype0 = function(x, y) {\n    this.x = x;\n    this.y = y;\n     \n    this.bullets = [];\n    this.triFire = true;\n    \n    this.fire = function() {\n        var bulletSpeed = 3;\n        if (mouseX < this.x) {\n            bulletSpeed *= -1;\n        }\n        var spread = 0.33;\n        if (this.triFire) {\n            for (var i = 0; i < 3; i++) {\n                this.bullets.push(new Bullet1(new PVector(this.x + 10, this.y + 10), \n        new PVector(bulletSpeed, -spread + i * spread)));\n        \n            }\n        } else {\n            this.bullets.push(new Bullet1(new PVector(this.x + 10, this.y + 10), \n        new PVector(bulletSpeed, 0)));\n        }\n    };\n    \n    this.draw = function() {\n        pushMatrix();\n        translate(this.x, this.y);\n        fill(255, 255, 255);\n        rect(0, 0, 20, 20);\n        fill(255, 0, 0);\n        if (mouseX < this.x) {\n            \n            text(\"◄\", 5, 14);\n        } else {\n            text(\"►\", 6, 14);\n        }\n        popMatrix();\n    };\n    this.runBullets = function() {\n        for (var i = this.bullets.length-1; i >= 0; i --) {\n            this.bullets[i].run();\n            if (this.bullets[i].dead[0]) {\n                this.bullets.splice(i, 1);\n            }\n        }\n    };\n    this.run = function() {\n        \n        this.runBullets();\n        this.draw();\n    };\n};\nvar gun0 = new guntype0(100, 200);\n\n// option 1 use a gun function to keep track of everything, then you just make the character around the gun for movement\n\n\n\n\n\nvar Bullet2 = function(p, a) {\n    // p is a PVector that marks the position of the bullet\n    // a is the PVector that causes the acceleration of the bullet\n    this.position = p;\n    this.acceleration = a;\n    this.gravity = 0.10;\n    \n    this.velocity = new PVector(0, 0); // velocity is null\n    this.velocity.add(this.acceleration); // then we add our initial acceleration\n    \n    this.lifeTime = 180; // how long the bullet will live\n    \n    this.dead = [false, this.lifeTime]; // dead array [1] counts down to 0 than 0 is true\n    \n    \n    \n    this.draw = function() { // Bullet.protocal.draw works fine, and it works exceptionally well when you want to declare the draw function later because of other things, but for simple we can this. the draw function like it was any other variable\n        pushMatrix();\n        translate(this.position.x, this.position.y); // translate to position\n        rotate(this.velocity.heading()); // we can rotate based on the velocities heading\n        fill(255, 0, 0);\n        ellipse(0, 0, 10, 3); // just a simple bullet\n        popMatrix();\n    };\n    \n    this.update = function() {\n        this.position.add(this.velocity); // looks fancy but it does just as it says\n        \n        this.dead[1]--; // our countdown to removal\n        if (this.dead[1] <= 0) {this.dead[0] = true;}\n        \n        this.velocity.y += this.gravity;\n        \n        \n    };\n    \n    this.run = function() {\n        this.draw();\n        this.update();\n    };\n};\nvar guntype1 = function(x, y) {\n    this.x = x;\n    this.y = y;\n     \n    this.bullets = [];\n    this.triFire = true;\n    this.fireDistance = 0;\n    this.maxFireDistance = 5;\n    \n    \n    this.fire = function() {\n        var bulletSpeed = 3;\n        if (mouseX < this.x) {\n            bulletSpeed *= -1;\n        }\n        var spread = 0.27;\n        if (this.triFire) {\n            for (var i = 0; i < 3; i++) {\n                this.bullets.push(new Bullet2(new PVector(this.x + 10, this.y + 10), \n        new PVector(bulletSpeed, -this.fireDistance + -spread + i * spread)));\n        \n            }\n        } else {\n            this.bullets.push(new Bullet1(new PVector(this.x + 10, this.y + 10), \n        new PVector(bulletSpeed, -this.fireDistance)));\n        \n        }\n    };\n    \n    this.draw = function() {\n        pushMatrix();\n        translate(this.x, this.y);\n        fill(255, 255, 255);\n        rect(0, 0, 20, 20);\n        fill(255, 0, 0);\n        if (mouseX < this.x) {\n            \n            text(\"◄\", 5, 14);\n        } else {\n            text(\"►\", 6, 14);\n        }\n        popMatrix();\n        \n        \n        pushMatrix();\n        translate(325, 50);\n        fill(0, 0, 0);\n        rect(0, 0, 50, 10);\n        \n        fill(255, 0, 0);\n        rect(0, 0, (this.fireDistance/6) * 50, 10);\n        fill(255, 0, 0);\n        text(\"Power Meter\", 0, 30);\n        \n        popMatrix();\n    };\n    this.runBullets = function() {\n        for (var i = this.bullets.length-1; i >= 0; i --) {\n            this.bullets[i].run();\n            if (this.bullets[i].dead[0]) {\n                this.bullets.splice(i, 1);\n            }\n        }\n    };\n    this.run = function() {\n        this.fireDistance = dist(mouseX, mouseY, this.x, this.y) * 0.03;\n            this.fireDistance = max(1, min(this.fireDistance, 5));\n        this.runBullets();\n        this.draw();\n    };\n};\nvar gun1 = new guntype1(300, 200);\n\n\n\n\n\n\n\n// Draw Function\ndraw = function() {\nbackground(255, 255, 255);\n    line(0, 0, mouseX, mouseY);\n    \n    \n    // Adding Bullets\n\n    for (var i = bullets.length-1; i >= 0; i--) {\n        bullets[i].run();\n    }\n    gun0.run();\n    gun1.run();\n};\n\n\nmouseClicked = function() {\n    gun0.fire();\n    gun1.fire();\n};\n\n\n\n\n\n\n\n",
+    "configVersion": 0,
+    "created": "2024-10-19T20:31:08.90008Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        15,
+        31
+      ],
+      [
+        38,
+        74
+      ],
+      [
+        75,
+        127
+      ]
+    ],
+    "id": "4779895493672960"
+  },
+  "slug": "spin-off-of-new-program",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 3,
+  "title": "Spin-off of \"New program\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"New program\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-new-program/5893553711923200",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

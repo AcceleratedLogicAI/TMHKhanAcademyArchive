@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-09-02T02:35:24.254933Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_507300840212028822127816",
+    "kaid": "kaid_507300840212028822127816",
+    "nickname": "Amy Souza Erickson",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/Estrike103/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6480259364896768",
+  "imagePath": "/computer-programming/surprise/6480259364896768/5983932306636800.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2rr7jBCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var click = 0;\nvar age = 1;\nvar aging = false;\nvar canClick = true;\n\n//button\nvar bSize = 150;\nvar bPosX = 200;\nvar bPosY = 200;\nvar bSize2 = 150;\nvar bPosX2 = 200;\nvar bPosY2 = 200;\nvar b2 = false;\n\n//text\nvar mSize = 22;\nvar message = \"Click on the button\";\nvar posX = 200;\nvar posY = 320;\nvar buttonText = \"Next\";\nvar bmPosX = 200;\nvar bmPosY = 200;\nvar bMSize = 40;\nvar buttonText2 = \"Next\";\nvar bmPosX2 = 200;\nvar bmPosY2 = 200;\nvar bMSize2 = 40;\n\n//colors\nvar backColor = color(186, 219, 255);\nvar buttonColor = color(255, 89, 89);\nvar buttonColor2 = color(255, 89, 89);\nvar buttonNormalColor = color(255, 89, 89);\nvar buttonNormalColor2 = color(255, 89, 89);\nvar bmColor = color(0, 0, 0);\nvar mColor = color(54, 64, 255);\n\ndraw = function() {\n    background(backColor);\n    \n    //buttons\n    fill(buttonColor);\n    ellipse(bPosX, bPosY, bSize, bSize);\n    if (b2) {\n        fill(buttonColor2);\n        ellipse(bPosX2, bPosY2, bSize2, bSize2);\n    }\n    //button text\n    stroke(0, 0, 0);\n    fill(bmColor);\n    textAlign(CENTER, CENTER);\n    textSize(bSize / 4);\n    text(buttonText, bPosX, bPosY);\n    if (b2) {\n        textSize(bSize2 / 4);\n        text(buttonText2, bPosX2, bPosY2);\n    }\n    //message\n    fill(mColor);\n    textSize(mSize);\n    text(message, posX, posY);\n    //age\n    if (aging) {\n        fill(82, 82, 82);\n        textSize(25);\n        text(\"Age: \" + age, 45, 18);\n    }\n};\n\nmousePressed = function() {\n    if (dist(mouseX, mouseY, bPosX, bPosY) < bSize/2) {\n        buttonColor = color(199, 73, 73);\n    }\n    if (dist(mouseX, mouseY, bPosX2, bPosY2) < bSize2/2 && b2) {\n        buttonColor2 = color(199, 73, 73);\n    }\n    //text(mouseX + \",\" + mouseY, 200, 100);\n};\nmouseClicked = function() {\n    if (dist(mouseX, mouseY, bPosX, bPosY) < bSize/2 && canClick) {\n        click++;\n    }\n    if (dist(mouseX, mouseY, bPosX2, bPosY2) < bSize2/2 && b2) {\n        click++;\n    }\n    \n    if (click === 35 && dist(mouseX, mouseY, 205, 332) < 10) {\n        click++;\n    }\n    \n    if (dist(mouseX, mouseY, bPosX, bPosY) < bSize/2 || (dist(mouseX, mouseY, bPosX2, bPosY2) < bSize2/2 && b2) || click === 36) {\n        //clicks\n        if (click === 1) {\n            message = \"Wow\";\n        }\n        if (click === 2) {\n            message = \"You pressed the button\";\n        }\n        if (click === 3) {\n            message = \"I didn't expect you\\nto be so skilled\";\n        }\n        if (click === 4) {\n            message = \"...\";\n        }\n        if (click === 5) {\n            message = \"What's that you say?\";\n        }\n        if (click === 6) {\n            message = \"It's your birthday??\";\n            buttonText = \"Yes\";\n        }\n        if (click === 7) {\n            message = \"I don't believe you\";\n            buttonText = \"No,\\nreally\";\n        }\n        if (click === 8) {\n            message = \"Hmm, let me test you...\";\n            buttonText = \"Okay\";\n        }\n        if (click === 9) {\n            message = \"What day is your b-day on?\";\n            buttonText = \"Sep. 1\";\n            b2 = true;\n            buttonText2 = \"Sep. 3\";\n            bPosX = 120;\n            bPosX2 = 280;\n            bmPosX = 120;\n            bmPosX2 = 280;\n        }\n        if (click === 10) {\n            message = \"WRONG!\";\n            buttonText = \"Next\";\n            b2 = false;\n            bPosX = 200;\n            bmPosX = 200;\n        }\n        if (click === 11) {\n            message = \"If you don't even know that,\\nit must not be your b-day!\";\n            buttonText = \"...\";\n        }\n        if (click === 12) {\n            message = \"...Ok, don't look at me like that.\";\n            buttonText = \"Cheater\";\n        }\n        if (click === 13) {\n            message = \"Well, maybe I did maybe it\\nimpossible to win.\";\n            buttonText = \"Yes\";\n        }\n        if (click === 14) {\n            message = \"So this time, I'll play fair.\";\n            buttonText = \"Alright\";\n        }\n        if (click === 15) {\n            aging = true;\n            message = \"See that number in the top left?\";\n            buttonText = \"Yeah\";\n        }\n        if (click === 16) {\n            message = \"That's your current age.\";\n            buttonText = \"Next\";\n        }\n        if (click === 17) {\n            message = \"Get it to 16 and you win!\\nGot it?\";\n            buttonText = \"Yessir!\";\n        }\n        if (click === 18) {\n            message = \"Go for it!\";\n            buttonText = \"+1\";\n        }\n        if (click === 19) {\n            age++;\n            message = \"You're an Infant\";\n            buttonText = \"+1\";\n        }\n        if (click === 20) {\n            age++;\n            message = \"Press it!\";\n            buttonText = \"+1\";\n        }\n        if (click === 21) {\n            age++;\n            message = \"You're a fast ager (and clicker)\";\n            buttonText = \"+1\";\n        }\n        if (click === 22) {\n            age++;\n            message = \"Too EZ\";\n            buttonText = \"+1\";\n        }\n        if (click === 23) {\n            age++;\n            message = \"Actually stop\";\n            buttonText = \"+1\";\n        }\n        if (click === 24) {\n            age++;\n            message = \"Don't press it again\";\n            buttonText = \"+1\";\n        }\n        if (click === 25) {\n            age++;\n            message = \"YOU DARE INSULT MY POWER?!\";\n            buttonText = \"Yes\\n+1\";\n        }\n        if (click === 26) {\n            age++;\n            message = \"FOOL!!!\";\n            buttonText = \"+1\";\n            mSize = 50;\n        }\n        if (click === 27) {\n            age++;\n            message = \"Take that!\";\n            buttonText = \"+1\";\n            mSize = 30;\n            bSize = 150;\n            bPosX = 100;\n            bPosY = 100;\n        }\n        if (click === 28) {\n            age++;\n            message = \"I triple dog dare you\\nNOT to touch it\";\n            buttonText = \"+1\";\n            mSize = 30;\n            bSize = 50;\n            bPosX = 300;\n            bPosY = 100;\n        }\n        if (click === 29) {\n            age++;\n            message = \"You'll never find it...\";\n            buttonText = \"+1\";\n            mSize = 20;\n            bSize = 8;\n            bPosX = 25;\n            bPosY = 20;\n        }\n        if (click === 30) {\n            age++;\n            message = \"YOU DID IT AGAIN!!!\\nTry finding it now ( •̀ᴗ•́ )\";\n            buttonText = \"+1\";\n            mSize = 30;\n            bSize = 3;\n            bPosX = 399;\n            bPosY = 399;\n        }\n        if (click === 31) {\n            age++;\n            message = \"NOOOO!!!\\nYou are almost there!\";\n            buttonText = \"+1\";\n            mSize = 30;\n            bSize = 100;\n            bPosX = 200;\n            bPosY = 200;\n        }\n        if (click === 32) {\n            age++;\n            message = \"PSYCHE!!\\nMWA HA HA!\";\n            buttonText = \"\";\n            mSize = 60;\n        }\n        if (click === 33) {\n            message = \"Checkmate.\";\n            buttonText = \"How?!\";\n            mSize = 30;\n        }\n        if (click === 34) {\n            buttonText = \"\";\n            message = \"Well, by using a transferral clickometer I was able to hack into the mainframe\\n and steal all your data using sophisticated AI. I then sold it\\n to an underground black market trader who was able to wipe\\n the text of the button... But, I'll spare you the details.\";\n            mSize = 10;\n            //posY = 350;\n        }\n        if (click === 35) {\n            message = \"The point is:\\nNo more +1 for you.\";\n            buttonText = \"\";\n            mSize = 22;\n            canClick = false;\n        }\n        if (click === 36) {\n            age++;\n            message = \"WHAAAT?!\";\n            buttonText = \"Oh yeah\";\n            mSize = 30;\n            canClick = true;\n        }\n        if (click === 37) {\n            message = \"This is so embarrassing ノ(ー_ー)\";\n            buttonText = \"Woot!\";\n            mSize = 20;\n        }\n        if (click === 38) {\n            message = \"Well, if I must admit defeat...\";\n            buttonText = \"?\";\n            mSize = 20;\n        }\n        if (click === 39) {\n            message = \"HAPPY BIRTHDAY\\nAVERY!!!\";\n            buttonText = \"Next\";\n            mSize = 40;\n        }\n        if (click === 40) {\n            message = \"I hope that you enjoyed my litte quest\\nand I will do all your chores for the next week\\nand I'll make your lunch for Friday!\";\n            buttonText = \"Bye!\";\n            mSize = 20;\n        }\n        if (click === 41) {\n            message = \"\";\n            buttonText = \"\";\n            mSize = 20;\n        }\n    }\n};\n\nmouseReleased = function() {\n    buttonColor = buttonNormalColor;\n    buttonColor2 = buttonNormalColor2;\n};\n",
+    "configVersion": 4,
+    "created": "2021-09-03T01:36:26.331863Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5983932306636800"
+  },
+  "slug": "surprise",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "Surprise...",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Surprise...",
+  "upVoted": false,
+  "url": "/computer-programming/surprise/6480259364896768",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

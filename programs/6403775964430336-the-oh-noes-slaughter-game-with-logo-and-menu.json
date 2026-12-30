@@ -1,0 +1,85 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2023-04-05T02:38:22.616885Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_853122404299104383173218",
+    "kaid": "kaid_853122404299104383173218",
+    "nickname": "Turambar #KeepKhanSocial",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/Middleforest20/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6403775964430336",
+  "imagePath": "/computer-programming/the-oh-noes-slaughter-game-with-logo-and-menu/6403775964430336/5636628867039232.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNO8tIawCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\nTELL ME YOUR SCORE IN THE COMMENTS!\n**/\nvar maxLiveZeds = 30;\nvar gems = 5;\nvar t = 0;\nvar lose = false;\nvar notSized = false;\nvar menu1 = true;\nvar menu2 = false;\nvar scores = false;\nvar lSize = 1;\nvar lAngle = 0.1;\nvar playBtn = {\n    x: 620, \n    y: 190, \n    w: 180,\n    h: 60\n};\nvar scoresBtn = {\n    x: 580, \n    y: 270, \n    w: 230,\n    h: 60\n};\n\nvar hScorers = [\n    [\"Middleforest20\", 304], \n    ['Fierce_Fire(Bio)', 267], \n    ['Shafqat91', 125], \n    [\"Dragon Studios\", 56], \n    [\"AlexGGames\", 37],\n    ['Spider_:D', 30], \n    ['oh hello', 27], \n    ['The Multiverse Hero [TMH]', 22], \n    ['Peril14 [online]', 20], \n    ['GhostCat', 17]];\n\nvar mouseOn = function(btn){\n    if (mouseX > btn.x &&\n        mouseX < btn.x+btn.w &&\n        mouseY > btn.y &&\n        mouseY < btn.y+btn.h)\n    {\n        return true;\n    } else {\n        return false;\n    }\n};\n\n\n\nvar logoScene = function(x, y){\n    background(0);\n    fill(255, 100, 0);\n    textSize(20);\n    textAlign(CENTER, CENTER);\n    text(\"BY\", width/2, height/2 - 30);\n    textSize(60);\n    fill(255, 50, 0, frameCount);\n    text(\"TURAMBAR\", width/2, height/2 + 30);\n};\n\n\nvar menuScene = function(){\n    textAlign(LEFT, BASELINE);\n    background(120, 120, 120);\n    fill(255, 0, 0);\n    textSize(53);\n    text(\"the\", 200, 50);\n    pushMatrix();\n        translate(307, 68);\n        rotate(9);\n        fill(0);\n        ellipse(0, 0, 50, 104);\n    image(getImage(\"creatures/OhNoes-Happy\"), -19, -16, 40, 40);\n    \n        noFill();\n        stroke(255, 0, 0);\n        strokeWeight(15);\n        ellipse(0, 0, 50, 104);\n    popMatrix();\n    fill(255, 0, 0);\n    noStroke();\n    beginShape();\n        vertex(348, 20);\n        vertex(361, 25);\n        vertex(358, 80);\n        vertex(382, 81);\n        \n        vertex(380, 89);\n        \n        vertex(357, 93);\n        vertex(352, 131);\n        vertex(343, 136);\n    endShape();\n    quad(385, 18, 400, 15, 376, 127, 370, 130);\n    quad(425, 85, 400, 86, 394, 97, 413, 96);\n    beginShape();\n        vertex(453, 20);\n        vertex(469, 15);\n        vertex(476, 117);\n        vertex(495, 15);\n        vertex(517, 8);\n        vertex(473, 149);\n        vertex(471, 149);\n        vertex(459, 40);\n        vertex(452, 117);\n        vertex(432, 136);\n    endShape();\n    \n    pushMatrix();\n        translate(542, 86);\n        rotate(9);\n        fill(0);\n        ellipse(0, 0, 50, 77);\n    image(getImage(\"creatures/OhNoes-Hmm\"), -21, -16, 40, 40);\n    \n        noFill();\n        stroke(255, 0, 0);\n        strokeWeight(15);\n        ellipse(0, 0, 50, 79);\n    popMatrix();\n    noStroke();\n    fill(255, 0, 0);\n    beginShape();\n        vertex(600, 31);\n        vertex(658, 29);\n        vertex(681, 40);\n        vertex(614, 50);\n        vertex(607, 83);\n        vertex(673, 79);\n        vertex(671, 99);\n        vertex(617, 101);\n        vertex(608, 127);\n        vertex(663, 127);\n        vertex(680, 139);\n        vertex(578, 139);\n    endShape();\n    noFill();\n    stroke(255, 0, 0);\n    strokeWeight(12);\n    arc(746, 67, 80, 64, 125, 299);\n    arc(731, 118, 80, 47, -90, 152);\n    fill(0);\n    textSize(52);\n    text(\"GAME\", 367, 310);\n    textSize(53);\n    text(\"GAME\", 367, 310);\n    textSize(54);\n    text(\"GAME\", 367, 310);\n    textSize(55);\n    text(\"GAME\", 367, 310);\n    textSize(52);\n    fill(122, 90, 34);\n    stroke(68, 102, 46);\n    pushMatrix();\n        translate(330, 180);\n        rotate(-12);\n        rect(-106, -8, 339, 100, 20);\n        fill(0);\n        text(\"SLAUGHTER\", -97, 69);\n    popMatrix();\n    \n    if (mouseOn(playBtn)) {\n        stroke(125+(sin(frameCount*9)*125), 125+(sin(frameCount+456789)*125), 125+(cos(frameCount)*125));\n    } else {\n        noStroke();\n    }\n    \n    \n    quad(playBtn.x+30, playBtn.y, playBtn.x+playBtn.w, playBtn.y, playBtn.x+playBtn.w, playBtn.y+playBtn.h, playBtn.x, playBtn.y+playBtn.h);\n    \n    if (mouseOn(scoresBtn)) {\n        stroke(125+(sin(frameCount*9)*125), 125+(sin(9*(frameCount+456789))*125), 125+(cos(frameCount)*125));\n    } else {\n        noStroke();\n    }\n    \n    quad(scoresBtn.x+30, scoresBtn.y, scoresBtn.x+scoresBtn.w, scoresBtn.y, scoresBtn.x+scoresBtn.w, scoresBtn.y+scoresBtn.h, scoresBtn.x, scoresBtn.y+scoresBtn.h);\n    fill(125+(sin(frameCount)*125), 125+(sin(frameCount+456789)*125), 125+(cos(frameCount)*125));\n    textSize(30);\n    text(\"PLAY\", 684, 232);\n    fill(125+(cos(frameCount)*125), 125+(sin(frameCount+456789)*125), 125+(cos(frameCount)*125));\n    text(\"SCORES\", 644, 309);\n    \n    \n    for (var i = 43; i < 200; i+=22){\n        for (var j = 0; j < 10-i/20; j++){\n            image(getImage(\"creatures/OhNoes\"), -164 + (sin(i+frameCount)*100) + random(359-i, i), i, i, i);\n        }\n    }\n    fill(255, 0, 0);\n    textSize(25);\n    text('second edition', 313, 364);\n};\nvar scoresScene = function(){\n    textAlign(LEFT, BASELINE);\n    background(0);\n    textSize(50);\n    fill(0, 21, 255);\n    text(\"HIGH SCORES:\", 218, 50);\n    textSize(20);\n    for (var i = 0; i < constrain(hScorers.length, 0, 10); i++) {\n    fill(17, 255, 0);\n        var c = 39;\n        if (i === 0) {\n            image(getImage(\"creatures/OhNoes\"), 20, i*c + 80, 40, 40);\n        } else if (i === 1) {\n            image(getImage(\"creatures/OhNoes-Hmm\"), 20, i*c + 80, 40, 40);\n        } else {\n            image(getImage(\"creatures/OhNoes-Happy\"), 20, i*c + 80, 40, 40);\n        }\n        text(hScorers[i][0], 100, i*40 + 100);\n        fill(255, 255, 0);\n        text(hScorers[i][1], 380, i*40 + 100);\n        \n    }\n    fill(255, 0, 0);\n    if (mouseY > 350) {\n        stroke(255);\n    } else {\n        noStroke();\n    }\n    rect(0, 350, width, 80);\n    textSize(40);\n    pushMatrix();\n        scale(5, 1);\n        fill(0);\n        text('BACK', 26, 390);\n    popMatrix();\n    fill(255, 0, 0);\n    textSize(18);\n    text('I will be checking the t&t every now and then to update the high scores.', 500, 100, 200, 200);\n};\n\n\nvar s = function(){\n    for (var j = 0; j < height; j+=1){\n        for (var i = 0; i < width/2; i+=1){\n            var bw = floor(random(0,2));\n            noStroke();\n            if (bw === 0){fill(0, 0, 0);}\n            if (bw === 1){fill(255, 255, 255);}\n            rect(i*2, j*2, 2, 2);\n            frameRate(0);\n        }\n    }\n};\n\nvar noes = function(x, y, w, h, health){\n    this.x = x; this.y = y;\n    this.w = w; this.h = h;\n    this.health = health;\n    this.draw = function() {\n        noStroke();\n        \n        image(getImage(\"creatures/OhNoes\"), this.x - this.w/2, this.y - this.h/2, this.w, this.h);\n    };\n    this.update = function(){\n        this.draw();\n        this.x+=constrain(frameCount/1000, 1, 20);\n    };\n    \n};\n\nvar noeses = [];\nvar guns = [];\n\n\nvar gun = function(x, y, w, h, life, type){\n    this.x = x; this.y = y;\n    this.w = w; this.h = h;\n    this.life = life;\n    this.type = type;\n    this.radiusSpeed = -1;\n    this.radius = 0;\n    this.draw = function(){\n        if (this.type === 'pulse'){\n        fill(255, 230, 0);\n        noStroke();\n        ellipse(this.x, this.y, this.w, this.h);\n        strokeWeight(1);\n        noStroke();\n        fill(255, 253, 140, 150);\n        ellipse(this.x, this.y, this.radius*2, this.radius*2);\n        }\n        else if (this.type === 'mine'){\n            fill(0);\n            ellipse(this.x, this.y, this.w, this.h);\n        }\n    };\n    this.update = function(){\n        this.life--;\n        this.draw();\n        if (this.type === 'pulse'){\n        this.radius += this.radiusSpeed;\n        this.radius += this.radiusSpeed;\n        \n        if (this.radius < 2){\n            this.radiusSpeed = 1;\n        }\n        else if (this.radius > 100){\n            this.radiusSpeed = -1;\n        }\n        }\n        for (var i in noeses){\n            if (this.type === 'pulse'){\n            if (dist(noeses[i].x, noeses[i].y, this.x, this.y) < this.radius + 15){\n                noeses.splice(i, 1);\n                gems+=1/t;\n            }\n            }\n            \n            else if (this.type === 'mine'){\n                if (this.life < 151){\n                    if (dist(noeses[i].x, noeses[i].y, this.x, this.y) < 150){\n                        noeses.splice(i, 1);\n                        gems +=((2/noeses.length) * 4)/t+1;\n                    }\n                    noStroke();\n                    fill(255, 0, 0, 190);\n                    ellipse(this.x, this.y, 300, 300);\n                }\n            \n        }\n        }\n        \n        \n        \n    };\n};\nif (width !== 800){\n    s();\n    println('add\\n/?width=800\\nto the end of the URL');\n}\ndraw = function() {\n    if (menu1){\n        menuScene();\n    }\n    else if (scores) {\n        scoresScene();\n    }\n    if (!menu1 && !scores && !menu2 && width === 800){\n    background(0, 255, 217);\n    if (!lose){\n    for (var i = 0; i < height; i += 30){\n        pushMatrix();\n        translate(width - 20, i);\n        scale(-1, 1);\n        image(getImage(\"creatures/Winston\"), 0, 0, 30, 30);\n        popMatrix();\n    }\n    t+=0.02;\n    if (noeses.length < maxLiveZeds){\n        noeses.push(new noes(random(-200, 20), random(30, height-30), 30, 30, random(10, 20)));\n    }\n    for (var i in noeses){\n        noeses[i].update();\n        if (noeses[i].x > width){\n            lose = true;\n        }\n    }\n    for (var i in guns){\n        guns[i].update();\n        if (guns[i].life < 1 && guns[i].type === 'pulse'){\n            guns.splice(i, 1);\n        }\n        else if (guns[i].life < 150 && guns[i].type === 'mine'){\n            guns.splice(i, 1);\n        }\n    }\n    }\n    image(getImage(\"cute/GemBlue\"),20, 0, 50, 80);\n    fill(0);\n    textSize(30);\n    text(': ' + floor(gems), 81, 6);\n    textSize(20);\n    text('COSTS:', width *50/69, 16);\n    textSize(12);\n    text('pulses: 3 gems\\nmines: 1 gem', width*50/69, 50);\n    text('SCORE: ' + floor(t), 20, 85);\n    \n    if (lose){\n        background(255, 0, 0);\n        fill(0);\n        textSize(width/13);\n        text('Your final score is:', width/5, height/14.1);\n        text(floor(t), width/2.2, height/3.0);\n    }\n    if (notSized){\n        s();\n        lose = false;\n    }\n    \n    }\n    else if (menu2){\n        textSize(width/18);\n        background(255, 0, 0);\n        fill(0);\n        text('THE OH-NOES SLAUGHTER GAME!', width*0.03, 30);\n        textSize(18);\n        textAlign(CENTER, CENTER);\n        text('The object of this game is to defend the poor innocent Winstons at the right\\nof the screen from the Vicious Oh-Noes marauders that come from the left side. You start\\nthe game with 5 gems. Pulse towers are placed by left-clicking on the desired location,\\n and they cost 2 gems. Pulses destroy all Oh-Noeses within their range, but they have a\\nlimited lifespan before they disintigrate. Mines are placed by right-clicking, and they cost 1\\ngem. They explode with a huge blast radius at a randomly predetermined time. If an Oh-Noes\\nreaches the right edge of the screen, then you lose. Killing Oh-Noeses gives you gems, but as\\nthe time goes on you gain fewer and fewer from their destruction.\\nSurvive as long as you can!\\nCLICK TO PLAY!', width*0.5, height/2);\n        \n    }\n    textAlign(LEFT, TOP);\n    fill(0, 0, 0);\n    textSize(13);\n    if (!menu1 && !menu2 && !lose && !scores){\n        text('LEFT CLICK TO PLACE PULSES!                     RIGHT CLICK TO PLACE MINES!', 155, 344);\n    }\n    if (frameCount-60 < 200){\n        if (frameCount-60 > 100 && frameCount-60 < 150) {\n            lSize-=0.02;\n        } else if (frameCount-60 > 150) {\n            lSize *= 1.2;\n            lAngle *= 2;\n        }\n        logoScene(200, 0);\n    }\n};\n\n\nmouseClicked = function(){\n    if (!lose){\n        if (menu2){\n            menu2 = false;\n        }\n        else if (menu1 && frameCount > 260) {\n            if (mouseOn(scoresBtn)){\n                menu1 = false;\n                scores = true;\n            } else if (mouseOn(playBtn)) {\n                menu1 = false;\n                menu2 = true;\n            }\n        }\n        else if (scores) {\n            if (mouseY > 350) {\n                scores = false;\n                menu1 = true;\n            }\n        }\n        else if (!menu1 && !scores) {\n            \n            if (mouseButton === LEFT && gems >= 3){\n                gems -= 3;\n                guns.push(new gun(mouseX, mouseY, 30, 30, random(100, 1000), 'pulse'));\n            }\n            else if (mouseButton === RIGHT && gems >= 1){\n                gems -= 1;\n                guns.push(new gun(mouseX, mouseY, 30, 30, random(100, 1000), 'mine'));\n            }\n        }\n    }\n    \n};\n",
+    "configVersion": 0,
+    "created": "2026-01-23T04:58:39.960605Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        13,
+        18
+      ],
+      [
+        19,
+        24
+      ],
+      [
+        38,
+        48
+      ],
+      [
+        196,
+        234
+      ],
+      [
+        237,
+        248
+      ],
+      [
+        332,
+        335
+      ]
+    ],
+    "id": "5636628867039232"
+  },
+  "slug": "the-oh-noes-slaughter-game-with-logo-and-menu",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 18,
+  "title": "THE OH-NOES SLAUGHTER GAME (with logo and menu!)",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "THE OH-NOES SLAUGHTER GAME (with logo and menu!)",
+  "upVoted": false,
+  "url": "/computer-programming/the-oh-noes-slaughter-game-with-logo-and-menu/6403775964430336",
+  "userAuthoredContentType": "PJS",
+  "width": 800
+}

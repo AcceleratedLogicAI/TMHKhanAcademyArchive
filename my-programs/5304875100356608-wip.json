@@ -1,0 +1,85 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-17T14:18:18.646511Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5304875100356608",
+  "imagePath": "/computer-programming/wip/5304875100356608/4566986761650176.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgL3fl5i2CQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Setup\nframeRate(10);\n// The Variables\nvar m = createFont(\"monospace\");\nvar timer = 0;\nvar scene = 0;\nvar time = 1;\n// The Functions\nvar dead = function(x, y, r, g, b){\npushMatrix();\ntranslate(x, y);\nnoStroke();\nfill(r, -g, b);\nrect(191,252,27,28,21);\nrect(194, 277,9,15,10);\nrect(208, 277,9,15,10);\nfill(255, 255, 255);\nrect(200,241,9,12,10);\nellipse(201,242,6,6);\nellipse(209,242,6,6);\npopMatrix();\n};\nvar comp = function(x, y){\nfill(92, 92, 92);\nrect(x + 140, y + 20, 70, 90);\nfill(19, 176, 10);\nstroke(0, 0, 0);\nstrokeWeight(5);\nrect(x + 150, y + 20, 50, 50, 20);\nfill(209, 198, 198);\nrect(x + 155, y + 76, 40, 15);\nnoStroke();\n\n};\nvar speechbubble = function() {\nnoStroke();\nfill(209, 209, 209);\nellipse(267,71,196,100);\ntextSize(10);\ntriangle(195,100,170,70,119,78);\nfill(0, 0, 0);\ntext(\"Ha Ha Ha.now that\\nI am running away\\nfrom the body\\nno one will notice that I am an\\nimposter!!!\",204,51);\n};\nvar cast = function(){\nbackground(3, 224, 197,210);\nscale(width/600, height/600);\n// The Text\ntextFont(createFont(\"monospace\"));\ntextSize(40);\nfill(252, 249, 249);\ntext(\"Cast: Code10\",100,0,90,90);\n//Color orange\ntextSize(30);\nfill(255, 153, 0);\ntext(\"Orange: Code10\",100,30,1000,90);\n//Color red\ntextSize(30);\nfill(255, 0, 0);\ntext(\"Red: Zen\",100,64,1000,90);\n//Color Yellow\ntextSize(30);\nfill(234, 250, 5);\ntext(\"Yellow: Anish\",100,98,1000,90);\n//Color Green\ntextSize(30);\nfill(49, 245, 19);\ntext(\"Green: Azzuli\",100,122,1000,90);\n//Color purple\ntextSize(30);\nfill(140, 0, 255);\ntext(\"Purple: WinstonWinner000\",100, 146, 1000,90);\n//Color cyan\ntextSize(30);\nfill(0, 255, 213);\ntext(\"Cyan: The Multiverse Hero\", 100, 170, 1000, 90);\n//Color Brown\ntextSize(30);\nfill(84, 45, 4);\ntext(\"Brown: Timothy \",100, 200,1000,90);\n//Color Dark Blue\ntextSize(30);\nfill(6, 39, 204);\ntext(\"DarkBlue: Cake and Cookies\",100, 230,1000,90);\n};\nvar character = function(x, y, l, r, g, b, s){\npushMatrix();\nscale(s / 400);\nstroke(0, 0, 0);\nstrokeWeight(10);\nfill(r - 67, g - 5, b - 25);\nrect(x+73,y+113,55,82,10);//leg\nrect(x+3,y+106,53,82,10);//leg\nif(l === false){\nrect(x + -38,y+35,53,90,33);//tank\n}\nelse{\nrect(x+112,y+35,53,90,33);//tank\n}\nrect(x, y, 129, 152, 50);//body shading/base\nfill(r, g, b);\narc(x+66,y+34,123,120,180,386);//head\nnoStroke();\nellipse(x+66,y+63,115,148); //body light\n\nstroke(0, 0, 0);\nstrokeWeight(10);\nfill(153, 203, 203);\nif(l === true){\nrect(x + -5, y + 24,89,49, 40);//window in suit\nnoStroke();\nfill(255, 255, 255);\nrect(x + 8, y + 36, 38, 10, 10);//light on window\nfill(r, g, b);\nrect(x + 135, y + 42,19,18,10);\n}\nelse{\nrect(x+49,y+24,89,49, 40);//window in suit\nnoStroke();\nfill(255, 255, 255);\nrect(x+80,y+36,38,10,10);//light on window\nfill(r, g, b);\nrect(x+-25,y+42,19,18,10);\n}\nfill(r - 67, g - 5, b - 25);\nrect(x + 77,y+135,47,57,10);//leg\nrect(x + 113,y+107,11,57,10);//leg\nrect(x+6,y+141,47,44,10);//leg\nrect(x+6,y+108,17,44,10);//leg\npopMatrix();\n};\nvar cafe = function(x, y){\npushMatrix();\ntranslate(x, y);\nnoStroke();\nbackground(66, 66, 66);\nfill(0, 34, 204);\nrect(239, 228, 120, 120, 50);\n\nrect(372, 242, 21, 104, 90);\n\nrect(214, 248, 21, 83, 90);\nrect(214, 310, 21, 25, 90);\nrect(245, 196, 109, 25, 90);\nrect(245, 360, 109, 25, 90);\nquad(252,360,233,327,214,328,250,384);\nquad(258,213,248,199,215,253,235,255);\nquad(340,213,350,197,393,249,373,255);\nquad(348,360,380,332,392,341,349,384);\nfill(255, 255, 255);\nrect(581, 254, 52, 55);\nrect(271, -31, 52, 55);\nrect(-35, 254, 52, 55);\nrect(294, 579, 52, 55);\npopMatrix();\n};\nvar tebox = function(y, te, r, g, b, y2){\n// The Back\nfill(126, 252, 252);\nnoStroke();\nrect(20, y, 500, 100, 20);\n// Text\nfill(0, 0, 0);\ntextSize(20);\ntext(te, 76, y + 36);\ncharacter(95, y2 + 152, false, r, g, b, 100);\n};\n// The Scenes\nvar scene1 = function(){\n// The Background\nbackground(0, 0, 0);\n// Characters\ncharacter(-10, 119, false, 235, 103, 17, 260); // Orange\ncharacter(79, 119, false, 235, 17, 17, 260);// Red\ncharacter(189, 119, false, 235, 223, 17, 270);// Yellow\ncharacter(295, 119, false, 91, 223, 17, 280); // Green\ncharacter(823, 119, true, 29, 9, 165, 250); // Purple\ncharacter(620, 119, true, 139, 55, 17, 275); // Light Blue\ncharacter(475, 119, true, 116, 164, 162, 280); // Brown\ncharacter(359, 108, true, 116, -41, 162, 290); // Dark blue\n// The Text\ntextFont(createFont(\"monospace\"));\ntextSize(80);\nfill(255, 0, 0);\ntext(\"There are 2 \\nImpostors \\n Among Us\", 20, 314);\n};\nvar scene2 = function(){\n// The Cafe \ncafe(0, 0);\n// Characters\ncharacter(672, 1274, false, 235, 103, 17, 100);\ncharacter(811, 1529, false, 235, 17, 17, 100);\ncharacter(674, 1002, false, 235, 223, 17, 100);\ncharacter(1587, 1369, true, 91, 223, 17, 100);\ncharacter(1435, 1533, true, 29, 9, 165, 100);\ncharacter(1611, 1120, true, 139, 55, 17, 100);\ncharacter(767, 749, false, 116, 164, 162, 100);\ncharacter(1571, 781, true, 116, -41, 162, 100);\n};\nvar scene3 = function(){\npushMatrix();\n// The Table\nfill(115, 16, 10);\nrect(0,0,600,600);\nnoStroke();\nfill(87, 85, 85);\nrect(158, 397, 309, -154);\nfill(19, 176, 10);\nstroke(0, 0, 0);\nstrokeWeight(5);\nrect(168, 258, 290, 119);\nnoStroke();\n// The Computers\ncomp(20, 20);\ncomp(90, 20);\ncomp(155, 20);\npopMatrix();\n// The Characters\ncharacter(850, 615, false, 235, 17, 17, 100);\ncharacter(1066, 714, true, 116, -41, 162, 100);};\nvar scene4 = function(){\npushMatrix();\n// The Table\nfill(115, 16, 10);\nrect(0,0,600,600);\nnoStroke();\nfill(87, 85, 85);\nrect(158, 397, 309, -154);\nfill(19, 176, 10);\nstroke(0, 0, 0);\nstrokeWeight(5);\nrect(168, 258, 290, 119);\nnoStroke();\n// The Computers\ncomp(20, 20);\ncomp(90, 20);\ncomp(155, 20);\npopMatrix();\n// The Characters\ncharacter(850, 615, false, 235, 17, 17, 100);\ndead(83, -87);\n};\nvar scene5 = function(){\npushMatrix();\n// The Table\nfill(115, 16, 10);\nrect(0,0,600,600);\nnoStroke();\nfill(87, 85, 85);\nrect(158, 397, 309, -154);\nfill(19, 176, 10);\nstroke(0, 0, 0);\nstrokeWeight(5);\nrect(168, 258, 290, 119);\nnoStroke();\n// The Computers\ncomp(20, 20);\ncomp(90, 20);\ncomp(155, 20);\npopMatrix();\n// The Characters\ncharacter(1611, 720, true, 139, 55, 17, 100);\ndead(83, -87);\n};\nvar scene6 = function(){\npushMatrix();\n// The Table\nfill(115, 16, 10);\nrect(0,0,600,600);\nnoStroke();\nfill(87, 85, 85);\nrect(158, 397, 309, -154);\nfill(19, 176, 10);\nstroke(0, 0, 0);\nstrokeWeight(5);\nrect(168, 258, 290, 119);\nnoStroke();\n// The Computers\ncomp(20, 20);\ncomp(90, 20);\ncomp(155, 20);\npopMatrix();\n// The Characters\ncharacter(850, 615, true, 139, 55, 17, 100);\npushMatrix();\ntranslate(110, -82);\nnoStroke();\nfill(116, -41, 162);\nrect(191,252,27,28,21);\nrect(194, 277,9,15,10);\nrect(208, 277,9,15,10);\nfill(255, 255, 255);\nrect(200,241,9,12,10);\nellipse(201,242,6,6);\nellipse(209,242,6,6);\nfill(255, 0, 0);\ntext(\"DEAD BODY REPORTED\",90,300,1000,90);\ncharacter(850, 905, true, 25, 100, 90, 105);\npopMatrix();};\nvar scene7 = function(){\n// The Text\nbackground(6, 94, 90);\ntebox(20, \"Who reported?\", 235, 103, 17, 20);\ntebox(142, \"I did. TMH was running \\naway from the body.\", 139, 55, 17, 463);\ntebox(283, \"No, I did\", 25, 100, 90, 1059);\ntebox(424, \"I don't think any of you did it. \\nMaybe it was orange\", 29, 9, 165, 1627);\n};\nvar scene8 = function(){\n// The Text\nbackground(6, 94, 90);\ntebox(20, \"No, I think you are the impostor.\", 235, 103, 17, 20);\ntebox(142, \"Think of it this way:\\n An impostor\\nwants to know who reported her/him so \\nthat she \\ncould kill her.\", 29, 9, 165, 463);\ntebox(283, \"Maybe it was someone else who didn't chat.\\nI bring purple to the case!  \", 25, 100, 90, 1059);\ntebox(424, \"Purple was the one that died.\", 29, 9, 165, 1627);\n\n};\nvar scene9 = function(){\n// The Text\ntebox(20, \"I bring red to the chat.\", 25, 100, 90, 20);\ntebox(142, \"I didn't do anything.\", 235, 17, 17, 463);\ntebox(283, \"Red was taking to long on her *task* \", 9, 9, 165, 1059);\ntebox(424, \"Vote her out\", 9, 9, 165, 1627);\n};\nvar scene10 = function(){\nbackground(0, 0, 0);\nfor (var x = 1; x < 41; x++) {\n    for (var i = 0; i < 600; i += random(5, 53)) {\n        fill(181,0,0);\n        stroke(255,255,255);\n        strokeWeight(4);//change for the thickness of the stars\n        point(i, x * 15);\n    }\n}\ncharacter(223, 269, false, 235, 51, 8, 277);\nfill(255, 0, 0);\nrect(53,21,226,55,5);\nfill(255, 255, 255);\ntextSize(20);\ntext(\"Red was a Imposter\\n 1 imposter remains\",58,40);\n};\nvar scene11 = function(){\ncafe();\ncharacter(256, 227, true, 139, 55, 17, 120);\ndead(20, 20, 20, 235, 103, 17);\nspeechbubble();\n\n};\nvar scene12 = function(){\n// The Background\nbackground(0, 0, 0);\n// The Text\ntebox(20, \"Who died?\", 116, 164, 162, 20);\ntebox(146, \"Dark Blue\", 116, 223, 17, 543);\ntebox(253, \"He was my blue brother\", 116, 164, 162, 931);\ntebox(403, \"I saw brown kill him\", 235, 103, 17, 1567);\n};\ndraw = function() {\n// Makes the timer tick\ntimer = timer + time;\n// The scene Changer\nif (timer >= 0 && timer <= 100 || scene === 0){\ncast();\n}\nif (timer >= 100 && timer <= 150 || scene === 1){\nscene1();\n}\n\nif (timer >= 150 && timer <= 200 || scene === 2){\nscene2();\n}\nif (timer >= 200 && timer <= 220 || scene === 3){\nscene3();\n}\nif (timer >= 220 && timer <= 240 || scene === 4){\nscene4();\n}\nif (timer >= 240 && timer <= 290 || scene === 5){\nscene5();\n}\nif (timer >= 290 && timer <= 320 || scene === 6){\nscene6();\n}\nif (timer >= 320 && timer <= 400 || scene === 7){\nscene7();\n}\nif (timer >= 400 && timer <= 480 || scene === 8){\nscene8();\n}\nif (timer >= 480 && timer <= 520 || scene === 9){\nscene9();\n}\nif (timer >= 520 && timer <= 550 || scene === 10){\nscene10();\n}\nif (timer >= 550 && timer <= 600 || scene === 11){\nscene11();\n}\n};\n",
+    "configVersion": 4,
+    "created": "2021-06-14T18:28:33.313748Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        22,
+        33
+      ],
+      [
+        34,
+        42
+      ],
+      [
+        43,
+        83
+      ],
+      [
+        84,
+        129
+      ],
+      [
+        130,
+        154
+      ],
+      [
+        155,
+        165
+      ]
+    ],
+    "id": "4566986761650176"
+  },
+  "slug": "wip",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 9,
+  "title": "WIP",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "WIP",
+  "upVoted": false,
+  "url": "/computer-programming/wip/5304875100356608",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

@@ -1,0 +1,70 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-10-01T18:03:37.859316Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_847811097075795086460351",
+    "kaid": "kaid_847811097075795086460351",
+    "nickname": "I-S #KeepKhanSocial",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/MarshallFun7/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5687460603740160",
+  "imagePath": "/computer-programming/my-entry-for-the-halloween-pumpkin-contest/5687460603740160/6017560819384320.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNfn8ZaNCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Halloween Pumpkin Contest!",
+    "url": "/computer-programming/halloween-pumpkin-contest/5986461471326208"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Please watch until the ghost floats away :D\n\nvar Wind = 0; // The wind\nvar wind = 0; // The wind. Ps i have this so that the ghost part doesnt move at the same time :)\nvar WindSpeed = 0.5; // How fast the wind is blowing\nvar Story = 0; // This is the story bar at the bottom of the program\nvar Talking = 14; // This lets the pumpkin when the story starts\nvar TalkSpeed = 0.5; // This is how fast it talks\nvar PumpkinHeight = -77; // this is the height of the ghost you,ll see why when you get to the end of the story :D\nvar GhostFloat = 0.2; // Makes the ghost float\n\ndraw = function() {\n    background(8, 5, 77); // The background\n    \n    strokeWeight(0.5); // This is how thick the stroke is\n    \n    // The pumpkin moon\n    pushMatrix();\n    translate(-719, -243);\n    scale(3, 3);\n    stroke(0, 0, 0);\n    fill(255, 255, 255);\n    beginShape();\n    vertex(288, 124);\n    bezierVertex(288, 130, 272, 133, 267, 124);\n    bezierVertex(238, 150, 241, 66, 266, 86);\n    bezierVertex(278, 74, 288, 91, 288, 86);\n    bezierVertex(306, 61, 320, 148, 288, 124);\n    endShape();\n    \n    // Lines on pumpkin moon\n    noFill();\n    stroke(36, 24, 3, 50);\n    beginShape();\n    vertex(266, 86);\n    bezierVertex(260, 106, 268, 118, 267, 124);\n    endShape();\n    \n    noFill();\n    stroke(36, 24, 3, 50);\n    beginShape();\n    vertex(288, 86);\n    bezierVertex(290, 106, 289, 118, 288, 124);\n    endShape();\n    \n    // Eyes on moon\n    noStroke();\n    fill(224, 215, 224);\n    ellipse(264, 96, 10, 10);\n    ellipse(290, 96, 10, 10);\n    \n    // Mouth on moon\n    arc(277, 112, 26, 24, 0, 180);\n    \n    // Teeth on moon\n    fill(255, 255, 255);\n    rect(269, 112, 4, 3);\n    rect(280, 112, 4, 3);\n    rect(275, 121, 4, 3);\n    popMatrix();\n    \n    \n    // The pumpkin ghost body\n    pushMatrix();\n    translate(-266, PumpkinHeight);\n    scale(2, 2);\n    noStroke();\n    fill(255, 255, 255, 80);\n    beginShape();\n    vertex(278, 106);\n    bezierVertex(Wind+281, 144, 366, 154, 385, 153);\n    bezierVertex(Wind+367, 197, wind+342, 176, 333, 200);\n    bezierVertex(Wind+305, 218, wind+294, 204, 281, 209);\n    bezierVertex(Wind+249, 208, wind+246, 223, 229, 197);\n    bezierVertex(Wind+206, 185, wind+197, 193, 180, 157);\n    bezierVertex(173, 144, wind+249, 154, 278, 106);\n    endShape();\n    \n    // The pumpkin ghost head\n    stroke(0, 0, 0);\n    fill(189, 60, 0);\n    beginShape();\n    vertex(288, 124);\n    bezierVertex(288, 130, 272, 143, 267, 124);\n    bezierVertex(238, 150, 241, 66, 266, 86);\n    bezierVertex(278, 74, 288, 91, 288, 86);\n    bezierVertex(306, 61, 320, 148, 288, 124);\n    endShape();\n    \n    // Lines on pumpkin\n    noFill();\n    stroke(36, 24, 3, 50);\n    beginShape();\n    vertex(266, 86);\n    bezierVertex(260, 106, 268, 118, 267, 124);\n    endShape();\n    \n    noFill();\n    stroke(36, 24, 3, 50);\n    beginShape();\n    vertex(288, 86);\n    bezierVertex(290, 106, 289, 118, 288, 124);\n    endShape();\n    \n    // Face\n    \n    // Eye's\n    noStroke();\n    fill(125, 64, 4);\n    ellipse(263, 99, 13, 13);\n    ellipse(288, 99, 13, 13);\n    \n    fill(0, 0, 0);\n    ellipse(263, 99, 11, 11);\n    ellipse(288, 99, 11, 11);\n    \n    // Mouth\n    fill(0, 0, 0);\n    arc(277, 112, 18, Talking, 0, 180);\n    \n    fill(189, 60, 0);\n    rect(279, 112, 3, 2); // Tooth\n    \n    // Top of head\n    fill(18, 133, 0);\n    beginShape();\n    vertex(282, 83);\n    bezierVertex(280, 76, 270, 80, 270, 68);\n    bezierVertex(265, 80, 277, 84, 272, 81);\n    endShape();\n    popMatrix();\n    \n    // Background for text\n    strokeWeight(5);\n    stroke(199, 90, 18);\n    fill(255, 111, 0);\n    rect(30, 407, 540, 168, 50);\n    \n    // Top of background\n    stroke(2, 110, 6);\n    fill(34, 255, 0);\n    beginShape();\n    vertex(323, 407);\n    bezierVertex(292, 373, 293, 383, 269, 369);\n    bezierVertex(280, 405, 283, 387, 282, 407);\n    vertex(323, 407);\n    endShape();\n    \n    // Face on background\n    noStroke();\n    fill(240, 92, 0);\n    ellipse(204, 452, 50, 50); // Eye\n    ellipse(381, 452, 50, 50); // Eye\n    arc(295, 502, 155, 128, 0, 180); // Mouth\n    \n    fill(255, 111, 0);\n    rect(227, 501, 16, 16); // Tooth\n    rect(345, 501, 16, 16); // Tooth\n    \n    // Text on background\n    if (Story === 0) {\n        textSize(32);\n        fill(255, 255, 255);\n        text(\"Want to hear the story? \\n   Hover over the rect. \\n  To pause move your \\n    mouse off the rect\", 132, 450);\n    }\n    \n    // The introduction\n    if (Story > 0 & Story < 65) {\n        \n        textSize(32);\n        fill(255, 255, 255);\n        text(\"Hello, My name is GhostKin, You \\ncan call me Kin for short. My full \\nname is GhostKin Ghost Pumpkin \", 58, 461);\n        \n        \n    }\n    \n    // Kin's parents introduction\n    if (Story > 65 & Story < 122) {\n        \n        textSize(32);\n        fill(255, 255, 255);\n        text(\"The reason why im a pumpkin and \\na ghost is because my mom was a \\nghost and my dad was a pumpkin.\\nThey made me a scary pumpkin face!\", 47, 445);\n        \n    }\n    \n    // The story\n    if (Story > 122 & Story < 187) {\n        \n        textSize(32);\n        fill(255, 255, 255);\n        text(\"I never liked my scary face because\\n the humans were to scared of me\\nso i took my head off and replaced \\n it with a new pumpkin i found in the \\n                        patch\", 47, 433);\n        \n    }\n    if (Story > 187 & Story < 252) {\n        \n        textSize(32);\n        fill(255, 255, 255);\n        text(\"But i had no face, it was pretty sad :( \\nSo i carved a friendly face so that I\\n             wouldn't be scary\", 47, 459);\n        \n        pushMatrix();\n        translate(-266, -77);\n        scale(2, 2);\n        strokeWeight(1);\n        \n    }\n    if (Story > 252 & Story < 317) {\n        \n        textSize(32);\n        fill(255, 255, 255);\n        text(\"   Which is the one i have now :)\\n But for some reason people were \\n            still scared of me!\", 47, 454);\n        \n    }\n    if (Story > 317 & Story < 382) {\n        \n        textSize(32);\n        fill(255, 255, 255);\n        text(\"Then i realized that i didnt have a \\nbody :O So i gave up went home :(\\n    It was sad but then someone \\n                    knocked!\", 47, 459);\n        \n    }\n    if (Story > 382 & Story < 447) {\n        \n        textSize(32);\n        fill(255, 255, 255);\n        text(\"I answered the door and there was \\nabunch of kids. They asked me why \\nI left. I said because your scared of \\nme. They replied we weren't scared\", 47, 446);\n    }\n    if (Story > 447 & Story < 512) {\n        \n        textSize(32);\n        fill(255, 255, 255);\n        text(\"We were having fun, Please come \\nback! I said sure ill come back.\\nSo we went trick or treating together.\", 47, 457);\n    }\n    if (Story > 512) {\n        \n        textSize(61);\n        fill(255, 255, 255);\n        text(\"Happy Halloween!\\n      Good Bye\", 47, 469);\n    }\n    \n    \n    fill(240, 92, 0);\n    rect(0, 597, Story, 3); // Time bar for story\n    \n    \n    \n    if (mouseX > 30 & mouseX < 570 & mouseY > 407 & mouseY < 575) {\n        \n        Story += 0.1;\n        \n        if (Talking > 15) {\n        TalkSpeed = -0.5;\n        }\n        \n        if (Talking < 5) {\n        TalkSpeed = +0.5;\n        }\n        \n        \n        // move the mouth\n        Talking = Talking + TalkSpeed;\n        \n    } else {\n        Talking = 14; // Make it stop talking\n    } // This makes the ghost be able to talk\n    \n    // Makes the ghost float\n    if (Story < 550) {\n        if (PumpkinHeight > -40) {\n        GhostFloat = -0.2;\n        } // This is the float function\n        \n        if (PumpkinHeight < -77) {\n        GhostFloat = +0.2;\n        } // This is the float function\n        \n        \n        // move the ghost body\n        PumpkinHeight = PumpkinHeight + GhostFloat;\n    }\n    if (Story > 550) {\n        PumpkinHeight -= 10;\n    } // This makes the ghost flought away at the end\n    \n        if (Wind > 15) {\n        WindSpeed = -0.5;\n        } // This is the wind function\n        \n        if (Wind < 5) {\n        WindSpeed = +0.5;\n        } // This is the wind function\n        \n        \n        // move the ghost body\n        Wind = Wind + WindSpeed;\n        \n        if (wind > 15) {\n        WindSpeed = -0.5;\n        } // This is the wind function\n        \n        if (wind < 5) {\n        WindSpeed = +0.5;\n        } // This is the wind function\n        \n        \n        // move the ghost body\n        wind = wind + WindSpeed;\n    \n};",
+    "configVersion": 0,
+    "created": "2026-10-21T21:47:44.39578Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        11,
+        306
+      ]
+    ],
+    "id": "6017560819384320"
+  },
+  "slug": "my-entry-for-the-halloween-pumpkin-contest",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 13,
+  "title": "My entry (for the Halloween Pumpkin Contest)",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "My entry (for the Halloween Pumpkin Contest)",
+  "upVoted": false,
+  "url": "/computer-programming/my-entry-for-the-halloween-pumpkin-contest/5687460603740160",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

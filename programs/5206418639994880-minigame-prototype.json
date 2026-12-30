@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-08T01:32:23.464691Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_572162445297461577426497",
+    "kaid": "kaid_572162445297461577426497",
+    "nickname": "WalkWorthy",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/PowerCoder/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5206418639994880",
+  "imagePath": "/computer-programming/minigame-prototype/5206418639994880/4589240429494272.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNvs3OafCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// hi guys, should I make this into a full game\n\nrandom();\ntextAlign(CENTER, CENTER);\ntextFont(createFont(\"Century Gothic\"), 24);\n\nvar GRAVITY = 0.5;\nvar WORLD_BOUNDS = {\n    left: 50,\n    top: 50,\n    right: 50,\n    bottom: 50\n};\n\nvar progression = [10, 15, 20, 25, 30, 40, 55, 70, 90, 120, 160, 210, 300, 400];\n\nvar colors = [color(254, 200, 154),color(205, 180, 219),\n\n color(255, 175, 204),color(184, 224, 210),color(255, 200, 221), color(255, 181, 167),\n color(162, 210, 255),\n\n \n\n color(149, 184, 209),];\n\n\nvar score = 0;\nvar scoreScale = 1;\nvar scoreBounce = 0;\nvar clicked = false;\nvar highest = 0;\nvar dead = false;\nvar shake = 0;\nvar multiplierCooldown = 10;\nvar multi = 0;\n\nvar confeti = {\n    squares: [],\n    run: function(){\n        noStroke();\n        for(var i = this.squares.length-1; i >= 0; --i){\n            fill(this.squares[i].clr);\n            pushMatrix();\n            translate(this.squares[i].x, this.squares[i].y);\n            rotate(this.squares[i].r + this.squares[i].y);\n            rect(-this.squares[i].s/2, -this.squares[i].s/2, this.squares[i].s, this.squares[i].s);\n            popMatrix();\n            \n            this.squares[i].x += this.squares[i].xVel;\n            this.squares[i].y += this.squares[i].yVel;\n            this.squares[i].yVel += 0.5;\n            \n            if(this.squares[i].y > height+20){\n                this.squares.splice(i, 1);\n                continue;\n            }\n        }\n    },\n    burst: function(x, y){\n        for(var i = 0; i < 40; i++){\n            this.squares.push({\n                x: x + random(-25, 25),\n                y: y + random(-25, 25),\n                r: random(360),\n                xVel: random(-3, 3),\n                yVel: random(-10, -5),\n                s: random(8, 15),\n                clr: colors[~~(random() * colors.length)],\n            });\n        }\n    },\n};\n\nfunction drawCircle(x, y, stage, angle){\n    pushMatrix();\n    translate(x, y);\n    rotate(angle);\n    \n    stroke(lerpColor(colors[stage], 100, 0.15));\n    fill(colors[stage%colors.length]);\n    ellipse(0, 0, 30, 30);\n    \n    scale(0.7);\n    fill(255);\n    text(stage, 0, 0);\n    popMatrix();    \n}\n\nfunction circle(x, y, radius){\n    this.x = x;\n    this.y = y;\n    this.xVel = 0;\n    this.yVel = 0;\n    \n    this.gravity = 0.5;\n    this.radius = radius;\n    this.dampening = 0.3;\n    this.friction = 0.2;\n    this.velocity = 0;\n    \n    this.stage = progression.indexOf(this.radius);\n    \n    this.radiusBounce = 30;\n    this.displayRadius = 0;\n    this.angle = 0;\n}\ncircle.prototype = {\n    draw: function(){\n        pushMatrix();\n        translate(this.x, this.y);\n        rotate(this.angle);\n        \n        stroke(lerpColor(colors[this.stage], 100, 0.15));\n        fill(colors[this.stage%colors.length]);\n        ellipse(0, 0, this.displayRadius * 2, this.displayRadius * 2);\n        \n        scale(this.displayRadius / 20);\n        fill(255);\n        text(this.stage, 0, 0);\n        popMatrix();\n    },\n    update: function(circles){\n        if(this.y < 90){\n            dead = true;\n        }\n        this.radiusBounce = lerp(this.radiusBounce, 0, 0.1);\n        this.displayRadius = lerp(this.displayRadius, this.radius + sin(frameCount * 20) * this.radiusBounce, 0.5);\n        \n        this.velocity = map(sqrt( (this.xVel * this.xVel) + (this.yVel * this.yVel) ), 0, 60, 0, 15);\n        \n        this.x += this.xVel;\n        this.yVel += GRAVITY;\n        this.y += this.yVel;\n        \n        this.xVel *= 0.95;\n        this.angle += this.xVel * 3;\n        \n        for(var i = circles.length - 1; i >= 0; --i){\n            if(circles[i] !== this && dist(this.x, this.y, circles[i].x, circles[i].y) < this.radius + circles[i].radius){\n                \n                if(circles[i].radius === this.radius){\n                    circles[i].dead = true;\n                    this.stage += 1;\n                    this.radius = progression[this.stage];\n                    this.radiusBounce = this.radius/2;\n                    score += this.stage * this.stage;\n                    scoreBounce = 1;\n                    shake += 5;\n                    if(this.stage > highest){\n                        highest = this.stage;   \n                    }\n                    multiplierCooldown = 30;\n                    multi += 1;\n                    \n                    if(multi > 3){\n                        confeti.burst(this.x, this.y);\n                        score += 100;\n                    }\n                    \n                    continue;\n                }\n                \n                var angle = atan2(this.y - circles[i].y, this.x - circles[i].x);\n                this.x = circles[i].x + cos(angle) * (this.radius + circles[i].radius);\n                this.y = circles[i].y + sin(angle) * (this.radius + circles[i].radius);\n                this.xVel *= 0.8;\n                this.yVel *= 0.8;\n                circles[i].yVel *= 0.8;\n                circles[i].xVel *= 0.8;\n                \n                this.xVel += cos(angle) * this.velocity;\n                this.yVel += cos(angle) * this.velocity;\n                circles[i].xVel -= cos(angle) * this.velocity;\n                circles[i].yVel -= cos(angle) * this.velocity;\n                \n            }\n        }\n        \n        if (this.y + this.radius >= height - WORLD_BOUNDS.bottom) {\n            this.y = height - WORLD_BOUNDS.bottom - this.radius;\n            this.yVel *= -1 * this.dampening;\n            \n        }\n        if(this.x - this.radius <= WORLD_BOUNDS.left) {\n            this.x = WORLD_BOUNDS.left + this.radius;  \n            this.xVel = 0;\n        }else if(this.x + this.radius >= width - WORLD_BOUNDS.right) {\n            this.x = width - WORLD_BOUNDS.right - this.radius;   \n            this.xVel = 0;\n        }\n    }\n};\n\n\nvar particles = [];\nvar circles = [];\n\nvar nextCircle = 0;\nvar currentCircle = 0;\n\nvar lines = [];\nfor(var i = 0; i < 15; i++){\n    lines.push(width/2);   \n}\nvar fade = 0;\nvar cooldown = 0;\n\n\nfunction draw(){\n    background(255);\n    pushMatrix();\n    translate(random(-shake, shake), random(-shake, shake));\n\n    \n    stroke(220);\n    for(var i = 1; i < lines.length; i++){\n        var x = lines[i];\n        \n        line(x, 100 + i * 31, x, 100 + i*31 + 5);\n        lines[i] = lerp(lines[i], constrain(mouseX, 50, width - 50), 0.6 - (i/40));\n    }\n    \n    textSize(24);\n    strokeWeight(3);\n    for(var i = circles.length-1; i >= 0; --i){\n        if(circles[i].dead){\n            circles.splice(i, 1);   \n            continue;\n        }\n        circles[i].draw();\n        circles[i].update(circles);\n        \n    }   \n    \n    textSize(36);\n    fill(100);\n    pushMatrix();\n    translate(width/2, 50);\n    scale(scoreScale);\n    text(score, 0, 0);\n    popMatrix();\n    scoreBounce = lerp(scoreBounce, 0, 0.08);\n    scoreScale = lerp(scoreScale, 1 + sin(frameCount * 30) * scoreBounce, 0.5);\n    \n    stroke(200);\n    line(WORLD_BOUNDS.left - 10, WORLD_BOUNDS.top + 10, WORLD_BOUNDS.left - 10, height - WORLD_BOUNDS.bottom);\n    line(width - WORLD_BOUNDS.right + 10, WORLD_BOUNDS.top + 10, width - WORLD_BOUNDS.right + 10, height - WORLD_BOUNDS.bottom);\n    \n    \n    drawCircle(lines[2], 100, currentCircle, mouseX - lines[2]);\n    \n    textSize(16);\n    fill(200);\n    text(\"NEXT \", width-64, 25);\n    textSize(24);\n    text(max(multi, 1)+\"x\", 40, 40);\n    drawCircle(width-25, 25, nextCircle, 0);\n    \n    confeti.run();\n    \n    if(clicked && cooldown < 0 && !dead){\n        circles.push(new circle(lines[1], 100, progression[currentCircle]));\n        currentCircle = nextCircle;\n        nextCircle = ~~random(min(highest+1, 5));\n        cooldown = 15;\n    }\n    cooldown --;\n    \n    multiplierCooldown --;\n    if(multiplierCooldown < 0){\n        multi = 0;   \n    }\n    \n    \n    popMatrix();\n    shake = constrain(shake - 0.5, 0, 10);\n    \n    \n    if(dead){\n        fade = min(255, fade+3);\n        noStroke();\n        fill(255, fade);\n        rect(0, 0, width, height);\n        fill(200, fade);\n        textSize(48);\n        text(\"Game Over\", width/2, height/2 - 50);\n        textSize(62);\n        fill(91+sin(frameCount*5)*50, 166, frameCount%255);\n        text(score, width/2, height/2 + 25);\n        \n        stroke(200);\n        strokeWeight(2);\n        line(150, 380, 350, 380);\n    }\n    \n    clicked = false;\n    \n    if(keyIsPressed && keyCode === UP){\n        var img = get();\n        \n        background(255);\n        image(img, 30, 0, width-60, height);\n        noLoop();\n    }   \n}\n\nfunction mouseReleased(){\n    clicked = true;\n}\n",
+    "configVersion": 4,
+    "created": "2024-09-10T01:06:38.596883Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "4589240429494272"
+  },
+  "slug": "minigame-prototype",
+  "spinoffCount": 6,
+  "sumVotesIncremented": 88,
+  "title": "Minigame Prototype",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Minigame Prototype",
+  "upVoted": false,
+  "url": "/computer-programming/minigame-prototype/5206418639994880",
+  "userAuthoredContentType": "PJS",
+  "width": 500
+}

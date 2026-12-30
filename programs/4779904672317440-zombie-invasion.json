@@ -1,0 +1,137 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-10-08T03:18:48.514686Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_847811097075795086460351",
+    "kaid": "kaid_847811097075795086460351",
+    "nickname": "I-S #KeepKhanSocial",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/MarshallFun7/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4779904672317440",
+  "imagePath": "/computer-programming/zombie-invasion/4779904672317440/4975245736656896.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgLfAxOm-CAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Leaderboard\n/**\n    pЯø¢€$$iиg€ЯЯøR:1003\n\n\n\n*/\n\n\n// credits\n/**                      Credits\nI made all the graphics and the main idea but i cant take all the credit cause two amazing coders help when i was stuck\n\nAnd theyre names are...\n\nThe multiverse hero (TMH)\n\nand\n\n1001programmer1001\n\nThey did the main functions and they cleaned the code\n \nTHANK YOU\n\n\n*/\n\n// =====================================================\n// GLOBAL VARIABLES\n// =====================================================\n\n// Input\nvar keys = {};\n\n// Player position and health\nvar x = 275;\nvar y = 400;\nvar H = 400;\nvar maxHealth = 400;\n\n// Score and game state\nvar SC = 0;\nvar gameOver = false;\n\n// Sword attack\nvar h = 0;\nvar attackTimer = 0;\nvar attackCooldown = 0;\nvar attackId = 0;\n\n// Energy shield\nvar energy = 400;\nvar maxEnergy = 400;\nvar shieldLocked = false;\nvar forceField = false;\n\n// Enemies\nvar enemies = [];\nvar maxEnemies = 20;\n\n// =====================================================\n// PLAYER FUNCTIONS\n// =====================================================\n\nvar movePlayer = function() {\n    if (gameOver) {\n        return;\n    }\n\n    if (keys[UP] || keys[87]) {\n        y -= 5;\n    }\n    if (keys[DOWN] || keys[83]) {\n        y += 5;\n    }\n    if (keys[LEFT] || keys[65]) {\n        x -= 5;\n    }\n    if (keys[RIGHT] || keys[68]) {\n        x += 5;\n    }\n};\n\nvar updateAttack = function() {\n    if (gameOver) {\n        return;\n    }\n\n    if (attackCooldown > 0) {\n        attackCooldown--;\n    }\n\n    if (attackTimer > 0) {\n        attackTimer--;\n        h = -25;\n    } else {\n        h = 0;\n    }\n};\n\nvar updateShield = function() {\n    forceField = false;\n\n    if (gameOver) {\n        return;\n    }\n\n    if (keys[16] && !shieldLocked && energy > 0) {\n        forceField = true;\n        energy -= 1.5;\n\n        if (energy <= 0) {\n            energy = 0;\n            shieldLocked = true;\n            forceField = false;\n        }\n    } else {\n        energy += 0.5;\n        energy = min(energy, maxEnergy);\n    }\n\n    if (shieldLocked && energy >= maxEnergy) {\n        shieldLocked = false;\n    }\n};\n\n// =====================================================\n// PLAYER DRAWING\n// =====================================================\n\nvar drawSword = function() {\n    pushMatrix();\n    translate(x, y - 10 + h);\n    scale(0.2, 0.2);\n\n    stroke(255, 0, 0);\n    fill(158, 146, 146);\n    triangle(283, 442, 293, 92, 308, 442);\n\n    stroke(255, 0, 0);\n    fill(217, 204, 204);\n    triangle(295, 442, 293, 92, 308, 442);\n\n    stroke(0, 0, 0);\n    fill(179, 68, 13);\n    rect(230, 442, 127, 11);\n    triangle(231, 443, 242, 443, 237, 354);\n    triangle(347, 443, 357, 443, 350, 354);\n    triangle(283, 442, 309, 445, 295, 405);\n\n    stroke(255, 0, 0);\n    fill(0, 0, 0);\n    triangle(280, 442, 280, 454, 309, 454);\n    triangle(312, 442, 310, 454, 280, 453);\n\n    noStroke();\n    fill(0, 0, 0, 50);\n    triangle(348, 442, 356, 442, 347, 425);\n    triangle(242, 442, 232, 442, 233, 426);\n\n    fill(179, 68, 13);\n    stroke(0, 0, 0);\n    triangle(279, 454, 312, 454, 296, 555);\n    ellipse(296, 559, 28, 28);\n\n    stroke(255, 0, 0);\n    fill(0, 0, 0);\n    triangle(312, 454, 310, 465, 278, 454);\n    triangle(279, 454, 282, 466, 309, 465);\n    triangle(312, 454, 310, 465, 281, 468);\n\n    noStroke();\n    fill(0, 0, 0, 50);\n    triangle(300, 534, 296, 544, 280, 457);\n    arc(296, 559, 28, 28, 68, 251);\n    triangle(310, 455, 313, 447, 360, 453);\n    triangle(230, 455, 231, 447, 292, 453);\n\n    stroke(0, 0, 0);\n    fill(255, 0, 0);\n    triangle(304, 437, 288, 437, 295, 413);\n    triangle(304, 437, 288, 437, 295, 462);\n\n    noStroke();\n    fill(255, 0, 0);\n    triangle(304, 437, 288, 437, 295, 413);\n    triangle(304, 437, 288, 437, 295, 462);\n\n    fill(0, 0, 0, 50);\n    triangle(298, 460, 296, 464, 288, 434);\n    triangle(298, 460, 304, 434, 294, 454);\n\n    popMatrix();\n};\n\nvar drawPlayer = function() {\n    // Draw the sword behind the player.\n    drawSword();\n\n    // Player body\n    noStroke();\n    fill(255, 34, 0);\n    ellipse(x + 59, y + 92 + h, 15, 15);\n    ellipse(x + 10, y + 92, 15, 15);\n\n    fill(255, 0, 0);\n    ellipse(x + 35, y + 106, 50, 50);\n\n    fill(0, 0, 0);\n    ellipse(x + 25, y + 92, 10, 10);\n    ellipse(x + 45, y + 92, 10, 10);\n\n    // Shield visual\n    if (forceField) {\n        noStroke();\n        fill(255, 0, 0, 100);\n        ellipse(x + 35, y + 100, 200, 200);\n    }\n};\n\n// =====================================================\n// ENVIRONMENT DRAWING\n// =====================================================\n\nvar drawSpikes = function() {\n    stroke(255, 85, 0);\n    fill(255, 126, 5, 50);\n\n    triangle(1, 599, 32, 488, 59, 599);\n    triangle(60, 599, 85, 488, 109, 599);\n    triangle(109, 599, 139, 488, 164, 599);\n    triangle(163, 599, 194, 488, 223, 599);\n    triangle(222, 599, 247, 488, 282, 599);\n    triangle(282, 599, 308, 488, 341, 599);\n    triangle(341, 599, 365, 488, 399, 599);\n    triangle(399, 599, 424, 488, 458, 599);\n    triangle(458, 599, 485, 488, 519, 599);\n    triangle(519, 599, 547, 488, 571, 599);\n    triangle(572, 599, 599, 488, 623, 599);\n\n    triangle(-35, 599, -1, 488, 32, 599);\n    triangle(33, 599, 57, 488, 85, 599);\n    triangle(87, 599, 112, 488, 137, 599);\n    triangle(138, 599, 164, 488, 196, 599);\n    triangle(197, 599, 220, 488, 251, 599);\n    triangle(252, 599, 276, 488, 312, 599);\n    triangle(312, 599, 335, 488, 368, 599);\n    triangle(369, 599, 392, 488, 430, 599);\n    triangle(430, 599, 452, 488, 489, 599);\n    triangle(491, 599, 515, 488, 547, 599);\n    triangle(548, 599, 572, 488, 601, 599);\n};\n\n// =====================================================\n// ENEMY FUNCTIONS\n// =====================================================\n\nvar spawnEnemy = function() {\n    enemies.push({\n        x: random(20, 540),\n        y: random(-200, -50),\n        hp: 50,\n        lastHit: -1\n    });\n};\n\nvar moveEnemies = function() {\n    if (gameOver) {\n        return;\n    }\n\n    for (var i = 0; i < enemies.length; i++) {\n        var e = enemies[i];\n\n        if (e.x < x) {\n            e.x += 0.5;\n        } else if (e.x > x) {\n            e.x -= 0.5;\n        }\n\n        if (e.y < y) {\n            e.y += 0.5;\n        } else if (e.y > y) {\n            e.y -= 0.5;\n        }\n    }\n};\n\nvar drawEnemy = function(e) {\n    noStroke();\n    fill(7, 87, 0);\n    ellipse(e.x + 30, e.y + 70, 50, 50);\n    ellipse(e.x + 10, e.y + 90, 20, 20);\n    ellipse(e.x + 50, e.y + 90, 20, 20);\n\n    fill(255, 0, 0);\n    ellipse(e.x + 40, e.y + 80, 10, 10);\n    ellipse(e.x + 20, e.y + 80, 10, 10);\n\n    // Enemy health bar\n    fill(255, 0, 0);\n    rect(e.x + 5, e.y + 30, max(0, e.hp), 9, 50);\n};\n\n// =====================================================\n// COMBAT AND COLLISION FUNCTIONS\n// =====================================================\n\nvar separateEnemies = function() {\n    if (gameOver) {\n        return;\n    }\n\n    for (var i = 0; i < enemies.length; i++) {\n        for (var j = i + 1; j < enemies.length; j++) {\n            var e1 = enemies[i];\n            var e2 = enemies[j];\n            var d = dist(e1.x, e1.y, e2.x, e2.y);\n\n            if (d < 45) {\n                var overlap = 45 - d;\n                var dx = (e1.x - e2.x) / (d + 0.001);\n                var dy = (e1.y - e2.y) / (d + 0.001);\n\n                e1.x += dx * overlap * 0.5;\n                e1.y += dy * overlap * 0.5;\n                e2.x -= dx * overlap * 0.5;\n                e2.y -= dy * overlap * 0.5;\n            }\n        }\n    }\n};\n\nvar damageEnemies = function() {\n    if (gameOver) {\n        return;\n    }\n\n    // Work backwards so removing an enemy does not skip another one.\n    for (var i = enemies.length - 1; i >= 0; i--) {\n        var e = enemies[i];\n\n        // Sword damage: each enemy can be hit once per swing.\n        if (attackTimer > 0 && e.lastHit !== attackId) {\n            var swordDistance = dist(\n                e.x + 30,\n                e.y + 70,\n                x + 59,\n                y + 25\n            );\n\n            if (swordDistance < 55) {\n                e.hp -= 5;\n                e.lastHit = attackId;\n            }\n        }\n\n        // Shield damage\n        if (forceField) {\n            var fieldDistance = dist(\n                e.x + 30,\n                e.y + 70,\n                x + 35,\n                y + 100\n            );\n\n            if (fieldDistance < 100) {\n                e.hp -= 0.5;\n            }\n        }\n\n        // Enemy defeated\n        if (e.hp <= 0) {\n            SC += 1;\n            enemies.splice(i, 1);\n            \n        } else {\n            // Contact damage\n            var playerDistance = dist(\n                e.x + 30,\n                e.y + 70,\n                x + 35,\n                y + 106\n            );\n\n            // The active shield protects the player from contact.\n            if (playerDistance < 40 && !forceField) {\n                H -= 0.5;\n\n                if (H <= 0) {\n                    H = 0;\n                    gameOver = true;\n                }\n            }\n        }\n        \n        if (SC >= 100) {\n            \n            maxEnemies = 40;\n            \n        } else if (SC >= 200) {\n            \n            maxEnemies = 50;\n            \n        } else if (SC >= 400) {\n            \n            maxEnemies = 100;\n            \n        }\n        \n    }\n};\n\n// =====================================================\n// HEALTH AND INTERFACE\n// =====================================================\n\nvar updateHealth = function() {\n    if (!gameOver && H < maxHealth) {\n        H += 0.1;\n        H = min(H, maxHealth);\n    }\n};\n\nvar drawUI = function() {\n    noStroke();\n\n    // Health background and bar\n    fill(60, 60, 60);\n    rect(105, 30, 400, 19, 50);\n\n    fill(255, 0, 0);\n    rect(105, 30, max(0, H), 19, 50);\n\n    // Energy background and bar\n    fill(60, 60, 60);\n    rect(105, 60, 400, 19, 50);\n\n    fill(0, 170, 255);\n    rect(105, 60, max(0, energy), 19, 50);\n\n    // Labels and score\n    fill(255, 255, 255);\n    textSize(18);\n    text(\"HP\", 65, 47);\n    text(\"EN\", 65, 77);\n    text(\"Score: \" + SC, 15, 22);\n\n    if (shieldLocked && !gameOver) {\n        textSize(14);\n        text(\"Shield recharging...\", 105, 96);\n    }\n    \n};\n\nvar drawEndScreen = function() {\n    \n    if (gameOver) {\n        noStroke();\n        fill(140, 31, 31);\n        rect(0, 0, 600, 600);\n\n        fill(11, 110, 0);\n        textSize(85);\n        text(\n            \"      You lose \\n       Score:\" + SC +\n            \"\\nPost your score \\n     in the T&T\",\n            7,\n            136\n        );\n    }\n};\n\n// =====================================================\n// MAIN DRAW LOOP\n// =====================================================\n\ndraw = function() {\n    background(0, 0, 0);\n\n    // Update player and shield\n    movePlayer();\n    updateAttack();\n    updateShield();\n\n    // Draw the player and environment\n    drawPlayer();\n    drawSpikes();\n\n    // Keep the enemy count at its maximum during gameplay.\n    if (!gameOver && enemies.length < maxEnemies) {\n        spawnEnemy();\n    }\n\n    // Update enemies and resolve their overlaps.\n    moveEnemies();\n    separateEnemies();\n\n    // Draw enemies and apply combat effects.\n    for (var i = 0; i < enemies.length; i++) {\n        drawEnemy(enemies[i]);\n    }\n\n    damageEnemies();\n    updateHealth();\n\n    // Interface and end screens\n    drawUI();\n    drawEndScreen();\n};\n\n// =====================================================\n// INPUT\n// =====================================================\n\nkeyPressed = function() {\n    // Start a sword swing only when SPACE is first pressed.\n    if (keyCode === 32 && !keys[32] &&\n        !gameOver && attackCooldown === 0) {\n        attackTimer = 12;\n        attackCooldown = 20;\n        attackId++;\n    }\n\n    keys[keyCode] = true;\n};\n\nkeyReleased = function() {\n    keys[keyCode] = false;\n};\n",
+    "configVersion": 0,
+    "created": "2026-11-15T21:34:48.167006Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        1,
+        6
+      ],
+      [
+        10,
+        26
+      ],
+      [
+        65,
+        82
+      ],
+      [
+        84,
+        99
+      ],
+      [
+        101,
+        125
+      ],
+      [
+        131,
+        194
+      ],
+      [
+        196,
+        219
+      ],
+      [
+        225,
+        252
+      ],
+      [
+        258,
+        265
+      ],
+      [
+        267,
+        287
+      ],
+      [
+        289,
+        303
+      ],
+      [
+        309,
+        332
+      ],
+      [
+        334,
+        412
+      ],
+      [
+        418,
+        423
+      ],
+      [
+        425,
+        454
+      ],
+      [
+        456,
+        472
+      ],
+      [
+        478,
+        510
+      ],
+      [
+        516,
+        526
+      ],
+      [
+        528,
+        530
+      ]
+    ],
+    "id": "4975245736656896"
+  },
+  "slug": "zombie-invasion",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 9,
+  "title": "Zombie invasion",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Zombie invasion",
+  "upVoted": false,
+  "url": "/computer-programming/zombie-invasion/4779904672317440",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

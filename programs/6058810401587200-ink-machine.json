@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2019-12-09T15:17:12.864761Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_680452438940657742847400",
+    "kaid": "kaid_680452438940657742847400",
+    "nickname": "cαmεrοn rαυτmαnn- CamPun™",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/croute/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6058810401587200",
+  "imagePath": "/computer-programming/ink-machine/6058810401587200/5950984278736896.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP7Ny87hCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//main structure\nnoStroke();\nfill(144, 233, 245);\nquad(0, 50, 325, 50, 325, 300, 0, 300);\nquad(324, 50, 356, 49, 379, 146, 325, 159);\nquad(324, 150, 378, 140, 378, 291, 325, 300);\n\n//highlightz\nstroke(255, 255, 255, 150);\nstrokeWeight(2);\nline(308, 50, 333, 150);\nline(378, 147, 335, 150);\nline(333, 298, 333, 150);\n\n//controlz\nnoStroke();\nfill(242, 225, 184, 170);\nquad(320, 61, 351, 61, 363, 99, 329, 97);\n\npushMatrix();\ntranslate(12, 40);\nquad(320, 61, 351, 61, 360, 97, 329, 97);\npopMatrix();\n\nstroke(255, 255, 255);\nstrokeWeight(1);\nfill(214, 214, 214);\n\npushMatrix();\nrotate(-23);\nellipse(290, 205, 7, 9);\nellipse(285, 244, 7, 9);\npopMatrix();\n\nstroke(161, 161, 161);\nstrokeWeight(2);\nfill(255, 0, 0, 130);\n\npushMatrix();\nrotate(-23);\nellipse(273, 199, 5, 6);\nellipse(267, 238, 5, 6);\nellipse(271, 213, 5, 6);\nellipse(265, 252, 5, 6);\npopMatrix();\n\nnoStroke();\nfill(0, 0, 0);\n\npushMatrix();\nrotate(59);\nrect(252, -257, 8, 11, 3);\nrect(291, -247, 8, 11, 3);\npopMatrix();\n\n//vent\nfill(151, 223, 232);\nstroke(199, 199, 199);\nstrokeWeight(1);\n\nquad(340, 223, 372, 219, 372, 286, 338, 293);\n\nstroke(255, 255, 255, 150);\nstrokeWeight(2);\n\nfor (var i = 230; i < 260; i += 6) {\n    \n    line(344, i, 353, i - 1.5);\n    \n}\n\n\npushMatrix();\ntranslate(0, -1);\n\nfor (var i = 230; i < 260; i += 6) {\n    \n    line(360, i, 369, i - 1.5);\n}\n\npopMatrix();\n\n\npushMatrix();\ntranslate(0, 2);\n\nstroke(196, 196, 196, 150);\nstrokeWeight(1);\n\nfor (var i = 230; i < 260; i += 6) {\n    \n    line(344, i, 353, i - 1.5);\n    \n}\n\n\npushMatrix();\ntranslate(0, -1);\n\nfor (var i = 230; i < 260; i += 6) {\n    \n    line(360, i, 369, i - 1.5);\n}\n\npopMatrix();\n\npopMatrix();\n\nnoStroke();\nfill(0, 0, 0);\nellipse(340, 226, 2, 2);\nellipse(369, 222, 2, 2);\nellipse(343, 287, 2, 2);\nellipse(368, 282, 2, 2);\n\n//hatch opening\nstroke(92, 92, 92);\nstrokeWeight(4);\nquad(265, 61, 300, 61, 320, 149, 284, 155);\nquad(284, 155, 320, 148, 320, 184, 284, 188);\n\n//cover\nstroke(0, 0, 0);\nstrokeWeight(6);\nline(288, 155, 315, 148);\n\n//innardz\nnoStroke();\nfill(66, 66, 66);\n\npushMatrix();\nrotate(-19);\nrect(235, 212, 15, 49, 5);\npopMatrix();\n\nstroke(176, 176, 176);\nstrokeWeight(4);\nline(284, 139, 313, 121);\nline(297, 140, 313, 135);\n\nstroke(92, 92, 92);\nstrokeWeight(6);\nnoFill();\narc(308, 95, 10, 50, 70, 192);\n\nstroke(255, 241, 115);\nstrokeWeight(3);\narc(283, 95, 8, 61, -78, 117);\narc(276, 95, 14, 67, -78, 69);\n\nstroke(176, 176, 176);\nstrokeWeight(10);\narc(276, 85, 2, 82, -197, -148);\n\n\nnoStroke();\n\n//hatch\nfill(144, 233, 245);\nquad(233, 51, 268, 26, 335, 0, 267, 50);\n\nfill(102, 102, 102);\nquad(266, 51, 337, 0, 380, 0, 307, 50);\n\nstroke(51, 51, 51);\nstrokeWeight(6);\nline(376, 0, 388, 11);\nline(337, 47, 388, 11);\nline(281, 50, 352, 0);\n\nstroke(145, 145, 145);\nstrokeWeight(3);\nline(256, 69, 278, 52);\nline(308, 69, 333, 49);\n\n//side panel\nstroke(0, 0, 0);\nstrokeWeight(1);\nline(241, 299, 241, 62);\nline(248, 299, 248, 62);\nline(207, 299, 207, 62);\nline(200, 299, 200, 62);\n\nnoStroke();\nfill(99, 99, 99);\nrect(207, 62, 34, 200);\n\nfor(var j = 67; j < 298; j += 57) {\n    \n    ellipse(204, j, 3, 3);\n    ellipse(245, j, 3, 3);\n}\n\n//shelf\nstroke(255, 255, 255);\nfill(144, 233, 245);\nquad(190, 198, 260, 211, 261, 218, 194, 210);\n\npushMatrix();\nrotate(-42);\nrect(-20, 275, 28, 11, 5);\npopMatrix();\n\n//cover\nnoStroke();\nellipse(193, 206, 7, 7);\n\nnoStroke();\nfill(51, 51, 51);\nellipse(215, 208, 7, 7);\nellipse(229, 209, 7, 7);\nellipse(178, 217, 7, 7);\n\nfill(80, 194, 162);\nquad(188, 200, 249, 185, 305, 190, 269, 208);\nquad(263, 208, 303, 189, 301, 204, 263, 218);\n\nfill(122, 122, 122);\nnoStroke();\n\npushMatrix();\nrotate(-22);\n\nfor(var s = 164; s < 202; s += 5) {\n    for(var t = 279; t < 304; t += 5) {\n    \n    ellipse(s, t, 3, 3);\n    ellipse(s - 26, t - 24, 3, 3);\n     \n    }\n\n}\n\npopMatrix();\n\nellipse(200, 200, 3, 3);\nellipse(205, 199, 3, 3);\nellipse(212, 200, 3, 3);\nellipse(299, 197, 3, 3);\n\n//cover\nfill(99, 99, 99);\nquad(206, 124, 240, 182, 242, 182, 229, 192);\n\nstroke(215, 242, 234, 150);\nstrokeWeight(3);\nline(188, 200, 249, 185);\nline(262, 206, 301, 192);\n\nfill(144, 233, 245);\nstroke(255, 255, 255);\nstrokeWeight(1);\nquad(214, 140, 295, 191, 279, 188, 213, 146);\n\npushMatrix();\ntranslate(-17, -2);\nquad(231, 153, 290, 191, 275, 188, 230, 159);\npopMatrix();\n\npushMatrix();\ntranslate(-38, 15);\nquad(214, 140, 295, 191, 279, 188, 213, 146);\npopMatrix();\n\npushMatrix();\ntranslate(-55, 13);\nquad(231, 153, 290, 191, 275, 188, 230, 159);\npopMatrix();\n\nellipse(216, 149, 15, 15);\nellipse(247, 204, 15, 15);\n\nnoStroke();\nfill(46, 46, 46);\n\nellipse(216, 149, 8, 8);\nellipse(247, 204, 8, 8);\n\n//platform\nfill(144, 233, 245);\n\npushMatrix();\nrotate(-73);\nrect(-366, 53, 38, 242);\npopMatrix();\n\nquad(-168, 298, 315, 300, 315, 400, 187, 400);\n\nfill(115, 85, 15);\nquad(-2, 342, 126, 323, 315, 354, 187, 382);\n\nstroke(26, 26, 26);\nstrokeWeight(1);\nline(0, 346, 188, 386);\nline(0, 351, 188, 391);\nline(188, 386, 313, 359);\nline(188, 391, 313, 364);\nline(188, 387, 188, 400);\nline(0, 384, 64, 400);\n\n//blockz\nnoStroke();\nfill(0, 0, 0);\nquad(187, 372, 212, 367, 212, 374, 187, 379);\nquad(176, 372, 198, 366, 212, 368, 196, 376);\nquad(175, 372, 187, 371, 188, 379, 175, 379);\n\npushMatrix();\n\nrotate(24);\ntranslate(80, -96);\n\nquad(177, 372, 212, 365, 212, 373, 180, 380);\nquad(176, 371, 206, 366, 212, 371, 196, 373);\nquad(205, 366, 222, 363, 224, 370, 212, 374);\n\npopMatrix();\n\n\npushMatrix();\n\nrotate(24);\ntranslate(-9, -77);\n\nquad(177, 372, 212, 365, 212, 373, 180, 380);\nquad(176, 371, 206, 366, 212, 371, 196, 373);\nquad(205, 366, 222, 363, 224, 370, 212, 374);\n\npopMatrix();\n\n//holez\nfill(71, 71, 71);\nstroke(145, 145, 145);\nstrokeWeight(1);\nellipse(42, 344, 4, 4);\nellipse(55, 347, 4, 4);\nellipse(68, 350, 4, 4);\nellipse(128, 362, 4, 4);\nellipse(140, 365, 4, 4);\nellipse(153, 368, 4, 4);\nellipse(190, 375, 4, 4);\nellipse(201, 373, 4, 4);\n\n//piston\nnoStroke();\nfill(158, 158, 158);\n\npushMatrix();\nrotate(12);\nrect(150, 326, 44, 4, 5);\npopMatrix();\n\nstroke(224, 224, 224);\nstrokeWeight(1);\nline(81, 350, 122, 360);\n\n//cylinderz\nstroke(54, 54, 54);\nnoFill();\nstrokeWeight(4);\narc(307, 378, 17, 30, 42, 308);\narc(238, 386, 17, 30, 42, 308);\n\nfill(0, 0, 0);\nnoStroke();\n\npushMatrix();\nrotate(4);\ntranslate(16, -17);\n\nrect(239, 230, 20, 8, 5);\nrect(200, 221, 41, 27, 9);\n\npopMatrix();\n\npushMatrix();\nrotate(8);\nrect(266, 322, 46, 8, 5);\n\npopMatrix();\n\nfill(219, 219, 219);\nstroke(179, 179, 179);\nstrokeWeight(2);\nellipse(272, 234, 17, 30);\nellipse(317, 377, 20, 30);\nellipse(274, 367, 22, 30);\nellipse(247, 382, 27, 30);\n\nnoFill();\nstroke(232, 232, 232);\nstrokeWeight(6);\narc(270, 235, 17, 31, 74, 265);\narc(243, 383, 17, 31, 74, 278);\narc(271, 368, 17, 31, 77, 296);\narc(313, 376, 17, 31, 77, 296);\n\nstroke(179, 179, 179);\nstrokeWeight(3);\narc(273, 235, 18, 31, 266, 442);\narc(249, 382, 18, 31, 255, 451);\narc(277, 368, 19, 30, 273, 436);\narc(320, 377, 15, 29, 271, 463);\n\nnoStroke();\nfill(61, 61, 61);\nellipse(269, 236, 3, 7);\nellipse(314, 377, 3, 7);\nellipse(271, 368, 3, 7);\nellipse(245, 382, 3, 7);\n\n//highlitez\nstroke(179, 179, 179);\nnoFill();\nstrokeWeight(1);\narc(216, 235, 18, 39, 506, 593);\narc(241, 238, 18, 39, 506, 593);\n\nline(234, 234, 259, 236);\n\n//ink jets\npushMatrix();\ntranslate(0, -20);\n\nfill(179, 179, 179);\nstroke(235, 232, 235);\nstrokeWeight(1);\n\npushMatrix();\nrotate(4);\n\nellipse(240, 343, 5, 10);\n\nnoStroke();\nfill(36, 30, 19);\n\npushMatrix();\nrotate(41);\nrect(316, 143, 25, 25);\npopMatrix();\n\nquad(132, 316, 143, 317, 130, 337, 119, 334);\n\nfill(179, 179, 179);\nstroke(235, 232, 235);\nstrokeWeight(1);\n\nellipse(137, 338, 5, 10);\n\nnoStroke();\nfill(201, 201, 201);\nrect(129, 332, 6, 11, 2);\n\nfill(230, 230, 230);\n\npushMatrix();\nrotate(5);\nrect(145, 320, 14, 8, 2);\npopMatrix();\n\nnoFill();\nstroke(186, 186, 186);\nstrokeWeight(5);\narc(120, 336, 8, 9, 151, 212);\n\n\nnoFill();\nstroke(56, 56, 56);\nstrokeWeight(8);\narc(191, 338, 8, 32, 151, 212);\n\nstroke(0, 0, 0);\narc(184, 337, 8, 34, 151, 212);\n\nnoStroke();\nfill(54, 54, 54);\nquad(161, 323, 177, 324, 177, 347, 161, 345);\n\nnoFill();\nstroke(255, 255, 255);\nstrokeWeight(6);\narc(160, 334, 8, 32, 151, 212);\n\nnoStroke();\nfill(230, 230, 230);\nquad(145, 328, 155, 322, 154, 345, 145, 341);\n\nnoStroke();\nfill(240, 237, 240);\nquad(198, 323, 214, 325, 211, 356, 197, 354);\n\nstroke(201, 201, 201);\nstrokeWeight(6);\narc(214, 341, 8, 25, 38, 315);\n\nstroke(0, 0, 0);\nstrokeWeight(4);\narc(221, 341, 8, 25, 150, 211);\n\nstroke(235, 235, 235);\nstrokeWeight(3);\nnoFill();\narc(225, 341, 8, 15, 151, 212);\n\nnoStroke();\nfill(201, 201, 201);\nrect(222, 336, 10, 11, 2);\n\nfill(214, 214, 214);\nrect(232, 337, 6, 11, 2);\n\nnoFill();\nstroke(43, 43, 43);\nstrokeWeight(8);\narc(199, 340, 8, 53, 151, 212);\n\npopMatrix();\n\npopMatrix();\n\n//knobz\nfill(0, 0, 0);\nellipse(170, 288, 11, 11);\nellipse(151, 292, 11, 11);\n\nnoStroke();\nfill(221, 235, 234);\n\npushMatrix();\nrotate(10);\nrect(214, 255, 7, 30, 3);\npopMatrix();\n\nfill(166, 166, 166);\n\npushMatrix();\nrotate(5);\nrect(174, 282, 4, 19, 3);\npopMatrix();\n\npushMatrix();\nrotate(69);\nrect(358, -22, 2, 6, 3);\npopMatrix();\n\nfill(173, 2, 2);\nellipse(141, 331, 11, 11);\n\n//highlitez & details\nfill(255, 255, 255, 150);\nellipse(139, 331, 3, 3);\nellipse(150, 294, 3, 3);\nellipse(171, 286, 3, 3);\n\nnoFill();\nstroke(189, 187, 187);\nellipse(163, 324, 4, 4);\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+    "configVersion": 4,
+    "created": "2019-12-13T21:16:25.75832Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5950984278736896"
+  },
+  "slug": "ink-machine",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 19,
+  "title": "Ink Machine",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Ink Machine",
+  "upVoted": false,
+  "url": "/computer-programming/ink-machine/6058810401587200",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

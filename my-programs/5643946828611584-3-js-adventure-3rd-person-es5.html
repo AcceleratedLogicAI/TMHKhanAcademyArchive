@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>3.js Adventure - 3rd Person ES5</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { margin: 0; overflow: hidden; background: #000; font-family: sans-serif; }
+        canvas { width: 100%; height: 100%; display: block; }
+        
+        .overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            color: white; text-align: center;
+            background: rgba(0,0,0,0.5);
+            z-index: 10;
+        }
+
+        #nextScreen, #gameOverScreen {
+            display: none;
+        }
+
+        #nextScreen { background: rgba(20, 40, 80, 0.9); }
+        #gameOverScreen { background: rgba(80, 20, 20, 0.9); }
+
+        .btn {
+            background: #fff; color: #000;
+            padding: 15px 30px; border: none;
+            border-radius: 8px; font-weight: bold;
+            cursor: pointer; margin-top: 20px;
+            font-size: 1.1em;
+        }
+
+        .btn:hover { background: #eee; }
+    </style>
+</head>
+<body>
+    <div id="startScreen" class="overlay">
+        <h1>3D ADVENTURE</h1>
+        <p>Reach the <b>Golden Pillar</b>!</p>
+        <p>Avoid the red enemies.</p>
+        <p>WASD to Move | Mouse to Rotate Camera</p>
+        <button class="btn" id="startBtn">START GAME</button>
+    </div>
+
+    <div id="nextScreen" class="overlay">
+        <h1 style="color: #ffd700;">VICTORY!</h1>
+        <p>You reached the safe zone.</p>
+        <button class="btn" onclick="location.reload()">PLAY AGAIN</button>
+    </div>
+
+    <div id="gameOverScreen" class="overlay">
+        <h1 style="color: #ff4444;">GAME OVER</h1>
+        <p>An enemy caught you.</p>
+        <button class="btn" onclick="location.reload()">TRY AGAIN</button>
+    </div>
+
+    <canvas id="uiCanvas"></canvas>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        var uiCanvas = document.getElementById("uiCanvas");
+        var startScreen = document.getElementById("startScreen");
+        var nextScreen = document.getElementById("nextScreen");
+        var gameOverScreen = document.getElementById("gameOverScreen");
+        var startBtn = document.getElementById("startBtn");
+        
+        var gameState = "menu"; 
+
+        // --- INPUT OBJECT ---
+        var input = (function() {
+            var output = {
+                movementX: 0,
+                movementY: 0,
+                keys: {},
+                update: function() {
+                    this.movementX = 0;
+                    this.movementY = 0;
+                }
+            };
+
+            startBtn.onclick = function() {
+                if (gameState === "menu") {
+                    var lock = uiCanvas.requestPointerLock || uiCanvas.mozRequestPointerLock;
+                    if (lock) lock.call(uiCanvas);
+                }
+            };
+
+            var pointerChange = function() {
+                if (document.pointerLockElement === uiCanvas || document.mozPointerLockElement === uiCanvas) {
+                    gameState = "playing";
+                    startScreen.style.display = "none";
+                } else {
+                    if (gameState === "playing") {
+                        gameState = "menu";
+                        startScreen.style.display = "flex";
+                    }
+                }
+            };
+
+            document.addEventListener('pointerlockchange', pointerChange, false);
+            document.addEventListener('mozpointerlockchange', pointerChange, false);
+
+            window.addEventListener('mousemove', function(e) {
+                if (document.pointerLockElement === uiCanvas || document.mozPointerLockElement === uiCanvas) {
+                    output.movementX += (e.movementX || e.mozMovementX || 0);
+                    output.movementY += (e.movementY || e.mozMovementY || 0);
+                }
+            }, false);
+
+            window.addEventListener('keydown', function(e) { 
+                output.keys[e.key.toLowerCase()] = true; 
+            }, false);
+
+            window.addEventListener('keyup', function(e) { 
+                output.keys[e.key.toLowerCase()] = false; 
+            }, false);
+
+            return output;
+        })();
+
+        // --- THREE.JS SETUP ---
+        var scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x87CEEB);
+        scene.fog = new THREE.FogExp2(0x87CEEB, 0.015);
+
+        var camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        var renderer = new THREE.WebGLRenderer({ canvas: uiCanvas, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        var ambient = new THREE.AmbientLight(0xffffff, 0.6);
+        scene.add(ambient);
+        var sun = new THREE.DirectionalLight(0xffffff, 0.6);
+        sun.position.set(10, 20, 10);
+        scene.add(sun);
+
+        // --- TERRAIN GENERATION (ES5) ---
+        var worldSize = 100;
+        var segments = 40;
+        var terrainGeo = new THREE.PlaneGeometry(worldSize, worldSize, segments, segments);
+        var vertices = terrainGeo.attributes.position.array;
+        
+        // Simple height noise
+        for (var i = 0; i < vertices.length; i += 3) {
+            var x = vertices[i];
+            var y = vertices[i+1];
+            // Sine waves to simulate hills
+            vertices[i+2] = Math.sin(x * 0.1) * Math.cos(y * 0.1) * 2;
+        }
+        terrainGeo.computeVertexNormals();
+        var terrain = new THREE.Mesh(
+            terrainGeo, 
+            new THREE.MeshLambertMaterial({ color: 0x558855 })
+        );
+        terrain.rotation.x = -Math.PI / 2;
+        scene.add(terrain);
+
+        // --- PLAYER (3rd Person Character) ---
+        var playerGroup = new THREE.Group();
+        var body = new THREE.Mesh(new THREE.BoxGeometry(0.6, 1.2, 0.4), new THREE.MeshLambertMaterial({color: 0x3366ff}));
+        body.position.y = 0.6;
+        playerGroup.add(body);
+        var head = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.4, 0.4), new THREE.MeshLambertMaterial({color: 0xffccaa}));
+        head.position.y = 1.4;
+        playerGroup.add(head);
+        scene.add(playerGroup);
+
+        // --- ENEMIES ---
+        var enemies = [];
+        for (var i = 0; i < 8; i++) {
+            var enemy = new THREE.Mesh(
+                new THREE.SphereGeometry(0.5, 12, 12),
+                new THREE.MeshLambertMaterial({ color: 0xff4444 })
+            );
+            enemy.position.set(
+                Math.random() * 80 - 40,
+                1,
+                Math.random() * 80 - 40
+            );
+            // Ensure they don't spawn on player
+            if (enemy.position.length() < 10) enemy.position.x += 20;
+            scene.add(enemy);
+            enemies.push(enemy);
+        }
+
+        // --- GOAL ---
+        var goal = new THREE.Mesh(
+            new THREE.CylinderGeometry(1, 1, 10, 16),
+            new THREE.MeshPhongMaterial({ color: 0xffd700, emissive: 0x554400 })
+        );
+        goal.position.set(35, 5, -35);
+        scene.add(goal);
+
+        // Camera Logic Vars
+        var pitch = 0;
+        var yaw = 0;
+
+        window.onresize = function() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        };
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            if (gameState === "playing") {
+                // 1. Camera Rotation
+                yaw -= input.movementX * 0.004;
+                pitch -= input.movementY * 0.004;
+                pitch = Math.max(-0.8, Math.min(0.4, pitch)); // Limit looking up/down
+
+                // 2. Player Movement
+                var speed = input.keys["shift"] ? 0.2 : 0.1;
+                var moveX = 0;
+                var moveZ = 0;
+
+                if (input.keys['w']) moveZ -= speed;
+                if (input.keys['s']) moveZ += speed;
+                if (input.keys['a']) moveX -= speed;
+                if (input.keys['d']) moveX += speed;
+
+                // Move relative to yaw
+                var sin = Math.sin(yaw);
+                var cos = Math.cos(yaw);
+                playerGroup.position.x += moveX * cos + moveZ * sin;
+                playerGroup.position.z += moveX * -sin + moveZ * cos;
+                playerGroup.rotation.y = yaw;
+
+                // Simple Ground Stick (Matches terrain noise formula)
+                playerGroup.position.y = Math.sin(playerGroup.position.x * 0.1) * Math.cos(playerGroup.position.z * 0.1) * 2;
+
+                // 3. Camera Positioning (3rd Person)
+                var camDistance = 6;
+                camera.position.x = playerGroup.position.x - Math.sin(yaw) * Math.cos(pitch) * camDistance;
+                camera.position.z = playerGroup.position.z - Math.cos(yaw) * Math.cos(pitch) * camDistance;
+                camera.position.y = playerGroup.position.y + 2 - Math.sin(pitch) * camDistance;
+                camera.lookAt(playerGroup.position.x, playerGroup.position.y + 1, playerGroup.position.z);
+
+                // 4. Enemy AI & Collision
+                for (var i = 0; i < enemies.length; i++) {
+                    var en = enemies[i];
+                    // Move towards player
+                    var dx = playerGroup.position.x - en.position.x;
+                    var dz = playerGroup.position.z - en.position.z;
+                    var angle = Math.atan2(dx, dz);
+                    en.position.x += Math.sin(angle) * 0.03;
+                    en.position.z += Math.cos(angle) * 0.03;
+                    en.position.y = Math.sin(en.position.x * 0.1) * Math.cos(en.position.z * 0.1) * 2 + 1;
+
+                    // Hit Test
+                    var dist = Math.sqrt(dx*dx + dz*dz);
+                    if (dist < 1.0) {
+                        gameState = "gameover";
+                        document.exitPointerLock();
+                        gameOverScreen.style.display = "flex";
+                    }
+                }
+
+                // 5. Win Condition
+                var gdx = playerGroup.position.x - goal.position.x;
+                var gdz = playerGroup.position.z - goal.position.z;
+                var goalDist = Math.sqrt(gdx*gdx + gdz*gdz);
+                if (goalDist < 2) {
+                    gameState = "success";
+                    document.exitPointerLock();
+                    nextScreen.style.display = "flex";
+                }
+            }
+
+            input.update();
+            renderer.render(scene, camera);
+        }
+
+        animate();
+    </script>
+</body>
+</html>

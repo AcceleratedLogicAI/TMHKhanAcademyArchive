@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-16T15:55:47.218112Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_705925867208151877881149",
+    "kaid": "kaid_705925867208151877881149",
+    "nickname": "LittleMoose",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/LittleMoose14/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6558967113629696",
+  "imagePath": "/computer-programming/fat-goose-tries-to-run-look-at-him-go/6558967113629696/6602581365669888.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvHiKvTCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//aw you silly goose \n\n\n\nsmooth();\n\nvar Goose = (function() {\n    Goose = function() {\n        this.timer = 0;\n        this.timer2 = 0;\n        this.mouthOpen = 0;\n        this.goHonk = false;\n    };\n    \n    var Honks = [];\n    var honk = (function() {\n        honk = function (x, y, x2, y2) {\n            this.x = x;\n            this.y = y;\n            this.x2 = x2;\n            this.y2 = y2;\n            this.rot = 0;\n            this.endTime = 10;\n        };\n        \n        honk.prototype = {\n            display: function() {\n                stroke(186, 186, 186);\n                line(this.x, this.y, this.x2, this.y2);\n            },\n            \n            update: function() {\n                this.rot = atan2(this.y-this.y2, this.x-this.x2);\n                this.x -= cos(this.rot)*5;\n                this.y -= sin(this.rot)*5;\n                \n                this.x2 -= cos(this.rot)*2;\n                this.y2 -= sin(this.rot)*2;\n                this.endTime --;\n            },\n            \n            end: function() {\n                return this.endTime <= 0;\n            }\n        \n        };\n        return honk;\n    })();\n    \n    Goose.prototype = {\n    \n        paw: function(x, y, r, r2) {\n            pushMatrix();\n                translate(x, y);\n                rotate(r);\n                \n                    stroke(189, 117, 0);\n                    rect(-2, 41, 3, 20);\n         \n            \n            pushMatrix();\n            translate(0, 58);\n                rotate(r2);            \n                \n                    fill(189, 117, 0);\n                    beginShape();\n                        vertex(1, 1);\n                        vertex(15, 5);\n                        vertex(15, 6);\n                        vertex(-6, 6);\n                        vertex(-6, 5);\n                        vertex(-3, 2);\n                    endShape();\n            popMatrix();\n                  popMatrix(); \n        },\n        \n        mouth: function  () {\n        \n            \n            if(this.timer > random(5, 100)) {\n                this.mouthOpen = 1; \n            }    \n        \n            if(this.timer2 === 1) {\n                Honks.push(new honk(74, -80, 86, -65));\n                Honks.push(new honk(74, -93, 101, -92));\n                Honks.push(new honk(74, -107, 96, -125));\n            }        \n            \n            if(this.mouthOpen) {\n                \n                this.timer2 ++;\n                \n                if(this.timer2 > 10) {\n                    this.timer2 = 0;\n                    this.timer = 0;\n                    this.mouthOpen = 0;\n                }\n            }\n        \n            \n            this.timer += 0.8;\n            \n            if(this.mouthOpen) {\n                stroke(163, 103, 0);\n                fill(219, 139, 0);\n                triangle(33, -102, 57, -103, 32, -94);\n                triangle(33, -96, 57, -89, 29, -88);\n                \n                stroke(186, 186, 186);\n                //line(74, -80, 86, -65);\n                //line(74, -93, 101, -92);\n                //line(74, -107, 96, -125);\n                \n                \n                \n            }else {\n                stroke(163, 103, 0);\n                fill(219, 139, 0);\n                triangle(33, -102, 57, -91, 29, -88);        \n            }\n            \n            \n            \n        },\n        \n        goose: function(x, y, speed, dir, headR) {\n            \n            pushMatrix();\n            translate(x, y-abs(15*sin(frameCount*speed)));\n            scale(dir, 1);\n            smooth();\n                \n                \n                /** head **/\n                    pushMatrix();\n                    translate(0, 0);\n                    rotate(2*sin(frameCount*speed)+headR);\n                    \n                        fill(255, 255, 255);\n                        stroke(181, 181, 181);\n                        \n                        strokeWeight(3);\n                        beginShape();\n                            vertex(-9, -39);\n                            bezierVertex(16, -49, -18, -56, -4, -98);\n                            bezierVertex(9, -117, 25, -103, 25, -92);\n                            bezierVertex(28, -76, -7, -89, 37, -14);\n                        endShape();\n                        \n                    // this is janky...\n                    pushMatrix(); \n                    translate(10, -92);\n                    rotate(-headR);\n                    \n                        arc(0, 0, 30, 30, -165+headR, 62+headR);\n                       \n                        translate(10, 100);\n                        rotate(-16);\n                       \n                        this.mouth();                        \n                        stroke(012);\n                        fill(0);\n                        ellipse(18, -101, 5, 5);\n                      \n                        \n                        \n                        \n                        for(var i = 0; i < Honks.length; i++) {\n                            Honks[i].display();\n                            Honks[i].update();\n                            \n                            if(Honks[i].end()) {\n                                Honks.splice(i, 1);\n                            }\n                        }\n                        popMatrix(); \n                    popMatrix();\n              \n              \n                /** back paw **/\n                    \n                    this.paw(0, -10*cos(frameCount*speed), -25*sin(frameCount*speed), -20*cos(frameCount*speed)-15);\n                    \n                    pushMatrix();\n                    translate(0, 0);\n                    rotate(-15*sin(frameCount*speed));\n                    \n                        fill(255);\n                        stroke(181);\n                        arc(0, 24, 36, 45, 0, 180);\n                        \n                    popMatrix();  \n                    \n                /** body **/\n                \n                    stroke(181, 181, 181);\n                    strokeWeight(3);\n                    fill(255);\n                    \n                    ellipse(0, 0, 80, 80);\n            \n                /** tail **/\n                    \n                    pushMatrix();\n                    rotate(-15+5*sin(frameCount*speed*-2));\n                    \n                        beginShape();\n                            vertex(-32, -24);\n                            bezierVertex(-43, -9, -43, -12, -58, -27);\n                            bezierVertex(-65, -28, -65, 0, -53, 0);\n                            bezierVertex(-61, -1, -65, 15, -47, 15);\n                            bezierVertex(-52, 25, -55, 25, -28, 28);\n                        endShape();\n                        \n                    popMatrix();\n                        \n                \n                /** paws **/\n                \n                    this.paw(0, 10*cos(frameCount*speed), 25*sin(frameCount*speed), 20*cos(frameCount*speed)-15);\n                    \n                    \n                    pushMatrix();\n                    translate(0, 0);\n                    rotate(15*sin(frameCount*speed));\n                    \n                        fill(255);\n                        stroke(181);\n                        arc(0, 24, 36, 45, 0, 180);\n                        \n                    popMatrix();\n        \n                /** wan- ahem. wing **/\n                \n                    pushMatrix();\n                    rotate(-5+10*sin(frameCount*speed*2));\n                    \n                        beginShape();\n                        vertex(18, -35);\n                        bezierVertex(-16, -51, -44, -39, -51, -29);\n                        bezierVertex(-47, -24, -40, -26, -38, -26);\n                        vertex(-44, -21);\n                        bezierVertex(-45, -23, -43, -13, -28, -18);\n                        bezierVertex(-10, -5, 6, -13, 13, -18);\n                        endShape();\n                    \n                    popMatrix();\n                \n            \n            popMatrix();\n            \n        }\n    };\nreturn Goose;\n})();\n\nvar topG = new Goose();\n\n\nvar x = 0;\ndraw = function() {\n    background(237, 237, 237);\n\n    topG.goose(x, 387, 8, 1, 20*sin(frameCount*5)+50);\n    \n    if(x > width + 100) {\n        x = -100;\n    }\n    x += 8;\n    \n};\n\nmouseClicked = function() {\n    \n};\n",
+    "configVersion": 0,
+    "created": "2024-08-17T14:19:53.630076Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        15,
+        47
+      ]
+    ],
+    "id": "6602581365669888"
+  },
+  "slug": "fat-goose-tries-to-run-look-at-him-go",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 40,
+  "title": "fat goose tries to run look at him go",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "fat goose tries to run look at him go",
+  "upVoted": false,
+  "url": "/computer-programming/fat-goose-tries-to-run-look-at-him-go/6558967113629696",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

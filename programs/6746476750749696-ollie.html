@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ollie</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dosis:wght@200..800&family=Sen:wght@400..800&family=Zen+Loop:ital@0;1&family=Sacramento&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+    <style type="text/css">
+        body {
+            overflow: hidden;
+            margin: 0;
+        }
+        canvas {
+            position: fixed;
+            z-index: -1;
+            top: 0%;
+            left: 0%;
+            width: 100vw;
+            height: 100vh;
+        }
+        main {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-direction: column;
+        }
+        .carousel {
+            width: 400%;
+            height: 60vh;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-direction: row;
+            transform: translate(150vw, 0vh);
+            transition: 0.5s;
+            margin-top: -5vh;
+        }
+        .page {
+            display: flex;
+            width: 60vw;
+            height: 60vh;
+            justify-content: space-around;
+            align-items: center;
+            flex-direction: column;
+            background-color: rgba(255, 255, 255, 0.8);
+            -webkit-backdrop-filter: blur(5px);
+            backdrop-filter: blur(5px);
+            border-radius: 5px;
+        }
+        .avatar {
+            width: 25vw;
+            height: 25vh;
+            border: 3px solid rgba(0, 0, 0, 0.125);
+            border-radius: 100%;
+            padding: 3vmin;
+        }
+        .caption {
+            font-family: "Zen Loop", sans-serif;
+            font-weight: 900;
+            font-size: 3em;
+            color: #555;
+        }
+        .about, .sub, .projects {
+            font-family: "Sen", sans-serif;
+            font-weight: 400;
+            font-size: 2em;
+            color: #555;
+            text-align: center;
+        }
+        .about {
+            font-size: 1.8em;
+        }
+        .title {
+            font-family: "Sacramento", cursive;
+            color:rgb(50, 150, 50);
+            font-size: 6em;
+            margin: 2vmin;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        .icon-bar {
+            width: 50vw;
+            height: 10vh;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.8);
+            -webkit-backdrop-filter: blur(5px);
+            backdrop-filter: blur(5px);
+            border-radius: 5px;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        .icon {
+            color: rgb(50, 150, 50, 0.5);
+            font-size: 2.5em;
+            transition: 0.2s;
+            font-family: "Material Symbols Outlined", sans-serif;
+        }
+        .arrow {
+            position: fixed;
+            font-size: 3em;
+            font-family: "Material Symbols Outlined", sans-serif;
+            color: #555;
+            border-radius: 50%;
+            border: 3px solid rgba(0, 0, 0, 0.125);
+            width: 1em;
+            height: 1em;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            -webkit-backdrop-filter: blur(5px);
+            backdrop-filter: blur(5px);
+            cursor: pointer;
+            -webkit-user-select: none;
+            user-select: none;
+            z-index: 1;
+        }
+        .left {
+            top: 50vh;
+            left: 5vw;
+        }
+        .left-margin {
+            margin-right: 0.5vw;
+        }
+        .right {
+            top: 50vh;
+            right: 5vw;
+        }
+        .right-margin {
+            margin-left: 0.5vw;
+        }
+    </style>
+</head>
+<body>
+    <canvas></canvas>
+    <span class="arrow left">
+        <span class="left-margin">chevron_left</span>
+
+    </span>
+    <span class="arrow right">
+        <span class="right-margin">chevron_right</span>
+    </span>
+    <main>
+        <span class="title">ollie</span>
+        <div class="carousel">
+            <div class="page home">
+                <img class="avatar" src="https://cdn.kastatic.org/images/avatars/svg/leafers-ultimate.svg" alt="leafers ultimate">
+                <span class="caption">
+                natural talent. <br>
+                and nothing less.
+                </span>
+            </div>
+            <div class="page about">
+                seventeen. <br>
+                10x dev. <br>
+                green. <br> <br>
+                what more do you want to know
+            </div>
+            <div class="page sub">
+                scroll. <br>
+                tips & thanks. <br>
+                post a . in the thread. <br><br>
+                simple
+            </div>
+            <div class="page projects">
+                <strong>projects</strong>
+                i'll make some. <br>
+                hopefully.
+            </div>
+        </div>
+        <div class="icon-bar">
+            <span class="icon">home</span>
+            <span class="icon">info</span>
+            <span class="icon">subscriptions</span>
+            <span class="icon">apps</span>
+        </div>
+    </main>
+    <script type="module">
+        const canvas = document.getElementsByTagName('canvas')[0]
+        const ctx = canvas.getContext('2d')
+        canvas.width = window.innerWidth
+        canvas.height = window.innerHeight
+        
+        const bubbles = []
+        class Bubble {
+            constructor(x, y, size, speed){
+                this.x = x
+                this.y = y
+                this.size = size
+                this.speed = speed
+                this.alpha = 255
+                this.offset = Math.random() * Math.PI * 2
+            }
+            draw () {
+                ctx.beginPath()
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2)
+                ctx.fillStyle = `rgba(50, 150, 50, ${this.alpha / 255})`
+                ctx.fill()
+            }
+            update (frame) {
+                this.y -= this.speed
+                this.x += Math.cos(frame * 0.01 + this.offset) * 0.25
+                this.alpha -= 0.8
+            }
+        }
+
+        let frameCount = 0
+        for(let i = window.requestAnimationFrame(()=>{}); i--;){
+            window.cancelAnimationFrame(i)
+        }
+        function raf () {
+            frameCount++
+            ctx.clearRect(0, 0, canvas.width, canvas.height)
+            bubbles.push(new Bubble(Math.random() * canvas.width, canvas.height + 20, Math.random() * 5 + 5, Math.random() * 2))
+            for(let i = bubbles.length; i--;){
+                let bubble = bubbles[i]
+                bubble.draw()
+                bubble.update(frameCount)
+                if(bubble.y < -20 || bubble.alpha < 0){
+                    bubbles.splice(i, 1)
+                }
+            }
+            requestAnimationFrame(raf)
+        }
+        requestAnimationFrame(raf)
+    </script>
+    <script type="module">
+        let i = 0, ps = ["home", "info", "subscriptions", "apps"]
+        const arrows = document.getElementsByClassName('arrow');
+        const carousel = document.getElementsByClassName('carousel')[0];
+        const pages = document.getElementsByClassName('page');
+        for(let arrow of arrows){
+            arrow.onclick = () => {
+                if(arrow.classList.contains("left")){
+                    i--
+                    if(i < 0) i = ps.length - 1
+                }
+                else {
+                    i++
+                    if(i > ps.length - 1) i = 0
+                }
+                carousel.style.transform = `translate(${-i * 100 + 150}vw, 0vh)`
+                updateIcon(ps[i])
+            }
+        }
+
+        function updateIcon (page) {
+            const icons = document.getElementsByClassName('icon')
+            for(let i = icons.length; i--;){
+                icons[i].style.color = icons[i].textContent === page ? 'rgb(50, 150, 50, 1.0)' : 'rgb(50, 150, 50, 0.5)'
+            }
+        }
+        updateIcon("home")
+        // <script>
+    </script>
+    <!--The Thumbnail Script 2.1.0 12/18/2023 by Bluebird@kaid_157624541333313939750668--><script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script><script type>var r=600,s=document.documentElement.clientWidth;window.parent.html2canvas=t=>{try{html2canvas(document.body,{width:s,height:s,useCORS:!0,onclone:t=>t.getAnimations().forEach((t=>{try{t.finish()}catch{}}))}).then((t=>{var e=document.createElement("canvas");e.width=r,e.height=r,e.getContext("2d").drawImage(t,0,0,t.width,t.height,0,0,r,r),window.top.postMessage(e.toDataURL(),"*")})).catch((t=>{alert("Thumbnail Script Error: "+t)}))}catch{window.top.postMessage(document.createElement("canvas").toDataURL(),"*")}};</script>
+</body>
+</html>

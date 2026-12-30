@@ -1,0 +1,109 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-02-03T14:02:22.739005Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_174146774543611492255686",
+    "kaid": "kaid_174146774543611492255686",
+    "nickname": "Akbaba©",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/akbaba/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 500,
+  "hideFromHotlist": false,
+  "id": "5778405690753024",
+  "imagePath": "/computer-programming/poptropica-collab-teaser/5778405690753024/6307852210716672.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMPU3u2hCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/** Hey everyone! I've decided to do a game collab with everyone who is interested! It's open to all KA'ers who would like to participate.\n * \n * The game that we are going to be making is Poptropica! (Pretty sure most, if not everyone knows that game).\n * \n * What I really need help with in this game is the graphics. Poptropica is literally 75% graphics.\n * \n * So yeah whoever is interested, tell me in the chat thread below and I'll add ya to the collab member list, then we'll get started and I'll tell everyone their jobs =)\n * \n * Please note, though, that in order to be able to participate, you *must* have permission to go to the poptropica website for references. It's really important that you may do that.\n * \n * Btw that there on the right will most likely be the only graphics that I draw, cause I'll be doing most of the game engine work, although if anyone here feels like making it better, go for it!\n * \n * PS: I didn't perfect the buttons nor the title.\n * \n * PSS: After finishing the game, all credits will be included in the code of the game, as well as in the game itself.\n * \n * PSSS: Hopefully a good amount of people participate cause this is a really big project.\n * \n * PSSSS: There is a strict deadline for this project, and that is exactly one month. After that I'll go inactive so yeah. Let's try to finish it by March.\n * \n * PSSSSS: We will be making the 24 carrot island game cause I feel it's the easiest :P\n**/\n\n//Yeah this is just a graphic.\nprintln(\"This is not a game!!\\nThis is just the teaser. Sub below for the full game :)\");\n\nvar title = function(x, y, r, s, c1, c2) {\n    pushMatrix();\n    translate(x,y);\n    rotate(r);\n    scale(s);\n    stroke(c2);\n    strokeWeight(3);\n    \n    // P\n    pushMatrix();\n    translate(-252,0);\n    fill(c1);\n    beginShape();\n    vertex(-40,-36);\n    vertex(-19,58);\n    vertex(14,51);\n    vertex(5,16);\n    bezierVertex(55,9,64,-75,-40,-36);\n    endShape();\n    fill(76, 148, 206);\n    beginShape();\n    vertex(-2,-21);\n    vertex(2,-4);\n    bezierVertex(11,-9,14,-22,-2,-21);\n    endShape();\n    popMatrix();\n    \n    // o\n    pushMatrix();\n    translate(-195,16);\n    fill(c1);\n    beginShape();\n    vertex(0,-32);\n    bezierVertex(-45,-32,-45,32,0,32);\n    bezierVertex(45,32,45,-32,0,-32);\n    endShape();\n    fill(76, 148, 206);\n    beginShape();\n    vertex(0,-6);\n    bezierVertex(-9,-5,-9,5,0,6);\n    bezierVertex(9,5,9,-5,0,-6);\n    endShape();\n    popMatrix();\n    \n    // p\n    pushMatrix();\n    translate(-135,0);\n    fill(c1);\n    beginShape();\n    vertex(-32,-28);\n    vertex(-30,57);\n    vertex(-1,57);\n    vertex(-2,33);\n    bezierVertex(49,47,49,-48,-4,-25);\n    vertex(-4,-29);\n    vertex(-32,-28);\n    endShape();\n    fill(76, 148, 206);\n    beginShape();\n    vertex(-3,-5);\n    vertex(-2,11);\n    bezierVertex(11,10,12,-4,-3,-5);\n    endShape();\n    popMatrix();\n    \n    // t\n    pushMatrix();\n    translate(-83,-28);\n    fill(c1);\n    beginShape();\n    vertex(-16,-41);\n    vertex(-15,-11);\n    vertex(-27,-11);\n    vertex(-26,11);\n    vertex(-15,11);\n    vertex(-15,53);\n    vertex(16,53);\n    vertex(16,11);\n    vertex(29,11);\n    vertex(29,-12);\n    vertex(15,-12);\n    vertex(15,-42);\n    vertex(-16,-41);\n    endShape();\n    popMatrix();\n    \n    // r\n    pushMatrix();\n    translate(-31,0);\n    beginShape();\n    vertex(0,-4);\n    bezierVertex(10,-4,7,2,6,8);\n    vertex(31,8);\n    bezierVertex(39,-4,36,-35,0,-21);\n    vertex(0,-26);\n    vertex(-30,-24);\n    vertex(-28,39);\n    vertex(2,38);\n    vertex(0,-4);\n    endShape();\n    popMatrix();\n    \n    // o\n    pushMatrix();\n    translate(33,8);\n    beginShape();\n    vertex(0,-32);\n    bezierVertex(-45,-32,-45,32,0,32);\n    bezierVertex(45,32,45,-32,0,-32);\n    endShape();\n    fill(76, 148, 206);\n    beginShape();\n    vertex(0,-6);\n    bezierVertex(-9,-5,-9,5,0,6);\n    bezierVertex(9,5,9,-5,0,-6);\n    endShape();\n    popMatrix();\n    \n    // p\n    pushMatrix();\n    translate(94,-10);\n    fill(c1);\n    beginShape();\n    vertex(-32,-28);\n    vertex(-32,57);\n    vertex(-2,57);\n    vertex(-3,33);\n    bezierVertex(49,47,49,-48,-4,-25);\n    vertex(-4,-29);\n    vertex(-32,-28);\n    endShape();\n    fill(76, 148, 206);\n    beginShape();\n    vertex(-3,-6);\n    vertex(-2,10);\n    bezierVertex(11,10,12,-4,-3,-6);\n    endShape();\n    popMatrix();\n    \n    // i\n    pushMatrix();\n    translate(146,0);\n    fill(c1);\n    beginShape();\n    vertex(-14,-30);\n    vertex(-15,28);\n    vertex(12,29);\n    vertex(18,-22);\n    vertex(-14,-30);\n    endShape();\n    beginShape();\n    vertex(9,-70);\n    bezierVertex(-15,-70,-15,-35,9,-35);\n    bezierVertex(35,-35,35,-70,9,-70);\n    endShape();\n    popMatrix();\n    \n    // c\n    pushMatrix();\n    translate(199,11);\n    beginShape();\n    vertex(13,-1);\n    vertex(28,-20);\n    bezierVertex(-35,-75,-72,45,18,33);\n    vertex(14,7);\n    bezierVertex(-16,12,-9,-17,13,-1);\n    endShape();\n    popMatrix();\n    \n    // a\n    pushMatrix();\n    translate(252,21);\n    beginShape();\n    vertex(9,-28);\n    vertex(10,-32);\n    vertex(37,-27);\n    vertex(27,38);\n    vertex(0,32);\n    vertex(1,30);\n    bezierVertex(-54,34,-47,-47,9,-28);\n    endShape();\n    fill(76, 148, 206);\n    beginShape();\n    vertex(5,-6);\n    vertex(3,10);\n    bezierVertex(-12,9,-12,-8,5,-6);\n    endShape();\n    popMatrix();\n    \n    popMatrix();\n};\nbackground(0, 0);\nfor (var e = 0; e < 3; e ++) {\n    for (var i = 0; i < 360; i += 45) {\n        title(300+cos(i)*3, e*5+90+sin(i)*3, 0, 0.9, color(5, 82, 150), color(5, 82, 150));\n    }\n}\nfor (var i = 0; i < 10; i ++) {\n    title(300, 90+i, 0, 0.9, color(76, 148, 206), color(76, 148, 206));\n}\ntitle(300, 90, 0, 0.9, color(255, 255, 255), color(123,185,229));\nvar t = get(0,0,600,175);\n\nbackground(59, 171, 243);\ntextAlign(CENTER,CENTER);\nstrokeWeight(1);\nfor (var i = 0; i <= height; i ++) {\n    stroke(lerpColor(color(59, 171, 243), color(100, 200, 255), i/height));\n    line(0, i, width, i);\n}\n\nnoStroke();\nfill(34,142,241);\nellipse(width/2, height, 1800, 275);\nvar tree = function(x, y, r, s) {\n    \n    /**\n     * Personally I think this is the coolest plant I made so far\n    **/\n    \n    pushMatrix();\n    translate(x,y);\n    rotate(r);\n    scale(s);\n    fill(34,142,241);\n    noStroke();\n    beginShape();\n    vertex(-8,0);\n    vertex(8,0);\n    bezierVertex(13,-50,3,-100,8,-130);\n    vertex(-8,-130);\n    bezierVertex(-13,-80,-3,-30,-8,0);\n    endShape();\n    var leaf = function(x, y, r, s1, s2) {\n        pushMatrix();\n        translate(x,y);\n        rotate(r);\n        scale(s1, s2);\n        beginShape();\n        vertex(0,0);\n        bezierVertex(10,-30,50,-30,70,0);\n        vertex(60,0);\n        vertex(55,-7);\n        vertex(55,0);\n        vertex(45,0);\n        vertex(40,-7);\n        vertex(40,0);\n        vertex(30,0);\n        vertex(25,-7);\n        vertex(25,0);\n        vertex(15,0);\n        endShape();\n        popMatrix();\n    };\n    leaf(-10,-130,20,1.3,1.3);\n    leaf(0,-130,-40,1.3,1.3);\n    leaf(0,-130,-40,-1.3,1.3);\n    leaf(0,-130,20,-1.3,1.3);\n    popMatrix();\n};\nvar shrub1 = function(x, y, r, s) {\n    \n    /**\n     * Why are you even here?\n    **/\n    \n    pushMatrix();\n    translate(x,y);\n    rotate(r);\n    scale(s);\n    fill(34,142,241);\n    noStroke();\n    for (var i = 0; i < 5; i ++) {\n        pushMatrix();\n        rotate(-i*35-20);\n        beginShape();\n        vertex(0,0);\n        bezierVertex(30,5,40,15,50,0);\n        bezierVertex(40,-15,30,-5,0,0);\n        endShape();\n        popMatrix();\n    }\n    popMatrix();\n};\nvar shrub2 = function(x, y, r, s) {\n    \n    /**\n     * This was the hardest shrub to make\n    **/\n    \n    pushMatrix();\n    translate(x,y);\n    rotate(r);\n    scale(s-0.1, s+0.1);\n    fill(34,142,241);\n    noStroke();\n    var stem = function(x, y, r, s1, s2) {\n        pushMatrix();\n        translate(x,y);\n        rotate(r);\n        scale(s1, s2);\n        beginShape();\n        vertex(5,0);\n        bezierVertex(5,-40,3,-50,0,-50);\n        bezierVertex(-3,-50,-5,-40,-5,0);\n        endShape();\n        popMatrix();\n    };\n    var stem2 = function(x, y, s1, s2) {\n        stem(x, y, 50, s1, s2);\n        stem(x, y, -50, s1, s2);\n    };\n    stem(0,0,0,0.6,0.97);\n    stem2(0,0,0.45,0.66);\n    stem2(0,-8,0.43,0.57);\n    stem2(0,-16,0.4,0.48);\n    stem2(0,-24,0.35,0.39);\n    stem2(0,-32,0.3,0.3);\n    stem2(0,-40,0.25,0.22);\n    stem2(0,-47,0.2,0.13);\n    popMatrix();\n};\nvar shrub3 = function(x, y, r, s) {\n    \n    /**\n     * Go away\n    **/\n    \n    pushMatrix();\n    translate(x,y);\n    rotate(r);\n    scale(s);\n    fill(34,142,241);\n    noStroke();\n    triangle(-20,0,20,0,0,-45);\n    beginShape(); {\n    vertex(0,0);\n    bezierVertex(0,-3,30,-7,45,0);\n    bezierVertex(30,-20,0,-20,0,0);\n    } endShape();\n    beginShape(); {\n    vertex(0,0);\n    bezierVertex(0,-10,35,-23,40,-18);\n    bezierVertex(30,-30,0,-30,0,0);\n    } endShape();\n    beginShape(); {\n    vertex(0,0);\n    bezierVertex(0,-20,35,-39,33,-30);\n    bezierVertex(30,-40,0,-45,0,0);\n    } endShape();\n    beginShape(); {\n    vertex(0,0);\n    bezierVertex(0,-35,25,-45,28,-43);\n    bezierVertex(20,-50,0,-50,0,-20);\n    } endShape();\n    beginShape(); {\n    vertex(-10,0);\n    bezierVertex(0,-55,5,-60,18,-53);\n    bezierVertex(20,-50,0,-50,0,-20);\n    } endShape();\n    pushMatrix();\n    scale(-1,1);\n    beginShape(); {\n    vertex(0,0);\n    bezierVertex(0,-3,30,-7,45,0);\n    bezierVertex(30,-20,0,-20,0,0);\n    } endShape();\n    beginShape(); {\n    vertex(0,0);\n    bezierVertex(0,-10,35,-23,40,-18);\n    bezierVertex(30,-30,0,-30,0,0);\n    } endShape();\n    beginShape(); {\n    vertex(0,0);\n    bezierVertex(0,-20,35,-39,33,-30);\n    bezierVertex(30,-40,0,-45,0,0);\n    } endShape();\n    beginShape(); {\n    vertex(0,0);\n    bezierVertex(0,-35,25,-45,28,-43);\n    bezierVertex(20,-50,0,-50,0,-20);\n    } endShape();\n    beginShape(); {\n    vertex(-10,0);\n    bezierVertex(0,-55,5,-60,18,-53);\n    bezierVertex(20,-50,0,-50,0,-20);\n    } endShape();\n    popMatrix();\n    popMatrix();\n};\nvar shrub4 = function(x, y, r, s) {\n    \n    /**\n     * Shrub #4\n    **/\n    \n    pushMatrix();\n    translate(x,y);\n    rotate(r);\n    scale(s);\n    fill(34,142,241);\n    noStroke();\n    beginShape();\n    vertex(-5,0);\n    bezierVertex(0,-11,-9,-31,-20,-30);\n    bezierVertex(-10,-23,-13,-10,-10,0);\n    endShape();\n    beginShape();\n    vertex(5,0);\n    bezierVertex(0,-11,9,-22,25,-20);\n    bezierVertex(10,-12,13,-10,10,0);\n    endShape();\n    beginShape();\n    vertex(5,0);\n    bezierVertex(0,8,9,-18,30,-10);\n    bezierVertex(10,-2,13,-2,10,0);\n    endShape();\n    popMatrix();\n};\nvar shrub5 = function(x, y, r, s) {\n    \n    /**\n     * Ik, that's a lot of shrubs lol\n    **/\n    \n    pushMatrix();\n    translate(x,y);\n    rotate(r);\n    scale(s, abs(s));\n    noFill();\n    stroke(34,142,241);\n    strokeWeight(3);\n    bezier(0,0,-76,-122,45,-137,40,-87);\n    bezier(40,-87,37,-59,5,-71,20,-87);\n    noStroke();\n    fill(34,142,241);\n    ellipse(20,-87,6,6);\n    popMatrix();\n};\n{//boo\ntree(300,365,0, 0.9);\ntree(475,375,15, 0.8);\ntree(125,375,-15, 0.8);\nshrub1(252,375,0,1);\nshrub1(420,375,0,1);\nshrub2(174,365,10,1.1);\nshrub2(528,370,-10,1.1);\nshrub2(28,375,0,1.1);\nshrub3(95,375,-10,1);\nshrub3(340,375,10,0.8);\nshrub3(570,375,10,0.9);\nshrub4(300,365,0,1);\nshrub4(478,375,0,1);\nshrub5(95,365,0,-0.6);\nshrub5(322,365,0,0.6);\nshrub5(545,365,0,0.6);\n}//plants\n\nimage(t,0,0);\n\nvar button = function(x, y, txt) {\n    \n    /**\n     * It's pretty sad that when you put your cursor over the button, it doesn't change to the hand cursor... but this is just a graphic so oh well.\n    **/\n    \n    pushMatrix();\n    translate(x,y);\n    scale(1);\n    \n    fill(34, 132, 222);\n    noStroke();\n    ellipse(0,0,147,147);\n    \n    fill(21, 137, 240);\n    stroke(66, 167, 255);\n    strokeWeight(2);\n    ellipse(0,0,140,140);\n    \n    fill(42, 150, 241);\n    noStroke();\n    beginShape();\n    vertex(70,0);\n    bezierVertex(63,92,-63,92,-70,0);\n    bezierVertex(-40,65,40,65,70,0);\n    endShape();\n    \n    fill(240, 255, 255);\n    textSize(20);\n    textFont(createFont(\"Comic Sans MS Bold\"));\n    text(txt,0,0);\n    \n    popMatrix();\n};\nbutton(175,300,\"NEW\\nPLAYER\");\nbutton(425,300,\"RETURNING\\nPLAYER\");\n\n//tbh these buttons are pretty annoying cause they're hiding a lot of my hard work... (I mean the plants lol)\n",
+    "configVersion": 4,
+    "created": "2022-02-24T21:18:08.347912Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        26,
+        216
+      ],
+      [
+        218,
+        222
+      ],
+      [
+        223,
+        225
+      ],
+      [
+        232,
+        235
+      ],
+      [
+        240,
+        285
+      ],
+      [
+        286,
+        309
+      ],
+      [
+        310,
+        347
+      ],
+      [
+        348,
+        415
+      ],
+      [
+        416,
+        444
+      ],
+      [
+        445,
+        464
+      ],
+      [
+        465,
+        482
+      ],
+      [
+        486,
+        519
+      ]
+    ],
+    "id": "6307852210716672"
+  },
+  "slug": "poptropica-collab-teaser",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 80,
+  "title": "Poptropica Collab [TEASER]",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Poptropica Collab [TEASER]",
+  "upVoted": false,
+  "url": "/computer-programming/poptropica-collab-teaser/5778405690753024",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

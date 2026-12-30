@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>The Multiverse Programmers Homepage</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #000000;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+    }
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    canvas {
+      display: block;
+      margin: 0 auto 15px auto;
+      background: #000000;
+      border: 2px solid #00ccff;
+      border-radius: 6px;
+    }
+    .title-display {
+      font-size: 22px;
+      font-weight: bold;
+      color: #00ccff;
+      min-height: 30px;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+    .nav-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      background-color: #00ccff;
+      color: #000000;
+      border: none;
+      padding: 12px 20px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 4px;
+      min-width: 110px;
+    }
+    .nav-btn:hover {
+      background-color: #0088cc;
+      color: #ffffff;
+    }
+    .nav-btn.active {
+      background-color: #ffffff;
+      color: #000000;
+    }
+    .card {
+      background-color: #111111;
+      border: 1px solid #222222;
+      border-radius: 6px;
+      padding: 20px;
+      text-align: left;
+      line-height: 1.6;
+    }
+    .card h2 {
+      color: #00ccff;
+      margin-bottom: 12px;
+      font-size: 20px;
+      border-bottom: 1px solid #333333;
+      padding-bottom: 6px;
+    }
+    .card p {
+      font-size: 15px;
+      margin-bottom: 12px;
+      color: #dddddd;
+    }
+    .member-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .member-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid #333333;
+    }
+
+    .member-list a {
+      color: #00ccff;
+      text-decoration: none;
+    }
+
+    .member-list a:hover {
+      text-decoration: underline;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      color: #00ccff;
+      font-size: 14px;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 8px 10px;
+      background-color: #1a1a1a;
+      border: 1px solid #333333;
+      color: #ffffff;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    .form-group input:focus {
+      border-color: #00ccff;
+      outline: none;
+    }
+    .submit-btn {
+      background-color: #00ccff;
+      color: #000000;
+      border: none;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 4px;
+      width: 100%;
+    }
+    .submit-btn:hover {
+      background-color: #0088cc;
+      color: #ffffff;
+    }
+    .output-box {
+      margin-top: 15px;
+      padding: 12px;
+      background-color: #050505;
+      border: 1px dashed #00ccff;
+      border-radius: 4px;
+      white-space: pre-wrap;
+      font-family: monospace;
+      color: #00ffcc;
+      font-size: 13px;
+      display: none;
+    }
+    .coming-soon-box {
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .coming-soon-title {
+      font-size: 30px;
+      color: #00ccff;
+      letter-spacing: 2px;
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <canvas id="animCanvas" width="400" height="180"></canvas>
+    <div id="titleText" class="title-display"></div>
+
+    <div class="nav-bar">
+      <button id="btn-home" class="nav-btn active">HOME</button>
+      <button id="btn-join" class="nav-btn">JOIN</button>
+      <button id="btn-about" class="nav-btn">ABOUT</button>
+      <button id="btn-programs" class="nav-btn">PROGRAMS</button>
+      <button id="btn-members" class="nav-btn">MEMBERS</button>
+    </div>
+
+    <div id="tab-home" class="tab-content active">
+      <div class="card">
+        <h2>Welcome</h2>
+        <p>Welcome to The Multiverse Programmers homepage. Select a section from the navigation menu above to view group details or submit an application.</p>
+      </div>
+    </div>
+
+    <div id="tab-join" class="tab-content">
+      <div class="card">
+        <h2>Join Application</h2>
+        <p>Just answer the questions and submit them in the join thread:</p>
+        <form id="joinForm">
+          <div class="form-group">
+            <label>1. How long have you been programming?</label>
+            <input type="text" id="q1" placeholder="Answer here...">
+          </div>
+          <div class="form-group">
+            <label>2. Which programming languages do you know?</label>
+            <input type="text" id="q2" placeholder="Answer here...">
+          </div>
+          <div class="form-group">
+            <label>3. Which Job do you want? (Tester, Gameplay, Graphics) note: you can pick multiple</label>
+            <input type="text" id="q3" placeholder="Answer here...">
+          </div>
+          <div class="form-group">
+            <label>4. Optional: Give me the link to your best program</label>
+            <input type="text" id="q4" placeholder="Link here...">
+          </div>
+          <button type="button" id="genBtn" class="submit-btn">Format Join Thread Text</button>
+        </form>
+        <div id="outputBox" class="output-box"></div>
+      </div>
+    </div>
+
+    <div id="tab-about" class="tab-content">
+      <div class="card">
+        <h2>About The Multiverse Programmers</h2>
+        <p>The Multiverse Programmers were a huge team including 1001programmer1001, Coyote Programming, Winter, and more.</p>
+        <p>Sadly, a month after it was created, most members left or went inactive. Only a few are left. This is my attempt to recreate it.</p>
+      </div>
+    </div>
+
+    <div id="tab-programs" class="tab-content">
+      <div class="card coming-soon-box">
+        <div class="coming-soon-title">COMING SOON</div>
+      </div>
+    </div>
+    <div id="tab-members" class="tab-content">
+      <div class="card">
+        <h2>Members</h2>
+        <p>Meet the members of The Multiverse Programmers:</p>
+        <ul class="member-list">
+          <li><a href="https://www.khanacademy.org/profile/kaid_1078378520650574901650073/" target="_blank" rel="noopener noreferrer">1001programmer1001</a></li>
+          <li><a href="https://www.khanacademy.org/profile/kaid_1075679217335771285866144/" target="_blank" rel="noopener noreferrer">LittleMonkey612</a></li>
+          <li><a href="https://www.khanacademy.org/profile/kaid_523988888981336150053758/" target="_blank" rel="noopener noreferrer">TMH</a></li>
+          <li><a href="https://www.khanacademy.org/profile/kaid_982959399491358534351922/" target="_blank" rel="noopener noreferrer">Vortex II</a></li>
+          <li><a href="https://www.khanacademy.org/profile/kaid_9994250095102125841986275/" target="_blank" rel="noopener noreferrer">MuhammadJaih</a></li>
+          <li><a href="https://www.khanacademy.org/profile/kaid_904919017162081037210174/" target="_blank" rel="noopener noreferrer">V]V]V]</a></li>
+          <li><a href="https://www.khanacademy.org/profile/kaid_847811097075795086460351/">Iron Spider</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/javascript">
+  (function() {
+    'use strict';
+
+    var canvas = document.getElementById("animCanvas");
+    var ctx = canvas.getContext("2d");
+
+    var not = 0;
+    var rot = 0;
+    var swordX = 0;
+    var fullTitle = "THE MULTIVERSE PROGRAMMERSe";
+    var subX = 0;
+    var titleEl = document.getElementById("titleText");
+
+    function drawStars() {
+      ctx.fillStyle = "#ffffff";
+      for (var i = 0; i <= 400; i += 50) {
+        for (var x = 0; x <= 200; x += 50) {
+          ctx.beginPath();
+          ctx.arc(i, x, 1, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    function drawCharacter() {
+      ctx.save();
+      ctx.translate(not, 10);
+      ctx.rotate(rot * Math.PI / 180);
+
+      ctx.fillStyle = "rgb(0, 136, 255)";
+      ctx.beginPath();
+      ctx.arc(0, 0, 25, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillRect(-25, 0, 50, 50);
+
+      ctx.fillRect(-25, 30, 20, 45);
+      ctx.fillRect(5, 30, 20, 45);
+
+      ctx.fillStyle = "rgb(0, 217, 255)";
+      ctx.fillRect(-20, 0, 40, 15);
+
+      ctx.restore();
+
+      rot += 1;
+      not += 1;
+    }
+
+    function drawSword() {
+      if (not >= 600) {
+        ctx.save();
+        ctx.scale(1.2, 1.2);
+        ctx.translate(-120, -110);
+
+        ctx.fillStyle = "rgb(128, 0, 0)";
+        ctx.fillRect(190, 190, 15, 30);
+        ctx.fillRect(170, 197.5, 20, 15);
+
+        ctx.fillStyle = "rgb(161, 161, 161)";
+        ctx.beginPath();
+        ctx.moveTo(205, 200);
+        ctx.lineTo(205, 215);
+        ctx.lineTo(300, 215);
+        ctx.lineTo(310, 210);
+        ctx.lineTo(300, 200);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.save();
+        ctx.translate(swordX, 0);
+        ctx.beginPath();
+        ctx.moveTo(205, 200);
+        ctx.lineTo(205, 215);
+        ctx.lineTo(300, 215);
+        ctx.lineTo(310, 210);
+        ctx.lineTo(300, 200);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        swordX += 1;
+        ctx.restore();
+      }
+    }
+
+    function loop() {
+      ctx.fillStyle = "#000000";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      drawStars();
+      drawCharacter();
+      drawSword();
+
+      if (subX <= fullTitle.length) {
+        titleEl.textContent = fullTitle.substring(0, Math.floor(subX));
+        subX += 0.1;
+      }
+
+      requestAnimationFrame(loop);
+    }
+
+    function switchTab(btnId, tabId) {
+      var buttons = ["btn-home", "btn-join", "btn-about", "btn-programs", "btn-members"];
+      var tabs = ["tab-home", "tab-join", "tab-about", "tab-programs", "tab-members"];
+
+      for (var i = 0; i < buttons.length; i++) {
+        var b = document.getElementById(buttons[i]);
+        var t = document.getElementById(tabs[i]);
+
+        if (buttons[i] === btnId) {
+          b.className = "nav-btn active";
+          t.className = "tab-content active";
+        } else {
+          b.className = "nav-btn";
+          t.className = "tab-content";
+        }
+      }
+    }
+
+    function setupEvents() {
+      document.getElementById("btn-home").addEventListener("click", function() {
+        switchTab("btn-home", "tab-home");
+      });
+      document.getElementById("btn-join").addEventListener("click", function() {
+        switchTab("btn-join", "tab-join");
+      });
+      document.getElementById("btn-about").addEventListener("click", function() {
+        switchTab("btn-about", "tab-about");
+      });
+      document.getElementById("btn-programs").addEventListener("click", function() {
+        switchTab("btn-programs", "tab-programs");
+      });
+
+      document.getElementById("btn-members").addEventListener("click", function() {
+        switchTab("btn-members", "tab-members");
+      });
+
+      var genBtn = document.getElementById("genBtn");
+      var outputBox = document.getElementById("outputBox");
+
+      genBtn.addEventListener("click", function() {
+        var q1 = document.getElementById("q1").value;
+        var q2 = document.getElementById("q2").value;
+        var q3 = document.getElementById("q3").value;
+        var q4 = document.getElementById("q4").value;
+
+        var text = "1.How long have you been programming?\n" + (q1 || "[Answer]") + "\n\n" +
+                   "2.Which programming languages do you know?\n" + (q2 || "[Answer]") + "\n\n" +
+                   "3.Which Job do you want?(Tester, Gameplay, Graphics)note:you can pick multiple\n" + (q3 || "[Answer]") + "\n\n" +
+                   "4.Optional: Give me the link to your best program\n" + (q4 || "[Answer]") + " [DONE]";
+
+        outputBox.textContent = text;
+        outputBox.style.display = "block";
+      });
+    }
+
+    setupEvents();
+    loop();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-06T22:45:51.595458Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_158979997615471585367112",
+    "kaid": "kaid_158979997615471585367112",
+    "nickname": "EWolv",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/EthanWolv123/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5849292902187008",
+  "imagePath": "/computer-programming/marvel-vs-dc-debate/5849292902187008/4694653255237632.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2M6vyxCgw",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Programming Gang",
+    "url": "/computer-programming/programming-gang/6342476170215424"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n<html>\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\">\n    <link href=\"https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700&display=swap\" rel=\"stylesheet\">\n    <script src=\"https://code.jquery.com/jquery-3.2.1.min.js\"></script>\n    <meta name=\"description\" content=\"Reply Fetcher\"/>\n    <head>\n        <meta charset=\"utf-8\">\n        <title>Marvel Vs. DC Debate</title>\n        <style>\n            a {\n                text-decoration: none;\n                color: rgb(250, 250, 250);\n                background: rgb(200, 70, 200);\n                border-radius: 17px;\n                padding: 2px 10px;\n            }\n            ::-webkit-scrollbar {\n                width: 5px;\n            }\n            \n            ::-webkit-scrollbar-track {\n                background: #222222;\n            }\n            \n            ::-webkit-scrollbar-thumb {\n                background: #777777;\n            }\n            \n            ::-webkit-scrollbar-thumb:hover {\n                background: #555555;\n            }\n\n            html body {\n                margin: 0px;\n                padding: 0px;\n                width: 100%;\n                height: 100%;\n                background-color: rgb(20, 20, 20);\n                font-family: Lato, Helvetica, Corbel, sans-serif;\n            }\n            .btn-outline-light {\n                transition-duration: 0.3s;\n                box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2), 0 6px 20px 0 rgba(25,25,25,25.19);\n                color: #dddddd;\n                background-color: #111111;\n                width: 200px;\n            }\n            \n            .btn-outline-light:hover {\n                box-shadow: 0 12px 16px 0 rgba(0,0,0,0.24), 0 17px 50px 0 rgba(75,75,75,75.19);\n                color: #ffffff;\n                background-color: #555555;\n            }\n            .button2 {\n                width: 100px;\n                height: 40px;\n                border-radius: 10px;\n                border: none;\n                background-color: rgb(74, 140, 255);\n                color: white;\n                box-shadow: 0px 3px 10px 0px rgba(0, 0, 0, 0.3);\n                cursor: pointer;\n                transition: 0.1s;\n                font-size: 15px;\n                margin: 10px;\n                text-align: center;\n            }\n            .button2:hover {\n                box-shadow: 0px 3px 12px 0px rgba(0, 0, 0, 0.5);\n                margin: 8px;\n                width: 104px;\n                height: 44px;\n                font-size: 16px;\n            }\n            .button2:active {\n                box-shadow: 0px 0px 5px 0px rgba(0, 0, 0, 0.5);\n                margin: 12px;\n                width: 96px;\n                height: 36px;\n                font-size: 14px;\n            }\n            .over {\n                position: fixed;\n                left: 0px;\n                top: 0px;\n            }\n            .popup {\n                background-color: rgb(0, 0, 0, 0.25);\n                box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.5);\n                color: white;\n                border-radius: 40px;\n                display: inline-box;\n                position: fixed;\n                float: center;\n                overflow: auto;\n                width: 560px;\n                height: 200px;\n                margin: calc(50% - 300px);\n                margin-top: calc(30% - 100px);\n                text-align: center;\n                background-color: rgb(51, 51, 51);\n                padding: 20px;\n            }\n            #programs{\n                background-color: #444444;\n                text-align: center;\n            }\n            #program{\n                border: 0px solid white;\n                word-wrap: break-word;\n                width: 150px; \n            }\n\n            h1{\n                color: #dddddd;\n            }\n            \n            h3{\n                color: #dddddd;\n            }\n            .loading {\n                position: fixed;\n                left: 50%;\n                top: 50%;\n                transform: translate(-50%, -50%);\n                z-index: 1;\n                width: 120px;\n                height: 120px;\n                margin: -70px 0 0 -70px;\n                border: 16px solid #999999;\n                border-radius: 50%;\n                border-top: 16px solid #333333;\n                -webkit-animation: spin 2s linear infinite;\n                animation: spin 2s linear infinite;\n            }\n            @-webkit-keyframes spin {\n                0% { -webkit-transform: rotate(0deg); }\n                100% { -webkit-transform: rotate(360deg); }\n            }\n            @keyframes spin {\n                0% { transform: rotate(0deg); }\n                100% { transform: rotate(360deg); }\n            }\n            textarea {\n                background-color: #111111;\n                color: #cccccc;\n            }\n            .reply {\n                text-align: left;\n                transform: translate(10%, 0%);\n                box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.5);\n                color: white;\n                border-radius: 20px;\n                display: inline-box;\n                float: center;\n                overflow: auto;\n                width: 75%;\n                text-align: center;\n                background-color: rgb(51, 51, 51);\n                padding: 20px;\n                margin-bottom: 1.5em;\n            }\n    </style>\n    </head>\n    <body>\n    \n    <div style='text-align: center;'>\n    <h1>Marvel Vs. DC Debate</h1>\n    <h3>To chat, go to the t&t and reply to the chat thread. This will probably cause spam.<br>Thanks to <a target=\"_blank\" href=\"https://www.khanacademy.org/profile/kaid_5393994931926556917210542/projects\">Lunar Wolf</a> for sanitized text and <a href=\"https://www.khanacademy.org/profile/kaid_263757447839460315925031/projects\">Red Panda</a> for link enhance and last but not least, <a href=\"https://www.khanacademy.org/profile/TheGenuineGenius/projects\">TheGenuineGenius</a> for auto-update<br><br><a target=\"_blank\" href=\"https://d.ethanwolv.repl.co\">Full Screen</a></h3>\n    </div>\n    \n    <div style=\"text-align: left;\" id='replies'>\n        \n    </div>\n\n    <div class=\"loading\" id=\"loading\" style='text-align:center;display:none;\">'></div>\n        <script src=\"https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js\"></script>\n        <script>\n            var key = \"ag5zfmtoYW4tYWNhZGVteXJACxIIVXNlckRhdGEiHWthaWRfMTU4OTc5OTk3NjE1NDcxNTg1MzY3MTEyDAsSCEZlZWRiYWNrGICA_aztxswLDA\";\n            \n            function sanitizeHTML(text) {\n                var element = document.createElement('div');\n                element.innerText = text;\n                return element.innerHTML;\n            }\n\n            var lengthOfData = 0;\n            function checkSystem() {\n                $.getJSON(\"https://www.khanacademy.org/api/internal/discussions/\" + key + \"/replies?format=pretty&callback=?\", function(data) {\n                    if (lengthOfData !== data.length) {\n                        getInfo();\n                        lengthOfData = data.length;\n                    }\n                });\n            };\n            function getInfo() {\n                document.getElementById(\"replies\").innerHTML = \"\";\n                $.getJSON(\"https://www.khanacademy.org/api/internal/discussions/\" + key + \"/replies?format=pretty&callback=?\", function(data) {\n                    var newPost, username, theContent, realUsername;\n                    for (var i = 0; i < data.length; i++) {  \n                        username = data[i].authorNickname;\n                        if (username.length > 15) {\n                            username = username.slice(0, 15) + \"...\";\n                        }\n                        theContent = data[i].content;\n                        theContent = sanitizeHTML(theContent);\n                        newPost = document.createElement(\"div\");\n                        newPost.classList.add(\"reply\");\n                        $(newPost).html('<pre><div id=\"' + data[i].expandKey + '\" style=\"text-align: left;\"><a href=\"https://www.khanacademy.org/profile/' + data[i].authorKaid + '/\" target=\\\"_blank\\\" title=\"' + data[i].authorNickname + '\">' + username +'</a></pre><br><div style=\"text-align: left;\">' + theContent + '</div></div>');\n                        if (data[i].authorKaid !== \"\") {\n                            document.getElementById(\"replies\").prepend(newPost);\n                        }\n                    };\n                });\n            };\n            window.setInterval(checkSystem, 1000);\n        </script>\n    </body>\n</html>\n",
+    "configVersion": 4,
+    "created": "2021-06-07T14:30:42.545222Z",
+    "editorType": "ace_webpage",
+    "folds": [],
+    "id": "4694653255237632"
+  },
+  "slug": "marvel-vs-dc-debate",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "Marvel Vs. DC Debate",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Marvel Vs. DC Debate",
+  "upVoted": false,
+  "url": "/computer-programming/marvel-vs-dc-debate/5849292902187008",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

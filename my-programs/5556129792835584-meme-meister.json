@@ -1,0 +1,77 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-11-29T23:45:33.715606Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5556129792835584",
+  "imagePath": "/computer-programming/meme-meister/5556129792835584/4887262586257408.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIO11KjvCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**Sub, it's the law:\nhttps://www.khanacademy.org/computer-programming/subpage-for-the-multiverse-hero/4953095865843712**/\n// Vars\nvar scene = -1;\nvar time = -500;\nvar rot = 0;\nvar not = 69;\nvar rot1 = 0;\nvar not1 = 69;\nvar swordX = 0;\nvar r = 0;\nvar g = 0;\nvar b = 0;\nvar vent = function(x, y){\n// The Back\npushMatrix();\nstroke(255, 0, 0);\nstrokeWeight(1);\ntranslate(x, y);\nfill(0, 0, 0);\nquad(0, 0, 50, 0, 60, -20, 10, -20);\n// Top\nquad(0, -40, 50, -40, 60, -20, 10, -20);\n// Little Guy\nfill(255, 0, 0);\nbezier(10, 0, 30, -30, 30, -30, 45, 0);\n// Little Guy's Glasses\nfill(0, 179, 255);\nnoStroke();\nrect(20, -15, 15, 10, 20);\n// Text\nfill(255, 0, 0);\ntextSize(20);\ntext(\"VENT\", 0, 10);\npopMatrix();\n};\nvar bean1 = function(r, g, b, x, y, ro){\npushMatrix();\ntranslate(x, y);\nrotate(ro);\n// Shadowing\nnoStroke();\nfill(140, 140, 140);\nellipse(163, 164, 50, 30);\n// The Backpack\nstroke(0, 0, 0);\nstrokeWeight(2);\nfill(r, g, b);\nrect(170, 116, 20, 40, 50);\n// The Legs\nrect(143, 137, 15, 33, 100);\nrect(166, 137, 15, 30, 100);\n// The Body\nrect(143, 110, 38, 45, 224);\n// The Legs 2\nnoStroke();\nfill(r, g, b);\nrect(145, 137, 13, 33, 100);\nrect(166, 137, 13, 30, 100);\n// The Light part\nfill(r + 40, g + 40, b + 40);\nrect(147, 113, 30, 36, 30);\n// Glass\nfill(0, 255, 255);\nbezier(148, 130, 142, 114, 174, 114, 172, 126);\nfill(255, 255, 255);\nrect(154, 119, 8, 4, 20);\npopMatrix();\n};\nvar bean = function(x, y, flip, r, g, b){\n// The Body\npushMatrix();\ntranslate(x, y);\nscale(flip, 1);\n// Body\nfill(r, g, b); // put in the vars here\nstroke(0, 0, 0);\nstrokeWeight(5);\nrect(0, 0, 40, 60, 20);\n// Feet\nfill(r - 30, g - 30, b - 30); // Put in 30 Darker var\nrect(0, 40, 15, 40, 20);\nrect(25, 40, 15, 40, 20);\n/**The Over**/\n// Body\nnoStroke();\nfill(r, g, b); // put in the vars here\nrect(0, 0, 40, 60, 20);\n// Feet\nfill(r - 30, g - 30, b -30); // Put in 30 Darker var\nrect(0, 40, 15, 40, 20);\nrect(25, 40, 15, 40, 20);\n// Shading\nrect(10, 5, 30, 55, 20);\n// Glass\nstroke(0, 0, 0);\nfill(0, 113, 148);\nrect(10, 10, 40, 20, 20);\nfill(115, 222, 255);\nnoStroke();\nrect(20, 12.5, 30, 10, 20);\nfill(255, 255, 255);\nrect(30, 12.5, 15, 5, 20);\npopMatrix();};\nvar deadBody = function(x, y, r, g ,b){\npushMatrix();\ntranslate(x, y);\nstrokeWeight(5);\n// Feet\nfill(r, g, b);// Put in var\nrect(10, -30, 20, 20, 20);\nrect(-30, -30, 20, 20, 20);\n// Outside\nellipse(0, 0, 50, 50);\n// Under\nfill(255, 0, 0);\nellipse(0, 0, 30, 30);\n// Bone\nfill(255, 255, 255);\nellipse(0, 0, 10, 10);\npopMatrix();\n};\nframeRate(100);\ndraw = function() {\n    time++;\n    if (time >= -500 && time <= 0){\n    scene = -1;\n    } \n    if (scene >= 0 && time <= 500){\n        scene = 0;\n    }\n    if (time >= 500 && time <= 1000){\n        scene = 1;\n    }\n    if (time >= 1000 && time <= 1500){\n        scene = 2;\n    }\n     if (time >= 1500 && time <= 2000){\n        scene = 3;\n    }\n    if (time >= 2000 && time <= 2500){\n        scene = 4;\n    }\n    if (time >= 2500 && time <= 3000){\n        scene = 5;\n    }\n     if (time >= 3000 && time <= 3500){\n        scene = 6;\n    }\n    if (scene === -1){\n        \n// Background\nbackground(r, g, b);\n// Text\ntextSize(50);\nfill(0, 0, 0);\ntext(\"MEME-MEISTER\", 0, 200);\nr++;\ng++;\nb++;\nbean1(20, 20, 20, 20, -35, 0);\nbean(93, 259, -1, 20, 256, 0);\ndeadBody(66, 85, 20, 20, 20);\n    }\n    if (scene === 0){// Background\nbackground(0, 217, 255);\npushMatrix();\nscale(2, 2);\ntranslate(-173, -115);\n// The Hilt\nfill(128, 0, 0);\nnoStroke();\nrect(190, 190, 15, 30);\nrect(170, 197.5, 20, 15);\n// The Sword\nfill(161, 161, 161);\nbeginShape();\nvertex(205, 200);\nvertex(205, 215);\nvertex(300, 215);\nvertex(310, 210);\nvertex(300, 200);\nendShape();\n// The Text\ntextSize(10);\nfill(0, 0, 0);\ntext(\"The Multiverse Hero\", 207, 215);\n\n// The Hilt\nfill(128, 0, 0);\npushMatrix();\ntranslate(swordX, 0);\nbeginShape();\nvertex(205, 200);\nvertex(205, 215);\nvertex(300, 215);\nvertex(310, 210);\nvertex(300, 200);\nendShape();\npopMatrix();\nswordX++;\npopMatrix();}\n    if (scene === 1){\n// The Background\nbackground(0, 0, 0);\nfor (var i = 0; i <= 400; i += 50){\n    fill(255, 255, 255);\n    ellipse(i, 1, 1, 1);\nfor (var x = 0; x <= 400; x += 50){\nellipse(i, x, 1, 1);\n}\n}\npushMatrix();\ntranslate(not, 139);\nrotate(rot);\nimage(getImage(\"creatures/OhNoes\"), 0, 0);\npopMatrix();\nrot = rot + 3;\nnot++;\n// The Text\ntextSize(20);\n\ntext(\"If only...\", 20, 20);\n    }\n    if (scene === 2){\n        // The Background\nbackground(0, 0, 0);\nfor (var i = 0; i <= 400; i += 50){\n    fill(255, 255, 255);\n    ellipse(i, 1, 1, 1);\nfor (var x = 0; x <= 400; x += 50){\nellipse(i, x, 1, 1);\n}\n}\npushMatrix();\ntranslate(not1, 139);\nrotate(rot1);\n// The Head\nfill(0, 136, 255);\nnoStroke();\nellipse(0, 0, 50, 50);\nrect(-25, 0, 50, 50);\n// Legs\nrect(-25, 30, 20, 45, 20);\nrect(5, 30, 20, 45, 20);\n// Visor\nfill(0, 217, 255);\nrect(-20, 0, 40, 15, 20);\ntextSize(15);\nfill(255, 255, 255);\ntext(\"I'm the impostor\", 20, 20);\npopMatrix();\nrot1++;\nnot1++;\n// The Text\ntextSize(20);\ntext(\"When you have to go to school...\", 20, 20);\n    }\n    if (scene === 3){\n        background(255, 255, 255);\n    deadBody(50, 300, 20, 20, 216);\ndeadBody(350, 300, 20, 237, 52);\nbean(200, 200, 1, 255, 0 , 0);\nbean(200, 200, -1, 100, 200, 100);\n/**Hockey**/\n\npushMatrix();\ntranslate(291, 203);\n// The Strap\nstroke(0, 0, 0);\nfill(71, 71, 71);\nstrokeWeight(4);\nrect(0, 10, 25, 10, 20);\n// Face\nfill(212, 212, 212);\nrect(10, 0, 30, 50, 20);\n// Eyes\nstroke(176, 0, 0);\nfill(255, 0, 0);\nrect(15, 20, 10, 5, 20);\nrect(30, 20, 10, 5, 20);\n// Mask Holes\nstroke(0, 0, 0);\nellipse(30, 40, 1, 1);\nellipse(25, 40, 1, 1);\nellipse(30, 35, 1, 1);\nellipse(25, 35, 1, 1);\n// Weird Things On Top\nfill(186, 186, 186);\nnoStroke();\nellipse(20, 10, 5, 5);\nellipse(30, 10, 5, 5);\npopMatrix();\n// Text\nfill(255, 0, 0);\ntextSize(50);\ntext(\"𝕊𝕌𝕊 𝔹ℝ𝕆𝕊\", 20, 115);}\n    if (scene === 4){// Background\nbackground(168, 168, 168);\n// The Background\nstroke(0, 0, 0);\nstrokeWeight(5);\nfor (var i = 0; i <= 400; i += 30){\n    fill(79, 79, 79);\n    rect(i, 0, 30, height);\n}\n// The Sign\nfill(255, 255, 255);\nrect(20, 20, 360, 100);\nfill(0, 0, 0);\ntextSize(30);\ntext(\"Welcome to the Vents\", 40, 50);\ntextSize(20);\ntext(\"Population: 1\", 40, 80);\n// Bean\nbean1(20, 20, 20, 20, 20);}\n    if (scene === 5){\n// Background\nbackground(0, 0, 0);\n// Vent Icon\nvent(154, 127);\n// Text\nfill(255, 255, 255);\ntextSize(50);\ntext(\"Venters Gonna\", 20, 45);\n}\n    if (scene === 6){\n        background(143, 143, 143);\n        // Beans and stuff\ndeadBody(313, 233, 200, 10, 10);\ndeadBody(281, 147, 255, 255, 255);\ndeadBody(229, 233, 53, 140, 194);\ndeadBody(214, 343, 20, 10, 100);\ndeadBody(313, 335, 0, 250, 10);\ndeadBody(128, 301, 255, 100, 10);\ndeadBody(313, 67, 220, 216, 13);\nbean(143, 20, -1, 50, 50, 50);\n// Text\nfill(0, 0, 0);\ntextSize(20);\ntext(\"Huh, what a nice day!\", 20, 177);}\n};",
+    "configVersion": 4,
+    "created": "2021-12-16T13:07:42.709546Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        13,
+        35
+      ],
+      [
+        36,
+        68
+      ],
+      [
+        69,
+        103
+      ],
+      [
+        104,
+        121
+      ]
+    ],
+    "id": "4887262586257408"
+  },
+  "slug": "meme-meister",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "Meme-Meister",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Meme-Meister",
+  "upVoted": false,
+  "url": "/computer-programming/meme-meister/5556129792835584",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

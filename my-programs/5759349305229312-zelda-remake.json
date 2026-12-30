@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-03-10T13:31:28.250578Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5759349305229312",
+  "imagePath": "/computer-programming/zelda-remake/5759349305229312/5221320379449344.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOeLkMOdCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "{\n    // --- Game States & Stats ---\n    var gameState = \"START\"; \n    var playerX = 200;\n    var playerY = 200;\n    var playerSize = 24; // Slightly smaller to fit through grid gaps easily\n    var playerDir = \"down\";\n    var playerSpeed = 3;\n    \n    var keys = [];\n    var maxHP = 3;\n    var currentHP = 3;\n    var rupees = 0;\n    var swordTimer = 0;\n    var invincibilityTimer = 0;\n    \n    // --- Open World Tilemaps (10x10 Grid, 40px tiles) ---\n    var TILE = 40;\n    var worldX = 0;\n    var worldY = 0;\n\n    // 0 = Grass (Walkable), 1 = Tree/Wall (Solid)\n    var map_start = [\n        1,1,1,1,1,1,1,1,1,1,\n        1,0,0,0,0,0,0,0,0,1,\n        1,0,1,1,0,0,1,1,0,1,\n        1,0,1,1,0,0,1,1,0,0, // Open on the right!\n        1,0,0,0,0,0,0,0,0,0, \n        1,0,0,0,0,0,0,0,0,0,\n        1,0,1,1,0,0,1,1,0,0, // Open on the right!\n        1,0,1,1,0,0,1,1,0,1,\n        1,0,0,0,0,0,0,0,0,1,\n        1,1,1,1,1,1,1,1,1,1\n    ];\n\n    var map_east = [\n        1,1,1,1,1,1,1,1,1,1,\n        1,0,0,0,0,0,0,0,0,1,\n        1,0,0,0,1,1,1,1,0,1,\n        0,0,0,0,1,0,0,1,0,1, // Open on the left!\n        0,0,0,0,1,0,0,1,0,1, \n        0,0,0,0,1,0,0,1,0,1,\n        0,0,0,0,1,1,1,1,0,1, // Open on the left!\n        1,0,0,0,0,0,0,0,0,1,\n        1,0,0,0,0,0,0,0,0,1,\n        1,1,1,1,1,1,1,1,1,1\n    ];\n\n    // Our \"World\" is an array of these map arrays [Row][Col]\n    var overworld = [\n        [map_start, map_east] \n    ];\n    \n    var currentMap = overworld[worldY][worldX];\n\n    // --- Entity Arrays ---\n    var enemies = [\n        {x: 200, y: 150, hp: 2, wX: 0, wY: 0, speed: 0.5}, // Starts in map_start\n        {x: 200, y: 200, hp: 3, wX: 1, wY: 0, speed: 1}    // Starts in map_east inside the box\n    ];\n    var items = []; \n\n    // --- Tilemap Math & Collision Helpers ---\n    var getTile = function(x, y) {\n        var col = floor(x / TILE);\n        var row = floor(y / TILE);\n        \n        // If we check off-screen, treat it as walkable so we can transition screens\n        if (col < 0 || col > 9 || row < 0 || row > 9) { return 0; } \n        \n        var index = row * 10 + col;\n        return currentMap[index];\n    };\n\n    var canMoveTo = function(newX, newY) {\n        // Check the 4 corners of the player's bounding box against the grid\n        var half = playerSize / 2;\n        var topLeft = getTile(newX - half, newY - half);\n        var topRight = getTile(newX + half, newY - half);\n        var bottomLeft = getTile(newX - half, newY + half);\n        var bottomRight = getTile(newX + half, newY + half);\n\n        // If any of the 4 corners touch a '1' (solid), we can't move there\n        if (topLeft === 1 || topRight === 1 || bottomLeft === 1 || bottomRight === 1) {\n            return false;\n        }\n        return true;\n    };\n\n    // --- Drawing Functions ---\n    var drawMap = function() {\n        background(80, 150, 60); // Base grass color\n        \n        for (var i = 0; i < currentMap.length; i++) {\n            var col = i % 10;\n            var row = floor(i / 10);\n            \n            var x = col * TILE;\n            var y = row * TILE;\n            \n            if (currentMap[i] === 1) {\n                fill(0, 80, 0); // Dark green tree/bush\n                rect(x, y, TILE, TILE);\n                fill(0, 100, 0);\n                ellipse(x + TILE/2, y + TILE/2, TILE-10, TILE-10);\n            }\n        }\n    };\n\n    var drawHUD = function() {\n        fill(0, 0, 0, 150);\n        rect(0, 0, width, 40);\n        fill(255, 0, 0);\n        for (var i = 0; i < maxHP; i++) {\n            if (i < currentHP) { ellipse(20 + (i * 25), 20, 15, 15); } \n            else {\n                noFill(); stroke(255, 0, 0); strokeWeight(2);\n                ellipse(20 + (i * 25), 20, 15, 15); \n                noStroke(); fill(255, 0, 0);\n            }\n        }\n        fill(0, 255, 0);\n        rect(width - 80, 12, 10, 16);\n        fill(255, 255, 255);\n        textSize(16);\n        text(\"x \" + rupees, width - 60, 25);\n    };\n\n    var drawPlayer = function(x, y, dir) {\n        if (invincibilityTimer > 0 && frameCount % 4 < 2) { return; }\n        fill(0, 180, 0); \n        rect(x - playerSize/2, y - playerSize/2, playerSize, playerSize);\n        fill(255, 200, 150); \n        rect(x - 8, y - 8, 16, 8);\n        fill(0, 0, 0);\n        if (dir === \"down\") { point(x - 4, y - 4); point(x + 4, y - 4); }\n        if (dir === \"left\") { point(x - 6, y - 4); }\n        if (dir === \"right\") { point(x + 6, y - 4); }\n    };\n\n    var drawSword = function(x, y, dir) {\n        fill(200, 200, 200);\n        if (dir === \"up\") { rect(x - 2, y - 35, 4, 25); }\n        if (dir === \"down\") { rect(x - 2, y + 10, 4, 25); }\n        if (dir === \"left\") { rect(x - 35, y - 2, 25, 4); }\n        if (dir === \"right\") { rect(x + 10, y - 2, 25, 4); }\n    };\n\n    // --- Main Game Loop ---\n    draw = function() {\n        if (gameState === \"START\") {\n            background(0, 0, 0); fill(255, 255, 255); textAlign(CENTER, CENTER);\n            textSize(30); text(\"KHAN QUEST\", width/2, height/3);\n            textSize(15); text(\"Press SPACE to Start\", width/2, height/2 + 30);\n            return; \n        }\n        if (gameState === \"GAMEOVER\") {\n            background(150, 0, 0); fill(255, 255, 255); textAlign(CENTER, CENTER);\n            textSize(30); text(\"GAME OVER\", width/2, height/2);\n            return;\n        }\n\n        drawMap();\n        textAlign(LEFT, BASELINE);\n\n        if (invincibilityTimer > 0) { invincibilityTimer--; }\n\n        // 1. Movement against the Tilemap\n        if (swordTimer === 0) {\n            var nextX = playerX;\n            var nextY = playerY;\n            \n            if (keys[UP]) { nextY -= playerSpeed; playerDir = \"up\"; }\n            if (keys[DOWN]) { nextY += playerSpeed; playerDir = \"down\"; }\n            if (keys[LEFT]) { nextX -= playerSpeed; playerDir = \"left\"; }\n            if (keys[RIGHT]) { nextX += playerSpeed; playerDir = \"right\"; }\n            \n            if (canMoveTo(nextX, playerY)) { playerX = nextX; }\n            if (canMoveTo(playerX, nextY)) { playerY = nextY; }\n        }\n\n        // 2. Open World Screen Transitions\n        var changedRoom = false;\n        if (playerX > width && worldX < overworld[0].length - 1) { playerX = 10; worldX++; changedRoom = true; } \n        if (playerX < 0 && worldX > 0) { playerX = width - 10; worldX--; changedRoom = true; }\n        if (playerY > height && worldY < overworld.length - 1) { playerY = 10; worldY++; changedRoom = true; }\n        if (playerY < 0 && worldY > 0) { playerY = height - 10; worldY--; changedRoom = true; }\n        \n        if (changedRoom) {\n            currentMap = overworld[worldY][worldX];\n            items = []; // Clear ground loot on room swap\n        }\n\n        // 3. Loot\n        for (var i = items.length - 1; i >= 0; i--) {\n            var itm = items[i];\n            if (itm.wX === worldX && itm.wY === worldY) {\n                if (itm.type === \"rupee\") { fill(0, 255, 0); rect(itm.x, itm.y, 10, 16); } \n                else if (itm.type === \"heart\") { fill(255, 0, 0); ellipse(itm.x + 5, itm.y + 5, 12, 12); }\n                \n                if (dist(playerX, playerY, itm.x + 5, itm.y + 5) < 20) {\n                    if (itm.type === \"rupee\") { rupees++; }\n                    if (itm.type === \"heart\" && currentHP < maxHP) { currentHP++; }\n                    items.splice(i, 1); \n                }\n            }\n        }\n\n        // 4. Combat\n        if (swordTimer > 0) {\n            drawSword(playerX, playerY, playerDir);\n            swordTimer--;\n        }\n\n        // 5. Enemies (Tilemap collision included!)\n        for (var i = 0; i < enemies.length; i++) {\n            var e = enemies[i];\n            if (e.wX === worldX && e.wY === worldY && e.hp > 0) {\n                fill(200, 0, 0);\n                ellipse(e.x, e.y, 25, 25);\n                \n                // Enemies now also respect tilemap collisions!\n                if (e.x < playerX && canMoveTo(e.x + e.speed, e.y)) { e.x += e.speed; } \n                if (e.x > playerX && canMoveTo(e.x - e.speed, e.y)) { e.x -= e.speed; }\n                if (e.y < playerY && canMoveTo(e.x, e.y + e.speed)) { e.y += e.speed; } \n                if (e.y > playerY && canMoveTo(e.x, e.y - e.speed)) { e.y -= e.speed; }\n                \n                if (swordTimer === 14 && dist(playerX, playerY, e.x, e.y) < 45) {\n                    e.hp--;\n                    e.x += (e.x - playerX) * 0.5; e.y += (e.y - playerY) * 0.5;\n                    if (e.hp <= 0) {\n                        var r = random(0, 10);\n                        if (r > 5) { items.push({x: e.x, y: e.y, type: \"rupee\", wX: worldX, wY: worldY}); }\n                        else if (r > 2) { items.push({x: e.x, y: e.y, type: \"heart\", wX: worldX, wY: worldY}); }\n                    }\n                }\n                \n                if (invincibilityTimer === 0 && dist(playerX, playerY, e.x, e.y) < 25) {\n                    currentHP--; invincibilityTimer = 60; \n                    if (currentHP <= 0) { gameState = \"GAMEOVER\"; }\n                }\n            }\n        }\n\n        drawPlayer(playerX, playerY, playerDir);\n        drawHUD();\n    };\n\n    // --- Input Handling ---\n    keyPressed = function() {\n        keys[keyCode] = true; \n        if (gameState === \"START\" && keyCode === 32) { gameState = \"PLAY\"; } \n        else if (gameState === \"PLAY\" && keyCode === 32 && swordTimer === 0) { swordTimer = 15; }\n    };\n\n    keyReleased = function() {\n        keys[keyCode] = false; \n    };\n}",
+    "configVersion": 0,
+    "created": "2026-03-10T13:40:16.148713Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5221320379449344"
+  },
+  "slug": "zelda-remake",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Zelda Remake??!?!?",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Zelda Remake??!?!?",
+  "upVoted": false,
+  "url": "/computer-programming/zelda-remake/5759349305229312",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

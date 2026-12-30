@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-07-06T19:10:34.723995Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6263289303908352",
+  "imagePath": "/computer-programming/accelerated-logic-ai-logo/6263289303908352/5206012237037568.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNfw2o2QCww",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<!--This is just the svg of the logo of my company, Accelerated Logic AI-->\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Accelerated Logic AI Logo</title>\n  <style>\n    body {\n      background: radial-gradient(circle at center, #0f172a 0%, #020617 100%);\n    }\n  </style>\n</head>\n<body class=\"min-h-screen flex items-center justify-center p-6 m-0 overflow-hidden\">\n  <div class=\"w-full max-w-xl aspect-square flex items-center justify-center p-4\">\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 192 192\" width=\"100%\" height=\"100%\">\n      <rect width=\"100%\" height=\"100%\" fill=\"transparent\" />\n      \n      <defs>\n        <filter id=\"glow\" x=\"-50%\" y=\"-50%\" width=\"200%\" height=\"200%\">\n          <feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"5\" result=\"blur\" />\n          <feMerge>\n            <feMergeNode in=\"blur\"/>\n            <feMergeNode in=\"SourceGraphic\"/>\n          </feMerge>\n        </filter>\n        <radialGradient id=\"gearBg\" cx=\"50%\" cy=\"50%\" r=\"50%\">\n          <stop offset=\"0%\" stop-color=\"#0f172a\" />\n          <stop offset=\"80%\" stop-color=\"#172554\" />\n          <stop offset=\"100%\" stop-color=\"#020617\" />\n        </radialGradient>\n    \n        <linearGradient id=\"grad1\" x1=\"71.3181946252842\" y1=\"20.037213930473484\" x2=\"96\" y2=\"175.872\" gradientUnits=\"userSpaceOnUse\">\n          <stop offset=\"0%\" stop-color=\"#3b82f6\" stop-opacity=\"0.0475\" />\n          <stop offset=\"60%\" stop-color=\"#3b82f6\" stop-opacity=\"0.76\" />\n          <stop offset=\"100%\" stop-color=\"#93c5fd\" stop-opacity=\"0.95\" />\n        </linearGradient>\n      \n        <linearGradient id=\"grad2\" x1=\"118.40348487858819\" y1=\"27.049163413814412\" x2=\"138.61396056300248\" y2=\"154.65308487858817\" gradientUnits=\"userSpaceOnUse\">\n          <stop offset=\"0%\" stop-color=\"#3b82f6\" stop-opacity=\"0.03\" />\n          <stop offset=\"60%\" stop-color=\"#3b82f6\" stop-opacity=\"0.48\" />\n          <stop offset=\"100%\" stop-color=\"#93c5fd\" stop-opacity=\"0.6\" />\n        </linearGradient>\n      \n        <linearGradient id=\"grad3\" x1=\"44.71879322079365\" y1=\"25.417474129156588\" x2=\"178.9747355528674\" y2=\"122.96012587084341\" gradientUnits=\"userSpaceOnUse\">\n          <stop offset=\"0%\" stop-color=\"#3b82f6\" stop-opacity=\"0.017499999999999998\" />\n          <stop offset=\"60%\" stop-color=\"#3b82f6\" stop-opacity=\"0.27999999999999997\" />\n          <stop offset=\"100%\" stop-color=\"#93c5fd\" stop-opacity=\"0.35\" />\n        </linearGradient>\n      </defs>\n      \n      <g>\n        <path d=\"M 71.3181946252842 20.037213930473484 A 79.872 79.872 0 1 1 96 175.872\" fill=\"none\" stroke=\"url(#grad1)\" stroke-width=\"5\" stroke-linecap=\"round\" />\n        <circle cx=\"96\" cy=\"175.872\" r=\"4\" fill=\"rgba(59,130,246,0.95)\" filter=\"url(#glow)\" />\n      \n        <path d=\"M 118.40348487858819 27.049163413814412 A 72.49919999999999 72.49919999999999 0 0 1 138.61396056300248 154.65308487858817\" fill=\"none\" stroke=\"url(#grad2)\" stroke-width=\"3\" stroke-linecap=\"round\" />\n        <circle cx=\"138.61396056300248\" cy=\"154.65308487858817\" r=\"2.4000000000000004\" fill=\"rgba(59,130,246,0.6)\" filter=\"url(#glow)\" />\n      \n        <path d=\"M 44.71879322079365 25.417474129156588 A 87.2448 87.2448 0 0 1 178.9747355528674 122.96012587084341\" fill=\"none\" stroke=\"url(#grad3)\" stroke-width=\"1.5\" stroke-linecap=\"round\" />\n        <circle cx=\"178.9747355528674\" cy=\"122.96012587084341\" r=\"1.2000000000000002\" fill=\"rgba(59,130,246,0.35)\" filter=\"url(#glow)\" />\n      \n        <g transform=\"translate(96, 96) rotate(-14.32394487827058)\">\n          <path d=\"M 61.44 0 L 60.807474199734365 8.793445368491183 L 49.11764815805002 11.210782669466285 L 47.007466116215454 18.12520725323868 L 55.355527243924634 26.65781693138277 L 50.97030823353331 34.30599479068646 L 39.389295551925315 31.4119150094844 L 34.488030834372076 36.72602262439265 L 38.30721342620059 48.035726282835746 L 31.03784761187334 53.02382120917096 L 21.859409883733875 45.3915323400182 L 15.137818077840418 48.05279879967667 L 13.671686182275959 59.89957092445124 L 4.95796061646135 61.23962954268762 L 3.0849342729241487e-15 50.3808 L -7.210625202162767 49.86212884378218 L -13.671686182275952 59.89957092445124 L -22.103911284437416 57.32617819050665 L -21.85940988373387 45.3915323400182 L -28.130915728362886 41.79565275149732 L -38.30721342620058 48.03572628283575 L -44.78783246877151 42.05857418825864 L -39.389295551925315 31.411915009484485 L -43.479533391520185 25.451035041736155 L -55.35552724392463 26.657816931382776 L -58.600974145947156 18.46075375346394 L -49.11764815805002 11.21078266946629 L -50.216496225003844 4.065527705498322 L -61.44 7.524229933961337e-15 L -60.80747419973437 -8.793445368491161 L -49.11764815805002 -11.210782669466278 L -47.00746611621546 -18.125207253238667 L -55.355527243924634 -26.65781693138276 L -50.97030823353331 -34.30599479068645 L -39.38929555192532 -31.411915009484474 L -34.48803083437209 -36.72602262439264 L -38.3072134262006 -48.03572628283574 L -31.03784761187336 -53.02382120917095 L -21.859409883733882 -45.391532340018195 L -15.137818077840436 -48.052798799676665 L -13.671686182275968 -59.89957092445124 L -4.957960616461372 -61.23962954268762 L -9.254802818772446e-15 -50.3808 L 7.21062520216275 -49.86212884378219 L 13.671686182275945 -59.89957092445124 L 22.103911284437395 -57.32617819050666 L 21.859409883733864 -45.3915323400182 L 28.130915728362883 -41.79565275149732 L 38.307213426200576 -48.03572628283575 L 44.787832468771505 -42.058574188258646 L 39.38929555192531 -31.411915009484492 L 43.47953339152018 -25.451035041736162 L 55.35552724392463 -26.657816931382783 L 58.600974145947156 -18.460753753463948 L 49.11764815805002 -11.210782669466298 L 50.216496225003844 -4.0655277054983285 Z\" fill=\"url(#gearBg)\" stroke=\"#3b82f6\" stroke-width=\"3.5\" />\n          <circle cx=\"0\" cy=\"0\" r=\"34.406400000000005\" fill=\"none\" stroke=\"rgba(59,130,246,0.25)\" stroke-width=\"1.5\" />\n          <circle cx=\"0\" cy=\"0\" r=\"17.203200000000002\" fill=\"#111827\" stroke=\"#3b82f6\" stroke-width=\"3.5\" />\n          <circle cx=\"0\" cy=\"0\" r=\"7.741440000000002\" fill=\"#030712\" />\n        </g>\n      </g>\n    </svg>\n  </div>\n</body>\n</html>",
+    "configVersion": 0,
+    "created": "2026-07-07T02:42:16.640053Z",
+    "editorType": "webpage",
+    "folds": [],
+    "id": "5206012237037568"
+  },
+  "slug": "accelerated-logic-ai-logo",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Accelerated Logic AI Logo",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Accelerated Logic AI Logo",
+  "upVoted": false,
+  "url": "/computer-programming/accelerated-logic-ai-logo/6263289303908352",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

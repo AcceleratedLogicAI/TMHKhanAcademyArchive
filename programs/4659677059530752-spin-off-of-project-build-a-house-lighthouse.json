@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-22T01:14:50.234918Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_2249600646986197715170619",
+    "kaid": "kaid_2249600646986197715170619",
+    "nickname": "hanleixu",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/kaid_2249600646986197715170619/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4659677059530752",
+  "imagePath": "/computer-programming/spin-off-of-project-build-a-house-lighthouse/4659677059530752/5203169673396224.png",
+  "isOwner": false,
+  "isProjectOrFork": true,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvfub6jCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Project: Build-a-House",
+    "url": "/computing/computer-programming/programming/looping/pp/project-build-a-house"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//Move the light and guide (non-existant) sailors to shore!!\n\nvar stars = function () {\n    fill(247, 252192);\n    ellipse(random(0, 400), random(0, 400), 3, 3);\n};\nvar time = millis();\nvar ten = 15;\nvar eight = 8;\nvar five = 5;\nvar speedten = 2;\nvar speede = 2;\nvar speedf = 2;\nvar xOne = -100;\nvar yOne;\nvar xOner = 500;\nvar yOner;\nvar xTwo = -100;\nvar yTwo;\nvar xTwor = 500;\nvar yTwor;\n\nnoStroke();\ndraw = function() {\nif (time > 1000){\nfill(1, 10, 31);\n}\nfill(1, 10, 31, 10);\nrect(-1, -1, 401, 401);\nstars();\nfill(247, 252, 192);\nellipse(50, 20, ten, ten);//STARS\nellipse(150, 200, ten, ten);\nellipse(350, 100, ten, ten);\nellipse(305, 343, ten, ten);\nellipse(10, 155, eight, eight);\nellipse(222, 50, eight, eight);\nellipse(390, 300, eight, eight);\nellipse(260, 250, five, five);\nellipse(120, 140, five, five);\nellipse(330, 190, five, five);\n\nif (ten > 10) {\n        speedten = -0.1;\n    }\n    if (ten < 1){\n        speedten = 0.1;\n    }\n    ten = ten + speedten;\nif (eight > 8) {\n        speede = -0.2;\n    }\n    if (eight < 1){\n        speede = 0.2;\n    }\n    eight = eight + speede;\nif (five > 5) {\n        speedf = -0.2;\n    }\n    if (five < 1){\n        speedf = 0.2;\n    }\n    five = five + speedf;\nstrokeWeight(2);\n\nstroke(218, 218, 218);\n\nfor(var x = 46; x < 100; x+=8) {\n    var i = x * 20;\n    line(x, 75, x, 100);//bars\n}\n\nnoStroke();\nvar cloudOne = function(){\n    fill(170, 173, 224);\n    ellipse(xOne, yOne, 150, 30);\n    \n    fill(136, 138, 189, 248);\n    ellipse(xOne+75, yOne-20, 70, 70);\n    ellipse(xOne+40, yOne-10, 60, 60);\n    ellipse(xOne-5, yOne, 70, 45);\n    \n    fill(170, 173, 224);\n    ellipse(xOne-15, yOne-10, 30, 30);\n    ellipse(xOne-30, yOne-2, 30, 30);\n    ellipse(xOne+15, yOne-20, 50, 40);\n    ellipse(xOne+47, yOne-20, 50, 53);\n    ellipse(xOne+75, yOne-30, 60, 50);\n};\nvar cloudOneR = function(){\n    fill(170, 173, 224);\n    ellipse(xOner, yOner, 150, 30);\n    \n    fill(136, 138, 189, 248);\n    ellipse(xOner+75, yOner-20, 70, 70);\n    ellipse(xOner+40, yOner-10, 60, 60);\n    ellipse(xOner-5, yOner, 70, 45);\n    \n    fill(170, 173, 224);\n    ellipse(xOner-15, yOner-10, 30, 30);\n    ellipse(xOner-30, yOner-2, 30, 30);\n    ellipse(xOner+15, yOner-20, 50, 40);\n    ellipse(xOner+47, yOner-20, 50, 53);\n    ellipse(xOner+75, yOner-30, 60, 50);\n};\nvar cloudTwo = function(){\n    fill(136, 138, 189, 248);//dark\n    ellipse(xTwo, yTwo, 50, 45);\n    ellipse(xTwo+40, yTwo+5, 70, 40);\n    ellipse(xTwo+103, yTwo, 75, 50);\n    ellipse(xTwo+142, yTwo-11, 27, 27);//seven (light)\n    ellipse(xTwo+150, yTwo, 40, 15);\n    ellipse(xTwo+72, yTwo-45, 50, 50);\n    ellipse(xTwo-25, yTwo-13, 60, 60);\n    \n    \n    fill(170, 173, 224);//light\n    ellipse(xTwo+35, yTwo-20, 66, 66);\n    ellipse(xTwo+5, yTwo-50, 45, 45);\n    ellipse(xTwo+50, yTwo-65, 60, 40);\n    ellipse(xTwo+88, yTwo-55, 35, 35);\n    ellipse(xTwo+85, yTwo-15, 50, 35);\n    ellipse(xTwo+115, yTwo-30, 45, 45);\n    ellipse(xTwo+140, yTwo-15, 25, 20);\n    ellipse(xTwo-23, yTwo-20, 57, 45);\n};\n\nvar cloudTwoR = function(){\n    fill(136, 138, 189, 248);//dark\n    ellipse(xTwor, yTwor, 50, 45);\n    ellipse(xTwor+40, yTwor+5, 70, 40);\n    ellipse(xTwor+103, yTwor, 75, 50);\n    ellipse(xTwor+142, yTwor-11, 27, 27);//seven (light)\n    ellipse(xTwor+150, yTwor, 40, 15);\n    ellipse(xTwor+72, yTwor-45, 50, 50);\n    ellipse(xTwor-25, yTwor-13, 60, 60);\n    \n    \n    fill(170, 173, 224);//light\n    ellipse(xTwor+35, yTwor-20, 66, 66);\n    ellipse(xTwor+5, yTwor-50, 45, 45);\n    ellipse(xTwor+50, yTwor-65, 60, 40);\n    ellipse(xTwor+88, yTwor-55, 35, 35);\n    ellipse(xTwor+85, yTwor-15, 50, 35);\n    ellipse(xTwor+115, yTwor-30, 45, 45);\n    ellipse(xTwor+140, yTwor-15, 25, 20);\n    ellipse(xTwor-23, yTwor-20, 57, 45);\n};\nvar cloudThree = function(){\n    fill(170, 173, 224);//light pt. 2\n    ellipse(110, 290, 45, 30);//5\n    \n    fill(136, 138, 189, 248);//dark pt. 2\n    ellipse(92, 309, 45, 35);\n    ellipse(125, 305, 30, 30);\n    ellipse(140, 310, 25, 30);\n    ellipse(165, 314, 36, 36);\n    ellipse(190, 300, 30, 40);\n    \n    fill(170, 173, 224);//light pt. 2\n    ellipse(150, 270, 40, 40);//1\n    ellipse(170, 290, 30, 30);\n    ellipse(150, 294, 17, 17);\n    ellipse(135, 290, 25, 25);//4\n    ellipse(87, 307, 35, 30);//6\n    \n    fill(136, 138, 189, 248);//dark pt. 1\n    ellipse(130, 240, 55, 55);\n    ellipse(105, 229, 70, 66);\n    ellipse(165, 245, 35, 35);\n    ellipse(205, 267, 90, 50);\n    ellipse(240, 275, 40, 40);\n    ellipse(212, 295, 30, 30);\n    ellipse(230, 297, 35, 30);\n    ellipse(260, 292, 50, 40);\n    ellipse(288, 290, 35, 35);\n    ellipse(311, 290, 35, 30);\n    ellipse(331, 286, 25, 10);\n    ellipse(345, 284, 10, 10);\n    \n    fill(170, 173, 224);//light pt. 1\n    ellipse(200, 200, 60, 60);\n    ellipse(160, 220, 55, 55);\n    ellipse(135, 195, 60, 45);\n    ellipse(107, 220, 60, 50);\n    ellipse(197, 240, 45, 37);\n    ellipse(230, 225, 60, 55);\n    ellipse(235, 250, 65, 25);\n    ellipse(260, 230, 40, 40);\n    ellipse(270, 250, 55, 35);\n    ellipse(245, 260, 35, 30);\n    ellipse(280, 270, 60, 40);\n    ellipse(315, 280, 25, 17);\n    ellipse(333, 282, 20, 10);\n    ellipse(345, 282, 8, 7);\n};\ncloudOne();\ncloudOneR();\ncloudTwo();\nxOne ++;\nxOner --;\nxTwo++;\nif (xOne > 800){\n    yOne = random(50, 300);\n    xOne = random(-550, 100);\n}   \nif (xOner < -500){\n    yOner = random(50, 300);\n    xOner = random(400, 850);\n}\nif (xTwo > 800){\n    yTwo = random(50, 300);\n    xTwo = random(-550, 100);\n} \n\nif (xTwor < -500){\n    yTwor = random(50, 300);\n    xTwor = random(400, 850);\n}\n\n\nfill(212, 212, 212);\ntriangle(67, 55, 70, 25, 73, 55);\nfill(138, 134, 134);\nellipse(70, 54, 15, 10);\nfill(112, 108, 108);\narc(70, 71, 50, 35, 180, 360);//top dome\nfill(189, 187, 187);\nrect(40, 70, 60, 7, 100);//top rect (above bars)\nfill(255, 255, 255);\nquad(40, 125, 100, 125, 120, 350, 20, 350);//lighthouse main body - white\nfill(186, 186, 186);\nrect(15, 315, 115, 300, 10);//lighthouse base\n\nfill(156, 156, 156);\nrect(40, 100, 60, 10, 100);//top round rectangle\nfill(196, 192, 192);\nellipse(70, 110, 71, 15);//middle circle\nfill(219, 212, 212);\nquad(40, 125, 100, 125, 110, 110, 30, 110);//bottom triangle\n\nfill(255, 255, 255);\nbeginShape(); \nvertex(41,134); \nbezierVertex(65,181.5,70,181,99,136); \nbezierVertex(112,108,32.5,108,40,134); \nendShape(); \n\npushMatrix();\ntranslate(0, -05);\nbeginShape(); //red middle stripe\nfill(240, 67, 67);\nvertex(25,282); \nbezierVertex(30,200,108,198,114,283); //last coordinate = bottom right corner\nbezierVertex(98,269,56,265, 23,284); \nendShape();\nbeginShape(); \nvertex(31,228); \nbezierVertex(66,255,84,248,109,229); \nbezierVertex(111,193,29,192, 31,229); \nendShape();\nquad(31, 228, 109, 228, 113, 268, 28.5, 260);\npopMatrix();\n\nvar rocks = function (){\nfill(18, 17, 17);//rock back layer\npushMatrix();\ntranslate(-30, 30);\nbeginShape();\nvertex(120,305);\nvertex(145,292);\nvertex(171,287);\nvertex(202,270);\nvertex(220, 275);\nendShape();\n \nbeginShape();\nvertex(220,275);\nvertex(253,290);\nvertex(276,323); \nvertex(305,334);\nvertex(327,361);\nvertex(345,376);\nvertex(360,401);\nvertex(1, 333);\nendShape();\n \nbeginShape();\nvertex(1,315);\nvertex(39,300);\nvertex(54,284);\nvertex(76,277);\nvertex(91,279);\nvertex(109,296);\nvertex(129,300);\nendShape();\n\ntriangle(0, 313, 150, 295, 0, 335);\nrect(0, 315, 250, 100);\nrect(250, 360, 70, 50);\nrect(320, 390, 32, 10);\npopMatrix();\n\nfill(27, 27, 27);//rock middle layer\npushMatrix();\ntranslate(-20, 10);\nbeginShape();\nvertex(0,341);\nvertex(37,338);\nvertex(57,324);\nvertex(72,328);\nvertex(84,321);\nvertex(110,344);\nvertex(154,350);\nvertex(174,330);\nvertex(186,317);\nvertex(209,321);\nvertex(219,312);\nvertex(239,326);\nvertex(264,362);\nvertex(290, 400);\nendShape();\n\nrect(0, 340, 100, 100);\nrect(100, 360, 160, 100);\npopMatrix();\n\nfill(44, 46, 51);\nbeginShape();\nvertex(0,357);\nvertex(16,366);\nvertex(36,353);\nvertex(60,347);\nvertex(74,353);\nvertex(87,356);\nvertex(110,356);\nvertex(104,359);\nvertex(123,350);\nvertex(146,344);\nvertex(162,358); \nvertex(182,362);\nvertex(208,357);\nvertex(234,370);\nvertex(250,374);\nvertex(270,367);\nvertex(280,368);\nvertex(295,370);\nvertex(307,375);\nvertex(323,378);\nvertex(327,386);\nvertex(350,400);\nvertex(0,395);\nendShape();\nrect(0, 390, 325, 100);\nrect(325, 397, 20, 10);\n};\nrocks();\nfill(247, 237, 151, 50);//light\nquad(94, 75, 94, 100, 455, mouseY+50, 476, mouseY-66);\n};\n",
+    "configVersion": 0,
+    "created": "2024-08-24T19:55:15.821527Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5203169673396224"
+  },
+  "slug": "spin-off-of-project-build-a-house-lighthouse",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 3,
+  "title": "Spin-off of \"Project: Build-a-House\" - Lighthouse",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "x2f8e35eb",
+    "kaLocale": "en",
+    "nodeSlug": "looping",
+    "relativeUrl": "/computing/computer-programming/programming/looping",
+    "slug": "looping",
+    "translatedTitle": "Looping"
+  },
+  "translatedTitle": "Spin-off of \"Project: Build-a-House\" - Lighthouse",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-project-build-a-house-lighthouse/4659677059530752",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

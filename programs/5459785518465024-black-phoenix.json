@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-12-09T03:37:02.439317Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_882139144196792479711276",
+    "kaid": "kaid_882139144196792479711276",
+    "nickname": "RL Games",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/RLGames/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 500,
+  "hideFromHotlist": false,
+  "id": "5459785518465024",
+  "imagePath": "/computer-programming/black-phoenix/5459785518465024/5389569691271168.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIOD1rTZCQw",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n<!--\nHello, we have a new webpage at: https://www.khanacademy.org/computer-programming/black-phoenix/5719183651291136\n-->\n\n<html>\n\n<head>\n    <meta charset=\"utf-8\">\n    <title>Black Phoenix</title>\n    \n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"> <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin> <link href=\"https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@100&family=Maven+Pro&family=Oswald&family=PT+Sans+Narrow&display=swap\" rel=\"stylesheet\">\n\n\n    <!--Style for home-->\n    <style>\n    \n    #scores {\n        font-family: 'Maven Pro', sans-serif;\n    }\n    \n    #home {\n        font-family: 'Oswald', sans-serif;\n        \n        \n    }\n    \n    #about {\n        font-family: 'Maven Pro', sans-serif;\n        \n        color: rgb(217, 217, 217);\n    }\n    \n    #members {\n        font-family: 'Maven Pro', sans-serif;\n        color: rgb(217, 217, 217);\n    }\n    \n    #pro-name {\n        font-family: 'Maven Pro', sans-serif;\n        color: rgb(217, 217, 217);\n    }\n    \n        #how {\n            font-family: 'Maven Pro', sans-serif;\n            color: rgb(217, 217, 217);\n        }\n        .h20 {\n            height: 1px;\n        }\n\n        h3 {\n            \n            color: rgb(39, 133, 25);\n        }\n\n        /* CSS vars */\n        :root {\n            /* colors used in the site */\n            --background-color: rgb(13, 0, 12);\n            --brown-color: rgb(39, 133, 25);\n        }\n\n        /* body settings */\n        body {\n            font-family: sans-serif;\n            background-color: var(--background-color);\n            margin: 0;\n            font-size: 15px;\n        }\n\n        header {\n            position: fixed;\n            top: 0;\n            left: 0;\n            width: 100%;\n            transition: transform 0.6s;\n            background-color: var(--brown-color);\n\n            z-index: 10;\n            /* ensure that it's layered above the page content */\n        }\n\n        header nav ul {\n            list-style-type: none;\n            margin: 0;\n            padding: 0;\n        }\n\n        header nav li {\n            float: center;\n        }\n\n        header nav li a {\n            display: block;\n            color: black;\n            text-align: center;\n            padding: 12px 25px;\n            text-decoration: none;\n        }\n\n        header nav li:hover {\n            border-bottom: solid #000000 5px;\n            height: 33px;\n            transition: 0.3s;\n        }\n\n        header nav li.active {\n            border-bottom: solid #FFFFFF 5px;\n            height: 33px;\n\n        }\n\n        .slider {\n            position: fixed;\n            top: 20;\n            left: 0;\n            width: 60%;\n            transition: transform 0.6s;\n            background-color: var(--brown-color);\n            z-index: 10;\n        }\n\n        .slider nav ul {\n            list-style-type: none;\n            margin: 0;\n            padding: 0;\n        }\n\n        .slider nav ul {\n            list-style-type: none;\n            margin: 0;\n            padding: 0;\n        }\n\n        .slider nav li {\n            float: center;\n        }\n\n        .slider nav li a {\n            display: block;\n            color: black;\n            text-align: center;\n            padding: 9px 17px;\n            text-decoration: none;\n        }\n\n        .slider nav li:hover {\n            border-bottom: solid #FFFFFF 5px;\n            height: 33px;\n        }\n\n        .slider nav li.active {\n            border-bottom: solid #FFFFFF 5px;\n            height: 33px;\n\n        }\n\n        .slider {\n            margin-left: 115px;\n        }\n\n        main {\n            margin-top: 60px;\n        }\n\n        .turtle {\n            width: 50px;\n        }\n\n        .logo-left {\n            display: flex;\n            justify-content: left;\n            color:  black;\n            font-size: 86px;\n        }\n\n        .logo {\n            display: flex;\n            align-items: center;\n            justify-content: center;\n            color: rgb(200,255,0);\n            font-size: 32px;\n            background-color: rgb(0, 0, 0);\n        }\n\n        .logo-center {\n            display: flex;\n            align-items: center;\n        }\n\n        .h30 {\n            height: 27px;\n            color: (200,255,0);\n        }\n\n        .btns {\n            height: 10px;\n            display: flex;\n            justify-content: center;\n        }\n        ::-webkit-scrollbar {\n            width: 8px;\n        }\n\n        /* Track */\n        ::-webkit-scrollbar-track {\n            box-shadow: inset 0 0 10px rgb(0, 0, 0);\n            border-radius: 10px;\n        }\n\n        /* Handle */\n        ::-webkit-scrollbar-thumb {\n            background: rgb(255, 255, 255);\n            border-radius: 10px;\n        }\n\n        /* Handle on hover */\n        ::-webkit-scrollbar-thumb:hover {\n            background: rgb(82, 82, 82);\n        }\n        main {\n            margin-top: 60px;\n        }\n\n        /* Page content settings */\n        .page {\n            font-size: 24px;\n            padding: 0 10px;\n            text-align: center;\n            /* call the fadeIn keyframe so the page fades in */\n            -webkit-animation: fadeIn 2s ease forwards;\n            -moz-animation: fadeIn 2s ease forwards;\n            -o-animation: fadeIn 2s ease forwards;\n            animation: fadeIn 2s ease forwards;\n        }\n\n        @-webkit-keyframes fadeIn {\n            from {\n                opacity: 0;\n            }\n\n            to {\n                opacity: 1;\n            }\n        }\n\n        @-moz-keyframes fadeIn {\n            from {\n                opacity: 0;\n            }\n\n            to {\n                opacity: 1;\n            }\n        }\n\n        @-o-keyframes fadeIn {\n            from {\n                opacity: 0;\n            }\n\n            to {\n                opacity: 1;\n            }\n        }\n\n        @keyframes fadeIn {\n            from {\n                opacity: 0;\n            }\n\n            to {\n                opacity: 1;\n            }\n}\n\n\n        .join-link {\n            text-decoration: none;\n            color: rgb(255, 255, 255);\n        }\n        \n        .footer {\n            font-family: 'PT Sans Narrow', sans-serif;\n            display: flex;\n            align-items: center;\n            justify-content: center;\n            background-color: rgb(0, 0, 0);\n            height: 43px;\n            width: 100%;\n            position: fixed;\n            bottom: 0px;\n            color: rgb(200,255,0);\n        }\n        .W-20 {\n            padding-left: 80px;\n        }\n    </style>\n</head>\n\n<body>\n    <header>\n        <nav>\n            <div class=\"logo\">\n                    <b>Black Phoenix</b>\n            </div>\n            \n            <div class=\"btns\">\n                <ul class=\"nav\">\n                </ul>\n            </div>\n        </nav>\n        <!--Top navigation-->\n    </header>\n    <main>\n        <section id=\"home\" class=\"page\">\n            <div class=\"h30\"></div>\n            <h3>We have a new webpage: <a class = \"join-link\"href = \"https://www.khanacademy.org/computer-programming/black-phoenix/5719183651291136\">Click Me</a></h3>\n        </section>\n        <!--Home-->\n    </main>\n\n\n    <div class=\"footer\">\n        <p id = \"footer1\">© Black Phoenix<br>Created By: Legendary Inc.</p>\n        <div class=\"W-20\"></div>\n        <a class=\"join-link\" href=\"https://www.khanacademy.org/computer-programming/sub-page/4969301599633408\">Subpage</a>\n    </div>\n    <!--Footer-->\n\n</body>\n\n</html>",
+    "configVersion": 4,
+    "created": "2022-05-03T16:32:44.618844Z",
+    "editorType": "ace_webpage",
+    "folds": [
+      [
+        5,
+        333
+      ]
+    ],
+    "id": "5389569691271168"
+  },
+  "slug": "black-phoenix",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 19,
+  "title": "Black Phoenix",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Black Phoenix",
+  "upVoted": false,
+  "url": "/computer-programming/black-phoenix/5459785518465024",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

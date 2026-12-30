@@ -1,0 +1,81 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-02-09T20:16:11.433364Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1072768329285718915349513",
+    "kaid": "kaid_1072768329285718915349513",
+    "nickname": "Link#JesusIsKing ✝",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/SaxMan9952/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": true,
+  "id": "6708981277343744",
+  "imagePath": "/computer-programming/sax-mans-sub-page/6708981277343744/5471841774682112.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgN3uhrn1Cww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/************\\\n|            |\n|            |\n|            |\n|            |\n|            |\n|            |\n|            |\n|            |\n|            |\n|MY SUB PAGE!|\n|            |\n|            |\n|            |\n|            |\n|            |\n|            |\n|            |\n|            |\n|            |\n|            |\n\\************/\n\n\n\nvar currentScene;\nnoStroke();\n   \n//ball vars\nvar ballSpeedY = 1;\nvar ballSpeedX = 1;\nvar ballX = 0;\nvar ballY = 0;\nvar x = 100;\nvar y = 0;\nvar speedX = 1;\nvar speedY = 1;\n\n//Sax vars\nvar sx = -51;\nvar sy = 28;\n    \n//Start\nvar Start = function() {\n    currentScene = 1;\n    \n    background(133, 133, 133);\n    \n    //Sax\n    fill(random(150, 186), random(175, 186), random(186, 186));\n\n    //foundation for Saxophone\n    beginShape();\n    curveVertex(sx + 1271, sy + 278);\n    curveVertex(sx + 330, sy + 46);\n    curveVertex(sx + 247, sy + 305);\n    curveVertex(sx + 198, sy + 213);\n    curveVertex(sx + 148, sy + 267);\n    curveVertex(sx + 175, sy + 267);\n    curveVertex(sx + 276, sy + 349);\n    curveVertex(sx + 339, sy + 54);\n    curveVertex(sx + 1327, sy + 406);\n    endShape();\n    \n    //reed\n    rect(sx +  318, sy + 42, 17, 14, 4);\n    \n    triangle(sx + 336, sy + 55, sx + 358, sy + 44, sx + 335, sy + 43);\n    \n    //buttons (going up to down[1-6])\n    ellipse(sx + 234, sy + 136, 8, 16);//button 1\n    ellipse(sx + 234, sy + 159, 8, 16);//button 2\n    ellipse(sx + 236, sy + 183, 8, 16);//button 3\n    ellipse(sx + 241, sy + 218, 8, 16);//button 4\n    ellipse(sx + 246, sy + 242, 8, 16);//button 5\n    ellipse(sx + 249, sy + 266, 8, 16);//button 6\n\n//__________________________________________________________________________________________\n    \n    \n    //Sub\n    fill(0, 145, 255);\n    rect(8, 215, 130, 45, 7);\n    fill(255, 255, 255);\n    textSize(25);\n    text(\"Sub?\", 45, 245);\n    \n    //sub Button\n    if(mouseX > 8 && mouseY > 215 && mouseX < 140 && mouseY < 261) {\n        \n        fill(82, 186, 255);\n        rect(8, 215, 130, 45, 7);\n        fill(255, 255, 255);\n        textSize(25);\n        text(\"Sub?\", 45, 245);\n        \n        if(mouseIsPressed) {\n            currentScene = 2;\n        }\n    }\n    \n//__________________________________________________________________________________________\n    \n    //Programs\n    fill(0, 145, 255);\n    rect(135, 283, 130, 45, 7);\n    fill(255, 255, 255);\n    textSize(25);\n    text(\"Programs\", 149, 315);\n    \n    //Programs button\n    if(mouseX > 135 && mouseY > 283 && mouseX < 267 && mouseY < 329) {\n        fill(82, 186, 255);\n        rect(135, 283, 130, 45, 7);\n        fill(255, 255, 255);\n        textSize(25);\n        text(\"Programs\", 149, 315);\n        \n        if(mouseIsPressed) {\n            currentScene = 3;\n        }\n    }\n    \n//__________________________________________________________________________________________\n    \n    //bio\n    fill(0, 145, 255);\n    rect(263, 215, 130, 45, 7);\n    fill(255, 255, 255);\n    textSize(25);\n    text(\"Bio++\", 300, 245);\n    \n    //bio button\n    if(mouseX > 263 && mouseY > 215 && mouseX < 394 && mouseY < 261) {\n        \n        fill(82, 186, 255);\n        rect(263, 215, 130, 45, 7);\n        fill(255, 255, 255);\n        textSize(25);\n        text(\"Bio++\", 300, 245);\n        \n        if(mouseIsPressed) {\n            currentScene = 4;\n        }\n    }\n    \n//__________________________________________________________________________________________\n    \n    //Sax Man\n    textSize(28);\n    text(\"Sax Mans's Sub Page\", 85, 30);\n\n//__________________________________________________________________________________________\n\n\n    \n    \n    \n\n};\n\n//Sub\nvar Sub = function() {\n    currentScene = 2;\n    \n    background(133, 133, 133);\n    textSize(28);\n    text(\"Sub?\", 160, 33);\n    textSize(16);\n    text(\"You can sub by posting a single 🎷 in the sub thread.\", 12, 100);\n    textSize(15);\n    text(\"Do this by right clicking and going to the emoji \\nbutton. Then, type 'sax' and it should pop up!\\n\\n   If you can't do this, just post a single dot\\n                    in the sub thread.\", 50, 141);\n    \n    textSize(15);\n    text(\"If you've never subbed before, subbing is an easy way\\n to get notified that a person has come out with a new\\n program. Basically, if you sub to me in the sub thread\\n    you will receive a notification that I have come out\\n        with a new program, since I will post the link\\n           in the sub thread that you are now part of. \", 16, 240);\n    \n    //Sub\n    fill(0, 145, 255);\n    rect(5, 350, 130, 45, 7);\n    fill(255, 255, 255);\n    textSize(25);\n    text(\"Back\", 42, 380);\n    \n    //sub back button\n    if(mouseX > 5 && mouseY > 350 && mouseX < 135 && mouseY < 396) {\n        \n        fill(82, 186, 255);\n        rect(5, 350, 130, 45, 7);\n        fill(255, 255, 255);\n        textSize(25);\n        text(\"Back\", 42, 380);\n        \n        if(mouseIsPressed) {\n            currentScene = 1;\n        }\n        \n    }\n    \n};\n\n//Programs\nvar Programs = function() {\n    currentScene = 3;\n    background(133, 133, 133);\n    \n    \n    //Sax Man Ball {\n    \n    //ball\n    noFill();\n    fill(0, 0, 0);\n    stroke(0, 0, 0);\n    noFill();\n    ellipse(ballX, ballY, 101, 101);\n    \n    x = x + speedX;\n    y = y + speedY;\n    \n    //SAX MAN\n    textSize(21);\n    fill(0, 0, 255);\n    text(\"Sax Man\", ballX + -41, ballY + 7);\n    noFill();\n    \n    //Makes the ball look like its rolling\n    ellipse(ballX, ballY, x, 100);\n    ellipse(ballX, ballY, 100, y);\n    \n    //X Ball\n    if(x < 0) {\n        speedX = 1;\n    }\n    if(x > 100) {\n       speedX = -1;\n    }\n    \n    //Y ball\n    if(x < 0) {\n    speedY = 1;\n    }\n    if(x > 100) {\n       speedY = -1;\n    }\n    \n    //positive location for the ball\n   \n    ballY = ballY + ballSpeedY;\n    ballX = ballX + ballSpeedX;\n    \n    //bounce part\n    if(ballY > 400) {\n        ballSpeedY = 1;\n        ballSpeedX = 1;\n    }\n    else if(ballY > 350) {\n        ballSpeedY = -1;\n        ballSpeedX = -1;\n    }\n    else if(ballX === 50) {\n        ballSpeedY = 1;\n        ballSpeedX = 1;\n    }\n    \n    fill(255, 255, 255);\n    \n//}\n\n    stroke(0, 0, 0);\n    \n    /*comment this out*/ //noStroke();\n\n    textSize(28);\n    text(\"Programs\", 140, 33);\n    textSize(18);\n    text(\"Press any link to go to a program \", 65, 80);\n    textSize(15);\n    \n    //link to meet mr chicken {\n    \n    //link to Meet mr chicken\n    if(mouseX > 236 && mouseY > 94 && mouseX < 369 && mouseY < 113) {\n        \n       fill(255, 255, 255);\n       text(\"--Meet Mr. Chicken\", 238, 108);\n       \n        mouseClicked = function() {\n        if(mouseIsPressed && mouseX > 236 && mouseY > 94 && mouseX < 369 && mouseY < 113) {\n        println(\"https://www.khanacademy.org/computer-programming/meet-mr-chicken/6534797997850624\");\n        }\n        \n    };\n       \n    }\n    \n\n    \n    noFill();\n    rect(236, 94, 132, 17);\n    fill(145, 213, 255);\n    text(\"--Meet Mr. Chicken\", 238, 108);\n    \n    //}\n    \n    //link to who's the best {\n\n    //link to who's the best\n    if(mouseX > 236 && mouseY > 119 && mouseX < 369 && mouseY < 139) {\n        \n        fill(255, 255, 255);\n        text(\"--Who's The Best\", 242, 133);\n        \n        mouseClicked = function() {\n        if(mouseIsPressed && mouseX > 236 && mouseY > 119 && mouseX < 369 && mouseY < 139) {\n            println(\"https://www.khanacademy.org/computer-programming/whos-the-best/5715677631954944\");\n            }\n        };\n        \n        \n        \n        \n    }\n    \n    noFill();\n    rect(236, 119, 132, 17);\n    fill(145, 213, 255);\n    text(\"--Who's The Best\", 242, 133);\n    \n    //}\n\n    //link to Project \"Make It Rain\" {\n\n    //link to Project \"Make It Rain\"\n    if(mouseX > 236 && mouseY > 144 && mouseX < 369 && mouseY < 162) {\n        fill(250, 250, 250);\n        textSize(12);\n        text(\"--Project 'Make It Rain'\", 243, 158);\n        mouseClicked = function() {\n        if(mouseIsPressed && mouseX > 236 && mouseY > 144 && mouseX < 369 && mouseY < 162) {\n            println(\"https://www.khanacademy.org/computer-programming/project-make-it-rain/5180632126144512\");\n        }\n    };\n    }\n    \n    noFill();\n    rect(236, 144, 132, 17);\n    fill(145, 213, 255);\n    textSize(12);\n    text(\"--Project 'Make It Rain'\", 243, 158);\n    \n    //}\n    \n    //link to interactive project bookshelf {\n    \n    if(mouseX > 236 && mouseY > 169 && mouseX < 369 && mouseY < 188) {\n        \n        fill(255, 255, 255);\n        textSize(9);\n        text(\"--Interactive 'Project Bookshelf'\", 240, 181);\n        \n        mouseClicked = function() {\n            \n            if(mouseX > 236 && mouseY > 169 && mouseX < 369 && mouseY < 188) {\n                println(\"https://www.khanacademy.org/computer-programming/interactive-project-bookshelf/5416727887167488\");\n            }\n            \n        };\n    }\n    \n    \n    noFill();\n    rect(236, 169, 132, 17);\n    fill(145, 213, 255);\n    textSize(9);\n    text(\"--Interactive 'Project Bookshelf'\", 240, 181);\n    \n    //}\n    \n    //Link to Stick Dance {\n    \n    if(mouseX > 236 && mouseY > 195 && mouseX < 369 && mouseY < 213) {\n        fill(255, 255, 255);\n        textSize(12);\n        text(\"--Stick Dacnce\", 262, 208);\n        \n            mouseClicked = function() {\n            \n            if(mouseX > 236 && mouseY > 195 && mouseX < 369 && mouseY < 213) {\n                println(\"https://www.khanacademy.org/computer-programming/stick-dance-with-sound/5321185344569344\");\n            }\n            \n        };\n        \n    }\n    \n    \n    noFill();\n    rect(236, 195, 132, 17);\n    fill(145, 213, 255);\n    textSize(12);\n    text(\"--Stick Dacnce\", 262, 208);\n    \n    //}\n\n    //  {\n    \n    \n    //}\n    \n    //  {\n    \n    \n    //}\n    \n    //  {\n    \n    \n    //}\n    \n    //  {\n    \n    \n    //}\n    \n    //Programs back button {\n\n    noStroke();\n    \n    //Programs\n    fill(0, 145, 255);\n    rect(5, 350, 130, 45, 7);\n    fill(255, 255, 255);\n    textSize(25);\n    text(\"Back\", 42, 380);\n    \n    //Programs back button\n    if(mouseX > 5 && mouseY > 350 && mouseX < 135 && mouseY < 396) {\n        \n        fill(82, 186, 255);\n        rect(5, 350, 130, 45, 7);\n        fill(255, 255, 255);\n        textSize(25);\n        text(\"Back\", 42, 380);\n        \n        if(mouseIsPressed) {\n            currentScene = 1;\n        }\n        \n        \n    }\n    \n    //}\n   \n    //note {\n    \n    textSize(12);\n    text(\"*Note when this is filled up only my top voted programs will\\n                                     show up here.\", 41, 319);\n    \n    //}\n    \n    \n    \n    \n};\n\n//Bio\nvar Bio = function() {\n    currentScene = 4;\n    background(133, 133, 133);\n    \n    textSize(28);\n    text(\"Bio++\", 165, 33);\n    \n    //Bio\n    fill(0, 145, 255);\n    rect(5, 350, 130, 45, 7);\n    fill(255, 255, 255);\n    textSize(25);\n    text(\"Back\", 42, 380);\n    \n    //Bio back button\n    if(mouseX > 5 && mouseY > 350 && mouseX < 135 && mouseY < 396) {\n        \n        fill(82, 186, 255);\n        rect(5, 350, 130, 45, 7);\n        fill(255, 255, 255);\n        textSize(25);\n        text(\"Back\", 42, 380);\n        \n        if(mouseIsPressed) {\n            currentScene = 1;\n        }\n        \n    }\n    \n    \n    textSize(20);\n    text(\"Sax Man#5792\", 130, 93);\n    \n    \n    textSize(15);\n    text(\"       Hello, I'm 14 years old and my name is . . . . . . \\n   a secret. I love  playing my sax. I like playing jazz, \\n   classical, and christian music, but I love to freestyle. \\n   I've been on chess team for 6 years. We always win \\n   first place, so feel free to challenge me anytime!\\n\\n   I want to be a computer programmer when I grow up.\\n  I love programming and will probably be making mostly \\n            games and animations, so sub to me!\", 15, 151);\n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n};\n\n//Changes different scenes\ndraw = function() {\n    \n    if (currentScene === 1) {\n        Start();\n    }\n    else if (currentScene === 2) {\n        Sub();\n    }\n    else if (currentScene === 3) {\n       Programs(); \n    }\n    else if (currentScene === 4) {\n        Bio();\n    }\n    \n};\n\nStart();\n\n",
+    "configVersion": 4,
+    "created": "2021-07-25T04:19:45.180384Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        43,
+        159
+      ],
+      [
+        162,
+        198
+      ],
+      [
+        201,
+        462
+      ],
+      [
+        465,
+        518
+      ],
+      [
+        521,
+        536
+      ]
+    ],
+    "id": "5471841774682112"
+  },
+  "slug": "sax-mans-sub-page",
+  "spinoffCount": -1,
+  "sumVotesIncremented": 38,
+  "title": "Sax Mans Sub Page",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Sax Mans Sub Page",
+  "upVoted": false,
+  "url": "/computer-programming/sax-mans-sub-page/6708981277343744",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

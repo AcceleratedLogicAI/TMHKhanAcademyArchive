@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-02-18T18:52:52.471546Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_255303901400671444876322",
+    "kaid": "kaid_255303901400671444876322",
+    "nickname": "TectonicHorizon",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/TectonicHorizonStudios/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4969317599854592",
+  "imagePath": "/computer-programming/3d-vectors-blergh/4969317599854592/6095217506697216.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMPSlvLpCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var parity = function(x) {\n    return (x / Math.abs(x)) || 1;\n};\nvar pools = (function() { \n    \n    var n = Object.create(null);\n    \n    n.assignPool = function(ctor) {\n        //constructor has a pool, so don't bother\n        if (ctor.hasPool) {\n            return;\n        }\n        \n        ctor.hasPool = true;\n        \n        //haven't decided if I want the pool to be public or private xP I'll leave it public for now...\n        var pool = ctor.pool = [];\n        var index = -1;\n        \n        //delayed destruction of objects, might be useful for something\n        var destroyQueue = [];\n        \n        //instance destry method\n        var nodeDestroy = function(delayed) {\n            if (!delayed) {\n                ctor.destroy(this);\n            } else {\n                ctor.queueDestroy(this);\n            }\n            return this;\n        };\n        var nodeOnDestroy = function() {\n            \n        };\n        \n        //allocate an empty prototype object to the pool\n        ctor.allocate = function(n) {\n            n = n || 1;\n            while (n--) {\n                pool.push(Object.create(ctor.prototype));\n            }\n        };\n        \n        //create from existing object or allocate if there is none\n        ctor.create = (function() {\n            var obj;\n            return function() {\n                \n                //if the new index is greater than the pool size, make a new empty instance\n                if (++index >= pool.length) {\n                    ctor.allocate();\n                }\n                \n                obj = pool[index];\n                \n                //Self-destruct\n                obj.destroy = nodeDestroy;\n                \n                //On destroy\n                obj.onDestroy = obj.onDestroy || nodeOnDestroy;\n                \n                //Note that I used \"this\" instead of ctor. This will allow other constructors to be called, and assumes the role of prototype inheritance.\n                this.apply(obj, arguments);\n                \n                \n                \n                //Pool ID\n                obj._poolID = index;\n                obj._isVolitile = false;\n                \n                //Is this object \"alive\" flag\n                obj._isAlive = true;\n                \n                return obj;\n            };\n        })();\n        \n        //\"destroy\" an object instance\n        ctor.destroy = (function() {\n            var i, swap;\n            return function(e) {\n                //if the instance is passed, get it's ID, if not, just use the argument (should be an ID)\n                if (typeof e === \"number\") {\n                    i = e;\n                } else {\n                    i = e._poolID;\n                }\n                \n                //swap object instances, put the \"destroyed\" object outside of the indexed pool\n                swap = pool[i];\n                (pool[i] = pool[index])._poolID = i;\n                pool[index--] = swap;\n                \n                //it be ded naow\n                swap._isAlive = false;\n                swap.onDestroy();\n            };\n        })();\n        \n        //delayed destruction .w.\n        ctor.queueDestroy = function(i) {\n            if (typeof i === \"number\") {\n                throw {\n                    message: \"argument must be an object instance, not an ID!\"\n                };\n            }\n            i._isVolitile = true;\n            \n            destroyQueue.push(i);\n        };\n        \n        //clean up the pool. Should be done once a frame.\n        ctor.cleanPool = (function() {\n            var n;\n            return function() {\n                n = destroyQueue.length;\n                while(n--) {\n                    ctor.destroy(destroyQueue[n]);\n                }\n                destroyQueue.length = 0;\n            };\n        })();\n        \n        //add a child constructor\n        ctor.addChild = function(bn) {\n            \n            //bn = beneficiary... probably would just be easier to just type \"child\"\n            \n            //If it has a pool, we've got a bit of a problem...\n            if (bn.hasPool) {\n                throw {\n                    message: \"Attempted to add a child that already has a pool!\"\n                };\n            }\n            \n            //If it's already a child, don't bother\n            if (bn.isChild) {\n                return;\n            }\n            bn.isChild = true;\n            bn.parent = ctor;\n            \n            //Function wrapper for child constructors.\n            bn.create = (function() {\n                var ele;\n                return function() {\n                    //Apply the constructor \"bn\" to the parent's \"create\" method. Child constructor is responsible for calling parent constructor\n                    ele = ctor.create.apply(bn, arguments);\n                    \n                    //Assign prototype to object\n                    Object.assign(ele, bn.prototype);\n                    \n                    return ele;\n                };\n            })();\n            \n            bn.destroy = ctor.destroy;\n        };\n        \n        this.pooledTypes.push(ctor);\n        \n    };\n    n.pooledTypes = [];\n    n.clean = (function() {\n        var i, p = n.pooledTypes;\n        return function() {\n            for (i = 0; i < p.length; i++) {\n                p[i].cleanPool();\n            }\n        };\n    })();\n    \n    return n;\n})();\n\nvar Vector3D = (function() {\n            var V3D = function(x, y, z, v) {\n                this.x = x;\n                this.y = y;\n                this.z = z;\n\n                if (v) {\n                    this.destroy(true);\n                }\n            };\n            \n            V3D.prototype = {\n                copy: function(v) {\n                    return V3D.create(this.x, this.y, this.z, v);\n                },\n                cross: function(b, v) {\n                    return V3D.create(\n                        this.y * b.z - b.y * this.z, \n                        this.z * b.x - b.z * this.x, \n                        this.x * b.y - b.x * this.y, \n                        v\n                    );\n                },\n                normalize: function() {\n                    this.scalarDivide(this.length());\n                },\n                GetUnit: (function(n) {\n                    return function(v) {\n                        n = this.length();\n                        return V3D.create(this.x / n, this.y / n, this.z / n, v);\n                    };\n                })(),\n                unit: function(v) {\n                    return this.copy(v).scalarDivide(this.length());\n                },\n                scalarDivide: function(e) {\n                    if (!e) { return this; }\n                    this.x /= e;\n                    this.y /= e;\n                    this.z /= e;\n                    \n                    return this;\n                },\n                scalarMultiply: function(e) {\n                    this.x *= e;\n                    this.y *= e;\n                    this.z *= e;\n                },\n                ScalarMultiply: function(e, v) {\n                    return V3D.create(this.x * e, this.y * e, this.z * e, v);\n                },\n                length: function() {\n                    return Math.sqrt(this.x * this.x + this.y * this.y + this.z * this.z);\n                },\n                dot: function(b) {\n                    return this.x * b.x + this.y * b.y + this.z * b.z;\n                },\n                \n                VectorAdd: function(b, v) {\n                    return V3D.create(this.x + b.x, this.y + b.y, this.z + b.z, v);\n                },\n                VectorSubtract: function(b, v) {\n                    return V3D.create(this.x - b.x, this.y - b.y, this.z - b.z, v);\n                },\n                vectorAdd: function(b) {\n                    this.x += b.x;\n                    this.y += b.y;\n                    this.z += b.z;\n                },\n                vectorSubtract: function(b) {\n                    this.x -= b.x;\n                    this.y -= b.y;\n                    this.z -= b.z;\n                },\n            };\n            \n            pools.assignPool(V3D);\n            \n            V3D.Zero = function(k) {\n                return V3D.create(0, 0, 0, k);\n            };\n            \n            return V3D;\n        })();\n",
+    "configVersion": 4,
+    "created": "2022-02-18T18:52:52.48214Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        3,
+        173
+      ]
+    ],
+    "id": "6095217506697216"
+  },
+  "slug": "3d-vectors-blergh",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 4,
+  "title": "3d vectors blergh",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "3d vectors blergh",
+  "upVoted": false,
+  "url": "/computer-programming/3d-vectors-blergh/4969317599854592",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

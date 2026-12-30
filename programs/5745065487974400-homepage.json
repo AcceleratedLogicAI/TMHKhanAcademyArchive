@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-11T00:23:06.500485Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_460330406411328152379375",
+    "kaid": "kaid_460330406411328152379375",
+    "nickname": "Captain Longtreader",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/ThornSeaclaw/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": true,
+  "id": "5745065487974400",
+  "imagePath": "/computer-programming/homepage/5745065487974400/6506023433453568.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3ctKOaCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "function cave1(){\n    for(var i = 0; i < 600; i += 0.2){\n        var mountains = noise(i*0.027 + 0)*353 + 53;\n            \n        strokeWeight(4);\n        stroke(48, 48, 48, 300);\n        line(i, mountains + -56, i, 0);\n    }\n}\nfunction cave2(){\n    for(var i = 0; i < 600; i += 0.2){\n        var mountains = noise(i*0.015 + 0)*855 + -166;\n            \n        strokeWeight(4);\n        stroke(20, 150);\n        line(i, mountains + -114, i, 0);\n    }\n}\n\nfunction rock(x, y, sx, sy){\n    pushMatrix();\n    translate(x, y);\n    scale(sx, sy);\n    \n    fill(92, 92, 92);\n    noStroke();\n    \n    beginShape();\n        vertex(400, 300);\n        vertex(448, 258);\n        vertex(453, 260);\n        vertex(465, 257);\n        vertex(484, 242);\n        vertex(505, 234);\n        vertex(524, 220);\n        vertex(539, 243);\n        vertex(554, 256);\n        vertex(576, 256);\n        vertex(633, 300);\n    endShape();\n    \n    fill(66, 66, 66);\n    \n    beginShape();\n        vertex(450, 300);\n        vertex(446, 297);\n        vertex(450, 287);\n        vertex(451, 272);\n        vertex(453, 277);\n        vertex(464, 279);\n        vertex(455, 280);\n        vertex(455, 289);\n        vertex(500, 289);\n    endShape();\n    \n    beginShape();\n        vertex(530, 300);\n        vertex(528, 297);\n        vertex(515, 287);\n        vertex(552, 272);\n        vertex(536, 277);\n        vertex(535, 279);\n        vertex(524, 280);\n        vertex(511, 289);\n        vertex(498, 255);\n    endShape();\n    \n    popMatrix();\n}\n\nvar Cave = (function(){\n    background(59, 58, 59);\n    noiseSeed(0);\n    \n    fill(0, 47);\n    noStroke();\n    for(var i = 0; i<400; i+=18){\n        ellipse(300, 300, i, i);\n    }\n    \n    cave1();\n    \n    rock(0, 25, 1.0);\n    rock(639, -44, -1.0, 1.2);\n    rock(-268, 4, 1.0);\n    \n    cave2();\n    \n    return get(0, 0, 600, height/2);\n})();\nvar cave = (function(){\n    background(0, 0);\n    pushMatrix();\n        translate(0, 600);\n        scale(1.0, -1.0);\n        image(Cave, 0, 0);\n    popMatrix();\n    \n    filter(BLUR, 3.0);\n    \n    return get(0, 0, 600, 300);\n\n})();\nvar caveGraphic = (function(){\n\n    image(Cave, 0, 0);\n    image(cave, 0, 0);\n    \n    return get();\n\n})();\n\nfunction graphic(){\n    background(0, 0);\n    image(caveGraphic, 0, 0);\n}\n\n\nvar scene = \"menu\", clicked = false;\n\nsize(600, 600, P2D);\n\nvar Trans = {\n    run: false, \n    faded:0,\n    speed: 6,\n    s: \"\",\n    r:0,\n    w:0\n    \n};\nfunction reset(){\n    Trans.faded = 0;\n    Trans.speed = 6;\n}\nfunction trans(){\n    noStroke();\n    \n    \n        fill(150, 150, 150);\n        rectMode(CENTER);\n        pushMatrix();\n        translate(300, 300);\n        rotate(Trans.r);\n        rect(0, 0, Trans.w, Trans.w);\n        popMatrix();\n        \n        //fill(0, 255, 251, Trans.faded);\n        pushMatrix();\n        translate(300, 300);\n        rotate(-Trans.r);\n        rect(0, 0, Trans.w, Trans.w);\n        popMatrix();\n        \n        rectMode(CORNER);\n    \n    Trans.faded+=Trans.speed;\n    \n    if(Trans.speed===6){\n        Trans.r = lerp(Trans.r, 360, 0.14);\n        Trans.w = lerp(Trans.w, 600, 0.12);\n    }\n    else{\n        Trans.r = lerp(Trans.r, 0, 0.12);\n        Trans.w = lerp(Trans.w, 0, 0.12);\n    }\n    \n    \n    if(Trans.faded===300){\n        Trans.speed = -6;\n        scene = Trans.s;\n    }\n    \n    if(Trans.faded<=0){\n        Trans.speed = 0;\n        Trans.run = false;\n    }\n    \n    if(scene===\"play\"&&Trans.speed === -10){\n        \n        \n    }\n}\nfunction runTrans(s){\n    Trans.run = true;\n    reset();\n    Trans.s = s;\n    Trans.r = 0;\n    Trans.w = 0;\n}\n\nfunction button(x, y, w, m, ts, s, maxx){\n    this.x = x;\n    this.y = y;\n    this.w = w;\n    this.m = m;\n    this.ts = ts;\n    this.s = s;\n    this.maxx = maxx;\n    this.o = w;\n    this.r = 0;\n    this.opac = 100;\n}\nbutton.prototype.draw = function() {\n    noStroke();\n    if(dist(mouseX, mouseY, this.x, this.y)<this.w/2){\n        cursor(\"pointer\");\n    \n    this.w = lerp(this.w, this.maxx, 0.06);\n    this.r = lerp(this.r, -30, 0.1);\n    this.opac = lerp(this.opac, 300, 0.12);\n    \n    if(clicked){\n        runTrans(this.s);\n    }\n    }\n    else{\n        this.w = lerp(this.w, this.o, 0.07);\n        this.r = lerp(this.r, 0, 0.1);\n        this.opac = lerp(this.opac, 100, 0.1);\n    }\n    \n    translate(this.x, this.y);\n    rotate(this.r);\n    fill(102, 102, 102);\n    ellipse(0,0, this.w, this.w);\n    \n    fill(0, 0, 0);\n    arc(0, 0, this.w, this.w, -46, 135);\n    \n    for(var i = 0; i<this.w; i+=2.5){\n    fill(255, 255, 255, 10);\n    ellipse(0, 0, i, i);\n    }\n    \n    fill(0, 0, 0, this.opac);\n    textSize(this.ts);\n    text(this.m, 0, 0);\n    resetMatrix();\n    \n};\n\nvar b1 = new button(150, 360, 135, \"About\",30, \"about\", 170);\nvar b2 = new button(300, 260, 135, \"How\",30, \"team\", 170);\nvar b3 = new button(450, 360, 135, \"Why\",30, \"scores\", 170);\nvar b4 = new button(50, 550, 60, \"Back\",15, \"menu\", 85);\nvar b5 = new button(300, 465, 135, \"Programs\",30, \"join\", 170);\n\n\nvar c = color(0, 68, 255);\n\n//so many stuff-things 0.o\n//[\n\nvar msgs = [\"Captain\", \"Longtreader\"];\nvar fade = 0, fs = 8;\nvar msg = 0;\n\n//]\n\nfunction TypeText(){\n    fill(255, fade);\n    textSize(26);\n    textAlign(CENTER);\n    text(msgs[msg], 300, 575);\n       \n    fade+=fs;\n    if(fade>255){\n           fs = -fs;\n       }\n    if(fade<=-10){\n           fs = -fs;\n           msg++;\n       }\n       \n    if(msg>msgs.length-1){\n       msg = 0;\n    }\n}\n\nfunction gradient(x, y, w, h, color1, color2) {\n    noFill();\n    for(var i = y; i <= y + h; i++) {\n      var inter = map(i, y, y + h, 0, 1);\n      var c = lerpColor(color1, color2, inter);\n      strokeWeight(2);\n      stroke(c);\n      line(i, x, i, x+w);\n    }\n}\n\nvar title = (function(){\n    \nbackground(0, 0);\nvar msk = createGraphics(width, height, P2D);\n\nmsk.background(0);\nmsk.noStroke();\nmsk.fill(255, 255, 255);\nmsk.textSize(90);\nmsk.textAlign(CENTER, CENTER);\nmsk.textFont(msk.createFont(\"Tahoma Bold\"));\nmsk.text(\"CAPTAIN\", 300, 80);\nmsk.textSize(53);\nmsk.text(\"LONGTREADER\", 300, 140);\n//msk.text(\"for The Code Wars 2022\", 250, 135);\n\nmsk = msk.get();\n\nvar bkg = createGraphics(width, height, P2D);\n\n    \n    for(var i = 1; i<217; i+=5.8){\n    bkg.fill(255, 255, 255, 8);\n    bkg.noStroke();\n    bkg.ellipse(259, 134, i, i);\n}\n    var w = random(10, 132);\n    \n    for(var i = 0; i<500; i+=random(0.2, 0.6)){\n        bkg.fill(0, 12);\n        bkg.noStroke();\n        bkg.rect(i, random(0, 228), 50, 20);\n    }\n    \n    bkg = bkg.get();\n    bkg.mask(msk);\n    \n    image(bkg,0,0);\n\nreturn get();\n\n})();\n\nfunction member(x, y, w, h, link, name, ts){\n    noFill();\n    stroke(0);\n    strokeWeight(5);\n    rectMode(CENTER);\n    rect(x, y, w, h, 10, 0, 10, 0);\n    \n    fill(0);\n    textSize(ts);\n    text(name, x, y);\n    \n    if(mouseX>x-w/2&&mouseX<x+w/2&&mouseY>y-h/2&&mouseY<y+h/2){\n        cursor(\"Pointer\");\n        \n        noStroke();\n        fill(0, 100);\n        rect(x, y, w, h, 10, 0, 10, 0);\n    \n        if(clicked){\n            println(link);\n        }\n    }\n    \n    rectMode(CORNER);\n}\n\nfunction menu(){\n    \n    \n    fill(0, 47, 255);\n    textSize(56);\n    \n    //swap out\n    //text(\"Team Capravem\", 250, 65);\n    \n    image(title, 0, -10);\n    \n    b1.draw();\n    b2.draw();\n    b3.draw();\n    b5.draw();\n    \n    fill(255);\n    textSize(23);\n    text(\"J  O  I  N   T  H  E   D  A  R  K  S  I  D  E\", 300, 163);\n    \n    TypeText();\n    \n}\nfunction about(){\n    \n    fill(255);\n    textSize(40);\n    text(\"Catholic.\\nWrestler.\\nAspiring Author.\\nCoder.\\nCaptain.\\nLongtreader.\", 300, 300);\n    \n    b4.draw();\n    \n}\nfunction Team(){\n    b4.draw();\n    \n    textSize(30);\n    fill(255);\n    text(\"Post a single period (.)\\nin the thread entitled SUBSCRIBE HERE'.\", 300, 300);\n    \n}\nfunction scores(){\n    b4.draw();\n    \n    fill(255);\n    textSize(30);\n    text(\"Awesome Content.\\nJust do it.\\nYou won't regret it.\", 300, 300);\n   \n    \n}\nfunction Join(){\n    b4.draw();\n    \n    fill(255);\n    textSize(30);\n    text(\"TOP PROJECTS:\\nAVATAR WAR\\nMountain Pass\\nChaos Racer\\nAQ 2\\nDanger Zone\\n\\n\\nCOMING SOON:\\nFlickering Stone\\nQuest of the Ring\\n\", 300, 300);\n   \n}\n\ndraw = function() {\n    textAlign(CENTER, CENTER);\n    textFont(createFont(\"Trebuchet MS Bold\"));\n    graphic();\n    cursor(ARROW);\n    switch(scene){\n        case \"menu\":\n            menu();\n        break;\n        case \"about\":\n            about();\n        break;    \n        case \"team\":\n            Team();\n        break;    \n        case \"scores\":\n            scores();\n        break;  \n        case \"join\":\n            Join();\n        break;    \n    \n    }\n    \n    if(Trans.run){\n        trans();\n    }\n    \n    //background(255);\n    \n    clicked = false;\n};\nmouseClicked = function(){\n    clicked = true;    \n};\n",
+    "configVersion": 0,
+    "created": "2024-08-05T19:13:12.58116Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "6506023433453568"
+  },
+  "slug": "homepage",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 122,
+  "title": "Homepage",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Homepage",
+  "upVoted": false,
+  "url": "/computer-programming/homepage/5745065487974400",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

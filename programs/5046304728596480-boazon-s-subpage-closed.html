@@ -1,0 +1,400 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Boazon's subpage [CLOSED]</title>
+    <link href="https://fonts.googleapis.com/css2?family=Neuton:ital,wght@0,200;0,300;0,400;0,700;0,800;1,400&family=Open+Sans:ital,wght@0,300..800;1,300..800" rel="stylesheet">
+    <link rel='preconnect' href='https://fonts.googleapis.com'>
+<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
+<link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Lato&family=Material+Icons&display=swap'>
+    <link rel='stylesheet' id='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/styles/atom-one-dark.min.css'/>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/highlight.min.js'></script>
+    <style>
+        :root {
+            --bg-color: #191919;
+            --text-color: #f0f0f0;
+            --light-color: #ddd;
+            --bold-color: #fff;
+            --input-color: #151515;
+            --link-color: #1290e6;
+            --linkvisited-color: rgb(255, 153, 255);
+            --ruby-color: #e0115f;
+            --footop-color: #0d2140;
+        }
+        
+        #closed-message {
+            position: fixed;
+            top: 0;
+            left: 0;
+            background-color: rgba(0, 0, 0, 0.3);
+            width: 100%;
+            height: 400px;
+            z-index: 100;
+            text-align: center;
+            align-content: center;
+            font-size: 50px;
+        }
+        #closed-message span {
+            background-color: rgba(0, 0, 0, 0.3);
+            text-align: center;
+            align-content: center;
+            border-radius: 3%;
+        }
+        
+        .ruby {
+            color: var(--ruby-color);
+        }
+        
+        body {
+            margin: 0;
+            font-family: "Roboto", "Helvetica Neue", "Helvetica", "arial", "sans-serif";
+            background-color: rgb(51, 51, 51);
+            color: white;
+        }
+        header { /* both headers */
+            position: fixed; /* stay in same place */
+            top: 0; /* on top of page */
+            display: flex;
+            align-items: center; /* vertical align content */
+            justify-content: space-between; /* space stuff out horizontally */
+            height: 50px;
+            width: 100%; /* full width */
+            padding-inline: 15px; /* a bit of space on sides */
+            box-sizing: border-box; /* width: 100% actually is 100% */
+        }
+        .hero-header {
+            color: #fff; /* white*/
+            z-index: 2; /* above other stuff */
+        }
+        .main-header {
+            background: #212121;
+            color: #fff;
+            border-bottom: solid 1px #414141;
+            box-shadow: 0 0 5px #000;
+            box-sizing: border-box;
+            z-index: 1;
+            background-color: var(--footop-color);
+        }
+        
+        /* hero */
+        .hero {
+            position: relative; /* important to contain header */
+            width: 100%;
+            clip-path: inset(0px 0px 0px 0px); /* contain view of header to hero */
+            background: url("https://cdn.kastatic.org/third_party/javascript-khansrc/live-editor/build/images/landscapes/mountain_matterhorn.png") center/cover fixed;
+            z-index: 2;
+        }
+        .hero-header h2 {
+            font-size: 25px;
+        }
+        .main-header h2 {
+            font-size: 25px;
+        }
+        
+        .material-icons {
+            font-size: 30px;
+            user-select:none;
+            color: white;
+        }
+        
+        .main-header .material-icons:hover,.hero-header .material-icons:hover { 
+            cursor: pointer;
+        }
+        
+        .hero {
+            z-index: 2;
+            padding-top: 50px;
+            position: relative;
+            width: 100%;
+            height: 300px;
+            display: flex;
+            flex-flow: column;
+            align-items: center;
+            justify-content: center;
+        
+            color: #202020;
+        }
+      
+        .hero h4 {
+            font-size: 20px;
+        }
+        
+        .blurry-thing {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(1px);
+            filter: contrast(100%);
+            border-radius: 20px;
+            width: 300px;
+            height: 150px;
+            display: flex;
+            flex-flow: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--footop-color);
+        }
+        
+        .blurry-thing h2 {
+            font-family: Neuton;
+            font-size: 30px;
+        }
+        
+        .blurry-thing h1 {
+            font-family: Open Sans;
+        }
+        
+        .info,.profile {
+            font-size: 28px;
+            border-radius: 50%;
+            padding: 5px;
+            box-sizing: border-box;
+            cursor: pointer;
+        }
+        .profile:hover,.info:hover {
+            background: #fff2;
+        }
+        
+        /* scrollbar */
+        
+        ::-webkit-scrollbar {
+            width: 18px;
+            background-color: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: var(--text-color);
+            border: solid 5px var(--bg-color);
+            width: 10px;
+            border-radius: 20px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background-color: var(--light-color);
+            cursor: pointer;
+        }
+        
+        /* Footer */
+        
+        footer {
+            padding: 7px;
+            padding-bottom: 10px;
+            box-shadow: 0 0 10px #000;
+            display: flex;
+            flex-flow: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-color: var(--footop-color);
+            z-index: 5;
+            
+        }
+        
+        #credits .brd-rght {
+            border-right: 3px white solid;
+        }
+        
+        #credits td {
+            padding-right: 5px;
+            padding-left: 5px;
+        }
+        
+        tr#credit-top td {
+            border-top: 1px white solid;
+        }
+        
+        #arrows {
+            background-color: transparent;
+            width: 100%;
+            bottom:-107px;
+            height:30px;
+            box-shadow: 0 0 10px #000;
+            
+        }
+        
+        #page-right {
+            position: absolute;
+            right: 50px;
+            cursor:pointer;
+        }
+        
+        #page-left {
+            position: absolute;
+            left: 50px;
+            cursor:pointer;
+        }
+        
+        
+    </style> <!-- Very general stuff and top + footer  -->
+  
+    <style>
+        
+        a {
+            color: var(--link-color);
+        }
+        
+        a:visited {
+            color: var(--linkvisited-color);
+        }
+        
+        article h1,
+        article h2,
+        article h3 {
+            color: var(--bold-color);
+        }
+        
+        article {
+            margin: 15px auto;
+            max-width: 1020px;
+            width: calc(100% - 30px);
+            line-height: 25px;
+        }
+        
+    </style> <!-- elements in general-->
+      
+    <style>
+    
+    .page {
+        border-top: 2px var(--text-color) solid;
+    }
+    
+    #test {
+        height: 200px;
+    }
+    
+    </style>
+  </head>
+  <body>
+    <!-- This will be your primary header -->
+    <header class="main-header">
+      <h2>Boazon<code class="ruby">stuff</code></h2>
+      <nav class="main-nav">
+          <a href="https://www.khanacademy.org/profile/boazon/" target='_blank'><i class='material-icons profile'>open_in_new</i></a>
+        </nav>
+    </header>
+    <!-- A hero is usually the first section on the homepage-->
+    <div class="hero">
+      <!-- The same header as before -->
+      <header class="hero-header">
+      <h2><span class="ruby">Boazon</span><code>stuff</code></h2>
+        <nav class="main-nav">
+          <a href="https://www.khanacademy.org/profile/boazon/" target='_blank'><i class='material-icons profile'>open_in_new</i></a>
+        </nav>
+      </header>
+      
+        <div class='blurry-thing'>
+            <h2>My...</h2>
+            <h1>Subpage (For real)</h1>
+            
+        </div>
+      
+    </div>
+    
+    
+    <article id="main-page" class = "page">
+    
+    <h1>What is this?</h1>
+    
+    <p>This is going to be my new subpage. I'm serious! People can finally see my projects. My last subpage was terrible, but I'm sure this is going to be great!</p>
+    
+    
+    </article> <!-- Article 1 -->
+    
+    <article class="page">
+        <h1>Q&A with Boazon!</h1>
+    
+        <h3>Q: Why should I subscribe?</h3>
+        
+        <h3>A: So you will see the programs I post<br>immediately when they are out!</h3>
+        
+        <h3>Q: How do I subscribe?</h3>
+        
+        <h3>A: There is a thread in the T&T marked<br>"Sub thread". Comment "." on that thread<br>and nothing more to subscribe!
+        </h3>
+        
+        <h3>Q: Do you have any friends?</h3>
+        
+        <h3>A: Sure! 1. <a href="https://www.khanacademy.org/profile/kaid_159902720169177555106986/projects">SparkyGreen</a> 2. None yet</h3>
+        
+        <h3>Q: Ending inspirational quote?</h3>
+        
+        <h2>A:<em>"Meow."</em></h2>
+        
+    </article> <!-- Article 2 -->
+    
+    <article class = "page">
+    
+    <h1>Here's some code</h1>
+    <pre class="css">
+        <code class="html" id="test"></code>
+    </pre>
+    <p>That's the code of this here webpage! Impressive, eh?</p>
+    
+    </article> <!-- Article 3 -->
+    
+    
+    <div id="arrows" class="material-icons"><span id="page-left">arrow_left</span><span id="page-right">arrow_right</span></div>
+    
+    
+    <footer id="footer">
+        <span style='position:relative;right:10px;font-weight:600;font-size:25px;font-family:Neuton;padding-bottom:3px;padding-top:4px'>Credits</span>
+        <table id="credits">
+        <tbody>
+            <tr id="credit-top">
+                <td class = "brd-rght">Created By</td>
+                <td>Boazon</td>
+            </tr>
+            <tr>
+                <td class = "brd-rght">A bunch of<br>credits go to</td>
+                <td> <a href="https://www.khanacademy.org/profile/notpolar/">Polar</a></td>
+                
+            </tr>
+            <tr>
+                <td class = "brd-rght">Other credits go<br>to</td>
+                <td>Nobody I just want<br>to add content</td>
+            </tr>
+        </tbody>
+    </table>
+        
+        
+    </footer>
+    
+    <script>
+    {
+    
+    var startPage = 0;
+    var pages = document.getElementsByClassName("page");
+    
+    
+    function showPage(numPage) {
+        for (var i = 0;i < pages.length;i ++) {
+            pages[i].style.display = "none";
+        }
+        pages[numPage].style.display = "block";
+        
+    };
+    
+    
+    showPage(startPage);
+    var page = startPage;
+    
+    
+    var leftButton = document.getElementById("page-left");
+    
+    var rightButton = document.getElementById("page-right");
+    
+    leftButton.addEventListener("click", function() {if (page === 0) {alert("Already on first page");return;}page --; showPage(page);});
+    
+    rightButton.addEventListener("click", function() {if (page === pages.length - 1) {alert("Already on last page");return;}page ++;showPage(page);})
+    
+    
+    } //Page changing
+    
+    
+    var CODE = document.querySelectorAll(".html")[0];
+    
+    CODE.textContent += "\n<!doctype html>\n<html>\n" +document.querySelector("html").innerHTML + "\n</html>";
+    hljs.highlightAll();
+    
+    console.log("What are you doing in your console? Go look at the program! Also have an easter egg");
+    </script>
+    
+    <div id="closed-message"><div style="width:1px;height:5px;"></div><span>CLOSED -  click <a href="https://www.khanacademy.org/computer-programming/boazons-new-subpage/5350504872394752" target="_blank">here</a></span></div>
+  </body>
+</html>

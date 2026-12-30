@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CUB3D 0.1</title>
+    <style>
+        body { margin: 0; overflow: hidden; background: #000; font-family: sans-serif; }
+        #instructions {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            color: white; text-align: center; background: rgba(0,0,0,0.8); padding: 30px;
+            border: 2px solid #ff006e; cursor: pointer; border-radius: 10px;
+        }
+        #crosshair {
+            position: absolute; top: 50%; left: 50%; width: 6px; height: 6px;
+            background: rgba(255,255,255,0.7); transform: translate(-50%, -50%);
+            border-radius: 50%; pointer-events: none; display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="instructions">
+        <h1 style="margin-top:0; color: #ffeb3b;">Solid 3D Platformer</h1>
+        <p>CLICK TO PLAY</p>
+        <p style="color: #ccc; font-size: 14px;">(W,A,S,D to Move | SPACE to Jump | MOUSE to Look)</p>
+    </div>
+    
+    <div id="crosshair"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        var scene, camera, renderer, player;
+        var moveForward = false, moveBackward = false, moveLeft = false, moveRight = false, canJump = false;
+        var velocity = new THREE.Vector3();
+        var rotationY = 0;
+        var isLocked = false;
+        
+        var collidables = []; 
+        var playerBox = new THREE.Box3(); 
+
+        var instructions = document.getElementById('instructions');
+        var crosshair = document.getElementById('crosshair');
+
+        function init() {
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x1a1a2e);
+            scene.fog = new THREE.Fog(0x1a1a2e, 0, 80);
+
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            document.body.appendChild(renderer.domElement);
+
+            scene.add(new THREE.HemisphereLight(0xeeeeff, 0x777788, 0.75));
+            var dirLight = new THREE.DirectionalLight(0xffffff, 0.5);
+            dirLight.position.set(20, 40, 20);
+            scene.add(dirLight);
+
+            var playerGeo = new THREE.BoxGeometry(1, 2, 1);
+            var playerMat = new THREE.MeshPhongMaterial({ color: 0x00bbf9 });
+            player = new THREE.Mesh(playerGeo, playerMat);
+            player.position.set(0, 1, 0);
+            scene.add(player);
+
+            function createPlatform(x, y, z, w, h, d, color) {
+                var geo = new THREE.BoxGeometry(w, h, d);
+                var mat = new THREE.MeshPhongMaterial({ color: color });
+                var mesh = new THREE.Mesh(geo, mat);
+                mesh.position.set(x, y, z);
+                scene.add(mesh);
+                
+                mesh.updateMatrixWorld();
+                mesh.userData.box = new THREE.Box3().setFromObject(mesh);
+                collidables.push(mesh);
+            }
+
+            // Level
+            createPlatform(0, -0.5, 0, 100, 1, 100, 0x222222);
+            createPlatform(0, 0.5, -10, 8, 1, 4, 0x3a86ff);
+            createPlatform(0, 1.5, -14, 8, 1, 4, 0x3a86ff);
+            createPlatform(0, 2.5, -18, 8, 1, 4, 0x3a86ff);
+            createPlatform(0, 3.5, -28, 12, 1, 12, 0x8338ec);
+            createPlatform(12, 3.5, -28, 4, 1, 4, 0xff006e);
+            createPlatform(20, 4.5, -28, 4, 1, 4, 0xffbe0b);
+            createPlatform(28, 5.5, -28, 4, 1, 4, 0x00f5d4);
+            createPlatform(-10, 5, -28, 2, 10, 20, 0x4caf50);
+
+            window.addEventListener('resize', onWindowResize, false);
+        }
+
+        instructions.addEventListener('click', function() {
+            var el = document.body;
+            var req = el.requestPointerLock || el.mozRequestPointerLock || el.webkitRequestPointerLock;
+            req.call(el);
+        });
+
+        document.addEventListener('pointerlockchange', function() {
+            isLocked = (document.pointerLockElement === document.body);
+            instructions.style.display = isLocked ? 'none' : 'block';
+            crosshair.style.display = isLocked ? 'block' : 'none';
+        });
+
+        document.addEventListener('mousemove', function(e) {
+            if (isLocked) {
+                var movementX = e.movementX || e.mozMovementX || e.webkitMovementX || 0;
+                rotationY -= movementX * 0.002;
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            switch (e.keyCode) {
+                case 87: moveForward = true; break; // W
+                case 65: moveLeft = true; break;    // A
+                case 83: moveBackward = true; break;// S
+                case 68: moveRight = true; break;   // D
+                case 32: if (canJump) { velocity.y = 18; canJump = false; } break; // Space
+            }
+        }, false);
+
+        document.addEventListener('keyup', function(e) {
+            switch (e.keyCode) {
+                case 87: moveForward = false; break;
+                case 65: moveLeft = false; break;
+                case 83: moveBackward = false; break;
+                case 68: moveRight = false; break;
+            }
+        }, false);
+
+        var prevTime = performance.now();
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            if (isLocked) {
+                var time = performance.now();
+                var delta = (time - prevTime) / 1000;
+                if (delta > 0.1) delta = 0.1;
+
+                // 1. Calculate Intent & Physics (FIXED LOGIC)
+                velocity.x -= velocity.x * 10.0 * delta; 
+                velocity.z -= velocity.z * 10.0 * delta;
+                velocity.y -= 9.8 * 4.5 * delta; 
+
+                // Correctly map inputs to vector axes
+                var inputX = Number(moveRight) - Number(moveLeft);       // Right is positive X
+                var inputZ = Number(moveBackward) - Number(moveForward); // Backward is positive Z
+
+                // Normalize diagonal movement so we don't move faster when pressing W and D together
+                var inputLength = Math.sqrt(inputX * inputX + inputZ * inputZ);
+                if (inputLength > 0) {
+                    inputX /= inputLength;
+                    inputZ /= inputLength;
+                }
+
+                // Apply cleanly to our velocity
+                velocity.x += inputX * 150.0 * delta;
+                velocity.z += inputZ * 150.0 * delta;
+
+                // --- 2. Y-Axis (Vertical) Collisions ---
+                player.position.y += velocity.y * delta;
+                player.updateMatrixWorld();
+                playerBox.setFromObject(player);
+                playerBox.expandByVector(new THREE.Vector3(-0.1, 0, -0.1)); 
+
+                var isGrounded = false;
+                for(var i = 0; i < collidables.length; i++) {
+                    var cBox = collidables[i].userData.box;
+                    if (playerBox.intersectsBox(cBox)) {
+                        if (velocity.y < 0) { 
+                            player.position.y = cBox.max.y + 1; 
+                            velocity.y = 0;
+                            isGrounded = true;
+                        } else if (velocity.y > 0) { 
+                            player.position.y = cBox.min.y - 1;
+                            velocity.y = 0;
+                        }
+                        player.updateMatrixWorld();
+                        playerBox.setFromObject(player);
+                        playerBox.expandByVector(new THREE.Vector3(-0.1, 0, -0.1));
+                    }
+                }
+                canJump = isGrounded;
+
+                // --- 3. X & Z-Axis (Horizontal) Collisions ---
+                var localDx = velocity.x * delta;
+                var localDz = velocity.z * delta;
+                var worldMoveX = localDx * Math.cos(rotationY) + localDz * Math.sin(rotationY);
+                var worldMoveZ = -localDx * Math.sin(rotationY) + localDz * Math.cos(rotationY);
+
+                player.position.x += worldMoveX;
+                player.updateMatrixWorld();
+                playerBox.setFromObject(player);
+                playerBox.expandByVector(new THREE.Vector3(0, -0.1, 0)); 
+                for(var i = 0; i < collidables.length; i++) {
+                    if (playerBox.intersectsBox(collidables[i].userData.box)) {
+                        player.position.x -= worldMoveX; 
+                        velocity.x = 0;
+                        break;
+                    }
+                }
+
+                player.position.z += worldMoveZ;
+                player.updateMatrixWorld();
+                playerBox.setFromObject(player);
+                playerBox.expandByVector(new THREE.Vector3(0, -0.1, 0)); 
+                for(var i = 0; i < collidables.length; i++) {
+                    if (playerBox.intersectsBox(collidables[i].userData.box)) {
+                        player.position.z -= worldMoveZ; 
+                        velocity.z = 0;
+                        break;
+                    }
+                }
+
+                // Update Rotation & Camera
+                player.rotation.y = rotationY;
+                var relativeCameraOffset = new THREE.Vector3(0, 3, 8);
+                var cameraOffset = relativeCameraOffset.applyMatrix4(player.matrixWorld);
+                camera.position.lerp(cameraOffset, 0.2);
+                camera.lookAt(player.position);
+
+                prevTime = time;
+            }
+            renderer.render(scene, camera);
+        }
+
+        function onWindowResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+
+        init();
+        animate();
+    </script>
+</body>
+</html>

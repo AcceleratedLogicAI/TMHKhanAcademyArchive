@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-04-24T18:42:42.219243Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_287879839213083022099587",
+    "kaid": "kaid_287879839213083022099587",
+    "nickname": "Chickenfarmer2009",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/Chickenfarmer2009/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5292144040001536",
+  "imagePath": "/computer-programming/are-you-like-chickenfarmer2009/5292144040001536/5771906861940736.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOvs1KWzCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**I was bored so I made this. I got a little tired of working on my big stuff.**/\n\n//WHY IS THIS GETTING SO MANY VOTES SO FAST!?! LOL\n\n//Am I that popular, or are people just crazy?\n\n//I think people are just crazy.\n\n//I know I am.\n\n//It also seems like no one is like me.\n\n//Shoelace got 50%!!!!!!!!\n//FᖇITZ ᑕᕼᗩᑌᑕᗴᖇ ✝ got 60%!!!\n//NVM Choco got 70%!!!!!!!!!!!!!!!!!!!!\n//Woah woah woah, Imagination got 91%-\n\n//Guess I'm just that special.\n\n//Or maybe I'm just that weird.\n\n\n/**RANKINGS OF CHICKENFARMER2009-NESS\n \nTrue #1: Chickenfarmer2009: 100%\n\n1: Choco, 70%\n\n2: FᖇITZ ᑕᕼᗩᑌᑕᗴᖇ ✝: 60%\n\n3: Ajwad Ibraaheem: 55%\n\n4: Shoelace: 50%\n\n5. TheMessenger: 40%\n\n6. Coder2098: 40%\n\n7. DakotaLaughery: 30%\n\n8. Snappycat: 20%\n\n9: A1Creeper: 20%\n\n10: x.asper: 20%\n\n11: A+10333: 20%\n\n12: cwalsh1223: 20%\n\n13: 21262: 20%\n\n14: B0az0n: 20%\n\n15: ★~☆Asclepius☆~★: 20%\n\n16+: I need sleep, TheDuke, Zoe, StormDragon, CodingChamp01, Alex: 10%\n\neveryone else but toast.: Eyeinthesky, ~The Wolf~, || CodingComet ||, Animator101, reader :D, Bearkirb314: 0%\n\nLast Place: toast: -100%(They said oppisite)\n\n\n\n**/\n\n\nvar questionos = 11;\nvar ho = 0;\nvar clicked = false;\nvar scene = 0;\n\ntextAlign(CENTER);\nvar outLineText = function(message, x, y, sizo){\n    var realY = y;\n    textSize(sizo + 1);\n    fill(255, 255, 255);\n    text(message, x, realY);\n    textSize(sizo);\n    fill(0, 0, 0);\n    text(message, x, realY);\n};\n\n/*gradient function by Chickenfarmer2009*/\n/*^^^^^^^^DO NOT DELETE THIS^^^^^^^^^^*/\nvar gradient = function(x, y, w, h, start, end, direction){\n    //if we don't define direction, it's down by default.\n    if(direction === undefined){\n        direction = 'down';\n    }\n    //settings\n    noStroke();\n    rectMode(CORNER);\n    //draw a gradient going down\n    if(direction === 'down'){\n        for(var i = 0; i < h; i ++){\n            var lepo = lerpColor(start, end, i / h);\n            fill(lepo);\n            rect(x, i + y, w, 1);\n        }\n    }\n    //draw a gradient going right\n    if(direction === 'right'){\n        for(var i = 0; i < w; i ++){\n            var lep = lerpColor(start, end, i / w);\n            fill(lep);\n            rect(i + x, y, 1, h);\n        }\n    }\n    /**OH NOES STUFF**/\n    /*If Oh Noes annoys you, then you don't have to copy this part of the code. I still recomend that you do though. If not, maybe copy the docs as well, lines 6 - 12*/\n    if(direction !== 'right' && direction !== 'down' && direction !== undefined){\n        throw{\n            message: \"Uh oh, looks like your direction is not correct. Remember, it has to be 'down', 'right', or you don't have to define it at all.\"\n        };\n    }\n    if(arguments.length < 6){\n        throw{\n            message: \"Uh oh, you need at least 6 arguments in your gradient function!\\nYou need an x, y, width, height, starting color, and ending color!\\ngradient(x, y, w, h, start, end, *direction);\"\n        };\n    }\n    if(arguments.length > 7){\n        throw{\n            message: \"gradient() takes 6 or 7 arguments, not \" + arguments.length + \"!\"  \n        };\n    }\n};\n\nvar button = function(x, y, w, h, type, message, siz){\n    gradient(x, y, w, h, color(158, 190, 227), color(65, 68, 105), 'right');\n    noFill();\n    stroke(0, 30, 71);\n    strokeWeight(10);\n    rect(x, y, w, h, 5);\n    outLineText(message, x + w / 2, y + h / 1.5, siz);\n    if(clicked && mouseX > x && mouseY > y && mouseX < x + w && mouseY < y + h){\n        if(type !== 'right'){\n            questionos --;\n        }\n        scene ++;\n        ho = 0;\n    }\n};\n\nmouseClicked = function(){\n    clicked = true;\n};\ntextFont(createFont(\"Impact\"));\ndraw = function() {\n    gradient(0, 0, 400, ho, color(0, 140, 255), color(10, 1, 94));\n    switch(scene){\n        case 0:\n            outLineText(\"Are you like \\nChickenfarmer2009?\", 200, 50, 40);\n            button(100, 200, 200, 100, 'right', \"Find Out\", 50);\n        break;\n        case 1:\n            outLineText(\"Out of the choices below, \\nwhat is your favorite color?\", 200, 60, 30);\n            button(10, 200, 150, 80, 'right', \"Blue\", 30);\n            button(230, 200, 150, 80, 'wrong', \"Red\", 30);\n            button(10, 300, 150, 80, 'wrong', \"Black\", 30);\n            button(230, 300, 150, 80, 'wrong', \"Pink\", 30);\n        break;\n        case 2:\n            outLineText(\"Favorite animal?\", 200, 70, 40);\n            button(10, 200, 150, 80, 'wrong', \"Cat\", 30);\n            button(230, 200, 150, 80, 'wrong', \"Dog\", 30);\n            button(10, 300, 150, 80, 'right', \"Chicken\", 30);\n            button(230, 300, 150, 80, 'wrong', \"Fish\", 30);\n        break;\n        case 3:\n            outLineText(\"Out of the choices, \\nwhat's your favorite video game?\", 200, 60, 27);\n            button(10, 200, 150, 80, 'wrong', \"Minecraft\", 30);\n            button(230, 200, 150, 80, 'right', \"Earthbound\", 27);\n            button(10, 300, 150, 80, 'wrong', \"Among Us\", 30);\n            button(230, 300, 150, 80, 'wrong', \"Fortnite\", 30);\n        break;\n        case 4:\n            outLineText(\"What's your favorite KA genre?\\n(Out of those below)\", 200, 60, 29);\n            button(10, 200, 150, 80, 'wrong', \"Platformer\", 30);\n            button(230, 200, 150, 80, 'wrong', \"Meme\", 30);\n            button(10, 300, 150, 80, 'right', \"Dodge game\", 25);\n            button(230, 300, 150, 80, 'wrong', \"Graphic\", 30);\n        break;\n        case 5:\n            outLineText(\"Favorite food?\", 200, 60, 40);\n            button(10, 200, 150, 80, 'right', \"Lasanga\", 30);\n            button(230, 200, 150, 80, 'wrong', \"Pizza\", 30);\n            button(10, 300, 150, 80, 'wrong', \"Ramen\", 30);\n            button(230, 300, 150, 80, 'wrong', \"Chicken lol\", 27);\n        break;\n        case 6:\n            outLineText('Say, \"fuzzy pickles!\"📸', 200, 60, 40);\n            button(10, 200, 150, 80, 'wrong', \"Whaaaa?\", 30);\n            button(230, 200, 150, 80, 'wrong', \"Fuzzy Pickles?\", 22);\n            button(10, 300, 150, 80, 'right', \"Fuzzy pickles!✌\", 20);\n            button(230, 300, 150, 80, 'wrong', \"Um, cheese?\", 24);\n        break;\n        case 7:\n            outLineText(\"Best superpower?\", 200, 60, 40);\n            button(10, 200, 150, 80, 'wrong', \"Speed\", 30);\n            button(230, 200, 150, 80, 'wrong', \"Telekinesis\", 27);\n            button(10, 300, 150, 80, 'wrong', \"Friendship 😀\", 20);\n            button(230, 300, 150, 80, 'right', \"Mind reading\", 25);\n        break;\n        case 8:\n            outLineText(\"Favorite Earthbound \\ncharacter?\\n(If you've never played Earthbound \\njust pick a random one)\", 200, 60, 26);\n            button(10, 200, 150, 80, 'wrong', \"Pokey\", 30);\n            button(230, 200, 150, 80, 'wrong', \"Ness\", 30);\n            button(10, 300, 150, 80, 'right', \"Giygas\", 30);\n            button(230, 300, 150, 80, 'wrong', \"Mr. Saturn\", 27);\n        break;\n        case 9:\n            outLineText(\"Favorite drink?\", 200, 60, 40);\n            button(10, 200, 150, 80, 'wrong', \"Water lol\", 30);\n            button(230, 200, 150, 80, 'wrong', \"Prime\", 30);\n            button(10, 300, 150, 80, 'right', \"Milk\", 30);\n            button(230, 300, 150, 80, 'wrong', \"Apple Juice\", 27);\n        break;\n        case 10:\n            outLineText(\"Favorite fruit?\", 200, 60, 40);\n            button(10, 200, 150, 80, 'wrong', \"Banana\", 30);\n            button(230, 200, 150, 80, 'right', \"Watermelon\", 25);\n            button(10, 300, 150, 80, 'wrong', \"Apple\", 30);\n            button(230, 300, 150, 80, 'wrong', \"Lemon\", 27);\n        break;\n        case 11:\n            outLineText(\"Favorite school subject?\\n(Besides Programming]\", 200, 60, 40);\n            button(10, 200, 150, 80, 'wrong', \"Math\", 30);\n            button(230, 200, 150, 80, 'wrong', \"Grammer\", 28);\n            button(10, 300, 150, 80, 'wrong', \"Science\", 30);\n            button(230, 300, 150, 80, 'right', \"History\", 27);\n        break;\n        case 12:\n            outLineText(\"You are \" + round(questionos / 11 * 100) + \"% \\nlike \\nChickenfarmer2009!\", 200, 150, 40);\n        \n    }\n    if(ho < 400){\n        ho += 5;\n    }\n    clicked = false;\n};",
+    "configVersion": 0,
+    "created": "2024-11-25T21:35:59.220743Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5771906861940736"
+  },
+  "slug": "are-you-like-chickenfarmer2009",
+  "spinoffCount": 68,
+  "sumVotesIncremented": 205,
+  "title": "Are You Like Chickenfarmer2009?",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Are You Like Chickenfarmer2009?",
+  "upVoted": false,
+  "url": "/computer-programming/are-you-like-chickenfarmer2009/5292144040001536",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

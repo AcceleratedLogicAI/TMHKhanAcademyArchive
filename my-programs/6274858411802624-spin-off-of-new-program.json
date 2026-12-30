@@ -1,0 +1,142 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-29T19:17:43.38906Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6274858411802624",
+  "imagePath": "/computer-programming/spin-off-of-new-program/6274858411802624/5639218938691584.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJuVtd6SCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "New program",
+    "url": "/computer-programming/new-program/5375538055233536"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var keys = [];\nkeyPressed = function() {\n    keys[keyCode] = true;\n};\nkeyReleased = function() {\n    keys[keyCode] = false;\n};\nvar superR = function(x, y, w, h, r) {\n    pushMatrix();\n    translate(x, y);\n    rotate(r);\n    rect(0, 0, w, h);\n    popMatrix();\n};\nvar player = function() {\n    this.p = new PVector(300, 320);\n    this.v = new PVector();\n    this.a = new PVector();\n    this.aimLocation = new PVector(103, 20);\n    this.r = 270;\n    this.movementSpeed = 3;\n    this.rotateSpeed = 3;\n    this.aimForce = 60;\n    \n    this.move = function() {\n        //println(keyCode);\n        if (keys[RIGHT] || keys[68]) {\n            this.r += this.rotateSpeed;\n        } \n        if (keys[LEFT] || keys[65]) {\n            this.r -= this.rotateSpeed;\n        }\n        if (keys[UP] || keys[87]) {\n            this.a = new PVector(sin(90 - this.r), cos(90 -this.r));\n        }\n        if (keys[DOWN] || keys[83]) {\n            this.a = new PVector(sin(270 - this.r), cos(270 -this.r));\n        } \n        if (keys[81]) {\n            this.a = new PVector(sin(180 - this.r), cos(180 -this.r));\n        } \n        if (keys[69]) {\n            this.a = new PVector(sin(-this.r), cos(-this.r));\n        }\n    };\n    \n    this.shots = [];\n    this.shotSpeed = 5;\n    this.shot = function(p, v, s) {\n        this.p = p;\n        this.v = v;\n        this.v.mult(s);\n        this.dead = false;\n        this.bulletSystems = [\"Dead Off Border Timer\", \"Pass Border Timer\", \"Bounce Border Timer\"];\n        this.bulletSystem = 2;\n        this.timeArray = [20, 20, 30, 40, 50]; // countdown\n        this.timeChosen = 3;\n        this.timeArray[0] = this.timeArray[this.timeChosen];\n        this.draw = function() {\n            pushMatrix();\n            translate(this.p.x, this.p.y);\n            fill(255, 0, 0);\n            ellipse(0, 0, 12, 12);\n            popMatrix();\n        };\n        \n        this.countDown = function() {\n            this.timeArray[0]--;\n            if (this.timeArray[0]<= 0) {this.dead = true;}\n        };\n        {\n        this.system0 = function() {\n             if (this.p.x > width + 30|| this.p.x < 0 - 30 || \n            this.p.y > height + 30 || this.p.y < 0 - 30) {\n                this.dead = true;\n            }\n            this.countDown();\n        };\n        this.system1 = function() {\n            if (this.p.x > width + 30) {\n                this.p.x = 0;\n            } else if (this.p.x < 0 - 30) {\n                this.p.x = width;\n            } else if (this.p.y > height + 30) {\n                this.p.y = width;\n            } else if (this.p.y < 0 - 30) {\n                this.p.y = height;\n            }\n            this.countDown();\n        };\n        this.system2 = function() {\n            if (this.p.x > width - 15 || this.p.x < 0 + 15) {\n                this.v.x *= -1;\n            } \n            if (this.p.y > height - 15 || this.p.y < 0 + 15) {\n                this.v.y *= -1;\n            }\n            this.countDown();\n        };\n        \n        this.runSystems = function() {\n            switch(this.bulletSystem) {\n                case 0: this.system0(); break;\n                case 1: this.system1(); break;\n                case 2: this.system2(); break;\n            }\n        };\n        } // systems\n        this.update = function() {\n            this.p.add(this.v);\n            this.runSystems();\n        };\n        this.run = function() {\n            this.draw();\n            this.update();\n        };\n    };\n    this.takeAShot = function() {\n        this.shots.push(new this.shot(new PVector(this.p.x, this.p.y), \n        new PVector(sin(90 - this.r), cos(90 -this.r)), \n        this.shotSpeed));\n    };\n    this.firingTime = [0, 20];\n    this.runShots = function() {\n        if (this.firingTime[0] > 0) {\n            this.firingTime[0]--;\n        } else {\n            if (keys[32]) {\n                this.takeAShot();\n                this.firingTime[0] = this.firingTime[1];\n            }\n        }\n        for (var i = this.shots.length-1; i >= 0; i--) {\n            this.shots[i].run();\n            if (this.shots[i].dead === true) {\n                this.shots.splice(i, 1);\n            }\n        }\n    };\n    \n    \n    this.draw = function() {\n        noStroke();\n        pushMatrix();\n        translate(this.p.x, this.p.y);\n        fill(255, 255, 255);\n        ellipse(0, 0, 25, 25);\n        pushMatrix();\n        rotate(this.r);\n        translate(this.aimForce, 0);\n        noFill();\n        stroke(41, 196, 217);\n        ellipse(0, 0, 20, 20);\n        stroke(25, 179, 43);\n        for (var i = 0; i < 4; i++) {\n            rotate(i * 90);\n            rect(-1, -1, 1, 10);\n        }\n        popMatrix();\n        popMatrix();\n        this.runShots();\n    };\n    this.borderLoop = function() {\n        if (this.p.y > height) {\n            this.p.y = 0;\n        } else if (this.p.y < 0) {\n            this.p.y = height;\n        }\n        \n        if (this.p.x > width) {\n            this.p.x = 0;\n        } else if (this.p.x < 0) {\n            this.p.x = width;\n        }\n    };\n    this.drag = function() {\n        this.v.mult(0.9);\n        if (this.v.x > 0 && this.v.x < 0.1) {\n            this.v.x = 0;\n        } else if (this.v.x < 0 && this.v.x > -0.1) {\n            this.v.x = 0;\n        }\n        \n        if (this.v.y > 0 && this.v.y < 0.1) {\n            this.v.y = 0;\n        } else if (this.v.y < 0 && this.v.y > -0.1) {\n            this.v.y = 0;\n        }\n    };\n    this.update = function() {\n        this.borderLoop();\n        this.move();\n        this.v.add(this.a);\n        this.a.mult(0);\n        this.v.limit(this.movementSpeed);\n        this.drag();\n        this.p.add(this.v);\n    };\n    \n    this.run = function() {\n        this.draw();\n        this.update();\n    };\n};\n\nvar enemy = function() {\n    this.p = new PVector(100, 20);\n    this.v = new PVector();\n    this.a = new PVector();\n    this.aimLocation = new PVector(103, 20);\n    this.r = 90;\n    this.movementSpeed = 3;\n    this.rotateSpeed = 3;\n    this.aimForce = 60;\n    this.movements = [false, false, false, false, false, false];\n    \n    this.move = function() {\n        if (this.movements[0]) {\n            this.r += this.rotateSpeed;\n        } else if (this.movements[1]) {\n            this.r -= this.rotateSpeed;\n        }\n        if (this.movements[2]) {\n            this.a = new PVector(sin(90 - this.r), cos(90 -this.r));\n        } else if (this.movements[3]) {\n            this.a = new PVector(sin(270 - this.r), cos(270 -this.r));\n        } else if (this.movements[4]) {\n            this.a = new PVector(sin(180 - this.r), cos(180 -this.r));\n        } else if (this.movements[5]) {\n            this.a = new PVector(sin(-this.r), cos(-this.r));\n        }\n    };\n    this.shots = [];\n    \n    this.shotSpeed = 2;\n    \n    this.shot = function(p, a) {\n        \n    };\n    this.draw = function() {\n        noStroke();\n        pushMatrix();\n        translate(this.p.x, this.p.y);\n        fill(255, 0, 0);\n        ellipse(0, 0, 25, 25);\n        pushMatrix();\n        rotate(this.r);\n        translate(this.aimForce, 0);\n        noFill();\n        stroke(255, 0, 0);\n        ellipse(0, 0, 20, 20);\n        popMatrix();\n        popMatrix();\n    };\n    this.borderLoop = function() {\n        if (this.p.y > height) {\n            this.p.y = 0;\n        } else if (this.p.y < 0) {\n            this.p.y = height;\n        }\n        \n        if (this.p.x > width) {\n            this.p.x = 0;\n        } else if (this.p.x < 0) {\n            this.p.x = width;\n        }\n    };\n    this.drag = function() {\n        this.v.mult(0.9);\n        if (this.v.x > 0 && this.v.x < 0.1) {\n            this.v.x = 0;\n        } else if (this.v.x < 0 && this.v.x > -0.1) {\n            this.v.x = 0;\n        }\n        \n        if (this.v.y > 0 && this.v.y < 0.1) {\n            this.v.y = 0;\n        } else if (this.v.y < 0 && this.v.y > -0.1) {\n            this.v.y = 0;\n        }\n    };\n    this.update = function() {\n        \n        this.borderLoop();\n        this.move();\n        this.v.add(this.a);\n        this.a.mult(0);\n        this.v.limit(this.movementSpeed);\n        this.drag();\n        this.p.add(this.v);\n    };\n    \n    this.run = function() {\n        this.draw();\n        this.update();\n    };\n};\n\nvar p1 = new player();\nvar e1 = new enemy();\n\n\nvar gameBg = function() {\n    this.img0 = 0;\n    this.animation = function() {\n        \n    };\n    \n    this.run = function() {\n        if (this.img0 === 0) {\n            background(143, 143, 143);\n            \n            //this.img0 = get(0, 0, width, height);\n        } else {\n            image(this.img0, 0, 0);\n            this.animation();\n        }\n    };\n};\nvar checkHits = function() {\n    for (var i = 0; i < p1.shots.length; i++) {\n        var t = p1.shots[i];\n        if (dist(t.p.x, t.p.y, e1.p.x, e1.p.y) < 20) {\n            //println(\"Hit!\");\n            t.dead = true;\n        }\n    }\n};\nvar bg = new gameBg();\n\ndraw = function() {\n    bg.run();\n    p1.run();\n    e1.run();\n    checkHits();\n};\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+    "configVersion": 4,
+    "created": "2024-07-29T19:17:42.966613Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        1,
+        3
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        7,
+        13
+      ],
+      [
+        24,
+        44
+      ],
+      [
+        58,
+        64
+      ],
+      [
+        66,
+        69
+      ],
+      [
+        71,
+        77
+      ],
+      [
+        78,
+        89
+      ],
+      [
+        91,
+        93
+      ],
+      [
+        94,
+        96
+      ],
+      [
+        117,
+        121
+      ],
+      [
+        123,
+        138
+      ],
+      [
+        141,
+        161
+      ],
+      [
+        162,
+        174
+      ],
+      [
+        175,
+        188
+      ],
+      [
+        189,
+        197
+      ],
+      [
+        199,
+        202
+      ],
+      [
+        205,
+        296
+      ],
+      [
+        302,
+        318
+      ]
+    ],
+    "id": "5639218938691584"
+  },
+  "slug": "spin-off-of-new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"New program\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"New program\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-new-program/6274858411802624",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

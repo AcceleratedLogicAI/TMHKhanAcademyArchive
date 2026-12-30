@@ -1,0 +1,77 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": "OFFICIAL",
+  "created": "2024-09-13T17:01:18.382329Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1173497530379971182404232",
+    "kaid": "kaid_1173497530379971182404232",
+    "nickname": "Evan Lewis",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/lewis.evan/"
+  },
+  "deleted": null,
+  "description": "Fascination with the world beneath the surface extends to the dawn of Homo Sapiens and perhaps to prior hominids. Caves have protected us from ice ages and predators.  Even the art of our ancestors decorated cave walls from time immemorial and their bones are buried in the deep, dark places.  The realms of Tartarus, Duat, Mictlan, and Naraka appear in the ancient myths of almost all societies.  The grandeur of places like Carlsbad Caverns, Mammoth Caves, and Hang Son Doong motivate spelunkers to continue the search for more Underground places.</p>\n\n<p>For this contest, create a program that explores the wonders that lie beneath our feet. Delve into the geology, mystery, beauty, speleology, and mythology of the Underground!</p>\n\n<p>We will be accepting PJS and HTML/CSS entries for this contest! To submit an HTML entry, visit the <a href=\"https://www.khanacademy.org/computer-programming/contest-underground-html-submissions/6509703024001024\">HTML Entry Page</a>.</p>\n\n<p><b>The deadline for this contest is October 31, 2024.</b> We will judge in the week after that and award based on creativity, complexity, and clean, commented code. The selected winners will receive a unique badge exclusive to this contest.</p>\n\n<p>Remember to attribute any parts of your code that you didn't write, and most importantly, have fun!</p>\n\n<p>For additional questions, visit the <a href=\"https://www.khanacademy.org/computer-programming/welcome-to-contests/5745407636209664\" target=\"_blank\">FAQ page</a> or post a new question below this project if your question is not yet listed.</p>\n\n",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6310452310491136",
+  "imagePath": "/computer-programming/contest-underground/6310452310491136/6057764586962944.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNviquqaCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n        \n                 Contest: Underground\n                \n         I have completed __% of Khan Academy's \n        'Intro to JS' and have been programming \n                    for __ months.\n    \n          I would prefer to be placed in the\n          [Beginner, Intermediate, Advanced]\n                       bracket\n                       \n    \n    TODO:\n     - Fill out statements above\n     - Save your entry as a spin-off of this program\n     - Have fun!\n     \n**/\n\ntextAlign(CENTER, CENTER);\n\nbackground(204, 214, 213);\nnoStroke();\n\n// Lighter, inner portion {\nfill(58, 77, 86);\nbeginShape();\nvertex(99, 366);\nvertex(102, 353);\nvertex(98, 341);\nvertex(104, 333);\nvertex(108, 329);\nvertex(106, 313);\nvertex(120, 304);\nvertex(131, 299);\nvertex(126, 297);\nvertex(115, 297);\nvertex(114, 294);\nvertex(130, 278);\nvertex(143, 268);\nvertex(155, 252);\nvertex(165, 234);\nvertex(167, 227);\nvertex(178, 224);\nvertex(190, 206);\nvertex(196, 197);\nvertex(210, 192);\nvertex(215, 178);\nvertex(226, 168);\nvertex(244, 165);\nvertex(269, 169);\nvertex(287, 175);\nvertex(299, 182);\nvertex(308, 194);\nvertex(340, 202);\nvertex(333, 188);\nvertex(346, 201);\nvertex(347, 208);\nvertex(350, 220);\nvertex(365, 247);\nvertex(370, 223);\nvertex(380, 223);\nvertex(397, 231);\nvertex(404, 250);\nvertex(405, 263);\nvertex(388, 266);\nvertex(394, 277);\nvertex(404, 288);\nvertex(409, 301);\nvertex(409, 307);\nvertex(419, 322);\nvertex(424, 332);\nvertex(420, 339);\nvertex(432, 354);\nvertex(443, 369);\nvertex(443, 383);\nvertex(443, 406);\nvertex(438, 428);\nvertex(431, 443);\nvertex(432, 452);\nvertex(424, 462);\nvertex(390, 483);\nvertex(420, 520);\nvertex(504, 484);\nvertex(529, 426);\nvertex(539, 377);\nvertex(539, 304);\nvertex(488, 212);\nvertex(468, 173);\nvertex(307, 90);\nvertex(267, 78);\nvertex(182, 97);\nvertex(109, 182);\nvertex(69, 254);\nvertex(70, 317);\nvertex(86, 365);\nvertex(103, 367);\nendShape();\n\n//}\n\n//Person holding flashlight {\nfill(28, 40, 49);\nbeginShape();\nvertex(424, 550);\nvertex(418, 502);\nvertex(407, 501);\nvertex(391, 487);\nvertex(376, 472);\nvertex(369, 468);\nvertex(369, 459);\nvertex(368, 453);\nvertex(361, 451);\nvertex(353, 441);\nvertex(360, 433);\nvertex(360, 430);\nvertex(357, 427);\nvertex(347, 424);\nvertex(347, 416);\nvertex(349, 410);\nvertex(348, 402);\nvertex(350, 397);\nvertex(352, 384);\nvertex(354, 377);\nvertex(353, 372);\nvertex(350, 366);\nvertex(338, 361);\nvertex(335, 360);\nvertex(332, 359);\nvertex(331, 353);\nvertex(329, 349);\nvertex(326, 346);\nvertex(326, 344);\nvertex(322, 341);\nvertex(323, 308);\nvertex(330, 314);\nvertex(339, 317);\nvertex(348, 315);\nvertex(355, 305);\nvertex(358, 297);\nvertex(360, 281);\nvertex(368, 282);\nvertex(371, 284);\nvertex(373, 284);\nvertex(376, 286);\nvertex(383, 291);\nvertex(386, 291);\nvertex(390, 278);\nvertex(388, 275);\nvertex(384, 275);\nvertex(378, 274);\nvertex(373, 273);\nvertex(367, 271);\nvertex(364, 270);\nvertex(361, 266);\nvertex(352, 264);\nvertex(349, 266);\nvertex(343, 264);\nvertex(340, 274);\nvertex(346, 276);\nvertex(347, 280);\nvertex(343, 288);\nvertex(337, 294);\nvertex(329, 288);\nvertex(322, 280);\nvertex(320, 273);\nvertex(318, 271);\nvertex(316, 262);\nvertex(321, 260);\nvertex(323, 254);\nvertex(325, 251);\nvertex(323, 247);\nvertex(327, 243);\nvertex(335, 246);\nvertex(336, 230);\nvertex(333, 230);\nvertex(328, 233);\nvertex(324, 234);\nvertex(322, 230);\nvertex(316, 228);\nvertex(307, 228);\nvertex(299, 231);\nvertex(294, 236);\nvertex(294, 245);\nvertex(298, 252);\nvertex(300, 260);\nvertex(292, 261);\nvertex(283, 266);\nvertex(280, 263);\nvertex(270, 262);\nvertex(261, 264);\nvertex(255, 268);\nvertex(255, 276);\nvertex(256, 279);\nvertex(257, 285);\nvertex(254, 288);\nvertex(253, 297);\nvertex(253, 305);\nvertex(256, 313);\nvertex(253, 316);\nvertex(252, 327);\nvertex(253, 332);\nvertex(256, 338);\nvertex(263, 342);\nvertex(271, 342);\nvertex(273, 342);\nvertex(276, 356);\nvertex(279, 363);\nvertex(280, 370);\nvertex(278, 389);\nvertex(275, 396);\nvertex(275, 401);\nvertex(277, 405);\nvertex(273, 411);\nvertex(272, 425);\nvertex(272, 451);\nvertex(298, 447);\nvertex(295, 443);\nvertex(292, 440);\nvertex(290, 426);\nvertex(293, 422);\nvertex(293, 418);\nvertex(296, 411);\nvertex(297, 407);\nvertex(301, 402);\nvertex(301, 394);\nvertex(303, 390);\nvertex(303, 384);\nvertex(306, 381);\nvertex(307, 369);\nvertex(318, 377);\nvertex(329, 380);\nvertex(329, 398);\nvertex(328, 404);\nvertex(326, 407);\nvertex(326, 413);\nvertex(330, 416);\nvertex(330, 420);\nvertex(326, 423);\nvertex(325, 432);\nvertex(326, 437);\nvertex(311, 440);\nvertex(301, 446);\nvertex(289, 446);\nvertex(271, 444);\nvertex(254, 442);\nvertex(246, 443);\nvertex(223, 474);\nendShape();\n//}\n\n//Left Person {\nbeginShape();\nvertex(247, 445);\nvertex(249, 438);\nvertex(244, 433);\nvertex(235, 430);\nvertex(233, 421);\nvertex(239, 419);\nvertex(239, 412);\nvertex(241, 407);\nvertex(242, 401);\nvertex(245, 397);\nvertex(246, 392);\nvertex(247, 390);\nvertex(249, 376);\nvertex(239, 365);\nvertex(232, 358);\nvertex(229, 345);\nvertex(225, 337);\nvertex(225, 322);\nvertex(225, 295);\nvertex(222, 281);\nvertex(220, 278);\nvertex(220, 276);\nvertex(218, 274);\nvertex(218, 268);\nvertex(223, 269);\nvertex(226, 266);\nvertex(226, 263);\nvertex(229, 257);\nvertex(227, 252);\nvertex(227, 252);\nvertex(231, 249);\nvertex(236, 250);\nvertex(239, 250);\nvertex(239, 237);\nvertex(234, 237);\nvertex(228, 238);\nvertex(223, 235);\nvertex(218, 234);\nvertex(210, 234);\nvertex(201, 239);\nvertex(198, 245);\nvertex(196, 248);\nvertex(197, 251);\nvertex(198, 251);\nvertex(202, 261);\nvertex(199, 266);\nvertex(196, 265);\nvertex(190, 265);\nvertex(183, 268);\nvertex(166, 268);\nvertex(162, 271);\nvertex(158, 283);\nvertex(161, 293);\nvertex(158, 297);\nvertex(157, 305);\nvertex(157, 313);\nvertex(154, 314);\nvertex(153, 325);\nvertex(154, 335);\nvertex(160, 342);\nvertex(166, 345);\nvertex(174, 347);\nvertex(176, 358);\nvertex(179, 360);\nvertex(179, 371);\nvertex(179, 384);\nvertex(175, 395);\nvertex(175, 403);\nvertex(175, 403);\nvertex(170, 419);\nvertex(169, 427);\nvertex(169, 436);\nvertex(173, 438);\nvertex(170, 448);\nvertex(170, 457);\nvertex(173, 461);\nvertex(201, 456);\nvertex(200, 452);\nvertex(190, 449);\nvertex(188, 437);\nvertex(192, 437);\nvertex(190, 423);\nvertex(194, 416);\nvertex(199, 404);\nvertex(201, 395);\nvertex(204, 389);\nvertex(204, 381);\nvertex(209, 376);\nvertex(213, 377);\nvertex(215, 381);\nvertex(219, 382);\nvertex(224, 383);\nvertex(224, 392);\nvertex(222, 398);\nvertex(222, 403);\nvertex(220, 408);\nvertex(216, 416);\nvertex(217, 419);\nvertex(217, 425);\nvertex(215, 428);\nvertex(213, 437);\nvertex(219, 445);\nvertex(239, 445);\nendShape();\n//}\n\n//Darker, outer portion {\nbeginShape();\nvertex(424, 508);\nvertex(417, 501);\nvertex(408, 501);\nvertex(392, 471);\nvertex(373, 471);\nvertex(365, 461);\nvertex(356, 437);\nvertex(326, 435);\nvertex(307, 442);\nvertex(303, 448);\nvertex(284, 448);\nvertex(255, 443);\nvertex(247, 441);\nvertex(215, 441);\nvertex(209, 446);\nvertex(205, 453);\nvertex(196, 456);\nvertex(172, 461);\nvertex(156, 474);\nvertex(151, 474);\nvertex(137, 466);\nvertex(125, 452);\nvertex(107, 414);\nvertex(99, 389);\nvertex(97, 369);\nvertex(91, 344);\nvertex(82, 320);\nvertex(92, 301);\nvertex(92, 275);\nvertex(92, 259);\nvertex(107, 236);\nvertex(116, 260);\nvertex(121, 277);\nvertex(127, 256);\nvertex(130, 224);\nvertex(142, 206);\nvertex(151, 189);\nvertex(158, 171);\nvertex(163, 170);\nvertex(175, 194);\nvertex(177, 221);\nvertex(181, 237);\nvertex(191, 216);\nvertex(191, 194);\nvertex(198, 164);\nvertex(204, 142);\nvertex(212, 132);\nvertex(222, 132);\nvertex(227, 154);\nvertex(236, 135);\nvertex(241, 113);\nvertex(255, 109);\nvertex(276, 109);\nvertex(290, 105);\nvertex(301, 114);\nvertex(313, 116);\nvertex(321, 117);\nvertex(329, 136);\nvertex(332, 153);\nvertex(339, 155);\nvertex(342, 134);\nvertex(352, 135);\nvertex(363, 150);\nvertex(373, 157);\nvertex(388, 164);\nvertex(393, 167);\nvertex(403, 181);\nvertex(409, 193);\nvertex(421, 202);\nvertex(432, 210);\nvertex(442, 224);\nvertex(445, 231);\nvertex(456, 238);\nvertex(458, 250);\nvertex(467, 263);\nvertex(474, 271);\nvertex(481, 284);\nvertex(492, 310);\nvertex(499, 334);\nvertex(499, 356);\nvertex(497, 376);\nvertex(490, 394);\nvertex(490, 410);\nvertex(489, 425);\nvertex(481, 430);\nvertex(481, 446);\nvertex(470, 463);\nvertex(462, 479);\nvertex(448, 499);\nvertex(429, 509);\nvertex(454, 600);\nvertex(600, 600);\nvertex(600, 0);\nvertex(0, 0);\nvertex(0, 600);\nvertex(689, 600);\nendShape();\n//}\n\nfill(33, 64, 60);\ntextFont(createFont(\"impact\"));\ntextSize(25);\ntext(\"CONTEST\", 304, 26);\nfill(100, 122, 120);\ntext(\"CONTEST\", 300, 24);\n\nfill(33, 64, 60);\ntextFont(createFont(\"impact\"));\ntextSize(63);\ntext(\"UNDERGROUND\", 304, 68);\nfill(204, 214, 213);\ntext(\"UNDERGROUND\", 300, 66);\n\ntextFont(createFont(\"arial black\"));\ntextSize(31);\nfill(33, 64, 60);\ntext(\"DEADLINE\", 289, 501);\nfill(100, 122, 120);\ntext(\"DEADLINE\", 285, 499);\n\ntextFont(createFont(\"impact\"));\ntextSize(52);\nfill(33, 64, 60);\ntext(\"31 OCTOBER 2024\", 304, 547);\nfill(204, 214, 213);\ntext(\"31 OCTOBER 2024\", 300, 545);\n\n",
+    "configVersion": 4,
+    "created": "2024-09-13T17:01:54.072779Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        25,
+        100
+      ],
+      [
+        102,
+        250
+      ],
+      [
+        252,
+        358
+      ],
+      [
+        360,
+        459
+      ]
+    ],
+    "id": "6057764586962944"
+  },
+  "slug": "contest-underground",
+  "spinoffCount": 63,
+  "sumVotesIncremented": 75,
+  "title": "Contest: Underground",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Contest: Underground",
+  "upVoted": false,
+  "url": "/computer-programming/contest-underground/6310452310491136",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

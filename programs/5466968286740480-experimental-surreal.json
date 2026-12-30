@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-05-20T15:14:51.637592Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_441689230806964707466345",
+    "kaid": "kaid_441689230806964707466345",
+    "nickname": "Annabanana07",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/Annabanana07/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5466968286740480",
+  "imagePath": "/computer-programming/experimental-surreal/5466968286740480/6262672550707200.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOv124XbCQw",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n<html>\n    <head>\n        <meta charset=\"utf-8\">\n        <title>experimental (surreal)</title>\n        <style>\n            \n            body{\n                \n                background-image:url(https://upload.wikimedia.org/wikipedia/commons/e/ea/Neon_Vintage_%28Unsplash%29.jpg);\n                background-size:603px;\n                background-repeat:no-repeat;\n                background-attachment:fixed;\n                overflow:hidden;\n                overflow-x:hidden;\n            }\n           \n           \n            \n            \n            \n\n            #linear{\n                \n                \n                text-align:center;\n                font-family:cursive;\n                background: linear-gradient(90deg, rgba(232,153,30,1) 6%, rgba(255,71,71,1) 50%, rgba(252,176,69,1) 100%);\n            }\n            \n            #openbutton{\n                \n                text-decoration:none;\n                border:solid;\n                font-size:52px;\n                text-align:center;\n                color:rgb(84, 24, 24);\n                padding:2px;\n                border-radius:67px;\n                font-style:italic;\n               -webkit-transform:rotate(9deg);\n               display:inline-block;\n                border-width: 0 0 3px 6px;\n                margin:188px;\n                \n                \n                \n            }\n            \n            @keyframes flicker {\n  0% {\n    color:rgb(84, 24, 24) ;\n    text-shadow:none;\n    \n  }\n  40% {\n      color:red;\n    text-shadow:none;\n    box-shadow:none;\n  }\n  50% {\n    color:rgb(84, 24, 24) ;\n    text-shadow:none;\n    box-shadow:none;\n    \n  }\n  70% {\n    color:rgb(84, 24, 24) ;\n    text-shadow:none;\n    \n  }\n  100% {\n    color: red;\n    text-shadow:none;\n    box-shadow:none;\n  }\n}\n            \n            #openbutton:hover{\n                color:rgb(255, 0, 0);\n                transition-duration:300ms;\n                  \n                   \n                   animation: flicker 1s infinite alternate; \n                   \n                   \n    \n                \n\n\n                \n            }\n            \n            #page2{\n                \n                background-image:url(https://upload.wikimedia.org/wikipedia/commons/f/fb/Empty_aisles_in_San_Francisco_grocery_stores_after_coronavirus_shelter-in-place_policy.jpg) ;\n                \n                background-size:736px;\n                background-repeat:no-repeat;\n                padding:7px;\n                margin-top:-130px;\n                width:598px;\n                margin-left:-13px;\n            }\n            \n            .statement2{\n                color:rgb(255, 0, 0);\n                font-family:serif;\n                font-size:23px;\n                text-decoration:none;\n            }\n            \n            .statement3{\n                \n                color:rgb(0, 0, 0);\n                font-family:serif;\n                font-size:23px;\n                margin-left:196px;\n                text-decoration:none;\n                \n                \n            }\n            \n            #page3{\n                \n                background-image:url(https://upload.wikimedia.org/wikipedia/commons/7/7d/Empty_parking_sports.jpg) ;\n                \n                background-size:736px;\n                background-repeat:no-repeat;\n                padding:7px;\n                margin-top:-130px;\n                width:598px;\n                margin-left:-13px;\n                \n            }\n            \n            .statement4{\n                \n                color:rgb(41, 255, 80);\n                font-family:serif;\n                font-size:23px;\n                margin-left:196px;\n                text-decoration:none;\n                \n            }\n            \n            .statement5{\n                \n                color:rgb(181, 43, 255);\n                font-family:serif;\n                font-size:23px;\n                margin-left:196px;\n                text-decoration:none;\n                margin-top:-107px;\n            }\n            \n            .palm{\n                \n                margin-left:196px;\n            }\n            \n            .star{\n                \n                margin-left:327px;\n            }\n            \n            #wentoutside{\n                \n                background-image:url(https://upload.wikimedia.org/wikipedia/commons/c/c0/Edge_of_Forest%2C_Glen_Dye_-_geograph.org.uk_-_34238.jpg) ;\n                \n                background-size:736px;\n                background-repeat:no-repeat;\n                padding:7px;\n                margin-top:-130px;\n                width:598px;\n                margin-left:-13px;\n                \n            }\n            \n            \n        </style>\n    </head>\n    <body>\n    \n    <div id=\"page1\">\n   <h1 id = \"title\">.</h1>\n  \n  <transform-function><a id=\"openbutton\" onClick=\"return show('page2')\" href=\"#\">Open</a></transform-function>\n  \n  \n  \n  </div>\n  \n  <div id=\"page2\" style=\"display:none\">\n      \n      <br>\n      <br>\n      \n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <a href=\"#\" onClick=\"return show ('page3')\"><h4 class=\"statement2\">reject reality, have a substitute!!!</h4></a>\n      <br>\n      <br>\n      <a href=\"#\" onClick=\"return show ('page1')\"><h4 class=\"statement3\">i'll keep this reality, thank you.</h4></a>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      \n      \n      \n  </div>\n  \n  <div id=\"page3\" style=\"display:none\">\n  \n  \n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <a href=\"#\" onClick=\"return show ('wentoutside')\"><h4 class=\"statement4\">outsideoutsideoutside!!!</h4></a>\n      <br>\n      <img src=\"https://upload.wikimedia.org/wikipedia/commons/7/76/3D_rainbow_star_2.png\" width=\"138\" class=\"star\">\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <a href=\"#\"><h4 class=\"statement5\">insideinsideinside!!!</h4></a>\n      <br>\n      <img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Palm_tree_symbol.svg/300px-Palm_tree_symbol.svg.png\" width=\"124px\" class=\"palm\">\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      \n      \n  </div>\n  \n  <div id=\"wentoutside\" style=\"display:none\">\n      \n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      <br>\n      \n      \n  </div>\n  \n  <script>\n        // function for multiple pages in one HTML file\n        function show(shown) {\n            var allDivEls = document.getElementsByTagName(\"div\");\n            for (var i = 0; i < allDivEls.length; i++) {\n                allDivEls[i].style = 'display:none';\n            }\n            document.getElementById(shown).style = 'display:block';\n            return false;\n        }\n    </script>\n\n\n    </body>\n</html>\n",
+    "configVersion": 4,
+    "created": "2024-05-20T15:14:51.227663Z",
+    "editorType": "webpage",
+    "folds": [],
+    "id": "6262672550707200"
+  },
+  "slug": "experimental-surreal",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 3,
+  "title": "experimental (surreal)",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "experimental (surreal)",
+  "upVoted": false,
+  "url": "/computer-programming/experimental-surreal/5466968286740480",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

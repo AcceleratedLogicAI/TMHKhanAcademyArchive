@@ -1,0 +1,89 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-09T06:41:18.906875Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_320434145099265407693582",
+    "kaid": "kaid_320434145099265407693582",
+    "nickname": "Not Here",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/Drifloon.Q/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5315905462910976",
+  "imagePath": "/computer-programming/the-farland/5315905462910976/6369234663096320.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJuGm9m4CQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/** it's very bad code, if you would see it as such. I'm not a really good programmer...\n * P.S Credit to CodingChamp01 for helping out! :D\n * \n**/\n\n//STORY (if anyone is interested):\n/**\n * Far from the reaches of common travelers, lies a shrouded land so distant, any attempts to reach it are futile. Tales of it has spread across many lands, with many young travelers waiting to try and reach it.\n * Here we have Benjamin. A young boy that lived in the peaceful village of Akun. He was a bookworm, and loved to read all sorts of legends that came from distant places. When the tale of The Farland reached the borders of his town, Benjamin was one of the first to hear about it. \n * Little Benjamin was very excited about this news, and immediately rushed back home to tell his parents. To his very disapointment, his parents didn't believe in a single word, and forbid little Benjamin from leaving the house ever since.\n * But, Benjamin was one rebelious kid.\n * He packed up every single prized possesion and tools he had, stuffed every single one of his rations into his bag, and left the house. He aimed for the north, for that's where the legends said The Farland lies. \n * After weeks of fighting through harsh blizzards, climbing towering mountains, and running through plains, little Benjamin finally arrived at his destination: The Farland. How he got there without getting lost remains a mystery. \n * The gates of the Farland were two towering mountains, their surface smooth and sporting the shade of dark teal. Little Benjamin's eyes widened as he walked between them, his mind filling with what he imagined on the other end. \n * The sky was a shade of teal, the ground was smooth and made out of some kind of dark teal rock, and there were mountains everywhere. Ranges of them sprawled across the beautiful landscape, single ones towering over the short greenery under, and even some shorter ones that Benjamin could climb on. \n * Mist was everywhere, but not too thick, or too thin. Just right for little Benjamin to see the landscape through. \n * Even with all this mystical aura, there was one thing that Benjamin found interesting no matter what: the yellow runes floating around. They came in all shapes and sizes. Some as small as Benjamin's fingers, some as big as he is. They were all very diverse, none of them were the same.\n * Benjamin was admiring a rune shaped like a triangle, when suddenly, something caught his eye. It was another rune, but unlike the others, it seemed lively and was doing some sort of squiggle as if it was waving towards Benjamin.\n * Intrigued, Benjamin ran over to it, just to watch it float around him like a fly. Then, the rune floated away from him, doing a gesture that seemed like it wanted Benjamin to follow it. Little Benjamin followed, and the rune led him deeper into The Farland.\n**/\n\n// the worst code ever{\nvar currentScene = 0;\n\nmouseClicked = function(){\n    currentScene ++;\n};\n\n\nfunction titleScene(){\n\nbackground(22, 99, 98);\n\n//Mountain in the back{\n    var incAmount = 0.01;\n\n    stroke(0, 61, 55);\n    for (var t = 0; t < incAmount*width; t += incAmount) {\n        var n = noise(t);\n        var y = map(n, 0.32, 0.5, 50, height/1);\n        rect(t*100, height-y, 1, y);\n    }\n    \n   \n   //stroke(0, 28, 25);\n//}\n\n//doors {\nnoStroke();\n\n//center door\nfill(0, 48, 43);\nrect(153,149,102,177);\narc(204,149,102,116,-180,0);\n\nfill(0, 36, 32);\nrect(184,158,40,146);\narc(204,158,40,68,-180,0);\n\n\n//right door\nfill(0, 46, 41);\nrect(286,180,90,176);\narc(331,180,90,100,-180,0);\n\nfill(0, 36, 32);\nrect(315,186,32,146);\narc(331,187,32,60,-180,0);\n\n\n//left door\nfill(0, 46, 41);\nrect(26,180,90,131);\narc(71,180,90,100,-180,0);\n\nfill(0, 36, 32);\nrect(54,186,32,146);\narc(70,187,32,60,-180,0);\n\n//}\n\n//lower mountain {\nstroke(0, 41, 37);\n     for (var v = 0; v < incAmount*width; v += incAmount) {\n        var p = noise(v);\n        var a = map(p, -1.0, 0.8, -255, height/2);\n        rect(v*100, height-a, 1, a);\n    }\n//}    \n\n//title{\nnoFill();\nstroke(255, 245, 54);\nstrokeWeight(3);\n\n//T\nline(50,144,50,113);\nline(76,127,50,127);\n\n//H\nline(76,103,50,103);\nline(64,103,64,48);\nline(76,82,50,82);\n\n//E\nline(76,67,50,67);\nline(50,67,50,47);\nline(76,67,76,47);\n\n\n//F\nline(85,144,85,47);\nline(127,47,85,47);\nline(106,87,85,87);\n\n//a\narc(129,124,33,40,-335,-29);\narc(157,125,28,40,-245,-120);\n\n//r\nline(165,144,165,105);\narc(180,125,30,40,-169,-69);\n\n//l\nline(192,32,200,32);\nline(200,144,200,32);\nline(200,144,208,144);\n\n//a2\narc(235,124,33,40,-335,-29);\narc(264,125,28,40,-245,-120);\n\n//n\nline(273,105,273,144);\narc(288,125,28,40,-169,-19);\nline(301,118,301,144);\n\n//d\narc(332,124,33,40,-335,-29);\nline(347,144,347,32);\n//}\n\n//runes{\n\n//main rune\nstrokeWeight(2);\nline(226,191,226,222);\nline(219,222,233,222);\nline(220,212,232,212);\nline(219,203,233,203);\nline(233,191,233,203);\nline(219,191,219,203);\n\n//secondary rune\nline(113,220,113,238);\nline(122,216,113,230);\nline(105,216,112,230);\nline(121,242,113,230);\nline(105,242,113,230);\n\n//third rune\nline(300,215,300,242);\nline(294,237,305,237);\nline(294,221,305,221);\nline(297,229,302,229);\n\n//}\n\n//that one guy on a mountain{\nfill(255, 255, 255);\n\nnoStroke();\nellipse(200,243,21,21);\n\nstroke(255, 255, 255);\n\nstrokeWeight(3.5);\nline(202,267,206,283);\nline(200,265,197,283);\n\nline(200,255,210,267);\nline(200,255,192,267);\n\nstrokeWeight(5);\nline(200,243,200,267);\n\n\n//}\n}\n\nfunction gateScene(){\n    \n    background(22, 99, 98);\n    \n    noStroke();\n    \n    //the two mountains{\n    fill(0, 61, 55);\n    triangle(256,400,337,46,416,400);\n    triangle(234,400,311,91,416,400);\n    triangle(334,400,367,128,416,400);\n    triangle(239,400,271,209,333,400);\n    \n    triangle(-19,400,67,46,146,400);\n    triangle(-19,400,46,46,146,400);\n    triangle(43,400,103,106,172,400);\n    \n //}\n \n    fill(0, 41, 37);\n    rect(-7,364,413,50);\n    \n    //tree1{\n    noStroke();\n    fill(0,41,37);\n    rect(263,297,20,74);\n    \n    //leaves\n    ellipse(274,298,60,60);\n    ellipse(291,281,60,60);\n    ellipse(250,272,60,60);\n    ellipse(291,259,60,60);\n    //}\n    \n    //tree2{\n    rect(113,297,20,74);\n    \n    //leaves\n    ellipse(102,292,60,60);\n    ellipse(140,292,60,60);\n    ellipse(107,266,60,60);\n    ellipse(132,259,60,60);\n    //}\n    \n    //white guy{\n    fill(255, 255, 255);\n    ellipse(201,340,15,15);\n    \n    strokeWeight(4);\n    stroke(255, 255, 255);\n    line(201,340,201,355);\n    \n    strokeWeight(2);\n    line(202,354,203,368);\n    line(200,354,199,368);\n    \n    line(201,348,207,357);\n    line(201,348,195,357);\n    //}\n}\n\nfunction spireScene(){\n    //white guy wanders to a spire-filled area where a tree is\n    //(tree is dark themecolored, with some light themecolor berries/ellipses)\n\n    \n    background(22, 99, 98);\n    fill(0, 61, 55);\n    \n    var incAmount = 0.01;\n    \n    stroke(0, 61, 55);\n    for (var q = -15; q < incAmount*width; q += incAmount) {\n        var n = noise(q);\n        var x = map(n, 0.32, 0.5, 47, height/1.1);\n        rect(q*-27, height-x, 1, x);\n    }\n    \n    \n    fill(0, 41, 37);\n    rect(-6,364,410,50);\n    \n    //the tree{\n    \n    //tree trunk\n    noStroke();\n    beginShape();\n    \n    noFill();\n    stroke(0, 41, 37);\n    \n    fill(0, 41, 37);\n    vertex(165,400);\n    noFill();\n    arc(150,297,33,200,101,267);\n    \n    fill(0, 41, 37);\n    vertex(150,200);\n    \n    vertex(100,200);\n    vertex(105,384);\n    endShape();\n    \n    //leaves\n    noStroke();\n    fill(0, 46, 41);\n    ellipse(162,169,80,80);\n    ellipse(136,220,80,80);\n    ellipse(99,146,80,80);\n    \n    \n    fill(0, 41, 37);\n    ellipse(127,184,60,60);\n    ellipse(63,208,60,60);\n    ellipse(163,181,60,60);\n    ellipse(140,216,60,60);\n    ellipse(104,225,60,60);\n    ellipse(62,184,60,60);\n    ellipse(79,153,60,60);\n    ellipse(122,153,60,60);\n    ellipse(88,187,60,60);\n    ellipse(175,207,60,60);\n    \n    fill(0, 46, 41);\n    ellipse(88,226,60,60);\n    ellipse(101,130,30,30);\n    ellipse(133,130,30,30);\n    \n    fill(0, 41, 37);\n    ellipse(76,205,60,60);\n    ellipse(123,152,60,60);\n    \n    \n    //berries\n    fill(199, 255, 249);\n    ellipse(169,244,10,10);\n    ellipse(51,231,10,10);\n    ellipse(195,221,10,10);\n    ellipse(97,251,10,10);\n    ellipse(150,194,10,10);\n    ellipse(89,138,10,10);\n    ellipse(79,203,10,10);\n    ellipse(187,154,10,10);\n//}    \n    \n    //white guy{\n    fill(255, 255, 255);\n    ellipse(228,327,21,21);\n    \n    stroke(255, 255, 255);\n    strokeWeight(5);\n    \n    line(228,327,228,349);\n    \n    strokeWeight(3.5);\n    line(228,349,227,363);\n    line(229,349,232,363);\n    \n    line(228,338,236,349);\n    line(228,338,223,349);\n//}\n    \n}\n\n//Farlander variables\nvar pulseSpeed = 0.2;\n     var orbSize=15;\n\nfunction theFarlanderScene (){\n    //the white guy meets a cloaked farlander \n    //(dark greyish color, themecolor hood thing that goes down to his feet, carry some sort of staff)\n\n     \n    background(22, 99, 98);\n    \n    //mountains in the back{\n    stroke(0, 61, 55);\n    var incAmount = 0.01;\n    \n    for (var v = 0; v < incAmount*width; v += incAmount) {\n        var p = noise(v);\n        var a = map(p, -0.3, 0.8, -153, height/0.8);\n        rect(v*100, height-a, 1, a);\n    }\n   //}\n   \n   //tree1{\n   noStroke();\n    fill(0, 41, 37);\n    rect(200,269,20,100);\n    \n    //leaves\n    ellipse(195,267,60,60);\n    ellipse(231,271,60,60);\n    ellipse(171,239,60,60);\n    ellipse(234,233,60,60);\n    ellipse(195,217,60,60);\n    ellipse(253,252,60,60);\n    \n    //}\n    \n    //tree2{\n    rect(69,269,20,100);\n    \n    //leaves\n    ellipse(94,247,60,60);\n    ellipse(60,249,60,60);\n    ellipse(77,208,60,60);\n    ellipse(72,263,60,60);\n    ellipse(105,212,60,60);\n    //}\n    \n    //tree3{\n    rect(300,269,20,100);\n    \n    //leaves\n    ellipse(307,259,60,60);\n    ellipse(347,248,60,60);\n    ellipse(285,233,60,60);\n    ellipse(323,222,60,60);\n    ellipse(275,262,60,60);\n    ellipse(324,267,60,60);\n    ellipse(284,215,60,60);\n    //}\n    \n    fill(0, 41, 37);\n    rect(-6,364,410,50);\n    \n    //the farlander{\n    \n    //cloak{\n    noStroke();\n    fill(0, 41, 30);\n    \n    beginShape();\n    vertex(114,306);\n    vertex(115,329);\n    vertex(119,333);\n    vertex(127,364);\n    vertex(149,362);\n    vertex(150,311);\n    \n    vertex(143,292);\n    vertex(125,290);\n    endShape();\n    //}\n    \n    //the staff{\n    \n    fill(0, 194, 168);\n    ellipse(113,312,orbSize,orbSize);\n    \n    orbSize += pulseSpeed;\n    \n    if(orbSize > 25 || orbSize < 15){\n        pulseSpeed = -pulseSpeed;\n    }\n   \n   \n    \n    strokeWeight(5);\n    stroke(0, 48, 42);\n    line(113,315,117,363);\n    \n    noStroke();\n    fill(0, 161, 140);\n    ellipse(113,312,10,10);\n\n    //}\n    \n    //farlander{\n    fill(0, 26, 23);\n    ellipse(132,310,29,29);\n    \n    strokeWeight(8);\n    stroke(0, 26, 23);\n    line(132,315,132,341);\n    \n    strokeWeight(4);\n    line(134,336,136,365);\n    line(130,336,131,365);\n    \n    line(133,324,141,346);\n    line(133,324,117,338);\n    \n    //}\n    //}\n    \n    //White guy{\n    noStroke();\n    fill(255, 255, 255);\n    ellipse(271,321,21,21);\n    \n    stroke(255, 255, 255);\n    strokeWeight(5);\n    \n    line(271,321,271,347);\n    \n    strokeWeight(3.5);\n    line(272,337,274,365);\n    line(271,341,269,365);\n    \n    line(271,331,279,347);\n    line(271,333,265,347);\n    //}\n    \n}\n\nfunction farlandVillageScene(){\n    //farlander leads white guy to the village \n    //(tree/mountainous background, dark themecolor houses, farlander color villagers)\n    \n    background(22, 99, 98);\n    \n    noStroke();\n    \n    //houses{\n    \n    //house1\n    fill(0, 51, 47);\n    rect(151,297,120,70);\n    \n    \n    //}\n    \n    fill(0, 41, 37);\n    rect(-6,364,410,50);\n\n}\n\ndraw = function() {\n    switch(currentScene){\n        case 0:\n            titleScene();\n            break;\n        case 1:\n            gateScene();\n            break;\n        case 2:\n            spireScene();\n            break;\n        case 3:\n            theFarlanderScene();\n            break;\n        case 4:\n            farlandVillageScene();\n            break;\n    }\n};\n\ntitleScene();\n//}\n\n",
+    "configVersion": 0,
+    "created": "2026-07-20T06:38:49.282318Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        6,
+        19
+      ],
+      [
+        24,
+        26
+      ],
+      [
+        29,
+        188
+      ],
+      [
+        190,
+        249
+      ],
+      [
+        251,
+        352
+      ],
+      [
+        358,
+        496
+      ],
+      [
+        498,
+        518
+      ]
+    ],
+    "id": "6369234663096320"
+  },
+  "slug": "the-farland",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 25,
+  "title": "The Farland",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "The Farland",
+  "upVoted": false,
+  "url": "/computer-programming/the-farland/5315905462910976",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

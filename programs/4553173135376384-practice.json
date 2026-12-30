@@ -1,0 +1,121 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-08-10T19:06:00.447732Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1078378520650574901650073",
+    "kaid": "kaid_1078378520650574901650073",
+    "nickname": "1001programmer1001",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/programmer1001/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4553173135376384",
+  "imagePath": "/computer-programming/practice/4553173135376384/6276131453255680.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNfa46KLCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\nrectMode(CENTER);\ntextAlign(CENTER, CENTER);\nimageMode(CENTER);\n\nvar puzzleSize = 600;\nvar gridSize = 3;\nvar alternateShuffles = 0;\nvar winBool = false;\n\nvar puzzleImage = 0; // working on this part\nvar timer = [0, 0];\n\n\nvar runTmer = function() {\n    textSize(30);\n    fill(0, 0, 0);\n        \n    if (!winBool) {\n        \n        timer[1]++;\n        if (timer[1] >= 100) {\n            timer[1] = 0;\n            timer[0]++;\n        }\n        \n        text(timer[0], 300, 30);\n        fill(13, 255, 0);\n        text(timer[0], 301, 32);\n    } else {\n        text(timer[0], 300, 30);\n        \n        if (timer[0] < 5) {\n            fill(0, 255, 38);\n            if (frameCount % 30 < 10) {\n                fill(255, 0, 0);\n            } else if (frameCount % 30 < 10) {\n                fill(255, 255, 255);\n            }\n        } else if (timer[0] < 7) {\n            fill(0, 255, 55);\n        } else if (timer[0] < 9) {\n            fill(44, 201, 26);\n        } else if (timer[0] < 15) {\n            fill(85, 255, 0);\n        } else if (timer[0] < 30) {\n            fill(230, 255, 0);\n        } else if (timer[0] < 60) {\n            fill(255, 149, 0);\n        } else {\n            fill(255, 0, 0);\n        }\n        \n        text(timer[0], 301, 32);\n    }\n    \n};\n\n\n\n\n\n\nvar pieceSize = puzzleSize / gridSize;\nvar puzzleShuffled = false;\nvar puzzleX = 0;\nvar puzzleY = 0;\n\nvar oddShape = function(x, y, verticesNumber, rotation, length) {\n    pushMatrix();\n    beginShape();\n    \n    var currentX = x;\n    var currentY = y;\n    var angle = 0;\n    \n    vertex(currentX, currentY);\n    \n    for (var i = 0; i < verticesNumber; i++) {\n        \n        currentX += cos(angle) * length;\n        currentY += sin(angle) * length;\n        \n        vertex(currentX, currentY);\n        \n        angle += rotation;\n    }\n    \n    endShape();\n    \n    popMatrix();\n};\nvar i;\n\nvar colorF = function(arrLocation, iValue) {\n    \n    \n    if (arrLocation === 0) {\n        fill(20, 26, 50 + iValue * 7);\n    } else if (arrLocation === 1) {\n        fill(5, 89 + iValue * 3, 26);\n    } else if (arrLocation === 2) {\n        fill(115 + iValue * 3, 113 + iValue * 3, 6);\n    } else if (arrLocation === 3) {\n        fill(5 + iValue * 7, 25, 26);\n    }\n};\n\n\nvar puzzleImage0 = function() {\n    noStroke();\n    fill(0, 0, 0);\n    rect(300, 300, 600, 600);\n    var xL = 300;\n    var yL = 300;\n    var s = 146;\n    var s2 = 111;\n    var s3 = 80;\n    for (var i = 0; i < 30; i++) {\n        colorF(0, i);\n        rect(xL - s + i * 2, yL - s + i * 2, 170, 170);\n        \n        \n        colorF(1, i);\n        rect(xL + s - i * 2, yL - s + i * 2, 170, 170);\n        \n        colorF(2, i);\n        rect(xL + s - i * 2, yL + s - i * 2, 170, 170);\n        \n        colorF(3, i);\n        rect(xL - s + i * 2, yL + s - i * 2, 170, 170);\n    }\n    \n    \n    for (var i = 0; i < 30; i++) {\n        colorF(1, i);\n        rect(xL - s2 + i * 2, yL - s2 + i * 2, 100, 100);\n        \n        \n        colorF(0, i);\n        rect(xL + s2 - i * 2, yL - s2 + i * 2, 100, 100);\n        \n        colorF(3, i);\n        rect(xL + s2 - i * 2, yL + s2 - i * 2, 100, 100);\n        \n        colorF(2, i);\n        rect(xL - s2 + i * 2, yL + s2 - i * 2, 100, 100);\n    }\n    \n    for (var i = 0; i < 30; i++) {\n        colorF(3, i);\n        rect(xL - s3 + i * 2, yL - s3 + i * 2, 40, 40);\n        \n        \n        colorF(2, i);\n        rect(xL + s3 - i * 2, yL - s3 + i * 2, 40, 40);\n        \n        colorF(1, i);\n        rect(xL + s3 - i * 2, yL + s3 - i * 2, 40, 40);\n        \n        colorF(0, i);\n        rect(xL - s3 + i * 2, yL + s3 - i * 2, 40, 40);\n    }\n};\n\nvar puzzleImage1 = function() {\n    background(0, 255, 251);\n    fill(255, 0, 0);\n    rect(200, 100, 100, 100);\n    \n    fill(0, 199, 83);\n    rect(200, 300, 200, 100);\n    \n    \n    \n    fill(0, 55, 255);\n    rect(400, 500, 300, 80);\n    \n    \n};\n\n\n\nvar puzzleImages = [\n    puzzleImage0,\n    puzzleImage1\n];\n\n\nvar images = [];\n\nvar puzzle = [];\nvar emptySpace;\nvar makePuzzle = function() {\n    \n    puzzle = [];\n    \n    pieceSize = puzzleSize / gridSize;\n    \n    for (var i = 0; i < gridSize * gridSize; i++) {\n        puzzle.push(i);\n    }\n    \n    // The last position starts as the empty space.\n    emptySpace = puzzle.length - 1;\n};\n\n\n\n\n\n\nvar createPuzzleImages = function() {\n    \n    images = [];\n    \n    // Draw the selected picture\n    puzzleImages[puzzleImage]();\n    \n    // Capture the entire canvas\n    var fullImage = get(\n        0,\n        0,\n        width,\n        height\n    );\n    \n    // Cut the picture into puzzle pieces\n    for (var i = 0; i < gridSize * gridSize; i++) {\n        \n        var row = floor(i / gridSize);\n        var col = i % gridSize;\n        \n        var piece = get(\n    puzzleX + col * pieceSize,\n    puzzleY + row * pieceSize,\n    pieceSize,\n    pieceSize\n);\n        \n        images.push(piece);\n    }\n    \n    // Restore the normal background\n    background(220);\n};\n\ncreatePuzzleImages();\n\n\n\n\n\n\n\nvar createPuzzlePieces = function() {\n    \n    makePuzzle();\n    createPuzzleImages();\n    \n};\nvar drawPuzzle = function() {\n    \n    for (var i = 0; i < puzzle.length; i++) {\n        \n        var row = floor(i / gridSize);\n        var col = i % gridSize;\n        \n        var x = puzzleX + col * pieceSize + pieceSize / 2;\n        var y = puzzleY + row * pieceSize + pieceSize / 2;\n        \n        // Don't draw the empty space\n        if (i !== emptySpace || winBool) {\n            \n        \n        // The value tells us which original\n        // image piece belongs here.\n        image(\n            images[puzzle[i]],\n            x,\n            y,\n            pieceSize,\n            pieceSize\n        );\n        if (!winBool) {\n            textSize(20);\n            fill(255, 255, 255);\n            text(puzzle[i], x, y);\n        }\n        \n        }\n        \n    }\n    \n};\n\nvar canSlide = function(index) {\n    \n    var row = floor(index / gridSize);\n    var col = index % gridSize;\n    \n    var emptyRow = floor(emptySpace / gridSize);\n    var emptyCol = emptySpace % gridSize;\n    \n    // Same row\n    if (row === emptyRow &&\n        abs(col - emptyCol) === 1) {\n        \n        return true;\n    }\n    \n    // Same column\n    if (col === emptyCol &&\n        abs(row - emptyRow) === 1) {\n        \n        return true;\n    }\n    \n    return false;\n};\nvar checkPuzzleSolved = function() {\n    if (!puzzleShuffled) {return false;}\n    for (var i = 0; i < puzzle.length; i++) {\n        \n        if (puzzle[i] !== i) {\n            return false;\n        }\n    }\n    winBool = true;\n    return true;\n};\n\nvar slidePiece = function(index) {\n    \n    if (!canSlide(index)) {\n        return;\n    }\n    \n    var temp = puzzle[index];\n    \n    puzzle[index] = puzzle[emptySpace];\n    puzzle[emptySpace] = temp;\n    \n    emptySpace = index;\n    \n    checkPuzzleSolved();\n};\nvar moveList = [];\nvar undoMoves = function() {\n    for (var i = moveList.length - 1; i >= 0; i--) {\n        slidePiece(moveList[i]);\n    }\n};\nvar shufflePuzzle = function() {\n    moveList = [];\n    puzzleShuffled = false;\n    \n    createPuzzlePieces();\n    \n    var lastMove = -1;\n    var shuffleMoves = gridSize * gridSize * 20;\n    if (alternateShuffles) {\n        shuffleMoves = alternateShuffles;\n    }\n    for (var i = 0; i < shuffleMoves; i++) {\n        \n        var possibleMoves = [];\n        \n        for (var j = 0; j < puzzle.length; j++) {\n            \n            if (j !== lastMove && canSlide(j)) {\n                possibleMoves.push(j);\n            }\n        }\n        \n        if (possibleMoves.length > 0) {\n            \n            var choice = floor(\n                random(possibleMoves.length)\n            );\n            \n            var move = possibleMoves[choice];\n            moveList.push(move);\n            slidePiece(move);\n            \n            lastMove = move;\n        }\n    }\n    //undoMoves();\n    puzzleShuffled = true;\n    \n};\n\ndraw = function() {\n    \n    background(220);\n    \n    drawPuzzle();\n    runTmer();\n    //puzzleImage0(); //for drawing purposes\n    \n};\n\n\nmouseClicked = function() {\n    if (!winBool) {\n        var col = floor(\n            (mouseX - puzzleX) / pieceSize\n        );\n        \n        var row = floor(\n            (mouseY - puzzleY) / pieceSize\n        );\n        \n        if (col < 0 || col >= gridSize ||\n            row < 0 || row >= gridSize) {\n            \n            return;\n        }\n        \n        var index = row * gridSize + col;\n        \n        slidePiece(index);\n    }\n};\n\n\nshufflePuzzle();\n\n\n\nvar keyChecks = [LEFT, UP, RIGHT, DOWN];\n\nvar keySlideLeft = function() {\n    var index = emptySpace + 1;\n    \n    if (emptySpace % gridSize === gridSize - 1) {\n        return;\n    }\n    \n    slidePiece(index);\n    \n};\n\nvar keySlideUp = function() {\n    \n    var index = emptySpace + gridSize;\n    \n    if (emptySpace >= puzzle.length - gridSize) {\n        return;\n    }\n    \n    slidePiece(index);\n    \n};\n\nvar keySlideRight = function() {\n    var index = emptySpace - 1;\n    \n    if (emptySpace % gridSize === 0) {\n        return;\n    }\n    \n    slidePiece(index);\n    \n};\n\nvar keySlideDown = function() {\n    \n    var index = emptySpace - gridSize;\n    \n    if (emptySpace < gridSize) {\n        return;\n    }\n    \n    slidePiece(index);\n    \n};\n\n\n\nkeyPressed = function() {\n    \n    if (keyCode === keyChecks[0]) {\n        keySlideLeft();\n        \n    } else if (keyCode === keyChecks[1]) {\n        keySlideUp();\n        \n    } else if (keyCode === keyChecks[2]) {\n        keySlideRight();\n        \n    } else if (keyCode === keyChecks[3]) {\n        keySlideDown();\n    }\n};\n\n",
+    "configVersion": 0,
+    "created": "2026-08-18T23:39:19.459141Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        68,
+        91
+      ],
+      [
+        94,
+        106
+      ],
+      [
+        109,
+        163
+      ],
+      [
+        165,
+        179
+      ],
+      [
+        183,
+        186
+      ],
+      [
+        193,
+        205
+      ],
+      [
+        212,
+        245
+      ],
+      [
+        255,
+        260
+      ],
+      [
+        261,
+        294
+      ],
+      [
+        296,
+        319
+      ],
+      [
+        320,
+        330
+      ],
+      [
+        332,
+        346
+      ],
+      [
+        348,
+        352
+      ],
+      [
+        353,
+        391
+      ],
+      [
+        404,
+        424
+      ]
+    ],
+    "id": "6276131453255680"
+  },
+  "slug": "practice",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "practice",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "practice",
+  "upVoted": false,
+  "url": "/computer-programming/practice/4553173135376384",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

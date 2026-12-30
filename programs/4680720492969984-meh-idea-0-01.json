@@ -1,0 +1,73 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-03T03:44:06.692058Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1078378520650574901650073",
+    "kaid": "kaid_1078378520650574901650073",
+    "nickname": "1001programmer1001",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/programmer1001/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4680720492969984",
+  "imagePath": "/computer-programming/meh-idea-001/4680720492969984/6298807705190400.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvS8qKoCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\nvar rst = function() {\n    rectMode(CENTER); textAlign(CENTER, CENTER); textSize(12); strokeWeight(1); stroke(0);\n    noStroke();\n};\nrst();\nvar scene = 1;\n\n{\nvar mia = function(arr) {\n    return mouseX > arr[0] - arr[2]/2 && mouseY > arr[1] - arr[3]/2 && mouseX < arr[0] + arr[2]/2 && mouseY < arr[1] + arr[3]/2;\n};\nvar fr = function(v0, v1) {\n    if (!v1) {v1 = v0; v0 = 0;}\n    return floor(random(v0, v1));\n};\nvar shakeArr = [0, 0, 0];\nvar particles = [];\nvar particle = function(arr) {\n    this.types = [\"Building Rubble\"];\n    this.type = arr[0];\n    this.xPos = arr[1];\n    this.yPos = arr[2];\n    this.xVel = arr[3];\n    this.yVel = arr[4];\n    this.dead = false;\n    this.size = fr(2, 6);\n    \n    this.draw = function() {\n        pushMatrix();\n        translate(this.xPos, this.yPos);\n        fill(112, 112, 112);\n        ellipse(0, 0, this.size, this.size);\n        popMatrix();\n    };\n    this.update = function() {\n        this.xPos += this.xVel;\n        this.yPos += this.yVel;\n        this.yVel += 0.1;\n        if (this.yPos > height) {\n            this.dead = true;\n        }\n    };\n    this.run = function() {\n        this.draw();\n        this.update();\n    };\n};\nvar shaker = function() {\n    if (shakeArr[2] > 0) {\n        shakeArr[0] = floor(random(-5, 6));\n        shakeArr[1] = floor(random(-5, 6));\n        shakeArr[2]--;\n        if (shakeArr[2] <= 0) {\n            shakeArr[2] = 0;\n            shakeArr[0] = 0;\n            shakeArr[1] = 0;\n        }\n    }\n};\nvar makeParticle = function(arr) {\n    this.xLoc = arr[0];\n    this.yLoc = arr[1];\n    this.xVel = arr[2];\n    this.yVel = arr[3];\n    \n    particles.push(new particle([0, this.xLoc, this.yLoc, this.xVel, this.yVel]));\n};\nvar makeParticles = function(arr) {\n    this.methods = [\"along Y\"];\n    this.method = arr[0];\n    this.startX = arr[1];\n    this.startY = arr[2];\n    this.times = arr[3];\n    this.growth = arr[4];\n    \n    \n    if (this.method === 0) {\n        for (var i = 0; i < this.times; i++) {\n            makeParticle([this.startX, this.startY + i * this.growth, random(-1, 2), fr(-2, -6)]);\n        }\n    }\n};\nvar runParticles = function() {\n    for (var i = particles.length-1; i >= 0; i--) {\n        particles[i].run();\n        if (particles[i].dead) {\n            particles.splice(i, 1);\n        }\n    }\n};\nvar s0Arr = [650, 1350];\nvar s0KA = function() {\n    if (s0Arr[0] > 0) {\n        s0Arr[0] -= 8;\n        if (s0Arr[0] <= 0) {\n            shakeArr[2] = 30;\n            s0Arr[0] = 0;\n            makeParticles([0, 300, 118, 30, 3]);\n        }\n    }\n    textSize(80);\n    stroke(128, 128, 128);\n    strokeWeight(4);\n    \n    pushMatrix();\n    translate(300 - s0Arr[0] - 32, 160);\n    fill(145, 145, 145);\n    rect(0, 0, 60, 90);\n    fill(0, 0, 0);\n    text(\"K\", 0, 0);\n    fill(176, 176, 176);\n    text(\"K\", 1, 2);\n    popMatrix();\n    \n    pushMatrix();\n    translate(300 + s0Arr[0] + 32, 160);\n    fill(145);\n    rect(0, 0, 60, 90);\n    fill(0, 0, 0);\n    text(\"A\", 0, 0);\n    fill(176);\n    text(\"A\", -1, 2);\n    \n    popMatrix();\n    rst();\n    \n};\nvar s0Coalition = function() {\n    if (s0Arr[1] > 0) {\n        s0Arr[1] -= 8;\n        if (s0Arr[1] <= 0) {\n            shakeArr[2] = 40;\n            s0Arr[1] = 0;\n            makeParticles([0, 300, 218, 30, 3]);\n        }\n    }\n    textSize(80);\n    stroke(128, 128, 128);\n    strokeWeight(4);\n    \n    pushMatrix();\n    translate(300 - s0Arr[1] - 88, 270);\n    fill(145, 145, 145);\n    rect(0, 0, 175, 90);\n    fill(0, 0, 0);\n    text(\"Coal\", 0, 0);\n    fill(176, 176, 176);\n    text(\"Coal\", 1, 2);\n    popMatrix();\n    \n    pushMatrix();\n    translate(300 + s0Arr[1] + 84, 270);\n    fill(145);\n    rect(-7, 0, 160, 90);\n    noStroke();\n    fill(145);\n    rect(-87, 0, 4, 86);\n    \n    fill(0, 0, 0);\n    text(\"ition\", -14, 0);\n    fill(176);\n    text(\"ition\", -15, 2);\n    \n    popMatrix();\n    rst();\n    \n};\nvar scene0MemberArr = [150, 425, 180, 80];\n\n\n\nvar scene0 = function() {\n    background(0, 187, 255);\n    fill(0, 194, 39);\n    rect(300, 510, 606, 200);\n    \n    fill(217, 255, 0);\n    ellipse(20, 20, 100, 100);\n    s0KA();\n    s0Coalition();\n    pushMatrix();\n    var t = scene0MemberArr;\n    translate(t[0] - s0Arr[1], t[1]);\n    \n    fill(0);\n    rect(-2, -2, t[2], t[3]);\n    \n    fill(89, 89, 89);\n    if (mia(t)) {\n        fill(120, 120, 120);\n    }\n    rect(0, 0, t[2], t[3]);\n    textSize(40);\n    fill(0, 0, 0);\n    text(\"Members\", 0, 0);\n    fill(232, 148, 23);\n    text(\"Members\", 0, 2);\n    \n    popMatrix();\n};\n\n\n} // scene 0\n\n{\n    var s1bgColor = color(63, 13, 148);\n    \n    var member = function(arr) {\n        this.ranks = [\"Team Captain\", \"Team Leader\", \"Specialist\", \"Member\"];\n        this.programmerName = arr[0];\n        this.rankValue = arr[1];\n        this.programmerRank = this.ranks[this.rankValue];\n        this.star = getImage(\"space/star\");\n        \n        this.drawCaptain = function() {\n            fill(255, 255, 0);\n            ellipse(0, 0, 20, 20);\n            noStroke();\n            fill(0, 242, 255);\n            for (var i = 0; i < 5; i++) {\n                rect(0, 4 + i , 20 + i * 4, 1);\n            }\n        };\n        this.drawLeader = function() {\n            image(this.star, -19, -23, 40, 40);\n            noStroke();\n            fill(0, 242, 255);\n            for (var i = 0; i < 5; i++) {\n                rect(0, 4 + i , 20 + i * 4, 1);\n            }\n        };\n        this.drawSpecialist = function() {\n            noStroke();\n            fill(251, 255, 0);\n            for (var i = 0; i < 3; i++) {\n                rect(-5 + i * 4, 13 , 3, 25);\n            }\n        };\n        this.drawMember = function() {\n            \n        };\n        this.drawRank = function() {\n            if (this.rankValue === 0) {\n                this.drawCaptain();\n            } else if (this.rankValue === 1) {\n                this.drawLeader();\n            } else if (this.rankValue === 2) {\n                this.drawSpecialist();\n            } else if (this.rankValue === 3) {\n                this.drawMember();\n            }\n            \n        };\n        this.draw = function() {\n            stroke(0, 0, 0);\n            fill(0, 27, 235);\n            rect(0, 0, 300, 50);\n            \n            pushMatrix();\n            translate(100, -5);\n            this.drawRank();\n            popMatrix();\n            \n            fill(242, 242, 242);\n            textAlign(LEFT, CENTER);\n            textSize(16);\n            text(this.programmerName, -140, -12);\n            textAlign(RIGHT, CENTER);\n            text(this.programmerRank, 140, 12);\n            noStroke();\n        };\n    };\n    var memberList = function() {\n        this.members = [];\n        this.scroll = [0, -50, 3];\n        this.addMember = function(arr) {\n            this.members.push(new member(arr));\n        };\n        this.addMembers = function() {\nthis.addMember([\"The Multiverse Hero\", 0]);\n        this.addMember([\"1001Programmer1001\", 1]);\n        this.addMember([\"TBA\", 2]);\n        this.addMember([\"TBA\", 2]);\n        this.addMember([\"TBA\", 3]);\n        this.addMember([\"TBA\", 3]);\n        this.addMember([\"TBA\", 3]);\n        }; this.addMembers();\n        \n        \n        this.scrollUp = function() {\n            if (this.scroll[0] > this.scroll[1]) {\n                this.scroll[0] -= this.scroll[2];\n                if (this.scroll[0] <= this.scroll[1]) {\n                    this.scroll[0] = this.scroll[1];\n                }\n            }\n        };\n        this.scrollDown = function() {\n            if (this.scroll[0] < 0) {\n                this.scroll[0] += this.scroll[2];\n                if (this.scroll[0] >= 0) {\n                    this.scroll[0] = 0;\n                }\n            }\n        };\n        this.draw = function() {\n            pushMatrix();\n            translate(300, 300);\n            translate(0, -175 + this.scroll[0]);\n            for (var i = 0; i < this.members.length; i++) {\n                this.members[i].draw();\n                translate(0, 50);\n            }\n            popMatrix();\n            \n            {\n            fill(22, 8, 128);\n            rect(300, 451, 300, 100);\n            \n            fill(s1bgColor);\n            rect(300, 50, 302, 100);\n            rect(300, 550, 302, 100);\n            } // cover\n            \n            fill(255, 255, 255);\n            rect(434, 417, 30, 30);\n            rect(390, 417, 30, 30);\n            \n            fill(0, 0, 0);\n            text(\"↓\", 393, 417);\n            text(\"↑\", 438, 417);\n            if (mia([434, 417, 30, 30])) {\n                this.scrollUp();\n            }\n            if (mia([390, 417, 30, 30])) {\n                this.scrollDown();\n            }\n            rst();\n        };\n        this.run = function() {\n            this.draw();\n        };\n    };\n    var KACoalition = new memberList();\n    \n    var scene1 = function() {\n        background(s1bgColor);\n        KACoalition.run();\n        \n    };\n} // scene 1 (members)\n\n\n\n\n\n\ndraw = function() {\n    pushMatrix();\n    translate(shakeArr[0], shakeArr[1]);\n    shaker();\n    if (scene === 0) {\n        scene0();\n        runParticles();\n    } else if (scene === 1) {\n        scene1();\n    }\n    \n    popMatrix();\n};\n\n\n\nmouseClicked = function() {\n    //println(mouseX + \" / \" + mouseY);\n    if (scene === 0) {\n        if (mia(scene0MemberArr) && s0Arr[1] === 0) {\n            scene = 1;\n        }\n    }\n};\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+    "configVersion": 0,
+    "created": "2024-07-12T20:44:27.303466Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        1,
+        4
+      ],
+      [
+        8,
+        203
+      ],
+      [
+        215,
+        223
+      ]
+    ],
+    "id": "6298807705190400"
+  },
+  "slug": "meh-idea-001",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "meh idea 0.01",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "meh idea 0.01",
+  "upVoted": false,
+  "url": "/computer-programming/meh-idea-001/4680720492969984",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<!--
+
+Page Created By NightwavesStudios (Sub: https://www.khanacademy.org/cs/-/4706293902163968)
+
+-->
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta description="">
+        <title>KA Coalition (Team)</title>
+        
+        <!-- Main Stylesheet -->
+        <style>
+            /* Basic Styling */
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0px;
+                overflow-x: hidden;
+                font-family: monospace;
+            }
+            
+            /* Parallax Styling */
+            .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+            
+            /* Navbar Styling */
+            #navbar ul {
+            position: fixed;
+            z-index: 100;
+            list-style-type: none;
+            width: 100vw;
+            height: 45px;
+            top: 0px;
+            margin: 0;
+            padding: 0;
+            background-color: #167;
+        }
+        #navbar li {
+            cursor: pointer;
+            float: left;
+        }
+        #navbar li a {
+  display: block;
+  color: white;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+  transition: 0.33s;
+}
+#navbar li a:hover {
+  background-color: #155;
+}
+
+/* Header Styling */
+header {
+    position: relative;
+    width: 100vw;
+    height: 50vh;
+    background-image: linear-gradient(43deg,
+                    rgba(255, 255, 255, 0.5),
+                    rgba(255, 255, 255, 0.75)),
+                    url("https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Programming_code.jpg/640px-Programming_code.jpg");
+    top: 25px;
+}
+header h1 {
+    position: relative;
+    text-align: center;
+    top: 17.5vh;
+}
+
+/* Card Styling */
+.card {
+    position: relative;
+    width: 90vw;
+    left: 5vw;
+}
+.alignRight {
+    text-align: right;
+}
+.alignCenter {
+    text-align: center;
+}
+
+/* Member Card Styling */
+.memberCard {
+    text-align: center;
+    width: 49%;
+  margin: 0.5%;
+  float: left;
+}
+
+/* Button Styling */
+        button {
+            position: relative;
+            border: none; 
+            border-radius: 5px;
+            background: #167;
+            padding: 5px 25px;
+            color: white;
+            transition: 0.33s;
+        }
+        button:hover {
+            background-color: #155;
+            cursor: pointer;
+        }
+
+#popup {
+    position: fixed;
+    background: #DDD;
+    text-align: center;
+    width: 75%;
+    height: 75%;
+    top: 12.5%;
+    left: 12.5%;
+}
+        </style>
+        
+    </head>
+    <body>
+    
+    <!-- Popup 
+    <div id="popup">
+        <h1>Welcome To Team KA Coalition!</h1>
+        <p>Please don't mind our messy webpage it is currently under development. If you would like to join team KA Coalation please scroll down, go to the Tips & Thanks section, and submit an application!</p>
+    </div>-->
+    
+    <!-- Navbar -->
+    <nav id="navbar">
+        <ul>
+  <li><a onclick="changePage(1);">Home</a></li>
+  <li><a onclick="changePage(2);">About</a></li>
+  <li><a onclick="changePage(3);">Members</a></li>
+  <li><a onclick="changePage(4);">Projects</a></li>
+  <li><a onclick="changePage(5);">Join</a></li>
+</ul>
+    </nav>
+    
+    <!-- Header -->
+    <header class="parallax">
+        <h1>Welcome To The KA Coalition!</h1>
+    </header><br><br>
+    
+    <!-- Home Page (1) -->
+    <div class="page">
+    
+    <!-- About Teaser Card -->
+    <div class="card">
+        <h2>About Our Team</h2>
+        <p>Brief overview of our team.</p>
+        <button onclick="changePage(2);">Learn More</button>
+    </div>
+    
+    <!-- Members Teaser Card -->
+    <div class="card alignRight">
+        <h2>Our Members</h2>
+        <p>Brief overview of our members.</p>
+        <button onclick="changePage(3);">View Members</button>
+    </div>
+    
+    <!-- Projects Teaser Card -->
+    <div class="card">
+        <h2>Our Projects</h2>
+        <p>Brief overview of our projects.</p>
+        <button onclick="changePage(4);">Explore Projects</button>
+    </div>
+    
+    <!-- Join Teaser Card -->
+    <div class="card alignRight">
+        <h2>Want to Join?</h2>
+        <p>Brief overview joining the team.</p>
+        <button onclick="changePage(5);">Join The Team!</button>
+    </div>
+    
+    </div>
+    
+    <!-- About Page (2) -->
+    <div class="page alignCenter">
+        <h2>About Us</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+        
+    </div>
+    
+    <!-- Members Page (3) -->
+    <div class="page">
+        <div class="memberCard">
+        <h3>TheMultivereHero</h3>
+        <p>Role: Leader<br>Skills: Movie Making</p>
+        <button onclick="alert('There is Currently No Link for This Member!');">Profile</button>
+        </div>
+        <div class="memberCard">
+        <h3>NightwavesStudios</h3>
+        <p>Role: Leader<br>Skills: Web Dev & Graphic Design</p>
+        <button onclick="alert('There is Currently No Link for This Member!');">Subpage</button>
+        </div>
+        <div class="memberCard">
+        <h3>Fer Fer</h3>
+        <p>Role: Member<br>Skills: Game Design</p>
+        <button onclick="alert('There is Currently No Link for This Member!');">Profile</button>
+        </div>
+        <div class="memberCard">
+        <h3>Obsta07</h3>
+        <p>Role: Member<br>Skills: Story Design, Movie Making</p>
+        <button onclick="alert('There is Currently No Link for This Member!');">Profile</button>
+        </div>
+        <div class="memberCard">
+        <h3>The Reviewer</h3>
+        <p>Role: Member<br>Skills: Web Dev & Writing</p>
+        <button onclick="alert('There is Currently No Link for This Member!');">Profile</button>
+        </div>
+    </div>
+    
+    <!-- Projects Page (4) -->
+    <div class="page">
+        <div class="card">
+        <h2>Uh-Oh!</h2>
+        <p>Looks Like This Page Is Under Construction. Come Back When It's Done!</p>
+        <button onclick="changePage(1);">Back To Home</button>
+        </div>
+    </div>
+    
+    <!-- Join Page (5) -->
+    <div class="page">
+    <div class="card alignCenter">
+        <h2>Join In 3 Steps!</h2>
+        <p>Step 1: Scroll Down To The Tips & Thanks.<br><br>Step 2: Find The Join Thread in The T&T.<br><br>Step 3: Answer The Questions Asked: Username, Skill Level & What You Know (Ex: HTML, ProcessingJS Graphics, etc.), Then Hit The "Comment" Button.</p>
+        <b>Thanks For Joining The KA Coalitions!</b>
+        </div>
+    </div>
+    
+    <!-- Page Switching Script -->
+    <script>
+ var page = document.getElementsByClassName('page');
+
+function changePage(index) {
+                for ( var i = 0; i < page.length; i++ ) {
+                    page[i].style.display = 'none';
+                }
+                page[index-1].style.display = 'block';
+                window.scroll(0, 0);
+            }
+            
+changePage(1);
+</script>
+    
+    <!-- The Thumbnail Script 2.1.0 12/18/2023 by Bluebird@kaid_157624541333313939750668 -->
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js">
+
+    </script>
+    <script type>
+        var r = 600;
+        var s = document.documentElement.clientWidth;
+        window.parent.html2canvas = e => {
+            try {
+                html2canvas(document.body, {
+                    width: s,
+                    height: s,
+                    useCORS: true,
+                    onclone: e => e.getAnimations().forEach(a => {
+                        try {
+                            a.finish()
+                        } catch {}
+                    })
+                }).then(e => {
+                    var c = document.createElement("canvas");
+                    c.width = r;
+                    c.height = r;
+                    c.getContext('2d').drawImage(e, 0, 0, e.width, e.height, 0, 0, r, r);
+                    window.top.postMessage(c.toDataURL(), "*");
+                }).catch(e => {
+                    alert("Thumbnail Script Error: " + e);
+                });
+            } catch {
+                window.top.postMessage(document.createElement("canvas").toDataURL(), "*");
+            }
+        };
+    </script>
+
+    </body>
+</html>

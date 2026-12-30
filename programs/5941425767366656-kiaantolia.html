@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>kiaantolia</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Yusei+Magic&display=swap" rel="stylesheet">
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: "IBM Plex Serif";
+            color: white;
+            text-align: center;
+            
+        }
+
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1; 
+        }
+
+        .content {
+            position: relative;
+            z-index: 1; 
+            padding: 20px;
+            height:100%;
+            
+        }
+
+        h1 {
+            font-size: 100px;
+            filter: drop-shadow(-1px -8px 10px rgb(171, 171, 171));
+        }
+
+        .particle {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            background: rgba(194, 194, 194, 0.8);
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+
+        @keyframes moveParticle {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(30px, 30px); }
+        }
+    </style>
+</head>
+<body onselectstart="return false">
+    <canvas id="bg" ></canvas>
+<!--<img src = "https://www.khanacademy.org/computer-programming/opensource-1/6549259493490688/5317552899538944.png">-->
+    <div class="content">
+        <h1>Kiaantolia</h1>
+        <p style = "position:relative;top:-200px;" id = "quotes">"Complement me here" - your name</p>
+        <span style="color:black"></span>
+        <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+    </div>
+    <script>
+        var quotes = [
+            "Khan Academy Hi-Quality - TMH",
+            "One of the best webdevs on Khan Academy - Nobody",
+            "One of the silliest goofs on this platform - Nobody",
+            'kiaantolia... 10 out of 10 would code again - Sparky Green',
+            "<small>expect high quality things....even though he's only online 5 minutes a day - Sparky Green</small>",
+            "<small>think he's better than leaferStudios...leafer don't come after me plz - Sparky Green</small>",
+            "<small>life is like a box of kiaan's you never know when he's online XD - Sparky Green</small>",
+            "<small>Your programs are either the silliest thing I've ever seen or a masterpiece - LJ</small>",
+            "Kiaantiola is a great Web developer & guy – Duke",
+            
+        ];
+        document.getElementById("quotes").innerHTML = quotes[Math.floor(Math.random() * quotes.length)];
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script type="module">
+        //<script>
+        
+        const canvas = document.getElementById('bg');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.z = 15;
+        const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, preserveDrawingBuffer: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        const textureLoader = new THREE.TextureLoader();
+        const starTexture = textureLoader.load('https://upload.wikimedia.org/wikipedia/commons/b/b2/Light%2C_bright_flash.jpg?20230601164938'); 
+
+        
+        const starGeometry = new THREE.BufferGeometry();
+        const numStars = 50000;
+        const positions = new Float32Array(numStars * 3);
+
+    
+        for (let i = 0; i < numStars; i++) {
+            positions[i * 3] = Math.random() * 600 - 300; // x
+            positions[i * 3 + 1] = Math.random() * 600 - 300; // y
+        positions[i * 3 + 2] = Math.random() * 500 - 2;        
+            
+        }
+
+        starGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+        const starMaterial = new THREE.PointsMaterial({
+            size: 0.5, 
+            map: starTexture,
+            transparent: true,
+            alphaTest: 0.5 
+        });
+
+        const stars = new THREE.Points(starGeometry, starMaterial);
+        //scene.add(stars);
+        
+        
+
+      
+    //earth
+        const sphereGeometry2 = new THREE.SphereGeometry(1.4, 32, 32);
+        const loader2 = new THREE.TextureLoader();
+        //https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Land_ocean_ice_cloud_hires.jpg/2560px-Land_ocean_ice_cloud_hires.jpg
+        const texture2 = loader2.load('https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Solarsystemscope_texture_8k_earth_daymap.jpg/1920px-Solarsystemscope_texture_8k_earth_daymap.jpg?_=20201026210214');
+        const sphereMaterial2 = new THREE.MeshStandardMaterial({ map: texture2 });
+        const sphere2 = new THREE.Mesh(sphereGeometry2, sphereMaterial2);
+        sphere2.position.set(-8, 2, -1);        
+        scene.add(sphere2);
+        //https://upload.wikimedia.org/wikipedia/commons/9/99/Map_of_the_full_sun.jpg
+        //jupiter babyy
+        const sphereGeometry = new THREE.SphereGeometry(5, 32, 32); //T H I C C
+        const loader = new THREE.TextureLoader();
+        //https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Solarsystemscope_texture_2k_jupiter.jpg/1600px-Solarsystemscope_texture_2k_jupiter.jpg?20201026210251.png
+        const texture = loader.load('https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Solarsystemscope_texture_2k_jupiter.jpg/1920px-Solarsystemscope_texture_2k_jupiter.jpg?_=20201026210251');
+        const sphereMaterial = new THREE.MeshStandardMaterial({ map: texture });
+        const sphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
+        sphere.position.set(0, 0, 0); //within view: 0 0 0
+        scene.add(sphere);
+        
+        
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.2); //0.2 ALWAYS note to self
+        scene.add(ambientLight);
+
+        const pointLight = new THREE.PointLight(0xffffff, 0.7, 100); 
+        pointLight.position.set(10, 10, 10);
+        scene.add(pointLight);
+
+        
+        const vertexShader = `
+            varying vec2 vUv;
+            void main() {
+                vUv = uv;
+                vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+                gl_Position = projectionMatrix * mvPosition;
+            }
+        `;
+
+        const fragmentShader = `
+            varying vec2 vUv;
+            void main() {
+                float dist = length(vUv - vec2(0.5));
+                float gradient = smoothstep(0.3, 0.6, dist); //radial gradient
+                //vec3(5.0/255.0, 29.0/255.0, 84.0/255.0); 
+                vec3 color1 = vec3(5.0/255.0, 29.0/255.0, 84.0/255.0); 
+                vec3 color2 = vec3(0.2, 0.2, 0.3); 
+                vec3 color = mix(color1, color2, gradient);
+                gl_FragColor = vec4(color, 1.0);
+            }
+        `;
+
+        const backgroundGeometry = new THREE.PlaneGeometry(23, 23); 
+        const backgroundMaterial = new THREE.ShaderMaterial({
+            vertexShader,
+            fragmentShader,
+            transparent: true
+        });
+        const backgroundPlane = new THREE.Mesh(backgroundGeometry, backgroundMaterial);
+        scene.add(backgroundPlane);
+
+        function animate() {
+            requestAnimationFrame(animate);
+            sphere.rotation.x += 0.01; 
+            sphere.rotation.y += 0.01;
+            
+            sphere2.rotation.x -= 0.001; 
+            sphere2.rotation.y -= 0.001;
+             const time = Date.now() * 0.001;
+            starMaterial.size = 0.5 + 0.2 * Math.sin(time);
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+        });
+    </script>
+
+   <script type>
+        function createParticles() {
+            for (let i = 0; i < 200; i++) {
+                let particle = document.createElement('div');
+                particle.className = 'particle';
+                document.body.appendChild(particle);
+                animateParticle(particle);
+            }
+        }
+
+        function animateParticle(particle) {
+            let x = Math.random() * window.innerWidth;
+            let y = Math.random() * window.innerHeight;
+            let duration = Math.random() * 5 + 2;
+            let delay = Math.random() * 0.1;
+            particle.style.left = x + 'px';
+            particle.style.top = y + 'px';
+            particle.style.animation = `moveParticle ${duration}s infinite ease-in-out ${delay}s`;
+        }
+
+        setInterval(() => {
+            let particles = document.querySelectorAll('.particle');
+            particles.forEach(p => animateParticle(p));
+        }, 6000);
+        createParticles();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script type>
+    //Bluebird@birdwatcher03!!!
+    var r = 600;
+    var s = document.documentElement.clientWidth;
+    window.parent.html2canvas = e => {
+        try {
+            html2canvas(document.body, {
+                width: s,
+                height: s,
+                useCORS: true,
+            }).then(e => {
+                var c = document.createElement("canvas");
+                c.width = r;
+                c.height = r;
+                c.getContext('2d').drawImage(e, 0, 0, e.width, e.height, 0, 0, r, r);
+                window.top.postMessage(c.toDataURL(), "*");
+            }).catch(e => {
+                alert("Thumbnail Script Error: " + e);
+            });
+        } catch {
+            window.top.postMessage(document.createElement("canvas").toDataURL(), "*");
+        }
+    };
+</script>
+    </body>
+    </html>
+<!--
+Find archive subpage designs here:
+
+1. https://www.khanacademy.org/computer-programming/archive-kiaantolias-homepage/6420079511781376
+
+2. https://www.khanacademy.org/computer-programming/new-blog-design/6673768466006016
+
+3. https://www.khanacademy.org/computer-programming/babylonjs-sample-code/5621428896841728
+
+Thats it
+░░░░░░░░░░░░░░░░░░░░░░░▄▄
+░░░░░░░░░░░░░░░░░░░░░░█░░█
+░░░░░░░░░░░░░░░░░░░░░░█░░█
+░░░░░░░░░░░░░░░░░░░░░█░░░█
+░░░░░░░░░░░░░░░░░░░░█░░░░█
+░░░░░░░░░░░███████▄▄█░░░░░██████▄
+░░░░░░░░░░░▓▓▓▓▓▓█░░░░░░░░░░░░░░█
+░░░░░░░░░░░▓▓▓▓▓▓█░░░░░░░░░░░░░░█
+░░░░░░░░░░░▓▓▓▓▓▓█░░░░░░░░░░░░░░█
+░░░░░░░░░░░▓▓▓▓▓▓█░░░░░░░░░░░░░░█
+░░░░░░░░░░░▓▓▓▓▓▓█░░░░░░░░░░░░░░█
+░░░░░░░░░░░▓▓▓▓▓▓█████░░░░░░░░░█
+░░░░░░░░░░░██████▀░░░░▀▀██████▀
+◈☻◈☻◈☻◈☻◈☻◈☻◈☻◈☻◈☻◈☻◈☻◈☻◈
+
+74 votes in 6 months o.O
+91 votes in 7 months o.O
+100 votes in 8 months O.o
+130 votes in a year o.O
+200 votes in 1.5 years
+
+Waow! Thank you NL and or Dat for the 100th sub! Go sub to them:
+
+Sub to them:
+https://www.khanacademy.org/computer-programming/dats-epic-subpage/5796103944454144
+
+https://www.khanacademy.org/computer-programming/i/4837917417586688
+
+Thank you to those who have (or started) collabing with me:
+
+- Dat
+- Vexces$
+- LeaferStudios (Eldiiar Bekbolotov)
+- Apex (started, never finished)
+- LJE (started, never finished)
+-->

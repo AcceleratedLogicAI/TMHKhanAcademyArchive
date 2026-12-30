@@ -1,0 +1,105 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": "OFFICIAL",
+  "created": "2022-09-12T17:45:55.661516Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1173497530379971182404232",
+    "kaid": "kaid_1173497530379971182404232",
+    "nickname": "Evan Lewis",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/lewis.evan/"
+  },
+  "deleted": null,
+  "description": "<p>Open Sesame! It's time to unlock your imagination for the September/October 2022 contest.</p>\n\n<p>Magic creates worlds that are beyond our own reality. It bridges together the impossible with reality, draws the line between good and evil, and intrigues everyone by achieving something that was seemingly impossible.</p>\n\n<p>For this contest, your goal is to create a program that uses magic to connect elements of reality and imagination. You might create a fantastical world full of mythical creatures and beasts, or perhaps describe how easily one can be fooled by simple illusions and magic tricks. We'll leave the interpretation of magic for you to decide!</p>\n\n<p>We will be accepting both PJS and HTML/CSS entries for this contest! If you would like to submit an HTML entry, visit the <a href=\"https://www.khanacademy.org/computer-programming/contest-magic-webpage-submissions/5681069121126400\" target=\"_blank\">HTML Entry Page</a>.</p>\n\n<p>The deadline for this contest is October 28, 2022. We will judge in the week after that, and award based on creativity, complexity, and clean, commented code. The selected winners will receive a Golden Winston badge.</p>\n\n<p>Attribute any parts of your code that you didn't write, and most importantly, have fun!</p>\n\n<p>Additional questions? Visit the <a href=\"https://www.khanacademy.org/computer-programming/welcome-to-contests/5745407636209664\" target=\"_blank\">FAQ page</a> or post a new question below this project if your question is not yet listed.</p>",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4632969057189888",
+  "imagePath": "/computer-programming/contest-magic/4632969057189888/4735141094670336.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKPXkrWdCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n        \n                    Contest: Magic\n    \n         I have completed __% of Khan Academy's \n        'Intro to JS' and have been programming \n                    for __ months.\n    \n          I would prefer to be placed in the\n          [Beginner, Intermediate, Advanced]\n                       bracket\n                       \n    \n    TODO:\n     - Fill out statements above\n     - Save your entry as a spin-off of this program\n     - Have fun!\n\n**/\n\n//{\n\n\n// Particles\nvar Particle = function(init) {\n    this.pos = init.position || new PVector(width/2, height/2);\n    this.accel = init.acceleration || new PVector(0.1, 0.2);\n\n    this.velocity = init.velocity || new PVector(0, 0);\n\n    this.lifespan = init.lifespan || 200;\n    this.maxLife = this.lifespan;\n    this.deathRate = init.deathRate || 1;\n    \n    this.size = init.size || random(1,3);\n    this.color = init.color || color(255,0,0);\n    // color(235 + random(-10,10), 191 + random(-10,10), 61 + random(-10,10));\n    this.transparency = init.transparency || 1; // 0 - 1\n};\nParticle.prototype.isAlive = function() {\n    // checks to see if particle is alive (on screen and within its lifespan)\n    return this.lifespan > 0 && \n        this.pos.x > 0 && \n        this.pos.x < width &&\n        this.pos.y > 0 &&\n        this.pos.y < height;\n};\nParticle.prototype.update = function() {\n    // updates particle's position, acceleration, and lifespan\n    this.velocity.add(this.accel);\n    this.pos.add(this.velocity);\n    this.lifespan -= this.deathRate;\n    \n    this.transparency = this.lifespan/this.maxLife; // transparency is based on lifespan - fades completely once the lifespan reaches 0\n};\nParticle.prototype.draw = function() {\n    // draws the particle\n    noStroke();\n    fill(this.color, this.transparency * 255);\n    ellipse(this.pos.x, this.pos.y, this.size, this.size);\n};\nParticle.prototype.run = function() {\n    // helper function to combine update + draw\n    this.update();\n    this.draw();\n};\n\n// Magic Hat\nfunction magicHat(x, y, s, rabbitEars) {\n    pushMatrix();\n    translate(x + 30, y - 15);\n\n    scale(s / 553);\n    noStroke();\n    \n    // the hat\n    fill(40);\n    rect(50, 150, 300, 250);\n    arc(200, 397, 298.5, 35, 0, 180);\n    \n    // banner\n    fill(227, 63, 63);\n    rect(50, 175, 300, 75);\n    arc(200, 248, 300, 20, 0, 180);\n    for (var i = 0; i < 30; i++) {\n        fill(255, 255, 255, 20 - i);\n        arc(200, 188 + i, 300, 20 + i, 0, 180);\n    }\n    \n    \n    // brim\n    fill(40);\n    ellipse(200, 160, 450, 100);\n    for (var i = 0; i < 30; i++) {\n        fill(40 + i/4);\n        rect(63 + i, 121, 10, 79);\n        rect(131 - i, 119, 10, 85);\n    }\n    \n    fill(5);\n    ellipse(200, 147.5, 325, 62.5);\n    \n    if(rabbitEars) {\n        \n        fill(230);\n        \n        // left ear\n        beginShape();\n        vertex(85, 162.5);\n        vertex(135, 175.4);\n        curveVertex(145, 105);\n        vertex(110, 15);\n        curveVertex(75, 115);\n        vertex(85, 170.1);\n        endShape(CLOSE);\n        \n        // right ear\n        beginShape();\n        vertex(231, 117);\n        vertex(262.5, 176);\n        curveVertex(265, 105);\n        vertex(210, 20);\n        curveVertex(195, 115);\n        vertex(205, 178);\n        endShape(CLOSE);\n        \n        fill(255, 171, 251);\n        \n        // inside left ear\n        beginShape();\n        vertex(95, 162.5);\n        vertex(129, 174.4);\n        curveVertex(138, 115);\n        vertex(112, 29);\n        curveVertex(80, 118);\n        vertex(93, 170.1);\n        endShape(CLOSE);\n        \n        // inside right ear\n        beginShape();\n        vertex(221, 117);\n        vertex(255.8, 176);\n        curveVertex(258, 108);\n        vertex(212, 30);\n        curveVertex(201, 115);\n        vertex(211, 178);\n        endShape(CLOSE);\n        \n    }\n    \n    popMatrix();\n}\nfunction rabbitEars(x, y, s) {\n    pushMatrix();\n    translate(x + 30, y - 15);\n\n    scale(s / 553);\n    noStroke();\n    \n    fill(230);\n        \n    // left ear\n    beginShape();\n    vertex(85, 162.5);\n    vertex(135, 175.4);\n    curveVertex(145, 105);\n    vertex(110, 15);\n    curveVertex(75, 115);\n    vertex(85, 170.1);\n    endShape(CLOSE);\n    \n    // right ear\n    beginShape();\n    vertex(231, 117);\n    vertex(262.5, 176);\n    curveVertex(265, 105);\n    vertex(210, 20);\n    curveVertex(195, 115);\n    vertex(205, 178);\n    endShape(CLOSE);\n    \n    fill(255, 171, 251);\n    \n    // inside left ear\n    beginShape();\n    vertex(95, 162.5);\n    vertex(129, 174.4);\n    curveVertex(138, 115);\n    vertex(112, 29);\n    curveVertex(80, 118);\n    vertex(93, 170.1);\n    endShape(CLOSE);\n    \n    // inside right ear\n    beginShape();\n    vertex(221, 117);\n    vertex(255.8, 176);\n    curveVertex(258, 108);\n    vertex(212, 30);\n    curveVertex(201, 115);\n    vertex(211, 178);\n    endShape(CLOSE);\n    \n    popMatrix();\n}\n\n// Gradient\nfunction getGradient() {\n    var mainColor = color(108, 119, 217);\n    var blurVal = 30;\n    background(0);\n    noStroke();\n    \n    for (var i = 0; i < 600; i ++) {\n        // fill(mainColor);\n        noFill();\n        stroke(lerpColor(mainColor, color(0), i/600));\n        // fill(lerpColor(color(0), mainColor, i/100),10);\n        pushMatrix();\n            \n            translate(width/2 + blurVal, height/2 + blurVal);\n            ellipse(0, 0, i*1.3, i);\n        popMatrix();\n    }\n    \n    filter(BLUR, blurVal);\n    return get(0,0,600,600);\n}\nvar gradient = gradient || getGradient();\n\n// Particle Colors\nvar colors = [\n    color(255, 255, 168), // yellow\n    color(148, 244, 255), // blue\n    color(238, 150, 255) // pink\n];\nvar curColor = 0;\nvar getColor = function() {\n    // returns the \"next\" color in the cycle for particle gradient\n    \n    // increment curColor by random amount\n    curColor += random(-1, 5);\n    \n    // currently this is hard-coded - might want to change so you can add as many colors as you want\n    curColor = curColor % 300;\n    var lerpPercent = (curColor % 100) / 100;\n    // println(curColor + \",\" + lerpPercent);\n    \n    if (curColor < 100) {\n        return lerpColor(colors[0], colors[1], lerpPercent);\n    }\n    else if (curColor < 200) {\n        return lerpColor(colors[1], colors[2], lerpPercent);\n    }\n    else {\n        return lerpColor(colors[2], colors[0], lerpPercent);\n    }\n};\n\nvar particles = [];\nvar origin = new PVector(width/2, 310);\n\ndraw = function() {\n    // Background\n    image(gradient, 0,0);\n    \n    // Typography\n    //{\n    //Contest: Magic letters\n    pushMatrix(); //M\n        scale(1.3);\n        translate(110, 50);\n        stroke(255, 255, 255);\n        fill(255, 255, 255, 0);\n        strokeWeight(7);\n        bezier(25, 108, 23, 17, 44, 40, 47, 89);\n        bezier(67, 108, 67, 30, 63, 29, 47, 89);\n        \n        strokeWeight(6);\n        //A\n        bezier(82, 108, 93, 86, 92, 76, 98, 73);\n        bezier(106, 108, 105, 86, 101, 76, 98, 73);\n        line(83, 93, 101, 93);\n        line(91, 96, 101, 96);\n        \n        //G\n        bezier(122, 102, 107, 84, 137, 62, 142, 75);\n        bezier(121, 101, 131, 108, 148, 108, 152, 102);\n        bezier(132, 94, 130, 86, 163, 87, 152, 102);\n        \n        //I\n        bezier(170, 72, 167, 86, 170, 87, 170, 107);\n        strokeWeight(3.8);\n        bezier(174, 50, 158, 47, 158, 69, 174, 62);\n        bezier(171, 54, 180, 45, 191, 54, 174, 62);\n        bezier(171, 54, 170, 55, 162, 60, 162, 65);\n        \n        //C\n        strokeWeight(6);\n        bezier(212, 77, 207, 66, 185, 76, 184, 96);\n        bezier(212, 98, 211, 109, 182, 111, 184, 96);\n    popMatrix();\n\n    //CONTEST\n    pushMatrix();\n        scale(1.0);\n        translate(33,- 15);\n        strokeWeight(4);\n        \n        //C\n        bezier(209, 81, 210, 89, 195, 90, 201, 81);\n        bezier(209, 81, 207, 66, 185, 76, 184, 96);\n        bezier(212, 98, 211, 109, 182, 111, 184, 96);\n        \n        //O\n        bezier(228, 93.05, 211, 92, 219, 118, 231, 101);\n        bezier(227, 96, 232, 94, 238, 95, 228, 104);\n        bezier(227, 96, 223, 101, 220, 102, 220, 108);\n        bezier(240, 108, 241, 103, 237, 103, 241, 92);\n        bezier(249, 108, 254, 108, 255, 92, 249, 86);\n        line(241, 93, 249, 108);\n        \n        //T\n        bezier(261, 109, 259, 108, 262, 92, 266, 86);\n        bezier(265, 92, 278, 98, 268, 79, 266, 86);\n        bezier(265, 92, 257, 90, 255, 79, 257, 86);\n        \n        //E\n        bezier(281, 92, 267, 113, 274, 111, 285, 108);\n        line(278, 92, 288, 92);\n        line(274, 100, 284, 100);\n        \n        //S\n        bezier(305, 92, 297, 86, 283, 102, 299, 98);\n        bezier(293, 107, 297, 115, 312, 104, 300, 98);\n        bezier(293, 107, 290, 102, 301, 103, 298, 104);\n        \n        //T\n        bezier(313, 109, 312, 108, 312, 92, 316, 86);\n        bezier(318, 92, 331, 98, 318, 79, 316, 86);\n        bezier(318, 92, 310, 90, 305, 79, 307, 86);\n        \n        point(330, 99);\n        point(330, 108);\n    popMatrix();\n    \n    pushMatrix();\n        scale(0.5);\n        translate(330, 1035);\n        strokeWeight(8);\n        stroke(255, 255, 255);\n        //D\n        line(150, 85, 150, 115);\n        bezier(145, 78, 146, 65, 179, 76, 173, 94);\n        bezier(144, 105, 132, 118, 174, 105, 173, 94);\n        line(50, 85, 50, 115);\n        bezier(45, 78, 46, 65, 79, 76, 73, 94);\n        bezier(44, 105, 32, 118, 74, 105, 73, 94);\n        //E\n        bezier(89, 74, 75, 113, 82, 111, 100, 108);\n        line(84, 73, 108, 72);\n        line(82, 90, 97, 90);\n        bezier(269, 74, 255, 113, 262, 111, 280, 108);\n        line(264, 73, 288, 72);\n        line(262, 90, 277, 90);\n        \n        //A\n        bezier(108, 108, 121, 86, 121, 76, 127, 73);\n        bezier(136, 108, 134, 86, 129, 76, 127, 73);\n        line(112, 93, 133, 93);\n        line(114, 96, 133, 96);\n        //L\n        bezier(189, 74, 175, 113, 182, 111, 200, 108);\n        //I\n        bezier(210, 72, 207, 86, 210, 87, 210, 107);\n        strokeWeight(3.8);\n        bezier(214, 50, 198, 47, 198, 69, 214, 62);\n        bezier(211, 54, 220, 45, 231, 54, 214, 62);\n        bezier(211, 54, 210, 55, 202, 60, 202, 65);\n        //N\n        strokeWeight(8);\n        bezier(225, 108, 223, 75, 218, 48, 247, 108);\n        bezier(249, 108, 256, 91, 250, 68, 247, 65);\n        //:\n        point(297, 87);\n        point(297, 100);\n        \n        // 10/2\n        bezier(315, 78, 333, 73, 324, 66, 325, 70);\n        line(325, 70, 325, 112);\n        ellipse(354, 92, 31, 43);\n        bezier(403, 68, 392, 44, 394, 134, 376, 124);\n        bezier(417, 81, 404, 51, 480, 74, 413, 116);\n        bezier(452, 113, 436, 122, 431, 102, 413, 116);\n        ellipse(473, 80, 23, 25);\n        ellipse(473, 104, 23, 25);\n    popMatrix();\n    //}\n    \n    // Magic Hat\n    magicHat(125, 225, 400);\n    \n    // Particles\n    //{\n    // draw particles and remove \"dead\" ones\n    var temp = [];\n    for (var i = 0; i < particles.length; i++) {\n        if (particles[i].isAlive()) {\n            temp.push(particles[i]);\n            particles[i].run();\n        }\n    }\n    particles = temp;\n    \n    // add new particle based on position of origin\n    particles.push(\n        new Particle({\n            position : new PVector(origin.x + random(-10, 10), origin.y + random(-10, 10)),\n            acceleration: new PVector(random(-0.005, 0.005), random(-0.05, -0.025)),\n            color : getColor()\n        })\n    );\n    \n    // used to get spiral effect\n    origin.x = cos(millis()/4) * 75 + width/2;\n    origin.y = sin(millis()/4) * 5 + 310;\n    \n    // println(particles.length);\n    \n    //}\n    \n    // Rabbit Ears\n    rabbitEars(125, 225, 400);\n};\n\n\n//}",
+    "configVersion": 4,
+    "created": "2022-09-14T17:57:06.434899Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        24,
+        38
+      ],
+      [
+        39,
+        46
+      ],
+      [
+        47,
+        54
+      ],
+      [
+        55,
+        60
+      ],
+      [
+        61,
+        65
+      ],
+      [
+        68,
+        151
+      ],
+      [
+        152,
+        204
+      ],
+      [
+        207,
+        227
+      ],
+      [
+        231,
+        235
+      ],
+      [
+        237,
+        257
+      ],
+      [
+        262,
+        433
+      ]
+    ],
+    "id": "4735141094670336"
+  },
+  "slug": "contest-magic",
+  "spinoffCount": 56,
+  "sumVotesIncremented": 75,
+  "title": "Contest: Magic",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Contest: Magic",
+  "upVoted": false,
+  "url": "/computer-programming/contest-magic/4632969057189888",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

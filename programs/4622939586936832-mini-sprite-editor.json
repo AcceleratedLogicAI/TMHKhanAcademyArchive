@@ -1,0 +1,89 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-06-29T18:19:15.632876Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_2257721934505649027116158",
+    "kaid": "kaid_2257721934505649027116158",
+    "nickname": "is plant",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/is.plant/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4622939586936832",
+  "imagePath": "/computer-programming/mini-sprite-editor/4622939586936832/6707749733122048.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJf_n5GbCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n/*\n    \n    for mini sprites with small palettes.\n    \n    this is lowkey awful architecture...\n    but at least it's not outrageously\n    ambitious in scope. i've iterated\n    pixel editors many times, so this\n    represents a balance between real\n    usability, adaptability, and weight.\n    6-29-2026\n    \n    tools and keybinds: z, x, space, s\n    6-30-2026\n    \n    revamped cursor to indicate tools\n    6-30-2026\n    \n*/\n\n\nvar colors = {\n    \".\": color(0, 0, 0, 0),\n    \"0\": color(47, 122, 82),\n    \"1\": color(77, 176, 97),\n    \"2\": color(188, 232, 121),\n};\nvar blank = \".\";\n\nvar sprite = [];\n\nvar w = 8,\n    h = 8;\n    \nvar ps = 25;\nvar ox = 100,\n    oy = 100;\n\n\n\n\n\n\nvar colorKeys = Object.keys(colors);\nvar brushColor = colorKeys[0];\nvar oldBrushColor = brushColor;\n\nvar m = {\n    cursor: \"default\",\n    click: false,\n    \n    cursorArt: {\n        \"default\": function(x, y) {\n            pushMatrix();\n            translate(x, y);\n            pushStyle();\n            \n            noFill();\n            strokeWeight(1);\n            \n            stroke(0);\n            ellipse(0, 0, 10, 10);\n            stroke(230);\n            ellipse(0, 0, 11, 11);\n            \n            popStyle();\n            popMatrix();\n        },\n        \"crosshair\": function(x, y) {\n            pushMatrix();\n            translate(x, y);\n            pushStyle();\n            \n            noFill();\n            \n            stroke(230);\n            strokeWeight(2.6);\n            line(0, -9, 0, 9);\n            line(-9, 0, 9, 0);\n            stroke(0);\n            strokeWeight(1);\n            line(0, -9, 0, 9);\n            line(-9, 0, 9, 0);\n            \n            popStyle();\n            popMatrix();\n        },\n        \"eyedropper\": function(x, y) {\n            pushMatrix();\n            translate(x, y);\n            pushStyle();\n            \n            noFill();\n            \n            stroke(230);\n            strokeWeight(2.7);\n            beginShape();\n            vertex(0, 0);\n            vertex(4, 0);\n            vertex(10, -6);\n            vertex(6, -10);\n            vertex(0, -4);\n            endShape(CLOSE);\n            \n            stroke(0);\n            strokeWeight(1);\n            beginShape();\n            vertex(0, 0);\n            vertex(4, 0);\n            vertex(10, -6);\n            vertex(6, -10);\n            vertex(0, -4);\n            endShape(CLOSE);\n            \n            fill(0);\n            stroke(230);\n            beginShape();\n            vertex(12, -8);\n            vertex(14, -6);\n            vertex(12, -4);\n            vertex(4, -12);\n            vertex(6, -14);\n            vertex(8, -12);\n            vertex(10, -15);\n            vertex(13, -15);\n            vertex(15, -13);\n            vertex(15, -10);\n            endShape(CLOSE);\n            \n            popStyle();\n            popMatrix();\n        },\n        \"flood\": function(x, y) {\n            pushMatrix();\n            translate(x, y);\n            pushStyle();\n            \n            noFill();\n            \n            stroke(230);\n            strokeWeight(2.7);\n            line(0, -9, 0, 9);\n            line(-9, 0, 9, 0);\n            \n            // up arrow\n            line(0, -9, 3, -6);\n            line(0, -9, -3, -6);\n            \n            // right arrow\n            line(6, -3, 9, 0);\n            line(6, 3, 9, 0);\n            \n            // down arrow\n            line(0, 9, 3, 6);\n            line(0, 9, -3, 6);\n            \n            // left arrow\n            line(-6, -3, -9, 0);\n            line(-6, 3, -9, 0);\n            stroke(0);\n            strokeWeight(1);\n            line(0, -9, 0, 9);\n            line(-9, 0, 9, 0);\n            \n            \n            // up arrow\n            line(0, -9, 3, -6);\n            line(0, -9, -3, -6);\n            \n            // right arrow\n            line(6, -3, 9, 0);\n            line(6, 3, 9, 0);\n            \n            // down arrow\n            line(0, 9, 3, 6);\n            line(0, 9, -3, 6);\n            \n            // left arrow\n            line(-6, -3, -9, 0);\n            line(-6, 3, -9, 0);\n            \n            popStyle();\n            popMatrix();\n        },\n    },\n    \n    drawCursor: function() {\n        if(this.cursorArt[this.cursor]) {\n            this.cursorArt[this.cursor](mouseX, mouseY);\n        } else {\n            this.cursorArt.default(mouseX, mouseY);\n        }\n    },\n    setCursor: function(type) {\n        this.cursor = type;\n    },\n};\nmouseClicked = function() {\n    m.click = true;\n};\n\nvar keys = [];\nkeyPressed = function() {\n    keys[key] = true;\n    keys[keyCode] = true;\n    \n    if(keys.s) {\n        this._clearLogs();\n        println(\"[\\n    \\\"\" + sprite.join(\"\\\",\\n    \\\"\") + \"\\\",\\n],\");\n    }\n    \n    if(keys[32]) {\n        var temp = brushColor;\n        brushColor = oldBrushColor;\n        oldBrushColor = temp;\n    }\n    \n    // z key for flood\n        if(keys.z) {\n            m.setCursor(\"flood\");\n        // x key for eyedropper\n        } else if(keys.x) {\n            m.setCursor(\"eyedropper\");\n        } else {\n            m.setCursor(\"default\");\n        }\n    \n    //println(keyCode);\n};\nkeyReleased = function() {\n    delete keys[key];\n    delete keys[keyCode];\n    \n    m.setCursor(\"default\");\n};\n\n\n\nvar actionItems = {};\nfunction setCell(x, y, c) {\n    sprite[y] = sprite[y].slice(0, x) + c + sprite[y].slice(x + 1, sprite[y].length);\n}\nfunction spreadQ(x, y, newC, oldC) {\n    \n        setCell(x, y, newC);\n    if(y >= 0 && y < sprite[y].length && x >= 0 && x < sprite[y].length) {\n        if(y > 0 && sprite[y - 1][x] === oldC)\n            { spreadQ(x, y - 1, newC, oldC); }\n        if(y < sprite.length - 1 && sprite[y + 1][x] === oldC)\n            { spreadQ(x, y + 1, newC, oldC); }\n        if(x > 0 && sprite[y][x - 1] === oldC)\n            { spreadQ(x - 1, y, newC, oldC); }\n        if(x < sprite[y].length - 1 && sprite[y][x + 1] === oldC)\n            { spreadQ(x + 1, y, newC, oldC); }\n    }\n}\nfunction cell(x, y, s, cx, cy, d) {\n    \n    fill(255 - d*20);\n    rect(x, y, s, s);\n    \n    \n    fill(colors[sprite[cy][cx]], alpha(colors[sprite[cy][cx]]));\n    rect(x, y, s, s);\n    \n    \n    if(mouseX >= x && mouseX < x + s && mouseY >= y && mouseY < y + s) {\n        \n        // z key for flood\n        if(keys.z) {\n            if(m.click && sprite[cy][cx] !== brushColor) {\n                spreadQ(cx, cy, brushColor, sprite[cy][cx]);\n            }\n            \n        // x key for eyedropper\n        } else if(keys.x) {\n            noFill();\n            strokeWeight(1);\n            stroke(0);\n            ellipse(mouseX, mouseY, 7, 7);\n            stroke(230);\n            ellipse(mouseX, mouseY, 8, 8);\n            noStroke();\n            \n            if(mouseIsPressed) {\n                brushColor = sprite[cy][cx];\n            }\n            \n        } else {\n            \n            fill(colors[brushColor], alpha(colors[brushColor]));\n            rect(x, y, s, s);\n            \n            \n            if(mouseIsPressed) {\n                setCell(cx, cy, brushColor);\n            }\n        }\n    }\n}\nfunction button(x, y, w, h, action, input) {\n    fill(0, 20);\n    if(mouseX >= x && mouseX < x + w && mouseY >= y && mouseY < y + h) {\n        rect(x, y, w, h);\n        if(m.click) {\n            actionItems[action](input);\n            //cursor(\"grab\");\n        } else {\n            //cursor(HAND);\n        }\n    }\n}\nfunction floodSprite(c) {\n    sprite = [];\n    var l = \"\";\n    for(var x = 0; x < w; x++) {\n        l += c;\n    }\n    for(var y = 0; y < h; y++) {\n        sprite.push(l);\n    }\n}\nfunction outlineText(txt, x, y) {\n    fill(230);\n    for(var i = 0; i < 360; i += 30) {\n        text(txt, x + sin(i)*1.5, y + cos(i)*1.5);\n    }\n    \n    fill(20);\n    text(txt, x, y);\n}\n\nactionItems = {\n    \"flood sprite\": function(input) {\n        floodSprite(input);\n    },\n    \"set color\": function(input) {\n        if(brushColor !== input) {\n            oldBrushColor = brushColor;\n            brushColor = input;\n        }\n    },\n};\n\nif(sprite.length === 0) {\n    floodSprite(blank);\n}\n\ncursor(\"none\");\ndraw = function() {\n    background(0, 0, 0);\n    \n    var buttonS = 30;\n    var x = (width - (buttonS + 10)*colorKeys.length + 10)*0.5, y = 10;\n    textAlign(CENTER, CENTER);\n    \n    for(var i in colors) {\n        fill(colors[i]);\n        stroke(230);\n        rect(x, y, buttonS, buttonS);\n        if(i === brushColor) {\n            pushStyle();\n            noFill();\n            stroke(230);\n            rect(x - 3, y - 3, buttonS + 6, buttonS + 6, 4);\n            popStyle();\n        }\n        outlineText(\"'\" + i + \"'\", x + buttonS*0.5, y + buttonS*0.5);\n        button(x, y, buttonS, buttonS, \"set color\", i);\n        x += buttonS + 10;\n    }\n    \n    noStroke();\n    for(var y = 0; y < sprite.length; y++) {\n        for(var x = 0; x < sprite[y].length; x++) {\n            cell(x*ps + ox, y*ps + oy, ps, x, y, (x + y) % 2);\n        }\n    }\n    \n    \n    \n    fill(200);\n    text(\"z: flood       x: eyedropper       space: swap colors       s: save\", 200, 387);\n    \n    \n    m.drawCursor();\n    m.click = false;\n};\n\n\n\n\n",
+    "configVersion": 0,
+    "created": "2026-06-30T18:08:01.450795Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        22,
+        27
+      ],
+      [
+        48,
+        197
+      ],
+      [
+        240,
+        242
+      ],
+      [
+        243,
+        256
+      ],
+      [
+        313,
+        322
+      ],
+      [
+        323,
+        331
+      ],
+      [
+        345,
+        347
+      ]
+    ],
+    "id": "6707749733122048"
+  },
+  "slug": "mini-sprite-editor",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 19,
+  "title": "mini sprite editor",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "mini sprite editor",
+  "upVoted": false,
+  "url": "/computer-programming/mini-sprite-editor/4622939586936832",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

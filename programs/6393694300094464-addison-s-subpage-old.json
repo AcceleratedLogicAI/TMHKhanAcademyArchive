@@ -1,0 +1,78 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-03-24T04:16:28.110015Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_307253494732113319906984",
+    "kaid": "kaid_307253494732113319906984",
+    "nickname": "Zak ☆",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/shipplordd/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6393694300094464",
+  "imagePath": "/computer-programming/addisons-subpage-old/6393694300094464/6395240852537344.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgL2s_-CtCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Subpage Template (Feel-free-to-use)",
+    "url": "/computer-programming/subpage-template-feel-free-to-use/5280406900260864"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/*\n/* Original Subpage Template created by ApolloDragon for HusneAra25*/\n\nprintln(\"I HAVE A NEW SUBPAGE PLS GO HERE: https://www.khanacademy.org/computer-programming/addisons-s-u-b-p-a-g-e/4512585320022016\\n\\nTHANKS SO MUCH, HAVE A GREAT DAY!\");\nvar name = \"Addison\";\n\nvar aboutContent = \"WHO: A 15 year old fangirl who's always \\nfreakin' out about something\\nWHAT: a Frozie, and an Iron Legend\\nWHERE: South Africa, where else?\\nSTATUS: Burdened with glorious purpose\\n\\n(to make good quality programs :) )\";\n\nvar whyContent = \"''Why?''\\n''Oh, cause she's DEAD!''\\n(sorry. I saw opportunity, and I seized it xD)\\nYou should sub, cause slowly but surely,\\nI'm getting better things like graphics.\\nYou don't wanna miss that..\\ndo you? 🤨\"; \n\nvar howContent = \"It's simple\\nPost a ''.'' in the sub thread..\\nCause everybody else will..\\n(Unless you're feeling rebellious😈)️\";\n\nvar projectsContent = \"Got an apocalypse story in the works...\\nI will finish my FROZEN GUARDIANS :).\\n\\nI do not recommend checking out my other \\nprograms just yet though (Not finished🙄).\\n\\nBut there are a few you can check out!\\nLinks are in the sub thread!\";\n\nvar page = \"home\";\n\nvar clicked = false;\n\nmouseClicked = function () {\n    clicked = true;\n};\nrectMode (CENTER);\n\nvar bkg = function () {\n    noStroke();\n    var coco = color(255, 79, 208);\n    var koko = color(0, 98, 255);\n    for (var y = 0; y<height; y++) {\n    fill(lerpColor(coco,koko,y/height));\n    rect(0,y,width,1);\n    } \n};\n\n//{\n    textAlign(CENTER,CENTER);\n    textFont(createFont(\"trebuchet MS\"));\n    function textyBlue (t,x,y) {\n        fill(0, 98, 255);\n        text(t, x + 2, y + 2);\n        text(t, x - 2, y - 2);\n        text(t, x + 2, y - 2);\n        text(t, x - 2, y + 2);\n        fill(255, 255, 255);\n        text(t, x, y);\n    }\n    \n    var Button = function (config) {\n        this.x = config.x;\n        this.y = config.y;\n        this.width = config.width;\n        this.height = config.height;\n        this.content = config.content || \"About\";\n        this.contentSize = 30;\n        \n        // colors and accents\n        this.buttonColor = color (255, 94, 244);\n        this.buttonHoverColor = color (32, 163, 250);\n        this.borderColor = color (0, 98, 255);\n        this.speed = 0.9;\n        this.growth = 0;\n        this.func = config.func;\n    };\n    \n    Button.prototype.draw = function() {\n        pushStyle();\n        textAlign(CENTER, CENTER);\n        textSize(this.textSize + (this.growth * 0.1));\n        noStroke();\n        rectMode (CENTER);\n        \n        if (mouseX >= this.x - this.width / 2 && mouseX <= this.x + this.width / 2 && mouseY >= this.y - this.height / 2 && mouseY <= this.y + this.height / 2) {\n            cursor (HAND);\n            this.growth = constrain(this.growth + this.speed, 0, 20);\n            if (clicked) {\n                this.func();\n            }\n            fill (this.buttonHoverColor);\n            stroke(this.borderColor);\n            rect (this.x, this.y, this.width + this.growth, this.height, 15);\n            textSize (this.contentSize);\n            textyBlue (this.content, this.x, this.y);\n        } else {\n            this.growth = constrain(this.growth - this.speed, 0, 20);\n            fill (this.buttonColor);\n            stroke(this.borderColor);\n            rect (this.x, this.y, this.width + this.growth, this.height, 15);\n            textSize (this.contentSize);\n            textyBlue (this.content, this.x, this.y);\n        }\n        popStyle();\n    };\n    \n    var aboutButton = new Button ({\n        x: 143,\n        y: 280,\n        width: 219,\n        height: 70,\n        content: \"About\",\n        func: function() { \n            page = \"about\";\n        }\n    });\n    \n    var whyButton = new Button ({\n        x: 143,\n        y: 400,\n        width: 219,\n        height: 70,\n        content: \"Why\",\n        func: function() { \n            page = \"why\";\n        }\n    });\n    \n    var howButton = new Button ({\n        x: 458,\n        y: 280,\n        width: 219,\n        height: 70,\n        content: \"How\",\n        func: function() {\n            page = \"how\";\n        }\n    });\n    \n    var projectsButton = new Button ({\n        x: 458,\n        y: 400,\n        width: 219,\n        height: 70,\n        content: \"Projects\",\n        func: function() {\n            page = \"projects\";\n        }\n    });\n    \n    var backButton = new Button({\n        x: 300,\n        y: 500,\n        width: 219,\n        height: 70,\n        content: \"Back\",\n        func: function() {\n            page = \"home\";\n        }\n    });\n//} Button Function\n\n//{\n    var home = function () {\n        textAlign (CENTER);\n        textSize(50);\n        fill (0, 111, 255);\n        text(name + \"'s\\nSubpage!\", width / 2 + 2, 100 + 2);\n        fill (255, 255, 255);\n        text(name + \"'s\\nSubpage!\", width / 2, 100);\n        \n        aboutButton.draw();\n        howButton.draw();\n        whyButton.draw();\n        projectsButton.draw();\n    };\n    \n    var about = function () {\n        textSize(50);\n        fill (0, 111, 255);\n        text(\"About\", width / 2 + 2, 100 + 2);\n        fill (255, 255, 255);\n        text(\"About\", width / 2, 100);\n        \n        textSize(30);\n        text(aboutContent, width / 2, 185);\n        \n        backButton.draw();\n    };\n    \n    var why = function () {\n        textSize(50);\n        fill (0, 111, 255);\n        text(\"Why\", width / 2 + 2, 100 + 2);\n        fill (255, 255, 255);\n        text(\"Why\", width / 2, 100);\n        \n        textSize(30);\n        text(whyContent, width / 2, 180);\n        \n        backButton.draw();\n    };\n    \n    var how = function () {\n        textSize(50);\n        fill (0, 111, 255);\n        text(\"How\", width / 2 + 2, 100 + 2);\n        fill (255, 255, 255);\n        text(\"How\", width / 2, 100);\n        \n        textSize(30);\n        text(howContent, width / 2, 220);\n        \n        backButton.draw();\n    };\n    \n    var projects = function () {\n        textSize(50);\n        fill (0, 111, 255);\n        text(\"Projects\", width / 2 + 2, 100 + 2);\n        fill (255, 255, 255);\n        text(\"Projects\", width / 2, 100);\n        \n        textSize(30);\n        text(projectsContent, width / 2, 150);\n        \n        backButton.draw();\n    };\n\n//} Scenes\n\n//{\n    draw = function() {\n        bkg();\n        switch(page) {\n            case \"home\":\n                home();\n                break;\n            case \"about\":\n                about();\n                break;\n            case \"why\":\n                why();\n                break;\n            case \"how\":\n                how();\n                break;\n            case \"projects\":\n                projects();\n                break;\n        }   \n        clicked = false;\n    };\n\n//} Scene Changes\n",
+    "configVersion": 0,
+    "created": "2023-02-07T09:42:51.512123Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        33,
+        146
+      ],
+      [
+        148,
+        215
+      ],
+      [
+        217,
+        240
+      ]
+    ],
+    "id": "6395240852537344"
+  },
+  "slug": "addisons-subpage-old",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 12,
+  "title": " Addison's Subpage (OLD)",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": " Addison's Subpage (OLD)",
+  "upVoted": false,
+  "url": "/computer-programming/addisons-subpage-old/6393694300094464",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

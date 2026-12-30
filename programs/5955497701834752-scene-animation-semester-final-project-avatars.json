@@ -1,0 +1,98 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2018-12-11T22:30:03.44294Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_457386967163137075482160",
+    "kaid": "kaid_457386967163137075482160",
+    "nickname": "тαcнyσи",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/tachyonproductions/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5955497701834752",
+  "imagePath": "/computer-programming/scene-animation-semester-final-project-avatars/5955497701834752/5629499534213120.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOrn5Y_KCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Scene Animation - Semester Final Project Example- Avatars",
+    "url": "/computer-programming/scene-animation-semester-final-project-example-avatars/6301449465790464"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n//Boat Variables\nvar boatXpos=10;\nvar boatSpeed=0.4;\n\n//Clouds Variables\nvar cxPos=0;\nvar cloud2=40;\nvar cloud3=-30;\nvar cloudSpeed=0.1;\n\n//Trains  Variables\nvar Train1CenterX=-1200;\nvar Train2CenterX=1200;\nvar Train1Speed=1.2;\nvar Train2Speed=1.3;\n\n\nvar Boat=function() {\n//***********************************\n//Boat Design\nfill(189, 201, 56);\narc(boatXpos, 343, 99, 66, 1, 180);\nfill(235, 228, 228);\ntriangle(boatXpos+50, 325, boatXpos-40, 328, boatXpos-15, 241);\nfill(112, 88, 88);\nrect(boatXpos-15,229,5,112);\n//image(getImage(\"avatars/robot_female_1\"), boatXpos-11,305,43,43);\nimage(getImage(\"cute/CharacterHornGirl\"), boatXpos-11,305,43,43);\n\n\n//Boat Motion\nboatXpos=boatXpos+boatSpeed;\nif (boatXpos>650) {boatSpeed=-(boatSpeed);}\nif (boatXpos<-50) {boatSpeed=abs(boatSpeed);}\n\n//***********************************\n};\nvar trainEngine=function() {\n// Main Engine\n    //Red box\n        fill(255, 0, 0);\n        rect(Train1CenterX,173,48,50);\n        Train1CenterX=Train1CenterX+Train1Speed;\n        if (Train1CenterX>1500) {Train1CenterX=-100;}\n        \n    //Window\n    fill(0, 255, 247);\n    rect(Train1CenterX+6,178,36,22);\n    \n    //Green wogen\n       fill(132, 255, 0);\n        rect(Train1CenterX+48,190,50,32);\n\nfill(52, 148, 8);\nrect(Train1CenterX+50,160,13,30);\n\n// Set of wheels 1\nfill(138, 101, 101);\nellipse(Train1CenterX+73,216,30,30);\nellipse(Train1CenterX+24,216,30,30);\n//inside\nfill(232, 207, 136);\nellipse(Train1CenterX+73,216,15,15);\nellipse(Train1CenterX+24,216,15,15);\n//wheels conector\nrect(Train1CenterX+20,213,49,5);\n\n//Wagon\n//Blue box\nimage(getImage(\"cute/CharacterBoy\"), Train1CenterX+3,160,43,48);\nimage(getImage(\"cute/StoneBlock\"), Train1CenterX-62,160,50,48);\nimage(getImage(\"cute/GrassBlock\"), Train1CenterX-132,160,50,48);\nimage(getImage(\"cute/TreeTall\"), Train1CenterX-199,160,50,48);\n\nfill(17, 94, 138);\nrect(Train1CenterX-71,190,67,32);\n\n//Blue box\nfill(240, 176, 104);\nrect(Train1CenterX-138,190,64,32);\n\n//Blue box 3\nfill(144, 240, 105);\nrect(Train1CenterX-206,190,64,32);\n\n//********\n//Set of Wheels 2\nfill(217, 210, 210);\nellipse(Train1CenterX-20,216,30,30);\nellipse(Train1CenterX-53,216,30,30);\nellipse(Train1CenterX-93,216,30,30);\nellipse(Train1CenterX-124,216,30,30);\nellipse(Train1CenterX-157,216,30,30);\nellipse(Train1CenterX-191,216,30,30);\n//inside\nfill(150, 142, 120);\nellipse(Train1CenterX-20,216,20,20);\nellipse(Train1CenterX-53,216,20,20);\nellipse(Train1CenterX-93,216,20,20);\nellipse(Train1CenterX-124,216,20,20);\nellipse(Train1CenterX-157,216,20,20);\nellipse(Train1CenterX-191,216,20,20);\n//wheels conector\nfill(15, 1, 1);\nrect(Train1CenterX-61,213,49,5);\nrect(Train1CenterX-134,213,49,5);\nrect(Train1CenterX-198,213,49,5);\n//*****************\n//Set of Wheels 3\n//fill(138, 101, 101);\n//ellipse(44,216,30,30);\n//ellipse(87,216,30,30);\n//inside\n//fill(232, 207, 136);\n//ellipse(88,216,15,15);\n//ellipse(44,216,15,15);\n//wheels conector\n//rect(41,213,49,5);\n\n//Steam\n noStroke();\n fill(255, 255, 255,80);\n ellipse(Train1CenterX+50,144,63,31);\n ellipse(Train1CenterX+20,133,73,33);\n ellipse(Train1CenterX+-16,129,58,34);\n};\nvar trainEngine2=function() {\n\n//Main Engine    \nfill(140, 129, 129);\nrect(Train2CenterX,184,100,33,30);\nimage(getImage(\"cute/Key\"), Train2CenterX+1,146,75,48);\n\n\n//Motion\nTrain2CenterX=Train2CenterX-Train2Speed;\nif (Train2CenterX<-1800) {Train2CenterX=600;}\n\n//wheels front\nfill(92, 68, 68);\nellipse(Train2CenterX+30,216,30,30); \nellipse(Train2CenterX+70,216,30,30);\nfill(33, 4, 4);\nellipse(Train2CenterX+30,216,20,20); \nellipse(Train2CenterX+70,216,20,20);\nfill(130, 130, 130);\nrect(Train2CenterX+25,213,50,8);\n\n// Red cabin\nfill(247, 42, 19);\nrect(Train2CenterX+92,155,58,63);\nfill(110, 97, 97);\nellipse(Train2CenterX+120,212,40,40); //wheel\nfill(13, 1, 1);\nellipse(Train2CenterX+120,212,30,30); //wheel\nrect(Train2CenterX+78,144,83,11);\n//Window\nfill(47, 176, 250);\nrect(Train2CenterX+100,159,40,26);\n\n//Wagons\n//W1\nfill(28, 116, 156);\nrect(Train2CenterX+151,174,90,41,63);\n//W2\nfill(145, 90, 13);\nimage(getImage(\"avatars/starky-tree\"), Train2CenterX+284,146,75,48);\nrect(Train2CenterX+242,178,87,35);\nimage(getImage(\"cute/WindowTall\"), Train2CenterX+242,138,56,50);\n\n//W3\nfill(158, 126, 126);\nimage(getImage(\"cute/Rock\"), Train2CenterX+347,141,75,48);\nrect(Train2CenterX+335,180,90,36);\n\n//Wheels\nfill(176, 173, 173);\nellipse(Train2CenterX+174,216,30,30);\nellipse(Train2CenterX+217,216,30,30); \nellipse(Train2CenterX+263,216,30,30); \nellipse(Train2CenterX+309,216,30,30);\nellipse(Train2CenterX+358,216,30,30);\nellipse(Train2CenterX+401,216,30,30);\n\n//Wagons-wheels-inside\nfill(230, 97, 97);\nellipse(Train2CenterX+174,216,20,20); \nellipse(Train2CenterX+217,216,20,20); \nellipse(Train2CenterX+263,216,20,20);\nellipse(Train2CenterX+309,216,20,20); \nellipse(Train2CenterX+358,216,20,20); \nellipse(Train2CenterX+401,216,20,20);\n\n//image(getImage(\"avatars/orange-juice-squid\"), Train2CenterX+158,142,67,44);\n//Light\nfill(255, 247, 0);\nellipse(Train2CenterX+6,200,11,27);\nfill(255, 242, 0,50);\n//triangle(308, 191, 86, 232, 82, 119); \n\nvar f = createFont(\"wide latin\");\nvar f2 = createFont(\"bauhaus 93\");\ntextFont(f);\nfill(255, 0, 0);\n\nfill(199, 191, 191);\ntextSize(12);\ntext(\"2300\",Train2CenterX+24,197);\n\n//textFont(f2,24);\n//text(\"Union\",Train2CenterX+164,195);\n//text(\"Pacific\",Train2CenterX+247,189);\n\n};\nvar Sun=function() {\n//sun\nfill(255, 225, 0);\nellipse(57,44,60,60);\n};\nvar clouds=function() {\n//Cloud    \nnoStroke();\nfill(255, 255, 255);\nellipse(cxPos,50,99,50);\nellipse(cxPos+cloud2,50,80,39);\nellipse(cxPos-cloud3,32,80,39);\n//Cloud Motion\ncxPos=cxPos+cloudSpeed;\n//New Cloud\nif (cxPos>650) {cxPos=0; cloud2=random(30,50);cloud3=random(-30,-50); }\n};\nvar lightHouse=function() {\nnoStroke();    \nfill(250, 250, 250);\nquad(536, 293, 520, 153, 499, 153, 482, 292); \nfill(255, 208, 0);\nrect(497,115,25,25);\n\n//top\nfill(0, 111, 255);\nrect(492,141,36,11);\nrect(492,111,36,11);\n//Strips\nfill(255, 0, 0);\nrect(493,181,31,11);\nrect(491,210,37,11);\nrect(488,240,42,11);\nfill(242, 192, 83,100);\nimage(getImage(\"cute/TreeUgly\"), 477,231,50,46);\n//triangle(514, 131, 323, 216, 307, 121); \n//triangle(494, 128, 708, 223, 631, 118); \n};\nvar mybackground=function() {\n\n//Mountains\nfill(16, 128, 13);\nbezier(277,310,94,91,107,276,-14,315);\nbezier(812,302,677,180,478,260,421,312);\n\n//lake\nnoStroke();\nfill(0, 89, 255);\nrect(0,307,600,494);\n//Ends Background\n}; \nvar bridge=function() {\n//Bridge\n//************************\n    //Rail\n    fill(87, 11, 11);\n    rect(0,231,600,10);\n    //Arc\n    noFill();\n    strokeWeight(11);\n    stroke(87, 11, 11);\n    ellipse(354,322,363,170);\n    line(172,313,172,244);\n    line(538,316,536,244);\n    \n//************************    \n//lake\nnoStroke();\nfill(0, 89, 255);\nrect(0,307,600,494);\n};\nvar StoneBridge=function() {\nimage(getImage(\"cute/StoneBlockTall\"),166,233,25,76);\nimage(getImage(\"cute/StoneBlockTall\"),520,234,25,76);\n\n\n};\n\nvar draw= function() {\n    background(96, 205, 219);\n    lightHouse();\n    mybackground();\n    bridge();\n    StoneBridge();\n    Boat();\n    Sun();\n    clouds();\n    trainEngine();\n    trainEngine2();\n   \n    \n};\n\n",
+    "configVersion": 4,
+    "created": "2018-12-11T22:30:03.45961Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        38,
+        126
+      ],
+      [
+        127,
+        214
+      ],
+      [
+        215,
+        219
+      ],
+      [
+        220,
+        231
+      ],
+      [
+        232,
+        252
+      ],
+      [
+        253,
+        265
+      ],
+      [
+        266,
+        285
+      ],
+      [
+        286,
+        291
+      ]
+    ],
+    "id": "5629499534213120"
+  },
+  "slug": "scene-animation-semester-final-project-avatars",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 3,
+  "title": "\"\"Scene Animation\" Semester Final Project\" Avatars",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "\"\"Scene Animation\" Semester Final Project\" Avatars",
+  "upVoted": false,
+  "url": "/computer-programming/scene-animation-semester-final-project-avatars/5955497701834752",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

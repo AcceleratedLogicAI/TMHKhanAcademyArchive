@@ -1,0 +1,78 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-10-16T13:01:39.194852Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5941704623833088",
+  "imagePath": "/computer-programming/spin-off-of-new-program/5941704623833088/6169671824228352.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNvLrv7GCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "New program",
+    "url": "/computer-programming/new-program/6184015683305472"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// jshint esnext:true\n// Started 10/16/24\n/**\nMade Using my shape tool:\nhttps://www.khanacademy.org/computer-programming/shape-tool/5413373862133760**/\n// General Vars\nvar scene = 1;\n\n/** Game Vars **/ \nvar fade = 0;\n\n// Key Stuffs\nvar rightPressed = false;\nvar leftPressed = false;\nvar upPressed = false;\nvar downPressed = false;\nvar keys = [];\n\n// Character Stuff\nvar charSpeed = 1; \nvar charX = 300;\nvar charY = 0;\nvar charW = 20;\nvar charH = 20;\nvar colW = 90;\nvar colH = 40;\nvar colX = 200;\nvar colY = 200;\nvar charCollide = false;\n\n// Gun\nvar a1 = atan2(mouseY-height/2, mouseX-width/2);\n\n\n/** Important Functions **/\n\nvar newZealand = function(x, y, s){\nnoStroke();\nfill(0, 255, 77);\npushMatrix();\ntranslate(-80 + x, 200 + y);\n// Bottom Part\npushMatrix();\ntranslate(-80, 200);\nbeginShape();\nvertex(106,289,89,310);\nvertex(86,315,105,331);\nvertex(105,331,121,325);\nvertex(121,325,123,326);\nvertex(127,339,127,339);\nvertex(149,336,157,330);\nvertex(169,319,172,303);\nvertex(172,302,179,285);\nvertex(179,285,179,285);\nvertex(186,277,186,277);\nvertex(198,271,198,271);\nvertex(207,269,207,269);\nvertex(222,265,222,265);\nvertex(230,251,243,251);\nvertex(243,251,238,241);\nvertex(238,241,238,241);\nvertex(244,229,253,222);\nvertex(253,222,268,218);\nvertex(266,209,266,190);\nvertex(266,190,280,175);\nvertex(280,175,280,161);\nvertex(280,161,273,151);\nvertex(273,151,272,136);\nvertex(272,136,272,136);\nvertex(262,126,262,126);\nvertex(253,121,245,134);\nvertex(245,134,245,134);\nvertex(236,125,236,125);\nvertex(232,121,224,115);\nvertex(224,115,209,120);\nvertex(209,120,205,128);\nvertex(205,128,202,137);\nvertex(202,137,195,142);\nvertex(186,143,179,149);\nvertex(181,154,181,154);\nvertex(181,154,181,160);\nvertex(181,160,181,168);\nvertex(181,168,179,178);\nvertex(179,178,170,181);\nvertex(170,181,159,188);\nvertex(159,188,154,196);\nvertex(154,196,143,208);\nvertex(143,208,143,208);\nvertex(132,217,124,220);\nvertex(124,220,124,220);\nvertex(124,220,111,229);\nvertex(111,229,104,236);\nvertex(104,236,105,251);\nvertex(105,251,104,270);\nvertex(104,270,106,289);\nvertex(106,289,41,183);\nendShape();\npopMatrix();\n\n// Top part\nbeginShape();\ntranslate(-25, 60);\nvertex(218,229,218,229);\nvertex(218,229,218,229);\nvertex(232,231,232,231);\nvertex(238,234,238,234);\nvertex(248,232,248,232);\nvertex(255,232,255,232);\nvertex(261,238,261,238);\nvertex(261,243,259,248);\nvertex(259,248,252,254);\nvertex(252,254,246,258);\nvertex(246,258,241,265);\nvertex(241,265,251,268);\nvertex(251,268,256,264);\nvertex(256,264,258,274);\nvertex(258,274,270,270);\nvertex(272,265,272,265);\nvertex(280,254,280,254);\nvertex(279,247,279,247);\nvertex(282,238,282,238);\nvertex(289,230,289,230);\nvertex(298,225,298,225);\nvertex(305,220,305,220);\nvertex(319,204,319,204);\nvertex(320,193,320,193);\nvertex(320,185,320,185);\nvertex(313,175,313,175);\nvertex(313,170,321,160);\nvertex(321,160,330,149);\nvertex(331,156,350,145);\nvertex(350,145,350,133);\nvertex(350,133,350,133);\nvertex(350,133,362,122);\nvertex(362,122,362,122);\nvertex(362,122,364,114);\nvertex(364,114,364,114);\nvertex(364,114,365,101);\nvertex(365,101,365,101);\nvertex(365,101,363,96);\nvertex(363,96,363,96);\nvertex(363,96,357,95);\nvertex(357,95,354,96);\nvertex(354,96,348,100);\nvertex(348,100,343,103);\nvertex(343,103,335,115);\nvertex(335,115,333,118);\nvertex(333,118,321,116);\nvertex(321,116,313,100);\nvertex(313,100,313,100);\nvertex(313,100,308,92);\nvertex(308,92,308,92);\nvertex(308,92,301,84);\nvertex(301,84,295,86);\nvertex(295,86,295,89);\nvertex(295,89,295,94);\nvertex(295,94,295,94);\nvertex(295,94,293,105);\nvertex(293,105,293,105);\nvertex(293,105,286,105);\nvertex(286,105,286,105);\nvertex(286,105,278,95);\nvertex(278,95,278,95);\nvertex(278,95,270,86);\nvertex(270,86,263,83);\nvertex(263,83,254,69);\nvertex(254,69,262,52);\nvertex(262,52,250,43);\nvertex(250,43,251,26);\nvertex(251,26,236,13);\nvertex(236,13,223,16);\nvertex(223,16,206,4);\nvertex(206,4,222,17);\nvertex(222,17,219,18);\nvertex(219,18,214,21);\nvertex(214,21,212,29);\nvertex(212,29,215,35);\nvertex(215,35,223,44);\nvertex(223,44,224,50);\nvertex(224,50,232,56);\nvertex(232,56,237,69);\nvertex(237,69,246,76);\nvertex(246,76,254,92);\nvertex(254,92,266,108);\nvertex(266,108,267,114);\nvertex(267,114,262,122);\nvertex(262,122,251,125);\nvertex(251,125,247,131);\nvertex(247,131,243,137);\nvertex(243,137,236,150);\nvertex(236,150,234,152);\nvertex(234,152,228,156);\nvertex(228,156,220,158);\nvertex(220,158,213,168);\nvertex(213,168,214,180);\nvertex(214,180,206,190);\nvertex(206,190,206,201);\nvertex(206,201,213,206);\nvertex(213,206,208,213);\nvertex(208,213,193,215);\nvertex(193,215,188,220);\nvertex(188,220,189,225);\nvertex(189,225,194,225);\nvertex(194,225,207,225);\nvertex(207,225,218,228);\nvertex(218,228,121,303);\nendShape();\npopMatrix();\n\n};\n\nvar Btn = function(x, y, w, h, goToScene, r, g, b, textR, textG, textB, textS, t, xOffset){\n    \nthis.x = x;\nthis.y = y;\nthis.w = w;\nthis.h = h;\nthis.goToScene = goToScene;\nthis.r = r;\nthis.g = g;\nthis.b = b;\nthis.t = t;\n\n\n\nBtn.prototype.click = function() {\n    if (mouseIsPressed && mouseX >= this.x && mouseX <= this.x + this.w && mouseY <= this.y + this.h && mouseY >= this.y){\n   scene = this.goToScene;\n}\n};\n\nBtn.prototype.draw = function() {\n    textMode(CENTER);\n    fill(r, g, b);\n    rect(this.x, this.y, this.w, this.h);\n    fill(textR, textG, textB);\n    textSize(textS);\n    text(t, x + xOffset, y + (h/2)+(textS/4));\n};\n\n};\n\nvar col = function(colX, colY, colW, colH){\nthis.colX = colX;\nthis.colY = colY;\nthis.colW = colW;\nthis.colH = colH;\n\ncol.prototype.draw = function() {\n    fill(38, 255, 0);\n    rect(this.colX, this.colY, this.colW, this.colH);\n};\ncol.prototype.collide = function() {\n    \n    // TOP\n    if (charY + charH >= this.colY &&  charY + charH <= this.colY + charSpeed &&  charX + charW >= colX && charX <= colX + this.colW){\n        charY = this.colY - charH - charSpeed;\n        charCollide = true;\n    } else {\n        charSpeed = 2;\n        charCollide = false;\n    }\n    // Bottom\n    if (charY >= this.colY + this.colH - charSpeed && charY <= this.colY + this.colH && charX + charW >= this.colX && charX <= this.colX + this.colW){\n        charY = this.colY + this.colH+charSpeed;\n       \n    } else {\n        charSpeed = 2;\n    }\n    // Left\n    if (charX + charW >= this.colX &&  charX + charW <= this.colX + charSpeed &&  charY + charH >= this.colY && charY <= this.colY + this.colH){\n        charX = this.colX - charW;\n        \n    } else {\n        charSpeed = 2;\n    }\n    // Right\n    if (charX >= this.colX + this.colW - charSpeed && charX <= this.colX + this.colW && charY + charH >= this.colY && charY <= this.colY + this.colH){\n        charX = this.colX + this.colW+charSpeed;\n       \n    } else {\n        charSpeed = 2;\n    }\n};\n\n};\n\n\n\n/** Calling Functions **/\n// Play Button var in the first Screen\nvar playButton = new Btn(width/2 - 100, height/2, 200, 50, 1, 255, 255, 255, 0, 0, 0, 50, \"Play\", 55);  \n\n\ndraw = function() {\n    background(0, 38, 255);\n    // New Zealand\n    newZealand(200, -200, 1);\n    // Play button\n    playButton.click();\n    playButton.draw();\n    // Scene 1: Game\n    if (scene === 1){\n        background(163, 253, 255);\n        // Let's begin!\n        keyPressed = function() {keys[keyCode] = true;};\n    keyReleased = function(){keys[keyCode] = false;};\n\n    // Movement Ifs\n    \n    if (keys[UP] === true) {\n        upPressed = true;\n    } else {\n        upPressed = false;\n    }\n    \n    if (keys[DOWN] === true) {\n         downPressed = true;\n    } else {\n        downPressed = false;\n    }\n    \n    if (keys[LEFT] === true) {\n        leftPressed = true;\n    } else {\n        leftPressed = false;\n    }\n    \n    if (keys[RIGHT] === true) {\n        rightPressed = true;\n    } else {\n        rightPressed = false;\n    }\n    \n    // Movement\n    if (upPressed === true){\n        charY -= charSpeed;\n        \n    }\n    if (downPressed === true){\n        charY += charSpeed;\n    }\n    if (rightPressed === true){\n        charX += charSpeed;\n    }\n    if (leftPressed === true){\n        charX -= charSpeed;\n    }\n    \n        // Character\n        fill(0, 0, 0);\n        rect(charX, charY, charW, charH);\n        \n        fill(255, 0, 0);\n        ellipse(charX + charW/2, charY + charH/2, charW, charH);\n        \n        /**Gun**/\n        \n        // Gun vars\n        var a = atan2(mouseY-height/2, mouseX-width/2);\n        \n        pushMatrix();\n        translate(width/2, height/2);\n        translate(0, 0);\n        rotate(a);\n        noStroke();\n\n        rect(0, 0, 100, 10);\n        popMatrix();\n        \n        textSize(20);\n        text(a, 200, 20);\n        \n        // \n        // Bullet\n            if (mouseIsPressed) {\n            a1 = atan2(mouseY-height/2, mouseX-width/2);\n        }\n        \n        ellipse(1 * sin(a1), 1 / cos(a1), 20, 20);\n        \n        // Collsion Stuff\nvar colArray = [200, 270, 150, 40, 20, 200, 200, 200];\n\n        // Collision loop\n        for (var i = 0; i <= colArray.length; i += 4){\n            var col3 = new col(colArray[0 + i], colArray[1 + i], colArray[2 + i], colArray[3 + i]);\n        col3.draw();\n        col3.collide();\n        \n        }\n    \n\n        \n        \n        // Put at the end\n        fill(0, 0, 0, 255 - fade);\n        rect(0, 0, width, height);\n        fade += 2;\n    }\n};\n",
+    "configVersion": 0,
+    "created": "2024-10-16T13:23:19.24579Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        2,
+        4
+      ],
+      [
+        36,
+        209
+      ],
+      [
+        242,
+        285
+      ]
+    ],
+    "id": "6169671824228352"
+  },
+  "slug": "spin-off-of-new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"New program\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"New program\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-new-program/5941704623833088",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

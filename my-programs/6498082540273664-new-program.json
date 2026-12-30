@@ -1,0 +1,73 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-06-09T09:40:51.883276Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6498082540273664",
+  "imagePath": "/computer-programming/new-program/6498082540273664/5840843966038016.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKPsi7_FCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Variables, Functions, and Setup\nsize(400, 400, P2D);\nframeRate(100);\ntextFont(createFont(\"Google Sans\"));\nvar scene = \"main\";\nvar frame = 1;\nvar Nbtn = function(btn1x, btn1y, btn1w, btn1h, sceno, yourText, sizeText, r, g, b, tr, tg, tb){\n    noStroke();\n    fill(r, g, b);\n    rect(btn1x, btn1y, btn1w, btn1h);\n    \n    if (mouseIsPressed && mouseX >= btn1x && mouseX <= btn1x + btn1w && mouseY <= btn1y + btn1h && mouseY >= btn1y){\nscene = sceno;   \n}\n// Text\ntextSize(sizeText);\nfill(tr, tg, tb);\ntext(yourText, btn1x, btn1y + 50);\n};\nvar twoEyed = function(x, y){\npushMatrix();\ntranslate(x, y);\nnoStroke();\n// Body\nfill(238, 255, 0);\nrect(20, 20, 40, 70, 20);\n// Hands\nrect(55, 50, 20, 10, 20);\nrect(5, 50, 20, 10, 20);\nfill(0, 0, 0);\nrect(70, 50, 5, 10, 20);\nrect(5, 50, 5, 10, 20);\n// Goggles\nfill(255, 255, 255);\nstrokeWeight(4);\nstroke(130, 130, 130);\nellipse(30, 40, 15, 15);\nellipse(50, 40, 15, 15);\nnoStroke();\nfill(0, 0, 0);\nellipse(30, 40, 5, 5);\nellipse(50, 40, 5, 5);\n// Feet\nfill(0, 225, 255);\nrect(20, 80, 15, 20, 20);\nrect(45, 80, 15, 20, 20);\n// Suspenders\nrect(20, 70, 40, 20);\nstroke(0, 225, 255);\nstrokeWeight(6);\nline(30, 70, 25, 55);\nline(50, 70, 55, 55);\npopMatrix();\n};\nvar SimpleStickMan = function(x, y, scene, color, r, g, b, t){ \n// Stick Man\nnoFill();\n// Coloring\nswitch (color){\n    case \"black\":\n    stroke(0);\n    break;\n    case \"white\":\n    stroke(255, 255, 255);\n    break;\n    case \"yellow\":\n    stroke(255, 221, 0);\n    break;\n    case \"red\":\n    stroke(255, 0, 0);\n    break;\n    case \"blue\":\n    stroke(0, 0, 255);\n    break;\n    case \"green\":\n    stroke(0, 255, 0);\n    break;\n    case \"blue-green\":\n    stroke(0, 255, 255);\n    break;\n    case \"custom\":\n    stroke(r, g, b, t);\n    break;\n}\nstrokeWeight(5);\npushMatrix();\ntranslate(x, y);\nswitch (scene){\n    case 1:{\n// Head\nellipse(0, 0, 30, 30);\n// Back, Which is 50 pixels down\nline(0, 15, 0, 50);\n// Right-hand Leg 30 pixels down, 20 pixels right\nline(20, 80, 0, 50);\n// Left-hand Leg 30 pixels down, 20 pixels left\nline(-20, 80, 0, 50);\n// Right-hand Hand 20 pixels down, 30 right\nline(30, 40, 0, 20);\n// Left-hand Hand 20 pixels down, 30 left\nline(-30, 40, 0, 20);\npopMatrix();}\nbreak;\n    case 2:\n// Head\nellipse(0, 0, 30, 30);\n// Back, Which is 50 pixels down\nline(0, 15, 0, 50);\n// Right-hand Leg 30 pixels down, 20 pixels right\nline(20, 80, 0, 50);\n// Left-hand Leg 30 pixels down, 20 pixels left\nline(-20, 80, 0, 50);\n// Right-Hand Hand 0 pixels down, 30 right\nline(30, 20, 0, 20);\n// Left-hand Hand 20 pixels down, 30 left\nline(-30, 40, 0, 20);\npopMatrix();\nbreak;\ncase 3:\n// Head\nellipse(0, 0, 30, 30);\n// Back, Which is 50 pixels down\nline(0, 15, 0, 50);\n// Right-hand Leg 30 pixels down, 20 pixels right\nline(20, 80, 0, 50);\n// Left-hand Leg 30 pixels down, 20 pixels left\nline(-20, 80, 0, 50);\n// Right-Hand Hand 20 pixels down, 30 right\nline(30, 40, 0, 20);\n// Left-hand Hand 0 pixels down, 30 left\nline(-30, 20, 0, 20);\npopMatrix();\nbreak;\n}\n};\nvar t = 6000;\n// Logo\nvar point1x = 0;\nvar point1y = 10;\nvar point2x = 10;\nvar point2y = 20;\ndraw = function() {\n    if (scene === \"main\"){\n        // Background\n        background(255, 255, 255);\n    // Title\n        fill(0, 0, 0);\n    textSize(30);\n    text(\"Animation Station Ep. 1\\n            Hi-Quality\", 40, 40);\n    // Play Button\n    Nbtn(150, 200, 100, 100, 2, \"\", 0, 245, 238, 0, 0, 0, 0);\n    // Triangle\n    fill(0, 0, 0);\n    triangle(225, 250, 175, 285, 175, 215);\n    // Hat Stickman\n    pushMatrix();\n    translate(100, 100);\n    scale(1);\n    noFill();\n    stroke(0, 0, 0);\n    strokeWeight(2);\n    // Head\n    ellipse(0, 0, 25, 30);\n    // Body\n    line(0, 15, 0, 75);\n    // Left-Hand Left\n    line(-10, 125, 0, 75);\n    line(10, 125, 0, 75);\n    // Left-Hand Hand\n    line(0, 25, -15, 50);\n    line(-20, 65, -15, 50);\n    // Right-Hand Hand\n    line(0, 25, 15, 50);\n    line(20, 65, 15, 50);\n    // Eyes\n    point(-5, -5);\n    point(5, -5);\n    // Mouth\n    arc(0, 5, 10, 10, 0, 180);\n    // Hat\n    fill(255, 0, 0);\n    arc(0, -10, 20, -15, 0, 180);\n    stroke(255, 0, 0);\n    line(0, -12.5, 25, -12.5);\n    popMatrix();\n    }\n    if (scene === 2){\n        // Tick Tick\n        t++;\n        // Frame One\n        if (t >= 0 && t <= 1000){\n             // Background\n    background(255, 255, 255);\n    stroke(0, 0, 0);\n    // Line\n  strokeWeight(5);\n  line(point1x, point1y, point2x, point2y);\n  // Point2 stuff\n  point2y = point2y + 1.1;\n  point1y++;\n  if (point2y >= 350){\n  point2y = 350;\n\n  } \n    if (point1y >= 350){\n  point1y = 350;\n  point1x++;\n  } \n  // Cool stuff\n  if (point2x >= point1x){\n      \n  }\n   if (point2x <= point1x){\n      point2x--;\n  }\n  if (point1x >= width){\n      fill(0, 0, 0);\n      textSize(30);\n      text(\"TMH\", width/2 - 20, height/2);\n  }\n        }\n        if (t >= 1000 && t <= 2000){\n        // Background\n        background(255, 255, 255);\n        // Text\n        fill(0, 0, 0);\n        text(\"Consider this Stickman\", 20, 40);\n        SimpleStickMan(200, 200, 1, \"black\");\n        }\n        if (t >= 2000 && t <= 2500){\n        // Background\n        background(255, 255, 255);\n        // Text\n        fill(0, 0, 0);\n        text(\"Consider this Stickman\", 20, 40);\n        SimpleStickMan(200, 200, 1, \"black\");\n        }\n        if (t >= 2500 && t <= 3000){\n        // Background\n        background(255, 255, 255);\n        // Text\n        fill(0, 0, 0);\n        text(\"Not very High-Quality\\n maybe worth 1 vote.\", 20, 40);\n        SimpleStickMan(200, 200, 1, \"black\");\n        }\n        if (t >= 3000 && t <= 3500){\n        // Background\n        background(255, 255, 255);\n        // Text\n        fill(0, 0, 0);\n        text(\"Now let's make him red.\", 20, 40);\n        SimpleStickMan(200, 200, 1, \"red\");\n        }\n        if (t >= 3500 && t <= 4000){\n        // Background\n        background(255, 255, 255);\n        // Text\n        fill(0, 0, 0);\n        text(\"Still bad. Maybe an animation\\n will help?\", 20, 40);\n        SimpleStickMan(200, 200, 1, \"red\");\n        }\n        if (t >= 4000 && t <= 4100){\n        // Background\n        background(255, 255, 255);\n        // Text\n        fill(0, 0, 0);\n        text(\"Still bad. Maybe an animation\\n will help?\", 20, 40);\n        SimpleStickMan(200, 200, 1, \"green\");\n        }\n        if (t >= 4100 && t <= 4200){\n        // Background\n        background(255, 255, 255);\n        // Text\n        fill(0, 0, 0);\n        text(\"Still bad. Maybe an \\nanimation will help?\", 20, 40);\n        SimpleStickMan(200, 200, 1, \"blue\");\n        }\n        if (t >= 4200 && t <= 4300){\n        // Background\n        background(255, 255, 255);\n        // Text\n        fill(0, 0, 0);\n        text(\"Still bad. Maybe an animation\\n will help?\", 20, 40);\n        SimpleStickMan(200, 200, 1, \"yellow\");\n        }\n        if (t >= 4300 && t <= 4400){\n        // Background\n        background(255, 255, 255);\n        // Text\n        fill(0, 0, 0);\n        text(\"Still bad. Maybe an animation\\n will help?\", 20, 40);\n        SimpleStickMan(200, 200, 1, \"blue-green\");\n        }\n        if (t >= 4400 && t <= 4500){\n        // Background\n        background(255, 255, 255);\n        // Text\n        fill(0, 0, 0);\n        text(\"Still bad. Maybe an animation\\n will help?\", 20, 40);\n        SimpleStickMan(200, 200, 1, \"black\");\n        }\n        if (t >= 4500 && t <= 5000){\n        // Background\n        background(255, 255, 255);\n        // Text\n        fill(0, 0, 0);\n        text(\"That 'animation' is the best\\n I can do.\", 20, 40);\n        SimpleStickMan(200, 200, 1, \"black\");\n        }\n        if (t >= 5000 && t <= 5500){\n        // Background\n        background(255, 255, 255);\n        // Text\n        fill(0, 94, 255);\n        text(\"*Quits*\", 20, 40);\n        SimpleStickMan(200, 200, 1, \"white\");\n        }\n        if (t >= 5500 && t <= 5700){\n        // Background\n        background(255, 255, 255);\n        // Text\n        fill(0, 94, 255);\n        text(\"*Quits*\", 20, 40);\n        SimpleStickMan(200, 200, 1, \"black\");\n        }\n        if (t >= 5700 && t <= 6000){\n        // Background\n        background(255, 255, 255);\n        // Text\n        fill(0, 0, 0);\n        text(\"A week later...\", 20, 40);\n        SimpleStickMan(200, 200, 1, \"black\");\n        }\n        if (t >= 6000 && t <= 6500){\n        // Background\n        background(255, 255, 255);\n        // Text\n        fill(0, 0, 0);\n        text(\"I made this!\", 20, 40);\n        twoEyed(200, 200);\n        }\n    }\n};",
+    "configVersion": 4,
+    "created": "2022-07-14T23:22:17.063004Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        6,
+        18
+      ],
+      [
+        19,
+        53
+      ],
+      [
+        54,
+        134
+      ]
+    ],
+    "id": "5840843966038016"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/6498082540273664",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<!--
+Hey guys, welcome back, Jake here.
+
+If you couldn't tell already, this is a simulation of the heat equation, first discovered by Joseph Fourier, the gentleman on the thumbnail.
+
+In other words, it's a really accurate simulation of what happens when you have a metal rod and heat it up or cool it down a lot.
+
+The side knobs on the graph control the boundary conditions. These set what the heat of the sides are equal too. You can go up to 1000 K, or down to 70K because that is the temp of Liquid Nitrogen, LN2, which is dirt cheap. You can't afford no Dilution Refrigerator or Cryocooler.
+
+You can also click on the fire or the ice cube to heat or cool things down on a specific part of the rod. The Ice is only dry ice temperature though ~190K because you got even more broke.
+
+You can also control the diffusivity which is a constant in the heat equation that changes how much heat flows from things, it's kind of self-explanatory, play with it and you will see. I also added some comments in the code if you want to learn stuff.
+-->
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>I heated a metal rod... and what happened next SHOCKED EVERYONE | Heat Equation</title>
+        <!-- Silly styling -->
+        <style>
+            *{
+                margin: 0px;
+                padding: 0px;
+                overflow: hidden;
+            }
+            p, label{
+                position: fixed;
+                color: #124;
+                font-family: verdana;
+            }
+            
+            #lBoundary{
+                position: fixed;
+                top: 118px;
+                left: 130px;
+                height: 200px;
+                direction: rtl;
+                writing-mode: vertical-lr;
+            }
+            
+            #lBoundary::-webkit-slider-runnable-track{
+                background-color: #200;
+            }
+            
+            #rBoundary::-webkit-slider-runnable-track{
+                background-color: #200;
+            }
+            
+            #rBoundary{
+                position: fixed;
+                top: 118px;
+                left: 453px;
+                height: 200px;
+                direction: rtl;
+                writing-mode: vertical-lr;
+            }
+            
+            h1{
+                position: fixed;
+                font-family: verdana;
+                text-align: center;
+                width: 100%;
+                padding-top: 25px;
+                color: #ca4;
+            }
+            
+            #diffusivity{
+                position: fixed;
+                top: 500px;
+                width: 170px;
+                left: 275px;
+                color: #410;
+                accent-color: #410;
+            }
+            
+            #dLabel{
+                position: fixed;
+                top: 496px;
+                left: 155px;
+                color: #410;
+            }
+            
+        </style>
+    </head>
+    <body>
+    <h1>The Heat Equation</h1>
+    <!-- Interactive things -->
+    <canvas id = 'canvas' width = "600" height = "600"></canvas>
+    <input type="range" id="lBoundary" min="70" max="1000" value = '300' step = '0.1' orient = 'vertical'>
+    <input type="range" id="rBoundary" min="70" max="1000" value = '300' step = '0.1' orient = 'vertical'>
+    <input type="range" id="diffusivity" min="0" max="0.48" value = '0.2' step = '0.01'>
+    <label id = 'dLabel'>Diffusivity:</label>
+<script type = 'module'>
+for (let i = window.requestAnimationFrame( function(){} ); i>0; i--){window.cancelAnimationFrame(i);}
+
+    //Globals
+    let c = document.getElementById('canvas');
+    let ctx = c.getContext('2d');
+    let clicked, mousePos = {x: 0, y: 0};
+    
+    let heat = new Float32Array(400).fill(300);
+    let diffusivity = 0.2;
+    
+    //Smooth max function my hero
+    let smax = (a,b,epsilon) => {
+        return (a + b + Math.sqrt((a - b) * (a - b) + epsilon)) / 2;
+    }
+    
+    let radiation = (temp, alpha = 1) => {
+        //There are two regimes here: The "cold" regime under 270 K, in which all of the colors spike to blue/white. Just a linear function.
+        //The second regime is the regime in which the hot metal releases thermal radiation. I just use some cubic interpolation.
+        //To combine the two I use the smooth max function.
+        let x, y, r, g, b;
+        //Normalize from 0-1
+        temp /= 1000;
+        // 3x^2-2x^3 cubic polynomial.
+        x = 3 * temp * temp - 2 * temp * temp * temp;
+        //Linear (cold)
+        y = -18 * (temp - 0.24);
+        r = smax(x, y, 0.1);
+        //Linear (cold)
+        x = -24 * (temp - 0.22);
+        //-16x^3+36x^2-24x+5. This polynomial is shifted to interpolate from 0.5 to 1, since I don't want green early on. It's zero otherwise. I also multiply a little since there is too much green at the peak.
+        y = temp < 0.5 ? 0 : (0.95 * (-16 * temp * temp * temp + 36 * temp * temp - 24 * temp + 5));
+        g = smax(x, y, 1.4);
+        //Linear (Cold)
+        x = -20 * (temp - 0.2);
+        //There is only blue at the very end.
+        y = temp < 0.8 ? 0 : 2 * (temp - 0.8);
+        b = 2*smax(x, y, 1);
+        return `rgba(${255*r},${255*g},${255*b},${alpha})`;
+    }
+    
+    function drawRod(){
+        for(let i = 400; i--;){
+            ctx.fillStyle = radiation(heat[i]);
+            ctx.beginPath();
+            ctx.roundRect(85+i,375,30,50,13);
+            ctx.fill();
+        }
+        ctx.strokeStyle = '#000'
+        ctx.stroke();
+    }
+    
+    function drawGraph(){
+        ctx.beginPath();
+        let graph =  ctx.createRadialGradient(150,325,0,100,200,500);
+        graph.addColorStop(0,radiation(999));
+        graph.addColorStop(0.3,radiation(900));
+        graph.addColorStop(0.6,radiation(800));
+        graph.addColorStop(1,radiation(600,0.5));
+        ctx.strokeStyle = graph;
+        ctx.moveTo(150,125);
+        ctx.lineTo(150, 325);
+        ctx.lineTo(450,325);
+        ctx.lineTo(450,125);
+        ctx.stroke();
+        for(let i = 399; i--;){
+            ctx.beginPath();
+            ctx.strokeStyle = radiation(heat[i]);
+            ctx.moveTo(150 + i * 0.75, 325 - heat[i + 1] / 5);
+            ctx.lineTo(149 + i * 0.75, 325 - heat[i] / 5);
+            ctx.stroke();
+        }
+        ctx.lineTo(140, 325 - heat[0] / 5);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(449, 325 - heat[399] / 5);
+        ctx.lineTo(460, 325 - heat[399] / 5);
+        ctx.strokeStyle = radiation(heat[399]);
+        ctx.stroke();
+        ctx.fillStyle = graph;
+        ctx.font = '20px Verdana';
+        ctx.fillText("0 K", 130, 340);
+        ctx.fillText("1000 K", 110, 110);
+    }
+    
+    //This is where the magic happens, actually apply the heat equation.
+    //The heat equation is ∂u/∂t=α∇²u, where α is the diffusivity constant, and u is heat, don't ask me why.
+    //Essentially, it means the way that heat changes in time is proportional to it's curvature in space, so if it curves down, like it is way higher than it's neighbors, it goes down a lot. This makes a lot of sense, if not just look at the graph and see.
+    function evolve(boundaryConditions){
+        //I just use euler integration here instead of rk4 or something because I'm laaazy. This is also why you can't make the diffusivity more than 0.5 or it breaks because the integral diverges or something.
+        //So our equation becomes ∆u=α∇²u∆t but I set ∆t to unity for convenience. The laplacian operator becomes something more akin to a second order forward difference.
+        let arr = new Float32Array(400);
+        for(let i = 399; i--;){
+            //Calculate the discrete second derivative thingy over all space, store it in this array
+            arr[i] = diffusivity * (heat[i + 1] + heat[i - 1] - 2 * heat[i]);
+        }
+        //Add our difference array to heat map.
+        heat = arr.map((diff, i) => diff + heat[i]);
+        heat[0] = boundaryConditions[0] || 300;
+        heat[399] = boundaryConditions[1] || 300;
+    }
+    
+    class Snowflake{
+        static snowflakes = [];
+        constructor(x,y){
+            this.x = x;
+            this.y = y;
+            this.rot = 2 * Math.PI * Math.random();
+            this.size = Snowflake.getSize();
+            this.solid = 0;
+        }
+        draw(){
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = `rgba(0, 0, 0, ${this.solid})`;
+            ctx.font = `${this.size + 5 * this.solid}px Arial`;
+            ctx.save();
+            ctx.translate(this.x, this.y);
+            ctx.rotate(this.rot + this.solid);
+            ctx.fillText("❄️", 0, 0);
+            ctx.restore();
+        }
+        static getSize(){
+            let sizeRange = [10, 20];
+            let size = sizeRange[0] + (sizeRange[1] - sizeRange[0]) * Math.random();
+            return 20 * (size / 20) * (size / 20) * (size / 20);
+        }
+        static spawn(){
+            for(let i = 39; i--;){
+                Snowflake.snowflakes.push(new Snowflake(100 + (i + Math.random()) * 10, 380 + Math.random() * 40));
+            }
+        }
+        static update(){
+            for(let s of Snowflake.snowflakes){
+                s.draw();
+                s.solid += (270 - heat[~~(s.x - 100)]) / 500;
+                s.solid = Math.max(Math.min(s.solid, 1), -1);
+            }
+        }
+    }
+    
+    let fire = {
+        clicked: false,
+        get x(){
+            return this.clicked ? mousePos.x : 100;
+        },
+        get y(){
+            return this.clicked ? mousePos.y: 500;
+        },
+        get isHovered(){
+            return Math.hypot(mousePos.x - 100,mousePos.y - 500) < 50;
+        },
+        draw(){
+            ctx.fillStyle = '#fff';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.font = '80px Arial';
+            ctx.fillText("🔥", this.x, this.y+5);
+            if(this.isHovered){
+                ctx.beginPath();
+                ctx.fillStyle = '#9995';
+                ctx.ellipse(100, 500, 50, 50, 0, 0, 2*Math.PI);
+                ctx.fill();
+            }
+        }
+    }
+    
+    let ice = {
+        clicked: false,
+        get x(){
+            return this.clicked ? mousePos.x : 500;
+        },
+        get y(){
+            return this.clicked ? mousePos.y: 500;
+        },
+        get isHovered(){
+            return Math.hypot(mousePos.x - 500,mousePos.y - 500) < 50;
+        },
+        draw(){
+            ctx.fillStyle = '#fff';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.font = '80px Arial';
+            ctx.fillText("🧊", this.x, this.y+5);
+            if(this.isHovered){
+                ctx.beginPath();
+                ctx.fillStyle = '#9995';
+                ctx.ellipse(500, 500, 50, 50, 0, 0, 2*Math.PI);
+                ctx.fill();
+            }
+        }
+    }
+    
+    //Each spark has it's own 'drift' velocity sort of thing, but I add this to a vector field so ones near each other kind of look like they are drifting on air currents, I don't know how much I succeeded but y'all can play around with this.
+    class Spark{
+        static sparks = [];
+        static capacity = 50;
+        static spawnRate = 0.1;
+        #xvel;
+        #yvel;
+        constructor(){
+            this.x = Math.random() * 800 - 100;
+            this.y = Math.random() * 600 + 600;
+            this.#xvel = Math.random() * 10 - 5;
+            this.#yvel = Math.random() * 5 - 4;
+            this.lifetime = 500;
+        }
+        static getVectorField(x0,y0){
+            return {
+                x: Math.cos(x0 / 60 + 0.01 * frames) + Math.cos(y0 / 60 + 0.012 * frames) - 1,
+                y: Math.sin(x0 / 60 + 10) + Math.sin(y0 * Math.cos(0.01 * frames) / 60)
+            }
+        }
+        get xv(){
+            return this.#xvel + Spark.getVectorField(this.x, this.y).x;
+        }
+        get yv(){
+            return this.#yvel + Spark.getVectorField(this.x, this.y).y;
+        }
+        reset(){
+            this.x = Math.random() * 800 - 100;
+            this.y = Math.random() * 600 + 600;
+            this.#xvel = Math.random() * 10 - 5;
+            this.#yvel = Math.random() * 5 - 4;
+            this.lifetime = 500 - 10 * Math.random();
+        }
+        draw(){
+            let glow = ctx.createRadialGradient(this.x,this.y,1,this.x - 8 * this.xv,this.y - 8 * this.yv, 1);
+            glow.addColorStop(0, radiation(this.lifetime * 0.8 + 600, this.lifetime / 100));
+            glow.addColorStop(1, radiation(600,0));
+            ctx.fillStyle = glow;
+            ctx.fillRect(this.x - 10 - Math.abs(this.xv), this.y - 10 - Math.abs(this.yv), 20 + 2 * Math.abs(this.xv), 20 + 2 * Math.abs(this.yv));
+        }
+        static update(){
+            for(let s of Spark.sparks){
+                s.draw();
+                s.x += s.xv;
+                s.y += s.yv;
+                if(s.lifetime--<=0) s.reset();
+            }
+            if(Spark.sparks.length < Spark.capacity && Math.random() < Spark.spawnRate) Spark.sparks.push(new Spark());
+        }
+    }
+    
+    //Some initialization
+    let frames = 0;
+    let lBoundary = document.getElementById('lBoundary'), rBoundary = document.getElementById('rBoundary');
+    let grad = ctx.createRadialGradient(320,2100,1350,300,2000,1600);
+    grad.addColorStop(0,radiation(990));
+    grad.addColorStop(0.3,radiation(900));
+    grad.addColorStop(0.5,radiation(800));
+    grad.addColorStop(0.7,radiation(600));
+    grad.addColorStop(0.9,'#200');
+    Snowflake.spawn();
+    
+    (function draw(){
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 600, 600);
+        
+        //Update values from UI
+        let boundary = [lBoundary.value, rBoundary.value];
+        lBoundary.style['accent-color'] = radiation(lBoundary.value);
+        rBoundary.style['accent-color'] = radiation(rBoundary.value);
+        diffusivity = document.getElementById('diffusivity').value;
+        
+        Spark.update();
+        
+        //Update rod temperature
+        if(clicked){
+            let pos = Math.floor(mousePos.x - 112);
+            heat[pos] = fire.clicked ? 1000 : ice.clicked ? 190 : heat[pos];
+        } 
+        evolve(boundary);
+        drawRod();
+        for(let i = 50; i--;) evolve(boundary);
+        
+        //Draw everything
+        drawGraph();
+        Snowflake.update();
+        fire.draw();
+        ice.draw();
+        frames++;
+        requestAnimationFrame(draw);
+    })();
+    
+    canvas.addEventListener('mousedown', (event)=>{
+        clicked = true;
+        if(fire.isHovered && !fire.clicked){
+            fire.clicked = true;
+        }else if (event.y < 350 || event.y > 475){
+            fire.clicked = false;
+        }
+        if(ice.isHovered && !ice.clicked){
+            ice.clicked = true;
+        }else if (event.y < 350 || event.y > 475){
+            ice.clicked = false;
+        }
+    });
+    
+    canvas.addEventListener('mouseup', (event)=>{
+        clicked = false;
+    });
+    
+    canvas.addEventListener('mousemove', (event)=>{
+        mousePos.x = event.x;
+        mousePos.y = event.y;
+    });
+    
+    //<script>
+</script>
+    </body>
+</html>

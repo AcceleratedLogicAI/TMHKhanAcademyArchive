@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-10-05T00:31:55.603538Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_795965110490702775202532",
+    "kaid": "kaid_795965110490702775202532",
+    "nickname": "Panther Programming #KeepKhanSocial",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/DarkBlade1/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": true,
+  "id": "4664630550315008",
+  "imagePath": "/computer-programming/are-you-like-panther-programming/4664630550315008/4677734266421248.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNf3zs6kCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\nRANKINGS write your score in T&T\n\nPanther Programming ~ 100%\nRender ~ 91% wow\nLT ~ 82%\nDoggie ~ 82%\nKhanLearner ~ 72%\nDragon Studios ~ 64%\nBorbonBaseball17 ~ 64%\nbernicemcd ~ 64%\nGraham Brown ~ 64%\nMantis2026 ~ 64%\nHappyHelloHi.XD ~ 64%\nTorrent Force ~ 55%\nCookie ~ 55% ~ 55%\ncaca orange \nRain ~ 45%\ngoatgirl413 ~ 45%\nBookNerdProgramming ~ 45%\nTMH ~ 45%\nHeavyWeaponsGuy ~ 45%\nSariah 🌹 ~ 45%\nHedwig ~ 45%\nQ]Q]Q] ~ 36%\njustusscot ~ 36%\nEmee 🌸🦋 ~ 36%\nAnonymous Racoon ~ 27%\nThe Stalker (PizzaSkies) ~ 27%\nD]D]D {SEE BIO} ~ 27%\n\n**/\n\n\nvar questionos = 11;\nvar ho = 0;\nvar clicked = false;\nvar scene = 0;\n\ntextAlign(CENTER);\nvar outLineText = function(message, x, y, sizo){\n    var realY = y;\n    textSize(sizo + 1);\n    fill(122, 40, 122);\n    text(message, x, realY);\n    textSize(sizo);\n    fill(0, 0, 0);\n    text(message, x, realY);\n};\n\n\nvar gradient = function(x, y, w, h, start, end, direction){\n    //if we don't define direction, it's down by default.\n    if(direction === undefined){\n        direction = 'down';\n    }\n    //settings\n    noStroke();\n    rectMode(CORNER);\n    //draw a gradient going down\n    if(direction === 'down'){\n        for(var i = 0; i < h; i ++){\n            var lepo = lerpColor(start, end, i / h);\n            fill(lepo);\n            rect(x, i + y, w, 1);\n        }\n    }\n    //draw a gradient going right\n    if(direction === 'right'){\n        for(var i = 0; i < w; i ++){\n            var lep = lerpColor(start, end, i / w);\n            fill(lep);\n            rect(i + x, y, 1, h);\n        }\n    }\n    /**OH NOES STUFF**/\n    /*If Oh Noes annoys you, then you don't have to copy this part of the code. I still recomend that you do though. If not, maybe copy the docs as well, lines 6 - 12*/\n    if(direction !== 'right' && direction !== 'down' && direction !== undefined){\n        throw{\n            message: \"Uh oh, looks like your direction is not correct. Remember, it has to be 'down', 'right', or you don't have to define it at all.\"\n        };\n    }\n    if(arguments.length < 6){\n        throw{\n            message: \"Uh oh, you need at least 6 arguments in your gradient function!\\nYou need an x, y, width, height, starting color, and ending color!\\ngradient(x, y, w, h, start, end, *direction);\"\n        };\n    }\n    if(arguments.length > 7){\n        throw{\n            message: \"gradient() takes 6 or 7 arguments, not \" + arguments.length + \"!\"  \n        };\n    }\n};\n\nvar button = function(x, y, w, h, type, message, siz){\n    gradient(x, y, w, h, color(184, 17, 184), color(139, 8, 214), 'right');\n    noFill();\n    stroke(224, 47, 77);\n    strokeWeight(10);\n    rect(x, y, w, h, 5);\n    outLineText(message, x + w / 2, y + h / 2.3, siz);\n    if(clicked && mouseX > x && mouseY > y && mouseX < x + w && mouseY < y + h){\n        if(type !== 'right'){\n            questionos --;\n        }\n        scene ++;\n        ho = 0;\n    }\n};\n\nmouseClicked = function(){\n    clicked = true;\n};\ntextFont(createFont(\"Impact\"));\ndraw = function() {\n    gradient(0, 0, 400, ho, color(17, 0, 255), color(0, 255, 170));\n    switch(scene){\n        case 0:\n            outLineText(\"Are you like \\nPanther Programming?\", 200, 50, 40);\n            button(100, 200, 200, 100, 'right', \"  Find \\n out\", 36);\n        break;\n        case 1:\n            outLineText(\"Out of the choices below, \\nwhat is your favorite sport?\", 200, 60, 30);\n            button(10, 200, 150, 80, 'wrong', \"Football\", 30);\n            button(230, 200, 150, 80, 'right', \"Basketball\", 30);\n            button(10, 300, 150, 80, 'right', \"clay \\npidgeons\", 30);\n            button(230, 300, 150, 80, 'wrong', \"Soccer\", 30);\n        break;\n        case 2:\n            outLineText(\"Favorite animal?\", 200, 70, 40);\n            button(10, 200, 150, 80, 'right', \"Funnel web \\nspider\", 30);\n            button(230, 200, 150, 80, 'wrong', \"Falcon\", 30);\n            button(10, 300, 150, 80, 'right', \"Therezino\\nsaurus\", 30);\n            button(230, 300, 150, 80, 'wrong', \"Blobfish\", 30);\n        break;\n        case 3:\n            outLineText(\"Out of the choices, \\nwhat's your favorite type of pet? 5 are right\", 200, 60, 27);\n            button(10, 200, 150, 80, 'right', \"Death adder\", 30);\n            button(230, 200, 150, 80, 'right', \"Carpet python\", 27);\n            button(10, 300, 150, 80, 'right', \"Lace moniter\", 30);\n            button(230, 300, 150, 80, 'right', \"Bull Calf\", 30);\n        break;\n        case 4:\n            outLineText(\"What's your Car company?\\n(Out of those below)\", 200, 60, 29);\n            button(10, 200, 150, 80, 'wrong', \"Toyota\", 30);\n            button(230, 200, 150, 80, 'right', \"Tesla\", 30);\n            button(10, 300, 150, 80, 'wrong', \"Lexus\", 25);\n            button(230, 300, 150, 80, 'wrong', \"Mercades\", 30);\n        break;\n        case 5:\n            outLineText(\"Favorite food \\n(not including dessert)?\", 200, 60, 40);\n            button(10, 200, 150, 80, 'right', \"Lamb chops\", 30);\n            button(230, 200, 150, 80, 'right', \"Pizza\", 30);\n            button(10, 300, 150, 80, 'wrong', \"Fish eyes\", 30);\n            button(230, 300, 150, 80, 'wrong', \"Boiled cat food\", 27);\n        break;\n        case 6:\n            outLineText('favorite type of game?\"', 200, 60, 40);\n            button(10, 200, 150, 80, 'right',\"Taming.io  \", 30);\n            button(230, 200, 150, 80, 'wrong', \"Fortnite?\", 22);\n            button(10, 300, 150, 80, 'right', \"Goober Dash\", 20);\n            button(230, 300, 150, 80, 'wrong', \"my little pony\", 24);\n        break;\n        case 7:\n            outLineText(\"Best superpower?\", 200, 60, 40);\n            button(10, 200, 150, 80, 'right', \"Spiderman \\npowers\", 25);\n            button(230, 200, 150, 80, 'wrong', \"every time you fart a nuke \\nhits a random city\", 27);\n            button(10, 300, 150, 80, 'wrong', \"Speed\", 30);\n            button(230, 300, 150, 80, 'right', \"Shape shifting\", 25);\n        break;\n        case 8:\n            outLineText(\"Favorite dog breed?\", 200, 60, 26);\n            button(10, 200, 150, 80, 'wrong', \"Chinese \\nCrested\", 20);\n            button(230, 200, 150, 80, 'right', \"Dingo\", 25);\n            button(10, 300, 150, 80, 'wrong', \"Australian \\nShepherd\", 20);\n            button(230, 300, 150, 80, 'right', \"Red dawg \\n (cattle dog)\", 24);\n        break;\n        case 9:\n            outLineText(\"Favorite youtuber?\", 200, 60, 40);\n            button(10, 200, 150, 80, 'wrong', \"Mr beast\", 30);\n            button(230, 200, 150, 80, 'wrong', \"ssundee\", 30);\n            button(10, 300, 150, 80, 'right', \"Mark\\nAdams\", 25);\n            button(230, 300, 150, 80, 'right', \"Capachilli\", 20);\n        break;\n        case 10:\n            outLineText(\"Favorite fruit?\", 200, 60, 40);\n            button(10, 200, 150, 80, 'wrong', \"pumkin\", 30);\n            button(230, 200, 150, 80, 'wrong', \"Capsicum\", 25);\n            button(10, 300, 150, 80, 'wrong', \"Oatmeal XD\", 24);\n            button(230, 300, 150, 80, 'right', \"Tomato\", 27);\n        break;\n        case 11:\n            outLineText(\"Favorite school subject?\\n(Besides Programming)\", 200, 60, 30);\n            button(10, 200, 150, 80, 'right', \"Math\", 30);\n            button(230, 200, 150, 80, 'wrong', \"ELA\", 28);\n            button(10, 300, 150, 80, 'wrong', \"Science\", 30);\n            button(230, 300, 150, 80, 'right', \"History\", 27);\n        break;\n        case 12:\n            outLineText(\"You are \" + round(questionos / 11 * 100) + \"% \\nlike \\nPanther Programming!\\nMy favrite songs\\nlook in code at bottom\", 200, 150, 40);\n        \n    }\n    if(ho < 400){\n        ho += 5;\n    }\n    clicked = false;\n};\n\n//Night ~~ SKZ\n",
+    "configVersion": 0,
+    "created": "2026-11-05T18:15:08.560906Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "4677734266421248"
+  },
+  "slug": "are-you-like-panther-programming",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 24,
+  "title": "Are you like Panther Programming?",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Are you like Panther Programming?",
+  "upVoted": false,
+  "url": "/computer-programming/are-you-like-panther-programming/4664630550315008",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

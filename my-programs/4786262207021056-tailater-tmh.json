@@ -1,0 +1,90 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-25T22:07:23.816953Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4786262207021056",
+  "imagePath": "/computer-programming/tailater-tmh/4786262207021056/5490973964943360.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJuVyKLACAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Tailater (NightwavesStudios)",
+    "url": "/computer-programming/tailater-nightwavesstudios/4761145716424704"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n/**\n\nJust a quick little graphic...\n\nProbably spent 20 mins on it so far and I'm planning on adding more stuff later.\n\nStalkers will know when it's finished lol\n\nI reused the star code from one of my other graphics. \n\n\n**/\n\nsmooth();\n/* Credit to Daniel T (@dkareh) for this loop protector */\n(function(){return this;})().LoopProtector.prototype.leave = function(){};\n\n\n/** Tail **/\nvar Tail = function(x,y,sx,sy,r,fc,sc,sw){\n    pushMatrix();\n    pushStyle();\n    translate(x,y);\n    scale(sx,sy);\n    rotate(r);\n    fill(fc);\n    stroke(sc);\n    strokeWeight(sw);\n    beginShape();\n    curveVertex(-166,-113); curveVertex(-122,-97); curveVertex(-54,-72); curveVertex(-12,-14); curveVertex(22,-10); curveVertex(64,-62); curveVertex(166,-103); curveVertex(183,-106); curveVertex(162,-59); curveVertex(130,38); curveVertex(56,66); curveVertex(43,92); curveVertex(38,156); curveVertex(-27,153); curveVertex(-30,92); curveVertex(-45,66); curveVertex(-113,38); curveVertex(-143,-63); curveVertex(-155,-97); curveVertex(-166,-113); curveVertex(-122,-97); curveVertex(-54,-72); \n    endShape();\n    popStyle();\n    popMatrix();\n};\n\n/** Water **/\nvar Water = function(trnslt, x,y,sx,sy,r,fc,sc,sw){\n\n    pushMatrix();\n    translate(0, trnslt);\n    pushStyle();\n    translate(x,y);\n    scale(sx,sy);\n    rotate(r);\n    fill(fc);\n    stroke(sc);\n    strokeWeight(sw);\n    beginShape();\n    curveVertex(-95,54); curveVertex(-61,32); curveVertex(-22,57); curveVertex(17,20); curveVertex(53,65); curveVertex(88,22); curveVertex(133,40); curveVertex(216,27); curveVertex(173,91); curveVertex(110,132); curveVertex(9,154); curveVertex(-93,126); curveVertex(-154,77); curveVertex(-185,26); curveVertex(-117,54); curveVertex(-60,32); curveVertex(-22,57); /**/\n    endShape();\n    popStyle();\n    popMatrix();\n};\n\n\n/** Variables **/\nvar waterLevel = 0; //Water Level\nvar waterUp = false; //If Water Is Moving Up\n\nvar clrs = [255, 0, 0]; //Colors\nvar clrSpeed = 5; //Color Changing Speed\n\nvar gravity = 10; //Gravity For Rain\nvar rains = []; //Store Rain\nvar intensity = 40; //Rain Intensity\n\nvar spin = 0; // This is for the spinning of those oter circle things\n\nvar tailShake = 0; // Changes Tail\nvar tailUp = true;\n/** Rain function (Not done yet) **/\nvar rain = function (x, y) {\n    this.x = x + 84;\n    this.y = y;\n    \n    this.life = 339;\n    \n    this.dead = false;\n    this.deadTimer = 7;\n};\nrain.prototype.update = function () {\n    if (!this.dead) {\n        this.y += gravity;\n    }\n    \n    this.life -= gravity;\n};\nrain.prototype.display = function () {\n    noStroke();\n    if (!this.dead) {\n        fill(0, 0, 0, 100);\n        noStroke();\n        ellipse(this.x, this.y, 5, 5);\n    } else if (this.deadTimer > 0) {\n        stroke(clrs[0], clrs[1], clrs[2]);\n        //When you can't decide what color to make the lines and you remember you still have the code from the color changing stars\n        strokeWeight(1);\n        line(this.x - 10, this.y, this.x + 10, this.y);\n        this.deadTimer --;\n    }\n    \n    if (this.life <= 0) {\n        this.dead = true;\n    }\n};\nfor (var i = 0; i < intensity; i ++) {\n    rains.push(new rain(random(width), random(0, -50)));\n}\n\n/** Draw Loop **/\ndraw = function () {\n    \n    background(255, 255, 255);\n    \n    // Sky (Ace Rogers)\n    noStroke();\n    for (var i = 0; i < 175; i++) {\n        fill((1 * i), 0, 50);\n        ellipse(207, 197, 350, 350 - (2 * i));\n    }\n    \n    noFill();\n    stroke(clrs[0], clrs[1], clrs[2]);\n    strokeWeight(6);\n    ellipse(207, 197, 350, 350); // framing\n    \n    // Inner framing spinning thing (Ace Rogers)\n    noFill();\n    strokeCap(SQUARE);\n    stroke(0);\n    for (var i = 0; i < 10; i++) {\n        pushMatrix();\n            translate(207, 197);\n            rotate((i * 36) - spin);\n            \n            arc(0, 0, 370, 370, -10, 10);\n            \n        popMatrix();\n    }\n    // Outer framing spinning thing (Ace Rogers)\n    for (var i = 0; i < 12; i++) {\n        pushMatrix();\n            translate(207, 197);\n            rotate((i * 30) + spin);\n            \n            arc(0, 0, 390, 390, -10, 10);\n            \n        popMatrix();\n    }\n    spin += 0.5; // This makes them spin \n    \n    // Tail Moving Credit to Nightwaves for base\n    if (tailShake <= -5) {\n        tailUp = false;\n    }\n    if (tailShake < 5 && tailUp === false) {\n    tailShake = tailShake + 0.1;\n    } else {\n    tailUp = true;\n     tailShake = tailShake - 0.1;\n    }\n    \n    \n    \n    //basic Moon\n    noStroke();\n    fill(255, 244, 148);\n    ellipse(208,72,66,66);\n    \n    // Inner Moon (Ace Rogers)\n    noStroke();\n    for (var i = 0; i < 43; i++) {\n        fill(40 +(1 * i), 0, 50);\n        ellipse(220, 72 + (0.4 * i), 44 - (0.5 * i), 44 - i);\n    }\n    \n    // Glow Of Moon (Ace Rogers)\n    noStroke();\n    for (var i = 0; i < 50; i++) {\n        fill(255, 244, 148, 0 + (0.2 * i));\n        ellipse(208, 72, 150 - (2 * i), 150 - (2 * i));\n    }\n    \n    //Water Animation (NightwavesStudios)\n    if (waterLevel <= 0) {\n        waterUp = false;\n    }\n    if (waterLevel < 10 && waterUp === false) {\n    waterLevel = waterLevel + 0.1;\n    } else {\n    waterUp = true;\n     waterLevel = waterLevel - 0.1;\n    }\n    \n    //Stars\n    {\n    \n    stroke(clrs[0], clrs[1], clrs[2]);\n    fill(clrs[0], clrs[1], clrs[2]);\n    var star = function(x,y,s){\n        strokeWeight(3);\n    pushMatrix();\n    translate(x,y);\n    scale(s);\n    line(5, 20, 35, 20);\n    line(10, 40, 35, 20);\n    line(10, 40, 20, 5);\n    line(30, 40, 20, 5);\n    line(30, 40, 5, 20);\n    popMatrix();\n    };\n    // Stars\n    star(85, 246, 0.6);\n    star(317, 234, 0.5);\n    star(112, 99, 0.3);\n    star(222, 128, 0.6);\n    //Extremely smol\n    strokeWeight(1);\n    stroke(clrs[0], clrs[1], clrs[2]);\n\n    point(283, 135);\n    point(111, 126);\n    point(96, 98);\n    point(329, 126);\n    point(65, 102);\n    point(63, 185);\n    point(287, 148);\n    point(68, 150);\n    point(45, 141);\n    \n    point(212, 180);\n    point(378, 212);\n    point(367, 139);\n    point(370, 204);\n    point(311, 253);\n    point(301, 82);\n    \n    //really smol\n    strokeWeight(2);\n    point(127, 99);\n    point(180, 133);\n    point(66, 120);\n    point(255, 104);\n    point(356, 232);\n    point(208, 133);\n    point(58, 185);\n    point(266, 49);\n    point(123, 59);\n    point(79, 91);\n    point(160, 68);\n    point(51, 164);\n    point(250, 79);\n    point(290, 74);\n    point(349, 113);\n    point(199, 121);\n    point(114, 138);\n    point(230, 153);\n    point(371, 190);\n    point(430, 286);\n    point(530, 129);\n    point(336, 106);\n    point(270, 119);\n    point(114, 76);\n    point(321, 91);\n    point(286, 104);\n    point(183, 170);\n    \n    //smoll\n    strokeWeight(3);\n    point(100, 114);\n    point(270, 141);\n    point(78, 122);\n    point(171, 100);\n    point(351, 124);\n    point(91, 82);\n    point(138, 135);\n    point(341, 94);\n    point(79, 102);\n    point(59, 118);\n    point(74, 225);\n    point(87, 192);\n    point(225, 172);\n    point(334, 224);\n    point(323, 76);\n    point(306, 114);\n    point(300, 130);\n    point(323, 110);\n    point(323, 210);\n    point(567, 110);\n    point(453, 160);\n    point(523, 110);\n    \n    //sorta big\n    strokeWeight(4);\n    point(144, 103);\n    point(337, 180);\n    point(43, 189);\n    point(180, 34);\n    point(260, 36);\n    point(243, 116);\n    point(349, 206);\n    \n    //Bigger\n    strokeWeight(5);\n    point(151, 49);\n    point(306, 70);\n    point(75, 162);\n    point(89, 229);\n    point(50, 219);\n    \n    //BIG\n    strokeWeight(6);\n    point(65, 249);\n    point(340, 239);\n    point(286,51);\n    point(230,30);\n    point(358,155);\n    point(249,147);\n    point(275,75);\n    \n    }\n    \n    \n    //Stars Change Color \n    {\n    \n    /** This one changes it from Red to Orange **/\n    if (clrs[1] < 255 && clrs[0] >= 255 && clrs[2] <= 0) {\n        clrs[1] += clrSpeed;\n    }\n    \n    /** This one changes it from Orange to Yellow **/\n    if (clrs[1] >= 255 && clrs[0] > 0) {\n        clrs[0] -= clrSpeed;\n    }\n    \n    /** This one changes it from Yellow to Green **/\n    if (clrs[0] <= 0) {\n        clrs[2] += clrSpeed;\n    }\n    \n    /** This one changes it from Green to Cyan to Blue **/\n    if (clrs[2] >= 255 && clrs[1] > 0) {\n        clrs[1] -= clrSpeed;\n    }\n    \n    /** This one changes it from Blue to Purple **/\n    if (clrs[1] <= 0 && clrs[0] < 255) {\n        clrs[0] += clrSpeed;\n    }\n    \n    /** This one changes it from Purple to Pink to Red **/\n    if (clrs[0] >= 255 && clrs[2] > 0) {\n        clrs[2] -= clrSpeed;\n    }\n    \n    }\n    Tail(200, 205, 0.8, 0.7, -5 + tailShake, 22, 0, 12);\n    Water(waterLevel, 196, 245, 0.76, 0.80, 0, 0xFF0000FF, 0xFF000000, 4);\n    Water(waterLevel, 201, 284, 0.61, 0.51, 0, 0xF999C9FF, 0xFF000000, 4);\n};\n\n\n",
+    "configVersion": 0,
+    "created": "2024-07-25T22:25:28.528787Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        20,
+        34
+      ],
+      [
+        37,
+        53
+      ],
+      [
+        72,
+        80
+      ],
+      [
+        81,
+        87
+      ],
+      [
+        88,
+        105
+      ],
+      [
+        106,
+        108
+      ]
+    ],
+    "id": "5490973964943360"
+  },
+  "slug": "tailater-tmh",
+  "spinoffCount": 2,
+  "sumVotesIncremented": 6,
+  "title": "Tailater (TMH)",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Tailater (TMH)",
+  "upVoted": false,
+  "url": "/computer-programming/tailater-tmh/4786262207021056",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

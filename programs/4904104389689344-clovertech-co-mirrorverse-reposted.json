@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-24T23:00:02.184321Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_5666115664028704663767182",
+    "kaid": "kaid_5666115664028704663767182",
+    "nickname": "king_luke79 (kogi) #Clovertech Co.",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/kingluke79/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4904104389689344",
+  "imagePath": "/computer-programming/clovertech-co-mirrorverse-reposted/4904104389689344/5822568393981952.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNvAnIjbCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n/***************************\n * \n * \n * \n * \n * \n * \n * \n * \n * Also to Dipper98 for the Game Idea:\n * \n * Go Play Glitch!:\nhttps://www.khanacademy.org/computer-programming/glitch-game  /4773928902115328\n * \n * \n * \n * lukyluki presents to you...\n * \n * \n *                                            \n * █▀▄▀█ █ █▀█ █▀█ █▀█ █▀█ █░█ █▀▀ █▀█ █▀ █▀▀\n * █░▀░█ █ █▀▄ █▀▄ █▄█ █▀▄ ▀▄▀ ██▄ █▀▄ ▄█ ██▄\n * \n * \n * \n * */ \n\n\n\n\n\n{\nvar keys = [];\nvar multiplayer = false;\nvar xinaf = 0;\nvar yinaf = 0;\nvar xinaf2 = 0;\nvar yinaf2 = 0;\nvar xinaf3 = 0;\nvar yinaf3 = 0;\nvar px = 100;\nvar py = 345;\nvar pxs = 2;\nvar pys = 3;\nvar scene = 1;\nvar gravity = 1;\nvar mirror = false;\nvar r = 255;\nvar r2 = 0;\nvar r3 = 0;\nvar lv = 1;\nvar camerax =0; \nvar cameray =0;\n\nvar play = function(){\n    \n  draw = function() {\n      \n{\n      translate(camerax, cameray);\n\ncamerax = lerp(camerax, 300-px, 0.05);\ncameray = lerp(cameray, 300-py, 0.05);\n \n      \nkeyPressed = function () {\n    keys[keyCode] = true;\n    keys[key.code] = true;\n};\nkeyReleased = function () {\n    keys[keyCode] = false;\n    keys[key.code] = false;\n};  \n\nif (mirror === false){\nbackground(0, 0, 0);\n}\nif (mirror === true){\nbackground(255, 0, 0);\n}\nnoStroke();\n\nvar block = function(x, y){\n    \nxinaf = x;\nyinaf = y;\n    \nfill(255, 0, 0);\nrect(xinaf, yinaf, 25, 25, 10);\n\nif (py >= yinaf-26 && py <= yinaf+26 && px >= xinaf-24 && px <= xinaf+24) {\n        pys = 0;\n        py = yinaf-26;\n            if (keys[UP]||keys[32]){\n        \n     pys = -13;\n        \n\n}\n            \n            \n}  \n\nif (mirror === true){\n    \nfill(0, 0, 0);\nrect(xinaf, yinaf, 25, 25, 10);    \n    \n}\n    \n};\nvar portal = function(x, y){\n    \nxinaf2 = x;\nyinaf2 = y;    \n\nfill(0, 132, 255);\nrect(xinaf2, yinaf2, 30, 30, 200);\n\nif (py >= yinaf2-1 && py <= yinaf2+31 && px >= xinaf2-1 && px <= xinaf2+31) {\n            \nlv++;   \npx = 100;\npy = 345;  \nmirror = false;\n            \n} \n    \n};\nvar bounce = function(x, y){\n    \nxinaf3 = x;\nyinaf3 = y;\n    \nfill(255, 0, 255);\nrect(xinaf3, yinaf3, 25, 25, 10);\n\nif (py >= yinaf3-26 && py <= yinaf3+26 && px >= xinaf3-24 && px <= xinaf3+24) {\n        \n     pys = -20;\n    \n}\n\n\nvar player = function(){\n    \npys += gravity;\npy += pys;\n\nif (keys[LEFT]||keys[97]){\n    pxs = 3;\n    \n  px -= pxs;  \n\n}\n\n\nif (keys[RIGHT]||keys[100]){\n    pxs = 3;\n    \n  px += pxs; \n    \n}\n\nif (mirror === false){\n    \n r = 255;   \n    \n}\nif (mirror === true){\n    \n r = 0;   \n    \n}\n\n    \n fill(r, r2, r3);\nrect(px, py, 25, 25, 10);  \n    \n};\n\n};\n\nvar player = function(){\n    \nif (mirror === false){\nfill(255, 0, 0);\nrect(px, py, 25, 25, 40); \n}\nif (mirror === true){\nfill(0, 0, 0);\nrect(px, py, 25, 25, 40); \n}\n\npys += gravity;\npy += pys;\n\nif (keys[RIGHT]){\n    \n px += pxs;   \n    \n}\n\nif (keys[LEFT]){\n    \n px -= pxs;   \n    \n}\n    \n};\n\n}//Stuff That I Never Need To Touch Again\n\nvar level = function(){\n \nplayer(); \n\nif (py > 1000){\n    \npx = 100;\npy = 345;  \nmirror = false;\n    \n}\n\ntextAlign(CENTER);\ntextSize(25);\n\n{    \nif (lv === 1){\n    \nif (mirror === false){\n    \n    scene = 1;\nblock(100, 400);\nblock(125, 400);\nblock(150, 400);\nblock(175, 400);\nblock(200, 400);\nblock(225, 400);\nblock(250, 400);\nblock(275, 400);\nblock(300, 400);\nblock(325, 400);\nblock(350, 400);\nblock(375, 400);\nblock(400, 400);\nblock(425, 400);\nblock(450, 400);\nblock(475, 400);\nportal(470, 370);\n\nfill(r, r2, r3);\ntext(\"Welcome to the Mirrorverse\\nUse Arrow keys to move\", 300, 300);\n\n}\nif (mirror === true){\n    \n    scene = 2;\nportal(470, 370);\n\n}\n\n}\nif (lv === 2){\n    \nif (mirror === false){\n    \n    scene = 1;\n\nblock(100, 400);\nblock(125, 400);\nblock(150, 400);\nblock(175, 400);\nblock(200, 400);\nblock(225, 400);\nblock(250, 400);\nblock(275, 400);\nblock(300, 400);\nblock(325, 400);\nblock(350, 400);\nblock(375, 400);\nblock(400, 400);\nblock(425, 400);\nblock(450, 400);\nblock(475, 400);\nportal(470, 370);\n\nfill(r, r2, r3);\ntext(\"Here we have a platformer...\", 300, 300);\n\n}\n\nif (mirror === true){\n    \n    scene = 2;\n\nportal(470, 370);\n\n}\n\n}\nif (lv === 3){\n    \nif (mirror === false){\n    \n    scene = 1;\n\nblock(100, 400);\nblock(125, 400);\nblock(150, 400);\nblock(175, 400);\nblock(200, 400);\nblock(225, 400);\nblock(250, 400);\nblock(275, 400);\nblock(300, 400);\nblock(325, 400);\nblock(350, 400);\nblock(375, 400);\nblock(400, 400);\nblock(425, 400);\nblock(450, 400);\nblock(475, 400);\nportal(470, 370);\n\nfill(r, r2, r3);\ntext(\"But not any platformer\", 300, 300);\n\n}\n\nif (mirror === true){\n    \n    scene = 2;\n\nportal(470, 370);\n\n}\n\n}\nif (lv === 4){\n    \nif (mirror === false){\n    \n    scene = 1;\n\nblock(100, 400);\nblock(125, 400);\nblock(150, 400);\nblock(175, 400);\nblock(200, 400);\nblock(225, 400);\nblock(250, 400);\nportal(470, 370);\n\nfill(r, r2, r3);\ntext(\"Click!\", 300, 300);\n\n}\n\nif (mirror === true){\n    \n    scene = 2;\n\nblock(275, 400);\nblock(300, 400);\nblock(325, 400);\nblock(350, 400);\nblock(375, 400);\nblock(400, 400);\nblock(425, 400);\nblock(450, 400);\nblock(475, 400);\nportal(470, 370);\n\n}\n\n}\nif (lv === 5){\n    \nif (mirror === false){\n    \n    scene = 1;\n\nblock(100, 400);\nblock(125, 400);\nblock(150, 400);\nblock(175, 400);\nblock(200, 400);\nblock(225, 400);\nblock(250, 400);\nblock(275, 400);\nblock(300, 400);\nblock(325, 400);\nblock(350, 400);\nblock(375, 400);\nblock(400, 400);\nblock(425, 400);\nblock(450, 400);\nblock(475, 400);\nportal(470, 370);\n\nfill(r, r2, r3);\ntext(\"When you click it mirrors\\nHave Fun!\", 300, 300);\n\n}\n\nif (mirror === true){\n    \n    scene = 2;\n\nportal(470, 370);\n\n}\n\n}\nif (lv === 6){\n    \nif (mirror === false){\n    \n    scene = 1;\n\n\nblock(100, 400);\n\nbounce(150, 400);\n\n\nblock(250, 400);\nblock(275, 400);\nblock(300, 400);\n\n\n\n\n\n\n\n}\n\nif (mirror === true){\n    \n    scene = 2;\n    \n    \n\nblock(325, 400);\nblock(350, 425);\nblock(375, 450);\nblock(400, 450);\nblock(450, 450);\nblock(475, 450);\nblock(500, 450);\nblock(525, 450);\nblock(550, 450);\nblock(575, 450);\nblock(600, 450);\nportal(600, 420);\n\n\n}\n\n}\nif (lv === 7){\n    \nif (mirror === false){\n    \n    scene = 1;\n    \nblock(100, 400);\nblock(150, 450);  \nblock(200, 500);  \nblock(250, 550);  \nblock(300, 600);\n\n\nfill(r, r2, r3);\ntext(\"Made By John\", 300, 300);\n\n\n\n}\n\nif (mirror === true){\n    \n    scene = 2;\n\n\nblock(325, 575);  \nblock(375, 525);\nblock(425, 475);  \nblock(475, 425); \nportal(475, 395);\n\n\n}\n\n}\nif (lv === 8){\n    \nif (mirror === false){\n    \n    scene = 1;\n\nblock(100, 400);\nblock(75, 400);\nblock(50, 400);\n\n}\n\nif (mirror === true){\n    \n    scene = 2;\n\n\n\n}\n\n}\nif (lv > 8){\n    \nblock(100, 400);\nblock(125, 400);\nblock(150, 400);\nblock(175, 400);\nblock(200, 400);\nblock(225, 400);\nblock(250, 400);\nblock(275, 400);\nblock(300, 400);\nblock(325, 400);\nblock(350, 400);\nblock(375, 400);\nblock(400, 400);\nblock(425, 400);\nblock(450, 400);\nblock(475, 400);\nblock(500, 400);\n\nfill(r, r2, r3);\ntext(\"The End!\", 300, 300);    \n    \n}\n\n}//Levels\n\n\n};\n\n{\n\nmouseClicked = function(){\n    \n    if (mirror === false){\n      \n   mirror = true; \n      \n  }else if (mirror === true){\n      \n   mirror = false;   \n      \n  }\n      \n    \n};\n\n}//More Stuff That I Never Need To Touch Again\n\nlevel();\n      \n  };  \n  \n  \n    \n};\n\nvar home = function(){\n    \n  draw = function() {\n      \n     noStroke();\n   background(0, 0, 0);\n   fill(255, 0, 0);\n   rect(300, 0, width, height);\n   fill(255, 0, 0);\ntextAlign(CENTER, CENTER);\ntextSize(70);\ntext(\"ɱιɾɾσɾ\", 160, 160);\nfill(0);\ntext(\"ʋҽɾʂҽ\", 440, 160);\n\nfill(255);\ntextSize(40);\nrect(200, 350, 200, 70, 30);\nfill(255, 0, 0);\ntext(\"ʂƚ\", 273, 382);\nfill(0);\ntext(\"ɾƚ\", 322, 382);\nfill(123);\ntext(\"α\", 299, 382);\n\nmouseClicked = function(){\n    \nif (mouseX > 199 && mouseY > 349 && mouseX < 401 && mouseY < 421){\n     \n    play(); \n      \n  }\n    \n};\n\n\n\n\n      \n  };  \n    \n};\n\nhome();\n}//The Code",
+    "configVersion": 0,
+    "created": "2026-11-12T21:20:51.45104Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5822568393981952"
+  },
+  "slug": "clovertech-co-mirrorverse-reposted",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 13,
+  "title": "Clovertech Co. | Mirrorverse [REPOSTED]",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Clovertech Co. | Mirrorverse [REPOSTED]",
+  "upVoted": false,
+  "url": "/computer-programming/clovertech-co-mirrorverse-reposted/4904104389689344",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

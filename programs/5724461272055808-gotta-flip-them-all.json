@@ -1,0 +1,85 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-23T14:14:39.84539Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1123757839545756257758948",
+    "kaid": "kaid_1123757839545756257758948",
+    "nickname": "HSstudent16",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/HSstudent16/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5724461272055808",
+  "imagePath": "/computer-programming/gotta-flip-them-all/5724461272055808/6578623362809856.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJuF4MuVCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n * Greetings, KA!\n * \n * I once again present to you a trend joined too late :D\n *\n * Enjoy my take on the switch flipping game, made in 2.5 hours\n *\n * (Yes, it is beatable)\n * \n */\n\n\n\n\n// jshint esnext: true\n\nsmooth();\ntextFont(createFont(\"Monospace\"));\n\ntextAlign(CENTER, CENTER);\n\nlet level = {\n    data: [\n        \"##############################\",\n        \"#    #        #W#            #\",\n        \"#    # ###### # #    ##      #\",\n        \"#    #     -# # #    ##  -   #\",\n        \"#    ######## # #    ##      #\",\n        \"#             # #   #######  #\",\n        \"#             # #            #\",\n        \"#   ##     ####E###  #####   #\",\n        \"#  -##     #      #  # - #   #\",\n        \"#          #   @  #  # # #   #\",\n        \"#          #      #          #\",\n        \"#          # -    #  #  ###  #\",\n        \"#  #####   #### ###  #  ###  #\",\n        \"#                   -#   ##  #\",\n        \"#      ################      #\",\n        \"#                 ##         #\",\n        \"#    ###          ##  ########\",\n        \"# -  ###   ######       #   -#\",\n        \"#                     #   #  #\",\n        \"##############################\",\n    ],\n    width: 30,\n    height: 20\n\n};\n\nlet keys = [];\nlet releasedKeys = [];\nvar externals, ctx = externals.context;\n\nfunction aabb (obj, x, y, w, h) {\n    return (\n        obj.x + obj.w > x &&\n        obj.y + obj.h > y &&\n        x + w > obj.x &&\n        y + h > obj.y\n    );\n}\n\nfunction randomSort (a, b) {\n    return Math.random() - 0.5;\n}\n\nfunction capsule (x, y, w, h) {\n    let r = h / 2;\n    ctx.beginPath();\n    if (ctx.roundRect) {\n      ctx.roundRect(x, y, w, h, r);\n    } else {\n      ctx.moveTo(x+r, y);\n      ctx.lineTo(x+w-r, y);\n      ctx.arcTo(x+w, y, x+w, y+r, r);\n      ctx.arcTo(x+w, y+h, x+w-r, y+h, r);\n      ctx.lineTo(x+r, y+h);\n      ctx.arcTo(x, y+h, x, y+h-r, r);\n      ctx.arcTo(x, y, x+r, y, r);\n    }\n    ctx.stroke();\n}\n\nlet cam, door;\n\nlet intro = 0, introfade = -1;\n\nlet toggles = [];\n\nlet Toggle = (function () {\n    const TOGGLE_OFF_COLOR = color(145, 145, 145);\n    const TOGGLE_ON_COLOR  = color(45, 140, 80);\n    \n    function Toggle (x, y) {\n        this.x = x;\n        this.y = y;\n        this.off = true;\n        this.hovered = false;\n        this.ht = 0;\n        this.t = 0;\n        this.index = -1;\n    }\n    \n    function flip () {\n        this.off = !this.off;\n        if (!this.off) {\n            let annoying = true;\n            for (let i = toggles.length; i--;) {\n                if (toggles[i].off) {\n                    annoying = false;\n                    break;\n                }\n            }\n            \n            if (annoying && this.index > 0) {\n                toggles[this.index-1].off = true;\n            }\n        }\n    }\n    Toggle.prototype.flip = flip;\n    \n    function update () {\n        \n        this.t = lerp(this.t, 0+!this.off, 0.2);\n        \n        this.ht = lerp(this.ht, 0+this.hovered, 0.2);\n    }\n    Toggle.prototype.update = update;\n    \n    function display () {\n        ctx.save();\n        ctx.strokeStyle = color.toString(\n            lerpColor(TOGGLE_OFF_COLOR, TOGGLE_ON_COLOR, this.t)\n        );\n        ctx.lineWidth = 0.05 * cam.scale;\n        capsule(\n            (this.x - cam.tx + 0.1) * cam.scale,\n            (this.y - cam.ty + 0.3) * cam.scale,\n            cam.scale * 0.8,\n            cam.scale * 0.4,\n            cam.scale\n        );\n        ctx.restore();\n        noStroke();\n        fill(lerpColor(TOGGLE_OFF_COLOR, TOGGLE_ON_COLOR, this.t));\n        ellipse(\n            (this.x - cam.tx + 0.3 + this.t * 0.4) * cam.scale,\n            (this.y - cam.ty + 0.5) * cam.scale,\n            cam.scale * 0.4,\n            cam.scale * 0.4\n        );\n    }\n    Toggle.prototype.display = display;\n    \n    function textLayer () {\n        fill (0, this.ht * 255);\n        textSize(16);\n        text (\n            \"Press Space to turn \" + (this.off ? \" on\" : \"off\"), \n            (this.x - cam.tx + 0.5) * cam.scale,\n            (this.y - cam.ty - 0.5) * cam.scale\n        );\n    }\n    Toggle.prototype.textLayer = textLayer;\n    \n    return Toggle;\n\n}) ();\n\nlet player = {\n     x: 0,  y: 0,\n    vx: 0, vy: 0,\n    ax: 0, ay: 0,\n    \n    w: 0.8, h: 0.8,\n    \n    r: 0, tr: 0, t: 0, tt: 0,\n    \n    checkCollision: function (onhit) {\n        let ax = Math.floor(this.x),\n            ay = Math.floor(this.y),\n            bx = Math.ceil(this.x + this.w),\n            by = Math.ceil(this.y + this.h);\n        this.t = 0;\n        for (let ddy = ay; ddy < by; ddy ++) {\n            for (let ddx = ax; ddx < bx; ddx ++) {\n                let char = level.data[ddy][ddx];\n                \n                if (char === \"W\") {\n                    this.t = 1;\n                }\n                \n                if (char !== \"#\") {\n                    continue;\n                }\n                \n                if (aabb(this, ddx, ddy, 1, 1)) {\n                    onhit(this, ddx, ddy);\n                }\n            }\n        }\n    },\n    collideX: function (that, x, y) {\n        if (x > that.x) {\n            that.x = x - that.w;\n        } else {\n            that.x = x + 1;\n        }\n        that.vx = 0;\n    },\n    collideY: function (that, x, y) {\n        if (y > that.y) {\n            that.y = y - that.h;\n        } else {\n            that.y = y + 1;\n        }\n        that.vy = 0;\n    },\n    update: function () {\n        this.ay = 0;\n        \n        if (keys[UP] || keys.w) {\n            this.ay -= 0.015;\n        }\n        if (keys[DOWN] || keys.s) {\n            this.ay += 0.015;\n        }\n        \n        this.ay -= this.vy * 0.1;\n        this.ay *= 0.9;\n        \n        this.vy += this.ay;\n        this.y += this.vy;\n        \n        this.checkCollision(this.collideY);\n        \n        if (door.locked && aabb(this, door.x, door.y, 1, 1)) {\n            this.collideY(this, door.x, door.y);\n        }\n        \n        this.ax = 0;\n        \n        if (keys[LEFT] || keys.a) {\n            this.ax -= 0.015;\n        }\n        if (keys[RIGHT] || keys.d) {\n            this.ax += 0.015;\n        }\n        \n        this.ax -= this.vx * 0.1;\n        this.ax *= 0.9;\n        \n        this.vx += this.ax;\n        this.x += this.vx;\n        \n        this.checkCollision(this.collideX);\n        \n        if (door.locked && aabb(this, door.x, door.y, 1, 1)) {\n            this.collideX(this, door.x, door.y);\n        }\n        \n        if (this.vy || this.vx) {\n            this.tr = atan2(this.vy, this.vx);\n        }\n        this.r = lerp(this.r, this.tr, 0.2);\n        \n        this.tt = lerp(this.tt, this.t, 0.1);\n        \n        for (let i = toggles.length; i--;) {\n            let tog = toggles[i];\n            tog.hovered = false;\n            if (aabb(this, tog.x, tog.y, 1, 1)) {\n                tog.hovered = true;\n                \n                if (releasedKeys[\" \"]){\n                    tog.flip();\n                }\n            }\n        }\n    },\n    display: function () {\n        noStroke();\n        fill (191, 53, 53);\n        ellipse(\n            (this.x - cam.tx + this.w * 0.5) * cam.scale,\n            (this.y - cam.ty + this.h * 0.5) * cam.scale,\n            this.w * cam.scale,\n            this.h * cam.scale\n        );\n        fill(179, 224, 222);\n        pushMatrix();\n        translate(\n            (this.x - cam.tx + this.w * 0.5) * cam.scale,\n            (this.y - cam.ty + this.h * 0.5) * cam.scale\n        );\n        scale(this.w * cam.scale, this.h * cam.scale);\n        rotate(this.r);\n            ellipse(0.15, -0.2, 0.3, 0.15);\n            ellipse(0.15, 0.2, 0.3, 0.15);\n        popMatrix();\n    }\n};\n\ndoor = {\n    x: 0, y: 0,\n    \n    locked: true,\n    \n    t: 1,\n    \n    update: function () {\n        this.locked = false;\n        for (let i = toggles.length; i--;) {\n            if (toggles[i].off) {\n                this.locked = true;\n                break;\n            }\n        }\n        this.t = lerp(this.t, 0+!this.locked, 0.2);\n    },\n    display: function () {\n        fill (35, 56, 33);\n        rect (\n            (this.x - cam.tx - this.t * 0.5) * cam.scale + 1,\n            (this.y - cam.ty) * cam.scale,\n            0.5 * cam.scale,\n            cam.scale\n        );\n        rect (\n            (this.x - cam.tx + 0.5 + this.t * 0.5) * cam.scale,\n            (this.y - cam.ty) * cam.scale,\n            0.5 * cam.scale,\n            cam.scale\n        );\n    }\n};\n\ncam = {\n     x: 0,  y: 0,\n    tx: 0, ty: 0,\n    scale: 50,\n    \n    update: function () {\n        this.x = lerp(this.x, player.x, 0.2);\n        this.y = lerp(this.y, player.y, 0.2);\n        this.tx = this.x + player.w * 0.5 - width / (2 * this.scale);\n        this.ty = this.y + player.h * 0.5 - height / (2 * this.scale);\n    }\n};\n\nfunction populate () {\n    toggles.length = 0;\n    \n    player.vx = player.vy = 0;\n    \n    player.r = player.tr = 90;\n    \n    for (let ddy = 0; ddy < level.height; ddy ++) {\n        for (let ddx = 0; ddx < level.width; ddx ++) {\n            let char = level.data[ddy][ddx];\n            let tmp;\n            switch (char) {\n                case \"-\":\n                    tmp = new Toggle(ddx, ddy);\n                    toggles.push(tmp);\n                break;\n                case \"E\":\n                    door.x = ddx;\n                    door.y = ddy;\n                break;\n                case \"@\":\n                    player.x = cam.x = ddx + 0.1;\n                    player.y = cam.y = ddy + 0.1;\n                break;\n            }\n        }\n    }\n    \n    toggles.sort(randomSort);\n    \n    for (let i = toggles.length; i--;) {\n        toggles[i].index = i;\n    }\n}\n\npopulate();\n\n\nfunction draw () {\n    background(240, 240, 255);\n\n    cam.update();\n    \n    for (let i = toggles.length; i--;) {\n        toggles[i].update();\n        toggles[i].display();\n    }\n    \n    if (intro >= 3) {\n        player.update();\n        door.update();\n    }\n    player.display();\n    \n    \n    door.display();\n    \n    let ax = Math.max(Math.floor(cam.tx), 0);\n    let ay = Math.max(Math.floor(cam.ty), 0);\n    let bx = Math.min(Math.ceil(cam.tx + 400 / cam.scale), level.width);\n    let by = Math.min(Math.ceil(cam.ty + 400 / cam.scale), level.height);\n    \n    noStroke();\n    fill (181, 183, 199);\n    for (let ddy = ay; ddy < by; ddy ++) {\n        for (let ddx = ax; ddx < bx; ddx ++) {\n            let char = level.data[ddy][ddx];\n            \n            if (char === \"#\") {\n                rect(\n                    (ddx - cam.tx) * cam.scale,\n                    (ddy - cam.ty) * cam.scale,\n                    cam.scale + 1,\n                    cam.scale + 1\n                );\n            }\n        }\n    }\n    \n    for (let i = toggles.length; i--;) {\n        toggles[i].textLayer();\n    }\n    \n    if (intro < 3) {\n        noStroke();\n        fill(240, 196);\n        rect(0, 0, 400, 400);\n        \n        if (releasedKeys[\" \"]) {\n            intro ++;\n        }\n    \n        fill (0, Math.abs(Math.cos((introfade % 1) * PI)) * 255);\n        \n        switch (round(introfade)) {\n            case 0:\n                textSize(28);\n                text(\"Welcome!\\nUse WASD or Arrow keys\\nto move\", 200, 200);\n                textSize(14);\n                text(\"(Press Space to continue)\", 200, 350);\n                break;\n            case 1:\n                textSize(28);\n                text(\"Flip all the switches\\nto open the door!\", 200, 200);\n                textSize(14);\n                text(\"(Press Space to continue)\", 200, 350);\n                break;\n            case 2:\n                textSize(28);\n                text(\"Good luck! ;)\", 200, 200);\n                textSize(14);\n                text(\"(Press Space to begin)\", 200, 350);\n        }\n        \n        introfade = lerp(introfade, intro, 0.05);\n    }\n    \n\n    textSize(28);\n    fill (0, player.tt * 255);\n    text (\"Congratulations!\\nYou flipped all the\\nswitches!\\nNow go do something\\nproductive :)\", 200, 200);\n    \n    \n    releasedKeys = [];\n   \n}\n\nfunction keyPressed () {\n    keys[keyCode] = keys[key.toString().toLowerCase()] = true;\n}\nfunction keyReleased () {\n    keys[keyCode] = keys[key.toString().toLowerCase()] = false;\n    releasedKeys[keyCode] = releasedKeys[key.toString().toLowerCase()] = true;\n}\n\nrandom ();",
+    "configVersion": 0,
+    "created": "2024-07-24T18:17:04.867757Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        21,
+        47
+      ],
+      [
+        53,
+        60
+      ],
+      [
+        89,
+        167
+      ],
+      [
+        303,
+        335
+      ],
+      [
+        337,
+        348
+      ],
+      [
+        433,
+        465
+      ]
+    ],
+    "id": "6578623362809856"
+  },
+  "slug": "gotta-flip-them-all",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 23,
+  "title": "Gotta flip them all",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Gotta flip them all",
+  "upVoted": false,
+  "url": "/computer-programming/gotta-flip-them-all/5724461272055808",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

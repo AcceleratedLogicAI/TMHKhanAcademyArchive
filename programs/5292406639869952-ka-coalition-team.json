@@ -1,0 +1,105 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-11T14:40:59.349015Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_3409445036296964226947053",
+    "kaid": "kaid_3409445036296964226947053",
+    "nickname": "Nightwaves [INACTIVE]",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/NightwaveStudios/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5292406639869952",
+  "imagePath": "/computer-programming/ka-coalition-team/5292406639869952/5078229723824128.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJuOp62zCQw",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n<!--\n\nPage Created By NightwavesStudios (Sub: https://www.khanacademy.org/cs/-/4706293902163968)\n\n-->\n<html>\n    <head>\n        <meta charset=\"utf-8\">\n        <meta description=\"\">\n        <title>KA Coalition (Team)</title>\n        \n        <!-- Main Stylesheet -->\n        <style>\n            /* Basic Styling */\n            * {\n                box-sizing: border-box;\n            }\n            body {\n                margin: 0px;\n                overflow-x: hidden;\n                font-family: monospace;\n            }\n            \n            /* Parallax Styling */\n            .parallax {\n            background-attachment: fixed;\n            background-position: center;\n            background-repeat: no-repeat;\n            background-size: cover;\n        }\n            \n            /* Navbar Styling */\n            #navbar ul {\n            position: fixed;\n            z-index: 100;\n            list-style-type: none;\n            width: 100vw;\n            height: 45px;\n            top: 0px;\n            margin: 0;\n            padding: 0;\n            background-color: #167;\n        }\n        #navbar li {\n            cursor: pointer;\n            float: left;\n        }\n        #navbar li a {\n  display: block;\n  color: white;\n  text-align: center;\n  padding: 14px 16px;\n  text-decoration: none;\n  transition: 0.33s;\n}\n#navbar li a:hover {\n  background-color: #155;\n}\n\n/* Header Styling */\nheader {\n    position: relative;\n    width: 100vw;\n    height: 50vh;\n    background-image: linear-gradient(43deg,\n                    rgba(255, 255, 255, 0.5),\n                    rgba(255, 255, 255, 0.75)),\n                    url(\"https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Programming_code.jpg/640px-Programming_code.jpg\");\n    top: 25px;\n}\nheader h1 {\n    position: relative;\n    text-align: center;\n    top: 17.5vh;\n}\n\n/* Card Styling */\n.card {\n    position: relative;\n    width: 90vw;\n    left: 5vw;\n}\n.alignRight {\n    text-align: right;\n}\n.alignCenter {\n    text-align: center;\n}\n\n/* Member Card Styling */\n.memberCard {\n    text-align: center;\n    width: 49%;\n  margin: 0.5%;\n  float: left;\n}\n\n/* Button Styling */\n        button {\n            position: relative;\n            border: none; \n            border-radius: 5px;\n            background: #167;\n            padding: 5px 25px;\n            color: white;\n            transition: 0.33s;\n        }\n        button:hover {\n            background-color: #155;\n            cursor: pointer;\n        }\n\n#popup {\n    position: fixed;\n    background: #DDD;\n    text-align: center;\n    width: 75%;\n    height: 75%;\n    top: 12.5%;\n    left: 12.5%;\n}\n        </style>\n        \n    </head>\n    <body>\n    \n    <!-- Popup \n    <div id=\"popup\">\n        <h1>Welcome To Team KA Coalition!</h1>\n        <p>Please don't mind our messy webpage it is currently under development. If you would like to join team KA Coalation please scroll down, go to the Tips & Thanks section, and submit an application!</p>\n    </div>-->\n    \n    <!-- Navbar -->\n    <nav id=\"navbar\">\n        <ul>\n  <li><a onclick=\"changePage(1);\">Home</a></li>\n  <li><a onclick=\"changePage(2);\">About</a></li>\n  <li><a onclick=\"changePage(3);\">Members</a></li>\n  <li><a onclick=\"changePage(4);\">Projects</a></li>\n  <li><a onclick=\"changePage(5);\">Join</a></li>\n</ul>\n    </nav>\n    \n    <!-- Header -->\n    <header class=\"parallax\">\n        <h1>Welcome To The KA Coalition!</h1>\n    </header><br><br>\n    \n    <!-- Home Page (1) -->\n    <div class=\"page\">\n    \n    <!-- About Teaser Card -->\n    <div class=\"card\">\n        <h2>About Our Team</h2>\n        <p>Brief overview of our team.</p>\n        <button onclick=\"changePage(2);\">Learn More</button>\n    </div>\n    \n    <!-- Members Teaser Card -->\n    <div class=\"card alignRight\">\n        <h2>Our Members</h2>\n        <p>Brief overview of our members.</p>\n        <button onclick=\"changePage(3);\">View Members</button>\n    </div>\n    \n    <!-- Projects Teaser Card -->\n    <div class=\"card\">\n        <h2>Our Projects</h2>\n        <p>Brief overview of our projects.</p>\n        <button onclick=\"changePage(4);\">Explore Projects</button>\n    </div>\n    \n    <!-- Join Teaser Card -->\n    <div class=\"card alignRight\">\n        <h2>Want to Join?</h2>\n        <p>Brief overview joining the team.</p>\n        <button onclick=\"changePage(5);\">Join The Team!</button>\n    </div>\n    \n    </div>\n    \n    <!-- About Page (2) -->\n    <div class=\"page alignCenter\">\n        <h2>About Us</h2>\n        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>\n        \n    </div>\n    \n    <!-- Members Page (3) -->\n    <div class=\"page\">\n        <div class=\"memberCard\">\n        <h3>TheMultivereHero</h3>\n        <p>Role: Leader<br>Skills: Movie Making</p>\n        <button onclick=\"alert('There is Currently No Link for This Member!');\">Profile</button>\n        </div>\n        <div class=\"memberCard\">\n        <h3>NightwavesStudios</h3>\n        <p>Role: Leader<br>Skills: Web Dev & Graphic Design</p>\n        <button onclick=\"alert('There is Currently No Link for This Member!');\">Subpage</button>\n        </div>\n        <div class=\"memberCard\">\n        <h3>Fer Fer</h3>\n        <p>Role: Member<br>Skills: Game Design</p>\n        <button onclick=\"alert('There is Currently No Link for This Member!');\">Profile</button>\n        </div>\n        <div class=\"memberCard\">\n        <h3>Obsta07</h3>\n        <p>Role: Member<br>Skills: Story Design, Movie Making</p>\n        <button onclick=\"alert('There is Currently No Link for This Member!');\">Profile</button>\n        </div>\n        <div class=\"memberCard\">\n        <h3>The Reviewer</h3>\n        <p>Role: Member<br>Skills: Web Dev & Writing</p>\n        <button onclick=\"alert('There is Currently No Link for This Member!');\">Profile</button>\n        </div>\n    </div>\n    \n    <!-- Projects Page (4) -->\n    <div class=\"page\">\n        <div class=\"card\">\n        <h2>Uh-Oh!</h2>\n        <p>Looks Like This Page Is Under Construction. Come Back When It's Done!</p>\n        <button onclick=\"changePage(1);\">Back To Home</button>\n        </div>\n    </div>\n    \n    <!-- Join Page (5) -->\n    <div class=\"page\">\n    <div class=\"card alignCenter\">\n        <h2>Join In 3 Steps!</h2>\n        <p>Step 1: Scroll Down To The Tips & Thanks.<br><br>Step 2: Find The Join Thread in The T&T.<br><br>Step 3: Answer The Questions Asked: Username, Skill Level & What You Know (Ex: HTML, ProcessingJS Graphics, etc.), Then Hit The \"Comment\" Button.</p>\n        <b>Thanks For Joining The KA Coalitions!</b>\n        </div>\n    </div>\n    \n    <!-- Page Switching Script -->\n    <script>\n var page = document.getElementsByClassName('page');\n\nfunction changePage(index) {\n                for ( var i = 0; i < page.length; i++ ) {\n                    page[i].style.display = 'none';\n                }\n                page[index-1].style.display = 'block';\n                window.scroll(0, 0);\n            }\n            \nchangePage(1);\n</script>\n    \n    <!-- The Thumbnail Script 2.1.0 12/18/2023 by Bluebird@kaid_157624541333313939750668 -->\n    <script src=\"https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js\">\n\n    </script>\n    <script type>\n        var r = 600;\n        var s = document.documentElement.clientWidth;\n        window.parent.html2canvas = e => {\n            try {\n                html2canvas(document.body, {\n                    width: s,\n                    height: s,\n                    useCORS: true,\n                    onclone: e => e.getAnimations().forEach(a => {\n                        try {\n                            a.finish()\n                        } catch {}\n                    })\n                }).then(e => {\n                    var c = document.createElement(\"canvas\");\n                    c.width = r;\n                    c.height = r;\n                    c.getContext('2d').drawImage(e, 0, 0, e.width, e.height, 0, 0, r, r);\n                    window.top.postMessage(c.toDataURL(), \"*\");\n                }).catch(e => {\n                    alert(\"Thumbnail Script Error: \" + e);\n                });\n            } catch {\n                window.top.postMessage(document.createElement(\"canvas\").toDataURL(), \"*\");\n            }\n        };\n    </script>\n\n    </body>\n</html>",
+    "configVersion": 0,
+    "created": "2024-07-12T16:18:30.102387Z",
+    "editorType": "webpage",
+    "folds": [
+      [
+        13,
+        122
+      ],
+      [
+        128,
+        131
+      ],
+      [
+        134,
+        142
+      ],
+      [
+        145,
+        147
+      ],
+      [
+        150,
+        180
+      ],
+      [
+        183,
+        187
+      ],
+      [
+        190,
+        216
+      ],
+      [
+        219,
+        225
+      ],
+      [
+        237,
+        249
+      ],
+      [
+        252,
+        254
+      ],
+      [
+        255,
+        282
+      ]
+    ],
+    "id": "5078229723824128"
+  },
+  "slug": "ka-coalition-team",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 10,
+  "title": "KA Coalition (Team)",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "KA Coalition (Team)",
+  "upVoted": false,
+  "url": "/computer-programming/ka-coalition-team/5292406639869952",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

@@ -1,0 +1,121 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-08-10T02:14:13.55005Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1078378520650574901650073",
+    "kaid": "kaid_1078378520650574901650073",
+    "nickname": "1001programmer1001",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/programmer1001/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4704651967840256",
+  "imagePath": "/computer-programming/a-coding-quilt-20/4704651967840256/4990626157674496.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNeqstutCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\nrectMode(CENTER);\ntextAlign(CENTER, CENTER);\nnoStroke();\n\nvar scene = 0;\n\nvar rCS = [8, 8, 40, 20];\nrCS[3] = rCS[2] / 2;\n\nvar winArr = [false, false];\n\nvar spaces0 = [];\nvar spaces1 = [];\n\nvar alphabet = \"abcdefghijklmnopqrstuvwxyz\";\n\nvar message0 = [];\nvar message1 = [];\n\nvar nextButton = [400, 350, 120, 40, \"Next\"];\n\nvar fr = function(v0, v1) {\n    if (!v1) {\n        v1 = v0;\n        v0 = 0;\n    }\n    return floor(random(v0, v1));\n};\n\nvar mouseWithin = function(v0, v1, v2, v3) {\n    if (mouseX < v0 || mouseY < v1 ||\n        mouseX > v2 || mouseY > v3) {\n        return false;\n    }\n    return true;\n};\n\nvar autoInput = function(arr, arrName) {\n    var word = \"\";\n\n    for (var i = 0; i < arr.length; i++) {\n        word += alphabet[arr[i]];\n    }\n\n    if (arrName === 1) {\n        message1.push(word);\n    } else {\n        message0.push(word);\n    }\n};\n\nvar addMessages = function() {\n\n    // Scene 0\n    autoInput([22, 7, 24]);\n    autoInput([3, 14]);\n    autoInput([2, 14, 3, 4, 17, 18]);\n    autoInput([15, 17, 4, 5, 4, 17]);\n    autoInput([3, 0, 17, 10]);\n    autoInput([12, 14, 3, 4]);\n\n    // Scene 1\n    autoInput([1, 4, 2, 0, 20, 18, 4], 1);\n    autoInput([19, 7, 4], 1);\n    autoInput([11, 8, 6, 7, 19], 1);\n    autoInput([11, 20, 17, 4, 18], 1);\n    autoInput([19, 14, 14], 1);\n    autoInput([12, 0, 13, 24], 1);\n    autoInput([1, 20, 6, 18], 1);\n};\n\nvar Space = function(i, j, message) {\n\n    this.i = i;\n    this.j = j;\n\n    this.ij = this.i * rCS[0] + this.j;\n\n    this.x = 30 + rCS[3] + i * rCS[2];\n    this.y = 30 + rCS[3] + j * rCS[2];\n\n    this.colors = [\n        color(0),\n        color(255, 0, 0),\n        color(250, 163, 0),\n        color(36, 222, 57),\n        color(243, 255, 23)\n    ];\n\n    this.colors2 = [\n        color(252, 70, 70),\n        color(255, 175, 46),\n        color(90, 245, 111),\n        color(242, 238, 5)\n    ];\n\n    this.connects = [\n        fr(1, 5),\n        fr(1, 5),\n        fr(1, 5),\n        fr(1, 5)\n    ];\n\n    this.sets = [false, false, false, false];\n\n    this.rot = fr(0, 4);\n\n    this.letter = \"\";\n\n    // Get this space's letter from the message\n    if (message.length > this.j) {\n        if (message[this.j].length > this.i) {\n            this.letter = message[this.j][this.i];\n        }\n    }\n\n\n    //==============================================\n    // Edge Functions\n    //==============================================\n\n    this.setLeft = function() {\n        if (this.i === 0) {\n            this.sets[0] = true;\n            this.connects[0] = 0;\n        }\n    };\n\n    this.setTop = function() {\n        if (this.j === 0) {\n            this.sets[1] = true;\n            this.connects[1] = 0;\n        }\n    };\n\n    this.setRight = function() {\n        if (this.i === rCS[0] - 1) {\n            this.sets[2] = true;\n            this.connects[2] = 0;\n        }\n    };\n\n    this.setBottom = function() {\n        if (this.j === rCS[1] - 1) {\n            this.sets[3] = true;\n            this.connects[3] = 0;\n        }\n    };\n\n    this.setEdges = function() {\n        this.setLeft();\n        this.setTop();\n        this.setRight();\n        this.setBottom();\n    };\n\n\n    //==============================================\n    // Neighbor Functions\n    //==============================================\n\n    this.getAndSetLeft = function() {\n        if (this.i > 0) {\n            var neighbor = this.grid[this.i - 1][this.j];\n            this.connects[0] = neighbor.connects[2];\n        }\n    };\n\n    this.getAndSetUp = function() {\n        if (this.j > 0) {\n            var neighbor = this.grid[this.i][this.j - 1];\n            this.connects[1] = neighbor.connects[3];\n        }\n    };\n\n    this.getAndSetRight = function() {\n        if (this.i < rCS[0] - 1) {\n            var neighbor = this.grid[this.i + 1][this.j];\n            this.connects[2] = neighbor.connects[0];\n        }\n    };\n\n    this.getAndSetDown = function() {\n        if (this.j < rCS[1] - 1) {\n            var neighbor = this.grid[this.i][this.j + 1];\n            this.connects[3] = neighbor.connects[1];\n        }\n    };\n\n    this.getAndSetAll = function() {\n        this.getAndSetLeft();\n        this.getAndSetUp();\n        this.getAndSetRight();\n        this.getAndSetDown();\n    };\n\n    this.getPossibles = function() {\n        this.setEdges();\n        this.getAndSetAll();\n    };\n\n\n    //==============================================\n    // Interaction\n    //==============================================\n\n    this.mouseIn = function() {\n        return mouseWithin(\n            this.x - rCS[3],\n            this.y - rCS[3],\n            this.x + rCS[3],\n            this.y + rCS[3]\n        );\n    };\n\n    this.rotateLeft = function() {\n        this.rot++;\n\n        if (this.rot > 3) {\n            this.rot = 0;\n        }\n    };\n\n\n    //==============================================\n    // Drawing\n    //==============================================\n\n    this.draw = function() {\n\n        pushMatrix();\n\n        translate(this.x, this.y);\n        rotate(this.rot * 90);\n\n        noStroke();\n\n        fill(0);\n\n        if (this.mouseIn()) {\n            fill(69, 69, 69);\n        }\n\n        rect(0, 0, 40, 40);\n\n        fill(this.colors[this.connects[0]]);\n        rect(-10, 0, 20, 4);\n\n        fill(this.colors[this.connects[1]]);\n        rect(0, -10, 4, 20);\n\n        fill(this.colors[this.connects[2]]);\n        rect(10, 0, 20, 4);\n\n        fill(this.colors[this.connects[3]]);\n        rect(0, 10, 4, 20);\n\n        popMatrix();\n    };\n\n    this.drawLetter = function() {\n\n        pushMatrix();\n\n        translate(this.x, this.y);\n\n        fill(255);\n\n        if (winArr[scene]) {\n            fill(this.colors2[this.j % this.colors2.length]);\n        }\n\n        textSize(20);\n\n        var letterValue = null;\n\n        for (var i = 0; i < alphabet.length; i++) {\n            if (alphabet[i] === this.letter) {\n                letterValue = i;\n            }\n        }\n\n        if (letterValue !== null) {\n\n            var shift = this.rot;\n\n            letterValue = (letterValue + alphabet.length + shift) %\n                alphabet.length;\n\n            text(alphabet[letterValue], 20, 20);\n        }\n\n        popMatrix();\n    };\n};\n\nvar createSpaces = function(message) {\n\n    var newSpaces = [];\n\n    for (var i = 0; i < rCS[0]; i++) {\n\n        var temp = [];\n\n        for (var j = 0; j < rCS[1]; j++) {\n\n            temp.push(new Space(i, j, message));\n        }\n\n        newSpaces.push(temp);\n    }\n\n    // Give each space access to its own grid\n    for (var i = 0; i < newSpaces.length; i++) {\n        for (var j = 0; j < newSpaces[i].length; j++) {\n            newSpaces[i][j].grid = newSpaces;\n        }\n    }\n\n    // Determine possible connections\n    for (var i = 0; i < newSpaces.length; i++) {\n        for (var j = 0; j < newSpaces[i].length; j++) {\n            newSpaces[i][j].getPossibles();\n        }\n    }\n\n    return newSpaces;\n};\n\nvar allZeroCheck = function(grid) {\n\n    for (var i = 0; i < grid.length; i++) {\n        for (var j = 0; j < grid[i].length; j++) {\n\n            if (grid[i][j].rot !== 0) {\n                return false;\n            }\n        }\n    }\n\n    return true;\n};\n\nvar checkWin = function(grid, winIndex) {\n\n    if (!winArr[winIndex]) {\n\n        if (allZeroCheck(grid)) {\n            winArr[winIndex] = true;\n        }\n    }\n};\n\nvar drawSpaces = function(grid) {\n\n    for (var i = 0; i < grid.length; i++) {\n        for (var j = 0; j < grid[i].length; j++) {\n            grid[i][j].draw();\n        }\n    }\n\n    for (var i = 0; i < grid.length; i++) {\n        for (var j = 0; j < grid[i].length; j++) {\n            grid[i][j].drawLetter();\n        }\n    }\n};\n\nvar drawNextButton = function() {\n\n    if (winArr[0]) {\n\n        fill(255);\n        rect(\n            nextButton[0],\n            nextButton[1],\n            nextButton[2],\n            nextButton[3]\n        );\n\n        fill(0);\n        textSize(18);\n        text(\n            nextButton[4],\n            nextButton[0],\n            nextButton[1]\n        );\n    }\n};\n\nvar nextButtonClicked = function() {\n\n    return mouseWithin(\n        nextButton[0] - nextButton[2] / 2,\n        nextButton[1] - nextButton[3] / 2,\n        nextButton[0] + nextButton[2] / 2,\n        nextButton[1] + nextButton[3] / 2\n    );\n};\n\nvar drawScene0 = function() {\n\n    background(18, 18, 18);\n\n    drawSpaces(spaces0);\n\n    checkWin(spaces0, 0);\n\n    drawNextButton();\n};\n\nvar drawScene1 = function() {\n\n    background(18, 18, 18);\n\n    drawSpaces(spaces1);\n\n    checkWin(spaces1, 1);\n};\n\naddMessages();\n\nspaces0 = createSpaces(message0);\nspaces1 = createSpaces(message1);\n\ndraw = function() {\n\n    if (scene === 0) {\n        drawScene0();\n\n    } else if (scene === 1) {\n        drawScene1();\n    }\n};\n\nmouseClicked = function() {\n\n    // Scene 0\n    if (scene === 0) {\n\n        if (!winArr[0]) {\n\n            for (var i = 0; i < spaces0.length; i++) {\n                for (var j = 0; j < spaces0[i].length; j++) {\n\n                    if (spaces0[i][j].mouseIn()) {\n                        spaces0[i][j].rotateLeft();\n                    }\n                }\n            }\n\n        } else if (nextButtonClicked()) {\n\n            scene = 1;\n        }\n    }\n\n\n    // Scene 1\n    else if (scene === 1) {\n\n        if (!winArr[1]) {\n\n            for (var i = 0; i < spaces1.length; i++) {\n                for (var j = 0; j < spaces1[i].length; j++) {\n\n                    if (spaces1[i][j].mouseIn()) {\n                        spaces1[i][j].rotateLeft();\n                    }\n                }\n            }\n        }\n    }\n};\n\n",
+    "configVersion": 0,
+    "created": "2026-08-10T02:23:07.658301Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        22,
+        28
+      ],
+      [
+        30,
+        36
+      ],
+      [
+        38,
+        50
+      ],
+      [
+        52,
+        70
+      ],
+      [
+        72,
+        295
+      ],
+      [
+        297,
+        328
+      ],
+      [
+        330,
+        342
+      ],
+      [
+        344,
+        352
+      ],
+      [
+        354,
+        367
+      ],
+      [
+        369,
+        389
+      ],
+      [
+        391,
+        399
+      ],
+      [
+        401,
+        410
+      ],
+      [
+        412,
+        419
+      ],
+      [
+        426,
+        434
+      ],
+      [
+        436,
+        474
+      ]
+    ],
+    "id": "4990626157674496"
+  },
+  "slug": "a-coding-quilt-20",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 3,
+  "title": "A Coding Quilt 2.0",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "A Coding Quilt 2.0",
+  "upVoted": false,
+  "url": "/computer-programming/a-coding-quilt-20/4704651967840256",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

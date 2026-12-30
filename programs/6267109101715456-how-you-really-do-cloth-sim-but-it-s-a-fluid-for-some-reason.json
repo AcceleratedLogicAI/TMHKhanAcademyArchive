@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-14T03:10:07.278126Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_375460112550893828689953",
+    "kaid": "kaid_375460112550893828689953",
+    "nickname": "Bearkirb314🐻‍❄️",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/BearKirb314/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6267109101715456",
+  "imagePath": "/computer-programming/how-you-really-do-cloth-sim-but-its-a-fluid-for-some-reason-starring-bob-lyon/6267109101715456/6676228761632768.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJve8PyQCww",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n<html>\n\n<title>How you really do cloth sim but it's a fluid for some reason.  STARRING: Bob Lyon</title>\n\n<style>\n*{\nmargin:0px;  \noverflow:hidden;\n}\n</style>\n<canvas id = \"m\" width = '600' height = '600'></canvas>\n<script src = \"https://cdn.jsdelivr.net/npm/gpu.js@latest/dist/gpu-browser.min.js\"></script>\n <script src=\"https://cdn.jsdelivr.net/gh/josephg/noisejs/perlin.js\"></script>\n <img id=\"wonstin\" src=\"https://cdn.kastatic.org/third_party/javascript-khansrc/live-editor/build/images/avatars/old-spice-man.png\">\n        <script type=\"module\">\n           var mouseX=0,pmouseX=0,mouseY=0,pmouseY=0,clicked=false,key={};\n           \n               window.addEventListener(\"mouseover\", event => {\n                pmouseX = mouseX;\n    pmouseY= mouseY\n    mouseX = event.pageX;\n    mouseY = event.pageY;\n});\nwindow.addEventListener(\"mousemove\", event => {\n    pmouseX = mouseX;\n    pmouseY= mouseY\n    mouseX = event.pageX;\n    mouseY = event.pageY;\n \n});\n window.addEventListener('mousedown', event => {\n            clicked = true;\n         \n            //clicking?\n        });\n        window.addEventListener('mouseup', event => {\n            clicked = false;\n//not clicking so set clicked to false\n        });\n        for (let i = window.requestAnimationFrame(function() {}); i > 0; i--) {\n    window.cancelAnimationFrame(i);\n}\n var c = document.getElementById(\"m\")\n\nvar ctx = c.getContext(\"2d\");\nvar data = ctx.getImageData(0, 0, 600, 600);\n\nfunction dist(x1,y1,x2,y2){\n   return Math.sqrt((x1-x2)*(x1-x2)+(y1-y2)*(y1-y2))\n}\nvar anim=0;\n\n\n\n\nvar x=0;\nvar frameCount=0;\n\nclass node{\n    constructor(x,y,f,i){\n        this.x=x;\n        this.y=y;\n       this.xvel=0;\n       this.yvel=0;\n       this.f=f;\n    this.index=i;\n    this.stretch=0;\n    this.count=0;\n    \n    }\n    update(){\n        this.count++;\n       if(!this.f){\n       \n       \n           this.x+=this.xvel;\n           this.y+=this.yvel;\n          \n         \n           if(this.yvel<10){\n           \n       \n           }\n       }\n    }\n  \n}\nclass spring{\n    constructor(n1,n2){\n        this.x1=n1.x;\n        this.y1=n1.y;\n        this.x2=n2.x;\n        this.y2=n2.y;\n        this.n1=n1;\n        this.n2=n2;\n        \n        this.broken=false;\n            var relativex1=this.x1-this.x2;\n      \n        var relativey1=this.y1-this.y2;\n        var relativex2=this.x2-this.x1;\n        var relativey2=this.y2-this.y1;\n        this.springLengthog=Math.sqrt(relativex1*relativex1+relativey1*relativey1)/10.1\n      this.springLength=Math.sqrt(relativex1*relativex1+relativey1*relativey1)\n    \n    }\n    update(){\n      \n       this.x1=this.n1.x;\n        this.y1=this.n1.y;\n        this.x2=this.n2.x;\n        this.y2=this.n2.y;\n        var relativex1=this.x1-this.x2;\n      \n        var relativey1=this.y1-this.y2;\n        var relativex2=this.x2-this.x1;\n        var relativey2=this.y2-this.y1;\n        if(!nodes[this.n1.f]){\n      if(dist(mouseX,mouseY,this.x1,this.y1)<20&&this.springLength>0.1){\n         \n     \n            nodes[this.n1.index].xvel+=(mouseX-pmouseX)/1000;\n        nodes[this.n1.index].yvel+=(mouseY-pmouseY)/1000;\n          \n      }else{\n          this.springLength+=(this.springLengthog-this.springLength)/1000\n      }\n      if(clicked){\n          var di=dist(mouseX,mouseY,this.x1,this.y1);\n            nodes[this.n1.index].xvel+=((mouseY-this.y1)/(di*di))/10;\n        nodes[this.n1.index].yvel+=(-(mouseX-this.x1)/(di*di))/10;\n        \n              nodes[this.n1.index].xvel+=((mouseX-this.x1)/(di*di))/20;\n        nodes[this.n1.index].yvel+=((mouseY-this.y1)/(di*di))/20;\n        \n      }\n             var springlnormal={x:relativex1/Math.sqrt((relativex1*relativex1)+(relativey1*relativey1))*this.springLength,y:(relativey1/Math.sqrt(relativex1*relativex1+relativey1*relativey1))*this.springLength}\n        \n        \n       \n        nodes[this.n1.index].xvel-=(relativex1-springlnormal.x)/164;\n        nodes[this.n1.index].yvel-=(relativey1-springlnormal.y)/164;\n        nodes[this.n1.index].stretch=dist(nodes[this.n1.index].xvel,nodes[this.n1.index].yvel,0,0)*100;\n        nodes[this.n1.index].xvel/=1.001\n        nodes[this.n1.index].yvel/=1.001\n       \n        }\n         if(!nodes[this.n2.f]){\n            var springlnormal={x:relativex2/Math.sqrt((relativex2*relativex2)+(relativey2*relativey2))*this.springLength,y:(relativey2/Math.sqrt(relativex2*relativex2+relativey2*relativey2))*this.springLength}\n         \n        nodes[this.n2.index].xvel-=(relativex2-springlnormal.x)/164;\n        nodes[this.n2.index].yvel-=(relativey2-springlnormal.y)/164;\n        \n       nodes[this.n2.index].xvel/=1.001\n        nodes[this.n2.index].yvel/=1.001\n       \n        \n    }\n    }\n    \n}\n document.getElementById(\"wonstin\").crossOrigin = \"Anonymous\";\n ctx.fillStyle=\"rgb(255,255,255)\";\nctx.fillRect(0,0,600,600);\nctx.drawImage(document.getElementById(\"wonstin\"), 0, 0, 40, 40);\nvar w = ctx.getImageData(0, 0, 40, 40);\n ctx.lineWidth=1;\n    var springs=[];\n    var nodes=[];\n    var width=100\n    for(var i =0;i<width*width;i++){\n       if(i%width==0||i%width==width-1||i<100||i>9900){\n        nodes.push(new node(0+(i*6)%(width*6),0+Math.floor((i*6)/width),true,i));\n      \n    }else{\n   \n        nodes.push(new node(0+(i*6)%(width*6),0+Math.floor((i*6)/width),false,i)); \n     \n    }\n      \n   \n    }\n   \n   for(var i =0;i<nodes.length-1;i++){\n       if((i%width+1)!==(width)){\n springs.push(new spring(nodes[i],nodes[i+1]))\n   \n       }\n if(i<(width*width)-width){\n   springs.push(new spring(nodes[i],nodes[i+width]))\n }\n    }\n   \n\nvar drawl=function() {\n    ctx.fillStyle=\"rgb(205,205,205)\"\nctx.fillRect(0,0,600,600);\nctx.drawImage(document.getElementById(\"wonstin\"), 0, 0, 100, 100);\nvar w = ctx.getImageData(0, 0, 100, 100);\nctx.fillStyle=\"rgb(0,0,0)\"\nctx.fillRect(0,0,600,600);\nframeCount+=1;\n    \n  \n      ctx.fillStyle=\"rgb(0,0,0)\"\n\n   for(var o=0;o<8;o++){\n        for(var i=0;i<springs.length;i++){\n     springs[i].update();\n       \n \n   }\n  for(var i=0;i<nodes.length;i++){\n     nodes[i].update();\n  }\n   }  \n    \n for(var i=0;i<nodes.length;i++){\n     if(w.data[i*4]<1){\n     ctx.fillStyle=\"rgb(\"+0+\",\"+0+\",\"+0+\",0.0)\"\n    }else{\n     ctx.fillStyle=\"rgb(\"+(w.data[i*4]*1.5-100)+\",\"+(w.data[i*4+1]*1.5-100)+\",\"+(w.data[i*4+2]*1.5+100)+\",0.4)\"   \n    }\n  \n     ctx.fillRect(nodes[i].x-4,nodes[i].y-4,8,8);\n }\n ctx.fillStyle=\"rgb(0,0,0,0.5)\"\n  \n ctx.beginPath();\n ctx.ellipse(mouseX,mouseY,20,20,0,0,Math.PI*2);\n ctx.fill();\n ctx.closePath();\n     ctx.fillStyle=\"rgb(255,255,255,0.2)\"\n \n  window.requestAnimationFrame(drawl);\n}\ndrawl();\n\n\n\n//<script>\n   \n\n</script> \n</html>\n",
+    "configVersion": 0,
+    "created": "2024-07-14T21:28:12.114683Z",
+    "editorType": "webpage",
+    "folds": [],
+    "id": "6676228761632768"
+  },
+  "slug": "how-you-really-do-cloth-sim-but-its-a-fluid-for-some-reason-starring-bob-lyon",
+  "spinoffCount": 5,
+  "sumVotesIncremented": 84,
+  "title": "How you really do cloth sim but it's a fluid for some reason.  STARRING: Bob Lyon",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "How you really do cloth sim but it's a fluid for some reason.  STARRING: Bob Lyon",
+  "upVoted": false,
+  "url": "/computer-programming/how-you-really-do-cloth-sim-but-its-a-fluid-for-some-reason-starring-bob-lyon/6267109101715456",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

@@ -1,0 +1,89 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-10-16T19:52:18.082599Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1152620490185361154142770",
+    "kaid": "kaid_1152620490185361154142770",
+    "nickname": "Levi F. 🍍",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/LeviCoder/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6150485446803456",
+  "imagePath": "/computer-programming/superhot-menu/6150485446803456/4666906518798336.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIPi17r2Cgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n\n// basically the game code pared down to only show the menu :) \n// I should release this next monday\n\n// so what do you think? too much glow or image compression?\n// are the fonts working for you?\n// if ENTER isn't working for you, you may need to restart\n\n\n// also, I've never played the actual game so don't expect too much accuracy :)\n\n\n\n// subscribe to be the first one to see the most innovative shooter I've played in years :P\n// https://www.khanacademy.org/cs/i/6272917622194176\n\n\nvar treb = createFont(\"trebuchet MS\");\n\nvar mono = createFont(\"monaco\");\ntextFont(mono, 20);\nif(textWidth(\"monaco?\") !== 84) {\n    mono = createFont(\"monospace\");\n}\n\n\n// enables sub-pixel rendering\nsmooth();\nframeRate(60);\ncursor(CROSS);\n\nvar scores = ([\n    // lol I have hacks on\n    [\"Levi F.\", random(50000)],\n    [\"Green Ghost\", random(100000)],\n    [\"sxB\", random(100000)],\n    [\"Bob Lyon\", random(100000)],\n    [\"Someone\", random(100000)],\n    [\"Xenon\", random(100000)],\n    [\"Larry Serflaten\", random(100000)],\n    [\"Loki in JS\", random(100000)],\n]).sort(function(a, b) { return a[1] - b[1]; });\n\n\n// scene\nvar menu;\nvar menuText = \"︎\", keys = [], menuScroll = 2;\n\nvar cRed = color(240, 9, 44);\nvar cHaze = color(117, 245, 245);\n\nvar framesToTime = function(f) {\n    f = (f/60).toFixed(2);\n    return (f > 60 ? floor(f/60) + \":\" : \"\") + round(f % 60) + \".\" + round((f % 1)*100) + \"\";\n};\nvar glowText = function(t, x, y, s) {\n    s = s || 4;\n    fill(cHaze, 10);\n    for(var i = 0; i < 360; i += 36) {\n        text(t, x + sin(i)*s, y + cos(i)*s);\n    }\n    \n    fill(250);\n    text(t, x, y);\n};\n\n\nvar menuFunc = [\n    function() {\n        menuText = \"::ERROR\\nfile not executable\\n\\n\\nplease wait for\\nthe full release\";\n    },\n    function() {\n        menuText = \"::ERROR\\nfile not executable\";\n    },\n    function() {\n        menuText = \"          SUPER\\n    ◼  ◼  ◼◼◼◼  ◼◼◼◼◼\\n    ◼◼◼◼  ◼  ◼    ◼\\n    ◼  ◼  ◼◼◼◼    ◼\\n---------------------------\\n Time moves when you move.\\n\\n\\n     ---------------------\\n    | the most innovative |\\n    | shooter I've played |\\n    |           in years! |\\n     --------------------\\\\|︎\";\n    },\n    function() {\n        var s = \"      FASTEST TIMES\\n\";\n        for(var i = 0; i < scores.length; i++) {\n            s += \"\\n\" + scores[i][0] + \" \";\n            var t = framesToTime(scores[i][1]);\n            for(var j = scores[i][0].length + 1; j < 26 - t.length; j++) {\n                s += \".\";\n            }\n            s += \" \" + t;\n        }\n        menuText = s;\n    },\n];\n\nmenuFunc[2]();\n\nvar menuDelag = function() {\n    fill(20, 100);\n    rect(0, 0, 600, 600);\n    menuScroll = menuScroll < 0 ? 3 : menuScroll % 4;\n    \n    \n    noFill();\n    strokeCap(SQUARE);\n    \n    stroke(cHaze, 2);\n    for(var i = 50; i > 3; i -= i/5) {\n        strokeWeight(i);\n        rect(20, 20, 560, 560);\n        line(200, 20, 200, 580);\n    }\n    \n    \n    strokeWeight(3);\n    stroke(240);\n    rect(20, 20, 560, 560);\n    line(200, 20, 200, 580);\n    line(20, 220, 200, 220);\n    \n    \n    glowText(menuText, 230, 40);\n    \n    noStroke();\n    fill(cRed, 10);\n    for(var i = 20; i < 600; i += max(i/5, 1)) {\n        rect(20 - i/2, i/200 + 40 + menuScroll*40 - textDescent(), 180 + i, textAscent() + textDescent() + 20 - i/100);\n    }\n    fill(cRed);\n    rect(23, 40 + menuScroll*40 - textDescent(), 175, textAscent() + textDescent() + 20);\n    \n    \n    textLeading(30);\n    textAlign(LEFT, TOP);\n    textFont(mono, 20);\n    \n    textLeading(40);\n    glowText(\"superhot.exe\\ntutorial.exe\\nreadme.txt\\nscores.txt\", 30, 40);\n    \n    glowText(\"ARROW KEYS\\nOR W/S\\nTO SCROLL\\n\\nENTER/RETURN\\nTO OPEN FILE\", 30, 240);\n    \n    \n    resetMatrix();\n    \n    if(random() < 0.1) {\n        fill(20, 30);\n        rect(0, 0, 600, 600);\n    }\n    \n    if(keys[UP] || keys[87]) {\n        keys[UP] = false;\n        keys[87] = false;\n        \n        fill(20);\n        rect(0, 0, 600, 600);\n        \n        menuScroll--;\n    }\n    if(keys[DOWN] || keys[83]) {\n        keys[DOWN] = false;\n        keys[UP] = false;\n        \n        fill(20);\n        rect(0, 0, 600, 600);\n        \n        menuScroll++;\n    }\n    if(keys[ENTER]) {\n        \n        keys[ENTER] = false;\n        menuFunc[menuScroll]();\n    }\n    \n};\nmenu = function() {\n    var img2 = get();\n    background(0, 0, 0, 0);\n    scale(3.5/6);\n    \n    menuScroll = menuScroll < 0 ? 3 : menuScroll % 4;\n    \n    \n    noFill();\n    strokeCap(SQUARE);\n    \n    stroke(cHaze, 2);\n    for(var i = 50; i > 3; i -= i/5) {\n        strokeWeight(i);\n        rect(20, 20, 560, 560);\n        line(200, 20, 200, 580);\n    }\n    \n    \n    strokeWeight(3);\n    stroke(240);\n    rect(20, 20, 560, 560);\n    line(200, 20, 200, 580);\n    line(20, 220, 200, 220);\n    \n    \n    glowText(menuText, 230, 40);\n    \n    noStroke();\n    fill(cRed, 5);\n    for(var i = 20; i < 600; i += max(i/5, 1)) {\n        rect(20 - i/2, i/100 + 40 + menuScroll*40 - textDescent(), 180 + i, textAscent() + textDescent() + 20 - i/50);\n    }\n    fill(cRed);\n    rect(23, 40 + menuScroll*40 - textDescent(), 175, textAscent() + textDescent() + 20);\n    \n    \n    textLeading(30);\n    textAlign(LEFT, TOP);\n    textFont(mono, 20);\n    \n    textLeading(40);\n    glowText(\"superhot.exe\\ntutorial.exe\\nreadme.txt\\nscores.txt\", 30, 40);\n    \n    glowText(\"ARROW KEYS\\nOR W/S\\nTO SCROLL\\n\\nENTER/RETURN\\nTO OPEN FILE\", 30, 240);\n    \n    \n    resetMatrix();\n    \n    var img = random() < 0.01 ? get(random(0, 2), random(0, 2), 350 - random(0, 1), 350 - random(0, 1)) : get(0, 0, 350, 350);\n    fill(20, 100);\n    image(img2, 0, 0, 600, 600);\n    rect(0, 0, 600, 600);\n    if(random() < 0.1) {\n        fill(20, 100);\n        rect(0, 0, 600, 600);\n    }\n    \n    if(keys[UP] || keys[87]) {\n        keys.length = 0;\n        \n        fill(20);\n        rect(0, 0, 600, 600);\n        \n        menuScroll--;\n    }\n    if(keys[DOWN] || keys[83]) {\n        keys.length = 0;\n        \n        fill(20);\n        rect(0, 0, 600, 600);\n        \n        menuScroll++;\n    }\n    if(keys[ENTER]) {\n        \n        keys.length = 0;\n        menuFunc[menuScroll]();\n    }\n    \n    \n    image(img, 0, 0, 600, 600);\n    \n    if(this.__frameRate < 10) {\n        menu = menuDelag;\n        draw = menu;\n        this._clearLogs();\n        println(\"framerate: \" + ~~this.__frameRate);\n        println(\"Switched over to a less laggy version\");\n    }\n};\ndraw = menu;\n\n\nkeyPressed = function() {\n    keys[keyCode] = true;\n};\nkeyReleased = function() {\n    keys[keyCode] = false;\n};\n",
+    "configVersion": 4,
+    "created": "2021-10-18T17:04:23.118268Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        22,
+        24
+      ],
+      [
+        52,
+        55
+      ],
+      [
+        56,
+        65
+      ],
+      [
+        68,
+        90
+      ],
+      [
+        94,
+        170
+      ],
+      [
+        265,
+        267
+      ],
+      [
+        268,
+        270
+      ]
+    ],
+    "id": "4666906518798336"
+  },
+  "slug": "superhot-menu",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 58,
+  "title": "superhot menu",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "superhot menu",
+  "upVoted": false,
+  "url": "/computer-programming/superhot-menu/6150485446803456",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

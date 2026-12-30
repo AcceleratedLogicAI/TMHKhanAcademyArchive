@@ -1,0 +1,81 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-08T10:38:38.309991Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_682972421482671044758972",
+    "kaid": "kaid_682972421482671044758972",
+    "nickname": "TDJ",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/tdj.ka/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5428577118371840",
+  "imagePath": "/computer-programming/beach-animation-tco24/5428577118371840/6144353123090432.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvWsajSCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n * BEACH ANIMATION\n * by TDJ\n * \n * For The Coding Olympics (TCO) 2024 Challenge 1 - Summer Animation\n * \n * Subscribe?\n * https://www.khanacademy.org/cs/i/4838951661649920\n * \n * Reference image {\n *  https://cdnb.artstation.com/p/assets/images/images/006/212/753/large/kolappan-s-summer-flat-design.jpg\n * }\n**/\n\nsize(600, 600, P2D);\nsmooth();\n\nnoStroke();\nrandomSeed(0);\n\nvar timer = 0;// timing animations\nvar snap = 0;// crab claws animation\nvar sparkles = [];// array to hld sparkles in ocean\n\n// draw waves & sparkles\nfunction ocean() {\n    pushMatrix();\n    translate(0, sin(timer) * 5);\n    \n        fill(255);\n        beginShape();\n            vertex(0, -10);\n            vertex(0, 270);\n            bezierVertex(0, 270, 50, 305, 180, 260);\n            bezierVertex(250, 230, 330, 230, 395, 305);\n            bezierVertex(410, 320, 445, 350, 500, 310);\n            bezierVertex(510, 310, 550, 260, 600, 250);\n            vertex(600, -10);\n        endShape(CLOSE);\n        \n        fill(116, 195, 202);\n        beginShape();\n            vertex(0, -10);\n            vertex(0, 250);\n            bezierVertex(0, 250, 50, 300, 180, 250);\n            bezierVertex(250, 225, 330, 230, 395, 300);\n            bezierVertex(410, 315, 445, 335, 500, 300);\n            bezierVertex(510, 295, 550, 255, 600, 250);\n            vertex(600, -10);\n        endShape(CLOSE);\n    \n    popMatrix();\n    \n    // sparkles in water\n    if (timer % 5 === 0) {\n        sparkles.push({\n            x: random(0, 600),\n            y: random(0, 220),\n            w: 0,\n            wMax: random(4),\n            o: 0,\n            r: random(0, 360),\n            rv: random(-3, 3),\n            stage: 0,\n        });\n    }\n    for (var i = 0; i < sparkles.length; i++) {\n        var s = sparkles[i];\n        \n        pushMatrix();\n        translate(s.x, s.y);\n        rotate(s.r);\n        fill(255, s.o);\n        rect(0, 0, 0.001, 0.001, -s.w);\n        popMatrix();\n        \n        s.r += s.rv;// rotate sparkle\n        \n        // make sparkle fade in & grow, then fade\n        if (s.stage === 0) {\n            s.o = lerp(s.o, 150, 0.05);\n            s.w = lerp(s.w, s.wMax, 0.05);\n            \n            if (s.o >= 149) {\n                s.stage = 1;\n            }\n        } else {\n            s.o = lerp(s.o, -10, 0.05);\n        }\n    }\n    // removing sparkles\n    for (var i = sparkles.length - 1; i >= 0; i--) {\n        if (sparkles[i].o <= 0) {\n            sparkles.splice(i, 1);\n        }\n    }\n}\n// draw objects on beach\nfunction objects() {\n    // book\n    fill(225, 160, 106);// shadow\n    quad(0, 580, 74, 560, 60, 464, 0, 475);\n    fill(144, 160, 72);// cover\n    quad(0, 565, 66, 550, 52, 456, 0, 467);\n    fill(255);\n    quad(3, 505, 39, 497, 37, 478, 3, 485);\n    fill(255);// pages\n    quad(0, 573, 65, 557, 65, 550, 0, 565);\n    \n    // starfish\n    pushMatrix();\n    translate(100, 400);\n        \n        // shadow\n        fill(204, 154, 117);\n        for (var i = 0; i < 5; i++) {\n            pushMatrix();\n            translate(3, 1);\n            rotate(i * 72 + 2);\n            bezier(10, 0, 1, 50, -1, 50, -10, 0);\n            popMatrix();\n        }\n        \n        // body\n        fill(238, 75, 68);\n        for (var i = 0; i < 5; i++) {\n            pushMatrix();\n            rotate(i * 72);\n            bezier(10, 0, 1, 50, -1, 50, -10, 0);\n            popMatrix();\n        }\n        \n        // markings\n        fill(253, 249, 250);\n        for (var i = 0; i < 5; i++) {\n            pushMatrix();\n            rotate(i * 72);\n            ellipse(0, 10, 6, 6);\n            ellipse(0, 19, 5, 5);\n            ellipse(0, 27, 4, 4);\n            popMatrix();\n        }\n    popMatrix();\n    \n    // life ring\n    stroke(204, 154, 117);// shadow\n    noFill();\n    strokeWeight(80);\n    ellipse(270, 590, 200, 200);\n    stroke(236, 69, 60);// ring\n    ellipse(250, 590, 200, 200);\n    stroke(255);// stripes\n    strokeCap(SQUARE);\n    arc(250, 590, 200, 200, 195, 225);\n    arc(250, 590, 200, 200, 290, 325);\n    noStroke();\n    \n    // crab\n    fill(204, 154, 117);// shadow\n    ellipse(313, 374, 50, 15);\n    // legs\n    fill(247, 158, 92);\n    bezier(280, 357, 284, 345, 271, 352, 268, 374);\n    bezier(284, 364, 303, 345, 274, 352, 274, 379);\n    bezier(291, 357, 285, 369, 279, 361, 284, 384);\n    bezier(340, 357, 334, 345, 352, 352, 354, 374);\n    bezier(336, 364, 316, 345, 347, 352, 347, 380);\n    bezier(331, 364, 318, 345, 346, 366, 336, 383);\n    // body\n    fill(239, 134, 69);\n    arc(310, 353, 60, 44, 0, 180);\n    fill(247, 158, 92);\n    arc(310, 353, 60, 35, 180, 360);\n    arc(310, 353, 60, 25, 0, 180);\n    ellipse(299, 340, 18, 20);\n    ellipse(321, 340, 18, 20);\n    // claws\n    if (timer % 252 < 60) {\n        snap = sin(timer * 10) * 4 + 2;\n    }\n    beginShape();// left\n        vertex(287, 342);\n        vertex(283, 346);\n        vertex(280, 341);\n        bezierVertex(266 + snap, 337, 259, 326, 266 + snap, 316 + snap/6);\n        vertex(281, 336);\n        vertex(282 - snap, 312 + snap/2);\n        bezierVertex(292 - snap, 316 + snap / 3, 291, 329, 286, 338);\n    endShape(CLOSE);\n    beginShape();// right\n        vertex(333, 342);\n        vertex(337, 346);\n        vertex(340, 343);\n        bezierVertex(348, 343, 362 - snap/2, 338, 361 - snap, 323 - snap/2);\n        vertex(344, 335);\n        vertex(346 + snap, 314 + snap/2);\n        bezierVertex(337 + snap/2, 316, 335, 326, 336, 337);\n    endShape(CLOSE);\n    // eyes\n    fill(255);\n    ellipse(299, 337, 9, 8);\n    ellipse(321, 337, 9, 8);\n    fill(0);\n    ellipse(298 + sin(timer / 2) * 2, 337, 3, 4);\n    ellipse(320 + sin(timer / 2) * 2, 337, 3, 4);\n    \n    // camera shadow\n    fill(206, 152, 114);\n    pushMatrix();\n    translate(400, 388);\n    rotate(8);\n    rect(0, 0, 100, 65);\n    popMatrix();\n    \n    // photo shadow\n    fill(206, 152, 114);// shadow\n    pushMatrix();\n    translate(365, 437);\n    rotate(-14);\n    rect(0, 0, 50, 50);\n    popMatrix();\n    \n    // camera\n    fill(255);\n    pushMatrix();\n    translate(392, 384);\n    rotate(6);\n    rect(0, 0, 100, 65);\n    fill(16, 20, 21);\n    rect(0, 0, 100, 1);\n    popMatrix();\n    fill(58, 71, 88);\n    quad(391, 397, 490, 406, 486, 450, 387, 439);\n    fill(16, 20, 21);\n    quad(404, 385, 420, 387, 420, 381, 404, 380);\n    quad(479, 397, 478.2, 403, 469.5, 402, 470, 396);\n    stroke(58, 71, 88);\n    strokeWeight(3);\n    fill(0);\n    ellipse(439, 417, 40, 40);\n    stroke(58, 71, 88);\n    strokeWeight(3);\n    fill(196, 174, 163);\n    ellipse(439, 417, 31, 31);\n    strokeWeight(3);\n    fill(255);\n    ellipse(439, 417, 20, 20);\n    noStroke();\n    fill(58, 71, 88);\n    ellipse(439, 417, 15, 15);\n    fill(131, 115, 116);\n    ellipse(437, 415, 7, 6);\n    \n    // photo\n    fill(255);// cam\n    pushMatrix();\n    translate(359, 434);\n    rotate(-14);\n    rect(0, 0, 50, 50);\n    popMatrix();\n    fill(124, 204, 205);\n    quad(364, 438, 405, 428, 414, 459, 373, 469);\n}\n// draw bush\nfunction bush() {\n    for (var i = 0; i < 9; i++) {\n        pushMatrix();\n        translate(625, 596);\n        rotate(87 + i * 9.5 + noise(i/3) * 10 + sin(timer + i * 20));\n        fill(90, 143, 63);\n        bezier(-6, 0, -6, 280, 6, 280, 6, 0);\n        stroke(186, 218, 133);\n        strokeWeight(1);\n        line(0, 0, 0, 208);\n        noStroke();\n        popMatrix();\n    }\n}\n// run everything\nfunction draw() {\n    background(250, 224, 187);\n    \n    ocean();\n    objects();\n    bush();\n    \n    timer++;\n}\n",
+    "configVersion": 4,
+    "created": "2024-07-08T10:41:59.023129Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        9,
+        11
+      ],
+      [
+        25,
+        96
+      ],
+      [
+        98,
+        262
+      ],
+      [
+        264,
+        277
+      ],
+      [
+        279,
+        287
+      ]
+    ],
+    "id": "6144353123090432"
+  },
+  "slug": "beach-animation-tco24",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 42,
+  "title": "Beach Animation [TCO24]",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Beach Animation [TCO24]",
+  "upVoted": false,
+  "url": "/computer-programming/beach-animation-tco24/5428577118371840",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

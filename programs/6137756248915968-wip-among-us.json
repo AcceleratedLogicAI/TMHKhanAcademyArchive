@@ -1,0 +1,85 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-10T20:40:04.660294Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_637598866971821730083293",
+    "kaid": "kaid_637598866971821730083293",
+    "nickname": "Kai Ho",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/amognsus/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6137756248915968",
+  "imagePath": "/computer-programming/wip-among-us/6137756248915968/5160013607682048.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgL3nm8jzCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/** Bad graphics lol\n    change error to false\n Working on map click freeplay to walk around the map\n (FINISHED RIGHT SIDE)\n NOTE: You cannot play yet\n    ⠀        ⣠⣴⣶⣿⣿⣷⣶⣄⣀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⣾⣿⣿⡿⢿⣿⣿⣿⣿⣿⣿⣿⣷⣦⡀⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⢀⣾⣿⣿⡟⠁⣰⣿⣿⣿⡿⠿⠻⠿⣿⣿⣿⣿⣧⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⣾⣿⣿⠏⠀⣴⣿⣿⣿⠉⠀⠀⠀⠀⠀⠈⢻⣿⣿⣇⠀⠀⠀\n⠀⠀⠀⠀⢀⣠⣼⣿⣿⡏⠀⢠⣿⣿⣿⠇⠀⠀⠀⠀⠀⠀⠀⠈⣿⣿⣿⡀⠀⠀\n⠀⠀⠀⣰⣿⣿⣿⣿⣿⡇⠀⢸⣿⣿⣿⡀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⡇⠀⠀\n⠀⠀⢰⣿⣿⡿⣿⣿⣿⡇⠀⠘⣿⣿⣿⣧⠀⠀⠀⠀⠀⠀⢀⣸⣿⣿⣿⠁⠀⠀\n⠀⠀⣿⣿⣿⠁⣿⣿⣿⡇⠀⠀⠻⣿⣿⣿⣷⣶⣶⣶⣶⣶⣿⣿⣿⣿⠃⠀⠀⠀\n⠀⢰⣿⣿⡇⠀⣿⣿⣿⠀⠀⠀⠀⠈⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⠟⠁⠀⠀⠀⠀\n⠀⢸⣿⣿⡇⠀⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⠉⠛⠛⠛⠉⢉⣿⣿⠀⠀⠀⠀⠀⠀\n⠀⢸⣿⣿⣇⠀⣿⣿⣿⠀⠀⠀⠀⠀⢀⣤⣤⣤⡀⠀⠀⢸⣿⣿⣿⣷⣦⠀⠀⠀\n⠀⠀⢻⣿⣿⣶⣿⣿⣿⠀⠀⠀⠀⠀⠈⠻⣿⣿⣿⣦⡀⠀⠉⠉⠻⣿⣿⡇⠀⠀\n⠀⠀⠀⠛⠿⣿⣿⣿⣿⣷⣤⡀⠀⠀⠀⠀⠈⠹⣿⣿⣇⣀⠀⣠⣾⣿⣿⡇⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠹⣿⣿⣿⣿⣦⣤⣤⣤⣤⣾⣿⣿⣿⣿⣿⣿⣿⣿⡟⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠻⢿⣿⣿⣿⣿⣿⣿⠿⠋⠉⠛⠋⠉⠉⠁⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⠉⠁⠀⠀⠀⠀⠀⠀\n\n\n**/\n//<----- Click me{\n/*get rickrolled lol lol lol lol lol\nWe're no strangers to love\nYou know the rules and so do I\nA full commitment's what I'm thinking of\nYou wouldn't get this from any other guy\nI just wanna tell you how I'm feeling\nGotta make you understand\nNever gonna give you up\nNever gonna let you down\nNever gonna run around and desert you\nNever gonna make you cry\nNever gonna say goodbye\nNever gonna tell a lie and hurt you\nWe've known each other for so long\nYour heart's been aching but you're too shy to say it\nInside we both know what's been going on\nWe know the game and we're gonna play it\nAnd if you ask me how I'm feeling\nDon't tell me you're too blind to see\nNever gonna give you up\nNever gonna let you down\nNever gonna run around and desert you\nNever gonna make you cry\nNever gonna say goodbye\nNever gonna tell a lie and hurt you\nNever gonna give you up\nNever gonna let you down\nNever gonna run around and desert you\nNever gonna make you cry\nNever gonna say goodbye\nNever gonna tell a lie and hurt you\nNever gonna give, never gonna give\n(Give you up)\nWe've known each other for so long\nYour heart's been aching but you're too shy to say it\nInside we both know what's been going on\nWe know the game and we're gonna play it\nI just wanna tell you how I'm feeling\nGotta make you understand\nNever gonna give you up\nNever gonna let you down\nNever gonna run around and desert you\nNever gonna make you cry\nNever gonna say goodbye\nNever gonna tell a lie and hurt you\nNever gonna give you up\nNever gonna let you down\nNever gonna run around and desert you\nNever gonna make you cry\nNever gonna say goodbye\nNever gonna tell a lie and hurt you\nNever gonna give you up\nNever gonna let you down\nNever gonna run around and desert you\nNever gonna make you cry\nNever gonna say goodbye\n*/\n//}\n//variables{\nvar keys = [];\nvar timer = 0;\nvar scene = \"home\";\nvar role;\nvar sx = 0;\nvar sy = -150;\nvar killCooldown = 15*60;\nvar canKill = false;\nvar canCallMeeting = false;\nvar players = 10;\nvar tasksHave = [];\nvar tasks = [\"downloading\",\"trash\",\"wires\",\"asteroids\",\"gas\",\"medbay scan\"];\nvar pos = \"right\";\nvar moving = false;\nvar randomizer ;\nvar b = \"use\";\nvar inVent = false;\nvar canVent = false;\nvar onCams = false;\n//Spawn Points (need help with this)\nvar spawnPointX = [\"0\",\"120\",\"160\",\"140\",\"15\",\"-105\",\"-155\",\"-100\"];\nvar spawnPointY = [\"-145\",\"-120\",\"10\",\"145\",\"185\",\"135\",\"20\",\"-100\"];\nvar error = false; //Oh noes!\n//}\n//functions{\n//Game functions{\nvar AmongUsGuy = function(x,y,p){\nfill(255, 0, 0);\nrect(x,y,38,50);\nrect(x,y+30,15,40);\nrect(x+23,y+30,15,40);\nif(p===\"right\"){\nfill(0, 115, 255);\nrect(x+20,y+10,20,13);\n}\nif(p===\"left\"){\nfill(0,115,255);\nrect(x-3,y+10,22,13);\n}\n};\nvar detect = function(){};//wall detection\nvar EmergencyMeeting = function(){\nfill(255,0,0);\nrect(0,145,1000,110);\nfill(214, 214, 214);\nrect(0,150,1000,100);\nfill(255, 200, 0);\nrect(205,220,30,10);\nfill(255, 0, 0);\nstrokeWeight(2);\nstroke(0, 0, 0);\nellipse(220,220,20,10);\nfill(0, 0, 0);\nnoStroke();\ntextSize(20);\ntext(\"EMERGENCY MEETING\",100,170);\nfill(255, 0, 0);\nrect(140,190,50,60);\nfill(0, 140, 255);\nrect(165,200,30,13);\nfill(3, 0, 153);\nrect(197,225,50,25);\nfill(255, 0, 0);\nrect(205,200,25,15);\n};\nvar use = function(c){\nnoStroke();\nif(c===\"use\"){\nfill(255, 0, 0);\ntriangle(315,330,375,330,345,385);\nfill(156, 156, 156);\ntriangle(320,330,370,330,345,380);\nfill(0, 0, 0);\ntextSize(15);\ntext(\"USE\",330,350);\n}\nelse{\nif(c===\"vent\"){\nfill(148);\nrect(330,320,50,30);\nfill(0);\nrect(330,350,50,30);\nfill(255, 0, 0);\nrect(340,340,30,25);\nfill(0, 75, 255);\nrect(338,345,15,10);\nfill(0);\ntextSize(15);\ntext(\"VENT\",335,395);\n}\nelse{\nif(c===\"sabotage\"){\n\n}\n}\n}\n};\nvar sabotage = function(s){\nif(s===\"lights\"&&role===\"crew\"){\nstroke(0, 0, 0);\nstrokeWeight(225);\nnoFill();\nellipse(200,200,400,400);\n}\n};\n//}\n//Maps{\nvar TheSkeld = function(x,y){\n//Just making the basic layout then adding more details\nnoStroke();\n//Cafeteria{\nfill(204, 171, 129);\nrect(x-200,y-200,800,800);\n//Emergency Meeting Table\nfill(0, 32, 158);\nrect(x+115,y+115,150,150);\nrect(x+70,y+128,40,125);\nrect(x+270,y+128,40,125);\nrect(x+125,y+270,125,40);\nrect(x+125,y+70,125,40);\nfill(255, 200, 0);\nrect(x+170,y+170,40,40);\nfill(255, 0, 0);\nellipse(x+190,y+190,25,25);\n//}\n//Admin{\nfill(161, 0, 0);\nrect(x+350,y+750,380,300);\nfill(148, 148, 148);\nrect(x+420,y+820,250,150);\nfill(0,255,0);\nrect(x+470,y+835,175,120);\n//}\n//Storage{\nfill(107, 107, 107);\nrect(x-75,y+1100,500,500);\n//Storage Boxes\nfill(168, 0, 0);\nstroke(0, 0, 0);\nrect(x+170,y+1300,75,75);\nrect(x+100,y+1300,75,75);\nrect(x+135,y+1350,75,75);\n//}\n//Comms{\nfill(64, 143, 123);\nrect(x+500,y+1397,450,300);\n//}\n//Sheilds{\nstrokeWeight(1);\nfill(199, 172, 99);\nrect(x+1048,y+1050,400,500);\nstroke(199, 0, 0);\nstrokeWeight(10);\nline(x+1055,y+1400,x+1200,y+1450);\n//}\n//Navigation{\nfill(90,90,90);\nnoStroke();\nrect(x+1550,y+375,350,400);\n//}\n//O2{\nfill(14, 138, 0);\nrect(x+790,y+250,400,300);\n//}\n//Weapons{\nfill(194, 144, 58);\nrect(x+1200,y-250,400,400);\n//}\n//Halls{\nnoStroke();\nfill(117, 117, 117);\nrect(x+100,y+600,150,500);\nrect(x+200,y+750,150,100);\nrect(x+425,y+1200,500,150);\nrect(x+650,y+1250,150,150);\nrect(x+900,y+1200,150,150);\nrect(x+1175,y+650,150,400);\nrect(x+1175,y+600,300,150);\nrect(x+1325,y+450,150,300);\nrect(x+1400,y+500,150,150);\nrect(x+1185,y+300,290,150);\nrect(x+1325,y+150,150,250);\nrect(x+600,y-100,600,150);\n//}\n};//80 LINES??????\nvar MiraHQ = function(x,y){};\nvar Polus = function(x,y){};\nvar Airship = function(x,y){};\n//}\n//Menu Functions{\nvar spaceBackground = function(){\nnoStroke();\nvar c1 = color(0, 0, 0);\nvar c2 = color(45, 57, 112);\nnoStroke();\nrect(81, 0, 200, 400);\nvar topPadShape = get();\nfor(var i = 0; i < 306; i++) {\nnoStroke();\nfill(lerpColor(c1, c2, i/400));\nrect(0, i, 400, 400);\n}\n};\nvar button = function(x,y,t){\nif(t===\"ONLINE\"){\nstroke(112, 112, 112);\nfill(112,112,112);\n}\nelse{\nif(t===\"PUBLIC\"){\nstroke(112,112,112);\nfill(112,112,112);\n}\nelse{\nstroke(255,255,255);\nfill(255,255,255);\n}\n}\nnoFill();\nstrokeWeight(4);\nrect(x,y,200,50);\ntextSize(30);\ntext(t,x+35,y+33);\n};\n//}\n//}\n//loops{\nmouseClicked = function(){\nif(scene===\"home\"){\n//cordinates of the 'FREEPLAY' button\nif(mouseY>221&&mouseX>98&&mouseY<273&&mouseX<305){\nscene=\"freeplay\";\n}\n}\n};\nkeyPressed = function(){\nkeys[keyCode]=true;\nmoving=true;\n};\nkeyReleased = function(){\nkeys[keyCode]=false;\nmoving=false;\n};\ndraw= function() {\nif(scene===\"home\"){\nmoving=false;\nspaceBackground();\nfill(255, 255, 255);\ntextSize(10);\ntext(mouseX+\",\"+mouseY,5,10);\ntextFont(createFont(\"Arial Bold\"),50);\ntext(\"Among ₛUs\",75,75);\nbutton(0,150,\"ONLINE\");\nbutton(210,150,\"PUBLIC\");\nbutton(100,220,\"FREEPLAY\");\n}\nelse{\nif(scene===\"freeplay\"){\nmoving=false;\nbackground(0);\nTheSkeld(sx,sy);\nAmongUsGuy(175,175,pos);\nfill(255, 255, 255);\ntextSize(10);\ntext(sx+\",\"+sy,0,8);\nuse(b);\nb=\"use\";\nif(role===\"imposter\"){\nif(inVent===false || canVent===false){\nb=\"sabotage\";\n}\nif(inVent===true){\nb=\"vent\";\n}\nif(canVent===true){\nb=\"vent\";\n}\nif(canCallMeeting===true){\nb=\"use\";\n}\n}\nif(keys[RIGHT]||keys[68]){\nsx-=2;\npos=\"right\";\nmoving=\"true\";\n}\nif(keys[LEFT]||keys[65]){\nsx+=2;\npos=\"left\";\nmoving=\"true\";\n}\nif(keys[UP]||keys[87]){\nsy+=2;\nmoving=\"true\";\n}\nif(keys[DOWN]||keys[83]){\nsy-=2;\nmoving=\"true\";\n}\n}\n}\nif(error===true){\nthrow {\n    message: \"Change 'error' to false to try freeplay\",\n    };\n}\n};\n//}\n",
+    "configVersion": 4,
+    "created": "2021-05-24T15:08:10.834166Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        24,
+        82
+      ],
+      [
+        83,
+        107
+      ],
+      [
+        109,
+        189
+      ],
+      [
+        190,
+        272
+      ],
+      [
+        273,
+        308
+      ],
+      [
+        310,
+        391
+      ]
+    ],
+    "id": "5160013607682048"
+  },
+  "slug": "wip-among-us",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 6,
+  "title": "WIP Among ₛUs",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "WIP Among ₛUs",
+  "upVoted": false,
+  "url": "/computer-programming/wip-among-us/6137756248915968",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

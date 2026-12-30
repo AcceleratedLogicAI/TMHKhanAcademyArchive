@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-06-27T15:42:38.032887Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6469659425882112",
+  "imagePath": "/computer-programming/pixel-art-tool-ai/6469659425882112/5958817226801152.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJe_74O_Cww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Made using Gemini for the most part, but Gemini isn't the best at writing PJS code, so I had to debug a lot.\n// --- 1. INITIAL VARIABLE DECLARATIONS ---\nvar gridSize = 16;\nvar cellSize = 320 / gridSize; // Dynamic cell calculation inside 320x320 workspace\nvar grid = [];\nvar history = []; // Stack to preserve board history states for Undoing\nvar selectedColorIndex = 0;\n\nvar palette = [\n    { r: 0, g: 0, b: 0 },       // Black\n    { r: 255, g: 255, b: 255 }, // White\n    { r: 255, g: 0, b: 0 },     // Red\n    { r: 255, g: 128, b: 0 },   // Orange\n    { r: 255, g: 255, b: 0 },   // Yellow\n    { r: 0, g: 255, b: 0 },     // Green\n    { r: 0, g: 255, b: 255 },    // Cyan\n    { r: 0, g: 0, b: 255 },     // Blue\n    { r: 128, g: 0, b: 128 },   // Purple\n    { r: 255, g: 105, b: 180 }  // Pink\n];\n\n// Rebuilds/resizes the canvas map array matrix\nvar initGrid = function() {\n    grid = [];\n    for (var i = 0; i < gridSize * gridSize; i++) {\n        grid.push(1); // Default layout fills with white (palette slot 1)\n    }\n    history = []; // Clear canvas history timelines upon format change\n};\n\n// Captures active canvas snapshot before a stroke structural mutation\nvar saveState = function() {\n    var state = [];\n    for (var i = 0; i < grid.length; i++) {\n        state.push(grid[i]);\n    }\n    history.push(state);\n    \n    // Limits history stack depth to prevent heap size memory overflows\n    if (history.length > 25) {\n        history.shift();\n    }\n};\n\n// Pops the previous matrix state off the history stack\nvar undo = function() {\n    if (history.length > 0) {\n        grid = history.pop();\n    }\n};\n\n// Run initial system configuration boot\ninitGrid();\n\n// --- 2. INPUT HANDLERS & TRACKERS ---\nmousePressed = function() {\n    // Saves state only if starting a drawing gesture inside grid limits\n    if (mouseX >= 0 && mouseX < 320 && mouseY >= 0 && mouseY < 320) {\n        saveState();\n    }\n};\n\nmouseClicked = function() {\n    // Palette selection layout scanner bounds\n    if (mouseY >= 330 && mouseY <= 355) {\n        for (var i = 0; i < palette.length; i++) {\n            var btnX = 10 + (i * 20);\n            if (mouseX >= btnX && mouseX <= btnX + 16) {\n                selectedColorIndex = i;\n            }\n        }\n    }\n\n    // EXPORT Button coordinate trigger matrix (Optimized to Array format)\n    if (mouseX >= 220 && mouseX <= 270 && mouseY >= 325 && mouseY <= 350) {\n        println(\"// --- GENERATED ARRAY PIXEL ART CODE ---\");\n        println(\"var artGridSize = \" + gridSize + \";\");\n        println(\"var artCellSize = 320 / artGridSize;\");\n        \n        // Print the custom palette dictionary maps\n        println(\"var artPalette = [\");\n        for (var pIdx = 0; pIdx < palette.length; pIdx++) {\n            var cp = palette[pIdx];\n            var trailingComma = (pIdx < palette.length - 1) ? \",\" : \"\";\n            println(\"    { r: \" + cp.r + \", g: \" + cp.g + \", b: \" + cp.b + \" }\" + trailingComma);\n        }\n        println(\"];\");\n\n        // Construct linear map grid contents safely layout row by row\n        println(\"var artData = [\");\n        for (var r = 0; r < gridSize; r++) {\n            var rowString = \"    \";\n            for (var c = 0; c < gridSize; c++) {\n                var idx = (r * gridSize) + c;\n                rowString = rowString + grid[idx];\n                if (r !== gridSize - 1 || c !== gridSize - 1) {\n                    rowString = rowString + \", \";\n                }\n            }\n            println(rowString);\n        }\n        println(\"];\");\n\n        // Universal dynamic rendering compiler engine string\n        println(\"noStroke();\");\n        println(\"for (var i = 0; i < artData.length; i++) {\");\n        println(\"    if (artData[i] !== 1) {\");\n        println(\"        var cIdx = artData[i];\");\n        println(\"        fill(artPalette[cIdx].r, artPalette[cIdx].g, artPalette[cIdx].b);\");\n        println(\"        var col = i % artGridSize;\");\n        println(\"        var row = floor(i / artGridSize);\");\n        println(\"        rect(col * artCellSize, row * artCellSize, artCellSize, artCellSize);\");\n        println(\"    }\");\n        println(\"}\");\n        println(\"// -----------------------------------------\");\n    }\n\n    // CLEAR Button coordinate trigger matrix\n    if (mouseX >= 280 && mouseX <= 330 && mouseY >= 325 && mouseY <= 350) {\n        saveState();\n        for (var k = 0; k < grid.length; k++) {\n            grid[k] = 1;\n        }\n    }\n\n    // Dynamic Grid Matrix Format switchers (Row click handling zone)\n    if (mouseY >= 360 && mouseY <= 385) {\n        if (mouseX >= 220 && mouseX <= 270) {\n            gridSize = 8;\n            cellSize = 320 / gridSize;\n            initGrid();\n        }\n        if (mouseX >= 280 && mouseX <= 330) {\n            gridSize = 16;\n            cellSize = 320 / gridSize;\n            initGrid();\n        }\n        if (mouseX >= 340 && mouseX <= 390) {\n            gridSize = 32;\n            cellSize = 320 / gridSize;\n            initGrid();\n        }\n    }\n};\n\nkeyPressed = function() {\n    // Uses absolute ASCII definitions for character filtering: 'Z' = 90, 'z' = 122\n    if (keyCode === 122 || keyCode === 90) {\n        undo();\n    }\n};\n\n// --- 3. RUNTIME RENDER PIPELINE ---\ndraw = function() {\n    background(240, 240, 240);\n\n    // Continuous block painting tracking mechanism\n    if (mouseIsPressed) {\n        if (mouseX >= 0 && mouseX < 320 && mouseY >= 0 && mouseY < 320) {\n            var col = floor(mouseX / cellSize);\n            var row = floor(mouseY / cellSize);\n            var index = (row * gridSize) + col;\n            \n            if (index >= 0 && index < grid.length) {\n                grid[index] = selectedColorIndex;\n            }\n        }\n\n        // Real-time RGB Slider Drag Processing Logic\n        if (mouseX >= 10 && mouseX <= 110) {\n            var activeColor = palette[selectedColorIndex];\n            var newValue = floor(map(mouseX, 10, 110, 0, 255));\n            newValue = constrain(newValue, 0, 255);\n            \n            if (mouseY >= 353 && mouseY <= 361) {\n                activeColor.r = newValue;\n            }\n            if (mouseY >= 365 && mouseY <= 373) {\n                activeColor.g = newValue;\n            }\n            if (mouseY >= 377 && mouseY <= 385) {\n                activeColor.b = newValue;\n            }\n        }\n    }\n\n    // Render Canvas Working Grids\n    for (var r = 0; r < gridSize; r++) {\n        for (var c = 0; c < gridSize; c++) {\n            var idx = (r * gridSize) + c;\n            var cellColor = palette[grid[idx]];\n            fill(cellColor.r, cellColor.g, cellColor.b);\n            stroke(225, 225, 225);\n            rect(c * cellSize, r * cellSize, cellSize, cellSize);\n        }\n    }\n\n    // Render Console UI Control deck wrapper\n    fill(40, 44, 52);\n    noStroke();\n    rect(0, 320, 400, 80);\n\n    // Draw Palette System Interfaces\n    for (var i = 0; i < palette.length; i++) {\n        var btnX = 10 + (i * 20);\n        fill(palette[i].r, palette[i].g, palette[i].b);\n        if (i === selectedColorIndex) {\n            stroke(255, 255, 255);\n            strokeWeight(2);\n        } else {\n            stroke(0, 0, 0);\n            strokeWeight(1);\n        }\n        rect(btnX, 330, 16, 16);\n    }\n    strokeWeight(1); // Standardized normalization\n\n    // --- COLOR PICKER MIXER SLIDERS ---\n    var currentSelection = palette[selectedColorIndex];\n    \n    // Red Slider Track & Knob\n    stroke(150, 40, 40);\n    fill(255, 0, 0);\n    rect(10, 356, 100, 3);\n    var rx = map(currentSelection.r, 0, 255, 10, 110);\n    stroke(0, 0, 0);\n    rect(rx - 2, 353, 5, 9);\n    \n    // Green Slider Track & Knob\n    stroke(40, 150, 40);\n    fill(0, 255, 0);\n    rect(10, 368, 100, 3);\n    var gx = map(currentSelection.g, 0, 255, 10, 110);\n    stroke(0, 0, 0);\n    rect(gx - 2, 365, 5, 9);\n    \n    // Blue Slider Track & Knob\n    stroke(40, 40, 150);\n    fill(0, 0, 255);\n    rect(10, 380, 100, 3);\n    var bx = map(currentSelection.b, 0, 255, 10, 110);\n    stroke(0, 0, 0);\n    rect(bx - 2, 377, 5, 9);\n\n    // Render Status and Keymap Instruction Strings\n    fill(200, 200, 200);\n    noStroke();\n    textSize(10);\n    text(\"Z: Undo\", 125, 365);\n    text(\"RGB Mixer\", 125, 380);\n\n    // Export Trigger Interface Block\n    fill(46, 204, 113);\n    stroke(0, 0, 0);\n    rect(220, 325, 50, 25);\n    fill(255, 255, 255);\n    textSize(11);\n    text(\"EXPORT\", 225, 342);\n\n    // Reset Canvas Interface Block\n    fill(231, 76, 60);\n    stroke(0, 0, 0);\n    rect(280, 325, 50, 25);\n    fill(255, 255, 255);\n    text(\"CLEAR\", 288, 342);\n\n    // 8x8 Presets Switch Engine Interactor\n    if (gridSize === 8) { fill(52, 152, 219); } else { fill(100, 110, 120); }\n    stroke(0, 0, 0);\n    rect(220, 360, 50, 25);\n    fill(255, 255, 255);\n    text(\"8x8\", 235, 377);\n\n    // 16x16 Presets Switch Engine Interactor\n    if (gridSize === 16) { fill(52, 152, 219); } else { fill(100, 110, 120); }\n    stroke(0, 0, 0);\n    rect(280, 360, 50, 25);\n    fill(255, 255, 255);\n    text(\"16x16\", 290, 377);\n\n    // 32x32 Presets Switch Engine Interactor\n    if (gridSize === 32) { fill(52, 152, 219); } else { fill(100, 110, 120); }\n    stroke(0, 0, 0);\n    rect(340, 360, 50, 25);\n    fill(255, 255, 255);\n    text(\"32x32\", 350, 377);\n};",
+    "configVersion": 0,
+    "created": "2026-06-29T10:20:34.61519Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5958817226801152"
+  },
+  "slug": "pixel-art-tool-ai",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "Pixel Art Tool (AI)",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Pixel Art Tool (AI)",
+  "upVoted": false,
+  "url": "/computer-programming/pixel-art-tool-ai/6469659425882112",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

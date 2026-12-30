@@ -1,0 +1,85 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-01-23T02:42:55.130749Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_693661413396782522804495",
+    "kaid": "kaid_693661413396782522804495",
+    "nickname": "Kopter Coding",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/KopterC/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5443204968562688",
+  "imagePath": "/computer-programming/khan-academy-news/5443204968562688/4901178015432704.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgN3UjtLVCQw",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n<html>\n    <!--————————————————————————————————————————\n    \n    This will be released next month\n    \n    ————————————————————————————————————————-->\n    <head>\n        <meta charset=\"utf-8\">\n        \n        <title>Khan Academy News</title>\n        \n        <link href=\"https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@500&display=swap\" rel=\"stylesheet\">\n        <link href=\"https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap\" rel=\"stylesheet\"> \n        \n        <style>\n        body\n        {\n            background: url(\"https://www.khanacademy.org/computer-programming/background/5421609616359424/6547509523202048.png\");\n            background-attachment: fixed;\n            font-family: Roboto;\n            margin: 0;\n        }\n        footer\n        {\n            color: white;\n            background-color: rgb(8, 163, 129);\n            text-align: center;\n            padding: 5px;\n            padding-right: 15px;\n            padding-left: 15px;\n            margin: 0px;\n        }\n        hr\n        {\n            border: 1px solid white;\n        }\n        abbr\n        {\n            text-decoration: none;\n        }\n        .imgclass\n        {\n            margin-right: 10px;\n            margin-left: 10px;\n        }\n        [href]\n        {\n            text-decoration: none;\n            color: rgb(65, 176, 109);\n        }\n        [href]:visited\n        {\n            color: rgb(21, 99, 53);\n        }\n        [href]:hover\n        {\n            color: rgb(0, 0, 0);\n        }\n        .btn\n        {\n            border: none;\n            outline: none;\n            color: white;\n            background-color: rgb(8, 163, 129);\n            text-align: center;\n            text-decoration: none;\n            font-size: 20px;\n            display: inline-block;\n            padding: 10px 10px;\n            margin: 2px -3px;\n            cursor: pointer;\n        }\n        .btn:hover\n        {\n            background-color: rgb(22, 130, 107);\n        }\n        .center\n        {\n            display: block;\n            padding-top: 5px;\n            padding-bottom: 5px;\n            margin-left: auto;\n            margin-right: auto;\n        }\n        .content\n        {\n            background-color: white;\n            font-size: 20px;\n            padding-top: 1px;\n            padding-right: 35px;\n            padding-bottom: 5px;\n            padding-left: 35px;\n        }\n        .content2\n        {\n            background-color: white;\n            color: rgb(0, 0, 0);\n            border-left: solid;\n            border-width: 10px;\n            border-color: rgb(46, 179, 148);\n            font-size: 18px;\n            padding-top: 3px;\n            padding-right: 15px;\n            padding-bottom: 1px;\n            padding-left: 15px;\n            margin-top: 25px;\n            margin-right: 20px;\n            margin-bottom: 25px;\n            margin-left: 20px;\n        }\n        .sample\n        {\n            font-size: 25px;\n        }\n        .notice\n        {\n            background-color: rgb(245, 215, 81);\n            color: white;\n            font-size: 21px;\n            padding-top: 10px;\n            padding-right: 10px;\n            padding-bottom: 10px;\n            padding-left: 10px;\n            margin: 0;\n        }\n        #header\n        {\n            color: white;\n            /*background-image: url(https://www.kasandbox.org/programming-images/seasonal/fireworks-over-harbor.png);*/\n            background-color: rgb(8, 163, 129);\n            font-family: Roboto, Arial;\n            font-size: 40px;\n            text-align: center;\n            margin: 0;\n            padding-top: 25px;\n            padding-bottom: 10px;\n            line-height: 75px;\n            letter-spacing: -3px;\n        }\n        #header2\n        {\n            color: rgb(49, 148, 126);\n            border: solid;\n            border-color: rgb(49, 148, 126);\n            padding-left: 10px;\n            margin: 0;\n        }\n    </style>\n    </head>\n    <body>\n        <div id=\"header\">\n        <h3>Khan Academy<br><b style = \"font-size: 120px; letter-spacing: -10px\">NEWS</b></h3>\n        </div>\n        \n        <!-- Notice -->\n        <div>\n        <p class=\"notice\"><img src=\"https://www.kasandbox.org/programming-images/creatures/Hopper-Happy.png\" alt=\"Hopper-Happy\" height = \"75px\" style = \"float: left\" class = \"imgclass\"> * This is only a sample webpage. Please let us know if we're violating any rules in the guidelines. We try our best to understand and follow them.</p>\n        </div>\n        \n        <!-- Join -->\n        <div class=\"content\">\n            <p class=\"sample\"><b>Help us grow, participate!<br>Bring back newspapers to life!</b></p>\n            <p style=\"font-size: 22px\">Join us in our journey as we build a Khan paper anyone can contribute to. One that is compliant to the guidelines. We could really use some help.</p>\n            <p style=\"color: rgb(43, 153, 90)\">\n                <br><b>#YouCanLearnAnything</b>\n            </p>\n        </div>\n        \n        <!-- Tabs -->\n        <div style = \"background-color: rgb(8, 163, 129); text-align: center\">\n            <button class = \"btn\"><a style=\"color:#FFF\"href=\"https://khanacademy.org\">Latest Issue</a></button>\n            <!--<button class = \"btn\">Headlines</button>\n            <button class = \"btn\">News</button>\n            <button class = \"btn\">Opinion</button>\n            <button class = \"btn\">Feature</button>\n            <button class = \"btn\">Other sections</button>\n            <button class = \"btn\">≡</button>-->\n        </div>\n        \n        <div id=\"about\" class=\"content2\">\n            <h2 style=\"color: rgb(5, 89, 71)\">About</h2><!--<img src=\"https://www.khanacademy.org/images/avatars/svg/toothy.svg\" alt=\"Toothy\" height = \"90px\" style = \"float: left; margin-top: 0\">-->\n            <p> Khan Academy News (KAN) was founded by <abbr title =\"Our Founder\"><a href=\"https://www.khanacademy.org/profile/kaid_693661413396782522804495\">Kopter Coding</a></abbr> on October 2020. He wanted to create a paper everyone can provide articles to. We currently have a few members.</p>\n            <p>Through KAN, not only do we exercise our coding skills  but our creativity, reading, writing and language abilities too.</p>\n        </div>\n        \n        <!-- KAN About and FAQ-->\n        <div id=\"FAQ\" class = \"content2\">\n            <h2 style = \"color: rgb(5, 89, 71)\">FAQ</h2>\n            <p><b>Who can join?</b><br>\n            Anyone, as long as you follow the guidelines. You can participate as a writer, an editor, a reviewer, and/or a coder. There is no need to sign up if you want to participate as a writer. However if you join as a writer you will have more controol about how your writing will be edited.</p>\n            <p><b>What topics can we write about?</b><br>\n            You can write about mostly anything, but be sure to keep it  related to Khan Academy, and appropriate for everyone. These topics include but are not limited to: art, comics, computer programming, computer science, entertainment, history, literature, news, opinions, reviews, trivias, word puzzles, etc.</p>\n            <p><b>Will we need to use a fixed format/style for writing?</b><br>\n            There is no need for a fixed format nor style. You can use any format you want. Write in any way you like. But again, remember to keep it appropriate and related to Khan Academy.</p>\n            <p><b>How can I submit my work?</b>There are two ways to submit work. If you are a member you will have a thread where you can post your writing. If you aren't a member or want to submit something anonymously you can go here <abbr title = \"Here is where you can submit articles, reviews, and short stories\"><a href = \"https://forms.gle/Abkp7UPdMHnxjfR56\">here</a></abbr>.</p>\n            <p><b>What happens to our submitted article?</b><br>\n            After you submit your composition, your work will get proofread and edited (by our editors). The work will be sent to the current manager, if it passes it will get put into our latest issue.</p>\n            \n            <p id = \"requirements\"><b>What am I supposed to do as an editor?</b><br>\n            As an editor, you will look for and correct grammatical, spelling and punctuational errors on the written works that will be given to you. You are expected to know about English language arts and grammar. You can prepare the article for formatting by using and placing tags like <code>&ltp&gt</code> and  <code>&lt/p&gt</code> before and after each paragraph, and <code>&ltbr&gt</code> for a line break.</p>\n            <p>After you get accepted to the team, visit the link to the temporary KAN Members Page. Write <code>[Your Name]'s editing thread</code> in the Tips and Thanks section.</p>\n            <p><b>Can editors/reviewers/coders write too?</b><br>\n            Yes, they can. If you're an editor and you've written something, it will be edited by your fellow editor.</p>\n            <p><b>What if I go in active?</b><br>\n            You will need to inform <abbr title = \"Our Founder\"><a href = \"https://www.khanacademy.org/profile/kaid_693661413396782522804495\">Kopter Coding</a></abbr> before you go inactive. This only applies to the editors, reviewers, and coders of KAN. As for writers, you don't need to tell Kopter Coding about your inactivity.</p>\n            <p>If you are an editor, head to your editing thread and comment your message there. You can write your message in a format like:</p>\n            <p style=\"font-size: 17px\"><code><b>mm/dd/yyyy</b><br><br>Status: [choose one: active, partially inactive, semi-active, partially active, inactive]<br>Info: [information]</code></p>\n            <p><b>How frequent will you be posting issues?</b><br>\n            We'll be publishing monthly for now. We hope to post weekly in the future.</p>\n            <p><b>How long will the published issues be?</b><br>\n            The length of our issues will depend on the number of submitted and passed written works.</p>\n            <p><b>I have some questions, concerns, suggestions and/or ideas about the paper, where can I tell them?</b><br>\n            Go down to the <abbr title=\"Tips&Thanks\">T&T</abbr>, you can talk to our founder, <abbr title = \"Our Founder\"><a href = \"https://www.khanacademy.org/profile/kaid_693661413396782522804495\">Kopter Coding</a></abbr>, there.</p>\n        </div>\n        <div id=\"FAQ\" class = \"content2\">\n            <h2 style = \"color: rgb(5, 89, 71)\">Joining</h2>\n            <p><b>How do I join?</b><br>\n            All you have to do to join is to go down into the T&T and say the position that you want.</p>\n            <p><b>Avalable positions</b><br></p>\n            <ul>\n                <li>Writer <span style = \"color: #11AA11\">(Available)</span></li>\n                <p>When you join please include a sample composition with your aplication.</p>\n                <li>Editor <span style = \"color: #11AA11\">(Available)</span></li>\n                <p>Make sure you fit all of the requirements (in the FAQ)</p>\n            </ul>\n        </div>\n        \n    <footer>\n            <!--<img src = \"https://www.kasandbox.org/programming-images/avatars/mr-pants-with-hat.png\" width = \"150px\" class = \"center\">-->\n            <!--<abbr title=\"Here is where you can submit articles, reviews, and short stories\"><a href = \"https://forms.gle/Abkp7UPdMHnxjfR56\"><img src = \"https://www.khanacademy.org/computer-programming/i/6463087159492608/latest.png\" width=\"30%\" style=\" padding-top: 10px\" class = \"imgclass\"></a></abbr>-->\n            <p><b style = \"font-size: 30px\">Participate!</b><br>#YouCanLearnAnything</p>\n        <hr>\n        <p style=\"font-family: Josefin Sans; font-size: 25px\"><b>Khan Academy News</b></p>\n        <p style=\"margin-top: -20px\">Created by <a style=\"color:#FFF;\" href=\"https://www.khanacademy.org/profile/kaid_1022771308406748622482319/projects\">Jhade (@RechtXV)</a></p>\n    </footer>\n    </body>\n</html>\n",
+    "configVersion": 4,
+    "created": "2021-01-23T18:16:44.845247Z",
+    "editorType": "ace_webpage",
+    "folds": [
+      [
+        7,
+        149
+      ],
+      [
+        156,
+        158
+      ],
+      [
+        161,
+        167
+      ],
+      [
+        170,
+        178
+      ],
+      [
+        180,
+        184
+      ],
+      [
+        228,
+        235
+      ]
+    ],
+    "id": "4901178015432704"
+  },
+  "slug": "khan-academy-news",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 6,
+  "title": "Khan Academy News",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Khan Academy News",
+  "upVoted": false,
+  "url": "/computer-programming/khan-academy-news/5443204968562688",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

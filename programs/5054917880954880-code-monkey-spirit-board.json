@@ -1,0 +1,93 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2025-11-01T05:15:19.894519Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1078378520650574901650073",
+    "kaid": "kaid_1078378520650574901650073",
+    "nickname": "1001programmer1001",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/programmer1001/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5054917880954880",
+  "imagePath": "/computer-programming/code-monkey-spirit-board/5054917880954880/5789052614328320.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKfFvK39CAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n\nvar yourQuestion = \"Type your question here\";\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nrectMode(CENTER);\ntextAlign(CENTER,CENTER);\n\n\nvar member = {};\n\nvar gotoTest = true;\nvar topRow = [\"Q\", \"W\", \"E\", \"R\", \"T\", \"Y\", \"U\", \"I\", \"O\", \"P\"];\nvar midRow = [\"A\", \"S\", \"D\", \"F\", \"G\", \"H\", \"J\", \"K\", \"L\"];\nvar bottomRow = [\"Z\", \"X\", \"C\", \"V\", \"B\", \"N\", \"M\"];\nvar pQuestion = \"\";\nvar startX = 50;\nvar startY = 140;\nvar spacing = 50;\nfor (var i in topRow) {\n    member[topRow[i]] = [startX + i * spacing, startY];\n}\n\nfor (var i in midRow) {\n    member[midRow[i]] = [10 + startX + i * spacing, startY + spacing];\n}\n\nfor (var i in bottomRow) {\n    member[bottomRow[i]] = [40 + startX + i * spacing, startY + spacing * 2];\n}\n\nvar goto = function(point0, point1) {\n    if (point0[0] > point1[0]) {\n        point0[0]--;\n        gotoTest = false;\n    } else if (point0[0] < point1[0]) {\n        point0[0]++;\n        gotoTest = false;\n    }\n    \n    if (point0[1] > point1[1]) {\n        point0[1]--;\n        gotoTest = false;\n    } else if (point0[1] < point1[1]) {\n        point0[1]++;\n        gotoTest = false;\n    }\n};\n\nvar device = function() {\n    this.secretMessages = [];\n    \n    \n    \n    this.addMessage = function(message, rarity) {\n        var commonRarity = 40;\n        var uncommonRarity = 30;\n        var rareRarity = 10;\n        var legendaryRarity = 1;\n        \n        \n        if (rarity === \"C\") {\n            for (var i = 0; i < commonRarity; i++) {\n                this.secretMessages.push(message);\n            }\n        } else if (rarity === \"U\") {\n            for (var i = 0; i < uncommonRarity; i++) {\n                this.secretMessages.push(message);\n            }\n        } else if (rarity === \"R\") {\n            for (var i = 0; i < rareRarity; i++) {\n                this.secretMessages.push(message);\n            }\n        } else if (rarity === \"L\") {\n            for (var i = 0; i < legendaryRarity; i++) {\n                this.secretMessages.push(message);\n            }\n        }\n    };\n    \n    {\n    this.addMessage(\"No\", \"C\");\n    this.addMessage(\"Yes\", \"C\");\n    this.addMessage(\"Maybe\", \"C\");\n    this.addMessage(\"Ask again later\", \"C\");\n    this.addMessage(\"Unclear\", \"U\");\n    this.addMessage(\"Definitely\", \"C\");\n    this.addMessage(\"Probably\", \"C\");\n    this.addMessage(\"Probably not\", \"C\");\n    this.addMessage(\"Doubtful\", \"U\");\n    this.addMessage(\"Certainly\", \"U\");\n    this.addMessage(\"Focus than try again\", \"R\");\n    this.addMessage(\"I do not know\", \"U\");\n    this.addMessage(\"Possibly\", \"U\");\n    this.addMessage(\"That seems likely\", \"C\");\n    this.addMessage(\"That seems unlikely\", \"C\");\n    this.addMessage(\"No chance\", \"U\");\n    this.addMessage(\"Of course\", \"U\");\n    this.addMessage(\"Without a doubt\", \"U\");\n    this.addMessage(\"Do not count on it\", \"R\");\n    this.addMessage(\"You already know\", \"R\");\n    this.addMessage(\"It is certain\", \"C\");\n    this.addMessage(\"Outlook good\", \"C\");\n    this.addMessage(\"Outlook not so good\", \"C\");\n    this.addMessage(\"Outlook is software for emails\", \"R\");\n    this.addMessage(\"Signs point to yes\", \"U\");\n    this.addMessage(\"Cannot predict now\", \"R\");\n    this.addMessage(\"Better not tell you now\", \"R\");\n    this.addMessage(\"The future is buffering\", \"L\");\n    this.addMessage(\"Yes but in a different timeline\", \"L\");\n    this.addMessage(\"You are asking the wrong question about that\", \"L\");\n    this.addMessage(\"For entertainment purposes only\", \"L\");\n    } // add messages\n    \n    this.messageToMake = \"\";\n    this.p0 = [300, 400];\n    this.p1 = [];\n    this.steps = [\n        \"Wait for question\", \"Decide message\", \"Move to letters\", \"Move to rest\"];\n    this.step = 0;\n    this.currentLetter = 0;\n    this.messageDrawn = \"\";\n    this.atRest = [300, 400];\n    \n    this.draw = function() {\n        pushMatrix();\n        translate(this.p0[0], this.p0[1]);\n        noFill();\n        for (var i = 0; i < 30; i++) {\n            stroke(255 - i * 5, 0 + i * 15, 0);\n            arc(0, 0, 40 + i * 2, 40 + i * 2, 0, 360);\n            \n        }\n        \n        \n        for (var i = 0; i < 3; i++) {\n            \n            stroke(\n                (frameCount * 3) % 255, \n            (180 + frameCount * 2) % 255, \n            0);\n            \n            triangle(\n                0, -45, \n            21 + i * 6, 21 + i * 3, \n            -21 - i * 6, 21 + i * 3);\n        }\n        popMatrix();\n        \n        colorMode(HSB);\n        fill((frameCount * 0.2) % 255, 255, 255);\n        text(this.messageDrawn, 300, 30);\n        colorMode(RGB);\n        \n        fill(255, 255, 255);\n        text(yourQuestion, 300, 520);\n        \n        text(\"Don't forget a question mark at the end.\", 300, 570);\n        \n    };\n    this.update = function() {\n    \n    if (yourQuestion !== pQuestion) {\n        pQuestion = yourQuestion;\n        this.step = 0;\n        this.messageDrawn = \"\";\n        this.messageToMake = \"\";\n        this.currentLetter = 0;\n    }\n    \n    if (this.step === 0) {\n        if (yourQuestion.length > 0 && yourQuestion[yourQuestion.length - 1] === \"?\") {\n            this.step = 1;\n        }\n    }\n    \n    else if (this.step === 1) {\n        this.messageToMake = this.secretMessages[floor(random(this.secretMessages.length))];\n        this.step = 2;\n    }\n    \n    else if (this.step === 2) {\n        if (this.messageToMake[this.currentLetter] === \" \") {\n            this.currentLetter++;\n            this.messageDrawn += \" \";\n            return;\n        }\n        \n        var letterToMatch = this.messageToMake[this.currentLetter].toUpperCase();\n        this.p1[0] = member[letterToMatch][0];\n        this.p1[1] = member[letterToMatch][1];\n        \n        gotoTest = true;\n        goto(this.p0, this.p1);\n        \n        if (gotoTest) {\n            this.messageDrawn += this.messageToMake[this.currentLetter];\n            this.currentLetter++;\n            if (this.currentLetter === this.messageToMake.length) {\n                this.step = 3;\n            }\n        }\n    }\n    \n    else if (this.step === 3) {\n        this.p1[0] = this.atRest[0];\n        this.p1[1] = this.atRest[1];\n        goto(this.p0, this.p1);\n    }\n};\n\n    this.run = function() {\n        this.draw();\n        this.update();\n    };\n};\nvar magic = new device();\n\n\n\n\n\nvar pnts = [];\n\nfor (var i = 0; i < 200; i++) {\n    pnts.push([floor(random(0, 600)), 0 + i % 200]);\n    pnts.push([floor(random(0, 600)), 400 + i % 200]);\n    pnts.push([floor(random(0, 600)), 200 + i % 200]);\n}\nvar drawPnts = function() {\n    noStroke();\n    \n    for (var i in pnts) {\n        fill(45, 120 + i % 100, 64, 200);\n        text(i%2, pnts[i][0], pnts[i][1]);\n        pnts[i][1]+= 0.5 + (i%4) * 0.2;\n        if (pnts[i][1] > height) {\n            pnts[i][1] = 0;\n        }\n    }\n};\n\n\n\ndraw = function() {\n    background(41, 41, 41);\n    drawPnts();\n    textSize(20);\n    stroke(0);\n    for (var Key in member) {\n        var t = member[Key];\n        fill(209, 209, 209);\n        rect(t[0], t[1], 40, 40);\n        fill(0, 0, 0);\n        text(Key, t[0], t[1]);\n    }\n    \n    magic.run();\n};\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+    "configVersion": 0,
+    "created": "2025-11-01T05:21:18.211104Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        42,
+        44
+      ],
+      [
+        46,
+        48
+      ],
+      [
+        50,
+        52
+      ],
+      [
+        54,
+        70
+      ],
+      [
+        72,
+        238
+      ],
+      [
+        247,
+        251
+      ],
+      [
+        252,
+        263
+      ],
+      [
+        267,
+        281
+      ]
+    ],
+    "id": "5789052614328320"
+  },
+  "slug": "code-monkey-spirit-board",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 3,
+  "title": "Code Monkey Spirit Board",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Code Monkey Spirit Board",
+  "upVoted": false,
+  "url": "/computer-programming/code-monkey-spirit-board/5054917880954880",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

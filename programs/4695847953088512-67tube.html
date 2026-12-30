@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+ 
+    <title>67tube</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family:roboto;
+            
+        }
+        
+        /*thanks to google for all the ways to remove scrollbar*/
+        ::-webkit-scrollbar {
+          display: none;
+        }
+        
+        /* For Firefox */
+        html {
+          scrollbar-width: none; /* "none" hides the scrollbar */
+        }
+        
+        /* For Internet Explorer and Edge (older versions) */
+        body {
+          -ms-overflow-style: none;
+        }
+        body{
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: rgb(36, 36, 36);
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-gallery{
+            display: flex;
+            flex-direction: column;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+            height: 100vh;
+            width: 60vw;
+            padding: 10px;
+            margin-left:19vw;
+        }
+
+        .video{
+            flex-shrink: 0;
+            height: 80vh;
+            scroll-snap-stop: always;
+            width: 100%;
+            height:100%;
+            margin-bottom: 10px;
+            scroll-snap-align: start;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgb(0, 0, 0);
+        }
+
+        .video img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .toolbar{
+            position: fixed;
+            top: 50%;
+            width:10%;
+            right: 0%;
+            height:36.5%;
+            transform: translateY(-50%);
+            color:rgb(189, 189, 189);
+            background-color: rgb(41, 41, 41);
+            padding-left: 20px;
+
+            border-radius:2px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
+        }
+
+        .video-info{
+            margin-bottom: 3px;
+        }
+
+        .buttoncl{
+            padding: 10px 14px;
+            font-size: 16px;
+
+            cursor: pointer;
+            border: none;
+            background-color: rgb(76, 118, 255);
+            color: white;
+            position:relative;
+            left:-17px;
+            border-radius: 5px;
+            transition:  0.3s ease;
+        }
+
+        .buttoncl:hover {
+            opacity: 0.8;
+        }
+        
+        .caption{
+            position:fixed;
+            
+            
+            width:auto;
+            height:9%;
+            background:rgba(41, 41, 41, 0.6);
+            border-radius:2px;
+            color:white;
+            font-size:25px;
+            text-align:center;align-items: center;
+            justify-content: center;
+            align-content: center;
+        }
+        #headering{
+            text-shadow: 15px 10px 20px rgb(0, 0, 0);
+            position:fixed;
+            left:0%;
+            top:0%;
+            background: linear-gradient(rgb(7, 53, 191), rgb(194, 64, 64), rgb(194, 185, 64));
+            padding:10px;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            font-size:50px;
+
+
+        }
+        .tooltip {
+            position:relative;
+            display: inline-block;
+            cursor: pointer;
+            z-index:9999;
+        }
+
+  
+        .tooltip::before {
+            content:attr(data-tooltip);
+            position: absolute;
+            right:55px;
+            top: 50%;
+            transform:translateY(-50%);
+            background-color: #333;
+            color:white;
+            padding:8px 10px;
+            border-radius:6px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility:hidden;
+            transition: opacity 0.3s ease;
+            pointer-events:none;
+            font-size: 0.9rem;
+            z-index: 999;
+        }
+
+        .tooltip::after {
+            content: "";
+            position:absolute;
+            top: 50%;
+            right: 40px;
+            transform: translateY(-50%);
+            border-width: 6px;
+            border-style:solid;
+            border-color: transparent transparent transparent #333;
+            opacity: 0;
+            visibility:hidden;
+            transition:opacity 0.3s ease;
+        }
+
+        .tooltip:hover::before,.tooltip:hover::after {
+            opacity:1;
+            visibility:visible;
+        }
+         #alertpopup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgb(28, 28, 28);
+            color:white;
+            font-family:roboto;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+        #alertpopup h1{
+            font-weight:300;
+            font-size:22px;
+            text-decoration:underline;
+            text-decoration-style: wavy;
+            text-decoration-thickness:1px;
+            text-underline-offset:1px;
+        }
+        #alertpopup p{
+            font-weight:300;
+            margin-top:5px;
+        }
+        #popupOverlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            z-index: 999;
+        }
+        #alertpopup button {
+            margin-top: 10px;
+            font-family:roboto;
+            background:rgb(28, 110, 232);
+            padding:10px;
+            border-radius:3px;
+            border:none;
+            cursor:pointer;
+            color:white;
+
+        }
+        #hijk{
+            position:fixed;
+            left:0px;
+            top:0px;
+            z-index:1000;
+            width:200%;
+            height:200%;
+            display:none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="video-gallery" id="videoGallery">
+            <!--vids here-->
+        </div>
+        
+
+        <!--toolbar-->
+        <div class="toolbar">
+            <div class="video-info">
+
+            </div>
+            <button id="button1" class="buttoncl tooltip" class ="" data-tooltip = "Like">
+                <span class="material-symbols-outlined">
+                    thumb_up
+                </span>         
+                <span id="likes">0</span>
+            </button>
+            
+            <button id="button1" class="buttoncl tooltip" style = "background-color:rgb(212, 91, 120)" data-tooltip = "Share" onclick = "openPopup('sorry, Khan Academy doesnt allow sending, ok?pls be ok')">
+                <span class="material-symbols-outlined">
+                    send
+                </span>        
+            </button>
+            <button id="button2" class="buttoncl tooltip" style = "background-color:rgb(217, 175, 59)"data-tooltip = "Add" >
+                <span class="material-symbols-outlined" id = "saved">
+                    add_circle
+                </span>      
+            </button>
+            <button id="button1" class="buttoncl tooltip" style = "background-color:rgb(212, 200, 91)" onclick = "openPopup('Downloaded! Or at least i\'ll pretend it is')"data-tooltip = "Download" >
+                 <span class="material-symbols-outlined">
+                    download
+                </span>    
+            </button>
+           
+        </div>
+    </div>
+   <div class = "caption" id ="caption">
+  
+        <!--title/caps thing-->
+    </div>
+    <div style = "position:absolute;width:229px;height:80px;background:rgba(0, 0, 0,0.2);left:0;top:0;"></div> 
+    <h1 id= "headering" onclick = "document.getElementById('hijk').style.display='block'">67tube</h1>
+    <div id="popupOverlay"></div>
+    <div id="alertpopup">
+        <h1>Hey There!</h1>
+      
+        <p id="msg"></p>
+        <button onclick="closePopup()">OK</button>
+    </div>
+    <div id ="hijk">
+        <img src = "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Go_67.svg/500px-Go_67.svg.png" height="600px" width="600px">
+        <h1 style = "position:absolute;left:100px;">tube</h1>
+    </div>
+<!--    <video width="100" height="100" controls>-->
+<!--  <source src="https://upload.wikimedia.org/wikipedia/commons/6/6f/67_dance.webm" >-->
+<!--  Your browser does not support the video tag.-->
+<!--</video>-->
+    <script>
+        function openPopup(msgs) {
+            document.getElementById('msg').textContent = msgs;
+            document.getElementById('alertpopup').style.display = 'block';
+            document.getElementById('popupOverlay').style.display = 'block';
+        }
+        function closePopup() {
+            document.getElementById('alertpopup').style.display = 'none';
+            document.getElementById('popupOverlay').style.display = 'none';
+        }
+    </script>
+    <script type = "module">
+        
+
+        const videos = [
+            {
+                videolink: "https://upload.wikimedia.org/wikipedia/commons/e/e3/Animhorse.gif?20200207012559",
+                description: "POV you gotta go to the bathroom",
+                likes: 21,
+                added:false
+            },
+            {
+                videolink: "https://upload.wikimedia.org/wikipedia/commons/a/ae/Wikiquake.gif?20091118110117",
+                description: "Scientific diagram of a earthquake",
+                likes: 33,
+                added:false
+            },
+            {
+                videolink: "https://upload.wikimedia.org/wikipedia/commons/0/06/Rotating_line_sections.gif?20170916205934",
+                description: "How long can you stare  at this  fo",
+                likes: 72,
+                added:false
+            },
+            {
+                videolink: "https://upload.wikimedia.org/wikipedia/commons/a/a7/Globe_Spin.gif?20171115101832",
+                description: "...DAD we should move here lowk",
+                likes: 3,
+                added:false
+
+            },
+            {
+                videolink: "https://upload.wikimedia.org/wikipedia/commons/2/23/%28L%29Anntwanique_%2B_%28R%29Diana_00.gif",
+                description: "POV people in front of a green screen",
+                likes: 1,
+                added:false
+
+            }
+            //https://upload.wikimedia.org/wikipedia/commons/2/23/%28L%29Anntwanique_%2B_%28R%29Diana_00.gif
+        ];
+//https://upload.wikimedia.org/wikipedia/commons/a/a7/Globe_Spin.gif?20171115101832
+        
+        function rendvids() {
+            const videoGallery = document.getElementById("videoGallery");
+            videoGallery.innerHTML = ''; 
+            
+            videos.forEach((video,index)=>{
+                const videlem = document.createElement("div");
+                videlem.classList.add("video");
+                videlem.innerHTML = `
+                    <img src="${video.videolink}">
+                `;
+                videoGallery.appendChild(videlem);
+            });
+        }
+
+       
+        function updateToolbar(index) {
+            const likesCount = document.getElementById('likes');
+            const videoDescription = document.getElementById('caption');
+            
+            likesCount.textContent = videos[index].likes;
+            videoDescription.textContent = videos[index].description;
+            if(videos[index].added){
+                issaved.textContent = "check_circle"
+            }
+            else{
+                issaved.textContent = "add_circle"
+            }
+            
+        }
+
+        const issaved = document.getElementById("saved")
+        let videoind = 0; 
+        document.getElementById('button1').addEventListener('click', () => {
+            videos[videoind].likes += 1;
+            updateToolbar(videoind);
+        });
+        document.getElementById('button2').addEventListener('click', () => {
+            
+            videos[videoind].added=true;
+            
+            updateToolbar(videoind);
+        });
+
+
+        document.getElementById('videoGallery').addEventListener('scroll', () => {
+            const videlems = document.querySelectorAll('.video');
+            let closevideo = 0;
+            let inf = Infinity;
+
+            videlems.forEach((videlem, index)=>{
+                const rect=videlem.getBoundingClientRect();
+                const distance =Math.abs(rect.top);
+                
+                if (distance < inf) {
+                    inf = distance;
+                    closevideo = index;
+                }
+            });
+
+          
+            if (closevideo !== videoind) {
+                videoind = closevideo;
+                updateToolbar(videoind);
+            }
+        });
+
+        
+        rendvids();
+        updateToolbar(videoind); 
+        
+    </script>
+     <!-- The Thumbnail Script 2.1.0 12/18/2023 by Bluebird@kaid_157624541333313939750668 -->
+        <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+        <script type>
+            var r = 600; 
+            var s = document.documentElement.clientWidth;
+            window.parent.html2canvas = e => {
+                try {
+                    html2canvas(document.body, {
+                        width:   s,
+                        height:  s,
+                        useCORS: true,
+                        onclone: e => e.getAnimations().forEach(a=>{
+                            try{
+                                a.finish()
+                            }catch{}
+                        })
+                    }).then(e => {
+                        var c = document.createElement("canvas");
+                        c.width  = r;
+                        c.height = r;
+                        c.getContext('2d').drawImage(e, 0, 0, e.width, e.height, 0, 0, r, r);
+                        window.top.postMessage(c.toDataURL(), "*");
+                    }).catch(e => { 
+                        alert("Thumbnail Script Error: " + e);  
+                    });
+                } catch {
+                    window.top.postMessage(document.createElement("canvas").toDataURL(), "*");
+                }
+            }; 
+        </script>
+</body>
+</html>
+<!--
+
+for those brainroted ka kids
+
+
+I mean
+its nothing much
+but i felt like
+I owed something
+after so much inactivity
+
+hopefully i can improve it someday
+
+hey everyone btw
+
+
+-->

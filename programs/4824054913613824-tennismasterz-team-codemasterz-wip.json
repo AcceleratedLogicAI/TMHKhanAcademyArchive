@@ -1,0 +1,121 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-10-08T21:23:17.678944Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_3409445036296964226947053",
+    "kaid": "kaid_3409445036296964226947053",
+    "nickname": "Nightwaves [INACTIVE]",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/NightwaveStudios/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4824054913613824",
+  "imagePath": "/computer-programming/tennismasterz-team-codemasterz-wip/4824054913613824/5876765356507136.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIP8vO7ICAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//stuff{\n\nvar scene=0;\n\nvar im=get();\n\nvar keys=[];\nvar Keys=[];\n\nkeyPressed=function(){\n    keys[keyCode]=true;\n    Keys[keyCode]=true;\n};\nkeyReleased=function(){\n    keys[keyCode]=false;\n    Keys[keyCode]=false;\n};\n\nvar mouseIn=false;\n\nvar clicked=false;\n\nmouseClicked=function(){\n    clicked=true;\n};\n\nmouseOut=function(){\n    noLoop();\n};\nmouseOver=function(){\n    loop();\n};\n\nnoStroke();\nnoFill();\nbackground(0);\ntextAlign(CENTER,CENTER);\nrectMode(CENTER);\nimageMode(CENTER);\nframeCount=0;\n\n//}\n\nfunction racket(xPos, yPos, Scale, Rot){\n    \n    // First and foremost, za setup :D\n    \n    pushMatrix();\n    \n    translate(xPos, yPos);\n    \n    rotate(Rot);\n    \n    scale(Scale);\n    \n    // Let's start with the handle, shall we? {\n    \n    // uGly StRoKe BeGoNe\n    \n    noStroke();\n    \n    fill(0);\n    \n    pushMatrix();\n    \n    rotate(30);\n    \n    rect(168, 166, 16, 236, 20);\n    \n    // The mesh grip players have on rackets lol\n    \n    fill(255, 255, 255);\n    \n    rect(162, 228, 27, 90, 20);\n    \n    popMatrix();\n    \n//}\n\n    // The part of the racket that looks like a fly swatter \n    {\n    \n    // Base\n    {\n    noFill();\n    \n    stroke(255, 0, 0);\n    \n    strokeWeight(10);\n    \n    pushMatrix();\n    \n    rotate(30);\n    \n    ellipse(172, 54, 156, 229);\n    \n    popMatrix();\n    }\n    \n    // Netting\n    {\n    pushMatrix();\n    \n    rotate(30);\n    \n    stroke(255, 255, 255);\n    \n    strokeWeight(3.4);\n    \n    line(240, 90, 105, 90);\n    \n    line(242, 65, 101, 65);\n    \n    line(242, 42, 102, 42);\n    \n    line(239, 19, 105, 19);\n    \n    line(234, -3, 113, -3);\n    \n    line(230, 115, 114, 115);\n    \n    line(216, 138, 128, 138);\n    \n    line(127, 136, 134, -38);\n    \n    line(158, -51, 145, 153);\n    \n    line(182, -53, 168, 161);\n    \n    line(202, -43, 189, 158);\n    \n    line(221, -25, 208, 147);\n    \n    line(235, 2, 225, 124);\n    \n    line(116, -12, 113, 114);\n    \n    line(123, -24, 222, -24);\n    \n    line(138,-41,207,-41);\n    \n    popMatrix();\n    }\n    \n}\n    \n    popMatrix();\n    \n}\n\nfunction home(){\n    background(5, 5, 5);\n    \n    fill(240, 211, 19);\n    textSize(75);\n    textAlign(CENTER,CENTER);\n    text(\"TennisMasterZ!\",width/2,height/6);\n    \n    racket(width/2, height/2-height/4, height/600, 0);\n    racket(0, height/2+height/4, height/600, -80);\n    fill(255, 0, 0);\n    noStroke();\n    ellipse(width/3,height/3,(width+height)/30,(width+height)/30);\n    \n    \n    strokeWeight(5);\n    fill(0);\n    stroke(255);\n    rect(width/2,height/2,width/2,height/6,20);\n    fill(255, 0, 0);\n    text(\"PLAY\",width/2,height/2);\n    \n    if(mouseX>width/2-width/4&&mouseX<width/2+width/4&&mouseY>height/2-height/12&&mouseY<height/2+height/12){\n        mouseIn=((frameCount*frameCount/10)<600)?null:true;\n        if((frameCount*frameCount/10)>=600&&mouseIsPressed){\n            scene=2;\n        }\n    }\n    \n    image(im,width/2,height/2+frameCount*frameCount/10);\n}\n\nvar points=[0,0];\n\nfunction ball(){\n    this.x=width/2;\n    this.y=height/2;\n    this.z=60;\n    this.xspd=random(-width/600,width/600);\n    this.yspd=random(-width/120,width/120);\n    this.zspd=0;\n}\n\nball.prototype.ground=function(){\n if(this.y<height/2){\n        \n        if(\n            this.x>width/2-height/3&&\n            this.x<width/2+height/3&&\n            this.y>height/6\n        ){\n            points[1]++;\n        }\n        else{\n            points[0]++;\n        }\n    }\n    else{\n        \n        if(\n            this.x>width/2-height/3&&\n            this.x<width/2+height/3&&\n            this.y>height/6\n        ){\n            points[0]++;\n        }\n        else{\n            points[1]++;\n        }\n    }\n    \n    this.x=width/2;\n    this.y=height/2;\n    this.z=60;\n    this.xspd=random(-width/600,width/600);\n    this.yspd=random(-width/120,width/120);\n    this.zspd=0;\n};\n\nball.prototype.net=function(){\n    if(this.yspd<0&&this.y<height/2&&this.y>height/2-10){\n        points[0]++;\n        this.x=width/2;\n\n        this.y=height/2;        this.z=60;\n        this.xspd=random(-width/600,width/600);\n        this.yspd=random(-width/120,width/120);\n        this.zspd=0;\n    }\n    if(this.yspd>0&&this.y>height/2&&this.y<height/2+10){\n        points[1]++;\n        this.x=width/2;\n        this.y=height/2;\n        this.z=60;\n        this.xspd=random(-width/600,width/600);\n        this.yspd=random(-width/120,width/120);\n        this.zspd=0;\n    }\n};\n\nball.prototype.all=function(){\n    this.xspd/=1.1;\n    this.yspd/=1.1;\n    this.zspd/=1.1;\n    this.zspd-=0.1;\n    \n    this.x+=this.xspd;\n    this.y+=this.yspd;\n    this.z+=this.zspd;\n    if(this.z<=0){\n        this.ground();\n    }\n    if(this.z<50){\n        this.net();\n    }\n    \n    fill(255, 0, 0,this.z*50);\n    noStroke();\n    ellipse(\n        this.x-(mouseX-width/2)*this.z/500,\n        this.y-(mouseY-height/2)*this.z/500,\n        this.z/2+25,\n        this.z/2+25\n    );\n};\n\nvar B=new ball();\n\nfunction pPaddle(constrains,keys){\n    this.x=width/2;\n    this.y=lerp(constrains[2],constrains[3],0.5);\n    this.z=0;\n    this.xspd=0;\n    this.yspd=0;\n    this.zspd=0;\n    this.con=constrains;\n    this.keys=keys;\n}\n\npPaddle.prototype.doAllMoves=function(){\n    if(keys[this.keys[0]]){\n        this.xspd--;\n    }\n    if(keys[this.keys[1]]){\n        this.yspd++;\n    }\n    if(keys[this.keys[2]]){\n        this.yspd--;\n    }\n    if(keys[this.keys[3]]){\n        this.xspd++;\n    }\n    if(keys[this.keys[4]]&&this.on){\n        this.zspd=11;\n    }\n    \n    this.x+=this.xspd;\n    this.y+=this.yspd;\n    this.z+=this.zspd;\n    this.x=constrain(this.x,this.con[0],this.con[1]);\n    this.y=constrain(this.y,this.con[2],this.con[3]);\n    \n    this.xspd/=1.2;\n    this.yspd/=1.2;\n    this.zspd/=1.1;\n    this.zspd-=0.5;\n    this.on=false;\n    if(this.z<=0){\n        this.z=0;\n        this.on=true;\n    }\n};\n\npPaddle.prototype.collide=function(){\n    if(dist(this.x,this.y,this.z,B.x,B.y,B.z)<30){\n        B.xspd*=-2;\n        B.yspd*=-2;\n        B.zspd*=-1;\n        B.xspd+=this.xspd;\n        B.yspd+=this.yspd;\n        B.zspd+=this.zspd;\n        B.all();\n        this.collide();\n    }\n};\n\npPaddle.prototype.all=function(){\n    this.doAllMoves();\n    this.collide();\n    racket(\n        this.x-(mouseX-width/2)*this.z/400-width/20,\n        this.y-(mouseY-height/2)*this.z/400-height/20,\n        this.z/1000+0.25,\n        0\n    );\n};\n\nvar player1=new pPaddle([\n    width/2-height/3,\n    width/2+height/3,\n    height/2+height/20,\n    height/6*5\n],[LEFT,DOWN,UP,RIGHT,17]);\n\nvar player2=new pPaddle([\n    width/2-height/3,\n    width/2+height/3,\n    height/6,\n    height/2-height/20\n],[65,83,87,68,32]);\n\nfunction game(){\n    //background{\n    strokeWeight(5);\n    \n    stroke(255);\n    noFill();\n    line(\n        width/2-height/3,0,\n        width/2-height/3,height\n    );\n    line(\n        width/2+height/3,0,\n        width/2+height/3,height\n    );\n    line(\n        width/2-height/3,height/6,\n        width/2+height/3,height/6\n    );\n    line(\n        width/2-height/3,height/2+height/3,\n        width/2+height/3,height/2+height/3\n    );\n    line(\n        width/2,height/6,\n        width/2,height/2+height/3\n    );\n    \n    quad(\n        width/2-height/3,\n        height/2,\n        width/2+height/3,\n        height/2,\n        width/2+height/3-(mouseX-width/2)/10,\n        height/2-(mouseY-height/2)/10,\n        width/2-height/3-(mouseX-width/2)/10,\n        height/2-(mouseY-height/2)/10\n    );\n    \n    quad(\n        width/2+height/3,\n        height/2,\n        width/2-height/3,\n        height/2,\n        width/2+height/3-(mouseX-width/2)/10,\n        height/2-(mouseY-height/2)/10,\n        width/2-height/3-(mouseX-width/2)/10,\n        height/2-(mouseY-height/2)/10\n    );\n    \n    \n    //}\n    \n    B.all();\n    \n    player1.all();\n    player2.all();\n    \n    fill(0, 0, 255);\n    text(points[0],width/8*7,height/2-height/5);\n    text(points[1],width/8*7,height/2+height/5);\n    \n}\n\nvar scenes=[home,game];\n\ndraw= function() {\n    scenes[scene]();\n    if(!keyIsPressed){\n        keys=[];\n    }\n    Keys=[];\n    clicked=false;\n    switch (mouseIn){\n        \n        case true:\n            cursor(\"pointer\");\n        break;\n        \n        case false:\n            cursor(\"default\");\n        break;\n        \n        case null:\n            cursor(\"not-allowed\");\n        break;\n        \n        case undefined:\n            cursor(\"none\");\n        break;\n        \n    }\n    mouseIn=false;\n};\n",
+    "configVersion": 4,
+    "created": "2021-10-08T21:35:59.082796Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        0,
+        41
+      ],
+      [
+        43,
+        148
+      ],
+      [
+        150,
+        180
+      ],
+      [
+        184,
+        191
+      ],
+      [
+        193,
+        227
+      ],
+      [
+        229,
+        248
+      ],
+      [
+        250,
+        274
+      ],
+      [
+        278,
+        287
+      ],
+      [
+        289,
+        321
+      ],
+      [
+        323,
+        334
+      ],
+      [
+        336,
+        345
+      ],
+      [
+        347,
+        352
+      ],
+      [
+        354,
+        359
+      ],
+      [
+        361,
+        422
+      ],
+      [
+        426,
+        453
+      ]
+    ],
+    "id": "5876765356507136"
+  },
+  "slug": "tennismasterz-team-codemasterz-wip",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 10,
+  "title": "TennisMasterZ! (Team CodeMasterZ WIP) ",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "TennisMasterZ! (Team CodeMasterZ WIP) ",
+  "upVoted": false,
+  "url": "/computer-programming/tennismasterz-team-codemasterz-wip/4824054913613824",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

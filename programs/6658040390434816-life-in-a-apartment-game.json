@@ -1,0 +1,86 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-14T19:10:38.644594Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_839173734015529276804331",
+    "kaid": "kaid_839173734015529276804331",
+    "nickname": "Skyfort",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/KINETICAL/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6658040390434816",
+  "imagePath": "/computer-programming/life-in-a-apartmentgame/6658040390434816/6576048508813312.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2ive7pCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Raft [WIP] 0.2",
+    "url": "/computer-programming/raft-wip-02/6045202035064832"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//version 1.0 \n\n//added walls\n//added floor\n//added tv stand and tv\n//added couch\n//added rug\n//added table\n//added tile\n//added refrigerator\n//added coutertop\n//added sink\n//added stove\n//added table\n//added chairs\n//added bed\n//added dreser\n//added collisions\n\n//version 2.0 \n\n//will add doors,food bar, and water bar!\n\n\n\n\n\n\n//to see the collisions, change var showCollisions = 0; to var showCollisions = 1;//\n\nvar water = 120;\nvar food = 120;\n\nvar noiseScale = 0.04;\nvar noiseVal = 0;\n\nvar rock = function () {\n    background(255, 0, 255);\n    for(var y = 0; y < 60; y++) {\n        for(var x = 0; x < 60; x++) {\n            noiseDetail(8, 0.65);\n            noiseVal = noise(\n                (x) * noiseScale,\n                (y) * noiseScale\n            );\n            stroke(noiseVal * 190, noiseVal * 190, noiseVal * 190);\n            point(x, y);\n        }\n    }\n    return get(0, 0, 60, 60);\n};\nrock = rock();\n\n\n\nvar keys = [];\nkeyPressed = function () {\n    keys[keyCode] = true;\n};\nkeyReleased = function () {\n    keys[keyCode] = false;\n};\n\nvar character = function (x, y) {\n    this.x = x;\n    this.y = y;\n};\ncharacter.prototype.move = function () {\n    if(keyIsPressed) {\n        if(keys[87]) {\n            this.y -= 1;\n        }\n        if(keys[83]) {\n            this.y += 1;\n        }\n        if(keys[65]) {\n            this.x -= 1;\n        }\n        if(keys[68]) {\n            this.x += 1;\n        }\n    }\n\n};\nvar c = new character(200, 200);\n\n\nvar showCollisions = 1;\nvar collision = function (x, y, w, h) {\n    this.x = x;\n    this.y = y;\n    this.w = w;\n    this.h = h;\n};\ncollision.prototype.collide = function () {\n    if(c.x + 30 >= this.x & c.x + 30 <= this.x + 1 & c.y + 30 >= this.y + 1 & c.y <= this.y + this.h - 1){\n        c.x = this.x - 30;\n    }\n    if(c.x <= this.x + this.w & c.x >= this.x + this.w - 1 & c.y + 30 >= this.y + 1 & c.y <= this.y + this.h - 1){\n        c.x = this.x + this.w;\n    }\n    if(c.y + 30 >= this.y & c.y + 30 <= this.y + 1 & c.x + 30 >= this.x + 1 & c.x <= this.x + this.w - 1){\n        c.y = this.y - 30;\n    }\n    if(c.y <= this.y + this.h & c.y >= this.y + this.h - 1 & c.x + 30 >= this.x + 1 & c.x <= this.x + this.w - 1){\n        c.y = this.y + this.h;\n    }\n};\ncollision.prototype.draw = function () {\n    stroke(255, 0, 0, 150);\n    strokeWeight(4);\n    noFill();\n    rect(this.x, this.y, this.w, this.h);\n};\nvar col = [\n    new collision(164, 185, 55, 69),\n    new collision(-7, -6, 18, 460),\n    new collision(389, -6, 18, 460),\n    new collision(-24, -12, 448, 21),\n    new collision(-3, 390, 479, 34),\n    new collision(73,184,41,75),\n    new collision(11,180,31,86),\n    new collision(279,8,56,52),\n     new collision(344,9,45,187),\n    new collision(209,8,44,157),\n        new collision(254,8,22,46),\n    new collision(255,240,83,83),\n    new collision(370,258,6,43),\n     new collision(274,355,43,2),\n     new collision(15,13,132,58),\n    new collision(12,77,34,51),\n    new collision(12,131,70,10),\n    new collision(200,9,12,132),\n    new collision(126,131,89,11),\n    \n    \n    ];\n\ndraw = function() {\n    background(255, 169, 94);\n    \n    c.move();\n    \n    noStroke();\n    \n    // Walls\n    fill(181, 100, 0);\n    rect(-7, -6, 18, 460);\n    rect(389, -6, 18, 460);\n    rect(-24, -12, 448, 21);\n    rect(-3, 390, 479, 34);\n    \n    // tile\n    \n    fill(0, 0, 0);\n    rect(243,9,146,185);\n     fill(219, 117, 0);\n    rect(243,9,23,62);\n    rect(267,39,23,62);\n    rect(243,72,23,62);\n    rect(267,102,23,49);\n    rect(267,9,23,29);\n    rect(291,9,23,62);\n    rect(243,135,23,59);\n    rect(291,135,23,59);\n    rect(291,72,23,62);\n    rect(315,39,23,62);\n    rect(339,72,23,62);\n    rect(315,102,23,49);\n    rect(315,9,23,29);\n    rect(339,9,23,62);\n    rect(339,135,23,59);\n    rect(267,152,23,42);\n    rect(315,152,23,42);\n    rect(363,102,23,49);\n    rect(363,9,23,29);\n    rect(363,39,23,62);\n    rect(339,135,23,59);\n    rect(363,152,23,42);\n    \n    fill(255, 255, 255);\n    \n    rect(279,11,56,50,12);\n    rect(279,11,56,17);\n    fill(0, 0, 0);\n    ellipse(288,63,3,5);\n    \n    \n    // Table\n     fill(181, 100, 0);\n    rect(164,185,55,69);\n    \n    \n  \n    noStroke();\n    \n  //tv\n    fill(112, 112, 112);\n    rect(173,202,31,34);\n    fill(0, 0, 0);\n    rect(172,204,2,23);\n    ellipse(173,231,2,2);\n    \n    //rug\n    fill(255, 0, 0);\n    ellipse(92,222,55,96);\n    \n    //table\n   fill(186, 87, 0);\n   rect(72,184,41,75);\n\n   fill(201, 0, 0);\n   rect(77,197,29,45);\n  fill(0, 166, 255);\n  rect(11,180,31,86);\n  \n  fill(0, 138, 184);\n rect(10,180,9,87); \n  rect(16,254,19,13); \n  rect(16,180,19,13); \n  \nimage(rock,209,9,44,156);\n  image(rock,253,9,22,45);\n  image(rock,345,8,45,186);\n  fill(102, 102, 102);\n  rect(215,79,35,48,45);\n  fill(179, 179, 179);\n  rect(208,100,24,7,45);\n  fill(64, 64, 64);\n  ellipse(239,105,11,10);\n  \n  fill(102, 102, 102);\n  rect(349,83,42,57);\n  fill(64, 64, 64);\n  ellipse(361,128,19,19);\n    ellipse(361,97,19,19);\n  ellipse(379,112,17,17);\n  rect(353,110,13,6,34);\n    fill(173, 95, 0);\n    rect(255,240,83,83);\n   \n     rect(342,258,35,43);\n    rect(273,329,43,29);\n    \n    rect(11,132,199,9);\n    rect(200,8,9,127);\n    fill(255, 169, 94);\n    rect(80,120,45,45);\n    fill(209, 111, 0);\n    rect(13,79,32,48);\n       //walls//\n    rect(200,8,9,127);\n    fill(255, 169, 94);\n    rect(80,120,45,45);\n    fill(209, 111, 0);\n    rect(13,79,32,48);\n    //bed//\n    \n    \n    rect(138,13,7,59);\n    rect(16,13,7,59);\n    fill(255, 0, 0);\n    rect(63,16,75,51);\n    fill(255, 255, 255);\n    rect(23,17,40,49);\n    fill(222, 222, 222);\n    rect(28,22,24,40,7);\n    \n    \n    water -= 0.001;\n    food -= 0.001;\n    water = constrain(water, 0, 120);\n    food = constrain(food, 0, 120);\n    \n    image(getImage(\"cute/WoodBlock\"),0,-15,400,50);\n    text(\"water\", 9, 7, 34, 34);\n    text(\"food\",188, 7, 34, 34);\n    fill(255, 255, 255);\n    \n    rect(50, 3, 120, 17);\n    rect(230, 3, 120, 17);\n        fill(255, 0, 0);\nrect(230,3,31,17);\n        \nrect(50,3,31,17);\n    \n    fill(0, 0, 0);\n    noStroke();\n    rect(50, 3, water, 17);\n    rect(230, 3, food, 17);\n    \n    ///Keep everything above this code ^ ^ ^\n    noStroke();\n    fill(0, 0, 0, 40);\n    ellipse(c.x + 15, c.y + 25, 30, 15);\n    image(getImage(\"avatars/aqualine-tree\"),c.x - 15, c.y - 35, 60, 65);\n    \n    for(var a = 0; a < col.length; a++){\n        var x = col[a];\n        x.collide();\n        if(showCollisions){\n        x.draw();\n        }\n    }\n    \n};\n",
+    "configVersion": 0,
+    "created": "2023-03-08T23:33:16.23726Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        63,
+        66
+      ],
+      [
+        68,
+        81
+      ],
+      [
+        88,
+        93
+      ],
+      [
+        94,
+        107
+      ],
+      [
+        108,
+        113
+      ]
+    ],
+    "id": "6576048508813312"
+  },
+  "slug": "life-in-a-apartmentgame",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 14,
+  "title": "life in a apartment(game)",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "life in a apartment(game)",
+  "upVoted": false,
+  "url": "/computer-programming/life-in-a-apartmentgame/6658040390434816",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

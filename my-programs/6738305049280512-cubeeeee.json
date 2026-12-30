@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-01-30T16:41:18.814915Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6738305049280512",
+  "imagePath": "/computer-programming/cubeeeee/6738305049280512/4763774197809152.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOe2vo78Cww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// ==========================================\n//   GENIUS 3D ENGINE 2.0 (REMASTERED)\n// ==========================================\n\nangleMode = \"degrees\";\n\n// --- 1. Configuration & Global State ---\nvar keys = [];\nvar renderQueue = []; \nvar particles = [];\n\n// Player Physics\nvar pPos = new PVector(0, -60, 0); \nvar pVel = new PVector(0, 0, 0);\nvar speed = 5;         // Faster movement\nvar gravity = 0.6;\nvar jumpForce = -14;   // Higher jump\nvar isGrounded = false;\n\n// Camera Settings (Chase Camera)\nvar camPos = new PVector(0, -200, 400);\nvar camYaw = 0;\nvar camPitch = 25;\nvar camDist = 450;     // Distance from player\nvar camHeight = 120;   // Height above player\n\n// Pre-calculated trig\nvar cosY, sinY, cosP, sinP;\n\n// Input Handling\nkeyPressed = function() { keys[keyCode] = true; };\nkeyReleased = function() { keys[keyCode] = false; };\n\n// --- 2. The 3D Math Core ---\n\nvar project = function(x, y, z) {\n    var rx = x - camPos.x;\n    var ry = y - camPos.y;\n    var rz = z - camPos.z;\n\n    var dx = rx * cosY - rz * sinY;\n    var dz = rz * cosY + rx * sinY;\n    \n    var dy = ry * cosP - dz * sinP;\n    var finalZ = dy * sinP + dz * cosP;\n\n    if (finalZ < 10) { return null; }\n    \n    var fov = 400 + (pVel.mag() * 2); // Dynamic FOV based on speed\n    var screenX = (dx * fov) / finalZ + width / 2;\n    var screenY = (dy * fov) / finalZ + height / 2;\n    var scale = fov / finalZ;\n\n    return { x: screenX, y: screenY, s: scale, z: finalZ };\n};\n\nvar pushCube = function(x, y, z, w, h, d, c) {\n    var hw = w/2, hh = h/2, hd = d/2;\n    // 8 Corners\n    var v = [\n        {x: x-hw, y: y-hh, z: z-hd}, {x: x+hw, y: y-hh, z: z-hd},\n        {x: x+hw, y: y+hh, z: z-hd}, {x: x-hw, y: y+hh, z: z-hd},\n        {x: x-hw, y: y-hh, z: z+hd}, {x: x+hw, y: y-hh, z: z+hd},\n        {x: x+hw, y: y+hh, z: z+hd}, {x: x-hw, y: y+hh, z: z+hd}\n    ];\n\n    // 6 Faces with lighting multipliers\n    var faces = [\n        {idx: [0, 1, 5, 4], shade: 1.3}, // Top\n        {idx: [3, 2, 6, 7], shade: 0.4}, // Bottom\n        {idx: [4, 5, 6, 7], shade: 0.9}, // Front\n        {idx: [0, 1, 2, 3], shade: 0.9}, // Back\n        {idx: [0, 3, 7, 4], shade: 0.7}, // Left\n        {idx: [1, 2, 6, 5], shade: 0.7}  // Right\n    ];\n\n    for (var i = 0; i < faces.length; i++) {\n        var f = faces[i];\n        var p2d = [];\n        var avgZ = 0;\n        var valid = true;\n        \n        for (var j = 0; j < 4; j++) {\n            var pt = v[f.idx[j]];\n            var proj = project(pt.x, pt.y, pt.z);\n            if (!proj) { valid = false; break; }\n            p2d.push(proj);\n            avgZ += proj.z;\n        }\n\n        if (valid) {\n            // Apply lighting to color\n            var r = red(c) * f.shade;\n            var g = green(c) * f.shade;\n            var b = blue(c) * f.shade;\n            \n            renderQueue.push({\n                type: 'quad',\n                pts: p2d,\n                dist: avgZ / 4,\n                c: color(r, g, b)\n            });\n        }\n    }\n};\n\nvar pushShadow = function(x, y, z, s) {\n    var p = project(x, y, z);\n    if(p) {\n        renderQueue.push({\n            type: 'shadow',\n            x: p.x, y: p.y,\n            r: s * p.s,\n            dist: p.z\n        });\n    }\n};\n\n// --- 3. Game Objects & Logic ---\n\n// Improved Level Layout (Spiral Tower)\nvar platforms = [\n    {x: 0, y: 50, z: 0, w: 300, h: 20, d: 300, c: color(80, 80, 90)}, // Main Base\n    {x: 0, y: -20, z: 250, w: 100, h: 20, d: 100, c: color(255, 100, 100)},\n    {x: 180, y: -70, z: 300, w: 100, h: 20, d: 100, c: color(100, 255, 100)},\n    {x: 250, y: -120, z: 150, w: 100, h: 20, d: 100, c: color(100, 100, 255)},\n    {x: 150, y: -170, z: 0, w: 80, h: 20, d: 80, c: color(255, 255, 0)},\n    {x: 0, y: -220, z: -100, w: 60, h: 20, d: 60, c: color(255, 0, 255)},\n    {x: -150, y: -270, z: 0, w: 120, h: 20, d: 120, c: color(0, 255, 255)} // Top\n];\n\nvar updatePlayer = function() {\n    // 1. Camera Input\n    if (keys[LEFT]) { camYaw += 3; }\n    if (keys[RIGHT]) { camYaw -= 3; }\n    // Constrain pitch to avoid flipping\n    if (keys[UP]) { camPitch = constrain(camPitch + 2, 10, 60); }\n    if (keys[DOWN]) { camPitch = constrain(camPitch - 2, 10, 60); }\n\n    // 2. Movement Vectors based on Camera Angle\n    var rad = -camYaw * (Math.PI/180); \n    var fwdX = Math.sin(rad);\n    var fwdZ = Math.cos(rad);\n    var rightX = Math.sin(rad - Math.PI/2);\n    var rightZ = Math.cos(rad - Math.PI/2);\n\n    // WASD Movement\n    var moveX = 0;\n    var moveZ = 0;\n    \n    if (keys[87]) { moveX += fwdX; moveZ += fwdZ; } // W\n    if (keys[83]) { moveX -= fwdX; moveZ -= fwdZ; } // S\n    if (keys[65]) { moveX += rightX; moveZ -= rightZ; } // A\n    if (keys[68]) { moveX -= rightX; moveZ += rightZ; } // D\n\n    // Normalize diagonal movement\n    if (moveX !== 0 || moveZ !== 0) {\n        pPos.x += moveX * speed;\n        pPos.z += moveZ * speed;\n    }\n\n    // 3. Physics & Jumping\n    if (keys[32] && isGrounded) { \n        pVel.y = jumpForce;\n        isGrounded = false;\n    }\n    pVel.y += gravity;\n    pPos.y += pVel.y;\n\n    // 4. Collision\n    isGrounded = false;\n    var shadowY = 500; // Default shadow far below\n    \n    for (var i = 0; i < platforms.length; i++) {\n        var p = platforms[i];\n        var margin = 18;\n        // Check X/Z bounds\n        if (pPos.x > p.x - p.w/2 - margin && pPos.x < p.x + p.w/2 + margin &&\n            pPos.z > p.z - p.d/2 - margin && pPos.z < p.z + p.d/2 + margin) {\n            \n            // Check Y (Landing)\n            if (pPos.y >= p.y - p.h/2 - 25 && pPos.y <= p.y + p.h/2 + 10) {\n                if (pVel.y > 0) {\n                    pPos.y = p.y - p.h/2 - 25;\n                    pVel.y = 0;\n                    isGrounded = true;\n                }\n            }\n            // Calculate shadow height for this platform\n            // If player is above this platform, cast shadow here\n            if (pPos.y < p.y - p.h/2 - 25) {\n               // Simple logic: keep shadow on highest platform below player\n               var floorY = p.y - p.h/2;\n               if (floorY < shadowY) { shadowY = floorY; }\n            }\n        }\n    }\n    \n    // Void Reset\n    if (pPos.y > 1000) { pPos = new PVector(0, -100, 0); pVel.y = 0; }\n    \n    return shadowY;\n};\n\n// --- 4. Main Draw Loop ---\n\ndraw = function() {\n    // Cyber-Sky Background\n    background(20, 20, 35);\n    \n    // Draw 3D Floor Grid (Fake Horizon)\n    pushMatrix();\n    translate(0, height/2);\n    noStroke();\n    fill(30, 30, 45);\n    rect(0, 0, width, height/2);\n    stroke(50, 50, 80);\n    strokeWeight(1);\n    // Perspective lines\n    for(var x = 0; x <= width; x+=40) {\n        line(x, 0, (x-width/2)*4 + width/2, height/2);\n    }\n    popMatrix();\n\n    // 1. Chase Camera Calculation (The Fix)\n    // We calculate where the camera *wants* to be (Behind player)\n    var rad = -camYaw * (Math.PI/180);\n    var targetCamX = pPos.x - Math.sin(rad) * camDist; // -sin puts it behind\n    var targetCamZ = pPos.z - Math.cos(rad) * camDist; // -cos puts it behind\n    var targetCamY = pPos.y - camHeight;\n\n    // Smooth Lerp\n    camPos.x = lerp(camPos.x, targetCamX, 0.1);\n    camPos.y = lerp(camPos.y, targetCamY, 0.1);\n    camPos.z = lerp(camPos.z, targetCamZ, 0.1);\n\n    cosY = cos(camYaw); sinY = sin(camYaw);\n    cosP = cos(camPitch); sinP = sin(camPitch);\n\n    renderQueue = [];\n\n    // 2. Update & Render Prep\n    var shadowY = updatePlayer();\n\n    // Add Platforms\n    for (var i = 0; i < platforms.length; i++) {\n        var p = platforms[i];\n        pushCube(p.x, p.y, p.z, p.w, p.h, p.d, p.c);\n    }\n\n    // Add Player Shadow (Critical for platforming)\n    // Only draw if relatively close to ground\n    if (shadowY < 400) {\n        pushShadow(pPos.x, shadowY, pPos.z, 25);\n    }\n\n    // Add Player (Robot)\n    // Animation bob\n    var anim = 0;\n    if (keys[87] || keys[83] || keys[65] || keys[68]) {\n        anim = sin(frameCount * 25) * 8;\n    }\n    \n    // Body\n    pushCube(pPos.x, pPos.y - 15, pPos.z, 20, 25, 15, color(220));\n    // Head/Visor\n    pushCube(pPos.x, pPos.y - 35, pPos.z, 14, 14, 14, color(255, 200, 0));\n    // Legs\n    pushCube(pPos.x - 8, pPos.y, pPos.z + anim, 6, 15, 6, color(100));\n    pushCube(pPos.x + 8, pPos.y, pPos.z - anim, 6, 15, 6, color(100));\n\n    // 3. Render Sorted Queue\n    renderQueue.sort(function(a, b) { return b.dist - a.dist; });\n\n    for (var i = 0; i < renderQueue.length; i++) {\n        var item = renderQueue[i];\n        \n        if (item.type === 'quad') {\n            fill(item.c);\n            stroke(0, 0, 0, 40);\n            strokeWeight(1);\n            beginShape();\n            for(var k=0; k<4; k++) { vertex(item.pts[k].x, item.pts[k].y); }\n            endShape(CLOSE);\n            \n        } else if (item.type === 'shadow') {\n            noStroke();\n            fill(0, 0, 0, 100); // Translucent black\n            ellipse(item.x, item.y, item.r*2, item.r); // Flattened circle\n        }\n    }\n\n    // UI Overlay\n    fill(255);\n    textSize(15);\n    text(\"Genius Engine 2.0\", 20, 30);\n    textSize(12);\n    text(\"WASD Move | ARROWS Cam | SPACE Jump\", 20, 50);\n};",
+    "configVersion": 0,
+    "created": "2026-01-30T18:08:44.277154Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "4763774197809152"
+  },
+  "slug": "cubeeeee",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Cubeeeee",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Cubeeeee",
+  "upVoted": false,
+  "url": "/computer-programming/cubeeeee/6738305049280512",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

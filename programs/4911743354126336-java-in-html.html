@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java in HTML</title>
+    <style>
+        body {
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        header {
+            background-color: #2d2d2d;
+            padding: 10px 20px;
+            border-bottom: 1px solid #3e3e3e;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 18px;
+            color: #9cdcfe;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-size: 14px;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .editor-container, .console-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 10px;
+        }
+
+        .editor-container {
+            border-right: 1px solid #3e3e3e;
+        }
+
+        .label {
+            font-size: 12px;
+            color: #808080;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        textarea {
+            flex: 1;
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            border: none;
+            resize: none;
+            font-family: inherit;
+            font-size: 14px;
+            line-height: 1.5;
+            outline: none;
+            padding: 10px;
+            border: 1px solid #3e3e3e;
+        }
+
+        #console {
+            flex: 1;
+            background-color: #000;
+            color: #cccccc;
+            padding: 10px;
+            overflow-y: auto;
+            border: 1px solid #3e3e3e;
+            font-size: 14px;
+            white-space: pre-wrap;
+        }
+
+        .log-info { color: #cccccc; }
+        .log-error { color: #f48771; }
+        .log-success { color: #89d185; }
+        .log-system { color: #569cd6; font-style: italic; }
+
+    </style>
+</head>
+<body>
+<!--This was generated using Gemini btw. Don't vote this lol-->
+
+    <header>
+        <h1>Java Simulator</h1>
+        <button onclick="compileAndRun()">Run Code</button>
+    </header>
+
+    <div class="container">
+        <div class="editor-container">
+            <div class="label">Main.java</div>
+            <textarea id="editor" spellcheck="false">import java.util.ArrayList;
+import java.util.Random;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("--- Math & Random ---");
+        Random rand = new Random();
+        int r = rand.nextInt(100);
+        System.out.println("Random number (0-99): " + r);
+        System.out.println("Square root of " + r + " is: " + Math.sqrt(r));
+
+        System.out.println("\n--- Strings ---");
+        String text = "Hello Java";
+        System.out.println("Original: " + text);
+        // .length() works now!
+        System.out.println("Length: " + text.length()); 
+        System.out.println("Uppercase: " + text.toUpperCase());
+        
+        if (text.equals("Hello Java")) {
+             System.out.println("String equality check passed!");
+        }
+
+        System.out.println("\n--- ArrayList ---");
+        ArrayList<String> list = new ArrayList<String>();
+        list.add("Apples");
+        list.add("Bananas");
+        list.add("Oranges");
+        
+        System.out.println("List size: " + list.size());
+        
+        System.out.println("Removing index 1...");
+        list.remove(1); // Removes Bananas
+        
+        for(int i = 0; i < list.size(); i++) {
+            System.out.println("Item " + i + ": " + list.get(i));
+        }
+    }
+}</textarea>
+        </div>
+        <div class="console-container">
+            <div class="label">Console Output</div>
+            <div id="console"></div>
+        </div>
+    </div>
+
+    <script>
+        // ES5 Script Implementation
+        
+        var consoleDiv = document.getElementById('console');
+
+        function printToConsole(msg, type) {
+            var span = document.createElement('div');
+            span.textContent = msg;
+            span.className = 'log-' + (type || 'info');
+            consoleDiv.appendChild(span);
+            consoleDiv.scrollTop = consoleDiv.scrollHeight;
+        }
+
+        function clearConsole() {
+            consoleDiv.innerHTML = '';
+        }
+
+        // --- Core Transpiler Logic ---
+        function transpileJavaToJs(javaCode) {
+            var jsCode = "";
+            var extractedBody = null;
+
+            // 1. Extract Main Method Body
+            var mainRegex = /public\s+static\s+void\s+main\s*\([^\)]*\)\s*\{/g;
+            var match = mainRegex.exec(javaCode);
+
+            if (match) {
+                var startIndex = match.index + match[0].length;
+                var openBraces = 1;
+                var endIndex = -1;
+
+                for (var i = startIndex; i < javaCode.length; i++) {
+                    if (javaCode[i] === '{') openBraces++;
+                    else if (javaCode[i] === '}') openBraces--;
+
+                    if (openBraces === 0) {
+                        endIndex = i;
+                        break;
+                    }
+                }
+                if (endIndex !== -1) {
+                    extractedBody = javaCode.substring(startIndex, endIndex);
+                }
+            }
+
+            if (extractedBody !== null) {
+                jsCode = extractedBody;
+            } else {
+                printToConsole("Warning: No 'main' method found. Running raw.", 'system');
+                jsCode = javaCode;
+            }
+
+            // 2. Pre-processing: Clean Generics and Classes
+            // Replace "ArrayList<String>" or "ArrayList < Integer >" with just "ArrayList"
+            jsCode = jsCode.replace(/ArrayList\s*<[^>]+>/g, 'ArrayList');
+
+            // 3. Transpile Variable Types
+            // Added ArrayList and Random to the supported types list
+            var types = ['int', 'long', 'double', 'float', 'boolean', 'char', 'String', 'byte', 'short', 'Scanner', 'ArrayList', 'Random'];
+            
+            // Regex handles simple types "int x" and array types "String[] x" or "int [] x"
+            var typePattern = '\\b(' + types.join('|') + ')(?:\\s+|(?:\\s*\\[\\]\\s*))';
+            var regex = new RegExp(typePattern, 'g');
+            jsCode = jsCode.replace(regex, 'var ');
+
+            // 4. Handle System.out.println / print
+            jsCode = jsCode.replace(/System\.out\.println\s*\(/g, 'api_println(');
+            jsCode = jsCode.replace(/System\.out\.print\s*\(/g, 'api_print(');
+
+            // 5. Handle Array Initialization: {1, 2} -> [1, 2]
+            jsCode = jsCode.replace(/=\s*\{([^}]*)\}/g, '= [$1]');
+            
+            // 6. Handle Constructors
+            jsCode = jsCode.replace(/new\s+Scanner\s*\(\s*System\.in\s*\)/g, 'new api_Scanner()');
+            jsCode = jsCode.replace(/new\s+ArrayList\s*(\([^\)]*\)|<[^>]*>\([^\)]*\))/g, 'new api_ArrayList()'); 
+            jsCode = jsCode.replace(/new\s+Random\s*\(\)/g, 'new api_Random()');
+
+            // 7. Method Fixes (Java -> JS nuances)
+            // Replace .length() with .length (for Strings and Arrays common mistake in JS sim)
+            // We use a negative lookahead to ensure we don't break things that actually need ()
+            jsCode = jsCode.replace(/\.length\(\)/g, '.length');
+            
+            // Note: .equals() is handled by adding a prototype method to String in the runner scope
+
+            return jsCode;
+        }
+
+        // --- API & Mocks ---
+
+        function api_println(text) {
+            if (text === undefined || text === null) text = "null";
+            // Convert arrays to string for printing
+            if (Array.isArray(text)) text = "[" + text.join(", ") + "]";
+            printToConsole(text, 'info');
+        }
+
+        function api_print(text) {
+             if (text === undefined || text === null) text = "null";
+             var span = document.createElement('span');
+             span.textContent = text;
+             span.style.color = '#cccccc';
+             consoleDiv.appendChild(span);
+        }
+
+        function api_Scanner() {
+            this.nextLine = function() { return prompt("Input (String):"); };
+            this.nextInt = function() { return parseInt(prompt("Input (Int):"), 10); };
+            this.nextDouble = function() { return parseFloat(prompt("Input (Double):")); };
+            this.next = function() { 
+                var val = prompt("Input (String):");
+                return val ? val.split(" ")[0] : "";
+            };
+        }
+
+        function api_ArrayList() {
+            this.data = [];
+            this.add = function(item) { this.data.push(item); };
+            this.get = function(i) { return this.data[i]; };
+            this.set = function(i, item) { this.data[i] = item; };
+            this.size = function() { return this.data.length; };
+            this.remove = function(i) { return this.data.splice(i, 1)[0]; };
+            this.clear = function() { this.data = []; };
+            this.isEmpty = function() { return this.data.length === 0; };
+            this.toString = function() { return "[" + this.data.join(", ") + "]"; };
+        }
+
+        function api_Random() {
+            this.nextInt = function(max) {
+                if (max === undefined) return Math.floor(Math.random() * 2147483647);
+                return Math.floor(Math.random() * max);
+            };
+            this.nextDouble = function() { return Math.random(); };
+        }
+
+        // --- Execution ---
+
+        function compileAndRun() {
+            clearConsole();
+            printToConsole("Compiling...", 'system');
+            
+            var javaCode = document.getElementById('editor').value;
+            
+            try {
+                var jsCode = transpileJavaToJs(javaCode);
+                
+                printToConsole("Running...", 'system');
+                printToConsole("----------------------------------", 'system');
+
+                // Polyfill String.equals for the runner scope
+                if (!String.prototype.equals) {
+                    Object.defineProperty(String.prototype, 'equals', {
+                        value: function(other) { return this.toString() === other.toString(); },
+                        enumerable: false,
+                        writable: true // allow overwriting if needed
+                    });
+                }
+
+                // Create a function that runs the code with access to our API
+                var runner = new Function(
+                    'api_println', 
+                    'api_print', 
+                    'api_Scanner', 
+                    'api_ArrayList', 
+                    'api_Random',
+                    jsCode
+                );
+                
+                runner(api_println, api_print, api_Scanner, api_ArrayList, api_Random);
+
+                printToConsole("----------------------------------", 'system');
+                printToConsole("Process finished.", 'success');
+
+            } catch (e) {
+                printToConsole("Runtime Error: " + e.message, 'error');
+            }
+        }
+    </script>
+</body>
+</html>

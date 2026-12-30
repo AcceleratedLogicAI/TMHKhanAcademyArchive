@@ -1,0 +1,81 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-01T13:09:21.812588Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4946491875475456",
+  "imagePath": "/computer-programming/new-program/4946491875475456/5034423504289792.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2Y7tnkCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// The Scenes\nvar scene = 1;\n// The Functions\nvar drawPlayer = function(x, y, s, r, whichFist, punchAnimate, holdingGun){\n  pushMatrix();\n    translate(x, y);\n    rotate(r);\n    scale(s);\n    translate(-200, -220);\n    \n    noStroke();\n    fill(248, 197, 116);\n    ellipse(200, 220, 353, 353);\n    \n    punchAnimate = 15+sin((punchAnimate-1)*15)*15;\n    \n    strokeWeight(20);\n    stroke(50, 39, 23);\n    if(whichFist === \"false\"){\n      ellipse(69, 68, 116, 116);\n      ellipse(332, 68, 116, 116);\n    }else if(whichFist === \"left\"){\n      ellipse(69+punchAnimate*3, 68-punchAnimate*5, 116, 116);\n      ellipse(332, 68, 116, 116);\n    }else if(whichFist === \"right\"){\n      ellipse(69, 68, 116, 116);\n      ellipse(332-punchAnimate*3, 68-punchAnimate*5, 116, 116);\n    }else if (holdingGun === true){\n    ellipse(87, 20, 20, 20);\n    ellipse(148, 24, 116, 116);\n    }\n  popMatrix();\n};\nvar stonehammer = function(x, y, s, r) {\n  pushMatrix();\n    translate(x, y);\n    scale(s);\n    rotate(r);\n    translate(-212, -304);\n    \n    stroke(0, 0, 0);\n    strokeWeight(7);\n    \n    fill(87, 47, 11);\n    rect(198, 34, 26, 303, 3);\n    \n    pushMatrix();\n      translate(104, 4);\n      \n      fill(100, 100, 100);\n      beginShape();\n      curveVertex(75, 55);\n      curveVertex(75, 55);\n      curveVertex(158, 54);\n      curveVertex(167, 70);\n      curveVertex(167, 100);\n      curveVertex(165, 107);\n      curveVertex(137, 107);\n      curveVertex(78, 107);\n      curveVertex(71, 105);\n      curveVertex(57, 84);\n      curveVertex(59, 75);\n      curveVertex(72, 55);\n      curveVertex(75, 58);\n      endShape();\n    popMatrix();\n  popMatrix();\n};\nvar saiga12 = function(x, y, s, r){\n    pushMatrix();\n    translate(x, y);\n    scale(s);\n    rotate(r);\n    stroke(0, 0, 0);\n    strokeWeight(5);\n    rotate(45);\n    fill(0, 0, 0);\n    \n    beginShape();\n    vertex(-10, -60);\n    vertex(10, -60);\n    vertex(10, 20);\n    vertex(-3, 20);\n    vertex(-10, 12);\n    vertex(-10, -60);\n    endShape();\n    strokeWeight(6);\n    line(-8, 11, -8, -59);\n    \n    strokeWeight(5);\n    beginShape();\n    vertex(-10, -70);\n    vertex(10, -70);\n    vertex(10, -130);\n    vertex(-10, -125);\n    vertex(-10, -70);\n    endShape();\n    strokeWeight(6);\n    line(-8, -74, -8, -123);\n    \n    fill(0, 0, 0);\n    rectMode(CENTER);\n    strokeWeight(1);\n    rect(1, -151, 9, 30);\n    rect(1, -167, 11, 36);\n    rect(1, -169, 15, 13);\n    \n    fill(0, 0, 0);\n    strokeWeight(5);\n    beginShape();\n    vertex(0, 27);\n    vertex(11, 27);\n    vertex(11, 68);\n    vertex(34, 98);\n    vertex(34, 94);\n    vertex(34, 116);\n    vertex(9, 113);\n    vertex(-4, 116);\n    vertex(-4, 99);\n    vertex(0, 95);\n    vertex(0, 27);\n    endShape();\n    strokeWeight(5);\n    triangle(26, 103, 6, 103, 7, 74);\n    strokeWeight(10);\n    noFill();\n    arc(14, 122, 42, 18, -136, -30);\n    strokeWeight(1);\n    fill(0, 0, 0);\n    rect(5, 34, 10, 12);\n    \n    strokeWeight(5);\n    fill(0, 0, 0);\n    beginShape();\n    vertex(17, -52);\n    vertex(54, -71);\n    vertex(68, -49);\n    vertex(17, -26);\n    vertex(17, -52);\n    endShape();\n    line(19, -40, 59, -61);\n    \n    beginShape();\n    vertex(17, -15);\n    vertex(17, 18);\n    vertex(20, 18);\n    vertex(23, 16);\n    vertex(45, 29);\n    vertex(49, 22);\n    vertex(26, 10);\n    vertex(20, -15);\n    vertex(17, -15);\n    endShape();\n    line(45, 31, 51, 20);\n    strokeWeight(3);\n    fill(0, 0, 0);\n    rect(21.5, -3, 13, 19, 3);\n    noFill();\n    arc(17, -14, 14, 32, 47, 97);\n    \n    strokeWeight(3);\n    line(-17, -122, -17, -54);\n    fill(0, 0, 0);\n    ellipse(-16, -64, 2, 2);\n    ellipse(-16, -82, 2, 2);\n    ellipse(-16, -100, 2, 2);\n    quad(-10, -114, -9, -125, -17, -124, -17, -111);\n    line(-17, -34, -17, 4);\n    strokeWeight(2);\n    line(-17, -32, -10, -32);\n    line(-17, -29, -10, -29);\n    line(-17, -2, -10, -2);\n    line(-17, 1, -10, 1);\n    strokeWeight(5);\n    line(-17, -55, -9, -55);\n    \n    \n    popMatrix();\n};\nvar drawCrate = function(x, y, s, type){\n  pushMatrix();\n    translate(x, y);\n    scale(s*0.3);\n    \n    if(type === 1){\n      //standard\n      strokeWeight(20);\n      stroke(25, 25, 25);\n      fill(102, 51, 0);\n      rect(10, 10, 380, 380);\n      \n      fill(77, 38, 0);\n      rect(73, 73, 255, 254);\n      \n      fill(102, 51, 0);\n      beginShape();\n      vertex(74, 127);\n      vertex(74, 74);\n      vertex(125, 74);\n      vertex(328, 275);\n      vertex(327, 326);\n      vertex(272, 326);\n      vertex(74, 127);\n      endShape();\n      \n      beginShape();\n      vertex(274, 73);\n      vertex(327, 74);\n      vertex(327, 127);\n      vertex(126, 325);\n      vertex(74, 326);\n      vertex(74, 274);\n      vertex(275, 73);\n      endShape();\n    }else if(type === 2){\n      //soviet\n      strokeWeight(20);\n      stroke(25, 25, 25);\n      fill(102, 51, 0);\n      rect(10, 10, 380, 380);\n      \n      fill(156, 0, 0);\n      rect(73, 73, 255, 254);\n      \n      strokeWeight(19);\n      fill(77, 38, 0);\n      quad(233, 11, 289, 12, 390, 113, 390, 168);\n      \n      noStroke();\n      fill(195, 164, 0);\n      beginShape();\n      curveVertex(153, 170);\n      curveVertex(153, 170);\n      curveVertex(170, 153);\n      curveVertex(182, 166);\n      curveVertex(290, 274);\n      curveVertex(290, 274);\n      curveVertex(290, 280);\n      curveVertex(285, 287);\n      curveVertex(279, 290);\n      curveVertex(273, 291);\n      curveVertex(273, 291);\n      curveVertex(153, 171);\n      endShape();\n      beginShape();\n      curveVertex(130, 182);\n      curveVertex(130, 182);\n      curveVertex(191, 123);\n      curveVertex(191, 122);\n      curveVertex(186, 117);\n      curveVertex(186, 117);\n      curveVertex(177, 120);\n      curveVertex(162, 121);\n      curveVertex(152, 118);\n      curveVertex(151, 118);\n      curveVertex(111, 157);\n      curveVertex(109, 161);\n      curveVertex(131, 182);\n      endShape();\n      \n      beginShape();\n      curveVertex(151, 270);\n      curveVertex(151, 270);\n      curveVertex(132, 290);\n      curveVertex(119, 291);\n      curveVertex(111, 284);\n      curveVertex(111, 276);\n      curveVertex(118, 268);\n      curveVertex(133, 254);\n      curveVertex(136, 255);\n      curveVertex(151, 269);\n      endShape();\n      beginShape();\n      curveVertex(159, 266);\n      curveVertex(159, 266);\n      curveVertex(138, 246);\n      curveVertex(144, 241);\n      curveVertex(162, 258);\n      curveVertex(165, 263);\n      curveVertex(162, 266);\n      curveVertex(159, 266);\n      endShape();\n      beginShape();\n      curveVertex(151, 237);\n      curveVertex(151, 237);\n      curveVertex(166, 224);\n      curveVertex(166, 225);\n      curveVertex(175, 231);\n      curveVertex(191, 238);\n      curveVertex(212, 240);\n      curveVertex(214, 240);\n      curveVertex(241, 269);\n      curveVertex(241, 270);\n      curveVertex(228, 273);\n      curveVertex(208, 274);\n      curveVertex(187, 268);\n      curveVertex(170, 256);\n      curveVertex(151, 238);\n      endShape();\n      beginShape();\n      curveVertex(251, 224);\n      curveVertex(251, 224);\n      curveVertex(273, 245);\n      curveVertex(274, 244);\n      curveVertex(283, 228);\n      curveVertex(290, 204);\n      curveVertex(288, 177);\n      curveVertex(275, 151);\n      curveVertex(250, 130);\n      curveVertex(222, 116);\n      curveVertex(202, 109);\n      curveVertex(202, 110);\n      curveVertex(224, 128);\n      curveVertex(246, 152);\n      curveVertex(259, 177);\n      curveVertex(262, 201);\n      curveVertex(257, 217);\n      curveVertex(252, 224);\n      endShape();\n    }else if(type === 3){\n      //grenade\n      strokeWeight(20);\n      stroke(25, 25, 25);\n      fill(102, 51, 0);\n      rect(10, 10, 380, 380);\n      \n      fill(77, 77, 30);\n      rect(10, 90, 380, 220);\n      \n      fill(77, 38, 0);\n      rect(55, 10, 46, 380);\n      rect(298, 10, 46, 380);\n      \n      strokeWeight(15);\n      fill(136, 136, 136);\n      rect(177, 15, 44, 40);\n      rect(177, 345, 44, 40);\n      \n      fill(255, 214, 0);\n      noStroke();\n      beginShape();\n      curveVertex(170, 254);\n      curveVertex(170, 254);\n      curveVertex(243, 212);\n      curveVertex(251, 208);\n      curveVertex(255, 218);\n      curveVertex(257, 229);\n      curveVertex(254, 245);\n      curveVertex(247, 258);\n      curveVertex(234, 269);\n      curveVertex(218, 274);\n      curveVertex(200, 274);\n      curveVertex(185, 268);\n      curveVertex(175, 260);\n      curveVertex(170, 254);\n      endShape();\n      beginShape();\n      curveVertex(167, 248);\n      curveVertex(167, 248);\n      curveVertex(241, 206);\n      curveVertex(248, 201);\n      curveVertex(235, 188);\n      curveVertex(219, 182);\n      curveVertex(202, 182);\n      curveVertex(184, 188);\n      curveVertex(171, 200);\n      curveVertex(163, 216);\n      curveVertex(162, 233);\n      curveVertex(167, 248);\n      endShape();\n      \n      beginShape();\n      curveVertex(162, 182);\n      curveVertex(162, 182);\n      curveVertex(189, 166);\n      curveVertex(194, 166);\n      curveVertex(200, 176);\n      curveVertex(200, 177);\n      curveVertex(193, 178);\n      curveVertex(180, 184);\n      curveVertex(172, 191);\n      curveVertex(169, 194);\n      curveVertex(169, 194);\n      curveVertex(163, 182);\n      endShape();\n      \n      beginShape();\n      vertex(159, 177);\n      vertex(145, 155);\n      vertex(129, 150);\n      vertex(171, 125);\n      vertex(210, 147);\n      vertex(159, 176);\n      endShape();\n      \n      noFill();\n      strokeWeight(8);\n      stroke(255, 214, 0);\n      ellipse(219, 155, 33, 33);\n      \n      noStroke();\n      fill(255, 214, 0);\n      beginShape();\n      vertex(217, 152);\n      vertex(245, 172);\n      vertex(272, 206);\n      vertex(266, 206);\n      vertex(241, 174);\n      vertex(212, 154);\n      vertex(218, 151);\n      endShape();\n    }else if(type === 4){\n      // bunker\n      translate(198, 198);\n      scale(1.3);\n      \n      fill(118, 56, 0);\n      strokeWeight(15);\n      stroke(40, 20, 0);\n      rectMode(CENTER);\n      rect(0, 0, 290, 290);\n      \n      fill(111, 111, 111);\n      rect(-27, -103, 172, 85);\n      \n      fill(77, 38, 0);\n      rect(-27, 25, 172, 171);\n      \n      fill(118, 56, 0, 0);\n      rect(-27, 126, 172, 37);\n      \n      fill(78, 33, 0);\n      quad(69, -144, 24, -144, 145, -22, 145, -62);\n      \n      stroke(255, 255, 255);\n      fill(40, 20, 0);\n      strokeWeight(5);\n      beginShape();\n      vertex(-63, -29);\n      vertex(4, -29);\n      vertex(37, 27);\n      vertex(4, 87);\n      vertex(-63, 87);\n      vertex(-97, 29);\n      vertex(-63, -29);\n      endShape();\n      \n      noStroke();\n      fill(255, 255, 255);\n      ellipse(-30.5, 30, 81, 81);\n      fill(40, 20, 0);\n      arc(-29, 29, 72, 76, 180, 235);\n      pushMatrix();\n      translate(-24, 70);\n      rotate(125);\n      arc(-29, 29, 72, 76, 180, 235);\n      popMatrix();\n      pushMatrix();\n      translate(-69, 15);\n      rotate(-117);\n      arc(-29, 29, 72, 76, 180, 235);\n      popMatrix();\n      fill(255, 255, 255);\n      ellipse(-30.5, 30, 20, 20);\n      fill(40, 20, 0);\n      ellipse(-30.5, 30, 13, 13);\n      \n      rectMode(CORNER);\n    }\n  popMatrix();\n};\nvar bullet = function(x, y, r){\nfill(255, 255, 255);\nnoStroke();\npushMatrix();\nrotate(r);\nrect(x, y, 30, 5);\npopMatrix();\n};\ndraw = function() {\n  \n// The Background\nbackground(255, 240, 143);\n// The Things\ndrawCrate(10, 308, 0.5, 1);\ndrawPlayer(105, 148, 0.2, 168, \"false\", false, true);\ndrawPlayer(294, 453, 0.2, 168, \"false\", false, true);\nsaiga12(160, 144, 0.5, 117);\n// The Bullets\nbullet(398, -97, 70);\n// The Text\nfill(0, 0, 0);\n};",
+    "configVersion": 4,
+    "created": "2021-06-02T14:22:45.576136Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        3,
+        32
+      ],
+      [
+        33,
+        67
+      ],
+      [
+        68,
+        178
+      ],
+      [
+        179,
+        470
+      ],
+      [
+        471,
+        478
+      ]
+    ],
+    "id": "5034423504289792"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/4946491875475456",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

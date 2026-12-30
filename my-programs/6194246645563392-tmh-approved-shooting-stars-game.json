@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-10-04T19:44:55.685633Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6194246645563392",
+  "imagePath": "/computer-programming/tmh-approved-shooting-stars-game/6194246645563392/5998126828994560.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNf3prSACww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Project: Shooting star",
+    "url": "/computer-programming/project-shooting-star/4943271586693120"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Move using arrow keys and shoot with space, or use mouse. This is a hi-qualiy game trust, the only thing hih quality are those smoooth animations\n// vars\nvar gameState = 0;\nvar score = 0;\nvar lives = 3;\nvar shake = 0;\nvar keys = [];\n\n// text\nvar titleTxt = \"TMH-Approved Shooting Stars\";\nvar overTxt = \"Umm... You Blasted Off Again\";\nvar txtLen = 0;\n\n// player\nvar playerX = 200;\n\n// arrays\nvar starX = [];\nvar starY = [];\nvar starSpeedX = [];\nvar starSpeedY = [];\nvar starRot = [];\n\nvar bulletX = [];\nvar bulletY = [];\n\nvar bgX = [];\nvar bgY = [];\n\nvar pX = [];\nvar pY = [];\nvar pVx = [];\nvar pVy = [];\nvar pLife = [];\nvar pColR = [];\nvar pColG = [];\nvar pColB = [];\n\n// init\nfor (var i = 0; i < 40; i++) {\n    bgX.push(random(0, 400));\n    bgY.push(random(0, 300));\n}\n\n// helper\nvar isInside = function(mx, my, x, y, w, h) {\n    if (mx > x && mx < x + w && my > y && my < y + h) {\n        return true;\n    }\n    return false;\n};\n\n// burst\nvar addBurst = function(x, y, r, g, b, count) {\n    for (var i = 0; i < count; i++) {\n        pX.push(x);\n        pY.push(y);\n        pVx.push(random(-3, 3));\n        pVy.push(random(-3, 3));\n        pLife.push(255);\n        pColR.push(r);\n        pColG.push(g);\n        pColB.push(b);\n    }\n};\n\n// shoot\nvar shootBullet = function() {\n    bulletX.push(playerX);\n    bulletY.push(330);\n    addBurst(playerX, 330, 0, 255, 255, 4);\n};\n\n// star\nvar drawStar = function(x, y, radius, angle) {\n    pushMatrix();\n    translate(x, y);\n    rotate(angle);\n    \n    fill(255, 230, 80);\n    noStroke();\n    ellipse(0, 0, radius * 1.3, radius * 1.3);\n    \n    fill(255, 170, 30);\n    triangle(-radius, 0, radius, 0, 0, -radius * 1.9);\n    triangle(-radius, 0, radius, 0, 0, radius * 1.9);\n    triangle(0, -radius, 0, radius, -radius * 1.9, 0);\n    triangle(0, -radius, 0, radius, radius * 1.9, 0);\n    \n    fill(255, 255, 220);\n    ellipse(0, 0, radius * 0.7, radius * 0.7);\n    popMatrix();\n};\n\n// backdrop\nvar drawBackdrop = function() {\n    background(15, 18, 38);\n    \n    // sky\n    for (var s = 0; s < 8; s++) {\n        fill(25 + s * 5, 18 + s * 2, 50 + s * 6, 50);\n        rect(0, s * 30, 400, 30);\n    }\n\n\n    // stars\n    fill(255, 255, 255);\n    noStroke();\n    for (var i = 0; i < bgX.length; i++) {\n        ellipse(bgX[i], bgY[i], 2, 2);\n    }\n\n    // skyline\n    fill(22, 25, 45);\n    rect(0, 320, 400, 80);\n    rect(20, 270, 50, 130);\n    rect(80, 250, 40, 150);\n    rect(180, 280, 65, 120);\n    rect(280, 240, 55, 160);\n    rect(350, 290, 45, 110);\n\n    // windows\n    fill(255, 220, 100, 180);\n    for (var wx = 25; wx < 380; wx = wx + 25) {\n        for (var wy = 260; wy < 350; wy = wy + 20) {\n            if ((wx + wy) % 3 === 0) {\n                rect(wx, wy, 5, 8);\n            }\n        }\n    }\n};\n\n// spawn\nvar spawnStar = function() {\n    starX.push(random(30, 370));\n    starY.push(-10);\n    starSpeedX.push(random(-1.5, 1.5));\n    starSpeedY.push(random(2, 4));\n    starRot.push(random(0, 360));\n};\n\n// reset\nvar resetGame = function() {\n    score = 0;\n    lives = 3;\n    playerX = 200;\n    shake = 0;\n    txtLen = 0;\n    starX = [];\n    starY = [];\n    starSpeedX = [];\n    starSpeedY = [];\n    starRot = [];\n    bulletX = [];\n    bulletY = [];\n    pX = [];\n    pY = [];\n    pVx = [];\n    pVy = [];\n    pLife = [];\n    pColR = [];\n    pColG = [];\n    pColB = [];\n};\n\n// title\nvar drawTitleScreen = function() {\n    drawBackdrop();\n\n    if (frameCount % 2 === 0 && txtLen < titleTxt.length) {\n        txtLen = txtLen + 1;\n    }\n\n    fill(255, 215, 0);\n    textSize(20);\n    textAlign(CENTER, CENTER);\n    text(titleTxt.substring(0, txtLen), 200, 110);\n\n    if (txtLen >= titleTxt.length) {\n        textSize(13);\n        fill(200, 210, 240);\n        \n    }\n\n    // button\n    fill(70, 130, 230);\n    stroke(255, 255, 255);\n    strokeWeight(2);\n    rect(130, 255, 140, 45, 8);\n\n    fill(255, 255, 255);\n    textSize(18);\n    text(\"START GAME\", 200, 277);\n};\n\n// over\nvar drawGameOverScreen = function() {\n    drawBackdrop();\n\n    if (frameCount % 2 === 0 && txtLen < overTxt.length) {\n        txtLen = txtLen + 1;\n    }\n\n    fill(255, 90, 90);\n    textSize(21);\n    textAlign(CENTER, CENTER);\n    text(overTxt.substring(0, txtLen), 200, 100);\n\n    fill(255, 255, 255);\n    textSize(20);\n    text(\"Final Score: \" + score, 200, 167.5);\n\n    // button\n    fill(70, 130, 230);\n    stroke(255, 255, 255);\n    strokeWeight(2);\n    rect(130, 235, 140, 45, 8);\n\n    fill(255, 255, 255);\n    textSize(18);\n    text(\"Return?\", 200, 257);\n};\n\n// main\ndraw = function() {\n    pushMatrix();\n\n    if (shake > 0) {\n        translate(random(-shake, shake), random(-shake, shake));\n        shake = shake - 1;\n    }\n\n    if (gameState === 0) {\n        drawTitleScreen();\n    }\n\n    if (gameState === 1) {\n        drawBackdrop();\n\n        // controls\n        if (keys[LEFT] || keys[65]) {\n            playerX = playerX - 5;\n        }\n        if (keys[RIGHT] || keys[68]) {\n            playerX = playerX + 5;\n        }\n        if (pmouseX !== mouseX) {\n            playerX = mouseX;\n        }\n        playerX = constrain(playerX, 30, 370);\n\n        // player\n        noStroke();\n        fill(0, 200, 255, 70);\n        ellipse(playerX, 360, 45, 20);\n\n        stroke(100, 110, 130);\n        strokeWeight(1);\n        fill(140, 150, 170);\n        rect(playerX - 6, 330, 12, 22, 2);\n\n        fill(100, 200, 255);\n        rect(playerX - 20, 348, 40, 20, 5);\n\n        fill(255, 255, 255);\n        ellipse(playerX, 348, 8, 8);\n\n        // spawner\n        if (frameCount % 35 === 0) {\n            spawnStar();\n        }\n\n        // bullets\n        for (var i = bulletY.length - 1; i >= 0; i--) {\n            bulletY[i] = bulletY[i] - 8;\n\n            stroke(0, 255, 255, 120);\n            strokeWeight(8);\n            line(bulletX[i], bulletY[i], bulletX[i], bulletY[i] + 12);\n\n            stroke(255, 255, 255);\n            strokeWeight(3);\n            line(bulletX[i], bulletY[i], bulletX[i], bulletY[i] + 10);\n\n            if (bulletY[i] < -10) {\n                bulletX.splice(i, 1);\n                bulletY.splice(i, 1);\n            }\n        }\n\n        // stars\n        for (var k = starY.length - 1; k >= 0; k--) {\n            starX[k] = starX[k] + starSpeedX[k];\n            starY[k] = starY[k] + starSpeedY[k];\n            starRot[k] = starRot[k] + 0.05;\n\n            // tail\n            stroke(255, 200, 50, 150);\n            strokeWeight(2);\n            line(starX[k], starY[k], starX[k] - starSpeedX[k] * 4, starY[k] - starSpeedY[k] * 4);\n\n            drawStar(starX[k], starY[k], 8, starRot[k]);\n\n            // hit\n            for (var j = bulletY.length - 1; j >= 0; j--) {\n                if (dist(bulletX[j], bulletY[j], starX[k], starY[k]) < 16) {\n                    score = score + 10;\n                    addBurst(starX[k], starY[k], 255, 210, 50, 15);\n                    shake = 3;\n\n                    starX.splice(k, 1);\n                    starY.splice(k, 1);\n                    starSpeedX.splice(k, 1);\n                    starSpeedY.splice(k, 1);\n                    starRot.splice(k, 1);\n                    bulletX.splice(j, 1);\n                    bulletY.splice(j, 1);\n                    break;\n                }\n            }\n\n            // miss\n            if (k < starY.length && starY[k] > 370) {\n                lives = lives - 1;\n                addBurst(starX[k], starY[k], 255, 80, 80, 20);\n                shake = 8;\n\n                starX.splice(k, 1);\n                starY.splice(k, 1);\n                starSpeedX.splice(k, 1);\n                starSpeedY.splice(k, 1);\n                starRot.splice(k, 1);\n\n                if (lives <= 0) {\n                    gameState = 2;\n                    txtLen = 0;\n                }\n            }\n        }\n\n        // particles\n        for (var p = pLife.length - 1; p >= 0; p--) {\n            pX[p] = pX[p] + pVx[p];\n            pY[p] = pY[p] + pVy[p];\n            pLife[p] = pLife[p] - 12;\n\n            if (pLife[p] <= 0) {\n                pX.splice(p, 1);\n                pY.splice(p, 1);\n                pVx.splice(p, 1);\n                pVy.splice(p, 1);\n                pLife.splice(p, 1);\n                pColR.splice(p, 1);\n                pColG.splice(p, 1);\n                pColB.splice(p, 1);\n            } else {\n                noStroke();\n                fill(pColR[p], pColG[p], pColB[p], pLife[p]);\n                ellipse(pX[p], pY[p], 4, 4);\n            }\n        }\n\n        // hud\n        fill(255, 255, 255);\n        textSize(16);\n        textAlign(LEFT, TOP);\n        text(\"Score: \" + score, 15, 15);\n        textAlign(RIGHT, TOP);\n        text(\"Lives: \" + lives, 385, 15);\n    }\n\n    if (gameState === 2) {\n        drawGameOverScreen();\n    }\n\n    popMatrix();\n};\n\n// mouse\nmouseClicked = function() {\n    if (gameState === 0) {\n        if (isInside(mouseX, mouseY, 130, 255, 140, 45)) {\n            resetGame();\n            gameState = 1;\n        }\n    } else if (gameState === 2) {\n        if (isInside(mouseX, mouseY, 130, 235, 140, 45)) {\n            resetGame();\n            gameState = 1;\n        }\n    } else if (gameState === 1) {\n        shootBullet();\n    }\n};\n\n// keys\nkeyPressed = function() {\n    keys[keyCode] = true;\n    if (gameState === 1 && keyCode === 32) {\n        shootBullet();\n    }\n};\n\nkeyReleased = function() {\n    keys[keyCode] = false;\n};",
+    "configVersion": 3,
+    "created": "2026-10-04T19:45:02.131375Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5998126828994560"
+  },
+  "slug": "tmh-approved-shooting-stars-game",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "TMH Approved Shooting Stars [GAME]",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "TMH Approved Shooting Stars [GAME]",
+  "upVoted": false,
+  "url": "/computer-programming/tmh-approved-shooting-stars-game/6194246645563392",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

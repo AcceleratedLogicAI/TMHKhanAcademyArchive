@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-04T04:38:17.060943Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_272469301376595443707502",
+    "kaid": "kaid_272469301376595443707502",
+    "nickname": "Masterisk",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/Masterisk/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5046898212126720",
+  "imagePath": "/computer-programming/partially-polished-driving-sim-beautified-code/5046898212126720/6387059147587584.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJv5iMT7CAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "{\n{\nvar dir = 90;//direction of car\nvar speed = 0;//self explanatory\nvar sx = 0;//speed on x axis\nvar sy = 0;//speed on y axis\nvar cx = 200;//car x coordinate\nvar cy = 200;//car y coordinate\nvar move = false;//can it move (not sure if this is being used but I don't remember what I did so it stays)\nvar tsize = 15;//used for troubleshooting keys\nvar kip = false;//defunct\nvar kisp = false;//defunct\nvar keys = [];//part of the system I nabbed from, \"i saw her standing there\", by Paxixx\nvar mdir = 90;//direction of momentum\nvar mntm = 0;//how much momentum\nvar md = false;//momentum based drift switch\nvar dmx = [];//\nvar dmy = [];//\nvar dmd = [];//\nvar dmt = 0;//\n/**var gx = random(50,350);\nvar gy = random(50,350);\nvar gt = 0;\nvar gc = 0;**/\nvar se = 1;//\nvar de = 1;//\nvar te = 1;//\nvar lvlw = 8;//\nvar lvlh = 8;//\nvar ts = 100;\nvar lvl1 = [2,2,2,2,2,2,2,2,\n            2,0,0,0,0,0,0,2,\n            2,0,0,1,1,0,0,2,\n            2,0,1,1,1,1,0,2,\n            2,0,1,1,1,1,0,2,\n            2,0,0,1,1,0,0,2,\n            2,0,0,0,0,0,0,2,\n            2,2,2,2,2,2,2,2];\nvar tdet = \"\";}//                            variables\nvar tile = function(x,y,t){\n    if(cx>x && cx<=x+ts && cy>y && cy<=y+ts){\n        this.co = true;\n    }else{\n        this.co = false;\n    }\n    noStroke();\n    if(t === 0){\n    fill(97, 97, 97);\n    if(this.co){\n        se = 1;\n        de = 1;\n        te = 1;\n        tdet = \"Platform\";\n    }\n    }else if(t === 1){\n    if(this.co){\n        se = 1;\n        de = 1.2;\n        te = 0.8;\n        tdet = \"Dirt\";\n    }\n    fill(171, 86, 0);\n    }else if(t === 2){\n    fill(48, 176, 39);\n    if(this.co){\n        se = 0.5;\n        de = 1.2;\n        te = 0.7;\n        tdet = \"Grass\";\n    }\n    \n    }\n    if(cx < 0 || cx > lvlw*ts || cy < 0 || cy > lvlh*ts){\n        se = 0.5;\n        de = 0.5;\n        te = 1;\n        tdet = \"Void\";\n        }\n    \n    \n    \n    \n    \n    rect(x-0.5,y-0.5,ts+1,ts+1);\n    };// tile\nvar car = function(x,y,r,s){\n    pushMatrix();\n    translate(x,y);\n    rotate(r);\n    noStroke();\n    fill(133, 133, 133);\n    rect(-5,-10,10,20,3);\n    fill(0, 0, 0);\n    rect(-7,-12,3,5,0);\n    rect(-7,7,3,5,0);\n    rect(4,-12,3,5,0);\n    rect(4,7,3,5,0);\n    popMatrix();\n    };//car\ndraw = function(){\n    background(255, 255, 255);\n    textSize(13);\n    pushMatrix();\n    translate(200-cx,200-cy);\n    {\n        if(keyIsPressed){\n            kisp = true;\n        }else if(!keyIsPressed){\n            kisp = false;\n        }\n        keyPressed = function(){\n            keys[keyCode] = true;\n        };\n        keyReleased = function(){\n            keys[keyCode] = false;\n        };\n        if((keys[65] || keys[83] || keys[87] || keys[68] || keys[32]) === true){\n            tsize = 20;\n        }else{\n            tsize = 10;\n        }\n        if(keys[87]){\n            speed += 0.1;\n        }else if(keys[83]){\n            if(speed > 0){\n                speed -= 0.15;\n            }else if(speed <= 0){\n            speed-=0.05;\n            }\n        }\n        if(keys[32]){\n            if(abs(dir-mdir)>10 && abs(speed)*10 > 25){\n                speed += 0.025*(0-speed);\n                md = true;\n            }else{\n                speed += 0.1*(0-speed);\n                md = false;\n            }\n        }\n        if(!(abs(dir-mdir)>10 && abs(speed)*10 > 25) && md){\n        md = false;\n        }\n        if(keys[68]){\n        dir+=2*min(2,abs(speed))*te;\n        }else if(keys[65]){\n        dir-=2*min(2,abs(speed))*te;\n    }\n        {if(md || (tdet === \"Grass\"&& round(speed*10)>4) || (tdet === \"Dirt\" && round(speed*10) > 30)){\n    sx = sin(dir)*speed + sin(mdir)*mntm*se;\n    sy = -cos(dir)*speed + -cos(mdir)*mntm*se;\n    \n    \n    dmt++;\n    \n    \n        }else if(!md){\n    sx = sin(dir)*speed*se;\n    sy = -cos(dir)*speed*se;\n    dmt += 0;\n    }}\n    }//messy code that performs most essential functions  \n    {    \n        speed += 0.013*(0-speed)/se;\n        mntm = (speed/4)*de;\n        mdir+=(dir-mdir)*0.1^abs(mntm);\n        cx+=sx;\n        cy+=sy;\n        if(md){\n        dir = dir - (mdir-dir)/45;\n        }else{\n        dir = dir;\n    }\n    }//hamburger of movement functions\n    {    \n    constrain(cx,0,400);\n    constrain(cy,0,400);\n    {\n        /**\n    if(cx >= 390){\n        cx = 389.9;\n        sx = 0;\n        speed = 0;\n        move = false;\n    }//Detects\n    if(cx <= 10){\n        cx = 10.1;\n        sx = 0;\n        speed = 0;\n        move = false;\n    }//Wall\n    if(cy >= 390){\n        cy = 389.9;\n        sy = 0;\n        speed = 0;\n        move = false;\n    }//Collisions\n    if(cy <= 10){\n        cy = 10.1;\n        sy = 0;\n        speed = 0;\n        move = false;\n    }//(literally)\n    **///currently defunct\n    }//open to undertand the secret of the universe\n    fill(0, 0, 0);\n    {\n        text(round(cx)+\", \"+round(cy)+\"\\n\"+round(speed*10) + \", \" + round(mntm*10) + \", \" + round(dir-mdir) + \", \" + tdet + \"\\n\\nWASD for driving, SPACEBAR for brake (can also initiate a drift).\\nThe green circle is a goal. Collect as many as fast as you\\ncan and post your high score.\",20,20);\n    }\n    fill(0, 3, 168);\n    ellipse(10,40,tsize,tsize);\n    //text(keys.length,20,28);//finds keyCode numbers\n    pushMatrix();\n    stroke(0, 0, 0);\n    translate(cx,cy);\n    rotate(mdir);\n    line(0,0,0,-mntm*20);\n    popMatrix();\n    }//debug and other stuff i dont remember why its important\n    if(dmt > 600){\n        dmt = 0;\n    }//part of the drift mechanism\n    for(var i = 0; i < lvlh; i++){\n        for(var j = 0; j < lvlw; j++){\n            tile(i*ts,j*ts,lvl1[i+j*lvlh]);\n        }\n    }//tile function\n    for(var i = 0; i < 200; i++){\n        if(dmt === i * 3){\n            dmx[i] = cx;\n            dmy[i] = cy;\n            dmd[i] = dir;\n        }\n        strokeWeight(3);\n        stroke(0,0,0,40);\n        if(dist(dmx[i],dmy[i],dmx[i-1],dmy[i-1]) < 50){\n            {\n                    line(dmx[i]+(5.5*cos(dmd[i])),dmy[i]+(5.5*sin(dmd[i])),dmx[i-1]+(5.5*cos(dmd[i-1])),dmy[i-1]+(5.5*sin(dmd[i-1])));\n                    line(dmx[i]-(5.5*cos(dmd[i])),dmy[i]-(5.5*sin(dmd[i])),dmx[i-1]-(5.5*cos(dmd[i-1])),dmy[i-1]-(5.5*sin(dmd[i-1])));\n                }\n        }\n    }//drift mark function\n    {\n        popMatrix();\n        fill(0, 0, 0);\n        text(round(cx)+\", \"+round(cy)+\"\\n\"+round(speed*10) + \", \" + round(mntm*10) + \", \" + round(dir-mdir) + \", \" + tdet + \"\\n\\nWASD for driving, SPACEBAR for brake (can also initiate a drift).\",20,20);\n        fill(0, 3, 168);\n        ellipse(10,40,tsize,tsize);\n    }//debug and other text\n    car(200,200,dir+(dir-mdir)/5,0);\n};//          the meat of the code\n}//code",
+    "configVersion": 4,
+    "created": "2024-08-04T04:38:16.871215Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        0,
+        250
+      ]
+    ],
+    "id": "6387059147587584"
+  },
+  "slug": "partially-polished-driving-sim-beautified-code",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 4,
+  "title": "Partially polished driving Sim (Beautified Code!)",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Partially polished driving Sim (Beautified Code!)",
+  "upVoted": false,
+  "url": "/computer-programming/partially-polished-driving-sim-beautified-code/5046898212126720",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

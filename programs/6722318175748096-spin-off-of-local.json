@@ -1,0 +1,90 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-12-23T00:54:39.298173Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_837037730504471545039909",
+    "kaid": "kaid_837037730504471545039909",
+    "nickname": "Jeffian Studios",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/JeffianStudios/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6722318175748096",
+  "imagePath": "/computer-programming/spin-off-of-local/6722318175748096/5774203943829504.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgLvXmr34Cww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Local",
+    "url": "/computer-programming/local/5531781166972928"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "{\nvar ran =0;\ntextFont(createFont(\"fantasy\"),20);\nvar game={\ntileOpacity:100,\ntileLoad:5,\nplayers:1\n};\nvar factions=[\n0,//0 is alive\n0,//1 capital x\n0,//2 capital y\n0,//3 money\n0,//4 population\n0,//5 territory\n0,//6\n0,//7\n0,//8\n0,//9\n0,//10\n0,//11\n0,//12\n0,//13\n0,//14\n0,//15\n0,//16\n0,//17\n0,//18\n0,//19\n0,//20\n];\nvar structures=[\n0,//0 \n0,//1 \n0,//2 \n0,//3 \n0,//4 \n0,//5 \n0,//6\n0,//7\n0,//8\n0,//9\n0,//10\n0,//11\n0,//12\n0,//13\n0,//14\n0,//15\n0,//16\n0,//17\n0,//18\n0,//19\n0,//20\n];\n//100-400-buildings\n/*\n100 type 0=none 1=village 2=town 3=fort 4=farm 5=mine 6=\n101 x\n102 y\n103 level\n104 hp/damage\n105 \n106\n107\n108\n109\n110\n*/\nfor(var i=1000;i<11000;i+=1000){\n    factions[0+i]=1;\n    factions[3+i]=10000;\n    factions[1+i]=round(random(0,30))*20-10;\n    factions[2+i]=round(random(3,30))*20-10;\n}\n//buildings\nfor(var i=1000;i<11000;i+=1000){\n    for(var j=0;j<300;j+=10){\n        factions[100+i+j]=round(random(0,0.6));\n        factions[101+i+j]=factions[1+i]+round(random(-5,5))*20;\n        factions[102+i+j]=factions[2+i]+round(random(-5,5))*20;\n    }\n        factions[100+i]=1;\n        factions[101+i]=factions[1+i];\n        factions[102+i]=factions[2+i];\n}\nfactions[1000]=1;\nfactions[2000]=1;\n\nvar grid=[\n0,//0 owner\n0,//1 x\n0,//2 y\n0,//3 unit on tile\n0,//4 building\n0,//5 resource\n0,//6 resource fertility\n0,//7 unit men\n0,//8 building num\n0,//9 occupied\n];\nfor(var j=10;j<9010;j+=10){\n    grid[0+j]=1;\n    grid[8+j]=0;\n    grid[9+j]=0;\n}\n    //set x and y\n    for(var i=0;i<31;i+=1){\n    for(var j=10+(300*i);j<310+(300*i);j+=10){\n            grid[1+j]=j*2-(600*i);\n            grid[2+j]=80+20*i;\n    }}\n    \n\nvar groundPos=[];\nfor(var i=0;i<500;i+=1){\n    groundPos[i]=random(-400,1000);\n}\nvar frameLoad=0;\nvar decat=true;\nvar clickDelay=0;\nvar starting=0;\nvar scene=\"mainMap\";\nvar clicked=false;\nvar keys=[];\nvar typed=false;\n}\n{\nvar groundVisImg;\nvar groundVis=function(x,y){\n        translate(x+300,y+300);\n    scale(1);\n    noStroke();\n    background(0,0,0,0);\n        for(var i=0;i<2500;i++){\n            fill(71+random(-20,30), 71+random(-20,30), 71+random(-20,30),random(2,28));\n           ellipse(random(-300,300),random(-300,300),random(0,10),random(0,10)); \n        }\n        groundVisImg = get(0,0,600,600);\n    };    \nvar button=function(x,y,width,height){\n    if(clicked&&mouseX>x&&mouseY>y&&mouseX<x+width&&mouseY<y+height){\n        return true;\n        \n    }\n    else{\n        return false;\n    }\n\n};\nvar faction1color=function(opacity){fill(0, 0, 255,opacity);};\nvar faction2color=function(opacity){fill(255, 0, 0,opacity);};\nvar faction3color=function(opacity){fill(0, 255, 51,opacity);};\nvar faction4color=function(opacity){fill(255, 0, 255,opacity);};\nvar faction5color=function(opacity){fill(255, 162, 0,opacity);};\nvar faction6color=function(opacity){fill(229, 245, 5,opacity);};\nvar faction7color=function(opacity){fill(255, 255, 255,opacity);};\nvar faction8color=function(opacity){fill(153, 153, 153,opacity);};\nvar faction9color=function(opacity){fill(0, 0, 0,opacity);};\nvar faction10color=function(opacity){fill(0, 247, 255,opacity);};\n}\n{\nvar UI=function(){\n    fill(222, 216, 102);\n    rect(-100,-100,1000,160);\n    stroke(120, 101, 33);\n    if(game.players===2){\n    strokeWeight(3);\n    line(300,-100,300,58);}\n    if(game.players===1){\n    fill(0);\n    textSize(20);\n    textAlign(CENTER);\n    text(\"Gold=\"+factions[1003]+\" | Population=\"+factions[1004]+\" | Territory=\"+factions[1005]*100+\" km²\",300,18);\n    \n    }\n};\n\nvar mainMap=function(){\n//ground\nfill(52, 153, 71);\nrect(-100,-100,800,800);\n//ground vis\nfor(var i=0;i<180;i+=2){\nimage(groundVisImg,groundPos[1+i],groundPos[2+i],300,300);\n}\n//grid\nfor(var i=0;i<600;i+=20){\n    stroke(0, 0, 0);\n    strokeWeight(0.2);\n    line(-200,i,800,i);\n    line(i,-200,i,800);\n}\n    fill(0, 0, 0);\n    textSize(9);\n    textAlign(CENTER);\n    //set territory\n    for(var i=1000;i<10000;i+=1000){\n            factions[5+i]=0;\n        }\n    //tiles\n    for(var j=10;j<9010;j+=10){\n        //text(j/10,grid[1+j]-10,grid[2+j]-4);\n        //set capitals\n        \n        {\n        if(grid[0+j]===1){\n            faction1color(game.tileOpacity);\n        }\n        if(grid[0+j]===2){\n            faction2color(game.tileOpacity);\n        }\n        if(grid[0+j]===3){\n            faction3color(game.tileOpacity);\n        }\n        if(grid[0+j]===4){\n            faction4color(game.tileOpacity);\n        }\n        if(grid[0+j]===5){\n            faction5color(game.tileOpacity);\n        }\n        if(grid[0+j]===6){\n            faction6color(game.tileOpacity);\n        }\n        if(grid[0+j]===7){\n            faction7color(game.tileOpacity);\n        }\n        if(grid[0+j]===8){\n            faction8color(game.tileOpacity);\n        }\n        if(grid[0+j]===9){\n            faction9color(game.tileOpacity);\n        }\n        if(grid[0+j]===10){\n            faction10color(game.tileOpacity);\n        }\n\n        }\n        //set territory owned factions\n        \n        for(var i=1000;i<10000;i+=1000){\n            if(grid[0+j]===i/1000){\n                factions[5+i]+=1;\n            }\n        }\n        \n        rect(grid[1+j]-20,grid[2+j]-20,20,20);\n        if(grid[9+j]===1){\n            fill(255, 255, 255,50);\n            ellipse(grid[1+j]-10,grid[2+j]-10,20,20);\n        }\n    }\n    //factions\n    for(var i=1000;i<10000;i+=1000){\n        if(factions[0+i]>0){\n        factions[100+i]=1;\n        factions[101+i]=factions[1+i];\n        factions[102+i]=factions[2+i];\n        if(i/1000===1){\n            faction1color(500);\n        }\n        if(i/1000===2){\n            faction2color(500);\n        }\n        if(i/1000===3){\n            faction3color(500);\n        }\n        if(i/1000===4){\n            faction4color(500);\n        }\n        if(i/1000===5){\n            faction5color(500);\n        }\n        if(i/1000===6){\n            faction6color(500);\n        }\n        if(i/1000===7){\n            faction7color(500);\n        }\n        if(i/1000===8){\n            faction8color(500);\n        }\n        if(i/1000===9){\n            faction9color(500);\n        }\n        if(i/1000===10){\n            faction10color(500);\n        }\n        ellipse(factions[1+i],factions[2+i],20,20);\n        //buildings\n        for(var j=0;j<300;j+=10){\n            if(factions[100+i+j]>0){\n                rect(factions[101+i+j]-6,factions[102+i+j]-6,12,12);\n                \n            }\n        }\n        }\n    }\n    \n    //set ownership of tiles\n    for(var t=0;t<game.tileLoad;t+=1){\n    j=round(random(0,901))*10;\n    {\n    \n            //buildings\n            for(var i=1000;i<10000;i+=1000){\n                //buildings\n                for(var p=0;p<300;p+=10){\n                    \n                if(factions[100+i+p]>0){\n                for(var l=1000;l<10000;l+=1000){\n                    for(var k=0;k<300;k+=10){\n                    if(factions[100+l+k]>0){\n            if(dist(factions[101+i+p],factions[102+i+p],grid[1+j]-10,grid[2+j]-10)<dist(factions[101+l+k],factions[102+l+k],grid[1+j]-10,grid[2+j]-10)&&dist(factions[101+i+p],factions[102+i+p],grid[1+j]-10,grid[2+j]-10)<=dist(factions[101+(grid[8+j]*10)+(grid[0+j]*1000)],factions[102+(grid[8+j]*10)+(grid[0+j]*1000)],grid[1+j]-10,grid[2+j]-10)){\n                grid[0+j]=i/1000;\n                grid[8+j]=p/10;\n            }\n            }}\n                }\n\n                }\n                }\n        }\n        }\n        grid[9+j]=0;\n        for(var i=1000;i<10000;i+=1000){\n                //buildings\n                for(var p=0;p<300;p+=10){\n                    if(factions[100+i+p]>0){\n                    if(dist(factions[101+i+p],factions[102+i+p],grid[1+j]-10,grid[2+j]-10)<10){\n                grid[0+j]=i/1000;\n                grid[8+j]=p/10;\n                grid[9+j]=1;\n                    }\n                }\n        }\n        }\n    }\n    \n    \nUI();\n};\n}\n\ndraw=function() {\n    if(frameLoad===0)\n    {\n        groundVis(0,0);\n        frameLoad+=1;\n        resetMatrix();\n    }\n    if(starting<=0&&frameLoad>0){\n        starting=10;}\n\nif(scene===\"mainMap\"){mainMap();}\n\n};\n\n{\nkeyPressed =function() {\n    keys[keyCode] = true;\n  \n};\n\nkeyReleased =function() {\n    keys[keyCode] = false;\n    typed=true;\n};\n\nmouseClicked=function(){\n\nclicked=true;\n\n};\n\nmouseReleased=function(){\n\n\nclicked=true;\n\n};\n}",
+    "configVersion": 0,
+    "created": "2024-12-23T00:54:50.811278Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        126,
+        159
+      ],
+      [
+        182,
+        184
+      ],
+      [
+        186,
+        191
+      ],
+      [
+        345,
+        349
+      ],
+      [
+        350,
+        351
+      ],
+      [
+        357,
+        380
+      ]
+    ],
+    "id": "5774203943829504"
+  },
+  "slug": "spin-off-of-local",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 4,
+  "title": "Spin-off of \"Local\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"Local\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-local/6722318175748096",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

@@ -1,0 +1,69 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-29T15:56:38.572503Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_935390970206862757556699",
+    "kaid": "kaid_935390970206862757556699",
+    "nickname": "A1Creeper",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/A1Creeper/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": true,
+  "id": "6009518352154624",
+  "imagePath": "/computer-programming/dogs-vs-cats/6009518352154624/6503261999841280.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJu1gLTWCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/** \n🐶 vs 🐱! Cast your vote in the T&T! I can't comment though, but I will try to get everyones vote in! Thank you for viewing, may the dogs win! (My personal vote goes to them.)\n\nAlso, don't judge my cat and dog pixel art, I know they are bad. XD\n\nA random project, because why not?\n\n**/\n\n/**\nCredit to Matt for his pixel art maker\nAlso a big thanks to Coder2098 for giving me some good ideas!\n**/// Credits\n\n// Good Job to all that have found the easter eggs!\n\nvar NumOfDog = 10;\nvar NumOfCat = 13; // Dogs are better\nvar NumOfBirds = 1; // Roman likes Birds, so this is for him.\n\n{\n{\n \nvar textSet = \"0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZāăąǎǟǡǣȁȃćĉċčďđēĕėęěȅȇĝğġģǥǧǵĥħĩīĭįıǐȉĵķǩĺļľŀłńņňŉŋōŏőœǒǫǭŕŗřśŝşšţťŧũūŭůűųǔǖǘǚǜŵŷźżžĀĂĄĆĈĊČĎĐĒĔĖĘĚĜĞĠĢĤĦĨĪĬĮİĴĶĹĻĽĿŁŃŅŇŊŌŎŐŒŔŖŘŚŜŞŠŢŤŦŨŪŬŮŰŲŴŶŸŹŻŽɐɔǝɟƃɥᴉɾʞɯɹʇʌʍʎαβγδεζηθικλμξπρσςτυφχψωΓΔΘΛΞΠΣΦΨΩ\";var getColorFromString = function(s) {if (s.length >= 4) {return color(textSet.indexOf(s[0]), textSet.indexOf(s[1]), textSet.indexOf(s[2]), textSet.indexOf(s[3]));} else {return color(textSet.indexOf(s[0]), textSet.indexOf(s[1]), textSet.indexOf(s[2]));}};var newImage = function(data, res) {data = split(data, \"/\");var plot = split(data[0], \",\");var colors = split(data[1], \",\");var w = 0;for (var i in plot) {w = max(w, plot[i].length);}var h = plot.length;for (var i in colors) {colors[i] = getColorFromString(colors[i]);}if (res === undefined) {res = min(width/w, height/h);}res = round(res);colorMode(RGB, 255);pushMatrix();resetMatrix();pushStyle();rectMode(CORNER);var img = createGraphics(w * res, h * res, P2D);if (img) {img.background(0x00010101);img.noStroke();for (var b in plot) {for (var a in plot[b]) {if (plot[b][a] !== \".\") {img.fill(colors[textSet.indexOf(plot[b][a])]);img.rect(a * res, b * res, res, res);}}}}popStyle();popMatrix();return img;};\n// Created using Pixel Master by Matt: https://www.khanacademy.org/cs/pixel-master-image-generator/5340753432150016 \n{ var Dog = newImage(\"..................................................,..................................................,..................................................,..................................................,..................................................,..................................................,..................................................,..................................................,..................................................,..................................................,..................................................,..................................................,..................................................,..................................................,..................................................,......................0000000.....................,..............1111..000000000000..1111............,.............11111100000000000000111111...........,............1111111000000000000001111111..........,...........111111110023000002300011111111.........,...........111111110022000002200011111111.........,..........1111111110000000000000011111111.........,..........1111111100000000000000011111111.........,..........1111111100000022200000001111111.........,..........1111111100000022200000001111111.........,..........1111111000000002000000001111111.........,..........1111111000020022200200001111111.........,..........111111.00000222022200000.111111.........,...........11111..000000000000000..11111..........,............111....0000000000000....111...........,....................44444444444...................,....................111111111111..................,...................1111111111111..................,...................11111111111111.................,...................11111111111111.................,..................1111111111111111................,..................1111111111111111................,..................1111111111111111................,..................1111011111100111................,..................1110011111100011................,................00110001111110001100..............,...............0001100011111100001000.............,...............0001000011111100001000.............,...............0001000011111100001000.............,...............0001000011111100001000.............,...............0001000011111100001000.............,.............00000100000111100000100000...........,............0000001000000110000001000000..........,............0000001000000110000001000000..........,............0000001000000110000001000000........../œđF,đOs,000,ΩΩΩ,Ω00\");\nvar Cat = newImage(\"..................................................,..................................................,..................................................,..................................................,..................................................,..................................................,..................................................,..................................................,..................................................,..................................................,..................................................,..................................................,..................0...........0...................,.................010.........010..................,.................0110.......0110..................,.................01110.....01110..................,.................011100000001110..................,.................010000000000010..................,.................000000000000000..................,................00000230002300000.................,................00000220002200000.................,..............222200000000000002222...............,................00200000200000200.................,...............2220002002002000222................,................00200022022000200.................,.................000000000000000..................,..................0000000000000...................,.....................44444444.....................,....................0000000000....................,...................000000000000...................,..................000000000000000.................,..................0000000000000000................,.................000000000000000000...............,.................0000000000000000000..............,.................40000000000000000000.............,.................40000000000000000000.....444444..,.................400000000000000000000...44444444.,.................440000003330000000000...44...4444,.................4400000333330000000000..44...4444,.................4400000333330000000000..444...444,.................4400000333333000000000...44...444,.................4400000444443000000000........444,.................4400000444443000000000........444,...............444400004444444000000044........444,..............44444000044440000000004444......4444,.............444000000044000000000004444444444444.,.............440000000040000000000000444444444444.,.............44000000044000000000000000.4444444...,..............440000004400000000000000............,................................................../Ăǔǔ,ŰŰŰ,000,ΩΩΩ,ııı\");\n}// Dog image\n}// Vars and Misc\n\ndraw = function() {\n    \n    noStroke();\n\n    {\n    if(mouseX < 198 && mouseY < 320){\n        // Big Dog\n        fill(152, 214, 126);\n        rect(0, 0, 198, 320);\n        \n        // Small Cat\n        fill(140, 255, 245);\n        rect(202, 0, 200, 320);\n        \n        fill(0, 0, 0);\n        textFont(createFont(\"Comic sans ms\"), 120);\n        \n        // Small Cat\n        text(NumOfCat, 261, 300);\n        \n        // Big Dog\n        textSize(180);\n        text(NumOfDog, 14, 300);\n        \n        image(Dog, -18, -62, 220, 220);\n        image(Cat, 200, -19, 180, 180);\n        \n        stroke(0, 0, 0);\n        strokeWeight(4);\n        line(200, 0, 200, 318);\n        strokeWeight(2);\n        fill(255, 250, 153);\n        rect(1, 321, 398, 78);\n        fill(0, 0, 0);\n        rotate(-20);\n        textSize(40);\n        text(\"+1\", 90, 220);\n        rotate(20);\n        text(\"o r\", 172, 200);\n        textSize(20);\n        text(\"Which is better? Cats or Dogs?\\n    Cast your vote in the T&T!\", 50, 355);\n    }\n}// Dog side\n    {\n    if(mouseX > 202 && mouseY < 320){\n        \n        // Big Cat\n        fill(119, 212, 203);\n        rect(202, 0, 202, 320);\n        \n        // Small Dog\n        fill(180, 255, 150);\n        rect(0, 0, 198, 320);\n        \n        \n        fill(0, 0, 0);\n        textFont(createFont(\"Comic sans ms\"), 120);\n        \n        // Small Dog\n        text(NumOfDog, 45, 300);\n        \n        // Big Cat\n        textSize(180);\n        text(NumOfCat, 217, 300);\n        \n        image(Cat, 170, -49, 210, 210);\n        image(Dog, 6, -23, 180, 180);\n        \n        stroke(0, 0, 0);\n        strokeWeight(4);\n        line(200, 0, 200, 318);\n        strokeWeight(2);\n        fill(255, 250, 153);\n        rect(1, 321, 398, 78);\n        fill(0, 0, 0);\n        rotate(-20);\n        textSize(40);\n        text(\"+1\", 283, 280);\n        rotate(20);\n        text(\"o r\", 172, 200);\n        textSize(20);\n        text(\"Which is better? Cats or Dogs?\\n    Cast your vote in the T&T!\", 50, 355);\n    }\n}// Cat side\n    {\n    if(mouseX > 0 && mouseY > 320){\n        noStroke();\n        \n        // Normal Cat\n        fill(140, 255, 245);\n        rect(200, 0, 202, 320);\n        \n        // Normal Dog\n        fill(180, 255, 150);\n        rect(0, 0, 198, 320);\n        \n        image(Cat, 200, -19, 180, 180);\n        image(Dog, 6, -23, 180, 180);\n        \n        stroke(0, 0, 0);\n        strokeWeight(4);\n        line(200, 0, 200, 318);\n        strokeWeight(2);\n        fill(255, 250, 153);\n        rect(1, 321, 398, 78);\n        fill(0, 0, 0);\n        textFont(createFont(\"comic sans ms\"), 40);\n        text(\"o r\", 172, 200);\n        textSize(20);\n        text(\"Which is better? Cats or Dogs?\\n    Cast your vote in the T&T!\", 50, 355);\n        textSize(120);\n        \n        // Normal Dog\n        text(NumOfDog, 45, 300);\n        \n        // Normal Cat\n        text(NumOfCat, 261, 300);\n    }\n    }// Bottom part\n    {\n    if(mouseX > 198 && mouseX < 200 && mouseY < 320){\n        \n        // Normal Cat\n        fill(140, 255, 245);\n        rect(200, 0, 202, 320);\n        \n        // Normal Dog\n        fill(180, 255, 150);\n        rect(0, 0, 198, 320);\n        \n        image(Cat, 200, -19, 180, 180);\n        image(Dog, 6, -23, 180, 180);\n        \n        stroke(0, 0, 0);\n        strokeWeight(4);\n        line(200, 0, 200, 318);\n        strokeWeight(2);\n        fill(255, 250, 153);\n        rect(1, 321, 398, 78);\n        fill(0, 0, 0);\n        textFont(createFont(\"comic sans ms\"), 120);\n        \n        // Normal Dog\n        text(NumOfDog, 45, 300);\n        \n        // Normal Cat\n        text(NumOfCat, 261, 300);\n        \n        fill(0, 0, 0);\n        textSize(40);\n        text(\"Can't decide?\", 93, 195);\n        textSize(20);\n        text(\"Which is better? Cats or Dogs?\\n    Cast your vote in the T&T!\", 50, 355);\n    }\n    }// Can't decide?\n    {\n    if(mouseX > 380 && mouseX < 400 && mouseY > 380 && mouseY < 400){\n        background(255, 255, 255);\n        fill(0, 0, 0);\n        textSize(50);\n        text(\"You have found \\nthe Easter egg! \\nSay 'woof & \\nmeow' in the \\nT&T!\", 20, 80);\n    }\n    }// Finishing touches\n\n};// The working code\n}// Code\n",
+    "configVersion": 0,
+    "created": "2025-05-10T02:54:38.365259Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        9,
+        12
+      ],
+      [
+        20,
+        195
+      ]
+    ],
+    "id": "6503261999841280"
+  },
+  "slug": "dogs-vs-cats",
+  "spinoffCount": 2,
+  "sumVotesIncremented": 25,
+  "title": "Dogs vs Cats!",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Dogs vs Cats!",
+  "upVoted": false,
+  "url": "/computer-programming/dogs-vs-cats/6009518352154624",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

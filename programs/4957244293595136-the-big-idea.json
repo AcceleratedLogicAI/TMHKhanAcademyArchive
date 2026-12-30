@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-04-16T22:06:09.290323Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_39139942234684826012211",
+    "kaid": "kaid_39139942234684826012211",
+    "nickname": "AccousticTypewriter911 (CD911)",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/MorrowMath/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4957244293595136",
+  "imagePath": "/computer-programming/the-big-idea/4957244293595136/4891247779987456.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgL2J5pLnCAw",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n\n<!--\n@IMPORTANT! Development ceased for now, with a new idea coming up!\n-->\n<!--\nTopics To-Do:\nfor and while loops while explaining in\nAPI and JSON\nSession and Local Storage\nOOP\nget and how to use get\nswitch, case, and break\nObscure CSS\nButtons using else if determined on mouseY and mouseX in mouseClicked function, and buttons using OOP\nCSS variables\nGoogle Fonts and Icons\nCanvas tag without processing js\nCreating good graphics\nCreating well-designed strategy games\nCreating a platformer\nBecoming a legend\n-->\n<!--\nFont Credit: I used some of the fonts from Coral L's StoryHub: https://www.khanacademy.org/computer-programming/storyhub-pre-release/6241475871326208\n-->\n<html>\n    <head>\n        <meta charset=\"utf-8\">\n        <title>The Big Idea</title>\n        <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\">\n<link href=\"https://fonts.googleapis.com/css2?family=Audiowide&family=Recursive:wght@300&display=swap\" rel=\"stylesheet\">\n        <script src=\"https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js\"></script>\n        <script src=\"https://cdn.jsdelivr.net/npm/animejs@3.0.1/lib/anime.min.js\"></script>\n       <link href=\"https://fonts.googleapis.com/css2?family=Fredericka+the+Great&display=swap\" rel=\"stylesheet\">\n<link href=\"https://fonts.googleapis.com/css2?family=B612&display=swap\" rel=\"stylesheet\">\n        <style>\n        :root {\n             --standard: rgb(255, 255, 255);       \n            --outline: 3px dashed var(--standard);\n           \n            }\n        body {\n            background-color: rgb(148, 148, 148);\n            overflow-x: hidden;\n        }\n            #homeHeader {\n                \n                text-align: center;\n                font-family:\"AudioWide\";\n                color: var(--standard);\n                border: var(--outline);\n                position: relative;\n                top: -17px;\n            }\n            #welcoming {\n                text-align: center;\n                font-family: \"AudioWide\";\n                color: var(--standard);\n                border: var(--outline);\n                display: block;\n                margin-right: auto;\n                margin-left: auto;\n                width: 300px;\n                position: relative;\n                top: -25px;\n              \n            }\n            #loginText {\n                text-align: center;\n                font-family: \"AudioWide\";\n                color: rgb( 0, 184, 184);\n                border: 3px dashed rgb(0, 184, 184);\n                height: 171px;\n                \n            \n            }\n            #logi {\n                text-align: center;\n                font-family: \"AudioWide\";\n                color: rgb( 0, 184, 184);\n                border: 3px dashed rgb(0, 184, 184);\n                display: block;\n                margin-right: auto;\n                margin-left: auto;\n                width: 310px;\n                font-size: 21px;\n                position: relative;\n                top: -20px;\n            }\n            #logi:hover {\n                background-color: red;\n            }\n            .norm {\n                font-family: \"AudioWide\";\n                color: rgb(0, 184, 184);\n                padding: 10px;\n            }\n            #what {\n                background-image: url(\"https://upload.wikimedia.org/wikipedia/commons/6/62/Starsinthesky.jpg\");\n                background-repeat: no-repeat;\n                background-attachment: fixed;\n                width: 600px;\n                height: 300px;\n                position: relative;\n                left: -7px;\n                top: 0px;\n                padding-bottom: 30px;\n                border-bottom: 40px solid rgb(148, 148, 148);\n}\n    #whatText {\n    \n        text-align: center;\n        font-family: \"AudioWide\";\n        color:rgb(255, 255, 255);\n        padding-top: 10px;\n        background-color: rgba(0, 0, 0, 0.4);\n    }\n    #whatPara {\n       font-family: \"AudioWide\";\n        color:rgb(255, 255, 255);\n        padding: 10px;\n        background-color: rgba(0, 0, 0, 0.4);\n    }\n     #how {\n                background-image: url(\"https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/2015-06-19_Glacier_National_Park_%28U.S.%29_8633.jpg/1024px-2015-06-19_Glacier_National_Park_%28U.S.%29_8633.jpg\");\n                background-repeat: no-repeat;\n                background-attachment: fixed;\n                width: 600px;\n                height: 300px;\n                position: relative;\n                left: -7px;\n                top: 0px;\n}\n #howText {\n    \n        text-align: center;\n        font-family: \"AudioWide\";\n        color:rgb(255, 255, 255);\n        padding-top: 10px;\n        background-color: rgba(0, 0, 0, 0.4);\n    }\n     #howPara {\n       font-family: \"AudioWide\";\n        color:rgb(255, 255, 255);\n        padding: 10px;\n        background-color: rgba(0, 0, 0, 0.4);\n    }\n    .nav {\n         \n        display: inline;\n        \n        margin-left: 15px;\n        padding: 6px;\n        color: white;\n        font-weight: bold;\n        font-family:\"b612\" ;\n        text-decoration: none;\n        \n    }\n    @keyframes fade {\n        from{\n            background-color: rgb(196, 196, 196);\n        }to {\n            background-color: grey;\n        }\n    }\n    @keyframes bright {\n        from {\n            background-color: grey;\n        }to {\n            background-color: rgb(196, 196, 196);\n        }\n    }\n    \n    .nav:hover {\n        animation-name: fade;\n        animation-duration: 0.5s;\n        animation-fill-mode: forwards;\n    }\n    .nav:not(:hover) {\n        animation-name: bright;\n        animation-duration:0.5s;\n        animation-fill-mode: forwards;\n    }\n    #navBar {\n        animation-name: bright;\n        animation-duration: 0.5s;\n        animation-fill-mode: forwards;\n        position: -webkit-sticky; /* Safari */\n        position: sticky;\n        top: 0px;\n        margin-left: 0px;\n        z-index: 100;\n       background-color: rgb(196, 196, 196);\n        width: 584px;\n        padding-bottom: 10px;\n        padding-top: 10px;\n        \n        \n    }\n    .footerNav {\n        margin: 10px;\n        padding: 10px;\n        display:inline;\n        text-align: center;\n    }\n    \n        </style>\n    </head>\n    <body>\n    \n\n    <h1 id = \"homeHeader\">The Big Idea</h1>\n    \n        <div id = \"loginTo\"></div>\n        <div id = \"navBar\">\n           <a href = \"javascript:loadPage()\"class =\"nav\">Home</a>\n        <a href = \"javascript:loadPage()\"class =\"nav\">View Lessons</a> \n        <a href = \"javascript:loadPage()\"class =\"nav\">Write your Own Lesson</a>\n        \n        <a href = \"javascript:loadPage()\"class =\"nav\">Other Resources</a> \n        </div>\n        \n<div id = \"home\">\n    <div id = \"what\">\n            <h1 id = \"whatText\">What?</h1>\n            <br>\n            <div id = \"whatPara\">\n                <p>\n                Khan Academy is a great learning resource, and The Big Idea is a supplementary and advanced learning resource to teach you how to efficently and effectively use Khan Academy's coding environment! We'll go through everything from managing scenes to learning booleans, and from OOP to for loops. Use this to advance your coding skills to a new height! But, there's more! The Big Idea also has challenges, just like KA, for you to complete, and has a help request area for quicker responses!\n                </p>\n            </div>\n            \n        </div>\n        \n        <div id=\"how\">\n            <h1 id = \"howText\">How?</h1>\n            <br><div id = \"howPara\"><p>Go check out the lessons. After reading and completing, it will be marked as complete and saved. You can use the code from the lessons without credit, and any skill that you learned is your own! </p></div>\n        </div>\n\n        \n</div>\n<div id = \"viewLessons\">\n \n</div>\n<footer>\n    <p class = \"footerNav\">Pages:</p> <a class = \"footerNav\">Whatevs</a>\n</footer>\n<script>\nfunction loadPage (){\n   /* window.scrollTo({\n        top: 0,\n        behavior: \"smooth\",\n    })*/ \n    $(\"#home\").hide().fadeIn(1500);\n}\nfunction clearPage (){\n    $(\"#home\").hide();\n}\n</script>\n<script>\n$(\"document\").ready(function(){\n    clearPage();\n    var loggedin = false;\n    //localStorage.setItem(\"login8853ae32\", JSON.stringify({name: \"John\",}))\n      //localStorage.removeItem(\"login8853ae32\")\n    var loginInfo = localStorage.getItem(\"login8853ae32\");\n    if(loginInfo){\n        var loginData =JSON.parse(localStorage.getItem(\"login8853ae32\"));\n        $(\"#loginTo\").attr(\"id\", \"welcoming\").text(\"Welcome, \"+loginData.name+\"!\");\n        loadPage();\n    }else {\n    \n        var textBoxForLogin = $(\"<h1 id = 'loginText'>Put in any username to get started!</p><input id = 'login'><button href = 'https://www.khanacademy.org/computer-programming/the-big-idea/4957244293595136'id = 'logi'>Submit</button>\")\n        .attr(\"type\", \"text\")\n        .attr(\"value\", \"???\")\n        $(\"#loginTo\").append(textBoxForLogin)\n    }\n    $(\"#logi\").on(\"click\", function(){\n        var inputted = document.getElementById(\"login\").value;\n        localStorage.setItem(\"login8853ae32\", JSON.stringify({name: inputted,}))\n        $(\"body\").hide();\n        window.open(\"https://www.khanacademy.org/computer-programming/the-big-idea/4957244293595136\",\"_blank\")\n        \n        \n    })\n   \n})\n</script>\n\n<script>\n    function changePage(current, to){\n        window.scrollTo({\n            top: 0,\n        })\n    }\n</script>\n    </body>\n</html>",
+    "configVersion": 4,
+    "created": "2021-05-02T19:13:15.265782Z",
+    "editorType": "ace_webpage",
+    "folds": [],
+    "id": "4891247779987456"
+  },
+  "slug": "the-big-idea",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 8,
+  "title": "The Big Idea",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "The Big Idea",
+  "upVoted": false,
+  "url": "/computer-programming/the-big-idea/4957244293595136",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

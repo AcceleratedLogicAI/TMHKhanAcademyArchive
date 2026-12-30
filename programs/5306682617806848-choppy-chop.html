@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<!--
+
+Pretty much cop up the lines before they get to the other side of the screen
+
+maybe add ?width=900&height=700 to the url, it is better with bigger screen
+
+
+I was working 6 days this week with a hour drive 2 and from work so yeah not that great.
+
+
+Collision resources I used
+https://www.jeffreythompson.org/collision-detection/line-line.php
+-->
+
+
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choppy chop</title>
+
+    <!-- Styles -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <!-- Centers the canvas elements -->
+    <div class="container">
+        <canvas id="canv"></canvas>
+    </div>
+
+    <!-- The Javascript files -->
+     <script type="module">
+
+
+// get the canvas elements
+const canvas = document.getElementById("canv");
+// get a 2D context for the canvas element
+const ctx = canvas.getContext("2d");
+
+// define width and height
+let width = window.innerWidth;
+let height = window.innerHeight;
+
+// set with and height of canvas
+canvas.setAttribute("width", width);
+canvas.setAttribute("height", height);
+
+// simple 2D vector library
+// @param{int} x = x-axis component of the vector. Will default to 0 if none given
+// @param{int} y = y-axis component of the vector. Will default to 0 if none given
+// @returns {object}
+const vec = (x=0, y=0) => {
+    return { x: x, y: y };
+}
+// Methods mainly follow this 
+// @param {object} a = the first vector object
+// @param {object or number} b = the second vector object, or a number(if specified)
+// @returns {vector object or number(if specified)}
+vec.add = (a, b) => {
+    return vec(a.x + b.x, a.y + b.y);
+} // returns vec
+vec.sub = (a, b) => {
+    return vec(a.x - b.x, a.y - b.y);
+} // returns vec
+vec.mult = (a, b) => {
+    return vec(a.x * b.x, a.y * b.y);
+} // returns vec
+vec.div = (a, b) => {
+    return vec(a.x / b.x, a.y / b.y);
+} // returns vec
+vec.scale = (a, b) => {
+    return vec(a.x * b, a.y * b);
+} // @param{b} is a number. returns vec
+vec.dot = (a, b) => {
+    return a.x*b.x + a.y*b.y;
+} // returns number
+vec.mag = (a) => {
+    return Math.sqrt(a.x*a.x + a.y*a.y);
+} // returns number
+vec.normalize = (a) => {
+    let m = vec.mag(a);
+    if(m === 0) return vec(); // returns a empty vector. To prevent devision by 0 err
+    return vec.scale(a, 1 / m); 
+} // returns vec
+vec.copy = (a) => {
+    return vec(a.x, a.y);
+} // returns vec
+vec.rotate = (a, angle) => {
+    let ct = Math.cos(angle),
+        st = Math.sin(angle);
+    return vec ( a.x*ct-a.y*st, a.y*ct+a.x*st );
+} // returns vec
+
+// @Mouse{object}
+// @property{vec} position - the current x/y of the mouse on the screen
+// @property{vec} old - the x/y position of the mouse on the screen during the last frame
+// @property{bool} down - is a mouse button being pressed
+// @property{bool} click - was the mouse clicked
+const mouse = {
+    position: vec(0, 0),
+    old: vec(0, 0),
+    down: false,
+    click: false
+};
+
+// the lines too chop
+let lines = [];
+
+// particles
+let particles = [];
+
+// the goal of the game
+let score = 0;
+let highScore = 0;
+
+// how small a line segiment can be to be removed
+let removal = Math.min(width, height) / 20;
+
+// what size the lines start as
+let lineSize = Math.min(width, height) / 5;
+
+// the rate of which lines are added
+let lineRate = 400;
+
+// how fast lines move
+let lineSpeed = (((width / 300)+1) | 0) ;
+
+// how many frames have elapsed
+let frameCount = 0;
+
+// where the lines can appear
+let edgeBuffer = height / 20;
+
+// which scene you are on ["menu", "how", "game"]
+let scene = "menu";
+
+
+//
+//// Utility functions
+//
+
+// @function clamp - clamps a number between 2 values
+// @param{number} num - the number we want to clamp
+// @param{number} min - the lowest value nam can go
+// @param{number} max - the highest value num can go
+// @return{number} 
+function clamp(num, min, max) {
+    return num < min ? min : (num > max ? max : num);
+}
+// a is the first number, b is the second, amt is the amount you want to interpolate
+function lerp( a, b, amt ) {
+    return a + ((b-a) * amt);
+}
+
+// collision between 2 lines
+// a,b are the ends of one line, c,d are the ends of the other
+function lineLine (a, b, c, d) {
+
+    let ua = ((d.x-c.x)*(a.y-c.y) - (d.y-c.y)*(a.x-c.x)) / ((d.y-c.y)*(b.x-a.x) - (d.x-c.x)*(b.y-a.y));
+    let ub = ((b.x-a.x)*(a.y-c.y) - (b.y-a.y)*(a.x-c.x)) / ((d.y-c.y)*(b.x-a.x) - (d.x-c.x)*(b.y-a.y));
+
+    if(ua >= 0 && ua <= 1 && ub >= 0 && ub <= 1) {
+        return vec( a.x + (ua * (b.x-a.x)), a.y + (ua * (b.y-a.y)) );
+    }
+    
+    return false;
+}
+
+// draws a line to the canvas
+// I think this function is pretty self explanitory
+function line (start, end, color="black", strokeWeight=3) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = strokeWeight;
+    ctx.beginPath();
+    ctx.moveTo(start.x, start.y);
+    ctx.lineTo(end.x, end.y);
+    ctx.stroke();
+    ctx.closePath();
+}
+
+
+
+// adds a lines object with all the proper properties too the 'lines' array
+function Line (position, len, rotDirection) {
+    lines.push({
+        position: vec.copy( position ), 
+        start: vec.copy( position ),
+        end: vec.copy( position ),
+        len: len, // distance from start to end of line
+        angle: 0, // rotation of the line
+        rotationDirection: clamp(rotDirection, -0.2, 0.2), // direction to rotate
+        run() {
+            // move
+            this.position.x +=  lineSpeed;
+            // where the points will be in relation to the center
+            let add = vec.scale( vec.rotate(vec(0,1), this.angle), this.len*0.5 );
+            // move the points
+            this.start = vec.add( this.position, add );
+            this.end = vec.sub( this.position, add );
+            // continue rotating
+            this.angle += this.rotationDirection;
+            // slow down the rotation
+            this.rotationDirection *= 0.998;
+
+            // wrap around
+            if(this.position.x > width + this.len / 2) {
+                scene = "menu";
+                highScore = Math.max(highScore, score);
+                lines.length = 0;
+                particles.length = 0;
+            }
+            
+            // draw the line
+            line(this.start, this.end, "black", 4);
+        },
+    });
+}
+
+// adds a particle object to the 'particles' array
+// all pretty self explanitory
+function Particle (position, velocity, color="black") {
+    particles.push({
+        position: vec.copy( position ),
+        velocity: vec.copy( velocity ),
+        color: color,
+        life: 5,
+        run () {
+            // movement
+            this.position = vec.add ( this.position, this.velocity );
+            // friction,
+            this.velocity = vec.scale( this.velocity, 0.95 );
+            // draw
+            ctx.fillStyle = this.color;
+            ctx.fillRect(this.position.x-2, this.position.y-2, 4,4);
+            // die
+            this.life--;
+        }
+    });
+}
+
+
+// for chopping up the lines
+class Chopper {
+    constructor() {
+        // where the mouse drag starts
+        this.start = vec(0,0);
+        // where the mouse drag ends
+        this.end = vec(0,0);
+        // is the currently being a cut done
+        this.started = false;
+        this.normal = vec( 0, 0 );
+    }
+
+    chop () {
+        // for updating score
+        let count = 0;
+
+        // loop over the lines to check collisions
+        for(let i = lines.length-1; i >= 0; i--) {
+            let ln = lines[i];
+            let collision = lineLine(this.start, this.end, ln.start, ln.end)
+            if( collision ) {
+                count++; // increase score
+                // particles
+                for(let i = 0;i < 10; i++) {
+                    Particle(
+                        collision,
+                        vec.scale(vec.add( this.normal, 
+                            vec(Math.random()-0.5, Math.random()-0.5) ), -10),
+                        "black"
+                    );
+                }
+
+                // calculate stuff
+                let sv = vec.sub( collision, ln.start ),
+                    ev = vec.sub( collision, ln.end ),
+                    sd = vec.mag( sv ),
+                    ed = vec.mag( ev );
+                let sa = vec.dot( vec.normalize(sv), this.normal ) * 0.1,
+                    ea = -sa;
+                if(sd <= removal && ed <= removal) {
+                    lines.splice(i, 1);
+                    score += 3;
+                    for(let i = 0; i < 50;i++) {
+                        Particle(
+                            vec( lerp(ln.start.x, ln.end.x, i/50), lerp(ln.start.y, ln.end.y, i/50) ),
+                            vec.scale(vec(Math.random()-0.5, Math.random()-0.5 ), 4),
+                            "black"
+                        );
+                    }
+                    break;
+                } 
+
+                if(sd > removal) {
+                    ln.position = vec( 
+                        lerp(collision.x, ln.start.x, 0.5), 
+                        lerp(collision.y, ln.start.y, 0.5) );
+                    ln.len = sd;
+                    ln.rotationDirection += sa;
+                }
+                if(ed > removal && sd <= removal) {
+                    ln.position = vec( 
+                        lerp(collision.x, ln.end.x, 0.5), 
+                        lerp(collision.y, ln.end.y, 0.5) );
+                    ln.len = ed;
+                    ln.rotationDirection += ea * 3;
+                }else if(ed > removal) {
+                    Line( 
+                        vec(lerp(collision.x, ln.end.x, 0.5), lerp(collision.y, ln.end.y, 0.5)),
+                        ed,
+                        ea
+                    );
+                }
+            }
+        }
+        
+        // update the score
+        score += count;
+    }
+
+    begin () {
+        // stop here
+        if(this.started) return;
+
+        this.start = vec.copy( mouse.position );
+
+        // make sure it does not change the location of the starting point
+        this.started = true;
+    }
+    finish () {
+
+        this.end = vec.copy( mouse.position );
+
+        // calculate the normalized direction of the line
+        this.normal = vec.normalize( vec.sub(this.start, this.end) );
+
+        this.chop();
+
+        // draw a line on the particle canvas
+        line(this.start, this.end, "red", 4);
+
+        // so we can cut again
+        this.started = false;
+    }
+
+    // draws a profile of what will be cut to the screen
+    drawProfile () {
+        // dont do anything
+        if(!this.started) return;
+        line(this.start, mouse.position, "white", 2);
+    }
+}
+
+// class for buttons
+class Button {
+    // @contructor
+    // @param{vec} position - location of button on the screen
+    // @param{string} name - the title of the button
+    // @param{string} sceneTo - what scene to go to when the button is clicked
+    // @param{int} width - how wide is the button
+    constructor(position, name, sceneTo, width=50) {
+        this.position = position;
+        this.name = name;
+        this.sceneTo = sceneTo;
+
+        // dimensions
+        this.width = width;
+        this.height = 45;
+
+        // how wide is the underline
+        this.lineWidth = 0;
+    }
+    
+    run () {
+        // short hand variable names so it does not take so much space to type out
+        let px = this.position.x, py = this.position.y, w = this.width/2, h = this.height/2;
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+        ctx.fillRect(px-w, py-h, w*2, h*2);
+
+        ctx.font = "20px impact";
+        ctx.fillStyle = "black";
+        ctx.textAlign = "center";
+
+        ctx.fillText(this.name, px, py + 6 );
+
+        
+
+        if(this.lineWidth > 1) {
+            line(vec.add(this.position, vec(-w,h-2) ), vec.add(this.position, vec(w,h-2) ), "black", 3);
+        }
+        
+
+        // mouse over the button
+        if(mouse.position.x > px-w && mouse.position.x < px+w && 
+            mouse.position.y > py-h && mouse.position.y < py+h) {
+            // grow the lines
+            this.lineWidth = lerp(this.lineWidth, this.width, 0.01);
+            canvas.style.cursor = "pointer";
+
+            // click
+            if(mouse.click) {
+                score = 0;
+                scene = this.sceneTo;
+                mouse.click = false;
+                
+            }
+        }else {
+            this.lineWidth = lerp(this.lineWidth, 0, 0.1);
+        }
+
+        
+    }
+}
+
+
+// chop stuff up
+let blade = new Chopper();
+
+
+let playButton = new Button(vec(width/2, height/2), "Play", "game", 100);
+let howButton = new Button(vec(width/2, height/2+50), "How", "how", 100);
+
+
+/// game scene loop
+function game () {
+
+    frameCount++; // increment frameCount so it stays up to date
+    // add a new stick if the time ellapsed is right
+    if(frameCount % lineRate === 0) {
+        
+        let y = Math.random()*(height - edgeBuffer - edgeBuffer - lineSize) + edgeBuffer + lineSize/2;
+        Line( vec(-lineSize, y ), lineSize, Math.random()-0.5 );
+        lineRate -= 5;
+    }
+
+    // run the lines
+    lines.forEach( ln => {
+        ln.run();
+    } );
+    // run the particles
+    particles.forEach( (part, index) => {
+        part.run();
+        // clean out the old
+        if(part.life <= 0) {
+            particles.splice( index, 1 );
+            index--;
+            return;
+        }
+    } );
+
+    // do the chopping
+    if(mouse.down) {
+        blade.begin();
+    }
+    if(mouse.click) {
+        blade.finish();
+    }
+
+    blade.drawProfile();
+}
+
+// menu scene loop
+function menu () {
+    playButton.run();
+    howButton.run();
+
+    if(lines.length === 0) {
+        // the starting line
+        Line( vec(lineSize, height/2 ), lineSize, Math.random()-0.5 );
+    }
+}
+
+// how scene loop
+function how () {
+    // draw the text
+    ctx.fillStyle = "black";
+    ctx.textAlign = "center";
+    ctx.font = `${(edgeBuffer/2)|0}px arial`;
+    ctx.fillText(`Press down on the mouse. Drag.`, width/2, height/2-height/3);
+    ctx.fillText(`Release mouse over stick to cut.`, width/2, (height/2-height/3) + (edgeBuffer/2|0)+10);
+    playButton.run();
+}
+
+
+function loop () {
+    // background
+    // is it best practice? no, buts its html5 canvas so we get no perofrmance peoblems
+    for(let i = 0; i < height; i += 50) {
+        for(let j = 0; j < width; j += 50) {
+            if((i+j) % 100 === 0) {
+                ctx.fillStyle = "rgba(190, 240, 205, 0.4)";
+            }else {
+                ctx.fillStyle = "rgba(180, 230, 195, 0.4)";
+            }
+            
+            ctx.fillRect( j, i, 50, 50 );
+        }
+    }
+
+    // top and bottom 
+    ctx.fillStyle = "rgba(80, 130, 95, 0.6)";
+    ctx.fillRect(0, 0, width, edgeBuffer);
+    ctx.fillRect(0, height-edgeBuffer, width, edgeBuffer);
+
+    // draw scores
+    ctx.fillStyle = "black";
+    ctx.textAlign = "left";
+    let ts = (edgeBuffer * 0.7) | 0;
+    ctx.font = `${ts}px arial`;
+    ctx.fillText(`Score: ${score}`, 20, ts+2);
+    ctx.fillText(`High Score: ${highScore}`, width-(ts*7), ts+2);
+
+    // switch cursor to the crosshair
+    canvas.style.cursor = "crosshair"
+
+    switch(scene) {
+        case "game":
+            game();
+            break;
+        case "menu":
+            menu();
+            break;
+        case "how":
+            how();
+    }
+   
+
+    // reset click
+    mouse.click = false;
+    // update old mouse position
+    mouse.old = vec.copy( mouse.position );
+
+    window.requestAnimationFrame(loop);
+}
+
+loop();
+
+// Events
+canvas.oncontextmenu = (e) => {
+    e.preventDefault();
+}
+canvas.onmousedown = (e) => {
+    mouse.down = true;
+}
+canvas.onmouseup = (e) => {
+    mouse.down = false;
+    mouse.click = true;
+}
+canvas.onmousemove = (e) => {
+    mouse.position.x = e.offsetX;
+    mouse.position.y = e.offsetY;
+}
+
+
+
+
+
+     </script>
+</body>
+</html>

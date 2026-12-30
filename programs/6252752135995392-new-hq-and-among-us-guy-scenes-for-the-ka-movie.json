@@ -1,0 +1,69 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-17T20:19:40.160732Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_147080920894647815154369",
+    "kaid": "kaid_147080920894647815154369",
+    "nickname": "obsta07",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/SupaMonkey9/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6252752135995392",
+  "imagePath": "/computer-programming/new-hq-and-among-us-guy-scenes-for-the-ka-movie/6252752135995392/6356323669164032.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgL3vhNuNCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var duskpin=getImage(\"avatars/duskpin-ultimate\");\nvar piceratops=getImage(\"avatars/piceratops-ultimate\");\nvar johnny=getImage(\"avatars/robot_male_1\");\nvar winston=getImage(\"creatures/Winston\");\nvar pi = getImage(\"avatars/piceratops-ultimate\");\nvar prime = getImage(\"avatars/primosaur-ultimate\");\nvar aqualine=getImage(\"avatars/aqualine-ultimate\");\nvar leafers=getImage(\"avatars/leafers-ultimate\");\nvar starky=getImage(\"avatars/starky-ultimate\");\nvar sam = getImage(\"avatars/spunky-sam\");\nvar hopper = getImage(\"creatures/Hopper-Happy\");\n\n\n\nvar drawamongGuy=function(amongguyX,amongguyY){\nstrokeWeight(3);\nfill(209, 0, 0);\narc(amongguyX,amongguyY+2,37,33,-180,0);\nrect(amongguyX-19,amongguyY,37,42,5);\nrect(amongguyX-18,amongguyY+41,13,20,5);\nrect(amongguyX+6,amongguyY+40,13,20,5);\narc(amongguyX-20,amongguyY+19,21,45,-270,-83);\nfill(18, 219, 255);\nellipse(amongguyX+16,amongguyY+2,24,16);\nnoStroke();\nfill(209,0,0);\nrect(amongguyX-16,amongguyY-6,18,38);\nrect(amongguyX-16,amongguyY+20,10,38);\nrect(amongguyX+8,amongguyY+11,10,38);\n};\n\n\n\ntextAlign(CENTER);\nvar scene=1;\n\nvar scene71=function(){\n    background(0, 0, 0);\n    fill(255, 255, 255);\n    textSize(50);\n    text(\"Back at\\n the base...\",200,170);\n};\n\nvar scene72=function(){\n    background(0, 115, 255);\n\n\n//table\nnoStroke();\nfill(51, 19, 19);\nquad(37,220,50,164,239,68,274,327);\n\nimage(sam,200,200);\n\nfill(0, 85, 255);\nrect(130,140,100,100);\n\nstrokeWeight(5);\nstroke(0, 247, 255);\nline(350,100,300,200);\nfill(0, 247, 255);\ntextSize(15);\ntext(\"Hmm, what's this?\",320,90);\n};\n\nvar scene73=function(){\n    background(0, 115, 255);\nimage(getImage(\"avatars/aqualine-ultimate\"), 210, 3);\nimage(getImage(\"avatars/leafers-ultimate\"), 253, 100);\nimage(getImage(\"avatars/duskpin-ultimate\"), 268, 189);\nimage(sam,200,200);\n\npushMatrix();\nscale(-1,1);\nimage(getImage(\"avatars/starky-ultimate\"), -83, 120);\nimage(prime,-120,250);\npopMatrix();\n\n//table\nnoStroke();\nfill(51, 19, 19);\nquad(37,220,50,164,239,68,274,327);\nfill(0, 85, 255);\nrect(130,140,100,100);\n\nimage(sam,200,200);\nimage(pi,290,290);\n\n\n//text\nfill(56, 56, 56);\nstroke(56,56,56);\ntext(\"Hi sam!\",100,100);\nline(95,115,51,173);\n\nstroke(0,247,255);\nline(350,100,300,200);\nfill(0, 247, 255);\ntextSize(15);\ntext(\"Hey there Starky. There\\n is this strange blue \\n paper on the meeting\\n desk here.\",320,30);\n};\n\nvar scene74=function(){\n    background(0, 115, 255);\nimage(getImage(\"avatars/aqualine-ultimate\"), 210, 3);\nimage(getImage(\"avatars/leafers-ultimate\"), 253, 100);\nimage(getImage(\"avatars/duskpin-ultimate\"), 268, 189);\nimage(sam,200,200);\n\npushMatrix();\nscale(-1,1);\nimage(getImage(\"avatars/starky-ultimate\"), -83, 120);\nimage(prime,-120,250);\npopMatrix();\n\n//table\nnoStroke();\nfill(51, 19, 19);\nquad(37,220,50,164,239,68,274,327);\nfill(0, 85, 255);\nrect(130,140,100,100);\n\nimage(sam,200,200);\nimage(pi,290,290);\nimage(hopper,100,250);\n\n\n//text\nfill(56, 56, 56);\nstroke(56,56,56);\ntext(\"But wait!\",100,100);\nline(90,115,51,173);\n\nstroke(255,187,0);\nline(200,150,180,240);\nfill(255, 187, 0);\ntextSize(15);\ntext(\"Hey Guys! I'm going to\\n go try and stop Winston!\",200,120);\n};\n\nvar scene75=function(){\n    background(0, 115, 255);\nimage(getImage(\"avatars/aqualine-ultimate\"), 210, 3);\nimage(getImage(\"avatars/leafers-ultimate\"), 253, 100);\nimage(getImage(\"avatars/duskpin-ultimate\"), 268, 189);\nimage(sam,200,200);\n\npushMatrix();\nscale(-1,1);\nimage(getImage(\"avatars/starky-ultimate\"), -83, 120);\nimage(prime,-120,250);\npopMatrix();\n\n//table\nnoStroke();\nfill(51, 19, 19);\nquad(37,220,50,164,239,68,274,327);\nfill(0, 85, 255);\nrect(130,140,100,100);\n\nimage(sam,200,200);\nimage(pi,290,290);\n\n\n//text\nfill(56, 56, 56);\nstroke(56,56,56);\ntext(\"Ugh. This must be the \\nblueprint Oh Noes sent us.\",100,75);\nline(95,100,51,173);\n\nstroke(234, 0, 255);\nline(250,190,300,200);\nfill(234, 0, 255);\ntextSize(15);\ntext(\"But it's blank!\",200,190);\n};\n\nvar scene76=function(){\n    background(0, 115, 255);\nimage(getImage(\"avatars/aqualine-ultimate\"), 280, 3);\nimage(getImage(\"avatars/leafers-ultimate\"), 253, 100);\nimage(getImage(\"avatars/duskpin-ultimate\"), 268, 189);\nimage(sam,200,200);\n\npushMatrix();\nscale(-1,1);\nimage(getImage(\"avatars/starky-ultimate\"), -83, 120);\nimage(prime,-120,250);\npopMatrix();\n\n//table\nnoStroke();\nfill(51, 19, 19);\nquad(37,220,50,164,239,68,274,327);\nfill(0, 85, 255);\nrect(130,140,100,100);\n\nimage(sam,200,200);\nimage(pi,290,290);\n\n\n//text\nfill(245, 237, 17);\nstroke(245,237,17);\ntext(\"I'm on it!\",100,150);\nline(95,155,51,280);\n\nstroke(0, 255, 26);\nline(250,100,280,120);\nfill(0, 255, 26);\ntextSize(15);\ntext(\"Flip it over Primosaur!\",250,90);\n};\n\nvar scene77=function(){\n    background(0, 0, 0);\n    fill(255, 255, 255);\n    textSize(50);\n    text(\"Meanwhile... \\n(again)\",200,170);\n};\n\nvar scene78=function(){\n    background(0, 255, 255);\n    stroke(0, 0, 0);\n    drawamongGuy(200,200);\n    textSize(15);\n    text(\"Welp, looks like this is the end.\",220,150);\n    stroke(255, 0, 0);\n    line(200,180,220,160);\n};\n\nvar scene79=function(){\n    background(0, 255, 255);\n    stroke(0, 0, 0);\n    pushMatrix();\n    translate(100,-50);\n    rotate(22);\n    drawamongGuy(200,200);\n    textSize(15);\n    text(\"Man, I had a good run too.\",220,150);\n    stroke(255, 0, 0);\n    line(200,180,220,160);\n    popMatrix();\n};\n\nvar scene80=function(){\n    background(0, 255, 255);\n    stroke(0, 0, 0);\n    translate(200,-100);\n    rotate(45);\n    drawamongGuy(200,200);\n    textSize(15);\n    text(\"They even took my knife away! The nerve of them!\",220,150);\n    stroke(255, 0, 0);\n    line(200,180,220,160);\n};\n\nvar scene81=function(){\n        background(0, 0, 0);\n    fill(255, 255, 255);\n    textSize(40);\n    text(\" THE END... \\nfor now...\",200,170);\n};\nmouseClicked=function(){\n    scene++;\n};\n\ndraw= function() {\n    \n\nif (scene===1){\n    scene71();\n}\nif (scene===2){\n    scene72();\n\n}\nif (scene===3){\n    scene73();\n}\nif (scene===4){\n    scene74();\n}\nif (scene===5){\n    scene75();\n}\nif (scene===6){\n    scene76();\n}\nif (scene===7){\n    scene77();\n}\nif (scene===8){\n    scene78();\n}\nif (scene===9){\n    scene79();\n}\nif(scene===10){\n    scene80();\n}\nif(scene===11){\n    scene81();\n}\n\n};",
+    "configVersion": 4,
+    "created": "2021-12-13T23:31:37.791593Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        14,
+        29
+      ],
+      [
+        43,
+        63
+      ]
+    ],
+    "id": "6356323669164032"
+  },
+  "slug": "new-hq-and-among-us-guy-scenes-for-the-ka-movie",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 6,
+  "title": "New HQ and among us guy scenes for the KA movie",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New HQ and among us guy scenes for the KA movie",
+  "upVoted": false,
+  "url": "/computer-programming/new-hq-and-among-us-guy-scenes-for-the-ka-movie/6252752135995392",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

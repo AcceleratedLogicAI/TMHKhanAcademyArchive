@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-27T17:45:01.362999Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_9600939500838730031121256",
+    "kaid": "kaid_9600939500838730031121256",
+    "nickname": "Joe",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/Arcturus2807/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/intro-to-python-fundamentals/python-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4694077605330944",
+  "imagePath": "/computer-programming/test-game-v1/4694077605330944/6519082480222208.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNvh0aerCAw",
+  "newUrlPath": "/computer-programming/new/python",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "{\"files\":[{\"code\":\"import characters\\n#import enemy\\nimport scenes\\n\\n\\\"\\\"\\\"Still a work in progress.\\\"\\\"\\\"\\n# 1. Choose a gamemode.\\n    # 1.1 Have different modes with different rules.\\n        #1.1.1 Story mode: An engaging plot driven adventure.\\n        #1.1.2 Arcade mode: An endless run, with stops to heal and upgrade.\\n# 2. Select an intricate character.\\n    # 2.1 Create character names.\\n    # 2.2 Decide what stats to use.\\n    # 2.3 Give each character different stats.\\n    # 2.4 Give each character a special ability and/or weapon.\\n# 3. Run through randomized encounters and enemies.\\n    # 3.1 Create enemies and enemy stats.\\n        # 3.1.1 Create simple enemies with stats.\\n        # 3.1.2 Create harder boss enemies with stats.\\n    # 3.2 Create simple standby scenes for scene and encounter changes.\\n        # 3.2.1 Create different scenes for different encounters and areas.\\n    # 3.3 Creaete a function to randomly choose from:\\n        # different scenes, enouncters, and enemies.\\n# 4. Make simple decisions (which way to go, who to help, solve puzzles, etc).\\n    # 4.1 Create parts in game for the user to: make choices and solve puzzles.\\n# 5. See total score and remaining health.\\n    # 5.1 Create a function to keep track of score.\\n        # 5.1.1 Create a sub-function to track and print a highscore.\\n    # 5.2 Create a function to keep track of health.\\n        # 5.2.1 Add items to heal user throughout the game or at 7.1\\n# 6. Can run through game multiple times without quiting the program.\\n    # 6.1 Create a way for the user to: \\n        # restart the game/continue in the other mode if they want.\\n        # Possibly make a level selector so the user can choose where to begin.\\n            # If I do this, make sure the character can handle the level\\n# 7. Create an upgrade shop to enhance characters and get items.\\n    # 7.1 Create an in game shop.\\n        # 7.1.1 Create ways to enhance character stats and traits\\n        # 7.1.2 Create helpful items that can be bought here.\\n        # 7.1.3 Create an in game currency.\\n\\n\\n# Step 1\\nprint(\\n    \\\"Welcome to...\\\"\\n    + \\\"\\\\n   STORMBORNE\\\"\\n    + \\\"\\\\n \\\"\\n)\\ngamemode = input(\\n    \\\"Which gamemode do you wish to play \\\"\\n    + \\\"(story or arcade)? \\\"\\n)\\n\\nwhile(\\n    gamemode != \\\"story\\\" \\n    and gamemode != \\\"Story\\\"\\n    and gamemode != \\\"story mode\\\"\\n    and gamemode != \\\"Story mode\\\"\\n    and gamemode != \\\"arcade\\\" \\n    and gamemode != \\\"Arcade\\\"\\n    and gamemode != \\\"arcade mode\\\"\\n    and gamemode != \\\"Arcade mode\\\"\\n):\\n    print(\\n        \\\"\\\\nSorry, you must select a gamemode \\\"\\n        + \\\"(You may have made a mistake typing).\\\"\\n    )\\n    gamemode = input(\\n        \\\"Which gamemode do you wish to play \\\"\\n        + \\\"(story or arcade)? \\\"\\n    )\\n\\n\\n# Step 2\\nprint(\\\"\\\\nGreat! Now, please select a character: \\\"\\n     + \\\"\\\\n\\\"\\n     + \\\"\\\\n---\\\" + characters.character_1[\\\"name\\\"] + \\\"---\\\"\\n     + \\\"\\\\nCodename: \\\" + characters.character_1[\\\"codename\\\"]\\n     + \\\"\\\\n\\\"\\n     + \\\"\\\\n---\\\" + characters.character_2[\\\"name\\\"] + \\\"---\\\"\\n     + \\\"\\\\nCodename: \\\" + characters.character_2[\\\"codename\\\"]\\n     + \\\"\\\\n\\\"\\n     + \\\"\\\\n---\\\" + characters.character_3[\\\"name\\\"] + \\\"---\\\"\\n     + \\\"\\\\nCodename: \\\" + characters.character_3[\\\"codename\\\"]\\n     + \\\"\\\\n\\\"\\n     + \\\"\\\\n---\\\" + characters.character_4[\\\"name\\\"] + \\\"---\\\"\\n     + \\\"\\\\nCodename: \\\" + characters.character_4[\\\"codename\\\"]\\n     )\\nuser_character = input(\\n    \\\"Type the codename associated\\\"\\n    + \\\" with your chosen character: \\\"\\n)\\n\\nprint(\\\"\\\\n\\\")\\n\\n# Step 3\\nscenes.run_game(scenes.grass)\\n\",\"filename\":\"main.py\",\"language\":\"python\"},{\"code\":\"# Use dictionaries to organize and store information on characters.\\n\\ncharacter_img = {\\n    \\\"head\\\": \\\"\\\\n        0   \\\",\\n    \\\"torso\\\": \\\"\\\\n     ,--|--,  \\\",\\n    \\\"middle\\\": \\\"\\\\n        x     \\\",\\n    \\\"legs\\\": \\\"\\\\n      L  J \\\"\\n}\\n\\ncharacter_1 = {\\n    \\\"name\\\": \\\"Talon Ashcroft\\\",\\n    \\\"codename\\\": \\\"Shadowfang\\\",\\n    \\\"attack\\\": \\\"\\\",\\n    \\\"ability\\\": \\\"\\\",\\n    \\\"stats\\\": {\\\"health\\\": \\\"\\\", \\\"\\\": \\\"\\\"}\\n}\\n\\ncharacter_2 = {\\n    \\\"name\\\": \\\"Kara Voss\\\",\\n    \\\"codename\\\": \\\"Emberheart\\\",\\n    \\\"attack\\\": \\\"\\\",\\n    \\\"ability\\\": \\\"\\\",\\n    \\\"stats\\\": {\\\"health\\\": \\\"\\\", \\\"\\\": \\\"\\\"}\\n}\\n\\ncharacter_3 = {\\n    \\\"name\\\": \\\"Ronan Zephyr\\\",\\n    \\\"codename\\\": \\\"Windstrider\\\",\\n    \\\"attack\\\": \\\"\\\",\\n    \\\"ability\\\": \\\"\\\",\\n    \\\"stats\\\": {\\\"health\\\": \\\"\\\", \\\"\\\": \\\"\\\"}\\n}\\n\\ncharacter_4 = {\\n    \\\"name\\\": \\\"Selene Nyx\\\",\\n    \\\"codename\\\": \\\"Voidwalker\\\",\\n    \\\"attack\\\": \\\"\\\",\\n    \\\"ability\\\": \\\"\\\",\\n    \\\"stats\\\": {\\\"health\\\": \\\"\\\", \\\"\\\": \\\"\\\"}\\n}\\n\",\"filename\":\"characters.py\",\"language\":\"python\"},{\"code\":\"# Use dictionaries to organize and store information on enemies.\\n\\n# Kael Enemies\\nkael_description = (\\\"\\\")\\neasy_enemy = {\\n    \\\"name\\\": \\\"Zephyr Kael\\\",\\n    \\\"enemy img\\\": \\\"V*|*V\\\",\\n    \\\"type\\\": \\\"Kael\\\",\\n    \\\"attack\\\": \\\"\\\",\\n    \\\"ability\\\": \\\"\\\",\\n    \\\"stats\\\": {\\\"health\\\": \\\"\\\", \\\"\\\": \\\"\\\"}\\n}\\n\\nmedium_enemy = {\\n    \\\"name\\\": \\\"Tempered Kael\\\",\\n    \\\"enemy img\\\": \\\"V<^|^>V\\\",\\n    \\\"type\\\": \\\"Kael\\\",\\n    \\\"attack\\\": \\\"\\\",\\n    \\\"ability\\\": \\\"\\\",\\n    \\\"stats\\\": {\\\"health\\\": \\\"\\\", \\\"\\\": \\\"\\\"}\\n}\\n\\nhard_enemy = {\\n    \\\"name\\\": \\\"Lode Kael\\\",\\n    \\\"enemy img\\\": \\\"^Vi|*|iV^\\\",\\n    \\\"type\\\": \\\"Kael\\\",\\n    \\\"attack\\\": \\\"\\\",\\n    \\\"ability\\\": \\\"\\\",\\n    \\\"stats\\\": {\\\"health\\\": \\\"\\\", \\\"\\\": \\\"\\\"}\\n}\\n\\nboss_enemy = {\\n    \\\"name\\\": \\\"Draven Kael\\\",\\n    \\\"enemy img\\\": \\\"q^O|^|O^p\\\",\\n    \\\"type\\\": \\\"Kael Boss\\\",\\n    \\\"attack\\\": \\\"\\\",\\n    \\\"ability\\\": \\\"\\\",\\n    \\\"stats\\\": {\\\"health\\\": \\\"\\\", \\\"\\\": \\\"\\\"}\\n}\\n\",\"filename\":\"enemy.py\",\"language\":\"python\"},{\"code\":\"import enemy\\nimport characters\\n\\n# Use functions and variables to store and output scenes for different areas.\\n\\n\\nbase_scene = (\\n            characters.character_img[\\\"head\\\"]\\n            + characters.character_img[\\\"torso\\\"]\\n            + \\\"                               \\\" + enemy.easy_enemy[\\\"enemy img\\\"]\\n            + characters.character_img[\\\"middle\\\"]\\n            + characters.character_img[\\\"legs\\\"]\\n)\\n\\ngrass = \\\"__,,_||_|__|,,,||___||,___|__,|_____,|,___,|,||___\\\"\\n\\n\\ndef run_game(scene):\\n    print(base_scene + scene)\",\"filename\":\"scenes.py\",\"language\":\"python\"}]}",
+    "configVersion": 0,
+    "created": "2025-02-19T16:35:36.825866Z",
+    "editorType": "python",
+    "folds": [],
+    "id": "6519082480222208"
+  },
+  "slug": "test-game-v1",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "Test Game (v1)",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "x5279a44ae0ab15d6",
+    "kaLocale": "en",
+    "nodeSlug": "intro-to-python-fundamentals",
+    "relativeUrl": "/computing/intro-to-python-fundamentals",
+    "slug": "intro-to-python-fundamentals",
+    "translatedTitle": "Intro to computer science - Python"
+  },
+  "translatedTitle": "Test Game (v1)",
+  "upVoted": false,
+  "url": "/python-program/test-game-v1/4694077605330944",
+  "userAuthoredContentType": "PYTHON",
+  "width": 400
+}

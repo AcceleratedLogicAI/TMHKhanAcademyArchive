@@ -1,0 +1,85 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": "OFFICIAL",
+  "created": "2021-11-01T20:50:34.987357Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1173497530379971182404232",
+    "kaid": "kaid_1173497530379971182404232",
+    "nickname": "Evan Lewis",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/lewis.evan/"
+  },
+  "deleted": null,
+  "description": "<p>From books to TV shows to movies, mysteries have captivated us all. Whether it be because of the suspense, supernatural, or simply the thrill of the unknown, there’s plenty of aspects to enjoy about them.</p>\n\n<p>For this contest, we want you to create a program that creatively represents mysteries. Is it an unexplained phenomenon? An unsolved historical occurrence? A case that was never closed? Put on your detective hats and find out whodunit!</p>\n\n<p>We will be accepting both PJS and HTML/CSS entries for this contest! If you would like to submit an HTML entry, visit the <a href=\"https://www.khanacademy.org/computer-programming/contest-mysteries-html-submissions/6530660021878784\" target=\"_blank\">HTML Entry Page</a>.</p>\n\n<p>The deadline for this contest is December 26th, 2021. We will judge in the week after that, and award based on creativity, complexity, and clean, commented code. The selected winners will receive a Golden Winston badge.</p>\n\n<p>Attribute any parts of your code that you didn't write, and most importantly, have fun! We <em>suspect</em> to see some great entries!</p>\n\n<p>Additional questions? Visit the <a href=\"https://www.khanacademy.org/computer-programming/welcome-to-contests/5745407636209664\" target=\"_blank\">FAQ page</a> or post a new question below this project if your question is not yet listed.</p>\n",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5619687392067584",
+  "imagePath": "/computer-programming/contest-mysteries/5619687392067584/5886593095221248.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIP2tuL9CQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n View the contest description here: https://www.khanacademy.org/computer-programming/welcome-to-contests/5745407636209664\n \n                  Contest: Mysteries\n    \n         I have completed __% of Khan Academy's \n        'Intro to JS' and have been programming \n                    for __ months.\n    \n          I would prefer to be placed in the\n          [Beginner, Intermediate, Advanced]\n                       bracket\n                       \n    \n    TODO:\n     - Fill that out\n     - Save your entry as a spin-off of this program\n     - Have fun!\n*/\n\ntextAlign(CENTER, CENTER);\n\nvar tree = function(x, y, s){\n    pushMatrix();\n    translate(x, y);\n    scale(s);\n    beginShape();\n    vertex(194, 246);\n    vertex(192, 214);\n    vertex(197, 221);\n    vertex(198, 214);\n    vertex(197, 214);\n    vertex(201, 217);\n    vertex(204, 220);\n    vertex(209, 220);\n    vertex(212, 218);\n    vertex(209, 214);\n    vertex(207, 209);\n    vertex(208, 207);\n    vertex(212, 211);\n    vertex(216, 212);\n    vertex(220, 210);\n    vertex(224, 211);\n    vertex(225, 212);\n    vertex(228, 213);\n    vertex(228, 210);\n    vertex(227, 206);\n    vertex(223, 201);\n    vertex(220, 198);\n    vertex(220, 195);\n    vertex(228, 200);\n    vertex(233, 200);\n    vertex(238, 199);\n    vertex(240, 197);\n    vertex(223, 186);\n    vertex(221, 183);\n    vertex(221, 183);\n    vertex(224, 182);\n    vertex(226, 178);\n    vertex(232, 178);\n    vertex(236, 179);\n    vertex(237, 177);\n    vertex(229, 171);\n    vertex(221, 166);\n    vertex(216, 163);\n    vertex(218, 161);\n    vertex(225, 159);\n    vertex(229, 159);\n    vertex(222, 154);\n    vertex(214, 150);\n    vertex(211, 150);\n    vertex(214, 146);\n    vertex(221, 146);\n    vertex(220, 142);\n    vertex(211, 139);\n    vertex(206, 138);\n    vertex(205, 134);\n    vertex(205, 134);\n    vertex(203, 131);\n    vertex(202, 129);\n    vertex(208, 130);\n    vertex(210, 132);\n    vertex(210, 127);\n    vertex(208, 126);\n    vertex(209, 126);\n    vertex(207, 122);\n    vertex(208, 122);\n    vertex(197, 117);\n    vertex(193, 114);\n    vertex(204, 111);\n    vertex(206, 112);\n    vertex(202, 107);\n    vertex(195, 106);\n    vertex(193, 102);\n    vertex(197, 99);\n    vertex(196, 98);\n    vertex(192, 97);\n    vertex(192, 93);\n    vertex(193, 90);\n    vertex(193, 90);\n    vertex(193, 87);\n    vertex(190, 86);\n    vertex(192, 85);\n    vertex(188, 82);\n    vertex(189, 81);\n    vertex(192, 77);\n    vertex(184, 75);\n    vertex(181, 77);\n    vertex(180, 81);\n    vertex(180, 79);\n    vertex(181, 84);\n    vertex(180, 88);\n    vertex(179, 93);\n    vertex(177, 98);\n    vertex(174, 100);\n    vertex(176, 103);\n    vertex(175, 105);\n    vertex(170, 107);\n    vertex(172, 110);\n    vertex(176, 116);\n    vertex(175, 119);\n    vertex(161, 119);\n    vertex(158, 120);\n    vertex(166, 127);\n    vertex(173, 130);\n    vertex(171, 134);\n    vertex(166, 136);\n    vertex(161, 138);\n    vertex(157, 139);\n    vertex(156, 141);\n    vertex(157, 146);\n    vertex(161, 147);\n    vertex(161, 147);\n    vertex(151, 158);\n    vertex(146, 158);\n    vertex(148, 158);\n    vertex(157, 157);\n    vertex(158, 159);\n    vertex(158, 164);\n    vertex(156, 166);\n    vertex(149, 168);\n    vertex(142, 170);\n    vertex(139, 175);\n    vertex(141, 180);\n    vertex(146, 179);\n    vertex(148, 182);\n    vertex(152, 182);\n    vertex(152, 185);\n    vertex(146, 188);\n    vertex(137, 190);\n    vertex(133, 195);\n    vertex(133, 198);\n    vertex(148, 198);\n    vertex(148, 198);\n    vertex(150, 198);\n    vertex(144, 210);\n    vertex(142, 213);\n    vertex(148, 211);\n    vertex(154, 210);\n    vertex(156, 212);\n    vertex(157, 213);\n    vertex(162, 209);\n    vertex(163, 211);\n    vertex(161, 219);\n    vertex(164, 219);\n    vertex(168, 215);\n    vertex(169, 217);\n    vertex(172, 219);\n    vertex(174, 218);\n    vertex(176, 218);\n    vertex(179, 227);\n    vertex(179, 249);\n    vertex(193, 249);\n    endShape();\n    popMatrix();\n};\nvar cabin = function(x, y, s){\n    pushMatrix();\n    translate(x, y);\n    scale(s);\n    beginShape();\n    vertex(440, 477);\n    vertex(440, 477);\n    vertex(436, 466);\n    vertex(411, 442);\n    vertex(396, 374);\n    vertex(396, 374);\n    vertex(401, 314);\n    vertex(401, 314);\n    vertex(404, 282);\n    vertex(425, 284);\n    vertex(422, 246);\n    vertex(406, 246);\n    vertex(402, 206);\n    vertex(432, 198);\n    vertex(427, 169);\n    vertex(389, 174);\n    vertex(389, 174);\n    vertex(367, 174);\n    vertex(367, 174);\n    vertex(357, 171);\n    vertex(356, 155);\n    vertex(337, 158);\n    vertex(335, 173);\n    vertex(332, 173);\n    vertex(332, 173);\n    vertex(305, 173);\n    vertex(305, 173);\n    vertex(286, 167);\n    vertex(286, 98);\n    vertex(242, 99);\n    vertex(242, 164);\n    vertex(212, 170);\n    vertex(212, 170);\n    vertex(175, 165);\n    vertex(175, 165);\n    vertex(137, 165);\n    vertex(137, 165);\n    vertex(105, 167);\n    vertex(105, 167);\n    vertex(94, 168);\n    vertex(93, 189);\n    vertex(116, 189);\n    vertex(115, 221);\n    vertex(114, 256);\n    vertex(114, 256);\n    vertex(118, 310);\n    vertex(118, 310);\n    vertex(112, 370);\n    vertex(85, 369);\n    vertex(85, 387);\n    vertex(108, 388);\n    vertex(102, 444);\n    vertex(102, 444);\n    vertex(92, 471);\n    vertex(90, 474);\n    vertex(438, 478);\n    endShape();\n    popMatrix();\n};\nvar contestHeader = function(x, y){\n    strokeWeight(9);\n    strokeCap(SQUARE);\n    noFill();\n    \n    pushMatrix();\n    translate(x, y);\n    \n    //Contest\n    pushMatrix();\n    translate(-13, 0);\n    \n    //C\n    bezier(136, 27, 121, -30, 15, 108, 153, 86);\n    \n    //O\n    ellipse(197, 52, 70, 77);\n    \n    //N\n    line(250, 13, 250, 92);\n    bezier(250, 13, 265, 96, 292, 125, 290, 13);\n    \n    //T\n    bezier(330, 13, 324, 67, 333, 34, 330, 92);\n    line(308, 13, 349, 13);\n    \n    //E\n    pushMatrix();\n    translate(277, 0);\n    bezier(136, 15, 121, -10, 15, 108, 153, 86);\n    line(86, 53, 132, 53);\n    popMatrix();\n    \n    //S\n    bezier(481, 13, 370, 37, 583, 69, 443, 85);\n    \n    //T\n    pushMatrix();\n    translate(199, 0);\n    bezier(330, 13, 324, 67, 333, 34, 330, 92);\n    line(308, 13, 349, 13);\n    popMatrix();\n    \n    //:\n    point(559, 37);\n    point(557, 78);\n    \n    popMatrix();\n    \n    //Mysteries\n    pushMatrix();\n    scale(0.87, 1.09);\n    translate(28, -4);\n    \n    //M\n    pushMatrix();\n    translate(-216, 85);\n    line(250, 13, 250, 92);\n    bezier(250, 13, 265, 96, 272, 125, 290, 13);\n    line(290, 13, 290, 92);\n    popMatrix();\n    \n    //Y\n    pushMatrix();\n    translate(-148, 87);\n    bezier(250, 13, 257, 61, 272, 55, 290, 13);\n    bezier(250, 94, 257, 61, 272, 55, 290, 13);\n    popMatrix();\n    \n    //S\n    pushMatrix();\n    translate(-291, 93);\n    bezier(481, 12, 370, 37, 583, 69, 443, 85);\n    popMatrix();\n    \n    //T\n    pushMatrix();\n    translate(-87, 90);\n    bezier(330, 13, 324, 67, 333, 34, 330, 92);\n    line(308, 13, 349, 13);\n    popMatrix();\n    \n    //E\n    pushMatrix();\n    translate(189, 91);\n    bezier(136, 15, 121, -10, 15, 108, 153, 86);\n    line(86, 53, 132, 53);\n    popMatrix();\n    \n    //R\n    line(360, 101, 362, 182);\n    bezier(360, 101, 459, 105, 312, 115, 414, 182);\n    \n    //I\n    pushMatrix();\n    translate(119, 90);\n    bezier(330, 13, 324, 67, 333, 34, 330, 92);\n    line(308, 13, 349, 13);\n    line(308, 92, 349, 92);\n    popMatrix();\n    \n    //E\n    pushMatrix();\n    translate(393, 91);\n    bezier(136, 15, 121, -10, 15, 108, 153, 86);\n    line(86, 53, 132, 53);\n    popMatrix();\n    \n    //S\n    pushMatrix();\n    translate(115, 92);\n    bezier(479, 12, 370, 37, 583, 69, 443, 85);\n    popMatrix();\n    \n    popMatrix();\n    \n    popMatrix();\n};\n\nvar offset = 4;\nvar xOff = 0.0;\n\nbackground(0, 0);\nfor(var i = 0; i < 101; i++){\n    var yOff = 0.0;\n    \n    for(var j = 0; j < 207-sq(i)/205; j++){\n        stroke(0, j*2-map(noise(xOff, yOff), 0, 1, 0, 307));\n        point(i, j-i*i/342-18);\n        \n        yOff+=0.04;\n    }\n    xOff+=0.03;\n}\nvar mist = get(0, 0, 100, 100);\n\nbackground(0, 0);\nfor(var i = 0; i < 101; i++){\n    var yOff = 0.0;\n    \n    for(var j = 0; j < 207-sq(i)/205; j++){\n        stroke(100, j*2-map(noise(xOff, yOff), 0, 1, 0, 307));\n        point(i, j-i*i/342-18);\n        \n        yOff+=0.04;\n    }\n    xOff+=0.03;\n}\nvar lightMist = get(0, 0, 100, 100);\n\nbackground(250, 250, 230);\nimage(mist, -200, -200, 900, 900);\npushMatrix();\ntranslate(300, 300);\nrotate(90);\nimage(mist, -500, -500, 900, 900);\npopMatrix();\npushMatrix();\ntranslate(300, 300);\nrotate(180);\nimage(mist, -600, -600, 900, 900);\npopMatrix();\npushMatrix();\ntranslate(300, 300);\nrotate(270);\nimage(mist, -600, -600, 900, 900);\npopMatrix();\n\nnoFill();\nstrokeWeight(3);\nfor(var i = 0; i < 400; i++){\n    stroke(10, 255-(i/1.6));\n    ellipse(300, 300, 850-i, 850-i);\n}\n\nvar moon = get(0, 0, width, height);\n\nbackground(10);\nimage(moon, 142, 174, 300, 300);\n\nfill(0, 0, 0);\nnoStroke();\nbeginShape();\nvertex(0, 150);\nbezierVertex(200, 159, 12, 335, 600, 523);\nvertex(0, 523);\nendShape();\npushMatrix();\ntranslate(600, 0);\nscale(-1, 1);\nbeginShape();\nvertex(0, 150);\nbezierVertex(200, 159, 12, 335, 600, 523);\nvertex(0, 523);\nendShape();\npopMatrix();\nrect(0, 522, 600, 78);\n\ntree(306, 247, 0.4);\ntree(152, 252, 0.4);\ntree(317, 190, 0.5);\ncabin(216, 261, 0.3);\n\nfill(201, 161, 40);\nrect(260, 327, 18, 18);\nstrokeWeight(2);\nstroke(0);\nline(269, 327, 269, 346);\nline(260, 336, 278, 336);\n\nimage(lightMist, 0, 0, 600, 600);\n\nstroke(100);\ncontestHeader(2, 4);\n\nstroke(40);\ncontestHeader(0, 0);\n\nfill(100);\ntextSize(44);\ntext('Deadline\\nSunday, 26 December 2021', 302, 534);\nfill(40);\ntext('Deadline\\nSunday, 26 December 2021', 300, 533);\n",
+    "configVersion": 4,
+    "created": "2021-12-13T18:02:58.499025Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        22,
+        175
+      ],
+      [
+        176,
+        239
+      ],
+      [
+        240,
+        357
+      ],
+      [
+        363,
+        373
+      ],
+      [
+        377,
+        387
+      ],
+      [
+        410,
+        413
+      ]
+    ],
+    "id": "5886593095221248"
+  },
+  "slug": "contest-mysteries",
+  "spinoffCount": 68,
+  "sumVotesIncremented": 122,
+  "title": "Contest: Mysteries",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Contest: Mysteries",
+  "upVoted": false,
+  "url": "/computer-programming/contest-mysteries/5619687392067584",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

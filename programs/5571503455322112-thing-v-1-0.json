@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2025-06-22T19:27:04.734586Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1063463007130342809105382",
+    "kaid": "kaid_1063463007130342809105382",
+    "nickname": "Vicioustre𝑥",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/Vicioustrex/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5571503455322112",
+  "imagePath": "/computer-programming/thing-v-10/5571503455322112/5799544978784256.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMfii-jyCQw",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n<script>\n//@INeedSleep: yes please :)\n\n//put your rubik's cube times( in seconds) here\n    var time = [\n36.05,\n47.17,\n37.27,\n36.72,\n48.63,\n35.70,\n58.27,\n37.25,\n49.70,\n38.41,\n40.90,\n31.47,\n37.62,\n37.87,\n38.26,\n42.98,\n51.73,\n40.99,\n40.13,\n36.26,\n35.43,\n40.18,\n38.35,\n26.36,\n38.54,\n37.97,\n36.73,\n34.80,\n41.79,\n];\n</script>\n<html>\n<script>\n\n\n</script>\n    <head>\n        <meta charset=\"utf-8\">\n        <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n        <title>thing v 1.0</title>\n        <link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Noto+Sans&family=Material+Icons&display=swap'>\n        \n        <style>\n            *{\n                transition: 0.5s ease;\n            }\n            body{\n                margin:0px;\n                padding:0px;\n                overflow:hidden;\n            }\n            #logo{\n                position:fixed;\n                bottom:5px;\n                right:5px;\n                border-radius:51px;\n            }\n            #logo:hover{\n                border-radius:10px;\n                width:10%;\n            }\n        </style>\n\n        <style>\n        body {\n          overflow: hidden;\n          margin:0px;\n        background:linear-gradient(54deg,rgb(14, 245, 187), rgb(20, 150, 0), rgb(9, 24, 232));\n\n        }\n        \n            #yes{\n                position:fixed;\n                color:green;\n                font-size:200%;\n                right:10px;\n                bottom:0px;\n            }\n            #yes:hover{\n                font-size:220%;\n            }\n            #quistons h1{\n                font-size:600%;\n            }\n            #no{\n                color:red;\n                font-size:200%;\n                position:fixed;\n                left:10px;\n                bottom:0px;\n            }\n            #no:hover{\n                font-size:220%;\n            }\n            #quistons h1{\n                position:fixed;\n                left:0px;\n                top:0px;\n                font-family:\"Noto Sans\";\n                color:white;\n            }\n\n            #quistons{\n                background-position:fixed;\n                background-left:px;\n                color:white;\n                text-align:center;\n                background-size: 100%,100%;\n                background-repeat: no-repeat;                position:fixed;\n                background:black;\n                left:0px;\n                top:0px;\n                width:100%;\n                height:100%;\n            }\n        </style>\n        <style>\n        #times{\n            height:200px;\n            background:black;\n            padding:1px;\n            color:white;\n            font-family:\"Noto Sans\";\n\t\t    /*justify-content: center;*/\n        }\n        #list{\n            margin-top:0px;\n            width:30%;\n            height:200px;\n            overflow:auto;\n        }\n        #best{\n            position:fixed;\n            top:0px;\n            left:39%;\n        }\n        #worst{\n            position:fixed;\n            top:45px;\n            left:39%;\n        }\n        #mean{\n            position:fixed;\n            top:87px;\n            left:39%;\n        }\n        #solves{\n            position:fixed;\n            top:131px;\n            left:39%;\n        }\n    </style>\n\n    </head>\n    <body>\n    <script src=\"https://cdn.jsdelivr.net/gh/NovaSagittarii/misc@1.0.2/p5.min.js\"></script>\n         <script src=\"https://cdn.jsdelivr.net/gh/NS236/p5.js-ka@main/lib/p5.js\"></script>\n   \n    <div id = \"times\">\n        <ul id = \"list\">\n            <h1>Times</h1>\n        </ul>\n        <h1 id = \"best\">Best:</h1>\n        <h1 id = \"worst\">Worst:</h1>\n        <h1 id = \"mean\">Mean:</h1>\n        <h1 id = \"solves\">Solves:</h1>\n    </div>\n    <div id=\"canvas-parent\"> </div>\n    <a target=\"_blank\" href=\"http://www.khanacademy.org/profile/Vicioustrex\">\n    <img id=\"logo\" src=\"https://www.khanacademy.org/computer-programming/new-program/6026284286918656/4854135780065280.png\"width=\"50\">\n    </a>\n   \n\n            <script src=\"https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js\"></script>\n    <script type>\n\n    function li(time){\n        var new_li = $(\"<li>\");\n        new_li.text(time);\n        $(\"#list\").append(new_li);\n    };\n\n\n    for(var i = 0;i<time.length;i++){\n        li(time[i]+\"s\");\n    }\n        \n        var time_sum = 0;\n        \n        for(var i = 0;i < time.length;i++){\n            time_sum += time[i]\n        }\n        \n        var best = 103.62;\n        var worst = 0;\n        \n        for(var i = 0;i < time.length;i++){\n            if(time[i] > worst){\n                worst = time[i]\n            }\n            if(time[i] < best){\n                best = time[i]\n            }\n        }\n        \n        \n        var meane = time_sum/(time.length);\n        \n        var meen = Math.round(meane*100)/100 \n        \n        document.getElementById(\"mean\").innerHTML = \"Mean: \"+meen;\n        document.getElementById(\"worst\").innerHTML = \"Worst: \"+worst;\n        document.getElementById(\"best\").innerHTML = \"Best: \"+best;\n        var num = time.length + 1;\n        \n        document.getElementById(\"solves\").innerHTML = \"Solves: \"+num;\n        \n\n    </script>\n\n<!--    <script src = \"https://cdn.jsdelivr.net/gh/NS236/p5.js-ka@main/lib/p5.js\"></script>-->\n<!--<script src = \"https://cdn.jsdelivr.net/gh/NS236/p5.js-ka@main/lib/p5.min.js\"></script>-->\n    <script  type=\"application/javascript\">\n    //<script>\n        function setup(){\n            canvas = createCanvas(window.innerWidth, window.innerHeight-200, 'webgl');\n            angleMode('degrees');\n        }\n        \n        function draw(){\n            background(255);\n            noStroke();\n            ambientLight(255);\n            directionalLight(255, 255, -20);\n            specularMaterial(0,0,0)\n\n            push();\n            translate(-8, 1);\n            rotateY(frameCount);\n            rotateX(frameCount*1.8);\n            rotateZ(frameCount/0.5);\n            box(205);\n            for(var i = 0;i < 3;i++){\n            for(var j = 0;j < 3;j++){\n                push();\n                    translate(-70+i*70,-70+j*70,73)\n                    specularMaterial(255,0,0)\n                    box(60);\n                pop();\n            }\n            }\n            for(var i = 0;i < 3;i++){\n            for(var j = 0;j < 3;j++){\n                push();\n                    translate(-70+i*70,-70+j*70,-73)\n                    specularMaterial(255,100,0)\n                    box(60);\n                pop();\n            }\n            }\n            for(var i = 0;i < 3;i++){\n            for(var j = 0;j < 3;j++){\n                push();\n                    translate(-73,-70+j*70,-70+i*70)\n                    specularMaterial(0,255,0)\n                    box(60);\n                pop();\n            }\n            }\n            for(var i = 0;i < 3;i++){\n            for(var j = 0;j < 3;j++){\n                push();\n                    translate(73,-70+j*70,-70+i*70)\n                    specularMaterial(0,0,255)\n                    box(60);\n                pop();\n            }\n            }\n            for(var i = 0;i < 3;i++){\n            for(var j = 0;j < 3;j++){\n                push();\n                    translate(-70+j*70,73,-70+i*70)\n                    specularMaterial(255,255,255)\n                    box(60);\n                pop();\n            }\n            }\n            for(var i = 0;i < 3;i++){\n            for(var j = 0;j < 3;j++){\n                push();\n                    translate(-70+j*70,-73,-70+i*70)\n                    specularMaterial(255,255,0)\n                    box(60);\n                pop();\n            }\n            }\n            pop();\n            \n            \n            \n        }\n    \n    </script>\n\n\n<script src=\"https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js\"></script>\n\n    </body>\n</html>\n",
+    "configVersion": 0,
+    "created": "2025-06-22T20:34:07.820463Z",
+    "editorType": "webpage",
+    "folds": [
+      [
+        37,
+        314
+      ]
+    ],
+    "id": "5799544978784256"
+  },
+  "slug": "thing-v-10",
+  "spinoffCount": 11,
+  "sumVotesIncremented": 37,
+  "title": "thing v 1.0",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "thing v 1.0",
+  "upVoted": false,
+  "url": "/computer-programming/thing-v-10/5571503455322112",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

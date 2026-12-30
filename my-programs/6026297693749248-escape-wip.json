@@ -1,0 +1,77 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-10-20T14:45:34.641398Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6026297693749248",
+  "imagePath": "/computer-programming/escape-wip/6026297693749248/5282516455440384.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOOqrJzaCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\nNote: charY - colY = the top\ncharY = the bottom\n10/9/22\nAfter A month of hard work I made it!!!!!!!!!!!!\nUsing the arrow keys, navigate through the maze, and don't go into corners. you'll get stuck\nAlso, please subscribe for more programs\nhttps://www.khanacademy.org/computer-programming/subpage-for-the-multiverse-hero/4953095865843712**/\n// Vars and Setup\nframeRate(200);\nvar framesPerSecond = frameRate;\nvar scene = 2;\nvar charX = 100;\nvar charY = 0;\nvar health = 10;\nvar ableUp = true;\nvar colX = 100;\nvar colY = 100;\nvar colW = 20;\nvar colH = 20;\nvar blonk = 100;\nvar tonk = 0;\nvar conk = 0;\nvar flip = 0.5;\nvar botX = 100;\nvar botY = -500;\nvar botUp = 0;\nvar botUpPlus = 1;\nvar botDiameter = 1000;\nvar botFill = color(255, 0, 0);\nvar bot = function(botX, botY, botDiameter){\nthis.botX = botX;\nthis.botY = botY;\nthis.botDiameter = botDiameter;\n};\nbot.prototype.Everything = function(){\nvar distFromBot = dist(charX, charY, botX, botY);\nif (distFromBot < botDiameter/2){\n       scene = 3;\n   } else {\n       scene = 2;}\n   \n   rect(this.botX, this.botY, 20, 20);\n   fill(255, 0, 0, 20);\n   ellipse(this.botX + 10, this.botY + 10, this.botDiameter, this.botDiameter); \n};\nvar col = function(colX, colY){\n    fill(94, 94, 94);\n        rect(colX, colY, colW, colH);\n    // Top\n    if (charY >= colY - colH && charY <= colY - colH + 4 && charX >= colX - colW && charX <= colX  + colW){\n        charY = colY - colH;\n        scene = 3;\n    }\n    // Bottom\n    if (charY <= colY + colH && charY >= colY + colH - 4 && charX >= colX - colW && charX <= colX  + colW){\n        charY = colY + colH;\n        scene = 3;\n    }\n    // Left\n    if (charX >= colX - colW && charX <= colX - colW + 4 && charY >= colY - colH && charY <= colY + colH){\n        charX = colX - colW;\n        scene = 3;\n    }\n    // Right\n    if (charX <= colX + colW && charX >= colX + colW - 4 && charY >= colY - colH && charY <= colY + colH){\n        charX = colX + colW;\n        scene = 3;\n    }\n    };\nvar bean = function(x, y, flip, r, g, b){\n// The Body\npushMatrix();\ntranslate(x, y);\nscale(flip, 0.5);\n// Body\nfill(r, g, b); // put in the vars here\nstroke(0, 0, 0);\nstrokeWeight(5);\nrect(0, 0, 40, 60, 20);\n// Feet\nfill(r - 30, g - 30, b - 30); // Put in 30 Darker var\nrect(0, 40, 15, 40, 20);\nrect(25, 40, 15, 40, 20);\n/**The Over**/\n// Body\nnoStroke();\nfill(r, g, b); // put in the vars here\nrect(0, 0, 40, 60, 20);\n// Feet\nfill(r - 30, g - 30, b -30); // Put in 30 Darker var\nrect(0, 40, 15, 40, 20);\nrect(25, 40, 15, 40, 20);\n// Shading\nrect(10, 5, 30, 55, 20);\n// Glass\nstroke(0, 0, 0);\nfill(0, 113, 148);\nrect(10, 10, 40, 20, 20);\nfill(115, 222, 255);\nnoStroke();\nrect(20, 12.5, 30, 10, 20);\nfill(255, 255, 255);\nrect(30, 12.5, 15, 5, 20);\npopMatrix();};\nvar Nbtn = function(btn1x, btn1y, btn1w, btn1h, sceno, texto, sizeText, r, g, b, tr, tg, tb){\n    noStroke();\n    fill(r, g, b);\n    rect(btn1x, btn1y, btn1w, btn1h);\n    \n    if (mouseIsPressed && mouseX >= btn1x && mouseX <= btn1x + btn1w && mouseY <= btn1y + btn1h && mouseY >= btn1y){\nscene = sceno;   \n}\n// Text\ntextSize(sizeText);\nfill(tr, tg, tb);\ntext(texto, btn1x, btn1y + 50);\n};\nvar grave = function(x, y, s){\npushMatrix();\ntranslate(x, y);\nscale(s);\n// Body\nnoStroke();\nfill(143, 143, 143);\nellipse(0, 0, 50, 50);\nrect(-25, 0, 50, 50);\n// R\nstroke(0, 0, 0);\nnoFill();\nline(-20, 0, -20, 20);\narc(-20, 5, 10, 10, -90, 90);\nline(-20, 10, -15, 20);\n// I\nline(-10, 0, 0, 0);\nline(-5, 20, -5, 0);\nline(-10, 20, 0, 20);\n// P\narc(10, 5, 10, 10, -90, 90);\nline(10, 0, 10, 20);\n// Crack\nline(20, 5, 0, 20);\nline(20, 30, 0, 20);\nline(20, 30, 0, 30);\n// Zombie \"STUFF\"\nnoStroke();\nfill(55, 255, 0, 60);\nellipse(-10, 20, 20, 10);\nellipse(-5, 10, 20, 10);\npopMatrix();};\n// Draw Function\ndraw = function() {\n   if (scene === 2){\n       \n    background(255, 255, 255);\n    fill(255, 0, 0);\nprint(framesPerSecond);\n    noStroke();\n    // Char Stuff\n    pushMatrix();\n    translate(-charX + 300, -charY + 300);\n    fill(255, 255, 255);\n    fill(255, 0, 0);\n   ellipse(charX + 10, charY + 10, 20, 20);\n    if (keyIsPressed && keyCode === UP){\n        charY = charY - 2;\n    }\n    \n    if (keyIsPressed && keyCode === LEFT || keyCode === 65){ \n        charX = charX - 2;\n        flip = -0.5;\n    }\n    if (keyIsPressed && keyCode === RIGHT ){\n        charX = charX + 2;\n        flip = 0.5;\n    }\n    if (keyIsPressed && keyCode === DOWN){\n        charY = charY + 2;\n    }\n    // Left Side\n    for (var i = 10; i < 290; i += 20){\n        \n   col(0, -300 + i);}\n   // Connector\nfor (var i = 0; i < 50; i++){\n    col(i, i);\n}\n// Down\nfor (var i = 0; i <= 400; i += 20){\n    col(50 + i, 50);\n}\n// Right side \n    for (var i = 30; i < 100; i += 20){\n   col(450, -50 + i);}\n   // Right side Angle\n   for (var i = 400; i < 500; i++){\n    col(i + -50, i - 550);\n}\n// Right Side top\n for (var i = -10; i < 140; i += 20){\n   col(350, -280 + i);}\n   // Right Doorframe\n   for (var i = -1; i < 500; i += 20){\n       col(i + 310, -290);\n   }\n      // Left Doorframe\n   for (var i = -500; i < 60; i += 20){\n       col(i + 20, -290);\n   }\n   for (var i = -500; i < 60; i += 20){\n       col(-490, -330 + i);\n   }\n   for (var i = -330; i < 60; i += 20){\n       col(-400, -500 + i);\n   }\n   // First Bar\n   for (var i = -1000; i < 60; i += 20){\n       col(600 + i, -450 );\n   } \n   // First Bar\n   for (var i = -1000; i < 60; i += 20){\n       col(600 + i, -450 );\n   }\n   for (var i = -1000; i < 60; i += 20){\n       col(810, -350 + i);\n   } \n   for (var i = -550; i < 60; i += 20){\n       col(600, -500 + i);\n   } \n   for (var i = -750; i < 60; i += 20){\n       col(800 + i, -1350);\n   } \n   for (var i = -750; i < 60; i += 20){\n       col(550 + i, -1050);\n   } \n   // Bots\n   new bot(500, 1050 + botUp, 200, 100);\n   bot.prototype.Everything();\n   new bot(-450, -500 + botUp, 200, 20);\n   if (botUp <= -100){\n       botUpPlus = -1;\n   }\n   if (botUp >= 0){\n       botUpPlus = 1;\n   }\n   botUp -= botUpPlus;\npopMatrix();\nfill(255, 0, 0);\ntext(charX + \",\" + charY, 20, 20);\n\n\n}\nif (scene === 3){\n    background(255, 255, 255);\n    grave(200, 200, 2);\n    fill(0, 0, 0);\n    textSize(30);\n    \n    text(\"You died, restart to play again\", 20, 500);\n}\n};",
+    "configVersion": 4,
+    "created": "2022-10-26T13:15:49.683195Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        46,
+        69
+      ],
+      [
+        70,
+        104
+      ],
+      [
+        105,
+        117
+      ],
+      [
+        118,
+        149
+      ]
+    ],
+    "id": "5282516455440384"
+  },
+  "slug": "escape-wip",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "ESCAPE WIP",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "ESCAPE WIP",
+  "upVoted": false,
+  "url": "/computer-programming/escape-wip/6026297693749248",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

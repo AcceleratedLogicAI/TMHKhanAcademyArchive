@@ -1,0 +1,93 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-10-27T03:19:13.058606Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1094031998671575136983713",
+    "kaid": "kaid_1094031998671575136983713",
+    "nickname": "Ghost",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/ghost9090/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6422527341543424",
+  "imagePath": "/computer-programming/aspects-retirement-3-movie/6422527341543424/6117171407142912.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIPmkqi0Cww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\nAspect, 2021\n\nHey guys, sorry this one was a little late. I got busy last night. :P \nAnyways, the explanation in case you dont understand:\n\n@Explanation:\nSo the kid loves winter. He prefers it when it snows. Because then he get's\nto play in it. So today it is snowing. He says\n'hey ma, it's snowing!'\nshe replies\n'that's nice sweetie, why dont you go play'\nSo he does. Then he thinks it is very nice.\n'wow this is fun'\nbut he get's hit by a snowball. \n\n\n\ncredits:\nlook for Anonymous names..\n\n\nNO point in sub-page linkin..\n\n**/\n\n//jshint ignore:start\nvar time = 0\nvar speak = 0\nvar speed = 1\nvar titleFade = 0\nvar a = 0\nvar b = 0\nvar c = 1\nvar d = -360\nvar e = 251\nvar f = 0\nvar g = 0\nvar h = 0\nvar y = 0\nvar clogo = function(x,y,size){\nscale(size)\ntranslate(x,y)\nnoStroke();\nfill(255, 255, 255)\nellipse(200,200,100,100);\nfill(0, 0, 0);\nbeginShape();\nvertex(170,231);\nvertex(196,231);\nvertex(191,202);\nendShape();\nbeginShape();\nvertex(203,231);\nvertex(223,231);\nvertex(212,176);\nvertex(193,176);\nendShape();\nstrokeWeight(3);\nstroke(0, 0, 0);\nbeginShape();\nvertex(191,215);\nvertex(213,215);\nendShape();\n}\nvar snowb = 300\nvar snowa = 277\nvar snow = [Infinity]\nfor(var i = 0; i < 930; i++) {\n    snow.push(\n        {\n            x: random(width),\n            y: random(-height, 0),\n            rectWidth: random(2, 7),\n            rectHeight: random(80, 500),\n            opacity: random(250, 255),\n            speed: random(3, 6),\n        }\n    )\n}\n\nfunction scene1(){\n\tbackground(0, 0, 56)\n\tnoStroke()\n\tresetMatrix()\n\tpushMatrix()\n\tfor(var i = 0; i < snow.length; i++) {\n        fill(255, snow[i].opacity);\n        \n        snow[i].y+= snow[i].speed;\n        noStroke();\n        ellipse(snow[i].x, snow[i].y, snow[i].rectWidth, snow[i].rectWidth);\n        \n        if(snow[i].y - snow[i].rectHeight/2 > height) {\n            snow[i].y = random(-snow[i].rectHeight);\n        }\n    }\n\tpopMatrix()\n\ttranslate(0,a)\n\tfill(255,255,255,titleFade)\n\ttextFont(createFont(\"Century Gothic Bold\"))\n\ttextSize(140)\n\ttext(\"WINTER\",297,265)\n\tscale(1.00)\n\tfill(255)\n\tbeginShape()\n\tvertex(-393,968)\n\tbezierVertex(65,757,80,755,353,918)\n\tbezierVertex(556,804,555,878,680,968)\n\tendShape()\n\tfill(53, 143, 222)\n\trect(65,758,34,45)\n\tfill(73,163,242)\n\ttriangle(61,758,83,730,103,758)\n\tfill(255, 194, 194)\n\tellipse(89,778,7,7)\n\tfill(0)\n\tellipse(91,777,1,1)\n\tarc(91,779,2,2+sin(frameCount*18)*0.5,-5,169)\n\tfill(0, 0, 143)\n\trect(86,781,7,12,10,10,2,2)\n\tfill(0,0,243)\n\trect(89,793,3,12,0,0,10,10)\n\tfill(0, 0, 201)\n\trect(87,793,3,12,0,0,10,10)\n\t\n\ttitleFade+=2\n\tif(titleFade>280){\n\t\ta-=3\n\t}\n\tif(a<-365){\n\t\ta=-365\n\t}\n}\n\nfunction scene2(){\n\tbackground(0, 0, 56)\n\tnoStroke()\n\tresetMatrix()\n\tpushMatrix()\n\tfor(var i = 0; i < snow.length; i++) {\n        fill(255, snow[i].opacity);\n        \n        snow[i].y+= snow[i].speed;\n        noStroke();\n        ellipse(snow[i].x, snow[i].y, snow[i].rectWidth, snow[i].rectWidth);\n        \n        if(snow[i].y - snow[i].rectHeight/2 > height) {\n            snow[i].y = random(-snow[i].rectHeight);\n        }\n    }\n\tpopMatrix()\n\ttranslate(0,d)\n\tscale(c)\n\tfill(255)\n\tbeginShape()\n\tvertex(-393,968)\n\tbezierVertex(65,757,80,755,353,918)\n\tbezierVertex(556,804,555,878,680,968)\n\tendShape()\n\tfill(53, 143, 222)\n\trect(65,758,34,45)\n\tfill(73,163,242)\n\ttriangle(61,758,83,730,103,758)\n\tfill(255, 194, 194)\n\tellipse(89,778,7,7)\n\tfill(0)\n\tellipse(91,777,1,1)\n\tarc(91,779,2,2+sin(frameCount*18)*0.5,-5,169)\n\tfill(0, 0, 143)\n\trect(86,781,7,12,10,10,2,2)\n\tfill(0,0,243)\n\trect(89,793,3,12,0,0,10,10)\n\tfill(0, 0, 201)\n\trect(87,793,3,12,0,0,10,10)\n\tfill(255,b)\n\ttextSize(15)\n\ttextFont(createFont(\"Century Gothic Italics\"))\n\ttext(\"Once upon a time, there was a little house.\\nin that house there was a little kid with a wish.\\nLittle did he know, that on Christmas Time his very\\nwondrous wish would come true!\",193,640)\n\ttextSize(5)\n\tspeak++\n\tif(speak>205){\n\tfill(255)\n\ttext(\"HEY MA, IT'S SNOWING!\",91,767)}\n\tif(speak>305) {\n\tfill(255)\n\ttext(\"THAT'S NICE SWEETIE\\nWHY DON'T YOU PLAY OUT\\nFOR A BIT\",33,753)}\n\tb+=4\n\tif(b>300){\n\t\td+=-304\n\t\tc+=0.43\n\t\td/=1.1\n\t\tc/=1.1\n\t}\n}\n\nfunction scene3(){\n\tbackground(0,0,56)\n\tresetMatrix()\n\ttranslate(0,e+sin(frameCount*10)*6)\n\tfill(255, 194, 194)\n\tellipse(258,299,56,57)\n\tfill(0)\n\tellipse(249,297,7,7)\n\tellipse(269,297,7,7)\n\tstroke(0)\n\tnoFill()\n\tarc(262,312,22,22,-5,169)\n\tstrokeWeight(2)\n\tstroke(194,46,194)\n\tfill(194, 46, 194)\n\tarc(258,292,56,48,-185,0)\n\tellipse(258,266,10,10)\n\tnoStroke()\n\tfill(0, 0, 143)\n\trect(233,328,50,93,10,10,2,2)\n\tfill(0,0,243)\n\trect(233,418,17,93,10-8,10-2*4,2+16/2,2*4+2)\n\trect(265,418,17,93,10-8,10-2*4,2+16/2,2*4+2)\n\tresetMatrix()\n\tfill(255)\n\tbeginShape()\n\tvertex(-100,651)\n\tbezierVertex(100,438,300,400,600,600)\n\tendShape()\n\te--\n\tif(e<0){\n\t\te=0\n\t\tspeak=0\n\t}\n\tif(speak===0){\n\t    textSize(30)\n\t    textFont(createFont(\"century gothic Italics\"))\n\t    text(\"wow, this is fun!\",300,219)\n\t}resetMatrix()\n\tpushMatrix()\n\tfor(var i = 0; i < snow.length; i++) {\n        fill(255, snow[i].opacity);\n        \n        snow[i].y+= snow[i].speed;\n        noStroke();\n        ellipse(snow[i].x, snow[i].y, snow[i].rectWidth, snow[i].rectWidth);\n        \n        if(snow[i].y - snow[i].rectHeight/2 > height) {\n            snow[i].y = random(-snow[i].rectHeight);\n        }\n    }\n\tpopMatrix()\n}\n\nfunction scene4(){\n\tresetMatrix()\n\tbackground(0,0,56)\n\tpushMatrix()\n\tfor(var i = 0; i < snow.length/2; i++) {\n        fill(255, snow[i].opacity);\n        \n        snow[i].y+= snow[i].speed;\n        noStroke();\n        ellipse(snow[i].x, snow[i].y, snow[i].rectWidth, snow[i].rectWidth);\n        \n        if(snow[i].y - snow[i].rectHeight/2 > height) {\n            snow[i].y = random(-snow[i].rectHeight);\n        }\n    }\n\tpopMatrix()\n\tfill(255)\n\tellipse(snowb,snowa,30,30)\n\tpushMatrix()\n\ttranslate(f,g)\n\trotate(h)\n\tfill(255, 194, 194)\n\tellipse(258,299,56,57)\n\tfill(0)\n\tellipse(249,297,7,7)\n\tellipse(269,297,7,7)\n\tstroke(0)\n\tnoFill()\n\tarc(262,320,22,22,168,365)\n\tstrokeWeight(2)\n\tstroke(194,46,194)\n\tfill(194, 46, 194)\n\tarc(258,292,56,48,-185,0)\n\tellipse(258,266,10,10)\n\tnoStroke()\n\tfill(0, 0, 143)\n\trect(233,328,50,93,10,10,2,2)\n\tfill(0,0,243)\n\trect(233,418,17,93,10-8,10-2*4,2+16/2,2*4+2)\n\trect(265,418,17,93,10-8,10-2*4,2+16/2,2*4+2)\n\tresetMatrix()\n\tfill(255)\n\tbeginShape()\n\tvertex(-100,651)\n\tbezierVertex(100,438,300,400,600,600)\n\tsnowb+=18.8\n\tsnowb/=1.1\n\tsnowa+=71.9\n\tsnowa/=1.1\n\tf+=-21.9\n\tg+=73.2\n\th+=-9\n\tf/=1.1\n\tg/=1.1\n\th/=1.1\n\t\n\tendShape()\n\tif(speak>0){\n\t    textSize(30)\n\t    textFont(createFont(\"century gothic Italics\"))\n\t    text(\"ARGH, I WANTED\\nSNOW, BUT NO SNOWBALLS\",300,219)\n\t}\n\tresetMatrix()\n\tpushMatrix()\n\tfor(var i = 0; i < snow.length/12; i++) {\n        fill(255, snow[i].opacity);\n        \n        snow[i].y+= snow[i].speed;\n        noStroke();\n        ellipse(snow[i].x, snow[i].y, snow[i].rectWidth, snow[i].rectWidth);\n        \n        if(snow[i].y - snow[i].rectHeight/2 > height) {\n            snow[i].y = random(-snow[i].rectHeight);\n        }\n    }\n\tpopMatrix()\n\t\n}\n\nfunction scene5(){\n\tresetMatrix()\n\tbackground(0)\n\ttextSize(140)\n\ttranslate(0,y)\n\ttext(\"THE END\",300,300)\n\tfill(42, 98, 181)\n\ttext(\"THE END\",307,300)\n\tfill(255)\n\ttextFont(createFont(\"Century Gothic\"))\n\ttextSize(30)\n\ttextAlign(3,1)\n\ttext(\"Directed by\\nYu R A Marderar\\n\\nCinematography\\nJoey Ramirez\\n\\nVFX\\nAspect\\nAnn Aun Eemuz\\nJon E Walker\\nSpil Da Beens\\n\\nSFX\\nNone\\n\\nAnimation\\nAspect\\nAnn Aun Eemuz\\n\\nSponsored by\\n\",300,866)\n\tclogo(105,1472,1.0,1.0)\n\tfill(255,255,255)\n\ttext(\"ASPECT STUDIOS\",193,282)\n\t\n}\ntextAlign(3,3)\ndraw = function(){\n\ttime+=speed\n\tspeak++\n\tif(time>0){\n\t\tscene1()\n\t}\n\tif(time>300){\n\tscene2()\n\t}\n\tif(time>700){\n\t\tscene3()\n\t}\n\tif(time>1100){\n\tscene4()}\n\tif(time>1200){\n\tscene5()\n\t}\n\tif(time>1350){\n\t\ty--\n\t}\n}\n",
+    "configVersion": 4,
+    "created": "2021-10-28T09:06:12.14936Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        40,
+        64
+      ],
+      [
+        68,
+        79
+      ],
+      [
+        81,
+        133
+      ],
+      [
+        135,
+        194
+      ],
+      [
+        196,
+        248
+      ],
+      [
+        250,
+        327
+      ],
+      [
+        329,
+        346
+      ],
+      [
+        348,
+        368
+      ]
+    ],
+    "id": "6117171407142912"
+  },
+  "slug": "aspects-retirement-3-movie",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 13,
+  "title": "Aspect's Retirement #3 - MOVIE",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Aspect's Retirement #3 - MOVIE",
+  "upVoted": false,
+  "url": "/computer-programming/aspects-retirement-3-movie/6422527341543424",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

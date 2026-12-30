@@ -1,0 +1,101 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-05-29T17:55:52.316371Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1188776231699286995947997",
+    "kaid": "kaid_1188776231699286995947997",
+    "nickname": "Electric Dolphin ⚡️🐬",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/Dolphin0002/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5936608460849152",
+  "imagePath": "/computer-programming/new-program/5936608460849152/4969178485932032.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOvzherFCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Will You Compete? - Made for the Pyrazul finale program\n// 1 player has the cursor and can spawn traps, that player tries to stop everyone else from reaching the goal\n// Scoring:\n// Killing a player grants 1 point\n// Killing everyone grants 3 additional points\n// Reaching the exit grants 2 points\n// Reaching the exit solo grants 3 additional points\n\nvar keys = [];\nkeyPressed = function() {\n    keys[keyCode] = true;\n};\nkeyReleased = function() {\n    keys[keyCode] = false;\n};\n\nvar press = false;\nvar click = false;\nmousePressed = function() {\n    press = true;\n};\nmouseClicked = function() {\n    click = true;\n};\n\nvar mouseIsOut = true;\nmouseOut = function() {\n    mouseIsOut = true;\n};\nmouseOver = function() {\n    mouseIsOut = false;\n};\n\nvar rectCollide = function(obj1, obj2) {\n    return ((obj1.x + obj1.w > obj2.x) && (obj1.x < obj2.x + obj2.w) && (obj1.y + obj1.h > obj2.y) && (obj1.y < obj2.y + obj2.h));\n};\n\nvar teamCols = [color(0, 0, 255), color(255, 0, 0), color(0, 200, 0), color(196, 0, 255)];\nvar turn = 0;\nvar controls = [\n    [87, 83, 65, 68],\n    [UP, DOWN, LEFT, RIGHT],\n    [84, 71, 70, 72],\n    [73, 75, 74, 76]\n];\nvar players = [];\nfunction Player(x, y, team) {\n    this.x = x;\n    this.y = y;\n    this.xV = 0;\n    this.yV = 0;\n    this.w = 30;\n    this.h = 60;\n    this.team = team;\n    this.col = teamCols[team];\n    this.invulnerable = false;\n    this.points = 0;\n    this.jumpTime = 0;\n    this.controls = {\n        up: controls[team][0],\n        down: controls[team][1],\n        left: controls[team][2],\n        right: controls[team][3]\n    };\n    this.draw = function() {\n        fill(this.col);\n        noStroke();\n        rect(this.x, this.y, this.w, this.h);\n    };\n    this.updatePlatformer = function() {\n        this.yV += 0.2;\n        if (keys[this.controls.up] && this.jumpTime > 0) {\n            this.yV = -5;\n        }\n        if (keys[this.controls.left] && this.xV > -5) {\n            this.xV -= 5/3;\n        }\n        if (keys[this.controls.right] && this.xV < 5) {\n            this.xV += 5/3;\n        }\n        if (this.xV > 0.5) {\n            this.xV -= 0.5;\n        } else if (this.xV < -0.5) {\n            this.xV += 0.5;\n        } else {\n            this.xV = 0;\n        }\n        this.x += this.xV;\n        this.y += this.yV;\n        this.jumpTime --;\n    };\n    this.updateTD = function() {\n        if (keys[this.controls.up] && this.yV > -5) {\n            this.yV -= 5/3;\n        }\n        if (keys[this.controls.down] && this.yV < 5) {\n            this.yV += 5/3;\n        }\n        if (keys[this.controls.left] && this.xV > -5) {\n            this.xV -= 5/3;\n        }\n        if (keys[this.controls.right] && this.xV < 5) {\n            this.xV += 5/3;\n        }\n        \n        if (this.xV > 0.5) {\n            this.xV -= 0.5;\n        } else if (this.xV < -0.5) {\n            this.xV += 0.5;\n        } else {\n            this.xV = 0;\n        }\n        \n        if (this.yV > 0.5) {\n            this.yV -= 0.5;\n        } else if (this.yV < -0.5) {\n            this.yV += 0.5;\n        } else {\n            this.yV = 0;\n        }\n        \n        this.x += this.xV;\n        this.y += this.yV;\n    };\n}\nplayers.push(new Player(0, 0, 0));\nplayers.push(new Player(45, 0, 1));\nplayers.push(new Player(90, 0, 2));\nplayers.push(new Player(135, 0, 3));\n\nvar blocks = [];\nfunction Block(x, y, w, h) {\n    this.x = x;\n    this.y = y;\n    this.w = w;\n    this.h = h;\n    this.draw = function() {\n        fill(0);\n        rect(this.x, this.y, this.w, this.h);\n    };\n    this.updatePlatformer = function() {\n        for (var i = 0; i < players.length; i ++) {\n            var p = players[i];\n            if (rectCollide(this, p)) {\n                if (p.y - p.yV + p.h <= this.y) {\n                    p.y = this.y - p.h;\n                    p.yV = 0;\n                    p.jumpTime = 7;\n                } else if (p.x - p.xV + p.w <= this.x) {\n                    p.x = this.x - p.w;\n                    p.xV = 0;\n                } else if (p.x - p.xV >= this.x + this.w) {\n                    p.x = this.x + this.w;\n                    p.xV = 0;\n                } else if (p.y - p.yV >= this.y + this.h) {\n                    p.y = this.y + this.h;\n                    p.yV = 0;\n                }\n            }\n        }\n    };\n    this.updateTD = function() {\n        for (var i = 0; i < players.length; i ++) {\n            var p = players[i];\n            if (rectCollide(this, p)) {\n                if (p.y - p.yV + p.h <= this.y) {\n                    p.y = this.y - p.h;\n                    p.yV = 0;\n                } else if (p.x - p.xV + p.w <= this.x) {\n                    p.x = this.x - p.w;\n                    p.xV = 0;\n                } else if (p.x - p.xV >= this.x + this.w) {\n                    p.x = this.x + this.w;\n                    p.xV = 0;\n                } else if (p.y - p.yV >= this.y + this.h) {\n                    p.y = this.y + this.h;\n                    p.yV = 0;\n                }\n            }\n        }\n    };\n}\nblocks.push(new Block(0, 500, 500, 100));\nblocks.push(new Block(200, 300, 200, 100));\n\nvar deaths = [];\nfunction Death(x, y, w, h) {\n    this.x = x;\n    this.y = y;\n    this.w = w;\n    this.h = h;\n    this.draw = function() {\n        fill(255, 0, 0);\n        rect(this.x - this.w*0.3, this.y - this.h*0.3, this.w*1.6, this.h*1.6);\n    };\n    this.updatePlatformer = function() {\n        for (var i = 0; i < players.length; i ++) {\n            var p = players[i];\n            if (rectCollide(this, p) && !p.invulnerable) {\n                p.dead = true;\n            }\n        }\n    };\n    this.updateTD = this.updatePlatformer;\n}\n\nvar tempDeaths = [];\nvar trapTimer = 0;\nfunction tempDeath(x, y, w, h, time) {\n    this.x = x;\n    this.y = y;\n    this.w = w;\n    this.h = h;\n    this.time = time;\n    this.maxTime = time;\n    this.draw = function() {\n        noFill();\n        if ((this.maxTime - this.time)%(this.maxTime/7*2) < this.maxTime/7) {\n            stroke(255, 0, 0, 100);\n        } else {\n            stroke(255, 0, 0);\n        }\n        rect(this.x - this.w*0.3, this.y - this.h*0.3, this.w*1.6, this.h*1.6);\n        noStroke();\n        this.time --;\n    };\n}\nfunction wyc() {\n    background(255);\n    players[turn].invulnerable = true;\n    players[turn].x = -1000;\n    var playersDead = 0;\n    for (var i = 0; i < players.length; i ++) {\n        if (players[i].dead) {\n            stroke(players[i].col);\n            strokeCap(SQUARE);\n            strokeWeight(5);\n            line(players[i].x, players[i].y + 15, players[i].x + 30, players[i].y + 45);\n            line(players[i].x, players[i].y + 45, players[i].x + 30, players[i].y + 15);\n            noStroke();\n            playersDead ++;\n        } else {\n            players[i].draw();\n            players[i].updatePlatformer();\n        }\n    }\n    for (var i = 0; i < blocks.length; i ++) {\n        blocks[i].draw();\n        blocks[i].updatePlatformer();\n    }\n    for (var i = 0; i < tempDeaths.length; i ++) {\n        tempDeaths[i].draw();\n        if (tempDeaths[i].time <= 0) {\n            deaths.push(new Death(tempDeaths[i].x, tempDeaths[i].y, tempDeaths[i].w, tempDeaths[i].h));\n            deaths[deaths.length - 1].time = 45;\n            tempDeaths.splice(i, 1);\n            i --;\n        }\n    }\n    for (var i = 0; i < deaths.length; i ++) {\n        deaths[i].draw();\n        deaths[i].updatePlatformer();\n        deaths[i].time --;\n        if (deaths[i].time <= 0) {\n            deaths.splice(i, 1);\n            i --;\n        }\n    }\n    \n    if (playersDead === players.length - 1) {\n        deaths = [];\n        for (var i = 0; i < players.length; i ++) {\n            players[i].dead = false;\n            players[i].x = i*45;\n            players[i].y = 0;\n            players[i].xV = 0;\n            players[i].yV = 0;\n            players[i].invulnerable = false;\n        }\n        turn ++;\n        turn %= players.length;\n        \n    }\n    \n    cursor(\"none\");\n    if (!mouseIsOut) {\n        fill(players[turn].col, 100 + trapTimer*7.75);\n        triangle(mouseX, mouseY, mouseX, mouseY + 50, mouseX + 25, mouseY + 40);\n    }\n    if (mouseIsPressed && trapTimer >= 20) {\n        tempDeaths.push(new tempDeath(mouseX - 5, mouseY - 5, 10, 10, 60));\n        trapTimer = 0;\n    }\n    trapTimer ++;\n}\n\ndraw = function() {\n    wyc();\n    \n    press = false;\n    click = false;\n};",
+    "configVersion": 0,
+    "created": "2024-06-03T17:27:09.339882Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        9,
+        11
+      ],
+      [
+        12,
+        14
+      ],
+      [
+        18,
+        20
+      ],
+      [
+        21,
+        23
+      ],
+      [
+        26,
+        28
+      ],
+      [
+        29,
+        31
+      ],
+      [
+        33,
+        35
+      ],
+      [
+        39,
+        44
+      ],
+      [
+        46,
+        124
+      ],
+      [
+        131,
+        181
+      ]
+    ],
+    "id": "4969178485932032"
+  },
+  "slug": "new-program",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 18,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/5936608460849152",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

@@ -1,0 +1,93 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-05T17:40:40.211389Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_521292251338905086787365",
+    "kaid": "kaid_521292251338905086787365",
+    "nickname": "𝕐𝕖𝕝𝕝𝕠𝕨",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/the1andOnlyYellow/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6162732451577856",
+  "imagePath": "/computer-programming/time-to-boogie/6162732451577856/5676429679214592.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP20j5_5Cgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//To subscribe:\n//  (https://www.khanacademy.org/computer-programming/new-subpage/6371666659065856)\n// The first one is prince, but it is not done...\n\nvar graphicNum = 0;//current graphic\n//for Kiss scene {\nvar xPositions = [];\nvar yPositions = [];\nvar ASize = [];\nvar speed;\n//}\nvar noiseScale = 0.01;//noise for below\nvar straight = function(x, y, x2) {\n        for(var x = x; x < x2; x += 1) {\n            var noiseVal = noise((mouseX+x)*noiseScale, mouseY*noiseScale);\n            ellipse(x, (y-5)+noiseVal*10, 1, 1);\n        }\n};// wobbly line (uses noise)\n\n{\nvar kiss = function(x, y) {\n    /**\n    Reference Image:\n    https://images.squarespace-cdn.com/content/v1/583863c1e6f2e1216884123c/1503581570405-Q1SABQ49DKMY59PCZ2ZR/ke17ZwdGBToddI8pDm48kFxCSsrmcYp7K5rbqGXT1DBZw-zPPgdn4jUwVcJE1ZvWQUxwkmyExglNqGp0IvTJZUJFbgE-7XRK3dMEBRBhUpyHgwjBfsPwfO8V2BE8MNjIWJLDehWcA4Ud58I_aL0goIPWYUVptHEJLoZNRt6R6oA/the-kiss-logo.png\n    **///Reference\n    pushMatrix();\n    pushStyle();\n    \n    rectMode(CENTER);\n    translate(x, y);\n    scale(1.5, 1.5);\n    \n    background(0, 0, 0, 0);\n    \n    // K {\n    noFill();\n    strokeCap(SQUARE);\n    //K curves outline\n    strokeWeight(50);\n    stroke(255, 255, 255);\n    arc(-105, -70, 100, 140, -2, 90);\n    arc(-105, 70, 100, 140, 270, 363);\n    //k curves\n    strokeWeight(40);\n    stroke(0, 0, 0);\n    arc(-105, -70, 100, 140, 0, 90);\n    arc(-105, 70, 100, 140, 270, 360);\n    //k line\n    noStroke();\n    fill(255, 255, 255);\n    rect(-120, 0, 50, 150);\n    fill(0, 0, 0);\n    rect(-120, 0, 40, 140);\n    rect(-100, 0, 50, 47);\n    //}\n    \n    // I {\n    // main part w/ outline\n    noStroke();\n    fill(255, 255, 255);\n    rect(-9, 0, 50, 150);\n    fill(0, 0, 0);\n    rect(-9, 0, 40, 140);\n    //}\n    \n    // S {\n    noStroke();\n    //White\n    fill(255, 255, 255);\n    rect(70, -20, 50+5, 20+5);//middle\n    quad(50-5, -70-5, 90+5, -70-5, 60+5, -10+5, 20-8, -10+5);//top part\n    quad(40-5, 70+5, 80+5, 70+5, 60+50, -30-5, 20+40, -30-5);//bottom\n    //Black\n    fill(0, 0, 0);\n    rect(70, -20, 50, 20);//middle\n    quad(50, -70, 90, -70, 60, -10, 20, -10);//top part\n    quad(40, 70, 80, 70, 60+45, -30, 20+45, -30);//bottom\n    //}\n    \n    // S {\n    pushMatrix();\n    translate(87, 0);\n    noStroke();\n    //White\n    fill(255, 255, 255);\n    rect(70, -20, 50+5, 20+5);//middle\n    quad(50-5, -70-5, 90+5, -70-5, 60+5, -10+5, 20-8, -10+5);//top part\n    quad(40-5, 70+5, 80+5, 70+5, 60+50, -30-5, 20+40, -30-5);//bottom\n    //Black\n    fill(0, 0, 0);\n    rect(70, -20, 50, 20);//middle\n    quad(50, -70, 90, -70, 60, -10, 20, -10);//top part\n    quad(40, 70, 80, 70, 60+45, -30, 20+45, -30);//bottom\n    popMatrix();\n    //}\n    \n    // I {\n    // Nothing here... }\n    \n    // N {\n    //}\n    \n    // G {\n    //} XD\n    \n    popStyle();\n    popMatrix();\n};//logo\nkiss(220, 110);\nvar KISS = get();\nvar sparkley = function(x, y, num) {\n    pushMatrix();\n    pushStyle();\n    translate(x, y);\n    scale(num, num);\n    \n    for(var i = 0; i < 20; i += 1) {\n        strokeWeight(1+i);\n        stroke(255, 100-sin(frameCount*2)*10, 0, 15);\n        fill(255, 255, 255);\n        rect(0, 0, 10, 20, 10);\n    }\n    \n    popStyle();\n    popMatrix();\n};\nvar other = function() {\n    for (var r = 0; r < 10/*amount that is falling*/; r++) {\n    xPositions.push(random(0, 600));//changes the x\n    yPositions.push(random(0, 600));//changes the y\n    ASize.push(random(0.2, 1));//changes the size of each drop\n}\n};\nother();\nvar KISSback = function() {\n    background(69, 69, 69);\n    \n    noStroke();\n    for(var i = 0; i < 1000; i += 100) {\n        fill(255, 120, 0, 20);\n        ellipse(300, 700, 300+i, 300+i);\n    }\n    \n    //for(var i = 0; i < 600; i += 10) {\n        \n    //}\n};\n}//KISS\nvar GigiDag = function() {\n    //https://static-3.bitchute.com/live/cover_images/564FCDr0PexT/fI2pVhHS4sX2_640x360.jpg\n    \n    noFill();\n    \n    strokeWeight(4);\n    \n    background(0, 0, 0);\n    \n    stroke(255, 255, 255);\n    \n    straight(0, 400, 112);//floor\n    \n    //Body {\n    \n    strokeWeight(5);\n    \n    arc(121, 377, 50, 50, 120, 260);\n    \n    arc(148, 298, 80, 177, 146, 246);\n    \n    strokeWeight(4);\n    \n    straight(134, 217, 163);\n    \n    strokeWeight(5);\n    \n    arc(236, 236, 150, 200, 107, 190);\n    \n    arc(241, 333, 50, 59, 183, 294);\n    \n    arc(247, 331, 22, 59, 309, 439);\n    \n    arc(241, 333, 50, 59, 78, 124);\n    \n    pushMatrix();\n    \n    rotate(-10);\n    \n    strokeWeight(4);\n    \n    straight(81, 392, 162);\n    \n    popMatrix();\n    \n    strokeWeight(5);\n    \n    arc(121, 377, 50, 67, 353, 396);\n    \n    //}\n    \n    //Head {\n    \n    pushMatrix();\n    \n    rotate(10);\n    \n    ellipse(193, 126, 128, 88);\n    \n    popMatrix();\n    \n    strokeWeight(5.5);\n    \n    arc(205, 162, 5, 15, 0, 50);\n    \n    strokeWeight(5);\n    \n    arc(196, 104, 5, 32, -50, 118);\n    \n    //}\n    \n    strokeWeight(4);\n    \n    straight(141, 400, 600);//floor\n    \n    //text {\n    \n    pushStyle();\n    \n    textAlign(CENTER);\n    \n    textFont(createFont(\"Arial Black\"), 70);\n    \n    for (var o = 0; o < 360; o += 3) {\n        fill(255, 255, sin(frameCount*2)*255, 10);\n        text(\"GIGI DAG\", 300+sin(o)*3, 520+cos(o)*3);\n    }\n    \n    textSize(70);\n    \n    fill(255, 255, 255);\n    \n    text(\"GIGI DAG\", 300, 520);\n    \n    popStyle();\n    \n    //}\n    \n};//line art\nvar Nirvana = function() {\n    //https://i.pinimg.com/originals/ce/da/8e/ceda8ee3e8426688420775f312409c4f.jpg\n    var X = function(x) {\n        pushMatrix();\n            translate(228+x, 267);\n            rotate(-50);\n            strokeWeight(5);\n            stroke(255, 255, 0);\n            straight(0, 0, 50);\n        popMatrix();\n        \n        pushMatrix();\n            translate(228+x, 231);\n            rotate(50);\n            strokeWeight(5);\n            stroke(255, 255, 0);\n            straight(0, 0, 50);\n        popMatrix();\n    };//eyes\n    \n    background(0, 0, 0);\n    \n    pushStyle();\n    // Text {\n    fill(255, 255, 0);\n    textAlign(CENTER);\n    textFont(createFont(\"Times New Roman\"), 100);\n    text(\"NIRVANA\", 300, 100);\n    // }\n    popStyle();\n    \n    noFill();\n    stroke(255, 255, 0);\n    \n    //head {\n    strokeWeight(10);\n    ellipse(300, 300, 300, 300);\n    //}\n    \n    //draw eyes {\n    X(0);\n    X(120);\n    //}\n    \n    //mouth {\n    strokeWeight(5);\n    arc(360+10, 350+10, 100, 100, 280, 300);\n    arc(226, 374, 100, 100, 246, 267);\n    \n    beginShape();\n        curveVertex(428+10, 305+10);\n        curveVertex(375+10, 304+10);\n        curveVertex(360+10, 339+10);\n        curveVertex(331+10, 359+10);\n        curveVertex(317, 385);\n        curveVertex(281, 376);\n        curveVertex(247, 380);\n        curveVertex(229, 342);\n        curveVertex(215, 328);\n        curveVertex(233, 318);\n    endShape();\n    \n    //}\n    \n    //tongue { \n    pushMatrix();\n    translate(353, 363);\n    rotate(-36);\n    arc(0, 0, 30, 60, 0, 180);\n    arc(-7, 0, 20, 40, 0, 56);\n    popMatrix();\n    //}\n    \n};//logo\n\nvar Eminem = function() {\n    //https://www.youtube.com/watch?v=axSIM0hP6Ck\n    //https://i.etsystatic.com/22007578/r/il/67df4f/2305985768/il_570xN.2305985768_dogw.jpg\n    background(195,84,93);\n    \n    //frame {\n    strokeWeight(40);\n    stroke(255, 255, 255);\n    line(0, 600, 0, 0);\n    line(600, 0, 0, 0);\n    line(0, 600, 600, 600);\n    line(600, 600, 600, 0);\n    \n    strokeWeight(20);\n    stroke(240, 240, 240);\n    line(0, 600, 0, 0);\n    line(600, 0, 0, 0);\n    line(0, 600, 600, 600);\n    line(600, 600, 600, 0);\n    \n    stroke(255, 255, 255);\n    strokeWeight(1);\n    line(10, 10, 0, 0);\n    line(580, 580, 600, 600);\n    line(580, 20, 600, 0);\n    line(20, 580, 0, 600);\n    //}\n    \n    //Main picture {\n    pushMatrix();\n    pushStyle();\n    \n    rectMode(CENTER);\n    translate(300, 300);\n    scale(1);\n    \n    //color(232,203,159)    hair\n    //color(227,167,141)    skin\n    //color(195,84,93)      background\n    //color(255, 255, 255)  frame\n    \n    // Head Features {\n    noFill();\n    strokeWeight(5);\n    stroke(232,203,159);\n    \n    beginShape();\n    curveVertex(58, -40);\n    curveVertex(58, -53);\n    curveVertex(60, -63);\n    curveVertex(64, -93);\n    curveVertex(50, -114);\n    curveVertex(13, -122);\n    curveVertex(3, -150);\n    curveVertex(3, -220);\n    endShape();\n    \n    arc(-41, -146, 92, 31, 200, 340);\n    //}\n    \n    //Head base {\n    noFill();\n    strokeWeight(5);\n    stroke(227,167,141);\n    arc(-6, -100, 186, 200, 160, 375);\n    arc(-46, -29, 100, 200, 118, 200);\n    arc(-51, 42, 50, 50, 65, 130);\n    line(-39, 64, 17, 41);\n    arc(-1, 5, 106, 77, 0, 67);\n    strokeWeight(2);\n    line(53, -19, 52, 2);\n    strokeWeight(5);\n    line(75, -16, 53, 2);\n    arc(51, -53, 70, 100, -20, 44);\n    arc(92, -46, 70, 55, 195, 251);\n    \n    noFill();\n    strokeWeight(5);\n    stroke(232,203,159);\n    arc(-6, -100, 186, 200, 212, 374);\n    // }\n    \n    popStyle();\n    popMatrix();\n    //}\n    \n    //Text {\n    pushMatrix();\n    pushStyle();\n    \n    translate(267, 500);\n    rectMode(CENTER);\n    noStroke();\n    fill(0, 0, 0);\n    \n    //E {\n    rect(-200, 0, 25, 90);\n    rect(-170, -35, 70, 20);\n    rect(-170, 35, 70, 20);\n    rect(-170, -0, 70, 20);\n    //}\n    \n    //M {\n    rect(-110, 0, 25, 90);\n    quad(-110, -45, -90, -45, -44, 45, -64, 45);\n    quad(-44, 45, -64, 45, -28, -44, -18, -22);\n    triangle(-28, -44, -18, -44, -18, -22);\n    // }\n    \n    // I / N {\n    rect(0, 0, 25, 90);\n    quad(20, -44, 20, -12, 57, 45, 80, 40);\n    rect(70, 0, 25, 90);\n    \n    //}\n    \n    //E {\n    rect(158, 0, 25, 90);\n    rect(130, -35, 70, 20);\n    rect(130, 35, 70, 20);\n    rect(130, -0, 70, 20);\n    //}\n    \n    //M {\n    quad(178, -20, 189, -45, 220, 45, 201, 45);\n    triangle(178, -20, 178, -45, 189, -45);\n    quad(225, 45, 201, 45, 246, -45, 265, -45);\n    rect(265, 0, 25, 90);\n    // }\n    \n    popStyle();\n    popMatrix();\n    // }\n    \n};//Minimalist\n\nvar Prince = function() {\n    //https://i0.wp.com/i.pinimg.com/736x/4e/87/8f/4e878f77971525f453e03ace0a92ead8--martin-omalley-purple-reign.jpg\n    \n    var circle = function(x, y, s) {\n        noStroke();\n        fill(0, 0, 0);\n        ellipse(x, y, s, s);\n    };// s = 60 to >100\n    \n    pushStyle();\n    \n    rectMode(CENTER);\n    \n    background(164, 131, 181);\n    \n    \n    // hair {\n    circle(246, 340, 60);\n    circle(240, 305, 60);\n    circle(223, 278, 60);\n    circle(215, 243, 65);\n    circle(221, 207, 65);\n    circle(256, 198, 105);\n    circle(307, 207, 105);\n    circle(345, 340, 60);\n    circle(377, 240, 60);\n    circle(360, 314, 60);\n    //}\n    \n    //neck {\n    noStroke();\n    fill(230, 230, 230);\n    rect(300, 500, 100, 200);\n    \n    fill(255, 255, 255);\n    rect(300, 400, 100, 100);\n    arc(300, 450, 100, 50, 0, 180);\n    // }\n    \n    // face {\n    fill(217, 160, 89);\n    rect(300, 305, 80, 200, 100);\n    arc(300, 219, 143, 370, 0, 180);\n    \n    arc(347, 307, 50, 40, 0, 90);\n    //}\n    \n    // hair {\n    circle(258, 232, 120);\n    circle(343, 215, 100);\n    circle(372, 276, 70);\n    //}\n    \n    // glasses {\n    fill(70, 0, 89);\n    strokeWeight(2);\n    stroke(100, 100, 100);\n    ellipse(268, 300, 50, 50);\n    ellipse(327, 300, 50, 50);\n    //}\n    \n    popStyle();\n    \n    /**\nhttps://i.pinimg.com/originals/cb/d4/72/cbd47229a4cbe9c63479b98be951aa29.png\n    **/\n};//Flat art (maybe logo)\n\ndraw = function() {\n    switch (graphicNum) {\n        case 0:\n            background(69, 69, 69);\n            pushStyle();\n            Prince();\n            filter(BLUR, 5);\n            popStyle();\n            \n            textAlign(CENTER);\n            fill(255, 255, 255);\n            textFont(createFont(\"Trebuchet MS Bold\"), 50);\n            text(\"Click to \\ncontinue/view\", 300, 300);\n        break;\n        \n        case 1:\n            Eminem();\n        break;\n        \n        case 2:\n            //{\n            KISSback();\n            speed = -5;\n            for (var i = 0; i < xPositions.length; i++) {\n                sparkley(xPositions[i], yPositions[i], ASize[i], ASize[i]);//what is falling\n                yPositions[i] += speed;//how fast falling\n                \n                if (yPositions[i] < 0) {\n                    yPositions[i] = height;\n                }//if pass bottom, comes back up\n            }\n            image(KISS, -1, 150, 700, 700);\n            //}\n        break;\n        \n        case 3:\n            Nirvana();\n        break;\n        \n        case 4:\n            GigiDag();\n        break;\n    }\n    \n    fill(255, 255, 255);\n    //text((mouseX) + \", \" + (mouseY) + \"\\nCurrent Graphic: \" + graphicNum, 250, 200);\n    \n    enableContextMenu();\n};\n\nmouseClicked = function() {\n    graphicNum++;\n    \n    if(graphicNum > 4) {\n        graphicNum = 0;\n    }\n};",
+    "configVersion": 4,
+    "created": "2021-06-05T17:45:49.57963Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        5,
+        10
+      ],
+      [
+        12,
+        17
+      ],
+      [
+        19,
+        147
+      ],
+      [
+        148,
+        246
+      ],
+      [
+        247,
+        320
+      ],
+      [
+        322,
+        456
+      ],
+      [
+        458,
+        524
+      ],
+      [
+        546,
+        558
+      ]
+    ],
+    "id": "5676429679214592"
+  },
+  "slug": "time-to-boogie",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 28,
+  "title": "Time to Boogie",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Time to Boogie",
+  "upVoted": false,
+  "url": "/computer-programming/time-to-boogie/6162732451577856",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

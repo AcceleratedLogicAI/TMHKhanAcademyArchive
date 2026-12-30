@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-03T19:25:38.177687Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_101904269317089495055459",
+    "kaid": "kaid_101904269317089495055459",
+    "nickname": "nl",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/tr4shc0der/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5235973677301760",
+  "imagePath": "/computer-programming/skiz-was-here-replytoagnawkneemousecoder/5235973677301760/6195305375514624.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNv48cKmCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n * @AGnawKneeMouse_Coder\n * HAHA I DID IT 43 give or take some milliseconds i didnt have a stopwatch i was working with my clock ;-;\n * i cannot lie if u beat this i forfeit cause my arms are tired now xD\n * \n * \n * i use tool on lines but other than that i have been furiously smashing the keys in an attempt to get smth lol\n * \n *\n * \n**/\n//$think outside the box :) capital beginnings. capital endings.\nbackground(0);\nfill(255);\nstroke(255);\nbeginShape();\nvertex(70,400);\nbezierVertex(100,370,120,370,120,350);\nbezierVertex(120,350,120,350,115,322);\nvertex(119,328);\nbezierVertex(119,328,105,290,85,268);\nbezierVertex(85,268,85,268,107,290);\nvertex(107,280);\nvertex(97,273);\nvertex(120,288);\nvertex(120,292);\nvertex(115,292);\nvertex(114,300);\nbezierVertex(114,300,124,295,128,285);\nvertex(122,282);\nvertex(128,282);\nbezierVertex(128,282,125,272,88,234);\nbezierVertex(88,234,95,234,115,244);\nbezierVertex(115,244,115,224,90,210);\nvertex(73,220);\nvertex(73,208);\nvertex(48,228);\nbezierVertex(48,228,58,218,58,193);\nbezierVertex(58,193,58,193,24,243);\nbezierVertex(24,243,24,223,27,213);\nvertex(10,223);\nbezierVertex(10,223,30,193,90,173);\nbezierVertex(90,173,100,173,130,143);\nbezierVertex(135,140,130,143,160,153);\nbezierVertex(160,153,170,163,210,188);\nbezierVertex(220,192,240,218,260,228);\nbezierVertex(260,228,300,248,284,288);\nvertex(278,315);\nbezierVertex(278,315,205,345,205,355);\nbezierVertex(205,355,205,365,165,400);\nvertex(235,400);\nbezierVertex(235,400,265,350,315,370);\nbezierVertex(315,370,335,390,400,370);\nvertex(400,280);\nbezierVertex(380,280,370,240,340,230);\nvertex(330,230);\nvertex(335,220);\nvertex(325,200);\nvertex(325,190);\nvertex(315,160);\nbezierVertex(335,120,315,80,250,30);\nbezierVertex(200,0,190,-5,140,30);\nbezierVertex(140,30,90,80,30,200);\nvertex(0,223);\nvertex(0,251);\nbezierVertex(0,251,50,321,100,355);\nbezierVertex(105,360,100,355,70,400);\nendShape();\nvar img = get();\nbackground(255);\nnoStroke();\nfill(158, 158, 158);\nbeginShape();\nvertex(29,374);\nvertex(0,268);\nvertex(0,210);\nvertex(94,38);\nvertex(154,16);\nvertex(132,44);\nvertex(105,91);\nvertex(124,72);\nvertex(113,98);\nvertex(110,135);\nvertex(124,119);\nvertex(128,134);\nvertex(127,139);\nvertex(124,133);\nvertex(114,139);\nvertex(120,154);\nvertex(157,147);\nvertex(169,134);\nvertex(169,124);\nvertex(176,131);\nvertex(180,156);\nvertex(174,170);\nvertex(231,213);\nvertex(264,218);\nvertex(273,207);\nvertex(284,202);\nvertex(285,178);\nvertex(291,180);\nvertex(292,197);\nvertex(294,158);\nvertex(308,159);\nvertex(296,148);\nvertex(292,134);\nvertex(314,112);\nvertex(316,99);\nvertex(329,190);\nvertex(337,224);\nvertex(327,235);\nvertex(318,254);\nvertex(316,266);\nvertex(332,262);\nvertex(336,263);\nvertex(330,272);\nvertex(314,288);\nvertex(303,295);\nvertex(296,323);\nvertex(307,328);\nvertex(292,348);\nvertex(345,328);\nvertex(322,345);\nvertex(381,332);\nvertex(376,342);\nvertex(401,330);\nvertex(404,382);\nvertex(386,392);\nvertex(344,371);\nvertex(356,360);\nvertex(335,352);\nvertex(310,361);\nvertex(337,379);\nvertex(284,377);\nvertex(261,433);\nendShape();\nfill(74, 74, 74);\nbeginShape();\nvertex(120,394);\nvertex(144,179);\nvertex(66,189);\nvertex(0,222);\nvertex(0,418);\nendShape();\nnoFill();\nstrokeWeight(2);\nstroke(0,150);\nbeginShape();\nvertex(314,190);\nvertex(312,170);\nvertex(321,142);\nvertex(339,189);\nvertex(331,216);\nvertex(333,229);\nvertex(324,244);\nvertex(314,255);\nvertex(308,278);\nvertex(291,300);\nvertex(281,316);\nvertex(248,333);\nvertex(263,334);\nvertex(288,319);\nvertex(286,328);\nvertex(307,313);\nvertex(328,305);\nvertex(308,298);\nvertex(319,306);\nvertex(305,300);\nvertex(305,311);\nvertex(303,310);\nvertex(294,317);\nvertex(299,307);\nvertex(290,307);\nvertex(297,302);\nvertex(290,302);\nvertex(307,290);\nvertex(332,278);\nvertex(338,268);\nvertex(346,264);\nvertex(333,263);\nvertex(323,258);\nvertex(318,262);\nvertex(317,270);\nvertex(322,263);\nendShape();\nbeginShape();\nvertex(384,263);\nvertex(387,289);\nvertex(388,272);\nvertex(389,291);\nvertex(395,280);\nvertex(391,290);\nvertex(397,286);\nvertex(392,294);\nvertex(393,295);\nvertex(376,302);\nvertex(376,286);\nvertex(376,301);\nvertex(372,304);\nvertex(355,318);\nvertex(367,309);\nvertex(316,316);\nvertex(289,325);\nvertex(304,330);\nvertex(284,335);\nvertex(268,350);\nvertex(287,333);\nvertex(253,341);\nvertex(220,368);\nvertex(263,355);\nvertex(216,371);\nvertex(221,376);\nvertex(272,364);\nvertex(215,380);\nvertex(257,383);\nvertex(307,371);\nvertex(311,363);\nvertex(340,354);\nvertex(353,361);\nvertex(372,354);\nendShape();\nbeginShape();\nvertex(95,377);\nvertex(107,356);\nvertex(89,324);\nvertex(80,310);\nvertex(74,293);\nvertex(87,318);\nvertex(102,331);\nvertex(117,348);\nvertex(120,318);\nvertex(108,302);\nvertex(88,274);\nvertex(112,302);\nvertex(108,287);\nvertex(112,292);\nvertex(112,286);\nvertex(119,290);\nvertex(94,271);\nvertex(110,277);\nvertex(77,262);\nvertex(59,254);\nvertex(47,236);\nvertex(48,226);\nvertex(37,243);\nvertex(31,255);\nvertex(39,243);\nvertex(44,241);\nvertex(43,250);\nvertex(45,221);\nvertex(51,207);\nvertex(44,223);\nvertex(35,235);\nvertex(31,253);\nvertex(38,261);\nvertex(50,282);\nvertex(72,306);\nvertex(86,318);\nendShape();\nbeginShape();\nvertex(28,196);\nvertex(36,192);\nvertex(76,106);\nvertex(52,171);\nvertex(86,116);\nvertex(87,157);\nvertex(98,98);\nvertex(97,110);\nvertex(104,95);\nvertex(96,113);\nvertex(87,158);\nvertex(54,177);\nvertex(88,158);\nvertex(96,157);\nvertex(132,128);\nvertex(96,157);\nvertex(86,158);\nvertex(83,126);\nvertex(54,162);\nvertex(60,134);\nvertex(9,220);\nvertex(40,197);\nvertex(131,146);\nvertex(133,139);\nvertex(136,127);\nvertex(157,132);\nvertex(138,128);\nvertex(134,140);\nvertex(149,146);\nvertex(167,153);\nvertex(176,159);\nvertex(184,165);\nvertex(196,173);\nvertex(189,178);\nvertex(220,198);\nvertex(220,188);\nvertex(234,205);\nvertex(240,224);\nvertex(276,299);\nvertex(293,273);\nvertex(296,242);\nvertex(296,269);\nvertex(304,255);\nvertex(278,298);\nvertex(203,349);\nvertex(201,353);\nvertex(212,350);\nvertex(195,362);\nvertex(227,344);\nvertex(240,335);\nvertex(226,347);\nvertex(234,342);\nvertex(220,354);\nvertex(227,350);\nvertex(203,365);\nvertex(224,346);\nvertex(198,357);\nendShape();\nbeginShape();\nvertex(131,140);\nvertex(135,120);\nvertex(143,90);\nvertex(152,80);\nvertex(152,63);\nvertex(156,61);\nvertex(156,50);\nvertex(160,38);\nvertex(172,20);\nvertex(185,7);\nvertex(200,4);\nvertex(187,11);\nvertex(172,23);\nvertex(160,43);\nendShape();var graphix = get();\nif(graphix){\n    graphix.mask(img);\n}\nbackground(0,0);\nfill(255);\nbeginShape();\nvertex(180,270);\nbezierVertex(180,270,130,290,118,180);\nbezierVertex(118,180,128,220,165,250);\nendShape();\nbeginShape();\nvertex(220,270);\nbezierVertex(220,270,250,290,267,240);\nbezierVertex(267,240,262,230,260,230);\nvertex(260,233);\nbezierVertex(240,253,245,243,220,270);\nendShape();\nvar eyes = get();\nstrokeWeight(1);\nbackground(0,0);\nstroke(115, 0, 84);\nfill(255, 0, 111);\nbeginShape();\nvertex(163,303);\nvertex(144,285);\nvertex(148,285);\nvertex(137,281);\nvertex(141,278);\nvertex(169,278);\nvertex(155,284);\nvertex(152,287);\nvertex(166,304);\nendShape();\nbeginShape();\nvertex(124,246);\nvertex(124,256);\nvertex(116,246);\nvertex(120,246);\nvertex(122,245);\nvertex(117,238);\nvertex(122,238);\nvertex(119,229);\nvertex(130,245);\nvertex(141,258);\nvertex(159,270);\nvertex(152,272);\nvertex(138,264);\nvertex(130,250);\nendShape();\nbeginShape();\nvertex(169,231);\nvertex(161,232);\nvertex(152,214);\nvertex(161,238);\nvertex(165,238);\nvertex(172,224);\nendShape();\nbeginShape();\nvertex(189,273);\nvertex(181,268);\nvertex(173,254);\nvertex(185,266);\nvertex(192,267);\nvertex(192,274);\nendShape();\nbeginShape();\nvertex(116,202);\nvertex(116,168);\nvertex(128,200);\nvertex(118,182);\nendShape();\nbeginShape();\nvertex(220,279);\nvertex(232,284);\nvertex(246,277);\nvertex(235,274);\nvertex(245,273);\nvertex(254,268);\nvertex(268,251);\nvertex(260,264);\nvertex(276,253);\nvertex(267,262);\nvertex(256,273);\nvertex(240,284);\nvertex(232,291);\nvertex(220,279);\nendShape();\nbeginShape();\nvertex(210,266);\nvertex(210,273);\nvertex(220,264);\nvertex(236,248);\nvertex(221,260);\nvertex(213,270);\nendShape();\nbeginShape();\nvertex(280,258);\nvertex(272,266);\nvertex(284,274);\nvertex(299,269);\nvertex(286,269);\nvertex(277,266);\nvertex(280,255);\nendShape();\nbeginShape();\nvertex(245,239);\nvertex(251,235);\nvertex(250,225);\nvertex(256,235);\nvertex(244,243);\nendShape();\nbeginShape();\nvertex(96,309);\nvertex(96,320);\nvertex(110,309);\nendShape();\nvar fze = get();\nfunction draw(){\nbackground(0);\nimage(eyes,0,0);\nimage(graphix,0,0);\nimage(fze,0,0);\n}\nrandom();\nenableContextMenu();",
+    "configVersion": 0,
+    "created": "2024-11-24T16:30:19.176601Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "6195305375514624"
+  },
+  "slug": "skiz-was-here-replytoagnawkneemousecoder",
+  "spinoffCount": 2,
+  "sumVotesIncremented": 73,
+  "title": "skiz was here @replytoagnawkneemousecoder",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "skiz was here @replytoagnawkneemousecoder",
+  "upVoted": false,
+  "url": "/computer-programming/skiz-was-here-replytoagnawkneemousecoder/5235973677301760",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

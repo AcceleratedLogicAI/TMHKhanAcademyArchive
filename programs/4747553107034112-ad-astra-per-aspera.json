@@ -1,0 +1,77 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-08-23T14:11:23.780267Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_9033829293805621369025816",
+    "kaid": "kaid_9033829293805621369025816",
+    "nickname": "AGnawKneeMouse Coder",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/TheOnlyAC/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4747553107034112",
+  "imagePath": "/computer-programming/ad-astra-per-aspera/4747553107034112/5676120288444416.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3D_bu3CAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//Info:\n/*\n    \n{    \n\n    - started: 8.17.2021\n    - finished: 8.22.2021\n    \n}     // dates \n\n{   \n\n    - based on: https://www.pinterest.com/pin/3--588353138822839168/\n    \n}     // inspiration\n\n{\n\n    - credit to nitowl007 (@OnlyOwl1) for helping with the thumbnail!\n    \n    - credit to KWC for the extended the loop timeout function\n    \n    - this was an AC/ami-ari collab\n\n}     // credits\n\n{\n\n    - TCO challenge three: HTML (I know, I know)\n    \n}     // TCO 2021 challenge\n\n*/\n\nbackground(29, 36, 56);\n\n// Credit to KWC, this extends the loop timeout - it's amazing\nvar setKALoopTimeout = (function () {\n  var p = this.Processing.instances[0];\n  var k = \"KAInfiniteLoopSetTimeout\";\n  return k in p ? function (ms) {\n    p[k](p.round(ms));\n  } : p.round;\n}());\nsetKALoopTimeout(Infinity);\nrandomSeed(5);\n\n// Masked graphic{\n\nvar graphic = function(x,y,s) {\ntranslate(x,y);\nscale(s);\n// By AC{\n    var msk = createGraphics(width, height, P2D);\n    // Try making this background grey :P\n    msk.background(0);\n    msk.noStroke();\n    msk.fill(255);\n    msk.ellipse(104,364,120,120);\n    \n    msk.pushMatrix();\n    msk.scale(-2,2.0);\n    msk.translate(-302,204);\n    \n    msk.beginShape();\n        msk.vertex(141, 52);\n        msk.bezierVertex(140, 49, 129, 44, 129, 57);\n        msk.bezierVertex(128, 60, 104, 69, 144, 66);\n        msk.bezierVertex(107, 47, 101, 68, 108, 64);\n        msk.bezierVertex(118, 72, 80, 23, 89, 94);\n        msk.bezierVertex(93, 62, 61, 128, 149, 96);\n        msk.bezierVertex(153, 105, 167, 105, 168, 98);\n        msk.bezierVertex(196, 93, 189, 77, 176, 78);\n        msk.bezierVertex(184, 86, 181, 67, 174, 70);\n        msk.bezierVertex(172, 70, 182, 40, 154, 63);\n        msk.bezierVertex(170, 61, 169, 27, 151, 47);\n        msk.bezierVertex(155, 51, 154, 41, 136, 52);\n    msk.endShape();\n    \n    msk.popMatrix();\n    \n    msk.pushMatrix();\n    msk.translate(139,582);\n    msk.scale(1,5.8);\n    \n    msk.beginShape();\n        msk.vertex(-8, 2);\n        msk.bezierVertex(-8, -4, 11, -16, 34, -9);\n        msk.bezierVertex(14, -6, 32, -24, 93, -4);\n        msk.bezierVertex(21, -6, 91, -16, 106, -6);\n        msk.bezierVertex(87, -4, 91, -13, 132, -7);\n        msk.bezierVertex(140, -11, 159, -8, 156, -6);\n        msk.bezierVertex(154, -11, 164, 4, 122, 3);\n        msk.bezierVertex(121, 3, 122, 7, 37, 5);\n        msk.bezierVertex(54, -4, 68, 10, 27, 4);\n        msk.bezierVertex(-2, 8, -26, -1, -2, 0);\n    msk.endShape();\n    \n    msk.popMatrix();\n    \n    msk.pushMatrix();\n    msk.translate(-33,582);\n    msk.scale(1.2,7);\n    \n    msk.beginShape();\n        msk.vertex(-8, 2);\n        msk.bezierVertex(-8, -4, 11, -16, 34, -9);\n        msk.bezierVertex(14, -6, 32, -24, 93, -4);\n        msk.bezierVertex(21, -6, 91, -16, 106, -6);\n        msk.bezierVertex(87, -4, 91, -13, 132, -7);\n        msk.bezierVertex(140, -11, 159, -8, 156, -6);\n        msk.bezierVertex(154, -11, 164, 4, 122, 3);\n        msk.bezierVertex(121, 3, 122, 7, 37, 5);\n        msk.bezierVertex(54, -4, 68, 10, 27, 4);\n        msk.bezierVertex(-2, 8, -26, -1, -2, 0);\n    msk.endShape();\n    \n    msk.popMatrix();\n    msk.noFill();\n    msk.stroke(255);\n    msk.line(35,444,31,256);\n    msk.line(101.45,528,101.5,476);\n    msk.fill(0, 0, 0);\n    msk.noStroke();\n    msk.ellipse(120,344,102,102);\n//}\n// By ami-ari{\nmsk.pushMatrix();\n{\n    msk.translate(-171, -71);\n    msk.scale(2.6, 2.3);\n    msk.noStroke();\n    msk.fill(255);\n    \n    msk.beginShape();\n    msk.vertex(141, 52);\n    msk.bezierVertex(137, 49, 129, 47, 129, 57);\n    msk.bezierVertex(119, 49, 112, 69, 121, 66);\n    msk.bezierVertex(107, 59, 100, 81, 111, 83);\n    msk.bezierVertex(107, 79, 100, 83, 102, 87);\n    msk.bezierVertex(93, 90, 94, 103, 110, 96);\n    msk.bezierVertex(102, 94, 110, 102, 120, 100);\n    msk.bezierVertex(129, 104, 145, 105, 151, 100);\n    msk.bezierVertex(153, 105, 167, 105, 173, 98);\n    msk.bezierVertex(196, 104, 189, 77, 176, 78);\n    msk.bezierVertex(188, 86, 183, 67, 174, 70);\n    msk.bezierVertex(172, 70, 174, 68, 168, 63);\n    msk.bezierVertex(168, 61, 164, 52, 156, 57);\n    msk.bezierVertex(155, 51, 150, 47, 141, 52);\n    msk.endShape();\n    msk.resetMatrix();\n}     // top cloud \n\n{\n    msk.stroke(255);\n    msk.noFill();\n    msk.line(62, 0, 62, 203);\n    msk.line(110, 0, 110, 338);\n    msk.line(136, 156, 136, 498);\n    msk.line(189, 156, 189, 446);\n    msk.line(259, 156, 259, 290);\n    msk.line(299, 14, 299, 193);\n    msk.line(309, 144, 309, 223);\n    msk.line(353, 14, 353, 277);\n    \n    msk.beginShape();\n    msk.vertex(125, 157);\n    msk.bezierVertex(135, 233, 154, 195, 154, 183);\n    msk.bezierVertex(154, 161, 136, 195, 150, 303);\n    msk.bezierVertex(157, 346, 156, 351, 150, 404);\n    msk.endShape();\n    \n    msk.bezier(136, 155, 145, 200, 173, 173, 172, 158);\n    msk.bezier(159, 155, 156, 306, 237, 308, 230, 158);\n    msk.bezier(168, 155, 148, 426, 254, 308, 239, 158);\n    msk.bezier(160, 155, 167, 208, 211, 184, 204, 158);\n    msk.bezier(148, 155, 145, 339, 249, 226, 246, 158);\n    \n    msk.beginShape();\n    msk.vertex(223, 157);\n    msk.bezierVertex(262, 262, 193, 185, 217, 273);\n    msk.bezierVertex(233, 331, 175, 345, 149, 362);\n    msk.bezierVertex(128, 374, 108, 384, 103, 405);\n    msk.bezierVertex(101, 429, 102, 411, 102, 513);\n    msk.endShape();\n    \n    msk.bezier(190, 155, 192, 241, 256, 210, 257, 158);\n    \n    msk.beginShape();\n    msk.vertex(253, 157);\n    msk.bezierVertex(224, 274, 268, 324, 246, 401);\n    msk.bezierVertex(242, 414, 243, 419, 244, 430);\n    msk.endShape();\n}     // cloud strings\nmsk.popMatrix();\n//}\n// By AC{\n    // Bigger stars{\n    \n        //Star shape by ami-ari\n        var star = function(x, y, r, s) {\n            \n        msk.pushMatrix();\n            msk.translate(x,y);\n            msk.rotate(r);\n            msk.scale(s);\n            \n            msk.noStroke();\n            msk.fill(255);\n            msk.beginShape();\n            msk.vertex(41, 49);\n            msk.vertex(48, 36);\n            msk.vertex(55, 49);\n            msk.vertex(70, 51);\n            msk.vertex(60, 61);\n            msk.vertex(62, 77);\n            msk.vertex(48, 70);\n            msk.vertex(33, 77);\n            msk.vertex(35, 61);\n            msk.vertex(26, 51);\n            msk.endShape();\n            for(var i = 0; i < 34; i++) {\n                msk.fill(255, 3);\n                msk.ellipse(48,62,2*i,3*i);\n            }\n            \n        msk.popMatrix();\n        };\n        \n    // Call the bigger stars{\n        star(291.4,230,0,1.3);\n        star(279,160,0.3, 0.6);\n        star(24,171,0, 0.8);\n        star(112,229,19, 0.6);\n        for (var stars = 0; stars < 47; stars++) {\n            star(random(70, 321), random(105, 442), random(11, 14), random(0.01, 0.45));\n        }\n    //}\n\n    //}\n//}\n// Get the image to mask\n    msk = msk.get();\n// Masking by AC{ \n    var bkg = createGraphics(width, height, P2D);\n    bkg.pushMatrix();\n    bkg.translate(-178,129);\n    bkg.noStroke();\n    bkg.fill(219, 131, 0);\n    bkg.rect(228,189,74,90);\n    bkg.rect(548,170,44,50);\n    bkg.fill(255, 214, 143);\n    bkg.rect(207,281,97,66);\n    bkg.rect(290,295,97,66);\n    bkg.fill(242, 167, 63);\n    bkg.rect(312,250,58,66);\n\n    bkg.filter(BLUR,10);\n    bkg.popMatrix();\n    for(var i = 0; i < 250; i++) {\n        bkg.fill(168, 93, 12, 50);\n        bkg.ellipse(random(0, 400), random(0, 200), 50, 50);\n    }\n    bkg.filter(BLUR,5);\n    for(var i = 0; i < 12; i++) {\n        bkg.fill(255, 18);\n        bkg.ellipse(112,431,15*i,12*i);\n    }\n    for(var i = 0; i < 300; i++) {\n        bkg.fill(150, 79, 3, 50);\n        bkg.ellipse(random(0, 400), random(450, 600), 50, 50);\n    }\n    for(var i = 0; i < 12; i++) {\n        bkg.fill(255, 18);\n        bkg.ellipse(200,529,105*i,12*i);\n    }\n    for(var i = 0; i < 17; i++) {\n        bkg.fill(255, 18);\n        bkg.ellipse(200,529,15*i,12*i);\n    }\n    for(var i = 0; i < 17; i++) {\n        bkg.fill(255, 50);\n        bkg.ellipse(200,229,40*i,10*i);\n    }\n    for(var i = 0; i < 17; i++) {\n        bkg.fill(255, 18);\n        bkg.ellipse(200,190,15*i,12*i);\n    }\n    for(var i = 0; i < 17; i++) {\n        bkg.fill(255, 108);\n        bkg.ellipse(92,39,5*i,6*i);\n    }\n    for(var i = 0; i < 24; i++) {\n        bkg.fill(255,200);\n        bkg.ellipse(200,229,10*i,3*i);\n    }\n    bkg = bkg.get();\n    bkg.mask(msk);\n    image(bkg, 161, -266, 572, 857);\n//}\n};\n// Draw the masked graphic\ngraphic(-113,186,0.7);\n\n//}\n\nresetMatrix();\n\n// By AC{\n\n// Fog{\nfor(var i = 0; i < 135; i++) {\n    pushMatrix();\n        noStroke();\n        fill(255, 146, 51,9);\n        translate(87,111);\n        scale(0.8);\n        ellipse(random(-10,291),random(156,-66),i+10,i-10);\n        translate(-100,500);\n        ellipse(random(-10,551),random(156,-66),i+10,i-10);\n    popMatrix();\n}\n//}\n\n// Bear things{\nvar creature = function(x,y,sx,sy,r, ex, ey){\npushMatrix();\n\ntranslate(x,y);\nscale(sx,sy);\nrotate(r);\n\npushMatrix();\nnoStroke();\nfill(255, 255, 255);\nrect(203,204,35,30,40);\nrotate(-35);\nellipse(57,328,6,18);\nrotate(70);\nellipse(305,74,6,18);\npopMatrix();\n\npushMatrix();\ntranslate(182.7,272);// bc im lazy lol\nscale(0.8,-0.6);// bc im super lazy\nrotate(-9);\n\nbeginShape();\n    vertex(21,78);\n    bezierVertex(25,8,41,12,40,54);\n    bezierVertex(75,-32,49,116,46,97);\n    bezierVertex(6,131,26,63,21,89);\nendShape();\n\npopMatrix();\n\n// Ears\nfill(255);\nellipse(207,208,10,10);\nellipse(233,208,10,10);\n\n// Eyes \npushMatrix();\ntranslate(ex,ey);\nfill(0);\nellipse(216,216,6,10);\nellipse(231,216,6,10);\npopMatrix();\n\nnoFill();\nstroke(255, 255, 255);\nstrokeWeight(10);\narc(221,249,5,3,-186,9);\n\npopMatrix();\n};\ncreature(-53,266,0.7,0.5);\ncreature(36,191,0.7,0.5,-1,-5,5);\n//}\n\n// Background stars{\nnoStroke();\n    pushMatrix();\n    fill(255,90);\n        scale(random(1, 1.5));\n        for(var i = 0; i < 100; i++) {\n            rect(random(0, width), random(0, height), 0.01, 0.01, random(-4,-3));\n        }\n        for(var i = 0; i < 300; i++) {\n            ellipse(random(0, width), random(0, height), 1, 1);\n        }\n        fill(255, 150);\n    popMatrix();\n    \nvar shinydots = function(x, y, s){\n    pushMatrix();\n        translate(x,y);\n        scale(s);\n        ellipse(186, 77,4,4);\n        for(var i = 0; i < 29; i++) {\n            fill(255, 10);\n            ellipse(186,77,0.5*i,0.5*i);\n        }\n    popMatrix();\n};\nfor(var i = 0; i < 35; i++) {\n    shinydots(random(-150,width),random(30, 250), random(0.7,1));\n}\n//}\n\n// Big Star{\n    var star = function(x, y, r, s) {\n            \n        pushMatrix();\n            translate(x,y);\n            rotate(r);\n            scale(s);\n            \n            noStroke();\n            fill(255, 252, 217);\n            beginShape();\n            vertex(41, 49);\n            vertex(48, 36);\n            vertex(55, 49);\n            vertex(70, 51);\n            vertex(60, 61);\n            vertex(62, 77);\n            vertex(48, 70);\n            vertex(33, 77);\n            vertex(35, 61);\n            vertex(26, 51);\n            endShape();\n            for(var i = 0; i < 24; i++) {\n                fill(255, 6);\n                ellipse(48,62,2*i,3*i);\n            }\n            for(var i = 0; i < 17; i++) {\n                fill(255, 16);\n                ellipse(41,76,7*i,3*i);\n            }\n        popMatrix();\n        };\n    star(59,440,-19,2);\n//}\n\n//}\n\n\nif (keyCode === UP) {\n    var graphic = get();\n    background(0, 0);\n    image(graphic, 70, 0, 260, 600);\n} // thumbnail credit to nitowl :P\n\n\n",
+    "configVersion": 0,
+    "created": "2025-02-21T01:04:43.147477Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        37,
+        43
+      ],
+      [
+        49,
+        300
+      ],
+      [
+        308,
+        445
+      ],
+      [
+        448,
+        452
+      ]
+    ],
+    "id": "5676120288444416"
+  },
+  "slug": "ad-astra-per-aspera",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 156,
+  "title": "Ad Astra Per Aspera",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Ad Astra Per Aspera",
+  "upVoted": false,
+  "url": "/computer-programming/ad-astra-per-aspera/4747553107034112",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

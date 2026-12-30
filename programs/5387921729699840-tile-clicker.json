@@ -1,0 +1,141 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-07T07:38:00.854965Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_271442154897019790150825",
+    "kaid": "kaid_271442154897019790150825",
+    "nickname": "Larry Serflaten",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/LarrySerflaten/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5387921729699840",
+  "imagePath": "/computer-programming/tile-clicker/5387921729699840/4767297411923968.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvGlInJCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n/** TILE CLICKER © 2024 Larry Serflaten at Khan Academy  */\n\n/*  A Cookie Clicker type game:\n    (http://orteil.dashnet.org/cookieclicker/)\n\t\n\tIf you see RED you are at an upper limit.\n*/\n \n// constants\nvar MSI = Number.MAX_SAFE_INTEGER;\nvar MVAL = Number.MAX_VALUE;\n\n// objects\nvar font={\n\tlabel:createFont('arial black', 14),\n\tplus:createFont('arial', 10),\n\tcost:createFont('courier new', 10),\n\tcash:createFont('cursive', 16)\n};\nvar bkg={grid:0, btns:0, cash:0};\nvar btns=[], tiles=[], que=[];\n\n// variables\nvar cpc=1, cps=0, cash=0;\nvar state=0, pTime=0;\n\n// helper functions\nfunction shadowText(txt, x, y, top, btm){\n\ttop = top || 0xFFFFFFFF;\n\tbtm = btm || 0xF0000000;\n\tfill(btm);\n\ttext(txt, x+2, y+2);\n\tfill(top);\n\ttext(txt, x, y);\n} \n\nfunction used(t){\n    return t.y===0 && t.x===this.x;\n}\n\nfunction mbt(n){\n    // millions, billions, trillions!\n\tif (n<MVAL/10){\n\t\tn = floor(n*10)/10;\n\t}\n    var e = [\"\", \"K\", \"M\", \"B\", \"T\", \"Q\", \"Qu\",\n            \"Sx\", \"Sp\", \"O\", \"N\", \"D\", \"Tr\", \"Qt\",\n            \"Qd\", \"Sd\", \"St\", \"Od\", \"Nv\", \"V\", \"Uv\",\n            \"?1\", \"?2\", \"?3\", \"?4\", \"?5\", \"?6\", \"?7\",\n            \"?8\", \"?9\", \"??\", \"!1\", \"!2\", \"!3\", \"!4\",\n\t\t\t\"!5\", \"!6\", \"!7\", \"!8\", \"!9\", \"!!!\"];\n    var z = Math.log10(n);\n    var k = floor(z/3);\n    if (k<1 || n<1000){return n + \" \";}\n    var mk = (k<e.length) ? k : e.length-1;\n\tvar pw = n/pow(10, k*3);\n    switch (floor(z) % 3){\n    case 0: return pw.toFixed(2) + \" \" + e[mk];\n    case 1: return pw.toFixed(1) + \" \" + e[mk];\n    case 2: return floor(pw) + \" \" + e[mk];\n    }\n}\n\nfunction dup(typ){\n\tif (typ<4){\n\t\tvar btn = btns[typ];\n\t\tbtn.active += 1;\n\t\tque.push({type:typ, color:btn.bright, ctr:0,\n\t\t\ty:0, x:floor(random(11)), mod:btn.mod});\n\t}\n}\n\nfunction collectTile(t){\n\tbtns[t].active -= (btns[t].active>0) ;\n\tswitch (t){\n\tcase 0:\t\t// CPS\n\t\tcps += btns[0].value;\n\t\tif (cps >= MVAL) {cps = MVAL;}\n\t\tbreak;\n\tcase 1:\t\t// CPC\n\t\tcpc += floor(btns[1].value);\n\t\tif (cpc >= MVAL){cpc = MVAL;}\n\t\tbreak;\n\tcase 2:\t\t// BOOST\n\t\tbtns[0].value = btns[0].value * 1.05 + 0.2;\n\t\tbtns[1].value = btns[1].value * 1.02 + 1;\n\t\tif (btns[0].value>MSI){btns[0].value=MSI;}\n\t\tif (btns[1].value>MSI){btns[1].value=MSI;}\n\t\tbreak;\n\tcase 3:\t\t// COLLECT\n\t\t// double before collection?\n\t\twhile (btns[4].active>0){\n\t\t\tcollectTile(4);\n\t\t\tbtns[4].active -= (btns[4].active > 0);\n\t\t}\n\t\t// do tiles showing\n\t\twhile (tiles.length>0){\n\t\t\tvar ct = tiles.shift();\n\t\t\tif (ct.type !==3){\n\t\t\t\tcollectTile(ct.type);\n\t\t\t}\n\t\t}\n\t\t// do tiles qued\n\t\twhile (que.length>0){\n\t\t\tvar ct = que.shift();\n\t\t\tif (ct.type !==3){\n\t\t\t\tcollectTile(ct.type);\n\t\t\t}\n\t\t}\n\t\tbreak;\n\tcase 4:\t\t// DOUBLE\n\t\tvar len = que.length;\n\t\tfor (var i=0; i<tiles.length; i++){\n\t\t\tdup(tiles[i].type);\n\t\t}\n\t\tfor (var i=0; i<len; i++){\n\t\t\tdup(que[i].type);\n\t\t}\n\t\tbreak;\n\t}\n}\n\n// game logic\nfunction dropQue(){\n\tif ((frameCount %10)>1){return;}\n\tfor (var i=11; i--;){\n\t\tif (que.length>0 && random(1000)>987){\n\t\t\tif ( !tiles.some(used, que[0]) ){\n\t\t\t\ttiles.push(que.shift());\n\t\t\t}\n\t\t}\n\t}\n}\n\nfunction dropTiles(){\n\tfor (var i=tiles.length; i--;){\n\t\tvar ti = tiles[i];\n\t\tti.ctr += 1;\n\t\tif (ti.ctr % ti.mod === 0){\n\t\t\ttiles[i].y += 1;\n\t\t\tif (tiles[i].y>11){\n\t\t\t\tvar nt = tiles.splice(i,1)[0];\n\t\t\t\tnt.x = floor(random(11));\n\t\t\t\tnt.y = 0;\n\t\t\t\tque.push(nt);\n\t\t\t}\n\t\t}\n\t}\n}\n\n// graphics\nfunction drawCash(){\n\tbkg.cash.draw();\n\tfill(245, 240, 100, 240);\n\tif (cpc===MVAL){fill(255, 15, 31);}\n\ttextFont(font.cost, 12);\n\ttextAlign(LEFT, BASELINE);\n\t// CPC / CPS\n\tif (cpc<100000){\n\t\ttext('CPC: ' + (nfc)(floor(cpc)), 20, 38);\n\t}else{\n\t\ttext('CPC: ' + mbt(cpc), 20, 38);\n\t}\n\ttextAlign(RIGHT, BASELINE);\n\tfill(245, 240, 100, 240);\n\tif (cps===MVAL){fill(255, 15, 31);}\n\tif (cps < 100){\n\t\ttext(cps.toFixed(1) + ' :CPS', 480, 38);\n\t}else{\n\t\ttext(mbt(cps) + ' :CPS', 480, 38);\n\t}\n\t// cash\n\ttextFont(font.cash);\n\ttextAlign(CENTER, CENTER);\n\tfill(235, 224, 120);\n\tif (cash === MVAL){fill(255, 8, 15);}\n\tpushMatrix();\n\tscale(2, 1.5);\n\tif (cash < 1000000000){\n\t\tif (cash===0){\n\t\t\ttext('0', 125, 10);\n\t\t}else{\n\t\t\ttext((nfc)(floor(cash)), 125, 10);\n\t\t}\n\t}else{\n\t\ttext(mbt(cash), 125, 10);\n\t}\n\tpopMatrix();\n}\n\nfunction drawGrid(){\n\tbkg.grid.draw();\n}\n\nfunction drawTile(t){\n\tvar txt = ['CPS ', 'CPC', 'B', 'C', 'D'];\n\tfill(t.color);\n\trect(31+t.x*40, 50+t.y*40, 39, 40, 4);\n\tif (t.type<2){\n\t\ttextFont(font.label, 14);\n\t}else{\n\t\ttextFont(font.label, 24);\n\t}\n\tshadowText(txt[t.type], 50+t.x*40, 68+t.y*40, 255, 0x80808080);\n}\n\nfunction drawButtons(){\n\tbkg.btns.draw();\n\tfor (var i=5; i--;){\n\t\tvar btn = btns[i];\n\t\tstroke(btn.dim);\n\t\tfill(btn.bright);\n\t\trect(14+i*96, 550, 88, 40, 4);\n\t\tif (btn.active > 4){\n\t\t\tfill(btn.dim);\n\t\t\trect(14+i*96, 550, 88, 40, 4);\n\t\t}\n\t\ttextFont(font.label);\n\t\ttextAlign(CENTER, CENTER);\n\t\tif (i===0){\n\t\t\tif (btn.value<100){\n\t\t\t\tshadowText(btn.label + btn.value.toFixed(1), 58+i*96, 560, 245,0x40000000);\n\t\t\t}else{\n\t\t\t\tif (btn.value<1000){\n\t\t\t\t\tshadowText(btn.value.toFixed(1), 58+i*96, 560, 245,0x40000000);\n\t\t\t\t}else{\n\t\t\t\t\tshadowText(mbt(floor(btn.value)), 58+i*96, 560, 245,0x40000000);\n\t\t\t\t}\n\t\t\t}\n\t\t}else if (i===1){\n\t\t\tif (btn.value<1000){\n\t\t\t\tshadowText(btn.label + floor(btn.value), 58+i*96, 560, 245,0x40000000);\n\t\t\t}else{\n\t\t\t\tshadowText(mbt(floor(btn.value)), 58+i*96, 560, 245,0x40000000);\n\t\t\t}\n\t\t}else{\n\t\t\tshadowText(btn.label, 58+i*96, 560, 245,0x40000000);\n\t\t}\n\t\ttextFont(font.cost);\n\t\tfill(0xD0000000);\n\t\tif (btn.cost===MVAL){fill(240, 0, 0);}\n\t\ttextAlign(LEFT, CENTER);\n\t\ttext('COST:', 21+i*96, 574);\n\t\ttextAlign(RIGHT, CENTER);\n\t\tif (btn.cost < 100000){\n\t\t\ttext((nfc)(floor(btn.cost)), 96+i*96, 574);\n\t\t}else{\n\t\t\ttext(mbt(btn.cost), 96+i*96, 574);\n\t\t}\n\t\tstrokeWeight(2);\n\t\ttextAlign(CENTER, CENTER);\n\t\tfor (var a=5; a--;){\n\t\t\tstroke(btn.dim);\n\t\t\tfill(btn.active>a ? btn.bright : 0x60000000);\n\t\t\tellipse(36.5+i*96+a*11, 584, 7, 7);\n\t\t\tif (btn.active>5){\n\t\t\t\ttextFont(font.plus);\n\t\t\t\ttext('+', 94+i*96, 583);\n\t\t\t\ttext('+', 23+i*96, 583);\n\t\t\t}\n\t\t}\n\t\tnoStroke();\n\t\tfill(0, 192);\n\t\tif ((cash<btn.cost) || (i===4 && que.length>=20)){\n\t\t\trect(14+i*96, 550, 89, 41, 4);\n\t\t}\n\t\t// upper limit\n\t\tif (btn.value === MSI){\n\t\t\tstroke(255, 0 , 0);\n\t\t\tnoFill();\n\t\t\tstrokeWeight(3);\n\t\t\trect(15+i*96, 551, 86, 39, 4);\n\t\t}\n/*  debug info\nfill(0);\nstroke(60);\nrect(24+i*96, 540, 60, 10);\nfill(255);\ntext([btn.mod, btn.active, btn.total], 36+i*96, 545);\t\t\n*/\t\t\n\t}\n\tif (btns[0].value===MSI && btns[1].value===MSI){\n\t\tstroke(255, 0 , 0);\n\t\tnoFill();\n\t\tstrokeWeight(3);\n\t\trect(15+2*96, 551, 86, 39, 4);\n\t\tbtns[2].bias=90000;\n\t}\n\tstrokeWeight(1);\n}\n\nfunction titleScreen(){\n\tbackground(0, 50, 100);\n\tcash = 1000001;\n\tpushMatrix();\n\ttranslate(125, 140);\n\tscale(0.5);\n\tdrawCash();\n\tdrawGrid();\n\tdrawButtons();\n\tdrawTile({type:0, x:3, y:5, color:btns[0].bright});\n\tdrawTile({type:1, x:8, y:9, color:btns[1].bright});\n\tdrawTile({type:3, x:7, y:1, color:btns[3].bright});\n\tpopMatrix();\n\tnoLoop();\n\ttextFont(font.label, 60);\n\ttextAlign(CENTER, CENTER);\n\tshadowText(\"TILE CLICKER\", 249, 70, 255, color(0, 80, 200, 220));\n\ttextFont(font.label, 30);\n\tfill(255, 120);\n\ttext(\"BEGIN\", 250, 550);\n\tstrokeWeight(5);\n\tnoFill();\n\tstroke(255, 240);\n\trect(180, 530, 140, 39, 8);\n\tstrokeWeight(1);\n\tfill(255, 240);\n\ttextFont(font.plus, 16);\n\ttext(\"CLICK GRID\\nfor cash\", 60, 240);\n\ttext(\"CLICK TILES\\nfor bonuses\", 440, 240);\n\ttext(\"BUY TILES here\", 250, 480);\n\tstroke(255, 200);\n\tfor (var i=5; i--;){\n\t\tellipse(154+i*48, 440, 6, 6);\n\t\tline(154+i*48, 440, 250, 468);\n\t}\n\tline(120, 240, 250, 220);\n\tline(380, 240, 304, 197);\n\tline(380, 240, 224, 273);\n\tline(380, 240, 324, 342);\n\tellipse(250, 220, 6, 6);\n\tellipse(304, 197, 6, 6);\n\tellipse(224, 273, 6, 6);\n\tellipse(324, 342, 6, 6);\n\tcash = 0;\n}\n\nfunction refresh(){\n\tdrawCash();\n\tdrawGrid();\n\tdrawButtons();\n\ttextAlign(CENTER, CENTER);\n\tnoStroke();\n\ttiles.forEach(drawTile);\n}\n\nfunction initialize(){\n\tbackground(20, 60, 80);\n\tnoFill();\n\tstrokeWeight(2);\n\tvar rnd= 0;\n\tfor (var y = -60; y<620; y+=20){\n\tfor (var x = -60; x<520; x+=20){\n\t\tswitch(0){\n\t\tcase rnd%17:\n\t\t\tstroke(200, 40);\n\t\t\trect(x, y, 80, 80);\n\t\t\tbreak;\n\t\tcase rnd%23:\n\t\t\tstroke(0, 50);\n\t\t\trect(x, y, 40, 60);\n\t\t\tbreak;\n\t\tcase rnd%11:\n\t\t\tstroke(240, 20);\n\t\t\trect(x, y, 20, 20);\n\t\t\tbreak;\n\t\t\n\t\t}\n\t\trnd++;\n\t}}\n\tstroke(0, 20, 80, 240);\n\tstrokeWeight(90);\n\trect(-18, 4, 536, 574);\n\tnoStroke();\n\tfill(0, 8, 24, 110);\n\trect(0, 0, 500, 600);\n\t\n\tstroke(255, 11);\n\tnoFill();\n\tstrokeWeight(1);\n\tfor (var y=50; y<550; y+=40){\n\t\tline(30, y, 470, y);\n\t}\n\tfor (var x=30; x<480; x+=40){\n\t\tline(x, 50, x, 530);\n\t}\n\tstrokeWeight(5);\n\tstroke(155, 130, 20, 160);\n\trect(27, 47, 451, 491); \n\tstroke(255, 250, 200, 240);\n\trect(23, 43, 451, 491); \n\tstroke(255, 230, 80, 180);\n\trect(25, 45, 451, 491);\n\tstrokeWeight(4);\n\tstroke(255, 230, 80, 220);\n\tpoint(23, 538);\n\tpoint(24, 538);\n\tpoint(478, 43);\n\tpoint(478, 44);\n\tstrokeWeight(1);\n\t// background images\n\tbkg.cash = get(0, 0, 500, 44);\n\tbkg.cash.draw = function(){image(this, 0, 0);};\n\tbkg.grid = get(20, 40, 460, 500);\n\tbkg.grid.draw = function(){image(this, 20, 40);};\n\tbkg.btns = get(0, 534, 500, 66);\n\tbkg.btns.draw = function(){image(this, 0, 534);};\n\tbtns = [\n\t// CPS\n\t\t{value:0.2, label:'CPS +', cost:5, mod:36,\n\t\toffset:0.2, bias:1.0001, active:0, total:0,\n\t\tbright:0xFFF0F0F0, dim:0xAF808080},\n\t// CPC\n\t\t{value:1, label:'CPC +', cost:200, mod:32,\n\t\toffset:15, bias:1.00005, active:0, total:0,\n\t\tbright:0xFF10A000, dim:0xAF006010},\n\t// BOOST\n\t\t{value:1, label:'BOOST', cost:1500, mod:24,\n\t\toffset:500, bias:1.08, active:0, total:0,\n\t\tbright:0xFF0060FF, dim:0xAF0040D0},\n\t// COLLECT\n\t\t{value:1, label:'COLLECT', cost:5000, mod:20,\n\t\toffset:2500, bias:1.15, active:0, total:0,\n\t\tbright:0xFFE0D000, dim:0xAF807000},\n\t// DOUBLE\n\t\t{value:1, label:'DOUBLE', cost:1000000, mod:16,\n\t\toffset:150000, bias:1.45, active:0, total:0,\n\t\tbright:0xFFA010F0, dim:0xAF600060}\n\t];\n\tbackground(0, 50, 100);\n}\n\n// input\nfunction gridClick(x, y){\n\tvar miss = true;\n\tfor (var i=tiles.length; i--;){\n\t\tvar t = tiles[i];\n\t\tif (t.x===x && t.y===y){\n\t\t\tcollectTile(t.type);\n\t\t\t// bail on COLLECT tile (they're all gone!)\n\t\t\tif (t.type===3){\n\t\t\t\tbtns[3].active = 0;\n\t\t\t\treturn;\n\t\t\t}\n\t\t\ttiles.splice(i, 1);\n\t\t\tmiss = false;\n\t\t}\n\t}\n\tif (miss){\n\t\tcash += cpc;\n\t}\n\tif (cash>MVAL){cash = MVAL;}\n}\n\nfunction buyTile(idx){\n\tvar btn = btns[idx];\n\t// denied?\n\tif ((btn.active>4) || (cash<btn.cost)){return;}\n\tif ((idx===4) && (que.length>=20)){return;}\n\t// purchase\n\tbtn.active += 1;\n\tbtn.total += 1;\n\tcash-=floor(btn.cost);\n\tbtn.cost = btn.cost * btn.bias + btn.offset;\n\tif (btn.cost>MVAL){btn.cost=MVAL;}\n\tif (btn.total % (40 - (idx*7)) === 0){\n\t\tbtn.mod -= (btn.mod > 5) ? 1 : 0;\n\t}\n\t// deliver\n\tque.push({type:idx, color:btn.bright, ctr:0,\n\t          y:0, x:floor(random(11)), mod:btn.mod});\n}\n\n// events\nmousePressed = function(){\n\tif (state===0){return;}\n\t// grid 30-470  50-530 \n\tif (mouseY<530 && mouseY>50 && mouseX>31 && mouseX<470){\n\t\tgridClick(floor((mouseX-31)/40), floor((mouseY-50)/40));\n\t//buttons 14-588   550-590\n\t}else if (mouseY>550 && mouseY<590){\n\t\tvar pos = (mouseX-14)/96;\n\t\tif ((pos - floor(pos))<0.92){\n\t\t\tbuyTile(floor(pos));\n\t\t}\n\t}\n\trefresh();\n};\n\nmouseReleased = function(){\n\tif (state===1){return;}\n\tif (mouseX>182 && mouseX<318 && mouseY>532 && mouseY<565){\n\t\tstate = 1;\n\t\tbackground(0, 20, 40);\n\t\tloop();\n\t}\n};\n\ndraw = function(){\n\tswitch (state){\n\tcase 0:\n\t\ttitleScreen();\n\t\tbreak;\n\tcase 1:\n\t\tvar time = millis();\n\t\tcash += (time-pTime)/1000 * cps;\n\t\tpTime = time;\n\t\tdropQue();\n\t\tdropTiles();\n\t\trefresh();\n\t\tbreak;\n\t}\n};\n\n// program start\nframeRate(90);\ninitialize();\n\n/** Can you play until THE END? */\n",
+    "configVersion": 0,
+    "created": "2024-07-08T10:41:16.087534Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        14,
+        19
+      ],
+      [
+        28,
+        35
+      ],
+      [
+        37,
+        39
+      ],
+      [
+        41,
+        62
+      ],
+      [
+        64,
+        71
+      ],
+      [
+        73,
+        121
+      ],
+      [
+        124,
+        133
+      ],
+      [
+        135,
+        149
+      ],
+      [
+        152,
+        189
+      ],
+      [
+        191,
+        193
+      ],
+      [
+        195,
+        205
+      ],
+      [
+        207,
+        290
+      ],
+      [
+        292,
+        336
+      ],
+      [
+        338,
+        345
+      ],
+      [
+        347,
+        431
+      ],
+      [
+        434,
+        453
+      ],
+      [
+        455,
+        472
+      ],
+      [
+        475,
+        488
+      ],
+      [
+        490,
+        497
+      ],
+      [
+        499,
+        513
+      ]
+    ],
+    "id": "4767297411923968"
+  },
+  "slug": "tile-clicker",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 32,
+  "title": "Tile Clicker",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Tile Clicker",
+  "upVoted": false,
+  "url": "/computer-programming/tile-clicker/5387921729699840",
+  "userAuthoredContentType": "PJS",
+  "width": 500
+}

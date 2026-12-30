@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Cumulative Rendering</title>
+        <style>
+     
+            #gl-canvas {
+                display: none;
+              overflow:hidden;
+            }
+            canvas{
+      width:600px;
+            }
+            *{
+              overflow:hidden;
+                margin:0px; 
+            }
+        </style>
+    </head>
+    <body>
+    <canvas id = 'canvas' width = '1200' height = '1200'></canvas>
+    <canvas id = 'gl-canvas' width = '1200' height = '1200'></canvas>
+   
+    <script id = 'vertex-shader' type = 'glsl'>#version 300 es
+   in vec2 aPosition;
+out vec2 pos;
+
+void main() {
+    pos = aPosition;
+    gl_Position = vec4(aPosition, 0, 1);
+}
+
+    </script>
+    <script>
+
+    </script>
+    <script id = 'fragment-shader' type = 'glsl'>#version 300 es
+precision mediump sampler2D;
+uniform sampler2D iChannel0;
+precision mediump float;
+uniform vec2 u_resolution;
+uniform float drawx;
+uniform float drawy;
+uniform float iTime;
+float line( vec3 p, vec3 a, vec3 b, float r )
+{
+  
+  vec3 pa = p - a, ba = b - a;
+  float h = clamp( dot(pa,ba)/dot(ba,ba), 0.0, 1.0 );
+  return length( pa - ba*h ) - r;
+}
+float sphere( vec3 p, float s )
+{
+  return length(p)-s;
+}
+float box( vec3 p, vec3 b, float r)
+{
+  vec3 q = abs(p) - b;
+  return length(max(q,0.0)) + min(max(q.x,max(q.y,q.z)),0.0) -r;
+}
+
+vec2 random2(vec2 st){
+    st = vec2( dot(st,vec2(127.1,311.7)),
+              dot(st,vec2(269.5,183.3)) );
+    return -1.0 + 2.0*fract(sin(st)*2378.5453123);
+}
+
+// Gradient Noise by Inigo Quilez - iq/2013
+// https://www.shadertoy.com/view/XdXGW8
+
+float noise(vec2 st) {
+    vec2 i = floor(st);
+    vec2 f = fract(st);
+
+    vec2 u = f*f*(3.0-2.0*f);
+
+    return mix( mix( dot( random2(i + vec2(0.0,0.0) ), f - vec2(0.0,0.0) ),
+                     dot( random2(i + vec2(1.0,0.0) ), f - vec2(1.0,0.0) ), u.x),
+                mix( dot( random2(i + vec2(0.0,1.0) ), f - vec2(0.0,1.0) ),
+                     dot( random2(i + vec2(1.0,1.0) ), f - vec2(1.0,1.0) ), u.x), u.y);
+}
+float hash(vec2 p)
+{
+	return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);   
+}
+float noise2(vec2 p){
+    return noise(p)+(noise(p*2.0)/2.0)+(noise(p*4.0)/4.0)+(noise(p*8.0)/8.0)+(noise(p*16.0)/16.0)+(noise(p*32.0)/32.0)+(noise(p*64.0)/64.0)+(noise(p*128.0)/128.0)+(noise(p*256.0)/256.0)+(noise(p*512.0)/512.0)+(noise(p*1024.0)/1024.0);
+}
+float noise3(vec2 p){
+    return noise(p)+(noise(p*2.0)/2.0)+(noise(p*4.0)/4.0);
+}
+void Rotate( inout vec3 vector, vec2 angle )
+{
+	vector.yz = cos(angle.y)*vector.yz
+				+sin(angle.y)*vec2(-1,1)*vector.zy;
+	vector.xz = cos(angle.x)*vector.xz
+				+sin(angle.x)*vec2(-1,1)*vector.zx;
+}
+vec4 Scene( vec3 pos )
+{
+    vec3 p=pos;
+  
+     vec3 p2=pos;
+  float d = 0.0;
+pos=mod(p,1.0);
+
+p.y/=2.0;
+   float s = 1.0;
+   vec3 co=vec3(1.0);
+   vec3 prea;
+   vec3 a=vec3(0.0);
+   for( float m=0.0; m<6.0; m++ )
+   {
+       prea=a;
+       
+      vec3 a = (mod( p*(s), 2.0)-1.0);
+      s *= (3.0);
+     vec3 r = abs(1.0 - 2.5*abs(a));
+      float da = max(r.x,r.y);
+      float db = max(r.y,r.z);
+      float dc = max(r.z,r.x);
+      float c = ((min(da,min(db,dc))-0.8)/s);
+     Rotate(co,vec2(-0.05,0.01));
+if(c>d){
+
+      d = max(d,c);
+}
+    //  d = max(c,d);
+   }
+
+   return vec4(co.x,co.y,co.z,d);
+}
+float Details( vec3 pos )
+{
+float f3=box(pos,vec3(1200.0,7.0,1200.0),0.1)+noise2(vec2(pos.x/10.0,pos.z/10.0))*3.0+2.0;
+
+return f3;
+}
+float shadow( in vec3 ro, in vec3 rd)
+{
+    float res = 1.0;
+  vec3 po=rd;
+  int breaki=0;
+  float minDist=10000.0;
+    for( int i=0; i<85; i++ )
+    {
+  
+        po -= normalize(rd-ro) * (Scene(po).a-0.001);
+
+    }
+          
+             if(distance(po,ro)<0.01){
+            return 1.0;
+            }else{
+            return 0.0;
+            }
+ 
+}
+vec3 calcNormal( in vec3 pos )
+{
+
+    vec2 e = vec2(1.0,-1.0)*0.000001;
+    return normalize( e.xyy*Scene( pos + e.xyy ).a + 
+					  e.yyx*Scene( pos + e.yyx ).a + 
+					  e.yxy*Scene( pos + e.yxy ).a + 
+					  e.xxx*Scene( pos + e.xxx ).a );
+  
+}
+vec3 trace(vec2 uv,float ti){
+    vec3 fragColor=vec3(0.0);
+      vec2 iResolution = vec2(600.0,600.0);
+   
+ vec3 ray = normalize( vec3(
+				-uv.x/5.0,-uv.y/5.0, 
+				0.8 ) ); 
+				
+    vec3 pos = (vec3(0.69,-0.018,-0.03)*1.5)/(ti/40000.0+1.0); 
+    
+  float lightStrength=0.0;
+ vec3 cameraPos = pos; 
+   vec2 angle = -(vec2(drawx-300.0,drawy)/iResolution.xy-.5)*3.141;
+  
+ //Rotate(pos,angle);
+ 
+	Rotate(ray,angle);
+   // Rotate(cameraPos,angle);
+   float it=0.0;
+   float go=0.0;
+   vec3 rand=vec3(hash(vec2(ti))-0.5,hash(vec2(ti+2.0))-0.5,hash(vec2(ti+4.0))-0.5);
+     vec3 lightSource = vec3(0.07,-0.035,-1.07)+rand/vec3(4.0,4.0,4.0);
+     for ( int i=0; i < 200; i++ )
+    {
+        float h = Scene(pos).a;
+       
+        if ( h < 0.000005 || h>105.0 || distance(cameraPos,pos)>30.0)
+        {
+            it=float(i);
+            break;
+        }
+        float ad=1.0/pow(length(pos-lightSource),2.0);
+        if(ad>10.0){
+        lightStrength+=(ad*ad)/10000.0;
+        }
+        pos += ray*min(h,length(pos-lightSource));
+    }
+ fragColor.rgb = vec3(0.0);
+  
+     vec3 lightColor=vec3(1.0,0.8,0.4);
+ // lightColor=vec3(0.6);
+   
+        vec3 normal;
+      if(Scene(pos).a<0.000005){
+  
+        normal = calcNormal(pos);
+          if(Scene(pos-normal/1000.0).a>0.1){
+   normal=-normal;
+   }
+vec3 ambientColor = Scene(pos).rgb;
+float sunStrength = 2.6;
+vec3 lightRay = normalize(lightSource-pos);
+float lambertStrength = max(dot(normal,lightRay),0.0);
+float specularStrength = max(dot(normal,reflect(lightRay,normal)),0.0);
+float alpha=400.0;
+vec3 Ambient = ambientColor*sunStrength-vec3(it/50.0);
+vec3 Diffuse = Ambient*lambertStrength*lightColor;
+vec3 Specular = Ambient*pow(specularStrength,alpha);
+fragColor.rgb=Ambient/12.0+((Diffuse+Specular)*(shadow(pos,lightSource)));
+fragColor.rgb = mix(fragColor.rgb,vec3(0.0),min(pow(distance(cameraPos,pos),2.0)/3000.5,1.0));
+  
+      } else{
+         // 
+      }
+     
+   fragColor.rgb+=(lightStrength*lightColor)/2000.0;
+      return fragColor;
+}
+out vec4 fragColor;
+void main() {
+      vec2 iResolution = vec2(1200.0,1200.0);
+   
+    vec2 uv = 8.0*(gl_FragCoord.xy-iResolution.xy*0.5)/-iResolution.y;
+    vec2 uv2 = (gl_FragCoord.xy)/iResolution.xy;
+    uv2.y=1.0-uv2.y;
+      fragColor = vec4(0.0,0.0,0.0,1.0);
+    if(hash(uv+iTime)>0.9){
+ vec3 c=trace(uv,iTime)*8.0;
+      fragColor = vec4(c.r,c.g,c.b,1.0);
+    }
+       fragColor.rgb=mix(fragColor.rgb,texture(iChannel0,uv2).rgb,1.0-(1.0/iTime));
+}
+ </script>
+    <script type = 'module'>
+const canvas = document.getElementById('canvas'),
+    ctx = canvas.getContext('2d');
+ var mouseX=300,pmouseX=300,mouseY=0,pmouseY=0,clicked=false,key={};
+               window.addEventListener("mouseover", event => {
+                pmouseX = mouseX;
+    pmouseY= mouseY
+    mouseX = event.pageX;
+    mouseY = event.pageY;
+});
+window.addEventListener("mousemove", event => {
+    pmouseX = mouseX;
+    pmouseY= mouseY
+    mouseX = event.pageX;
+    mouseY = event.pageY;
+ 
+});
+function createShader(gl, type, source) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+   
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+        console.log(gl.getShaderInfoLog(shader));
+    }
+   
+    return shader;
+}
+function createProgram(gl, vs, fs) {
+    const program = gl.createProgram();
+    gl.attachShader(program, vs);
+    gl.attachShader(program, fs);
+    gl.linkProgram(program);
+   
+    return program;
+}
+function main() {
+    
+    const glCanvas = document.getElementById('gl-canvas'),
+        gl = glCanvas.getContext('webgl2');
+   
+    const vertexSource = document.getElementById('vertex-shader').textContent,
+        fragmentSource = document.getElementById('fragment-shader').textContent;
+   
+    const vertexShader = createShader(gl, gl.VERTEX_SHADER, vertexSource),
+        fragmentShader = createShader(gl, gl.FRAGMENT_SHADER, fragmentSource);
+   
+    const program = createProgram(gl, vertexShader, fragmentShader);
+   
+    const aPosition = gl.getAttribLocation(program, 'aPosition')
+    const drawx = gl.getUniformLocation(program, "drawx");
+    const drawy = gl.getUniformLocation(program, "drawy");
+   const iTime = gl.getUniformLocation(program, "iTime");
+    const positions = new Float32Array([-1, -1, -1, 3, 3, -1]);
+    const iChannel0 = gl.getUniformLocation(program,"iChannel0");
+   let texture0 = gl.createTexture();
+   var mousex=300;
+var mousey=300;
+var now;
+const posBuffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, posBuffer);
+        gl.bufferData(gl.ARRAY_BUFFER, positions, gl.STATIC_DRAW);
+        gl.viewport(0, 0, 1200, 1200);
+        gl.clearColor(0, 0, 0, 1);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform1f(iTime, frameCount);
+        gl.useProgram(program);
+        gl.enableVertexAttribArray(aPosition);
+        gl.vertexAttribPointer(aPosition, 2, gl.FLOAT, false, 0, 0);
+gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, texture0);
+    gl.uniform1i(iChannel0, 0);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.uniform1f(drawx, -280);
+ gl.uniform1f(drawy, -330);
+var then = performance.now();
+var fps = 60;
+var delta;
+var frameCount=0;
+var interval = 1000 / fps;
+for (let i = window.requestAnimationFrame(function() {}); i > 0; i--) {
+    window.cancelAnimationFrame(i);
+}
+    function render() {
+              window.requestAnimationFrame(render);
+now = performance.now();
+    delta = now - then;
+    if (delta > interval&&frameCount<400) {
+        
+        then = now - (delta % interval);
+        frameCount+=1.0;
+        gl.uniform1f(iTime, frameCount);
+ctx.fillRect(0,0,600,600);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+           ctx.drawImage(glCanvas, 0, 0);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, canvas);
+          if(frameCount<399){
+              ctx.fillStyle="rgb(255,255,255)"
+            ctx.font="40px monospace"
+           ctx.fillText("Progress: "+Math.round((frameCount/400)*100)+"%",20,50);
+          }
+          
+    }
+    }
+   
+    render();
+}
+main();
+
+    </script>
+    <script></script>
+    </body>
+</html>

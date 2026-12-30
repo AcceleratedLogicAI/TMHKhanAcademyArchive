@@ -1,0 +1,89 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-14T23:32:02.869254Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_6041427118405358519035406",
+    "kaid": "kaid_6041427118405358519035406",
+    "nickname": "Uranium Coder",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/UraniumCoder6464/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6208912627810304",
+  "imagePath": "/computer-programming/comedies-episode-5/6208912627810304/4829205734834176.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP38kd-DCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n    Comedies Episode 5\n    LOLOLOL!! XD\n    subpage: https://www.khanacademy.org/computer-programming/uranium-coders-subpage/4892205980270592\n*/\n\n//left click to go forward a scene, right to go back. \n\n//jshint asi:true\n\nnoStroke()\nvar scene = 1\nvar guy = function(x,y,w,h,r){\n    noStroke()\n    fill(255,255,0)\n    rect(x,y,w,h,r)\n    stroke(0)\n    strokeWeight(w/10)\n    line(x+w/3,y+h/3,x+w/3,y+h-h/3)\n    line(x+w-w/3,y+h-h/3,x+w-w/3,y+h/3)\n    noStroke()\n    strokeWeight(1)\n}\nvar vline = function(x1,y1,x2,y2,t){\n    stroke(0)\n    strokeWeight(t)\n    line(x1,y1,x2,y2)\n    noStroke()\n}\nvar txt = function(t,x,y){\n    fill(0)\n    text(t,x,y)\n}\nvar UraniumCoder = function(x,y,w,h){\n    image(getImage(\"avatars/duskpin-seed\"),x,y,w,h)\n}\ntextSize(20)\n\ndraw = function() {\n    colorMode(RGB)\n    if(scene === 0){\n        scene = 32\n    }\n    if(scene === 1){\n        background(0,200,255)\n        fill(0,255,0)\n        rect(0,300,400,100)\n        guy(0,200,100,100)\n        vline(150,150,110,200)\n        txt(\"Welcome to comedies. \",140,140)\n    }\n    if(scene === 2){\n        background(0,200,255)\n        fill(0,255,0)\n        rect(0,300,400,100)\n        guy(0,200,100,100)\n        vline(150,150,110,200)\n        txt(\"You know I should\\nstop saying that\",140,120)\n    }\n    if(scene === 3){\n        background(0,200,255)\n        fill(0,255,0)\n        rect(0,300,400,100)\n        guy(0,200,100,100)\n        vline(150,150,110,200)\n        txt(\"Huh... I had a good time\\nacting for the main character\",140,120)\n    }\n    if(scene === 4){\n        background(0,200,255)\n        fill(0,255,0)\n        rect(0,300,400,100)\n        guy(0,200,100,100)\n        vline(150,150,110,200)\n        txt(\"Especially when I get\\nsquashed by an anvil 3\\ntimes!! The tragety\\nwhen I here: LET'S RETAKE\",140,80)\n    }\n    if(scene === 5){\n        background(0,200,255)\n        fill(0,255,0)\n        rect(0,300,400,100)\n        guy(0,200,100,100)\n        vline(150,150,390,200)\n        txt(\"Pst!! It's recording!!\",140,140)\n    }\n    if(scene === 6){\n        background(0,200,255)\n        fill(0,255,0)\n        rect(0,300,400,100)\n        guy(0,200,100,100)\n        UraniumCoder(300,200)\n        vline(150,150,300,230)\n        txt(\"This show will start\\nmomentarily.\",140,120)\n    }\n    if(scene === 7){\n        background(0,200,255)\n        txt(\"Order Korey's Krispy Kreamy\\nKorn with some Ketchup!!\\nOrder now and get a free\\nChicken nugget box!!\\nOnly at Korey's. Available\\nonly after you die.\",100,100)\n        \n    }\n    if(scene === 8){\n        background(0,200,255)\n        txt(\"Sick? Call Doctor Coder.\\nHe will code your body\\nback to normal. Visit now\\nfor 50% off!! Minimum of\\n$1,000,000! See you there!\",100,100)\n    }\n    if(scene === 9){\n        background(0,200,255)\n        fill(0,255,0)\n        rect(0,300,400,100)\n        guy(0,200,100,100)\n        UraniumCoder(300,200)\n        vline(150,150,110,200)\n        txt(\"I do not like that!! PLEASE\\nDON'T DO THAT\",140,120)\n    }\n    if(scene === 10){\n        background(0,200,255)\n        fill(0,255,0)\n        rect(0,300,400,100)\n        guy(0,200,100,100)\n        UraniumCoder(300,200)\n        vline(150,150,300,220)\n        txt(\"Thank you for watching!!\\nNow for the advertisements!\",120,120)\n    }\n    if(scene === 11){\n        background(0,200,255)\n        fill(0,255,0)\n        rect(0,300,400,100)\n        guy(0,200,100,100)\n        UraniumCoder(300,200)\n    }\n    if(scene === 12){\n        background(0,200,255)\n        fill(0, 255, 0)\n        rect(0,300,400,100)\n        guy(0,200,100,100)\n        UraniumCoder(300,200)\n        fill(255,0,0);\n        rect(100,250,250,10)\n        ellipse(350,250,50,50)\n        vline(150,150,110,200)\n        txt(\"STOP IT!!\",140,140)\n    }\n    if(scene === 13){\n        background(0,200,255)\n        fill(0, 255, 0)\n        rect(0,300,400,100)\n        guy(0,200,100,100)\n        UraniumCoder(300,200)\n        fill(255,0,0);\n        rect(100,250,250,10)\n        ellipse(350,250,50,50)\n        ellipse(50,250,100,100)\n    }\n    if(scene === 14){\n        background(0,200,255)\n        fill(0, 255, 0)\n        rect(0,300,400,100)\n        guy(0,200,100,100)\n        UraniumCoder(300,200)\n        fill(255,0,0);\n        rect(100,250,250,10)\n        ellipse(50,250,150,150)\n        ellipse(350,250,25,25)\n    }\n    if(scene === 15){\n        background(0,200,255)\n        fill(0, 255, 0)\n        rect(0,300,400,100)\n        guy(0,200,100,100)\n        UraniumCoder(300,200)\n        fill(255,0,0);\n        rect(100,250,250,10)\n        ellipse(50,250,200,200)\n    }\n    if(scene === 16){\n        background(0,200,255)\n        fill(0, 255, 0)\n        rect(0,300,400,100)\n        guy(0,200,100,100)\n        UraniumCoder(300,200)\n        fill(255,0,0);\n        rect(100,250,250,10)\n        ellipse(50,250,250,250)\n    }\n    if(scene === 17){\n        background(0,200,255)\n        fill(0, 255, 0)\n        rect(0,300,400,100)\n        guy(0,200,100,100)\n        UraniumCoder(300,200)\n        fill(255,0,0);\n        rect(100,250,250,10)\n        ellipse(50,250,300,300)\n    }\n    if(scene === 18){\n        background(0,200,255)\n        fill(0, 255, 0)\n        rect(0,300,400,100)\n        guy(0,200,100,100)\n        UraniumCoder(300,200)\n        fill(255,0,0);\n        rect(100,250,250,10)\n        ellipse(50,250,350,350)\n    }\n    if(scene === 19){\n        background(0,200,255)\n        fill(0, 255, 0)\n        rect(0,300,400,100)\n        guy(0,200,100,100)\n        UraniumCoder(300,200)\n        fill(255,0,0);\n        rect(100,250,250,10)\n        ellipse(50,250,600,600)\n    }\n    if(scene === 20){\n        background(0,200,255)\n        fill(0, 255, 0)\n        rect(0,300,400,100)\n        guy(0,200,100,100)\n        UraniumCoder(300,200)\n        fill(255,0,0);\n        rect(100,250,125,10)\n        ellipse(50,250,800,800)\n    }\n    if(scene === 21){\n        background(0,200,255)\n        fill(0, 255, 0)\n        rect(0,300,400,100)\n        guy(0,200,100,100)\n        UraniumCoder(300,200)\n        fill(255,0,0);\n        ellipse(50,250,900,900)\n    }\n    if(scene === 22){\n        background(0,200,255)\n        fill(0,255,0)\n        rect(0,300,400,100)\n        guy(0,200,100,100,100)\n        UraniumCoder(300,200)\n    }\n    if(scene === 23){\n        background(0,200,255)\n        fill(0,255,0)\n        rect(0,300,400,100)\n        guy(0,200,100,100)\n        UraniumCoder(300,200)\n        vline(150,150,110,200)\n        txt(\"DUDE!! WHY DO YOU\\nDO THAT\",120,120)\n    }\n    if(scene === 24){\n        background(0,200,255)\n        fill(0,255,0)\n        rect(0,300,400,100)\n        guy(0,200,100,100)\n        UraniumCoder(300,200)\n        vline(150,150,300,230)\n        txt(\"Let's get to the point.\\nIn Comedies Episode 5,\\npeople said I was breaking\\nthe 4th wall. No I put myself\\ninto the program.\",120,60)\n    }\n    if(scene === 25){\n        background(0,200,255)\n        fill(0,255,0)\n        rect(0,300,400,100)\n        guy(0,200,100,100)\n        UraniumCoder(300,200)\n        vline(150,150,300,230)\n        txt(\"Wait a minute...\",120,140)\n    }\n    if(scene === 26){\n        background(0,200,255)\n        fill(0,255,0)\n        rect(0,300,400,100)\n        guy(0,200,100,100)\n        UraniumCoder(300,200)\n        vline(150,150,250,190)\n        vline(250,150,250,100)\n        vline(200,10,250,290)\n        vline(10,10,200,300)\n        vline(250,250,300,290)\n    }\n    if(scene === 27){\n        background(0,200,255)\n        fill(0,255,0)\n        rect(0,300,400,100)\n        guy(0,200,100,100)\n        UraniumCoder(300,200)\n        vline(150,150,300,230)\n        txt(\"Yelp there goes the 4th wall\",120,140)\n    }\n    if(scene === 28){\n        background(0,200,255)\n        fill(0,255,0)\n        rect(0,300,400,100)\n        guy(0,200,100,100)\n        UraniumCoder(300,200)\n        vline(150,150,300,230)\n        txt(\"UH!! I WAS GREAT FRIENDS\\nWITH IT!!\",120,120)\n    }\n    if(scene === 29){\n        background(0,200,255)\n        fill(0,255,0)\n        rect(0,300,400,100)\n        guy(0,200,100,100)\n        UraniumCoder(300,200)\n        vline(150,150,110,230)\n        txt(\"I am sorry for your loss\",120,140)\n    }\n    if(scene === 30){\n        background(0,200,255)\n        fill(0,255,0)\n        rect(0,300,400,100)\n        guy(0,200,100,100)\n        UraniumCoder(300,200)\n        vline(150,150,110,230)\n        txt(\"NOT!!\",120,120)\n        fill(100);\n        rect(300,200,100,100)\n    }\n    if(scene === 31){\n        background(0,200,255)\n        fill(0,255,0)\n        rect(0,300,400,100)\n        guy(0,200,100,100)\n        UraniumCoder(300,200)\n        vline(150,150,120,210)\n        txt(\"NOT FAIR!! YOU DON'T HAVE\\nA SCAR!!\",120,120)\n    }\n    if(scene === 32){\n        background(255)\n        txt(\"THE END\\n\\n\\nOf episode 5\\n\\nLol thats what breaking the\\n4th wall is!!\\n\\n\\nSub to get notified\\nwhen the next one\\ncomes out!! Link\\nin the code!!\",100,100)\n    }\n    if(scene === 33){\n        scene = 1\n    }\n}\n\n\n\nmouseClicked = function(){\n    if(mouseButton === LEFT){\n        scene++\n    }\n    if(mouseButton === RIGHT){\n        scene--\n    }\n}\n\n\n",
+    "configVersion": 4,
+    "created": "2021-06-15T21:30:40.612939Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        0,
+        4
+      ],
+      [
+        12,
+        22
+      ],
+      [
+        23,
+        28
+      ],
+      [
+        29,
+        32
+      ],
+      [
+        33,
+        35
+      ],
+      [
+        38,
+        329
+      ],
+      [
+        333,
+        340
+      ]
+    ],
+    "id": "4829205734834176"
+  },
+  "slug": "comedies-episode-5",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 19,
+  "title": "Comedies Episode 5",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Comedies Episode 5",
+  "upVoted": false,
+  "url": "/computer-programming/comedies-episode-5/6208912627810304",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

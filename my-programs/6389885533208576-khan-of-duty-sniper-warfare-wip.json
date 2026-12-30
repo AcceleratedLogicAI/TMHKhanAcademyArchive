@@ -1,0 +1,130 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2023-10-01T15:10:43.511425Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6389885533208576",
+  "imagePath": "/computer-programming/khan-of-duty-sniper-warfare-wip/6389885533208576/5631869278404608.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgPPKkvKsCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Lights Out [GAME]",
+    "url": "/computer-programming/lights-out-game/5569035463868416"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Write your name\nvar name = \"Guy\";\n// Change FPS\nframeRate(60);\n\n\n\n\n/**\nstarted 10/1/23**/\n// Vars\nvar scene = 13;\nvar plus1 = 0;\nvar textX2 = 0;\nvar fade1 = 300;\nvar fade2 = 100;\nvar fade3 = 0;\nvar timeLine1 = 0;\nvar timeLine2 = 0;\nvar timeLine3 = 0;\nvar timeLine4 = 0;\nvar timeLine5 = 0;\nvar timeLine6 = 0;\nvar timeLine7 = 0;\nvar timeLine8 = 0;\nvar timeLine9 = 0;\nvar timeLine10 = 0;\nvar timeLine11 = 0;\nvar timeLine12 = 0;\nvar timeLine13 = 0;\nvar timeLine14 = 0;\nvar timeLine15 = 0;\nvar timeLine16 = 0;\nvar doorOpen1 = 1;\nvar doorOpen2 = 1;\nvar score1 = 0;\nvar kill1Plus = 0;\nvar kill1PlusY = 0;\nvar kill2Plus = 0;\nvar kill3Plus = 0;\nvar kill4Plus = 0;\nvar kill5Plus = 0;\nvar kill6Plus = 0;\nvar kill7Plus = 0;\nvar kill8Plus = 0;\nvar kill9Plus = 0;\nvar kill10Plus = 0;\nvar kill11Plus = 0;\nvar kill12Plus = 0;\nvar kill13Plus = 0;\nvar kill14Plus = 0;\nvar kill15Plus = 0;\nvar kill16Plus = 0;\nvar winston = function(x, y, w, h){\n    image(getImage(\"creatures/Winston\"), x, y, w, h);\n};\nvar subtitleBox = function(x, y, w, h, t){\n    textX2 += 0.5;\n    // Subtitle Box\nfill(0, 0, 0, 130);\nrect(x, y, w, h);\n// Text\nfill(255, 255, 255);\ntextSize(20);\ntext(t.substring(0, textX2), x + 10, y + 20);\n\n};\nvar Nbtn = function(btn1x, btn1y, btn1w, btn1h, sceno, texto, sizeText, r, g, b, tr, tg, tb){\n    noStroke();\n    fill(r, g, b);\n    rect(btn1x, btn1y, btn1w, btn1h);\n    \n    if (mouseIsPressed && mouseX >= btn1x && mouseX <= btn1x + btn1w && mouseY <= btn1y + btn1h && mouseY >= btn1y){\nscene = sceno;   \n}\n// Text\ntextSize(sizeText);\nfill(tr, tg, tb);\ntext(texto, btn1x, btn1y + 50);\n};\nvar personTarget = function(x, y, scene){\nNbtn(x, y, 20, 50, scene, \"\", 40, 20, 30, 50, 20, 40, 40);\nNbtn(x, y, 20, 20, scene, \"\", 40, 107, 165, 59, 122, 20, 20);\nfill(0, 0, 0, 30);\nquad(x, y + 50, x + 20, y + 50, x + 30, y + 90, x + 10, y + 90);\n\nnoStroke();\n};\nvar personTarget1 = function(btn1x, btn1y, btn1w, btn1h, r, g, b, score, t){\n    noStroke();\n    fill(r, g, b);\n    rect(btn1x, btn1y, btn1w, btn1h);\n    \n    if (mouseIsPressed && mouseX >= btn1x && mouseX <= btn1x + btn1w && mouseY <= btn1y + btn1h && mouseY >= btn1y){\n    score1++;\n    kill1Plus = kill1Plus + 1000;\n    scene = 10;\n    \n}\n\n};\n\n// Draw Function\ndraw = function() {\n    if (scene === 1){\n        noStroke();\n        // Background\n        background(204, 204, 204);\n        // Play Button\n        Nbtn(width/2 - 50, height/2, 100, 60, 2, \" Play\", 40, 200, 200, 0, 0, 0, 0);\n        // Logo\n        pushMatrix();\n        translate(90, 100);\n        scale(0.6);\n        fill(0, 0, 0);\n        \n        // K\n        rect(-100, -100, 17.5, 100);\n        quad(-100, -70, -60, -100, -30, -100, -100, -45);\n        quad(-100, -80, -30, 0, -60, 0, -90, -35);\n        // H\n        rect(0, -100, 20, 100);\n        rect(30, -70, 50, 20);\n        rect(60, -100, 20, 100);\n        // A\n        quad(110, 0, 130, -100, 150, -100, 130, 0);\n        quad(180, 0, 130, -100, 150, -100, 200, 0);\n        rect(125, -50, 25, 20);\n        // N\n        rect(230, -100, 20, 100);\n        quad(250, -100, 330, 0, 311, 0, 250, -80);\n        rect(310, -100, 20, 100);\n        // O\n        rect(350, -70, 5, 20);\n        rect(350, -70, 20, 5);\n        rect(370, -70, 5, 20);\n        rect(350, -50, 25, 5);\n        // F\n        rect(380, -70, 5, 25);\n        rect(380, -70, 20, 5);\n        rect(380, -60, 20, 5);\n        // D\n        rect(410, -100, 15, 100);\n        rect(410, -100, 50, 15);\n        rect(460, -90, 15, 80);\n        rect(410, -10, 50, 15);\n        triangle(460, -90, 475, -90, 460, -100);\n        triangle(460, -10, 475, -10, 460, 5);\n        // U \n        rect(500, -100, 20, 105);\n        rect(520, -10, 50, 15);\n        rect(550, -100, 20, 105);\n        // T\n        rect(630, -100, 20, 105);\n        rect(600, -100, 80, 20);\n        // Y\n        rect(730, -50, 20, 55);\n        rect(702.5, -70, 75, 20);\n        rect(702.5, -100, 20, 30);\n        rect(757.5, -100, 20, 30);\n        // S\n        quad(280, 50, 265, 25, 180, 25, 180, 50);\n        rect(180, 25, 30, 40);\n        rect(180, 60, 100, 15);\n        rect(250, 60, 30, 40);\n        rect(180, 85, 100, 15);\n        // W\n        quad(410, 100, 380, 100, 420, 25, 450, 25);\n        quad(410, 100, 380, 100, 350, 25, 380, 25);\n        quad(350, 100, 320, 100, 350, 25, 380, 25);\n        quad(350, 100, 320, 100, 280, 25, 310, 25);\n        \n        popMatrix();\n        pushMatrix();\n        // Head\n        fill(125, 128, 74);\n        ellipse(60, 252, 70, 80);\n        triangle(95, 272, 67, 297, 95, 242);\n        // Eyes\n        fill(61, 61, 61);\n        rect(57, 226, 35, 10, 20);\n        // Body\n        fill(125, 128, 74);\n        rect(20, 20, 20, 20, 20);\n        // Mask\n        fill(0, 0, 0);\n        rect(84, 251, 10, 5);\n        rect(84, 261, 10, 5);\n        popMatrix();\n        /** E rating **/\n        // Boxes\n        pushMatrix();\n        translate(-10, 400);\n        scale(0.4);\nnoFill();\nstroke(255);\nstrokeWeight(2);\nrect(20, height/2 - 100, width/3, height/3);\nrect(20 + width/3, height/2 - 100, 360, height/3);\nline(220, 375, 20, 375);\n// E\npushMatrix();\nnoStroke();\ntranslate(-40, 30);\nrotate(-20);\nfill(0);\nrect(20, 250, 20, 100);\nrect(40, 330, 60, 20);\nrect(40, 290, 60, 20);\nrect(40, 250, 60, 20);\npopMatrix();\n\n// Rating Text\ntextSize(20);\ntext(\"Everyone\", 25, 395);\n// Why it's rated \ntext(\"Extreme sequences of guns \\nand some mild violence\", 250, 250);\npopMatrix();\n    }\n    if (scene === 2){\n        background(128, 128, 128);\n        // Winston\n        winston(200, 200, 200, 200);\n         subtitleBox(200, 500, 200, 30, \"Hello, \" + name);\n        // Open your eyes\n        fill(0, 0, 0, fade1);\n        rect(0, 0, width, height);\n        fade1--;\n       \n        timeLine1++;\n        if (timeLine1 >= 500){\n            scene = 3;\n        }\n        \n    }\n    if (scene === 3){\n        background(128, 128, 128);\n        // Winston\n        winston(200, 200, 200, 200);\n        subtitleBox(200, 500, 300, 30,\"We have been watching you \");\n       \n        \n       \n        timeLine2++;\n        if (timeLine2 >= 500){\n            scene = 4;\n        }\n        \n    }\n    if (scene === 4){\n       background(0, 191, 255);\n       // Sun\n       fill(255, 251, 0);\n       ellipse(20, 20, 200, 200);\n       // Lawn\n       fill(0, 255, 13);\n       rect(0, height/2, width, height/2);\n       personTarget(400, 400, 5);\n       subtitleBox(200, 500, 175, 30, \"Fire at the target.\");\n       \n       \n\n   }\n    if (scene === 5){\n    background(0, 191, 255);\n       // Sun\n       fill(255, 251, 0);\n       ellipse(20, 20, 200, 200);\n       // Lawn\n       fill(0, 255, 13); \n       rect(0, height/2, width, height/2);\n       \n       personTarget(0 + plus1, 400, 6);\n       subtitleBox(200, 500, 175, 30, \"It's Moving now\");\n       if (plus1 >= 0){\n           plus1--;\n       }\n       if (plus1 <= 200){\n           plus1 = plus1 + 300;\n       }\n      \n}\n    if (scene === 6){\n        noStroke();\n        background(128, 128, 128);\n        fill(0, 0, 0, fade2);\n        ellipse(200, 350, 300, 100);\n        // Winston\n        winston(200, 200, 200, 200);\n        subtitleBox(200, 500, 300, 30,\"NOOOOOOOOOOOOOOOOO\");\n       // Explosion\n        fill(255, 0, 0, fade2);\n       ellipse(321, 287, 150, 150);\n\n       fade2--;\n        timeLine3++;\n        if (timeLine3 >= 500){\n            scene = 7;\n        }\n    \n    }\n    if (scene === 7){\n   noStroke();\n        background(128, 128, 128);\n        \n        // Winston\n        winston(200, 200, 200, 200);\n        subtitleBox(200, 500, 300, 30,\"They've bombed us!\");\n       \n\n       \n        timeLine4++;\n        if (timeLine4 >= 500){\n            scene = 8;\n        }\n    }\n    if (scene === 8){\n   noStroke();\n        background(128, 128, 128);\n        \n        // Winston\n        winston(200, 200, 200, 200);\n        subtitleBox(100, 500, 350, 30,\"Get out there and shoot them down!!!\");\n       \n\n       \n        timeLine5++;\n        if (timeLine5 >= 300){\n            scene = 9;\n        }\n    }\n    if (scene === 9){\n        noStroke();\n       background(0, 191, 255);\n       // Sun\n       fill(255, 251, 0);\n       ellipse(40, 10, 200, 200);\n       // Lawn\n       fill(0, 255, 13);\n       rect(0, height/2, width, height/2);\n       // Crater \n       fill(92, 7, 7);\n       triangle(200, 320, 200, 449, 251, 351);\n       beginShape();\n       vertex(143, 360);\n       vertex(212, 313);\n       vertex(245, 479);\n      vertex(50, 495);\n       endShape();\n       ellipse(200, 400, 200, 100);\n       // Person\n    personTarget1(400 + kill1Plus, 400 + kill1PlusY, 30, 60, 0, 0, 0, score1);\n    personTarget1(365 + kill1Plus, 400 + kill1PlusY, 100, 10, 0, 0, 0, score1);\n    personTarget1(400 + kill1Plus, 420 + kill1PlusY, 10, 60, 0, 0, 0, score1);\n    personTarget1(400 + kill1Plus, 420 + kill1PlusY, 10, 60, 0, 0, 0, score1);\n    personTarget1(420 + kill1Plus, 420 + kill1PlusY, 10, 60, 0, 0, 0, score1);\n    personTarget1(400 + kill1Plus, 370 + kill1PlusY, 30, 30, 0, 0, 0, score1);\n    personTarget1(400 + kill1Plus, 375 + kill1PlusY, 30, 5, 255, 0, 0, score1);\n    \n    }\n    if (scene === 10){\n        \n        noStroke();\n       background(0, 191, 255);\n       // Sun\n       fill(255, 251, 0);\n       ellipse(40, 10, 200, 200);\n       // Lawn\n       fill(0, 255, 13);\n       rect(0, height/2, width, height/2);\n       // Crater \n       fill(92, 7, 7);\n       triangle(200, 320, 200, 449, 251, 351);\n       beginShape();\n       vertex(143, 360);\n       vertex(212, 313);\n       vertex(245, 479);\n      vertex(50, 495);\n       endShape();\n       ellipse(200, 400, 200, 100);\n       subtitleBox(200, 500, 250, 30, \"Wait, where are the rest?\");\n    \n    timeLine6++;\n    if (timeLine6 >= 300){\n        scene = 11;\n    }\n    }\n    if (scene === 11){\n        noStroke();\n       background(0, 191, 255);\n       // Sun\n       fill(255, 251, 0);\n       ellipse(40, 10, 200, 200);\n       // Lawn\n       fill(0, 255, 13);\n       rect(0, height/2, width, height/2);\n       // Crater \n       fill(92, 7, 7);\n       triangle(200, 320, 200, 449, 251, 351);\n       beginShape();\n       vertex(143, 360);\n       vertex(212, 313);\n       vertex(245, 479);\n      vertex(50, 495);\n       endShape();\n       ellipse(200, 400, 200, 100);\n// Get knocked out\nfill(0, 0, 0, fade3);\n    rect(0, 0, width, height);\n    fade3 = fade3 + 2;\n\n    }\n    if (fade3 >= 500){\n        scene = 12;\n    }\n    if (scene === 12){\n        noStroke();\n        // Background\n        background(161, 161, 161);\n        // Floor \n        fill(99, 99, 99);\n        rect(0, height/2, width, width);\n        // Caption\n        subtitleBox(225, 500, 150, 30, \"Where am I?\");\n        // Door\n        fill(0, 0, 0);\n        rect(200, 200, 50, 100);\n        // Doorknob\n        fill(230, 255, 0);\n        ellipse(240, 250, 10, 10);\n        timeLine7++;\n        if (timeLine7 >= 500){\n            scene = 13;\n        }\n    }\n    if (scene === 13){\n        noStroke();\n        // Background\n        background(161, 161, 161);\n        // Floor \n        fill(99, 99, 99);\n        rect(0, height/2, width, width);\n        \n        // Caption\n        subtitleBox(225, 500, 80, 30, \"What?\");\n      \n        \n        // Door\n        fill(255, 255, 255);\n        rect(200, 200, -50, 100);\n        // Doorknob\n        fill(230, 255, 0);\n        ellipse(160, 250, 10, 10);\n        // Opening\n        fill(228, 255, 107);\n        rect(200, 200, 50, 100);\n        // Stelly\n        fill(0, 0, 0);\n        beginShape();\n        vertex(200, 260);\n        vertex(210, 300);\n        vertex(220, 275);\n        endShape();\n        beginShape();\n        vertex(220, 275);\n        vertex(230, 300);\n        vertex(240, 260);\n        endShape();\n        beginShape();\n        vertex(200, 260);\n        vertex(180, 250);\n        vertex(220, 225);\n        vertex(220, 275);\n        endShape();\n        beginShape();\n        vertex(260, 250);\n        vertex(220, 225);\n        vertex(220, 275);\n        endShape();\n        fill(230, 255, 0);\n        // Light\n        quad(200, 300, 250, 300, 300, 400, 170, 400);\n        // Stelly Shadow\n        fill(0, 0, 0);\n        // timeLine8++;\n        if (timeLine8 >= 500){\n            scene = 14;\n        }\n    }\n    if (scene === 14){\n        \n    }\n    \n};\n",
+    "configVersion": 0,
+    "created": "2023-12-07T13:03:22.66785Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        53,
+        55
+      ],
+      [
+        56,
+        66
+      ],
+      [
+        67,
+        79
+      ],
+      [
+        80,
+        87
+      ],
+      [
+        104,
+        218
+      ],
+      [
+        219,
+        234
+      ],
+      [
+        235,
+        248
+      ],
+      [
+        249,
+        262
+      ],
+      [
+        263,
+        281
+      ],
+      [
+        282,
+        300
+      ],
+      [
+        301,
+        315
+      ],
+      [
+        316,
+        330
+      ],
+      [
+        331,
+        359
+      ],
+      [
+        360,
+        386
+      ],
+      [
+        415,
+        434
+      ],
+      [
+        435,
+        488
+      ]
+    ],
+    "id": "5631869278404608"
+  },
+  "slug": "khan-of-duty-sniper-warfare-wip",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Khan of Duty: Sniper Warfare WIP",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Khan of Duty: Sniper Warfare WIP",
+  "upVoted": false,
+  "url": "/computer-programming/khan-of-duty-sniper-warfare-wip/6389885533208576",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

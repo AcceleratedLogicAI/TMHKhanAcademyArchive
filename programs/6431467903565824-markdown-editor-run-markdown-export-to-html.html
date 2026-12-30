@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<!--
+Markdown Editor
+by LeaferStudios
+
+You can enable Automatic Refresh if you want to see live results! You can even edit the live update interval (default value is update every 60 ms).
+
+Run Markdown & Export to HTML!
+
+The first ever markdown editor on Khan Academy's computer programming environment. Write markdown and see the live results as you type. You can then export and copy your markdown to vanilla HTML! It's lightning fast and a better way to get things done.
+
+Current Version: 1
+Released: 15 July 2024
+Copyright 2024 LeaferStudios (https://www.khanacademy.org/profile/kaid_553656479258879622339276/)
+
+-->
+<html lang="en">
+<!--
+MIT License: You cannot plagiarize this program! You must always keep the license below or else I will submit a DMCA takedown notice. If it is on Khan Academy, it will get taken down.
+
+-->
+<!--
+MIT License
+
+Copyright (c) 2024 LeaferStudios
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markdown Editor: Run Markdown & Export to HTML</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600&family=Open+Sans:wght@400;500&family=Roboto+Mono:wght@400;500&family=Passion+One:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/6.4.2/mdb.min.css" rel="stylesheet" />
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/6.4.2/mdb.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.9/styles/default.min.css">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 10px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px 0px;
+        }
+        :focus {
+            outline-color: rgba(9, 123, 237, 0.3);
+        }
+        textarea, pre {
+            width: 100%;
+            min-height: 300px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            resize: vertical;
+            border-radius: 5px 0px 0px 5px;
+        }
+        #preview {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 0px 5px 5px 0px;
+            overflow-y: auto;
+            max-height: 300px;
+            font-family: 'Roboto', arial;
+        }
+        #htmlContent {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            overflow-y: auto;
+            max-height: 300px;
+            font-family: 'Roboto Mono', monospace;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .settings {
+            grid-column: span 2;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .settings label {
+            margin-right: 10px;
+            font-size: 16px;
+            font-weight: 500;
+            color: #333;
+        }
+        .settings input[type="checkbox"] {
+            margin-right: 5px;
+            cursor: pointer;
+        }
+        .settings input[type="number"] {
+            width: 60px;
+            padding: 5px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            font-size: 14px;
+            text-align: center;
+            outline: none;
+        }
+    </style>
+</head>
+<body>
+    <textarea id="editor" placeholder="Write your Markdown here..." spellcheck="false"># Markdown Example
+
+## Text Formatting
+
+This is a **world class** *markdown editor*.
+
+### Lists
+
+- Unordered list item 1
+- Unordered list item 2
+
+1. Ordered list item 1
+2. Ordered list item 2
+
+### Links and Images
+
+[Subscribe to LeaferStudios](https://www.khanacademy.org/computer-programming/leaferstudios/4934504502870016)
+
+![Image Alt Text](https://www.khanacademy.org/computer-programming/leaferstudios/4934504502870016/5903390718214144.png)
+
+# h1 Heading 8-)
+## h2 Heading
+### h3 Heading
+#### h4 Heading
+##### h5 Heading
+###### h6 Heading
+
+**This is bold text**
+
+__This is bold text__
+
+*This is italic text*
+
+_This is italic text_
+
+~~Strikethrough~~
+
+## Tables
+
+| Left columns  | Right columns |
+| ------------- |:-------------:|
+| left foo      | right foo     |
+| left bar      | right bar     |
+| left baz      | right baz     |
+
+### Code
+
+Inline code: `var example = "Hello, World!";`
+
+Code block:
+```javascript
+function greet(name) {
+    return `Hello, ${name}!`;
+}
+console.log(greet('World'));
+</textarea>
+    <div id="preview"></div>
+    <div id="htmlContent"></div>
+    <div class="settings">
+        <label class="form-check-label" for="autoRefresh">Automatic Refresh:</label>
+        <input class="form-check-input" type="checkbox" id="autoRefresh" onchange="toggleAutoRefresh()">
+        <label class="form-check-label" for="refreshInterval">Interval (ms):</label>
+        <input class="form-control" type="number" id="refreshInterval" value="60" min="1" step="1" onchange="updateRefreshInterval()">
+    </div>
+    <div style="grid-column: span 2; text-align: center;">
+        <button data-mdb-ripple-color="rgb(222, 222, 222)" data-mdb-ripple-duration="450ms" data-mdb-ripple-centered="false" class="btn btn-primary jumbo-btn btn-rounded text-white" onclick="convertMarkdownToHtml()">Run Markdown</button>
+        <button data-mdb-ripple-color="rgb(222, 222, 222)" data-mdb-ripple-duration="450ms" data-mdb-ripple-centered="false" class="btn btn-primary jumbo-btn btn-rounded text-white" onclick="exportToHtml()">Export to HTML</button>
+        <button data-mdb-ripple-color="rgb(222, 222, 222)" data-mdb-ripple-duration="450ms" data-mdb-ripple-centered="false" class="btn btn-primary jumbo-btn btn-rounded text-white" onclick="copyHtml()">Copy HTML</button>
+        
+        <div style='padding: 25px;'>
+            <h1>Markdown Editor</h1>
+            <p>The first ever markdown editor on Khan Academy's computer programming environment. Write markdown and see the live results as you type. You can then export and copy your markdown to vanilla HTML! It's lightning fast and a better way to get things done.</p>
+            <p>Current Version: 1<br>Released: 15 July 2024<br>Copyright 2024 <a href='https://www.khanacademy.org/profile/kaid_553656479258879622339276/'target='_blank'>LeaferStudios</a><br><a href='https://www.khanacademy.org/computer-programming/leaferstudios/4934504502870016'target='_blank'>Subscribe to LeaferStudios</a></p>
+        </div>
+    </div>
+
+    <!-- Include scripts for Markdown parsing and syntax highlighting -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/markdown-it/8.4.2/markdown-it.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.9/highlight.min.js"></script>
+    <script>
+        // Initialize Markdown parser and highlighter
+        var md = window.markdownit();
+        hljs.initHighlightingOnLoad();
+
+        var autoRefresh = false;
+        var refreshInterval = 60; // Default refresh interval in milliseconds
+        var refreshTimer = null; // Timer variable for interval
+
+        // Function to convert Markdown to HTML and update preview
+        function convertMarkdownToHtml() {
+            var markdownContent = document.getElementById('editor').value;
+            var html = md.render(markdownContent);
+            document.getElementById('preview').innerHTML = html;
+
+            // Highlight code blocks using highlight.js after rendering
+            document.querySelectorAll('pre code').forEach(function (block) {
+                hljs.highlightBlock(block);
+            });
+        }
+
+        // Function to export Markdown to HTML code
+        function exportToHtml() {
+            var markdownContent = document.getElementById('editor').value;
+            var html = md.render(markdownContent);
+            document.getElementById('htmlContent').textContent = html; // Display HTML code as text
+        }
+
+        // Function to copy generated HTML content
+        function copyHtml() {
+            var htmlContent = document.getElementById('htmlContent');
+            var range = document.createRange();
+            range.selectNode(htmlContent);
+            window.getSelection().removeAllRanges();
+            window.getSelection().addRange(range);
+            document.execCommand('copy');
+            window.getSelection().removeAllRanges();
+            alert('HTML code copied to clipboard!');
+        }
+
+        // Toggle automatic refresh
+        function toggleAutoRefresh() {
+            autoRefresh = document.getElementById('autoRefresh').checked;
+            if (autoRefresh) {
+                if (refreshTimer) clearInterval(refreshTimer);
+                refreshTimer = setInterval(convertMarkdownToHtml, refreshInterval);
+            } else {
+                clearInterval(refreshTimer);
+                refreshTimer = null;
+            }
+        }
+
+        // Update refresh interval
+        function updateRefreshInterval() {
+            refreshInterval = document.getElementById('refreshInterval').value;
+            if (autoRefresh) {
+                clearInterval(refreshTimer);
+                refreshTimer = setInterval(convertMarkdownToHtml, refreshInterval);
+            }
+        }
+        
+        if (window.innerWidth <= 800) {
+				document.body.innerHTML += "<p style='width:100%;display:block;background:gainsboro;padding:10px;border-radius: 5px;'>Tip: Looks like your screen is a bit small. Do you want to make it larger? <a href='https://www.khanacademy.org/computer-programming/markdown-editor-run-markdown-export-to-html/6431467903565824?width=1000px&editor=no' target='_blank'>Click here for better experience</a></p> ";
+			} 
+    </script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+	<script type>
+	    // credit to Bluebird@birdwatcher03 for this thumbnail script (only needed on Khan Academy, makes the thumbnail resolution better)
+		var r = 600;
+		var s = document.documentElement.clientWidth;
+		window.parent.html2canvas = e => {
+			try {
+				html2canvas(document.body, {
+					width: s,
+					height: s,
+					useCORS: true,
+				}).then(e => {
+					var c = document.createElement("canvas");
+					c.width = r;
+					c.height = r;
+					c.getContext('2d').drawImage(e, 0, 0, e.width, e.height, 0, 0, r, r);
+					window.top.postMessage(c.toDataURL(), "*");
+				}).catch(e => {
+					alert("Thumbnail Script Error: " + e);
+				});
+			} catch {
+				window.top.postMessage(document.createElement("canvas").toDataURL(), "*");
+			}
+		};
+	</script>
+</body>
+</html>
+<!--
+All code by LeaferStudios
+(https://www.khanacademy.org/profile/kaid_553656479258879622339276/)
+-->

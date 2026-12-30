@@ -1,0 +1,98 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-06-10T20:37:48.198157Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_59165442734615230667253",
+    "kaid": "kaid_59165442734615230667253",
+    "nickname": "🌵 Lexi B. 🌵",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/LC0617/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6107996035399680",
+  "imagePath": "/computer-programming/spin-off-of-idk-yet/6107996035399680/5271372134006784.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOuviubsCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "IDK Yet",
+    "url": "/computer-programming/idk-yet/4939033433784320"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**Probably a new sub page\n */\n \n\n//Color Variables (Cause I'm lazy and don't want to copy and paste the color codes over and over)\n{\n    var black = color(21, 22, 23); //Blackish    \n    var coral = color(243, 108, 125); //Coralish pink  \n    var greyBlue = color(134, 150, 163); //Grey/blue/teal color \n    var hair = color(112, 78, 67); //brown hair\n    var hairII = color(89, 56, 45); //hair shadow  \n    var lime = color(177, 217, 165); //Green    \n    var peach = color(251, 203, 193); //Peachish color    \n    var pinkish = color(177, 57, 129); //Dark purplish pink \n    var pinkishII = color(150, 46, 109); //Darker purplish pink \n    var pinkishIII = color(222, 151, 193); //Pinkish highlight\n    var purple = color(188, 152, 198); //Light purple\n    var purpleII = color(158, 116, 179); //Darker purple    \n    var skin = color(250, 199, 176); //main skin tone\n    var skinII = color(255, 172, 153); //darker shadow\n    var skinIII = color(242, 126, 100); //darkest shadow\n    var white = color(237, 237, 237); //Whitish\n    var whitish = color(212, 212, 212);\n    \n    var pO = color(229, 151, 123);\nvar lPink = color(240, 180, 173);\nvar yellow = color(207, 167, 39);\nvar yellowII = color(179, 141, 29);\nvar greenish = color(146, 203, 177);\nvar azul = color(103, 184, 193);\nvar sage = color(124, 142, 118);\nvar sageII = color(96, 117, 89);\nvar sageIII = color(153, 171, 147);\nvar backCol = color(247, 225, 207);\n\n}\n\n//Font Alphabet Variables (Cause I have PTSD from the KA fonts being wonky so I decided to make my own)\n{\n    /**\n * h (variations of h) = xPos\n * v (variations of v) = yPos\n * sc (variations of sc) = scale\n * The roman numerals are what # the letter is in the alphabet\n */\nvar A = function (h, v, sc, colorI) {\n      pushMatrix();\n    translate (h, v); //\n    scale(sc); //\n\nstrokeWeight(20);\nnoFill();\nstroke(colorI);\nline(214,68, 232,139);\nline(214,68, 194,139);\nline(228,128, 198,128);\nnoStroke();\npopMatrix();\n    \n};\n\nvar B = function (hII, vII, scII, colorII) {\n    pushMatrix();\n    translate (hII, vII); //\n    scale(scII); //\n    \n    strokeWeight(20);\n\nnoStroke();\nfill(colorII);\nrect(166,58, 20,91, 25);\n\nnoFill();\nstroke(colorII);\nrect(176,103, 40,35, 40);\nrect(176,67, 35,35, 40);\n\nnoStroke();\nfill(colorII);\nrect(177,129, 21,20);\nrect(177,58, 21,20);\n\npopMatrix();\n};\n\nvar C = function (hIII, vIII, scIII, colorIII) {\n\npushMatrix();\nscale(scIII); //\ntranslate(hIII, vIII); //\nnoFill();\nstroke(colorIII);\nstrokeWeight(20);\narc(200,83, 60,70.5, 45,315);\n\nnoStroke();\npopMatrix();\n\n\n};\n\nvar E = function (hV, vV, scV, colorV) {\n    pushMatrix();\n    translate (hV, vV); //\n    scale(scV); //\n    \nnoStroke();\nfill(colorV);\n\nrect(166,58, 20,91, 25);\nrect(166,129, 50,20, 40);\nrect(166,93.5, 40,20, 40);\nrect(166,58, 50,20, 40);\n\npopMatrix();\n};\n\nvar H = function (hVIII, vVIII, scVIII, colorVIII) {\n    pushMatrix();\n    translate (hVIII, vVIII); //\n    scale(scVIII); //\n    \nnoStroke();\nfill(colorVIII);\n\nrect(184,58, 20,91, 25);\nrect(223,58, 20,91, 25);\nrect(185,108, 50,20, 40);\n\npopMatrix();\n};\n\nvar I = function (hIX, vIX, scIX, colorIX) {\n    pushMatrix();\n    translate (hIX, vIX); //\n    scale(scIX); //\n\nnoStroke();\nfill(colorIX);\nrect(166,58, 20,91, 25);\n\npopMatrix();\n};\n\nvar L = function (hXII, vXII, scXII, colorXII) {\n     pushMatrix();\n    translate (hXII, vXII); //\n    scale(scXII); //\n    \nnoStroke();\nfill(colorXII);\n\nrect(166,58, 20,91, 25);\nrect(166,129, 50,20, 40);\n\npopMatrix();\n};\n\nvar O = function (hXV, vXV, scXV, colorXV) {\n    \n    pushMatrix();\nscale(scXV); //\ntranslate(hXV, vXV); //\nnoFill();\nstroke(colorXV);\nstrokeWeight(20);\nellipse(200,83, 60,70.5);\n\nnoStroke();\npopMatrix();\n    \n};\n\nvar R = function (hXVIII, vXVIII, scXVIII, colorXVIII) {\n        pushMatrix();\n    translate (hXVIII, vXVIII); //\n    scale(scXVIII); //\n\nstrokeWeight(20);\n\nnoStroke();\nfill(colorXVIII);\nrect(166,58, 20,91, 25);\nrect(177,58, 21,19);\n\nnoFill();\nstroke(colorXVIII);\nrect(176,67, 40,35, 40);\nline(193,103, 216,139);\n\nnoStroke();\npopMatrix();\n\n};\n\nvar S = function (hXIX, vXIX, scXIX, colorXIX) {\npushMatrix();\nscale(scXIX);\ntranslate(hXIX, vXIX);\nnoFill();\nstroke(colorXIX);\nstrokeWeight(20);\narc(200,83, 30,30, 90,331);\narc(200,119, 40,40, -80,154);\nnoStroke();\npopMatrix();\n\n};\n\nvar T = function (hXX, vXX, scXX, colorXX) {\n    \n    pushMatrix();\n    translate (hXX, vXX); //\n    scale(scXX); //\n    \nnoStroke();\nfill(colorXX);\n\nrect(202.5,58, 20,91, 25);\nrect(183,57, 60,20, 40);\n\npopMatrix();\n    \n};\n\nvar U = function (hXXI, vXXI, scXXI, colorXXI) {\n    pushMatrix();\n    translate (hXXI, vXXI);\n    scale(scXXI);\nnoFill();\nstroke(colorXXI);\nstrokeWeight(20);\narc(200,123, 40,40, 0,180);\nnoStroke();\nfill(colorXXI);\nrect(169.5,58, 20,71, 25);\nrect(210,58, 20,71, 25);\npopMatrix();\n};\n\nvar W = function (hXXIII, vXXIII, scXXIII, colorXXIII) {\n        pushMatrix();\n    translate (hXXIII, vXXIII); //\n    scale(scXXIII); //\n\nstrokeWeight(20);\nnoFill();\nstroke(colorXXIII);\nline(213,68, 230,139);\nline(213,68, 196,139);\n\nline(247,68, 230,139);\nline(179,68, 196,139);\n\n\nnoStroke();\npopMatrix();\n    \n};\n\nvar X = function (hXXIV, vXXIV, scXXIV, colorXXIV) {\n        pushMatrix();\n    translate (hXXIV, vXXIV); //\n    scale(scXXIV); //\n\nstrokeWeight(20);\nnoFill();\nstroke(colorXXIV);\nline(194,68, 232,139);\nline(232,68, 194,139);\n\nnoStroke();\npopMatrix();\n\n};\n\n}\n\n//Cursive Letters Variables\n{\n    var t = function (xPos, yPos, col) {\n     pushMatrix();\ntranslate(xPos, yPos);\n//t\nnoFill();\nstroke(col);\nstrokeWeight(5);\nrect(287,50, 1,50, 10);\nrect(277,70, 20,1, 20);\narc(296,102, 16,12, 20,180);\n\nnoStroke();\npopMatrix();   \n        \n    };\n    \n    var o = function (xPosII, yPosII, colII) {\n        \n        pushMatrix();\ntranslate(xPosII, yPosII);\nnoFill();\nstroke(colII);\nstrokeWeight(5);\n//o\nellipse(313,93,20,30);\narc(320,83, 20,12, -2,180);\n\nnoStroke();\n\npopMatrix();\n    };\n    \n}\n\nbackground(backCol);\n\nnoStroke();\n\nfill(pO);\nellipse(160,380,300,300);\nrect(10,380, 300,300);\n//Me\n{\n//Hair behind the head\n{\nfill(hair);\nrect(87,260, 126,356, 100);\n\nfill(hairII);\nrect(95,292, 110,225);\nrect(195,292, 10,225);\n}\n\n//Ears\n{\nfill(skinII);\nrect(83,335, 134,25, 100);\nfill(skinIII);\nrect(89,342.5, 122,10, 100);\n}\n\n//Neck\n{\nfill(skinIII);\nrect(130,383, 40,55);\nfill(skinII);\nrect(130,424, 40,70,40);\n}\n\n//Head shape (middle is at x=150)\n{\nfill(skinII);\nrect(100,270, 100,150, 100);\nfill(skin);\nrect(100,297, 100,115, 100);\n}\n\n//Eyes\n{\nfill(black);\nrect(125,335, 10,15, 10);\nrect(165,335, 10,15, 10);\nfill(white);\nellipse(129,340, 5,5);\nellipse(169,340, 5,5);\n}\n\n//Nose\n{\nfill(skinIII);\nrect(138,357, 22,10, 30);\nfill(skinIII);\nrect(142,340, 14,30, 30);\n\nfill(skinII);\nrect(138,357, 22,8, 30);\nfill(skinII);\nrect(142,340, 14,27, 30);\n}\n\n//Mouth\n{\nfill(black);\narc(150,382, 34,34, 0,180);\nfill(white);\n\nrect(139,382, 23,5);\narc(140,382, 10,10, 90,180);\narc(160,382, 10,10, 0,90);\n}\n\n//Eyebrows\n{\nnoFill();\nstrokeWeight(5);\nstroke(hair);\narc(130,335, 20,20,235,295);\narc(170,335, 20,20,235,295);\n}\n\nnoStroke();\n\n//Hair in front of the face\n{\nfill(hair);\narc(125,284, 60,25, -35,145);\narc(175,284, 60,25, 40,220);\narc(150,291, 100,46, 180,360);\nrect(100,292, 10,225);\nrect(190,292, 10,225);\n}\n\n//Arms\n{\nfill(skinII);\nrect(63,512, 30,111);\nfill(skin);\nrect(63,525, 30,111, 100);\n\npushMatrix();\npopMatrix();\n\n\n//Sleeves\n{\nfill(yellowII);\n//arc(174,497, 125,100, 180,360);\narc(124,497, 125,100, 180,360);\nrect(61.3,497, 108,17);\n\n}\n\n//Back part of the arm\n{\nfill(skinIII);\npushMatrix();\ntranslate(-169,99);\nrotate(-20);\nrect(210,468, 30,120,100);\n\n\nfill(skinII);\ntranslate(0,56);\n\nrect(210,468, 30,64,100);\n\n\npopMatrix();\n}\n\n//Sleeve\n{\nfill(yellowII);\n\narc(174,497, 125,100, 125,325);\n\npushMatrix();\ntranslate(-247,125);\nrotate(-30);\nrect(172,532, 65,30);\npopMatrix();\n}\n\n//Front part of the arm\n{\npushMatrix();\ntranslate(229,-48);\nrotate(20);\nfill(skin);\n\nrect(210,468, 25,120,100);\n\npopMatrix();\n}\n\n//Hand \n{\n//Fingers\n{\npushMatrix();\nfill(skin);\n\nrotate(20);\ntranslate(137, -118);\nrect(279,417, 10,30, 20); //Middle\n\ntranslate(-10, 3);\nrect(279,417, 10,30, 20); //Index\n\ntranslate(19, 3);\nrect(279,417, 10,30, 20); //The one next to the pinky\n\ntranslate(48, -13);\nrotate(5);\nrect(279,417, 7,30, 20); //pinky\n\nrotate(-25);\n\ntranslate(-243, 72);\nrect(279,417, 12,30, 20); //Thumb\n\npopMatrix();\n}\n\n//Hand\n{\nfill(skinII);\nellipse(280,465, 35,35);\n\nfill(skin);\nellipse(281,461, 35,35);\n}\n}\n}\n\n//Shirt\n{\nfill(yellow);\nrect(95,440, 110,200, 55);\n\n//Shirt collar\nfill(yellowII);\narc(150,443, 50,70, 0,180);\ntriangle(130,464, 150,498, 170,464);\n//Neck over the shirt\nfill(skinII);\narc(150,440, 40,60, 0,180);\n\n}\n}\n\n//Subscribe \n{\nS(-160, 0, 1, sageII);\nS(-155, 0, 1, sage);\n\nU(-90, 0, 1, sageII);\nU(-85, 0, 1, sage);\n\nB(-15, 0, 1, sageII);\nB(-10, 0, 1, sage);\n\nS(47, 0, 1,sageII);\nS(52, 0, 1, sage);\n\nC(125, 20.5, 1, sageII);\nC(130, 20.5, 1, sage);\n\nR(200, 0, 1, sageII);\nR(205, 0, 1, sage);\n\nI(270, 0, 1, sageII);\nI(275, 0, 1, sage);\n\nB(300, 0, 1, sageII);\nB(305, 0, 1, sage);\n\nE(370, 0, 1, sageII);\nE(375, 0, 1, sage);\n}\n\n//to\n{\no(-160, 96, lPink);\no(-155, 96, pO);\nt(-160, 96, lPink);\nt(-155, 96, pO);\n}\n\n//Lexi C.\n{\nL(90, 112, 0.9, sageII);\nL(95, 110, 0.9, sage);\n\nE(145, 110, 0.9, sageII);\nE(150, 110, 0.9, sage);\n\nX(185, 110, 0.9, sageII);\nX(190, 110, 0.9, sage);\n\nI(270, 110, 0.9, sageII);\nI(275, 110, 0.9, sage);\n\nC(373, 143, 0.9, sageII);\nC(378, 143, 0.9, sage);\n\nfill(sageII);\nellipse(564,236, 20,20);\nfill(sage);\nellipse(566.5,236, 15,15);\n}\n\n\n//About\n{\nfill(sage);\narc(405,350, 120,120, 91,270);\nrect(405,290, 200,120);\n\nfill(sageIII);\narc(405,350, 110,110, 91,270);\nrect(405,295, 200,110);\n\nA(254, 290, 0.6, backCol);\nB(308, 290, 0.6, backCol);\nO(593, 505, 0.6, backCol);\nU(406, 290, 0.6, backCol);\nT(443, 290, 0.6, backCol);\n\nA(257, 290, 0.6, sageIII);\nB(311, 290, 0.6, sageIII);\nO(597, 505, 0.6, sageIII);\nU(409, 290, 0.6, sageIII);\nT(446, 290, 0.6, sageIII);\n\nA(260, 290, 0.6, backCol);\nB(314, 290, 0.6, backCol);\nO(602, 505, 0.6, backCol);\nU(412, 290, 0.6, backCol);\nT(449, 290, 0.6, backCol);\n}\n\n//How\n{\nfill(sage);\narc(405,495, 120,120, 91,270);\nrect(405,435, 200,120);\n\nfill(sageIII);\narc(405,495, 110,110, 91,270);\nrect(405,440, 200,110);\n\nH(297, 437, 0.6, backCol);\nO(592, 750, 0.6, backCol);\nW(402, 437, 0.6, backCol);\n\nH(300, 437, 0.6, sageIII);\nO(597, 750, 0.6, sageIII);\nW(405, 437, 0.6, sageIII);\n\nH(303, 437, 0.6, backCol);\nO(602, 750, 0.6, backCol);\nW(408, 437, 0.6, backCol);\n}\n\n//Daisy\nfill(pO);\nellipse(415,580, 35,35);\nellipse(465,580, 35,35);\nellipse(515,580, 35,35);\nellipse(565,580, 35,35);\n\nrect(397.5, 580, 35,60);\nrect(447.5, 580, 35,60);\nrect(497.5, 580, 35,60);\nrect(547.5, 580, 35,60);\n\nvar daisy = function (lR, uD) {\n    pushMatrix();\n    translate(lR, uD);\nfill(whitish);\nellipse(100,100,10,30);\nellipse(100,100,30,10);\n\n\nfill(white);\npushMatrix();\nrotate(45);\nellipse(142,0,10,30);\npopMatrix();\n\npushMatrix();\nrotate(-45);\nellipse(0,142,10,30);\npopMatrix();\n\n\nfill(yellow);\nellipse(100,100,10,10);\npopMatrix();\n};\ndaisy (315,480);\ndaisy (365,480);\ndaisy (415,480);\ndaisy (465,480);\n\n\n\n\n//Lines of symmetry\nfill(0, 0, 0);\n//rect(299.5,0, 1,600);\n//rect(0,299.5, 600,1);\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+    "configVersion": 0,
+    "created": "2024-06-26T03:29:17.832602Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        38,
+        276
+      ],
+      [
+        279,
+        312
+      ],
+      [
+        322,
+        529
+      ],
+      [
+        532,
+        559
+      ],
+      [
+        570,
+        590
+      ],
+      [
+        594,
+        620
+      ],
+      [
+        623,
+        643
+      ],
+      [
+        657,
+        680
+      ]
+    ],
+    "id": "5271372134006784"
+  },
+  "slug": "spin-off-of-idk-yet",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 4,
+  "title": "Spin-off of \"IDK Yet\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"IDK Yet\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-idk-yet/6107996035399680",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

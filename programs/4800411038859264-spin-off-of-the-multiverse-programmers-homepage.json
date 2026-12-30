@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-08-11T01:49:24.829435Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4800411038859264",
+  "imagePath": "/computer-programming/spin-off-of-the-multiverse-programmers-homepage/4800411038859264/5171085808975872.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3VrL7DCAw",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n\n<!--\nStarted 7:55 Aug 10-->\n<!--tons of credit to alan for a lot of the style code-->\n    \n\n    <head>\n        <meta charset=\"utf-8\">\n        <title>Spin-off of \"The Multiverse Programmers homepage\"</title>\n    </head>\n\n<h1>The Multiverse Heroes</h1>\n\n<html>\n    <head>\n        <meta charset=\"utf-8\">\n        <title>The Multiverse Heroes</title>\n    </head>\n    <body>\n<div id = \"navTool\">\n\n            <a href = \"javascript:changePage(1);\">Home</a>\n            <a href = \"javascript:changePage(2);\">Join</a>\n            <a href = \"javascript:changePage(3);\">About</a>\n            <a href=\"javascript:changePage(4);\">Members</a>\n            \n        </div><!-- Nav -->\n<script>\n          \n            var page = document.getElementsByClassName('page');https://www.khanacademy.org/computer-programming/the-multiverse-heroes-homepage/5032396650921984?qa_expand_key=ag5zfmtoYW4tYWNhZGVteXJBCxIIVXNlckRhdGEiHmthaWRfMTA5MzQ3NDA1OTA2Nzk4NDM2NTM4NDY3NAwLEghGZWVkYmFjaxiAgP2V8LahCww\n            function changePage(index) {\n                for ( var i = 0; i < page.length; i++ ) {\n                    page[i].style.display = 'none';\n                }\n                \n                page[index-1].style.display = 'block';\n                window.scroll(0, 0);\n            }\n            \n            \n            changePage(1);\n        </script>\n        <div class=\"page\">\n<h1>Home</h1><br>\n<p>\nWelcome to the Multiverse Heroes Homepage!<br><br>\n<div class=\"note\">Join Here!<br><br><a href=\"javascript:changePage(2);\"><button>Join!</button></a><br><br></div></p><p>Click here to find out more about us. <br><br><a href=\"javascript:changePage(3);\"><a href=\"javascript:changePage(2);\"><button>About us</button></a></a></p></div>\n<div class=\"page\">\n<h1>Join</h1><br>\n<p>Simply use this format and put it in the join thread (which is in the T&T).</p>\nUsername: <input><br>\nSkills:\n<select>\n<option>Select an Option</option>\n<option>Beginner</option>\n<option>Rookie</option>\n<option>Intermediate</option>\n<option>Advanced</option>\n<option>Semi-Expert</option>\n<option>Expert</option>\n<option>Legend</option>\n<option>God</option>\n</select><br>\nPreffered Language:\n<select>\n<option>Select an Option</option>\n<option>P5.js</option>\n<option>Python</option>\n<option>HTML</option>\n<option>P5.js, Python, and HTML</option>\n<option>P5.js and Python</option>\n<option>Python and HTML</option>\n<option>P5.js and HTML</option>\n</select><br>\nActivity Time: <input><br>\nTimezone(optional): <input><br>\nOne or more fact(s) about you(optional):<input><br>\n</div><!--  About -->\n    </body>\n</html>\n  <style>\n    \n    @keyframes fadeIn {\n    from {\n    opacity: 0;\n    \n    }\n    to {\n    opacity: 1;\n    }\n    }\n    ::-webkit-scrollbar {\n    width: 0px;\n    }\n    \n    p {\n    \n    font-size: 20px;\n    \n    }\n    \n    a {\n    \n    font-size: 20px;\n    text-decoration: none;\n    color: blue;\n    \n    }\n    \n    h2 {\n    \n    font-size: 35px;\n    \n    }\n    \n    nav li {\n    \n    margin-top: -5px;\n    margin-left: -15px;\n    display: inline-block;\n    \n    }\n    \n    body {\n    \n    background-color: teal;\n    \n    animation: fadeIn 1s linear;\n    background-position: center calc(50%);\n    background-repeat: no-repeat;\n    background-attachment: fixed;\n    background-size: cover;\n    text-align: center;\n    font-family: \"Open Sans\";\n    color: white;   \n    \n    }\n    \n    table,th,td,tr {\n    \n    background-color: dodgerblue;\n    margin-left: 40px;\n    border: 1px solid white;\n    border-collapse: collapse;\n    text-align: center;\n    padding: 15px;\n    \n    }\n    \n    .page {\n    \n    z-index: 1;\n    \n    margin-top: 80px;\n    }\n    \n    .link {\n    \n    font-family: \"Source Sans Pro\";\n    margin-right: 30px;\n    margin-left: 30px;\n    font-size: 20px;   \n    position: relative; \n    color: white;\n    background: none;\n    border-radius: 20px;\n    border: none;\n    transition: 1s;\n    z-index: 1;\n    margin-top: 10px;\n    padding-left: 10px;\n    padding-right: 10px;\n    \n    }\n    \n    .menu {\n    \n    position: fixed;\n    margin-top: -130px;\n    \n    }\n    \n    .info {\n    \n    background-color: none;\n    border: solid white 2px;\n    margin: 10px;\n    margin-bottom: 20px;\n    border-radius: 20px;\n    \n        \n    }\n    \n    .pButton {\n    \n    font-family: \"Source Sans Pro\";\n    background: none;\n    border: solid white 3px;\n    border-radius: 10px;\n    \n    font-size: 25px;\n    color: white;\n    margin-top: 33px;\n    margin-left: 13px;\n    transition: 1s;\n    margin-bottom: 75px;\n    \n    }\n    \n    .projects {\n    \n    float: left;\n    margin-left: 55px;\n    margin-bottom: 20px;\n    \n    }\n    \n    .projectInfo {\n    \n    display: block;\n    border: solid 3px white;\n    background: none;\n    width: 185px;\n    margin-right: auto;\n    margin-left: auto;\n    margin-bottom: 0px;\n    margin-top: 2px;\n    border-radius: 20px;\n    padding-left: 7.5px;\n    padding-right: 7.5px;\n    \n    }\n    \n    #bkgB {\n    \n    opacity: 0.9;\n    width: 100%;\n    position: fixed;\n    top: 0px;\n    left: 0px;\n    z-index: 1;   \n    \n    }\n    \n    #pImg {\n    \n    margin-top: 20px;\n    \n    border: solid white 2px;\n    border-radius: 20px;\n    transition: 0.75s;\n    width: 200px;\n    height: 200px;\n    \n    }\n    \n    #intro {\n    \n    \n    position: fixed;\n    font-family: \"Work Sans\";\n    \n    }\n    \n    #title {\n    \n    font-size: 60px;\n    margin-top: 140px;\n    \n    }\n    \n    #news h2 {\n    \n    text-align: left;\n    margin-left: 50px;\n  \n    }\n     h3 {\n    \n    border: solid white 2px;\n    background-color: none;\n    border-radius: 20px;\n    padding-bottom: 5px;\n    padding-top: 5px;\n    text-align: left;\n    margin-left: 100px;\n    margin-top: -20px;\n    \n    }\n    \n    .link:hover {\n    \n    text-decoration: underline 1;\n    background: rgb(255,255,255,0.5);\n    cursor: pointer;\n    \n    }\n    \n    .pButton:hover {\n    \n    background: rgb(0);\n    cursor: cursor;\n    \n    }\n    \n    #pImg:hover {\n    \n    box-shadow: 0px 10px 10px rgba(0,0,0,0.5);\n    \n    }\n    \n    \n    \n    \n    </style>\n    ",
+    "configVersion": 4,
+    "created": "2021-08-11T01:58:02.674076Z",
+    "editorType": "ace_webpage",
+    "folds": [],
+    "id": "5171085808975872"
+  },
+  "slug": "spin-off-of-the-multiverse-programmers-homepage",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "Spin-off of \"The Multiverse Programmers homepage\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"The Multiverse Programmers homepage\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-the-multiverse-programmers-homepage/4800411038859264",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

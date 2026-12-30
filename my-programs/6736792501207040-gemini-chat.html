@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemini Chat</title>
+<style>
+:root{color-scheme:dark;--ink:#edf1ff;--muted:#9ba7c5;--line:rgba(196,208,255,.14);--blue:#8fb3ff;--mint:#9de8d6}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:38px 18px 50px;background:radial-gradient(ellipse at 50% -15%,#283969 0,transparent 48%),linear-gradient(145deg,#0d1222,#121a2d 56%,#0d1426);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.shell{max-width:850px;margin:0 auto}.brand{display:flex;align-items:center;gap:11px;margin:0 0 20px 3px;color:#c8d5ff;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.mark{width:28px;height:28px;border-radius:10px;background:linear-gradient(140deg,#a9c1ff,#8ee3d1);box-shadow:0 0 25px #8fb3ff40;position:relative}.mark:after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;color:#17223d;font-size:17px}
+.card{overflow:hidden;border:1px solid var(--line);border-radius:24px;background:rgba(19,27,48,.88);box-shadow:0 25px 80px #0005;backdrop-filter:blur(16px)}.head{padding:28px 30px 23px;border-bottom:1px solid var(--line);background:linear-gradient(125deg,#1a2746,#19213a 65%,#1a283c)}.headrow{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}h1{margin:0;font-size:27px;letter-spacing:-.04em} .sub{margin:6px 0 0;color:var(--muted)}.badge{padding:6px 10px;border:1px solid #9de8d64b;border-radius:999px;color:var(--mint);font-size:11px;font-weight:700;letter-spacing:.07em;white-space:nowrap}
+.setup{display:grid;grid-template-columns:minmax(0,1fr) 190px auto;gap:10px;align-items:center;margin-top:22px}.field,.model{height:43px;border:1px solid var(--line);border-radius:12px;background:#0e1527;color:var(--ink);padding:0 13px;font:inherit;outline:none}.field:focus,.model:focus,textarea:focus{border-color:#8fb3ff99;box-shadow:0 0 0 3px #8fb3ff18}.field::placeholder,textarea::placeholder{color:#7683a3}.model{cursor:pointer}.keyhelp{margin:9px 0 0;color:var(--muted);font-size:12px}.keyhelp a{color:#b5caff;text-decoration:none}.keyhelp a:hover{text-decoration:underline}
+.tools{display:flex;justify-content:space-between;align-items:center;padding:12px 25px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12px}.tools button{border:0;background:none;color:#b9c8f0;font:inherit;cursor:pointer}.tools button:hover{color:white}
+.messages{height:min(52vh,490px);min-height:290px;overflow:auto;padding:23px 26px;display:flex;flex-direction:column;gap:15px;scroll-behavior:smooth}.msg{max-width:83%;white-space:pre-wrap;overflow-wrap:anywhere;padding:13px 16px;border:1px solid var(--line);border-radius:17px;color:var(--ink);background:#1a2440}.msg.user{align-self:flex-end;border-color:#809fff48;background:linear-gradient(135deg,#30446f,#26395f);border-bottom-right-radius:5px}.msg.ai{align-self:flex-start;border-bottom-left-radius:5px}.msg.system{align-self:center;max-width:100%;border:0;background:transparent;color:var(--muted);text-align:center;font-size:13px}.msg.error{border-color:#ef88884d;background:#391f2b;color:#ffdada}.thinking{color:var(--muted);font-style:italic}
+.composer{padding:17px 21px 20px;border-top:1px solid var(--line);background:#121a2c}.compose-row{display:flex;gap:11px;align-items:flex-end}textarea{flex:1;min-height:53px;max-height:145px;resize:vertical;border:1px solid var(--line);border-radius:14px;background:#0e1527;color:var(--ink);padding:13px 15px;font:inherit;outline:none}.send{height:48px;min-width:103px;border:0;border-radius:13px;background:linear-gradient(135deg,#b1c4ff,#8be0d0);color:#111a30;font-weight:750;font-size:14px;cursor:pointer;box-shadow:0 6px 18px #8fb3ff20}.send:disabled{opacity:.55;cursor:wait}.hint{display:flex;justify-content:space-between;gap:14px;margin:10px 3px 0;color:#8996b5;font-size:11px}.status{color:var(--mint)}.status.bad{color:#ffb6b6}
+@media(max-width:650px){body{padding:18px 10px 32px}.head{padding:22px 18px}.headrow{display:block}.badge{display:inline-block;margin-top:14px}.setup{grid-template-columns:1fr 1fr}.field{grid-column:1/-1}.setup .send{grid-column:1/-1;width:100%}.messages{padding:19px 14px;min-height:280px}.composer{padding:14px}.send{min-width:78px}.hint{align-items:flex-start;flex-direction:column;gap:4px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="brand"><span class="mark" aria-hidden="true"></span> Gemini playground</div>
+<section class="card" aria-label="Gemini chat">
+<header class="head">
+<div class="headrow"><div><h1>Ask Gemini</h1><p class="sub">A tiny chat playground that runs right in this Khan Academy page.</p></div><span class="badge">YOUR KEY STAYS IN THIS TAB</span></div>
+<div class="setup">
+<input id="apiKey" class="field" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your Gemini API key" aria-label="Gemini API key">
+<select id="model" class="model" aria-label="Gemini model"><option value="gemini-3.8-flash">Gemini 3.8 Flash</option><option value="gemini-3.7-flash">Gemini 3.7 Flash</option><option value="gemini-2.5-flash">Gemini 2.5 Flash</option></select>
+<button id="showKey" class="send" type="button" style="min-width:90px;height:43px">Show key</button>
+</div>
+<p class="keyhelp">Need a key? <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Get one in Google AI Studio ↗</a> · It is sent to Google only when you send a message, and is cleared when this page reloads.</p>
+</header>
+<div class="tools"><span id="status" role="status" aria-live="polite">Ready when you are</span><button id="probe" type="button">Test Google access (no key)</button><button id="clear" type="button">Clear chat</button></div>
+<div id="messages" class="messages" role="log" aria-live="polite" aria-relevant="additions">
+<div class="msg ai">Hi! Add your Gemini API key above, then send a message. Your key and chat history are not saved in this page's code.</div>
+</div>
+<form id="chatForm" class="composer">
+<div class="compose-row"><textarea id="prompt" aria-label="Your message" placeholder="Ask Gemini something…" rows="2"></textarea><button id="send" class="send" type="submit">Send ↗</button></div>
+<div class="hint"><span>Enter to send · Shift + Enter for a new line</span><span>Powered by the Gemini Interactions API</span></div>
+</form>
+</section>
+</main>
+<script>
+(function(){
+ var keyInput=document.getElementById('apiKey');
+ var modelInput=document.getElementById('model');
+ var messages=document.getElementById('messages');
+ var form=document.getElementById('chatForm');
+ var promptInput=document.getElementById('prompt');
+ var sendButton=document.getElementById('send');
+ var status=document.getElementById('status');
+ var history=[];
+ var busy=false;
+ function addMessage(text,kind){var bubble=document.createElement('div');bubble.className='msg '+kind;bubble.textContent=text;messages.appendChild(bubble);messages.scrollTop=messages.scrollHeight;return bubble;}
+ function setStatus(text,isBad){status.textContent=text;status.className=isBad?'status bad':'';}
+ var probeButton=document.getElementById('probe');
+ function responseText(data){
+  if(data&&typeof data.output_text==='string')return data.output_text;
+  var found=[];
+  function scan(list){if(!Array.isArray(list))return;list.forEach(function(item){if(item&&typeof item.text==='string'&&(item.type==='text'||item.type==='model_output'||!item.type))found.push(item.text);if(item&&Array.isArray(item.content))scan(item.content);});}
+  scan(data&&data.output);scan(data&&data.steps);
+  if(found.length)return found.join(String.fromCharCode(10));
+  var parts=data&&data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts;
+  if(Array.isArray(parts))return parts.map(function(part){return part.text||'';}).join('');
+  return '';
+ }
+ probeButton.addEventListener('click',function(){if(busy)return;probeButton.disabled=true;setStatus('Checking Google with a keyless request…',false);fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash').then(function(response){setStatus('Google returned HTTP '+response.status+'. Outgoing fetch is readable; no key or prompt was sent.',!response.ok);probeButton.disabled=false;},function(){setStatus('No readable response. The KA frame, browser policy, or network may be blocking this request. No key was sent.',true);probeButton.disabled=false;});});
+ form.addEventListener('submit',function(event){
+  event.preventDefault();if(busy)return;
+  var apiKey=keyInput.value.trim();var question=promptInput.value.trim();
+  if(!apiKey){setStatus('Add your API key first.',true);keyInput.focus();return;}
+  if(!question){promptInput.focus();return;}
+  addMessage(question,'user');history.push({role:'user',text:question});promptInput.value='';
+  busy=true;sendButton.disabled=true;sendButton.textContent='Thinking…';setStatus('Sending to Gemini…');
+  var waiting=addMessage('Gemini is thinking…','system thinking');
+  var separator=String.fromCharCode(10)+String.fromCharCode(10);
+  var transcript=history.map(function(turn){return (turn.role==='user'?'User':'Gemini')+': '+turn.text;}).join(separator);
+  fetch('https://generativelanguage.googleapis.com/v1beta/interactions',{
+   method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},
+   body:JSON.stringify({model:modelInput.value,input:transcript,store:false})
+  }).then(function(response){
+   return response.json().then(function(data){return {response:response,data:data};});
+  }).then(function(result){
+   if(waiting.parentNode)waiting.parentNode.removeChild(waiting);
+   if(!result.response.ok){var detail=result.data&&result.data.error&&result.data.error.message?result.data.error.message:'HTTP '+result.response.status;throw new Error(detail);}
+   var answer=responseText(result.data);
+   if(!answer)throw new Error('Gemini returned an empty response. Check that your key can use this model.');
+   history.push({role:'model',text:answer});addMessage(answer,'ai');setStatus('Reply received');
+  }).then(function(){busy=false;sendButton.disabled=false;sendButton.textContent='Send ↗';promptInput.focus();},function(error){
+   if(waiting.parentNode)waiting.parentNode.removeChild(waiting);
+   var message=error&&error.message?error.message:'Request failed';if(message==='Failed to fetch')message='Network request failed. Check your connection and try again.';
+   addMessage(message,'error');setStatus('Could not reach Gemini',true);busy=false;sendButton.disabled=false;sendButton.textContent='Send ↗';promptInput.focus();
+  });
+ });
+ promptInput.addEventListener('keydown',function(event){if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendButton.click();}});
+ document.getElementById('clear').addEventListener('click',function(){history=[];messages.innerHTML='';addMessage('Chat cleared. Your API key is still only in this tab.','system');setStatus('Ready when you are');});
+ document.getElementById('showKey').addEventListener('click',function(){var visible=keyInput.type==='password';keyInput.type=visible?'text':'password';this.textContent=visible?'Hide key':'Show key';});
+})();
+</script>
+</body>
+</html>
