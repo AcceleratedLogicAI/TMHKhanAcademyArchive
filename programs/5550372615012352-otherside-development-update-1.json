@@ -1,0 +1,193 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-26T16:05:34.476955Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1188776231699286995947997",
+    "kaid": "kaid_1188776231699286995947997",
+    "nickname": "Electric Dolphin ⚡️🐬",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/Dolphin0002/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5550372615012352",
+  "imagePath": "/computer-programming/otherside-development-update-1/5550372615012352/4700083443908608.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNugjYHuCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/*\n    Welcome to the first development update! I do plan on making more of these so tell me what you think!\n    \n    Link to the demo: https://www.khanacademy.org/computer-programming/otherside-demo/4676868706582528\n*/\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nvar f = createFont(\"Arial Bold\");\nvar fb = createFont(\"Arial Black\");\ntextFont(f, 25);\ntextAlign(CENTER, TOP);\n\n// {\nbackground(0, 0);\nfill(0, 160, 0);\nnoStroke();\nbeginShape();\nvertex(0, 400);\nvertex(0, 200);\nbezierVertex(100, 150, 150, 200, 300, 250);\nbezierVertex(360, 270, 350, 250, 400, 230);\nvertex(400, 400);\nendShape();\nvar normalImg0 = get();\n\nbackground(0, 0);\nbeginShape();\nvertex(0, 400);\nvertex(0, 230);\nbezierVertex(40, 220, 80, 250, 100, 280);\nbezierVertex(120, 310, 150, 310, 170, 300);\nbezierVertex(200, 292, 210, 280, 230, 290);\nbezierVertex(250, 300, 300, 250, 400, 200);\nvertex(400, 400);\nendShape();\nvar normalImg1 = get();\n\nbackground(0, 0);\nfill(30, 70, 0);\nnoStroke();\nbeginShape();\nvertex(0, 400);\nvertex(0, 200);\nbezierVertex(100, 150, 150, 200, 300, 250);\nbezierVertex(360, 270, 350, 250, 400, 230);\nvertex(400, 400);\nendShape();\nvar sunsetImg0 = get();\n\nbackground(0, 150, 200);\nfor (var i = 0; i < 400; i ++) {\n    fill(lerpColor(color(0, 150, 200), color(201, 90, 0), min(i/300, 1)));\n    rect(0, i, 400, 1);\n}\nvar sunsetSky = get();\n\nbackground(0, 0, 50);\nfor (var i = 0; i < random(25, 50); i ++) {\n    fill(random(200, 255), random(200, 255), random(200, 255));\n    var s = random(1, 5);\n    ellipse(random(5, 395), random(5, 395), s, s);\n}\nvar nightSky = get();\n\nbackground(0, 0);\nfill(70, 80, 70);\nnoStroke();\nfor (var i = 0; i < 250; i ++) {\n    fill(lerpColor(color(100, 100, 120), color(70, 80, 70), i/125));\n    pushMatrix();\n        translate(0, i);\n        beginShape();\n        vertex(0, 400);\n        vertex(0, 200);\n        bezierVertex(100, 150, 150, 200, 300, 250);\n        bezierVertex(360, 270, 350, 250, 400, 230);\n        vertex(400, 400);\n        endShape();\n    popMatrix();\n}\nvar rainImg0 = get();\n// } Images\nfunction grass(x, y, sides, corners) {\n    fill(100, 80, 0);\n    rect(x, y, 20, 20);\n    fill(0, 200, 0);\n    if (sides[0]) {\n        rect(x, y, 20, 5);\n        triangle(x, y, x, y + 10, x + 5, y + 4);\n        triangle(x + 2, y, x + 8, y + 10, x + 12, y);\n        triangle(x + 20, y, x + 20, y + 10, x + 9, y + 4);\n    }\n    if (sides[1]) {\n        rect(x + 15, y, 5, 20);\n        triangle(x + 20, y, x + 12, y, x + 16, y + 5);\n        triangle(x + 20, y + 2, x + 10, y + 8, x + 20, y + 12);\n        triangle(x + 20, y + 20, x + 12, y + 20, x + 16, y + 12);\n    }\n    if (sides[2]) {\n        rect(x, y + 15, 20, 5);\n        triangle(x + 20, y + 20, x + 20, y + 10, x + 15, y + 16);\n        triangle(x + 18, y + 20, x + 9, y + 10, x + 6, y + 20);\n        triangle(x, y + 20, x, y + 10, x + 8, y + 16);\n    }\n    if (sides[3]) {\n        rect(x, y, 5, 20);\n        triangle(x, y + 20, x + 9, y + 20, x + 4, y + 15);\n        triangle(x, y + 20, x + 10, y + 15, x, y + 8);\n        triangle(x, y, x + 9, y, x + 4, y + 8);\n    }\n    if (corners[0]) {\n        triangle(x, y, x + 9, y, x, y + 6);\n        triangle(x + 6, y, x, y + 10, x, y);\n    }\n    if (corners[1]) {\n        triangle(x + 20, y, x + 14, y, x + 20, y + 10);\n        triangle(x + 20, y, x + 12, y, x + 20, y + 7);\n    }\n    if (corners[2]) {\n        triangle(x, y + 20, x + 5, y + 20, x, y + 9);\n        triangle(x, y + 20, x + 9, y + 20, x, y + 15);\n    }\n    if (corners[3]) {\n        triangle(x + 20, y + 20, x + 14, y + 20, x + 20, y + 10);\n        triangle(x + 20, y + 20, x + 12, y + 20, x + 20, y + 14);\n        triangle(x + 15, y + 20, x + 20, y + 14, x + 14, y + 14);\n    }\n}\nfunction background1() {\n    background(0, 200, 255);\n    image(normalImg0, 0, 0);\n}\nvar confettis = [];\nfunction Confetti(x, y, w, h, col) {\n    this.x = x;\n    this.y = y;\n    this.w = w;\n    this.h = h;\n    this.col = col;\n    this.rx = random(360);\n    this.ry = random(360);\n    this.rz = random(360);\n    this.xV = random(-2, 2);\n    this.yV = random(3, 5);\n    this.rxV = random(-5, 5);\n    this.ryV = random(-5, 5);\n    this.rzV = random(-5, 5);\n    this.draw = function() {\n        fill(this.col);\n        pushMatrix();\n        translate(this.x, this.y);\n        scale(sin(this.rx), sin(this.ry));\n        rotate(this.rz);\n        rect(-this.w/2, -this.h/2, this.w, this.h);\n        popMatrix();\n        this.x += this.xV;\n        this.y += this.yV;\n        this.rx += this.rxV;\n        this.ry += this.ryV;\n        this.rz += this.rzV;\n    };\n}\nvar particles = [];\nfunction Particle(x, y, xV, yV, type, life) {\n    this.x = x;\n    this.y = y;\n    this.xV = xV;\n    this.yV = yV;\n    this.type = type;\n    this.life = life;\n    this.draw = function() {\n        switch(this.type) {\n            case 0:\n                fill(150, 150, 250, 100);\n                ellipse(this.x, this.y, 4, 4);\n            break;\n        }\n    };\n    this.update = function() {\n        this.x += this.xV;\n        this.y += this.yV;\n        this.life --;\n    };\n}\nvar sceneTime = 0;\nvar switchDemoBg = createGraphics(400, 400, 1);\nswitchDemoBg.background(0, 200, 255);\nswitchDemoBg.image(normalImg0, -298, 0);\nswitchDemoBg.image(normalImg1, 102, 0);\nswitchDemoBg.fill(255, 0, 0);\nswitchDemoBg.rect(192.5, 365, 15, 15);\n\nvar lv3Old = [\n    \"                                               b\",\n    \"                                               b\",\n    \"                                               b\",\n    \"                                               b\",\n    \"                                               b\",\n    \"                                               b\",\n    \"                                               b\",\n    \"                                               b\",\n    \"                                                \",\n    \" bbbbbbbbbbb          bbbbbb            bbbbbbbb\",\n    \"       bbbbb          bbbbbb            bbbbbbbb\",\n    \"bbbbbb bbbbb          bbbbbb            bbbbbbbb\",\n    \"bbbb   bbbbb          bbbbbb            bbbbbbbb\",\n    \"bbbb bbbbbbb          bbbbbb            bbbbbbbb\",\n    \"bbbb    bbbb          bbbbbb            bbbbbbbb\",\n    \"bbbbbbb bbbb          bbbbbb            bbbbbbbb\",\n    \"bbbbbbb               bbbbbb            bbbbbbbb\",\n    \"bbbbbbbbbbbb          bbbbbb            bbbbbbbb\",\n    \"bbbbbbbbbbbb          bbbbbb^^^^^^^^^^^^bbbbbbbb\",\n    \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"\n];\nvar lv3New = [\n    \"                                                \",\n    \"                                                \",\n    \"                                                \",\n    \"                                                \",\n    \"                                                \",\n    \"                                                \",\n    \"                                                \",\n    \"                                                \",\n    \"                                                \",\n    \"                                               b\",\n    \"                                               b\",\n    \"                                               b\",\n    \"                                        bbbbbbbb\",\n    \"                      bbbbbb            bbbbbbbb\",\n    \"                      bbbbbb            bbbbbbbb\",\n    \"b                     bbbbbb            bbbbbbbb\",\n    \"b                     bbbbbb            bbbbbbbb\",\n    \"bbbbbbbbbbbb          bbbbbb            bbbbbbbb\",\n    \"bbbbbbbbbbbb          bbbbbb^^^^^^^^^^^^bbbbbbbb\",\n    \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"\n];\n\nvar npcs = [];\nfunction NPC(x, y, type) {\n    this.x = x;\n    this.y = y;\n    this.xV = 0;\n    this.yV = 0;\n    this.keys = [];\n    this.type = type;\n    this.doPhysics = true;\n    this.mouth = 0; // 0 = neutral, 1 = happy, -1 = sad\n    this.eyes = 0; // 0 = normal, 1 = happy, -1 = angry\n    this.faceOffset = 0;\n    this.doFaceOffset = false;\n    this.sequence = -1;\n    this.sequenceTime = 0;\n    this.sequenceIndex = -1;\n    this.timeSinceGrounded = 10;\n    this.draw = function() {\n        if (this.type === 0) {\n            fill(0);\n            rect(this.x, this.y, 15, 15);\n            \n            var faceOffset = this.doFaceOffset ? this.faceOffset : this.xV;\n            fill(255);\n            ellipse(this.x + 4.5 + faceOffset, this.y + 4, 4, 4);\n            ellipse(this.x + 11.5 + faceOffset, this.y + 4, 4, 4);\n            rect(this.x + 3 + faceOffset, this.y + 10, 9, 1);\n        }\n    };\n    this.update = function() {\n        if (this.keys[LEFT] && !this.keys[RIGHT]) {\n            this.xV -= 0.25;\n        } else if (this.keys[RIGHT] && !this.keys[LEFT]) {\n            this.xV += 0.25;\n        } else {\n            if (this.xV > 0) {\n                this.xV -= 0.5;\n            }\n            if (this.xV < 0) {\n                this.xV += 0.5;\n            }\n            if (abs(this.xV) < 0.5) {\n                this.xV = 0;\n            }\n        }\n        this.xV = constrain(this.xV, -3, 3);\n        this.x += this.xV;\n        \n        if (this.keys[UP]) {\n            this.yV = -4;\n            this.keys[UP] = false;\n        }\n        this.yV += 0.15;\n        this.y += this.yV;\n        this.timeSinceGrounded ++;\n    };\n}\n\n\nfunction scene1() {\n    background1();\n    pushMatrix();\n    translate(0, 300);\n    scale(5);\n    for (var i = 0; i < 4; i ++) {\n        grass(0 + i*20, 0, [1], []);\n    }\n    popMatrix();\n    fill(255, 0, 0);\n    rect(100, 225, 75, 75);\n    fill(0);\n    rect(225, 225, 75, 75);\n    fill(255);\n    ellipse(245, 245, 20, 20);\n    ellipse(280, 245, 20, 20);\n    noFill();\n    stroke(255);\n    strokeWeight(2);\n    arc(262.5, 272.5, 40, 25, 0, 180);\n    noStroke();\n    fill(255);\n    text(\"Otherside development update\\n#1\", 200, 40);\n    textSize(15);\n    text(\"Click to continue\", 200, 370);\n}\nfunction scene2() {\n    background1();\n    fill(255);\n    textAlign(CENTER, CENTER);\n    text(\"Hello!\\nThe scale of this project has\\nbecome much bigger than I\\noriginally intended, so I decided\\nto make these development\\nupdates to show you what I've\\nbeen working on.\", 200, 200);\n}\nfunction scene3() {\n    background1();\n    fill(255);\n    text(\"First of all...\", 200, 20);\n}\nfunction scene4() {\n    background1();\n    fill(255);\n    text(\"First of all...\\nGrass now has corners!!!!!\", 200, 20);\n    pushMatrix();\n    translate(200, 200);\n    scale(1.8);\n    grass(-10, -10, [], [1, 1, 1, 1]);\n    grass(-30, -10, [1, 0, 1, 1], []);\n    grass(10, -10, [1, 1, 1, 0], []);\n    grass(-10, -30, [1, 1, 0, 1], []);\n    grass(-10, 10, [0, 1, 1, 1], []);\n    popMatrix();\n    \n    confettis.push(new Confetti(random(400), -50, random(20, 40), random(10, 20), color(random(255), random(255), random(255))));\n    for (var i = 0; i < confettis.length; i ++) {\n        confettis[i].draw();\n        if (confettis[i].y > 420) {\n            confettis.splice(i, 1);\n            i --;\n        }\n    }\n}\nfunction scene5() {\n    background1();\n    fill(255);\n    textAlign(CENTER, CENTER);\n    text(\"Alright let's get\\ninto the interesting stuff.\", 200, 200);\n}\nfunction scene6() {\n    background1();\n    fill(0, sceneTime*8.5 - 600);\n    rect(0, 0, 400, 400);\n    fill(255);\n    textAlign(CENTER, CENTER);\n    text(\"There's a new animation for\\ngoing to the otherside.\", 200, 200);\n}\nfunction scene7() {\n    background(0);\n    image(switchDemoBg, 25, 175, 150, 150);\n    image(switchDemoBg, 225, 175, 150, 150);\n    for (var i = 0; i < 21; i ++) {\n        pushMatrix();\n        translate(25, 175);\n        scale(0.375);\n        grass(i*20 - 14, 380, [1], []);\n        popMatrix();\n        pushMatrix();\n        translate(225, 175);\n        scale(0.375);\n        grass(i*20 - 14, 380, [1], []);\n        popMatrix();\n    }\n    \n    var cycleTime = sceneTime % 240;\n    if (cycleTime > 30 && cycleTime <= 150) {\n        fill(0);\n        rect(25, 175, 150, 150);\n        fill(255);\n        rect(25, 317.5, 150, 7.5);\n        rect(97.1875, 311.875, 5.625, 5.625);\n        for (var i = 0; i < 9; i ++) {\n            triangle(i*7.5 + 19.75, 318.5, i*7.5 + 27.25, 318.5, i*7.5 + 23.5, 311);\n        }\n        fill(255, 510 - (cycleTime - 30)*8.5);\n        rect(25, 175, 150, 150);\n    }\n    if (cycleTime > 150 && cycleTime <= 210) {\n        fill(255, 510 - (cycleTime - 150)*8.5);\n        rect(25, 175, 150, 150);\n    }\n    if (cycleTime > 30 && cycleTime <= 150) {\n        fill(0, (cycleTime - 30)*8.5);\n        rect(225, 175, 150, 150);\n        fill(255, (cycleTime - 30)*8.5);\n        rect(225, 317.5, 150, 7.5);\n        rect(297.1875, 311.875, 5.625, 5.625);\n        for (var i = 0; i < 9; i ++) {\n            triangle(i*7.5 + 219.75, 318.5, i*7.5 + 227.25, 318.5, i*7.5 + 223.5, 311);\n        }\n    }\n    if (cycleTime > 150 && cycleTime <= 180) {\n        fill(0, 255 - (cycleTime - 150)*8.5);\n        rect(225, 175, 150, 150);\n        fill(255, 255 - (cycleTime - 150)*8.5);\n        rect(225, 317.5, 150, 7.5);\n        rect(297.1875, 311.875, 5.625, 5.625);\n        for (var i = 0; i < 9; i ++) {\n            triangle(i*7.5 + 219.75, 318.5, i*7.5 + 227.25, 318.5, i*7.5 + 223.5, 311);\n        }\n    }\n    \n    noFill();\n    stroke(255);\n    strokeWeight(6);\n    rect(22, 172, 156, 156);\n    rect(222, 172, 156, 156);\n    noStroke();\n    fill(255);\n    textSize(20);\n    text(\"Old\", 100, 145);\n    text(\"New\", 300, 145);\n}\nfunction scene8() {\n    background(0);\n    fill(255);\n    text(\"Level 3 got revamped to be\\nmore straightforward.\", 200, 20);\n    \n    fill(255);\n    for (var i = 0; i < lv3Old.length; i ++) {\n        for (var j = 0; j < 30; j ++) {\n            if (lv3Old[i][j] === \"b\") {\n                rect(j*5 + 25, i*5 + 200, 5, 5);\n            }\n            if (lv3Old[i][j] === \"^\") {\n                triangle(j*5 + 25, i*5 + 205, j*5 + 30, i*5 + 205, j*5 + 27.5, i*5 + 200);\n            }\n        }\n    }\n    for (var i = 0; i < lv3New.length; i ++) {\n        for (var j = 0; j < 30; j ++) {\n            if (lv3New[i][j] === \"b\") {\n                rect(j*5 + 225, i*5 + 200, 5, 5);\n            }\n            if (lv3New[i][j] === \"^\") {\n                triangle(j*5 + 225, i*5 + 205, j*5 + 230, i*5 + 205, j*5 + 227.5, i*5 + 200);\n            }\n        }\n    }\n    \n    noFill();\n    stroke(255);\n    strokeWeight(6);\n    rect(22, 197, 156, 106);\n    rect(222, 197, 156, 106);\n    noStroke();\n    fill(255);\n    textSize(20);\n    text(\"Old\", 100, 170);\n    text(\"New\", 300, 170);\n}\nfunction scene9() {\n    background(0);\n    textSize(20);\n    fill(255);\n    textAlign(CENTER, CENTER);\n    text(\"Code change: Level initialization\\nhas been modified so that levels\\nare less dependent on each other for\\nhow they affect certain things.\\nFor example, if you wanted to play\\nlevel 4, previously you had to play\\nlevel 3 first to get the double jump.\\nNow you don't.\\nThis is to prepare for a level select and\\npossibly even a level editor.\\nIt also just makes my life easier.\", 200, 200);\n}\nfunction scene10() {\n    background1();\n    fill(0, 255 - (sceneTime*8.5 - 600));\n    rect(0, 0, 400, 400);\n    fill(255);\n    textAlign(CENTER, CENTER);\n    text(\"Now let's get into some\\nbigger things.\", 200, 200);\n}\nfunction scene11() {\n    background1();\n    fill(255);\n    text(\"This is an NPC.\", 200, 20);\n    textSize(10);\n    text(\"Previously the \\\"NPC\\\" was a part of the cutscene itself.\", 200, 45);\n    if (npcs.length === 0) {\n        npcs.push(new NPC(-7.5, -7.5, 0));\n    }\n    pushMatrix();\n    translate(200, 200);\n    scale(2);\n    for (var i = 0; i < npcs.length; i ++) {\n        npcs[i].draw();\n    }\n    popMatrix();\n}\nfunction scene12() {\n    background1();\n    fill(255);\n    text(\"It has the exact same physics\\nas the player.\", 200, 20);\n    if (npcs.length === 0) {\n        npcs.push(new NPC(-7.5, -7.5, 0));\n    }\n    pushMatrix();\n    translate(200, 200);\n    scale(2);\n    for (var i = 0; i < npcs.length; i ++) {\n        npcs[i].draw();\n        npcs[i].update();\n        if (npcs[i].y > 25) {\n            npcs[i].y = 25;\n            npcs[i].yV = 0;\n        }\n        if (sceneTime < 1) {\n            npcs[i].yV = -3;\n        }\n    }\n    grass(-90, 40, [1, 0, 1, 1], []);\n    for (var x = -70; x < 70; x += 20) {\n        grass(x, 40, [1, 0, 1, 0], []);\n    }\n    grass(70, 40, [1, 1, 1, 0], []);\n    popMatrix();\n}\nfunction scene13() {\n    background1();\n    fill(255);\n    text(\"What makes it special though\\nare the scripted sequences.\", 200, 20);\n    if (npcs.length === 0) {\n        npcs.push(new NPC(-7.5, -7.5, 0));\n    }\n    pushMatrix();\n    translate(200, 200);\n    scale(2);\n    for (var i = 0; i < npcs.length; i ++) {\n        npcs[i].draw();\n        npcs[i].update();\n        if (npcs[i].y > 25) {\n            npcs[i].y = 25;\n            npcs[i].yV = 0;\n        }\n    }\n    grass(-90, 40, [1, 0, 1, 1], []);\n    for (var x = -70; x < 70; x += 20) {\n        grass(x, 40, [1, 0, 1, 0], []);\n    }\n    grass(70, 40, [1, 1, 1, 0], []);\n    popMatrix();\n}\nfunction scene14() {\n    background1();\n    fill(255);\n    text(\"Scripted sequences allow NPCs\\nto move around and run\\nfunctions that can do anything.\", 200, 20);\n    if (npcs.length === 0) {\n        npcs.push(new NPC(-7.5, -7.5, 0));\n    }\n    pushMatrix();\n    translate(200, 200);\n    scale(2);\n    if (sceneTime === 0) {\n        npcs[0].sequenceTime = 19;\n    }\n    for (var i = 0; i < npcs.length; i ++) {\n        npcs[i].draw();\n        npcs[i].update();\n        if (npcs[i].y > 25) {\n            npcs[i].y = 25;\n            npcs[i].yV = 0;\n        }\n        if (npcs[i].sequenceTime < 30) {\n            npcs[i].keys[LEFT] = true;\n            npcs[i].keys[RIGHT] = false;\n        } else if (npcs[i].sequenceTime < 60) {\n            npcs[i].keys[RIGHT] = true;\n            npcs[i].keys[LEFT] = false;\n        }\n        npcs[i].sequenceTime ++;\n        npcs[i].sequenceTime %= 60;\n    }\n    grass(-90, 40, [1, 0, 1, 1], []);\n    for (var x = -70; x < 70; x += 20) {\n        grass(x, 40, [1, 0, 1, 0], []);\n    }\n    grass(70, 40, [1, 1, 1, 0], []);\n    popMatrix();\n}\nfunction scene15() {\n    background1();\n    fill(255);\n    text(\"There was already a cutscene\\nsystem, but unlike cutscenes,\\nscripted sequences are more\\ndynamic. They can respond to\\npretty much anything, not\\njust time.\", 200, 20);\n    if (npcs.length === 0) {\n        npcs.push(new NPC(-7.5, -7.5, 0));\n    }\n    pushMatrix();\n    translate(200, 200);\n    scale(2);\n    var sequenceTime = (sceneTime + 19) % 60;\n    for (var i = 0; i < npcs.length; i ++) {\n        npcs[i].draw();\n        npcs[i].update();\n        if (npcs[i].y > 25) {\n            npcs[i].y = 25;\n            npcs[i].yV = 0;\n        }\n        npcs[i].keys[LEFT] = false;\n        npcs[i].keys[RIGHT] = false;\n    }\n    grass(-90, 40, [1, 0, 1, 1], []);\n    for (var x = -70; x < 70; x += 20) {\n        grass(x, 40, [1, 0, 1, 0], []);\n    }\n    grass(70, 40, [1, 1, 1, 0], []);\n    popMatrix();\n}\nfunction scene16() {\n    background1();\n    fill(255);\n    text(\"In addition, multiple NPCs can\\nrun different sequences at the\\nsame time!\", 200, 20);\n    if (npcs.length === 0) {\n        npcs.push(new NPC(-7.5, -7.5, 0));\n    }\n    if (sceneTime === 60) {\n        npcs.push(new NPC(-60, -7.5, 0));\n        npcs[1].sequenceTime = 5;\n    }\n    if (sceneTime === 120) {\n        npcs.push(new NPC(45, -7.5, 0));\n    }\n    pushMatrix();\n    translate(200, 200);\n    scale(2);\n    for (var i = 0; i < npcs.length; i ++) {\n        npcs[i].draw();\n        npcs[i].update();\n        if (npcs[i].y > 25) {\n            npcs[i].y = 25;\n            npcs[i].yV = 0;\n        }\n    }\n    if (npcs[0].sequenceTime < 30) {\n        npcs[0].keys[LEFT] = true;\n        npcs[0].keys[RIGHT] = false;\n    } else if (npcs[0].sequenceTime < 60) {\n        npcs[0].keys[RIGHT] = true;\n        npcs[0].keys[LEFT] = false;\n    }\n    npcs[0].sequenceTime ++;\n    npcs[0].sequenceTime %= 60;\n    \n    if (npcs.length > 1) {\n        var subseqTime = npcs[1].sequenceTime % 20;\n        if (subseqTime < 10) {\n            npcs[1].keys[LEFT] = true;\n            npcs[1].keys[RIGHT] = false;\n        } else if (subseqTime < 20) {\n            npcs[1].keys[RIGHT] = true;\n            npcs[1].keys[LEFT] = false;\n        }\n        if (npcs[1].sequenceTime === 0) {\n            npcs[1].keys[UP] = true;\n        }\n        npcs[1].sequenceTime ++;\n        npcs[1].sequenceTime %= 80;\n    }\n    \n    if (npcs.length > 2) {\n        if (npcs[2].y >= 25) {\n            npcs[2].keys[UP] = true;\n        }\n    }\n    grass(-90, 40, [1, 0, 1, 1], []);\n    for (var x = -70; x < 70; x += 20) {\n        grass(x, 40, [1, 0, 1, 0], []);\n    }\n    grass(70, 40, [1, 1, 1, 0], []);\n    popMatrix();\n}\nfunction scene17() {\n    background1();\n    fill(255);\n    textAlign(CENTER, CENTER);\n    text(\"Bug time!\", 200, 200);\n    npcs = [];\n}\nfunction scene18() {\n    background1();\n    fill(255);\n    text(\"On the level 4 cutscene, if you\\ntime it right, you can go through\\na wall. I know why it happens and\\nhow to fix it but it's funny so I\\nwon't.\", 200, 20);\n    grass(190, 240, [1, 1, 0, 1], []);\n    for (var i = 0; i < 7; i ++) {\n        grass(190, i*20 + 260, [0, 1, 0, 1], []);\n    }\n    fill(255, 0, 0);\n    rect(205, 360, 15, 15);\n}\nfunction scene19() {\n    background1();\n    fill(255);\n    textAlign(CENTER, CENTER);\n    text(\"Anyway, that's pretty much\\neverything. I do plan on making\\nmore of these as development\\nprogresses.\\n\\nKeep going for some tiny\\nspoilers.\", 200, 200);\n}\nfunction scene20() {\n    background1();\n    fill(255);\n    textAlign(CENTER, CENTER);\n    text(\"Alright, here's some new\\nbackgrounds!\", 200, 200);\n}\nfunction scene21() {\n    image(sunsetSky, 0, 0);\n    image(sunsetImg0, 0, 0);\n}\nfunction scene22() {\n    image(nightSky, 0, 0);\n    image(sunsetImg0, 0, 0);\n}\nfunction scene23() {\n    background(100, 100, 120);\n    image(rainImg0, 0, 0);\n    for (var i = 0; i < 2; i ++) {\n        particles.push(new Particle(random(-100, 500), -5, random(-0.5, 0.5), random(8, 10), 0, 55));\n    }\n    for (var i = 0; i < particles.length; i ++) {\n        particles[i].draw();\n        particles[i].update();\n        if (particles[i].life <= 0) {\n            particles.splice(i, 1);\n            i --;\n        }\n    }\n}\n\nvar scene = 0;\nvar scenes = [scene1, scene2, scene3, scene4, scene5, scene6, scene7, scene8, scene9, scene10, scene11, scene12, scene13, scene14, scene15, scene16, scene17, scene18, scene19, scene20, scene21, scene22, scene23];\nmouseClicked = function() {\n    scene ++;\n    scene %= scenes.length;\n    sceneTime = 0;\n};\n\ndraw = function() {\n    textFont(f, 25);\n    textAlign(CENTER, TOP);\n    scenes[scene]();\n    // scene23();\n    sceneTime ++;\n};\ndraw();\n\n\n\n\n\n",
+    "configVersion": 4,
+    "created": "2024-08-26T16:51:46.167627Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        34,
+        103
+      ],
+      [
+        104,
+        149
+      ],
+      [
+        150,
+        153
+      ],
+      [
+        155,
+        183
+      ],
+      [
+        185,
+        205
+      ],
+      [
+        214,
+        235
+      ],
+      [
+        236,
+        257
+      ],
+      [
+        260,
+        315
+      ],
+      [
+        318,
+        343
+      ],
+      [
+        344,
+        349
+      ],
+      [
+        350,
+        354
+      ],
+      [
+        355,
+        377
+      ],
+      [
+        378,
+        383
+      ],
+      [
+        384,
+        391
+      ],
+      [
+        392,
+        457
+      ],
+      [
+        458,
+        495
+      ],
+      [
+        496,
+        502
+      ],
+      [
+        503,
+        510
+      ],
+      [
+        511,
+        527
+      ],
+      [
+        528,
+        555
+      ],
+      [
+        556,
+        580
+      ],
+      [
+        581,
+        617
+      ],
+      [
+        618,
+        645
+      ],
+      [
+        646,
+        708
+      ],
+      [
+        709,
+        715
+      ],
+      [
+        716,
+        726
+      ],
+      [
+        727,
+        732
+      ],
+      [
+        733,
+        738
+      ],
+      [
+        739,
+        742
+      ],
+      [
+        743,
+        746
+      ],
+      [
+        747,
+        761
+      ],
+      [
+        765,
+        769
+      ],
+      [
+        771,
+        777
+      ]
+    ],
+    "id": "4700083443908608"
+  },
+  "slug": "otherside-development-update-1",
+  "spinoffCount": 2,
+  "sumVotesIncremented": 46,
+  "title": "Otherside development update #1",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Otherside development update #1",
+  "upVoted": false,
+  "url": "/computer-programming/otherside-development-update-1/5550372615012352",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

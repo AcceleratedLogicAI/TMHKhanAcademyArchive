@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html>
+  <head>
+        <meta charset="utf-8">
+        <title>Minecraft's 4th Dimension (Overgrown Forests)</title>
+        <style>
+            body {
+                margin: 0;
+            }
+        </style>
+    </head>
+    <body>
+        <script type="importmap">
+          {
+            "imports": {
+              "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
+              "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"
+            }
+          }
+        </script>
+        <script src='https://cdn.jsdelivr.net/gh/josephg/noisejs@HEAD/perlin.js'></script>
+        <script src='https://cdn.jsdelivr.net/gh/photopea/UPNG.js@master/UPNG.js'></script>
+        <script src='https://cdn.jsdelivr.net/gh/gaminglemon-dev/sift-textures@main/textures4.js'></script>
+        <script type='module'>
+            import * as THREE from "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.186.1/three.module.js";
+            import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
+            
+            /**
+             * CONSTANTS
+            **/
+
+            const MAP_HEIGHT = 6;
+            const CHUNKSIZE = 16;
+            const BLOCKSIZE = 1;
+            const CHUNKS = 64;
+            const CENTER = Math.floor(Math.sqrt(CHUNKS) * CHUNKSIZE * BLOCKSIZE) / 2;
+            const SPEED = 800;
+            const RENDER_DISTANCE = 8 * CHUNKSIZE;
+        
+            /**
+             * CUSTOM FUNCTIONS 
+            **/
+            const Funcs = (function(){
+                const _Funcs = {
+                    dist: (a, b) => Math.sqrt(Math.pow(a, 2) + Math.pow(b, 2)),
+                    radToDeg: (angle) => angle * (180 / Math.PI),
+                    degToRad: (angle) => angle * (Math.PI / 180),
+                    lerp: (a, b, t) => a + (b - a) * t,
+                    map: (val, min, max, newMin, newMax) => ((val - min) / max - min) * newMax - newMin + newMin,
+                };
+                return _Funcs;
+            })();
+
+            /**
+             * USER INPUTS
+            **/
+
+            class Keys {
+                constructor(){
+                    this.keys = {
+                        'forward': ['ArrowUp', 'KeyW'],
+                        'back': ['ArrowDown', 'KeyS'],
+                        'left': ['ArrowLeft', 'KeyA'],
+                        'right': ['ArrowRight', 'KeyD'],
+                        'space': ['Space'],
+                        'inventory': ['KeyE'],
+                        // 'reset': ['KeyR'],
+                        'sneak': ['ShiftLeft'],
+                        // 'enter': ['Enter'],
+                    };
+                    for (let i = 0; i < 9; i ++){
+                        this.keys[i + 1] = [`Digit${i + 1}`];
+                    }
+                    
+                    this.pressed = {};
+                    this.released = {};
+                    this.clicked = {};
+                    
+                    document.addEventListener('keyup', (e) => {
+                        delete this.pressed[e.code];
+                        this.released[e.code] = true;
+                    });
+                    document.addEventListener('keydown', (e) => {
+                        this.pressed[e.code] = true;
+                        this.clicked[e.code] = true;
+                    });
+                }
+                update(){
+                    for (let k in this.clicked) delete this.clicked[k];
+                    for (let k in this.released) delete this.released[k];
+                }
+                keyByValue(obj, v){
+                    return Object.keys(obj).find(k => obj[k].includes(v));
+                }
+                getAction(action, key){
+                    for (let k in this.keys){
+                            for (let v = 0; v < this.keys[k].length; v ++){
+                            const value = this.keys[k][v];
+                            if (value in action){
+                                const act = this.keyByValue(this.keys, value);
+                                if (act === key) return true;
+                            }
+                        }
+                    }
+                    return false;
+                }
+                press(key){
+                    return this.getAction(this.pressed, key);
+                }
+                release(key){
+                    return this.getAction(this.released, key);
+                }
+                click(key){
+                    return this.getAction(this.clicked, key);
+                }
+            }
+            let keys = new Keys();
+
+            class Mouse {
+                constructor(config){
+                    this.x = window.innerWidth / 2;
+                    this.y = window.innerHeight / 2;
+                    
+                    this.clicked = false;
+                    this.released = false;
+                    this.pressed = false;
+                    
+                    document.addEventListener('mouseup', () => {
+                        this.released = true;
+                        this.clicked = false;
+                        this.pressed = false;
+                    });
+                    document.addEventListener('mousedown', () => {
+                        this.released = false;
+                        this.clicked = true;
+                        this.pressed = true;
+                    });
+                    document.body.addEventListener('mousemove', (e) => {
+                        this.x = e.clientX;
+                        this.y = e.clientY;
+                    });
+                }
+                update(){
+                    // this.x = mouseX;
+                    // this.y = mouseY;
+                    this.clicked = false;
+                    this.released = false;
+                }
+            }
+            let mouse = new Mouse(); 
+            
+            
+            // TEXTURES / TEXTURE MAPPING
+
+            /**
+             * Return a texture from a base64 string
+             * 
+             * @param {string} base64 - Base64 of image
+             * @returns {THREE.DataTexture} texture - Texture from base64
+            **/
+            const textureFromBase64 = (base64) => {
+                const pixelData = Uint8Array.fromBase64(base64.slice(22));
+                const decoded = UPNG.decode(pixelData.buffer);
+                const rgba = new Uint8Array(UPNG.toRGBA8(decoded)[0]);
+                const texture = new THREE.DataTexture(
+                    rgba, decoded.width, decoded.height, THREE.RGBAFormat
+                );
+                texture.flipY = true;
+                texture.colorSpace = THREE.SRGBColorSpace;
+                texture.needsUpdate = true;
+                return texture;
+            }
+
+            const grass_side = textureFromBase64(grass_side_texture);
+            const grass_top = textureFromBase64(grass_top_texture);
+            const dirt = textureFromBase64(dirt_texture);
+            const stalks = textureFromBase64(stalks_texture);
+            const fronds = textureFromBase64(fronds_texture);
+            const chard = textureFromBase64(chard_texture);
+            const willow_log_side = textureFromBase64(willow_log_texture);
+            const willow_log_top = textureFromBase64(willow_log_top_texture);
+            const willow_leaf = textureFromBase64(willow_leaf_texture);
+            const ichor = textureFromBase64(ichor_texture);
+            
+            const materials = {
+                grass: [
+                    new THREE.MeshStandardMaterial({ map: grass_side }), // Left
+                    new THREE.MeshStandardMaterial({ map: grass_side }), // Right
+                    new THREE.MeshStandardMaterial({ map: grass_top }), // Top
+                    new THREE.MeshStandardMaterial({ map: dirt }), // Bottom
+                    new THREE.MeshStandardMaterial({ map: grass_side }), // Front
+                    new THREE.MeshStandardMaterial({ map: grass_side }), // Back
+                ],
+                dirt: new THREE.MeshStandardMaterial({ map: dirt }),
+                stalks: new THREE.MeshBasicMaterial({ map: stalks, transparent: true, side: THREE.DoubleSide }),
+                fronds: new THREE.MeshBasicMaterial({ map: fronds, transparent: true, side: THREE.DoubleSide }),
+                chard: new THREE.MeshBasicMaterial({ map: chard, transparent: true, side: THREE.DoubleSide }),
+                willow_log: [
+                    new THREE.MeshStandardMaterial({ map: willow_log_side }), // Left
+                    new THREE.MeshStandardMaterial({ map: willow_log_side }), // Right
+                    new THREE.MeshStandardMaterial({ map: willow_log_top }), // Top
+                    new THREE.MeshStandardMaterial({ map: willow_log_top }), // Bottom
+                    new THREE.MeshStandardMaterial({ map: willow_log_side }), // Front
+                    new THREE.MeshStandardMaterial({ map: willow_log_side }), // Back
+                ],
+                willow_leaf: new THREE.MeshBasicMaterial({ map: willow_leaf, transparent: true, }),
+                ichor: new THREE.MeshBasicMaterial({ map: ichor, transparent: true })
+            };
+
+
+            class Tree {
+                /**
+                 * Create a new willow tree
+                 * 
+                 * @param {config} - Configure position of tree
+                 * @param {config.pos} - Tree coordinates
+                 * @param {config.chunk} - Chunk the tree belongs to
+                **/
+                static map = [
+                    [
+                        "   ",
+                        "",
+                        "  x",
+                    ],
+                    [
+                        "",
+                        "",
+                        "  x",
+                    ],
+                    [
+                        "   ",
+                        "",
+                        "  x",
+                        "  ",
+                    ],
+                    [
+                        "",
+                        "",
+                        "  x",
+                    ],
+                    [
+                        "",
+                        "",
+                        "  x",
+                    ],
+                    [
+                        "#####",
+                        "#####",
+                        "##x##",
+                        "#####",
+                        "#####",
+                    ],
+                    [
+                        "#####",
+                        "#####",
+                        "#####",
+                        "#####",
+                        "#####",
+                    ],
+                    [
+                        " ### ",
+                        "#####",
+                        "#####",
+                        "#####",
+                        " ### ",
+                    ],
+                    [
+                        "",
+                        " ### ",
+                        "#####",
+                        " ###",
+                    ],
+                ];
+                static charMap = {
+                    "x" : "willow_log",
+                    "#" : "willow_leaf"
+                };
+                
+
+                constructor(config){
+                    this.pos = config.pos;
+                    this.chunk = config.chunk;
+                }
+
+                /**
+                 * Add meshes to chunk instances
+                **/
+                generate(){
+                    const matrix = this.chunk.matrix;
+                    const instances = this.chunk.instances;
+                    const map = Tree.map;
+                    const charMap = Tree.charMap;
+
+                    for (let y = 0; y < map.length; y ++){
+                        for (let z = 0; z < map[y].length; z ++){
+                            for (let x = 0; x < map[y][z].length; x ++){
+                                const char = map[y][z][x];
+                                const block = charMap[char];
+                                const X = this.pos.x + x;
+                                const Y = this.pos.y + y;
+                                const Z = this.pos.z + z;
+
+                                if (char !== ' ' && block){
+                                    this.chunk.matrix.setPosition(X, Y, Z);
+                                    this.chunk.instances[block].setMatrixAt(this.chunk.counts[block], matrix);
+                                    this.chunk.counts[block] ++;
+                                    this.chunk.instances[block].needsUpdate = true;
+                                }
+
+                            }
+                        }
+                    }
+                }
+            }
+            
+            noise.seed(Math.random());
+            class Chunk {
+                /**
+                 * Create a new 16 x 16 chunk
+                 * 
+                 * @param {Simulator} sim - Pass values from executor
+                 * @param {number} x - X coordinate (per chunk)
+                 * @param {number} z - Z coordinate (per chunk)
+                **/
+                constructor(sim, x, z){
+                    this.sim = sim;
+
+                    this.x = x;
+                    this.z = z;
+
+                    this.loaded = false;
+
+                    const total = Math.pow(CHUNKSIZE, 2) * MAP_HEIGHT * 2;
+                    this.instances = {
+                        dirt: new THREE.InstancedMesh(new THREE.BoxGeometry(BLOCKSIZE, BLOCKSIZE, BLOCKSIZE), materials.dirt, total),
+                        grass: new THREE.InstancedMesh(new THREE.BoxGeometry(BLOCKSIZE, BLOCKSIZE, BLOCKSIZE), materials.grass, total),
+                        stalks: new THREE.InstancedMesh(new THREE.PlaneGeometry(BLOCKSIZE, BLOCKSIZE), materials.stalks, total),
+                        chard: new THREE.InstancedMesh(new THREE.PlaneGeometry(BLOCKSIZE, BLOCKSIZE), materials.chard, total),
+                        fronds: new THREE.InstancedMesh(new THREE.PlaneGeometry(BLOCKSIZE, BLOCKSIZE), materials.fronds, total),
+                        water: new THREE.InstancedMesh(new THREE.BoxGeometry(BLOCKSIZE, BLOCKSIZE, BLOCKSIZE), materials.water, total),
+                        willow_log: new THREE.InstancedMesh(new THREE.BoxGeometry(BLOCKSIZE, BLOCKSIZE, BLOCKSIZE), materials.willow_log, total),
+                        willow_leaf: new THREE.InstancedMesh(new THREE.BoxGeometry(BLOCKSIZE, BLOCKSIZE, BLOCKSIZE), materials.willow_leaf, total),
+                        ichor: new THREE.InstancedMesh(new THREE.BoxGeometry(BLOCKSIZE, BLOCKSIZE, BLOCKSIZE), materials.ichor, total),
+                    };
+                    this.matrix = new THREE.Matrix4();
+                    this.counts = {
+                        grass: 0,
+                        dirt: 0,
+                        stalks: 0,
+                        chard: 0,
+                        fronds: 0,
+                        willow_log: 0,
+                        willow_leaf: 0,
+                        ichor: 0,
+                    };
+
+                    this.trees = [];
+                }
+
+                /**
+                 * Remove instances once chunk is over render distance
+                **/
+                kill(){
+                    Object.values(this.instances).forEach(mesh => {
+                        this.sim.scene.remove(mesh);
+                        mesh.dispose();
+                    });
+                    this.loaded = false;
+                }
+                
+                /**
+                 * Generate chunk using 2D noise (x, z)
+                **/
+                generate(){
+                    const scene = this.sim.scene;
+                    const scales = {
+                        height: 40,
+                        mountains: 100,
+                        trees: 1,
+                    };
+
+                    let instanceIndex = 0;
+                    let counts = this.counts;
+
+                    const matrix = this.matrix;
+                    const foilageRotations = [
+                        new THREE.Matrix4(), new THREE.Matrix4()
+                    ];
+                    foilageRotations.forEach((r, index) => {
+                        const angle = index === 0 ? Math.PI / 4 : -Math.PI / 4;
+                        r.makeRotationY(angle);
+                    });
+
+                    let emptyPositions = [];
+
+                    const genFoilage = (temp, name, pos) => {
+                        for (let i = 0; i <= 1; i ++){
+                            matrix.setPosition(pos.x, pos.y, pos.z);
+                            matrix.multiply(foilageRotations[i]);
+                            this.instances[name].setMatrixAt(counts[name], matrix);
+
+                            matrix.copy(temp);
+                            counts[name] ++;
+                        }
+                    }
+                    const getNoise = (x, z, scale) =>  noise.simplex2(x / scale, z / scale);
+                    for (let z = 0; z < CHUNKSIZE; z ++){
+                        for (let x = 0; x < CHUNKSIZE; x ++){
+                            const tempMatrix = matrix.clone();
+                            
+                            const globalX = (this.x * CHUNKSIZE) + x;
+                            const globalZ = (this.z * CHUNKSIZE) + z;
+
+                            const height = getNoise(globalX, globalZ, scales.height);
+                            const mountainWeight = getNoise(globalX + 200, globalZ + 200, scales.mountains);
+                            const treeWeight = getNoise(globalX + 500, globalZ + 500, scales.trees);
+
+                            this.globalX = globalX, this.globalZ = globalZ;
+
+                            const X = globalX * BLOCKSIZE;
+                            const H = MAP_HEIGHT - Math.floor(height * mountainWeight*2 * MAP_HEIGHT);
+                            const Z = globalZ * BLOCKSIZE;
+                            for (let y = 0; y <= H; y ++){
+                                if (y < H && H > 8){
+                                    matrix.setPosition(X, y, Z);
+                                    this.instances.dirt.setMatrixAt(counts.dirt, matrix);
+                                    counts.dirt ++;
+                                } else if (y === H) {
+                                    matrix.setPosition(X, y, Z);
+                                    this.instances.grass.setMatrixAt(counts.grass, matrix);
+                                    counts.grass ++;
+                                }
+                            }
+                            
+                            if (H < 4){
+                                for (let y = 0; y < 4; y ++){
+                                    emptyPositions.push({ X, y, Z })
+                                }
+                            }
+                            if (treeWeight > 0.99 && H > 4){
+                                this.trees.push(new Tree({
+                                    pos: new THREE.Vector3(X, H, Z),
+                                    chunk: this,
+                                }));
+                            }
+                            
+                            if (H > 4){
+                                if (Math.random() < 0.1){
+                                    genFoilage(tempMatrix, "stalks", new THREE.Vector3(X, H + 1, Z));
+                                } else if (Math.random() < 0.07){
+                                    genFoilage(tempMatrix, "fronds", new THREE.Vector3(X, H + 1, Z));
+                                } else if (Math.random() < 0.04){
+                                    genFoilage(tempMatrix, "chard", new THREE.Vector3(X, H + 1, Z));
+                                }
+                            }
+                        }
+                    }
+
+                    // Generate lakes to fill empty holes
+                    emptyPositions.forEach(pos => {
+                        matrix.setPosition(pos.X, pos.y, pos.Z);
+                        this.instances.ichor.setMatrixAt(counts.ichor, matrix);
+                        counts.ichor ++;
+                    });
+
+                    for (let i = 0; i < this.trees.length; i ++){
+                        if (i === 0 || this.trees[i].loaded){
+                            this.trees[i].generate();
+                        }
+                    }
+
+                    Object.keys(this.instances).forEach((instance, index) => {
+                        const inst = this.instances[instance];
+                        this.instances[instance].count = counts[instance];
+                        this.instances[instance].instanceMatrix.needsUpdate = true;
+                        scene.add(this.instances[instance]);
+                    });
+                    
+                    const axesHelper = new THREE.AxesHelper(16);
+                    axesHelper.position.set(this.globalX, MAP_HEIGHT, this.globalZ);
+                    // scene.add(axesHelper);
+                    this.loaded = true;
+                }
+
+                /**
+                 * Update chunk to check for neighboring chunks and
+                 * add a chunk to queue if player approaches the edge
+                **/
+                update(chunks, position){
+                    /** Neighbors follow (x, z) coordinate format **/
+                    const possibleNeighbors = [
+                        "-1,0",
+                        "1,0",
+                        "0,-1",
+                        "0,1",
+                        "1,-1",
+                        "-1,1",
+                        "-1,-1",
+                        "1,1"
+                    ];
+                    const neighbors = [];
+                    chunks.forEach(chunk => {
+                        const dx = chunk.x - this.x;
+                        const dz = chunk.z - this.z;
+                        if (Math.abs(dz) <= 1 &&
+                            Math.abs(dx) <= 1 &&
+                            !(dx === 0 && dz === 0)){
+                                neighbors.push(`${dx},${dz}`);
+                            }
+                    });
+                    const missing = possibleNeighbors.filter(chunk => !neighbors.includes(chunk));
+                    if (position.x > this.globalX - CHUNKSIZE && 
+                        position.x < this.globalX + CHUNKSIZE * 2 &&
+                        position.z > this.globalZ - CHUNKSIZE &&
+                        position.z < this.globalZ + CHUNKSIZE * 2 && 
+                        missing.length > 0){
+                        missing.forEach(pos => {
+                            const [x, z] = pos.split(",").map(Number);
+                            const queue = this.sim.manager.queue;
+                            const newChunk = new Chunk(this.sim, this.x + x, this.z + z);
+                            const duplicate = !(queue.some(chunk => chunk.x === this.x + x && chunk.z === this.z + z)) && !(this.sim.manager.chunks.some(chunk => chunk.x === this.x + x && chunk.z === this.z + z));
+                            if (duplicate) queue.push(newChunk);
+                                // console.log("Generating chunk at", this.x+x,",",this.z+z);
+                        });
+                    }
+                }
+            }
+
+            class WorldManager {
+                /**
+                 * Manage chunk generation
+                 * 
+                 * @param {Simulation} sim - Pass values from executor
+                 * @param {number} num - Amount of initial chunks
+                **/
+                constructor(sim, num){
+                    this.sim = sim;
+
+                    this.chunks = [];
+                    this.queue = [];
+                    this.chunkCooldown = 60;
+
+                    this.num = num;
+                    this.chunksLoaded = 0;
+
+                    this.loaded = false;
+                }
+
+                /**
+                 * Load initial chunks
+                **/
+                load(){
+                    let x = 0;
+                    let z = 0;
+                    for (let i = 0; i < this.num; i ++){
+                        if (this.chunks.length === 0 || this.chunks[i - 1].loaded){
+                            this.chunks.push(new Chunk(this.sim, x, z));
+                            this.chunks[i].generate();
+                        }
+                        x ++;
+                        if (x >= Math.floor(Math.sqrt(this.num))){
+                            z ++;
+                            x = 0;
+                        }
+                        this.chunksLoaded ++;
+                    }
+                    this.loaded = true;
+                }
+
+                /**
+                 * Generate new chunks in queue and remove them once
+                 * they have loaded
+                **/
+                handleQueue(){
+                    if (this.queue.length > 0){
+                        const chunk = this.queue[0];
+                        if (!chunk.loaded){
+                            this.chunks.push(this.queue.shift());
+                        }
+                    }
+                    this.chunks.forEach(chunk => {
+                        chunk.update(this.chunks, this.sim.camera.position);
+                    });
+                }
+
+                /**
+                 * Generate any chunks in queue
+                **/
+                update(){
+                    this.chunks.forEach(chunk => {
+                        if (!chunk.loaded){
+                            chunk.generate();
+                        }
+                    });
+                }
+
+                /**
+                 * Remove any chunks that are above render 
+                **/
+                cleanup(position){
+                    for (let i = this.chunks.length - 1; i >= 0; i --){
+                        const chunk = this.chunks[i];
+
+                        const dx = position.x - chunk.globalX;
+                        const dz = position.z - chunk.globalZ;
+                        const dist = Funcs.dist(dx, dz);
+                        
+                        if (dist > RENDER_DISTANCE){
+                            chunk.kill();
+                            this.chunks.splice(i, 1);
+                        }
+                    }
+                }
+
+                /**
+                 * Bundle and execute
+                **/
+                run(){
+                    if (!this.loaded) this.load();
+                    this.handleQueue();
+                    this.update();
+                    this.cleanup(this.sim.camera.position);
+                }
+            }
+
+            class Simulation {
+                /**
+                 * Handle rendering, world physics, and terrain generation
+                 * 
+                **/
+                constructor(){
+                    /**
+                     *  THREE.JS SETUP
+                    **/
+                    this.scene = new THREE.Scene();
+                    
+                    this.camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.01, 128);
+                    this.camera.position.set(CENTER, MAP_HEIGHT + 8, CENTER);
+                    this.camera.rotation.reorder("YXZ");
+                    
+                    this.renderer = new THREE.WebGLRenderer();
+                    this.renderer.setSize(window.innerWidth, window.innerHeight);
+                    document.body.appendChild(this.renderer.domElement);
+                    
+                    this.controls = new PointerLockControls(this.camera, this.renderer.domElement);
+                    this.controls.pointerSpeed = 1.8;
+                    document.body.addEventListener("click", () => {
+                        this.controls.lock();
+                    })
+                    
+                    this.ambientLight = new THREE.AmbientLight(0xFFFFFF, 0.3)
+                    this.light = new THREE.DirectionalLight(0xFFFFFF, 2);
+                    this.light.position.set(10, 20, 10);
+                    this.scene.add(this.light);
+                    this.scene.add(this.ambientLight);
+
+                    this.scene.fog = new THREE.FogExp2(this.scene.background, 0.01);
+
+                    const shape = new THREE.SphereGeometry(128, 128, 128);
+                    const backgroundMaterial = new THREE.MeshBasicMaterial({
+                        map: ichor,
+                        side: THREE.DoubleSide
+                    });
+
+                    this.backgroundSphere = new THREE.Mesh(shape, backgroundMaterial);
+
+                    this.backgroundSphere.position.set(this.camera.position.x, this.camera.position.y, this.camera.position.z);
+
+                    this.scene.add(this.backgroundSphere);
+
+                    /**
+                     * TERRAIN MANAGEMENT
+                    **/
+
+                    this.manager = new WorldManager(this, CHUNKS);
+
+                    /**
+                     * MOVEMENT
+                    **/
+
+                    this.vel = new THREE.Vector3();
+                    this.dir = new THREE.Vector3();
+                    this.prevTime = performance.now();
+                }
+
+                /**
+                 * Update all functions
+                **/
+                run = () => {
+                    requestAnimationFrame(this.run);
+                    this.renderer.render(this.scene, this.camera);
+                    this.move();
+                    this.manager.run();
+                    this.backgroundSphere.position.set(this.camera.position.x, this.camera.position.y, this.camera.position.z);
+                }
+
+                /**
+                 * Initiate rendering
+                **/
+                start(){
+                    if (this.running) return;
+                    this.running = true;
+                    this.prevTime = performance.now();
+                    requestAnimationFrame(this.run);
+                }
+                
+                /**
+                 * Handle player movement
+                **/
+                move(){
+                    const time = performance.now();
+                    const delta = (time - this.prevTime) / 1000;
+
+                    const vel = this.vel, dir = this.dir;
+                    if (this.controls.isLocked){
+                        vel.x = vel.x * 10 * delta;
+                        vel.z = vel.z * 10 * delta;
+                        if (keys.press('space')) {
+                            vel.y = 0.4;
+                        } else if (keys.press('sneak')) {
+                            vel.y = -0.4;
+                        } else {
+                            vel.y = 0;
+                        }
+
+                        dir.z = Number(keys.press('forward')) - Number(keys.press('back'));
+                        dir.x = Number(keys.press('right')) - Number(keys.press('left'));
+                        dir.normalize();
+
+                        if (keys.press('forward') || keys.press('back')){
+                            vel.z -= dir.z * SPEED * delta;
+                        }
+                        if (keys.press('right') || keys.press('left')){
+                            vel.x -= dir.x * SPEED * delta;
+                        }
+
+                        this.controls.moveForward(-vel.z * delta);
+                        this.controls.moveRight(-vel.x * delta);
+                        this.camera.position.y += vel.y;
+                    }
+                    this.prevTime = time;
+                }
+            }
+
+            const sim = new Simulation();
+            sim.start();
+            
+        </script>
+                <!-- Thumbnail script by SwankyMan (1/29/2026 | v3.2) at https://www.khanacademy.org/computer-programming/pic2pix-2/6029058910044160 -->
+        <script type="module">(()=>{const M=600,b=document.body,i=b.appendChild(Object.assign(document.createElement("input"),{type:"file",accept:"image/*",style:"display:none"})),c=b.appendChild(Object.assign(document.createElement("canvas"),{style:"position:fixed;top:0;left:0;z-index:2147483647;display:block;pointer-events:none;"})),x=c.getContext("2d");addEventListener("keydown",e=>e.key==="Escape"&&i.click());i.onchange=async()=>{const f=i.files[0];if(!f) return;const g=await createImageBitmap(f),w=g.width>M?M:g.width,h=g.width>M?g.height*M/g.width:g.height;c.width=w;c.height=h;x.drawImage(g,0,0,w,h);x.putImageData(x.getImageData(0,0,w,h),0,0);parent.html2canvas=()=>top.postMessage(c.toDataURL(),"*");};})();</script>
+        <!-- <script> -->
+    </body>
+</html>
+
+<script>
+/**
+ * MINECRAFT'S 4th DIMENSION, THE SIFT
+ * (The Overgrown Forests from Mielon's The Sift Mod)
+ * 
+ * Lemon Games 2026
+ * 
+ * @CREDITS
+ * Three.js - 3D library used to make all of this
+ * Gemini - Help with learning Three, optimizations, bug hunting
+ * Swankyman - Thumbnail script
+ * Mielon (Modrinth) - Textures, mod creator which this program is based off of
+ * elanthis (Github) - UPNG Library used to create textures
+ * josephg (Github) - Perlin/Simplex noise functions
+**/
+</script>

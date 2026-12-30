@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CUB3D V0.2</title>
+    <style>
+        body { margin: 0; overflow: hidden; background: #000; font-family: roboto; }
+        #instructions {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            color: white; text-align: center; background: rgba(0,0,0,0.8); padding: 30px;
+            border: 2px solid #ff006e; cursor: pointer; border-radius: 10px; z-index: 10;
+        }
+        #crosshair {
+            position: absolute; top: 50%; left: 50%; width: 6px; height: 6px;
+            background: rgba(255,255,255,0.7); transform: translate(-50%, -50%);
+            border-radius: 50%; pointer-events: none; display: none; z-index: 10;
+        }
+        /* Editor UI */
+        #editorUI {
+            position: absolute; top: 10px; left: 10px; color: #00f5d4; display: none; 
+            background: rgba(0,0,0,0.7); padding: 15px; border-radius: 5px; 
+            font-family: monospace; font-size: 14px; pointer-events: none; z-index: 20;
+            border: 1px solid #00f5d4;
+        }
+        /* Game UI */
+        #coinHUD {
+            position: absolute; top: 20px; right: 20px; color: #ffd700; 
+            font-size: 24px; font-weight: bold; text-shadow: 2px 2px 0 #000; 
+            pointer-events: none; z-index: 10; display: block;
+        }
+        #winScreen {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            color: #ffd700; font-size: 60px; font-weight: bold; text-shadow: 4px 4px 0 #000;
+            pointer-events: none; z-index: 30; display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="instructions">
+        <h1 style="margin-top:0; color: #ffeb3b;">CUB3D</h1>
+        <p>CLICK TO PLAY</p>
+        <p style="color: #ccc; font-size: 14px;">(W,A,S,D = Move | SPACE = Jump | MOUSE = Look [Inverted])</p>
+        
+    </div>
+    
+    <div id="crosshair"></div>
+    <div id="coinHUD">Coins: 0 / 0</div>
+    <div id="winScreen">YOU WIN!</div>
+
+    <div id="editorUI">
+        <b style="color: #ffeb3b;">--- EDITOR MODE ---</b><br><br>
+        [ 1 ] Brush: Static Block<br>
+        [ 2 ] Brush: Moving Block<br>
+        [ 3 ] Brush: Coin<br><br>
+        [ ARROWS ] Nudge X / Z<br>
+        [ T / G ] Nudge Up / Down<br><br>
+        [ ENTER ] Place Object<br>
+        <span style="color: #ff006e;">[ BACKSPACE ] Delete Looked-at Object</span><br>
+        [ O ] Export Level Data<br>
+        [ P ] Exit Editor
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        var scene, camera, renderer, player;
+        var moveForward = false, moveBackward = false, moveLeft = false, moveRight = false, canJump = false;
+        var velocity = new THREE.Vector3();
+        var rotationY = 0;
+        var rotationX = 0; 
+        var isLocked = false;
+        
+        var collidables = []; 
+        var playerBox = new THREE.Box3(); 
+        var raycaster = new THREE.Raycaster();
+
+        // --- COIN VARIABLES ---
+        var coins = [];
+        var totalCoins = 0;
+        var collectedCoins = 0;
+        var coinGeo = new THREE.CylinderGeometry(0.5, 0.5, 0.15, 16);
+        coinGeo.rotateX(Math.PI / 2); 
+        var coinMat = new THREE.MeshPhongMaterial({ color: 0xffd700, emissive: 0x664400, shininess: 100 });
+
+        // --- LEVEL EDITOR VARIABLES ---
+        var isEditorMode = false;
+        var brushType = 1; 
+        var previewMesh;
+        var manualOverride = false; 
+        var editorUI = document.getElementById('editorUI');
+        
+        // Selection variables
+        var editorRaycaster = new THREE.Raycaster();
+        var selectedMesh = null;
+
+        var levelData = [
+            { x: 0, y: -0.5, z: 0, w: 100, h: 1, d: 100, color: 0x222222 }, 
+            { x: 0, y: 0.5, z: -10, w: 8, h: 1, d: 4, color: 0x3a86ff },
+            { type: 'coin', x: 0, y: 1.5, z: -10 },
+            
+            { x: 0, y: 1.5, z: -14, w: 8, h: 1, d: 4, color: 0x3a86ff },
+            { x: 0, y: 2.5, z: -18, w: 8, h: 1, d: 4, color: 0x3a86ff },
+            { x: 0, y: 3.5, z: -28, w: 12, h: 1, d: 12, color: 0x8338ec },
+            { type: 'coin', x: 0, y: 4.5, z: -28 },
+            
+            { x: 12, y: 3.5, z: -28, w: 4, h: 1, d: 4, color: 0xff006e, moveAxis: 'z', moveRange: 12, moveSpeed: 1.5 },
+            { x: 20, y: 4.5, z: -28, w: 4, h: 1, d: 4, color: 0xffbe0b, moveAxis: 'y', moveRange: 4, moveSpeed: 2 },
+            
+            { x: 28, y: 5.5, z: -28, w: 4, h: 1, d: 4, color: 0x00f5d4 },
+            { type: 'coin', x: 28, y: 6.5, z: -28 },
+            
+            { x: -10, y: 5, z: -28, w: 2, h: 10, d: 20, color: 0x4caf50 } 
+        ];
+
+        var instructions = document.getElementById('instructions');
+        var crosshair = document.getElementById('crosshair');
+
+        function updateCoinUI() {
+            document.getElementById('coinHUD').innerText = "Coins: " + collectedCoins + " / " + totalCoins;
+            if (totalCoins > 0 && collectedCoins >= totalCoins) {
+                document.getElementById('winScreen').style.display = 'block';
+            } else {
+                document.getElementById('winScreen').style.display = 'none'; // Hide if coins are deleted and requirements drop
+            }
+        }
+
+        function createCoin(data) {
+            var mesh = new THREE.Mesh(coinGeo, coinMat.clone()); // Cloned material to allow independent highlighting
+            mesh.position.set(data.x, data.y, data.z);
+            
+            // Store reference to its data for easy deletion
+            mesh.userData = {
+                isCoin: true,
+                levelDataRef: data
+            };
+            
+            scene.add(mesh);
+            coins.push(mesh);
+            totalCoins++;
+            updateCoinUI();
+        }
+
+        function createPlatform(data) {
+            var geo = new THREE.BoxGeometry(data.w, data.h, data.d);
+            var mat = new THREE.MeshPhongMaterial({ color: data.color });
+            var mesh = new THREE.Mesh(geo, mat);
+            mesh.position.set(data.x, data.y, data.z);
+            scene.add(mesh);
+            
+            mesh.updateMatrixWorld();
+            mesh.userData = {
+                box: new THREE.Box3().setFromObject(mesh),
+                isMoving: !!data.moveAxis,
+                startX: data.x,
+                startY: data.y,
+                startZ: data.z,
+                moveAxis: data.moveAxis,
+                moveRange: data.moveRange || 0,
+                moveSpeed: data.moveSpeed || 1,
+                levelDataRef: data // Store reference to its data for easy deletion
+            };
+            collidables.push(mesh);
+        }
+
+        function init() {
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x1a1a2e);
+            scene.fog = new THREE.Fog(0x1a1a2e, 0, 80);
+
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            document.body.appendChild(renderer.domElement);
+
+            scene.add(new THREE.HemisphereLight(0xeeeeff, 0x777788, 0.75));
+            var dirLight = new THREE.DirectionalLight(0xffffff, 0.5);
+            dirLight.position.set(20, 40, 20);
+            scene.add(dirLight);
+
+            var playerGeo = new THREE.BoxGeometry(1, 2, 1);
+            var playerMat = new THREE.MeshPhongMaterial({ color: 0x00bbf9 });
+            player = new THREE.Mesh(playerGeo, playerMat);
+            player.position.set(0, 5, 0); 
+            player.userData.standingOn = null; 
+            scene.add(player);
+
+            // Create Editor Preview Mesh
+            var previewGeo = new THREE.BoxGeometry(4, 1, 4);
+            var previewMat = new THREE.MeshBasicMaterial({ color: 0x00f5d4, wireframe: true });
+            previewMesh = new THREE.Mesh(previewGeo, previewMat);
+            previewMesh.visible = false;
+            scene.add(previewMesh);
+
+            // Build initial level
+            levelData.forEach(function(data) {
+                if (data.type === 'coin') {
+                    createCoin(data);
+                } else {
+                    createPlatform(data);
+                }
+            });
+
+            window.addEventListener('resize', onWindowResize, false);
+        }
+
+        instructions.addEventListener('click', function() {
+            document.body.requestPointerLock();
+        });
+
+        document.addEventListener('pointerlockchange', function() {
+            isLocked = (document.pointerLockElement === document.body);
+            instructions.style.display = isLocked ? 'none' : 'block';
+            crosshair.style.display = isLocked ? 'block' : 'none';
+        });
+
+        document.addEventListener('mousemove', function(e) {
+            if (isLocked) {
+                rotationY -= (e.movementX || 0) * 0.002;
+                rotationX += (e.movementY || 0) * 0.002; 
+                rotationX = Math.max(-1.5, Math.min(1.5, rotationX));
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            switch (e.keyCode) {
+                case 87: moveForward = true; break; // W
+                case 65: moveLeft = true; break;    // A
+                case 83: moveBackward = true; break;// S
+                case 68: moveRight = true; break;   // D
+                case 32: // Space
+                    if (canJump) { 
+                        velocity.y = 25; 
+                        canJump = false; 
+                        player.userData.standingOn = null; 
+                    } 
+                    break;
+                
+                // --- EDITOR CONTROLS ---
+                case 80: // P - Toggle Editor Mode
+                    isEditorMode = !isEditorMode;
+                    previewMesh.visible = isEditorMode;
+                    editorUI.style.display = isEditorMode ? 'block' : 'none';
+                    manualOverride = false;
+                    
+                    // Clear selection highlight when exiting editor
+                    if (!isEditorMode && selectedMesh) {
+                        selectedMesh.material.emissive.copy(selectedMesh.userData.origEmissive);
+                        selectedMesh = null;
+                    }
+                    break;
+                case 49: // 1 - Static Brush
+                    if (isEditorMode) {
+                        brushType = 1;
+                        previewMesh.scale.set(1, 1, 1); 
+                        previewMesh.material.color.setHex(0x00f5d4); 
+                    }
+                    break;
+                case 50: // 2 - Moving Brush
+                    if (isEditorMode) {
+                        brushType = 2;
+                        previewMesh.scale.set(1, 1, 1); 
+                        previewMesh.material.color.setHex(0xff006e); 
+                    }
+                    break;
+                case 51: // 3 - Coin Brush
+                    if (isEditorMode) {
+                        brushType = 3;
+                        previewMesh.scale.set(0.25, 1, 0.25); 
+                        previewMesh.material.color.setHex(0xffd700); 
+                    }
+                    break;
+                
+                // --- NUDGE CONTROLS ---
+                case 38: if (isEditorMode) { previewMesh.position.z -= 0.5; manualOverride = true; } break;
+                case 40: if (isEditorMode) { previewMesh.position.z += 0.5; manualOverride = true; } break;
+                case 37: if (isEditorMode) { previewMesh.position.x -= 0.5; manualOverride = true; } break;
+                case 39: if (isEditorMode) { previewMesh.position.x += 0.5; manualOverride = true; } break;
+                case 84: if (isEditorMode) { previewMesh.position.y += 0.5; manualOverride = true; } break;
+                case 71: if (isEditorMode) { previewMesh.position.y -= 0.5; manualOverride = true; } break;
+
+                case 13: // Enter - Place Object
+                    if (isEditorMode) {
+                        if (brushType === 3) {
+                            var newCoinData = {
+                                type: 'coin',
+                                x: previewMesh.position.x,
+                                y: previewMesh.position.y,
+                                z: previewMesh.position.z
+                            };
+                            levelData.push(newCoinData);
+                            createCoin(newCoinData);
+                        } else {
+                            var blockWidth = 4, blockHeight = 1, blockDepth = 4;
+                            var newData = {
+                                x: previewMesh.position.x,
+                                y: previewMesh.position.y,
+                                z: previewMesh.position.z,
+                                w: blockWidth, h: blockHeight, d: blockDepth,
+                                color: brushType === 1 ? 0x00f5d4 : 0xff006e
+                            };
+                            
+                            if (brushType === 2) {
+                                newData.moveAxis = 'y'; 
+                                newData.moveRange = 4;
+                                newData.moveSpeed = 2;
+                            }
+
+                            levelData.push(newData);
+                            createPlatform(newData);
+                        }
+                    }
+                    break;
+
+                case 8:  // Backspace - Delete Selected Object
+                case 46: // Delete - Delete Selected Object
+                    if (isEditorMode && selectedMesh) {
+                        // 1. Remove from scene
+                        scene.remove(selectedMesh);
+
+                        // 2. Remove from levelData array
+                        var dataRef = selectedMesh.userData.levelDataRef;
+                        var dataIndex = levelData.indexOf(dataRef);
+                        if (dataIndex > -1) {
+                            levelData.splice(dataIndex, 1);
+                        }
+
+                        // 3. Remove from proper tracking array
+                        if (selectedMesh.userData.isCoin) {
+                            var coinIdx = coins.indexOf(selectedMesh);
+                            if (coinIdx > -1) coins.splice(coinIdx, 1);
+                            totalCoins--;
+                            updateCoinUI();
+                        } else {
+                            var colIdx = collidables.indexOf(selectedMesh);
+                            if (colIdx > -1) collidables.splice(colIdx, 1);
+                        }
+
+                        selectedMesh = null;
+                    }
+                    break;
+
+                case 79: // O - Export Variable
+                    if (isEditorMode) {
+                        document.exitPointerLock();
+                        
+                        var lines = levelData.map(function(d) {
+                            if (d.type === 'coin') {
+                                return "            { type: 'coin', x: " + d.x + ", y: " + d.y + ", z: " + d.z + " }";
+                            }
+                            
+                            var hexColor = "0x" + d.color.toString(16).padStart(6, '0');
+                            var baseStr = "            { x: " + d.x + ", y: " + d.y + ", z: " + d.z + 
+                                          ", w: " + d.w + ", h: " + d.h + ", d: " + d.d + 
+                                          ", color: " + hexColor;
+                            
+                            if (d.moveAxis) {
+                                baseStr += ", moveAxis: '" + d.moveAxis + "', moveRange: " + d.moveRange + ", moveSpeed: " + d.moveSpeed;
+                            }
+                            
+                            return baseStr + " }";
+                        });
+
+                        var finalOutput = "var levelData = [\n" + lines.join(",\n") + "\n        ];";
+                        prompt("Copy your new Level Data array below:", finalOutput);
+                    }
+                    break;
+            }
+        });
+
+        document.addEventListener('keyup', function(e) {
+            switch (e.keyCode) {
+                case 87: moveForward = false; break;
+                case 65: moveLeft = false; break;
+                case 83: moveBackward = false; break;
+                case 68: moveRight = false; break;
+            }
+        });
+
+        var prevTime = performance.now();
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            if (isLocked) {
+                var time = performance.now();
+                var delta = (time - prevTime) / 1000;
+                if (delta > 0.1) delta = 0.1;
+
+                // --- EDITOR LOGIC ---
+                if (isEditorMode) {
+                    // Preview Positioning
+                    if (!manualOverride) {
+                        var dir = new THREE.Vector3();
+                        camera.getWorldDirection(dir);
+                        var targetPos = camera.position.clone().add(dir.multiplyScalar(10));
+                        var snap = function(val) { return Math.round(val * 2) / 2; };
+                        previewMesh.position.set(snap(targetPos.x), snap(targetPos.y), snap(targetPos.z));
+                    }
+
+                    // Selection Raycasting
+                    if (selectedMesh) {
+                        // Reset previous selection color
+                        selectedMesh.material.emissive.copy(selectedMesh.userData.origEmissive);
+                        selectedMesh = null;
+                    }
+
+                    editorRaycaster.setFromCamera(new THREE.Vector2(0, 0), camera);
+                    var targetables = collidables.concat(coins);
+                    var intersects = editorRaycaster.intersectObjects(targetables);
+
+                    if (intersects.length > 0) {
+                        selectedMesh = intersects[0].object;
+                        // Store original emissive color if we haven't already
+                        if (!selectedMesh.userData.origEmissive) {
+                            selectedMesh.userData.origEmissive = selectedMesh.material.emissive.clone();
+                        }
+                        // Highlight target in red
+                        selectedMesh.material.emissive.setHex(0xff0000);
+                    }
+                }
+
+                // --- UPDATE COINS ---
+                for (var i = coins.length - 1; i >= 0; i--) {
+                    var c = coins[i];
+                    c.rotation.y += 2.5 * delta; 
+                    
+                    if (!isEditorMode && player.position.distanceTo(c.position) < 1.5) {
+                        scene.remove(c);
+                        
+                        // Also remove from levelData so it doesn't get exported if collected
+                        var cDataIdx = levelData.indexOf(c.userData.levelDataRef);
+                        if(cDataIdx > -1) levelData.splice(cDataIdx, 1);
+
+                        coins.splice(i, 1);
+                        collectedCoins++;
+                        updateCoinUI();
+                    }
+                }
+
+                // --- UPDATE MOVING PLATFORMS ---
+                var timeSec = time / 1000;
+                for(var i = 0; i < collidables.length; i++) {
+                    var p = collidables[i];
+                    if (p.userData.isMoving) {
+                        var offset = Math.sin(timeSec * p.userData.moveSpeed) * p.userData.moveRange;
+                        
+                        var oldX = p.position.x;
+                        var oldY = p.position.y;
+                        var oldZ = p.position.z;
+                        
+                        if (p.userData.moveAxis === 'x') p.position.x = p.userData.startX + offset;
+                        if (p.userData.moveAxis === 'y') p.position.y = p.userData.startY + offset;
+                        if (p.userData.moveAxis === 'z') p.position.z = p.userData.startZ + offset;
+                        
+                        var dx = p.position.x - oldX;
+                        var dy = p.position.y - oldY;
+                        var dz = p.position.z - oldZ;
+                        
+                        p.updateMatrixWorld();
+                        p.userData.box.setFromObject(p);
+
+                        if (player.userData.standingOn === p) {
+                            player.position.x += dx;
+                            player.position.y += dy;
+                            player.position.z += dz;
+                        }
+                    }
+                }
+
+                // Friction & Gravity
+                velocity.x -= velocity.x * 10.0 * delta; 
+                velocity.z -= velocity.z * 10.0 * delta;
+                velocity.y -= 9.8 * 4.0 * delta; 
+
+                // Movement Input
+                var inputX = Number(moveRight) - Number(moveLeft);
+                var inputZ = Number(moveBackward) - Number(moveForward);
+                if (inputX !== 0 || inputZ !== 0) {
+                    var norm = Math.sqrt(inputX * inputX + inputZ * inputZ);
+                    velocity.x += (inputX / norm) * 150.0 * delta;
+                    velocity.z += (inputZ / norm) * 150.0 * delta;
+                }
+
+                // Vertical Collision
+                var oldY = player.position.y; 
+                player.position.y += velocity.y * delta;
+                player.updateMatrixWorld();
+                playerBox.setFromObject(player);
+                
+                playerBox.min.x += 0.05; playerBox.max.x -= 0.05;
+                playerBox.min.z += 0.05; playerBox.max.z -= 0.05;
+
+                var isGrounded = false;
+                var platformLandedOn = null;
+
+                for(var i = 0; i < collidables.length; i++) {
+                    var cBox = collidables[i].userData.box;
+                    if (playerBox.intersectsBox(cBox)) {
+                        if (velocity.y <= 0 && (oldY - 1) >= (cBox.max.y - 0.5)) { 
+                            player.position.y = cBox.max.y + 1; 
+                            velocity.y = 0;
+                            isGrounded = true;
+                            platformLandedOn = collidables[i]; 
+                        } 
+                        else if (velocity.y > 0 && (oldY + 1) <= (cBox.min.y + 0.5)) { 
+                            player.position.y = cBox.min.y - 1;
+                            velocity.y = 0;
+                        }
+                        player.updateMatrixWorld();
+                        playerBox.setFromObject(player);
+                        playerBox.min.x += 0.05; playerBox.max.x -= 0.05;
+                        playerBox.min.z += 0.05; playerBox.max.z -= 0.05;
+                    }
+                }
+                
+                canJump = isGrounded; 
+                if (isGrounded) { player.userData.standingOn = platformLandedOn; } 
+                else { player.userData.standingOn = null; }
+
+                // Horizontal Collision (X)
+                var worldMoveX = (velocity.x * delta) * Math.cos(rotationY) + (velocity.z * delta) * Math.sin(rotationY);
+                player.position.x += worldMoveX;
+                player.updateMatrixWorld();
+                playerBox.setFromObject(player);
+                playerBox.min.y += 0.1; playerBox.max.y -= 0.1;
+
+                for(var i = 0; i < collidables.length; i++) {
+                    if (playerBox.intersectsBox(collidables[i].userData.box)) {
+                        player.position.x -= worldMoveX;
+                        velocity.x = 0;
+                        break;
+                    }
+                }
+
+                // Horizontal Collision (Z)
+                var worldMoveZ = -(velocity.x * delta) * Math.sin(rotationY) + (velocity.z * delta) * Math.cos(rotationY);
+                player.position.z += worldMoveZ;
+                player.updateMatrixWorld();
+                playerBox.setFromObject(player);
+                playerBox.min.y += 0.1; playerBox.max.y -= 0.1;
+
+                for(var i = 0; i < collidables.length; i++) {
+                    if (playerBox.intersectsBox(collidables[i].userData.box)) {
+                        player.position.z -= worldMoveZ;
+                        velocity.z = 0;
+                        break;
+                    }
+                }
+
+                // Camera Orbit & Collision
+                player.rotation.y = rotationY;
+                var maxDist = 8;
+                var headOffset = 1.5;
+                var oz = Math.cos(rotationX) * maxDist;
+                var oy = Math.sin(rotationX) * maxDist + headOffset;
+
+                var idealOffset = new THREE.Vector3(0, oy, oz).applyMatrix4(player.matrixWorld);
+                var headPos = new THREE.Vector3().copy(player.position).setY(player.position.y + headOffset);
+
+                var rayDir = new THREE.Vector3().subVectors(idealOffset, headPos).normalize();
+                raycaster.set(headPos, rayDir);
+                var hits = raycaster.intersectObjects(collidables);
+                
+                var finalPos = idealOffset;
+                if (hits.length > 0 && hits[0].distance < maxDist) {
+                    finalPos = headPos.add(rayDir.multiplyScalar(hits[0].distance - 0.2));
+                }
+
+                camera.position.lerp(finalPos, 0.2);
+                camera.lookAt(player.position.x, player.position.y + headOffset, player.position.z);
+
+                prevTime = time;
+            }
+            renderer.render(scene, camera);
+        }
+
+        function onWindowResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+
+        init();
+        animate();
+    </script>
+</body>
+</html>

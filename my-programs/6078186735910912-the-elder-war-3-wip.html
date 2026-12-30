@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Elder War 3 [WIP]</title>
+    <style>
+        body { margin: 0; overflow: hidden; background: #2b1a3a; font-family: sans-serif; }
+        
+        #ui {
+            position: absolute; top: 20px; left: 20px; color: white;
+            text-shadow: 2px 2px 0 #000; pointer-events: none; z-index: 10;
+        }
+        h1 { margin: 0 0 5px 0; font-size: 24px; color: #a166ff; }
+        p { margin: 5px 0; font-size: 16px; color: #ddd; }
+        
+        #hud {
+            position: absolute; top: 20px; right: 20px; color: #ff3333; 
+            font-size: 24px; font-weight: bold; text-shadow: 2px 2px 0 #000; 
+            pointer-events: none; z-index: 10;
+        }
+
+        #actionPrompt {
+            position: absolute; bottom: 25%; left: 50%; transform: translateX(-50%);
+            color: #fff; font-size: 20px; font-weight: bold; text-shadow: 2px 2px 0 #000;
+            background: rgba(0,0,0,0.5); padding: 10px 20px; border-radius: 5px;
+            pointer-events: none; z-index: 10; display: none;
+        }
+
+        #dialogueBox {
+            position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+            width: 80%; max-width: 600px; background: rgba(0, 0, 0, 0.85);
+            border: 2px solid #a166ff; border-radius: 10px; padding: 20px;
+            color: white; z-index: 20; display: none; box-sizing: border-box;
+        }
+
+        #dialogueText { font-size: 18px; margin: 0 0 10px 0; line-height: 1.4; }
+        .dialogue-hint { font-size: 14px; color: #aaa; margin: 0; font-style: italic; }
+        
+        #winScreen {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            color: #a166ff; font-size: 50px; font-weight: bold; text-shadow: 4px 4px 0 #000;
+            pointer-events: none; z-index: 30; display: none; text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="ui">
+        <h1>The Elder War 3</h1>
+        <p>Movement: <b>W A S D</b> or <b>Arrows</b></p>
+        <p>Action: <b>Spacebar</b> to Jump / Advance Text</p>
+        <p>Interact: <b>E</b> to Talk</p>
+    </div>
+    
+    <div id="hud">Golops Defeated: 0 / 5</div>
+    <div id="actionPrompt">Press [ E ] to Talk</div>
+    
+    <div id="dialogueBox">
+        <p id="dialogueText">...</p>
+        <p class="dialogue-hint">Press Spacebar to continue</p>
+    </div>
+
+    <div id="winScreen">TO BE CONTINUED...<br><span style="font-size:24px; color:white;">Will Minslaire ever defeat Sojik?</span></div>
+
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        var scene, camera, renderer;
+        
+        // Player & Physics State
+        var player, playerVisuals;
+        var moveForward = false, moveBackward = false, moveLeft = false, moveRight = false, canJump = false;
+        var velocity = new THREE.Vector3();
+        
+        // Collision System
+        var collidables = []; 
+        var playerBox = new THREE.Box3(); 
+
+        // Story & Game State variables
+        var golops = [];
+        var totalGolops = 0;
+        var defeatedGolops = 0;
+        var npcKeeq;
+        
+        var inDialogue = false;
+        var storyState = "START"; // START, GOLOP_HUNT, READY_TO_RETURN, ENDING
+        var currentDialogue = [];
+        var dialogueIndex = 0;
+
+        // Dialogue Arrays
+        var introDialogue = [
+            "Minslaire: Where... am I? What is this barren place?",
+            "Old Man: Welcome to Skor, the land of the Elders.",
+            "Minslaire: Skor?! Then I must find Sojik! He destroyed my home!",
+            "Old Man: Ah, Sojik... The author of the Great Cleansing. I am Keeq, the last Elder alive.",
+            "Minslaire: Tell me where he is! I demand to know!",
+            "Keeq: Patience, youngster. There are 5 'Golops' inconveniencing me across this land.",
+            "Keeq: Defeat them all, and I will reveal Sojik's location to you.",
+            "Minslaire: Fine. 5 Golops. I'll be back."
+        ];
+
+        var waitingDialogue = [
+            "Keeq: You still have Golops to defeat, Minslaire. Don't return until it is done."
+        ];
+
+        var endingDialogue = [
+            "Minslaire: It is done. The 5 Golops are defeated.",
+            "Minslaire: Now keep your word. Where is Sojik?",
+            "Keeq: Heh heh heh...",
+            "Keeq: You really are gullible, aren't you?",
+            "Minslaire: What?",
+            "Keeq: I AM SOJIK!",
+            "Minslaire: YOU!!",
+            "Sojik: But fighting you here... it is too easy for me.",
+            "Sojik: How about I send you to a faraway land...",
+            "Sojik: Where you can become stronger. And THEN try to beat me!",
+            "Sojik: Farewell, Minslaire!"
+        ];
+
+        // Assets
+        var golopGeo = new THREE.DodecahedronGeometry(0.8);
+        var golopMat = new THREE.MeshPhongMaterial({ color: 0xff3333, emissive: 0x550000, shininess: 50 });
+
+        // Level Design: Skor (Land of the Elders)
+        var levelData = [
+            // --- Ground ---
+            { x: 0, y: -0.5, z: 0, w: 60, h: 1, d: 60, color: 0x3a3a4a }, 
+            
+            // --- Walls / Ruins of Skor ---
+            { x: -10, y: 1, z: -10, w: 4, h: 4, d: 4, color: 0x22222a },
+            { x: 15, y: 1.5, z: -15, w: 6, h: 5, d: 6, color: 0x22222a },
+            { x: -20, y: 0.5, z: 15, w: 8, h: 3, d: 4, color: 0x22222a },
+            { x: 20, y: 2, z: 20, w: 5, h: 6, d: 5, color: 0x22222a },
+
+            // --- Moving obstacles / Floating Elder Rocks ---
+            { x: 0, y: 0.5, z: -20, w: 4, h: 1, d: 4, color: 0x555577, moveAxis: 'x', moveRange: 10, moveSpeed: 1 },
+            { x: 25, y: 2.5, z: 0, w: 3, h: 1, d: 3, color: 0x555577, moveAxis: 'y', moveRange: 4, moveSpeed: 1.5 },
+
+            // --- Hazards (Void pools) ---
+            { type: 'water', isDanger: true, x: -25, y: -0.4, z: -5, w: 10, h: 1, d: 20, color: 0x110022 },
+
+            // --- The 5 Golops ---
+            { type: 'golop', x: -10, y: 3.5, z: -10 }, // On top of ruin
+            { type: 'golop', x: 0, y: 1.0, z: -20 },   // Above moving platform
+            { type: 'golop', x: 20, y: 5.5, z: 20 },   // On top of tall ruin
+            { type: 'golop', x: -25, y: 0.5, z: 15 },  // Behind ruin
+            { type: 'golop', x: 25, y: 0.5, z: -25 }   // Far corner
+        ];
+
+        function updateHUD() {
+            document.getElementById('hud').innerText = "Golops Defeated: " + defeatedGolops + " / " + totalGolops;
+            if (totalGolops > 0 && defeatedGolops >= totalGolops && storyState === "GOLOP_HUNT") {
+                storyState = "READY_TO_RETURN";
+                document.getElementById('hud').innerText += " (Return to Keeq!)";
+                document.getElementById('hud').style.color = "#a166ff";
+            }
+        }
+
+        // --- DIALOGUE SYSTEM ---
+        function startDialogue(dialogueArray) {
+            inDialogue = true;
+            currentDialogue = dialogueArray;
+            dialogueIndex = 0;
+            document.getElementById('dialogueBox').style.display = 'block';
+            
+            // Stop player movement
+            moveForward = false; moveBackward = false; moveLeft = false; moveRight = false;
+            
+            showNextDialogue();
+        }
+
+        function showNextDialogue() {
+            if (dialogueIndex < currentDialogue.length) {
+                document.getElementById('dialogueText').innerText = currentDialogue[dialogueIndex];
+                
+                // Change color dynamically based on who is talking
+                if (currentDialogue[dialogueIndex].startsWith("Minslaire:")) {
+                    document.getElementById('dialogueText').style.color = "#00bbf9";
+                } else if (currentDialogue[dialogueIndex].startsWith("Sojik:")) {
+                    document.getElementById('dialogueText').style.color = "#ff3333";
+                } else {
+                    document.getElementById('dialogueText').style.color = "#aaaaaa";
+                }
+
+                dialogueIndex++;
+            } else {
+                // Dialogue Finished
+                inDialogue = false;
+                document.getElementById('dialogueBox').style.display = 'none';
+                
+                // Progress Story State
+                if (storyState === "START") {
+                    storyState = "GOLOP_HUNT";
+                } else if (storyState === "READY_TO_RETURN") {
+                    storyState = "ENDING";
+                    document.getElementById('winScreen').style.display = 'block';
+                }
+            }
+        }
+
+        function createGolop(data) {
+            var mesh = new THREE.Mesh(golopGeo, golopMat.clone()); 
+            mesh.position.set(data.x, data.y, data.z);
+            scene.add(mesh);
+            golops.push(mesh);
+            totalGolops++;
+            updateHUD();
+        }
+
+        function createPlatform(data) {
+            var geo = new THREE.BoxGeometry(data.w, data.h, data.d);
+            var mat = new THREE.MeshPhongMaterial({ color: data.color });
+            
+            if (data.type === 'water') {
+                mat.transparent = true;
+                mat.opacity = 0.8;
+            }
+            
+            var mesh = new THREE.Mesh(geo, mat);
+            mesh.position.set(data.x, data.y, data.z);
+            mesh.castShadow = !data.isDanger;
+            mesh.receiveShadow = true;
+            scene.add(mesh);
+            
+            mesh.updateMatrixWorld();
+            mesh.userData = {
+                box: new THREE.Box3().setFromObject(mesh),
+                isMoving: !!data.moveAxis,
+                startX: data.x, startY: data.y, startZ: data.z,
+                moveAxis: data.moveAxis, moveRange: data.moveRange || 0, moveSpeed: data.moveSpeed || 1,
+                isDanger: data.isDanger || false
+            };
+            collidables.push(mesh);
+        }
+
+        function buildNPC() {
+            // Build Keeq (The Old Man)
+            npcKeeq = new THREE.Group();
+            
+            var robeMat = new THREE.MeshPhongMaterial({ color: 0x555555 });
+            var skinMat = new THREE.MeshPhongMaterial({ color: 0xddbb99 });
+
+            var body = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.6, 1.2, 8), robeMat);
+            body.position.y = 0.6;
+            body.castShadow = true;
+            npcKeeq.add(body);
+
+            var head = new THREE.Mesh(new THREE.SphereGeometry(0.4, 12, 12), skinMat);
+            head.position.y = 1.5;
+            head.castShadow = true;
+            npcKeeq.add(head);
+
+            npcKeeq.position.set(0, 0, -5); // Place him near spawn
+            scene.add(npcKeeq);
+        }
+
+        function buildHero() {
+            // Collision cube
+            var playerGeo = new THREE.BoxGeometry(1.2, 1.8, 1.2);
+            var playerMat = new THREE.MeshBasicMaterial({ visible: false }); 
+            player = new THREE.Mesh(playerGeo, playerMat);
+            player.position.set(0, 5, 0); 
+            player.userData.standingOn = null; 
+            scene.add(player);
+
+            // Minslaire Visuals
+            playerVisuals = new THREE.Group();
+            var tunicMat = new THREE.MeshPhongMaterial({ color: 0x00bbf9 }); // Blue hero tunic
+            var skinMat = new THREE.MeshPhongMaterial({ color: 0xffccaa });
+            var beltMat = new THREE.MeshPhongMaterial({ color: 0x222222 });
+
+            var body = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.5, 0.8, 8), tunicMat);
+            body.position.y = -0.1;
+            body.castShadow = true;
+            playerVisuals.add(body);
+
+            var head = new THREE.Mesh(new THREE.SphereGeometry(0.45, 12, 12), skinMat);
+            head.position.y = 0.6;
+            head.castShadow = true;
+            playerVisuals.add(head);
+
+            // Give him a cool headband instead of a hat
+            var headband = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 0.1, 12), beltMat);
+            headband.position.y = 0.7;
+            playerVisuals.add(headband);
+
+            // Weapon/Shield indicator
+            var shield = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.6, 0.1), beltMat);
+            shield.position.set(0, 0, 0.5); 
+            playerVisuals.add(shield);
+
+            playerVisuals.position.y = -0.4;
+            player.add(playerVisuals);
+        }
+
+        function init() {
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x2b1a3a); // Dark purple atmosphere
+            scene.fog = new THREE.Fog(0x2b1a3a, 15, 50);
+
+            camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.shadowMap.enabled = true;
+            document.body.appendChild(renderer.domElement);
+
+            var ambientLight = new THREE.AmbientLight(0xffffff, 0.4); // Dimmer ambient
+            scene.add(ambientLight);
+            
+            var dirLight = new THREE.DirectionalLight(0xa166ff, 0.8); // Purple tinted sun
+            dirLight.position.set(20, 40, 20);
+            dirLight.castShadow = true;
+            dirLight.shadow.camera.left = -30;
+            dirLight.shadow.camera.right = 30;
+            dirLight.shadow.camera.top = 30;
+            dirLight.shadow.camera.bottom = -30;
+            scene.add(dirLight);
+
+            buildNPC();
+            buildHero();
+
+            // Build level
+            levelData.forEach(function(data) {
+                if (data.type === 'golop') {
+                    createGolop(data);
+                } else if (!data.type || data.type === 'water') {
+                    createPlatform(data);
+                }
+            });
+
+            // Input Listeners
+            document.addEventListener('keydown', function(e) {
+                switch (e.keyCode) {
+                    case 87: case 38: if (!inDialogue) moveForward = true; break;  // W/Up
+                    case 65: case 37: if (!inDialogue) moveLeft = true; break;     // A/Left
+                    case 83: case 40: if (!inDialogue) moveBackward = true; break; // S/Down
+                    case 68: case 39: if (!inDialogue) moveRight = true; break;    // D/Right
+                    
+                    case 32: // Spacebar
+                        if (inDialogue) {
+                            showNextDialogue();
+                        } else if (canJump && storyState !== "ENDING") { 
+                            velocity.y = 15; 
+                            canJump = false; 
+                            player.userData.standingOn = null; 
+                        } 
+                        break;
+                        
+                    case 69: // E - Interact
+                        if (!inDialogue && player.position.distanceTo(npcKeeq.position) < 3.5) {
+                            if (storyState === "START") startDialogue(introDialogue);
+                            else if (storyState === "GOLOP_HUNT") startDialogue(waitingDialogue);
+                            else if (storyState === "READY_TO_RETURN") startDialogue(endingDialogue);
+                        }
+                        break;
+                }
+            });
+
+            document.addEventListener('keyup', function(e) {
+                switch (e.keyCode) {
+                    case 87: case 38: moveForward = false; break;
+                    case 65: case 37: moveLeft = false; break;
+                    case 83: case 40: moveBackward = false; break;
+                    case 68: case 39: moveRight = false; break;
+                }
+            });
+
+            window.addEventListener('resize', onWindowResize, false);
+            
+            animate();
+        }
+
+        var prevTime = performance.now();
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            var time = performance.now();
+            var delta = (time - prevTime) / 1000;
+            if (delta > 0.1) delta = 0.1; // Cap delta
+
+            // --- NPC INTERACTION CHECK ---
+            if (player.position.distanceTo(npcKeeq.position) < 3.5 && !inDialogue && storyState !== "ENDING") {
+                document.getElementById('actionPrompt').style.display = 'block';
+            } else {
+                document.getElementById('actionPrompt').style.display = 'none';
+            }
+
+            // --- UPDATE GOLOPS (Enemies) ---
+            for (var i = golops.length - 1; i >= 0; i--) {
+                var g = golops[i];
+                // Pulse and spin animation
+                g.rotation.x += 1.5 * delta; 
+                g.rotation.y += 2.0 * delta;
+                var scale = 1 + Math.sin(time * 0.005) * 0.1;
+                g.scale.set(scale, scale, scale);
+                
+                // Defeat Golop on collision (bump attack)
+                if (player.position.distanceTo(g.position) < 1.8 && !inDialogue) {
+                    scene.remove(g);
+                    golops.splice(i, 1);
+                    defeatedGolops++;
+                    updateHUD();
+                }
+            }
+
+            // --- UPDATE MOVING PLATFORMS ---
+            var timeSec = time / 1000;
+            for(var i = 0; i < collidables.length; i++) {
+                var p = collidables[i];
+                if (p.userData.isMoving) {
+                    var offset = Math.sin(timeSec * p.userData.moveSpeed) * p.userData.moveRange;
+                    
+                    var oldX = p.position.x;
+                    var oldY = p.position.y;
+                    var oldZ = p.position.z;
+                    
+                    if (p.userData.moveAxis === 'x') p.position.x = p.userData.startX + offset;
+                    if (p.userData.moveAxis === 'y') p.position.y = p.userData.startY + offset;
+                    if (p.userData.moveAxis === 'z') p.position.z = p.userData.startZ + offset;
+                    
+                    var dx = p.position.x - oldX;
+                    var dy = p.position.y - oldY;
+                    var dz = p.position.z - oldZ;
+                    
+                    p.updateMatrixWorld();
+                    p.userData.box.setFromObject(p);
+
+                    if (player.userData.standingOn === p && !inDialogue) {
+                        player.position.x += dx;
+                        player.position.y += dy;
+                        player.position.z += dz;
+                    }
+                }
+            }
+
+            // --- PHYSICS ENGINE ---
+            if (!inDialogue && storyState !== "ENDING") {
+                // Friction & Gravity
+                velocity.x -= velocity.x * 10.0 * delta; 
+                velocity.z -= velocity.z * 10.0 * delta;
+                velocity.y -= 9.8 * 4.0 * delta; 
+
+                // Movement Input
+                var inputX = Number(moveRight) - Number(moveLeft);
+                var inputZ = Number(moveBackward) - Number(moveForward);
+                
+                if (inputX !== 0 || inputZ !== 0) {
+                    var norm = Math.sqrt(inputX * inputX + inputZ * inputZ);
+                    velocity.x += (inputX / norm) * 150.0 * delta;
+                    velocity.z += (inputZ / norm) * 150.0 * delta;
+                    
+                    // Rotate the player visuals to face movement direction
+                    playerVisuals.rotation.y = Math.atan2(velocity.x, velocity.z);
+                }
+            } else {
+                // Stop player instantly when in dialogue
+                velocity.x = 0;
+                velocity.z = 0;
+                velocity.y -= 9.8 * 4.0 * delta; // Keep gravity
+            }
+
+            var shouldReset = false;
+
+            // Vertical Collision
+            var oldY = player.position.y; 
+            player.position.y += velocity.y * delta;
+            player.updateMatrixWorld();
+            playerBox.setFromObject(player);
+            
+            playerBox.min.x += 0.1; playerBox.max.x -= 0.1;
+            playerBox.min.z += 0.1; playerBox.max.z -= 0.1;
+
+            var isGrounded = false;
+            var platformLandedOn = null;
+
+            for(var i = 0; i < collidables.length; i++) {
+                var cBox = collidables[i].userData.box;
+                if (playerBox.intersectsBox(cBox)) {
+                    if (collidables[i].userData.isDanger) { shouldReset = true; continue; }
+                    
+                    if (velocity.y <= 0 && (oldY - 0.9) >= (cBox.max.y - 0.5)) { 
+                        player.position.y = cBox.max.y + 0.9; 
+                        velocity.y = 0;
+                        isGrounded = true;
+                        platformLandedOn = collidables[i]; 
+                    } 
+                    else if (velocity.y > 0 && (oldY + 0.9) <= (cBox.min.y + 0.5)) { 
+                        player.position.y = cBox.min.y - 0.9;
+                        velocity.y = 0;
+                    }
+                    player.updateMatrixWorld();
+                    playerBox.setFromObject(player);
+                    playerBox.min.x += 0.1; playerBox.max.x -= 0.1;
+                    playerBox.min.z += 0.1; playerBox.max.z -= 0.1;
+                }
+            }
+            
+            canJump = isGrounded; 
+            if (isGrounded) { player.userData.standingOn = platformLandedOn; } 
+            else { player.userData.standingOn = null; }
+
+            // Horizontal Collision (X)
+            var worldMoveX = velocity.x * delta;
+            player.position.x += worldMoveX;
+            player.updateMatrixWorld();
+            playerBox.setFromObject(player);
+            playerBox.min.y += 0.2; playerBox.max.y -= 0.2; 
+
+            for(var i = 0; i < collidables.length; i++) {
+                if (playerBox.intersectsBox(collidables[i].userData.box)) {
+                    if (collidables[i].userData.isDanger) { shouldReset = true; continue; }
+                    player.position.x -= worldMoveX;
+                    velocity.x = 0;
+                    break;
+                }
+            }
+
+            // Horizontal Collision (Z)
+            var worldMoveZ = velocity.z * delta;
+            player.position.z += worldMoveZ;
+            player.updateMatrixWorld();
+            playerBox.setFromObject(player);
+            playerBox.min.y += 0.2; playerBox.max.y -= 0.2; 
+
+            for(var i = 0; i < collidables.length; i++) {
+                if (playerBox.intersectsBox(collidables[i].userData.box)) {
+                    if (collidables[i].userData.isDanger) { shouldReset = true; continue; }
+                    player.position.z -= worldMoveZ;
+                    velocity.z = 0;
+                    break;
+                }
+            }
+            
+            // NPC Collision Box
+            var npcBox = new THREE.Box3().setFromObject(npcKeeq);
+            if (playerBox.intersectsBox(npcBox)) {
+                player.position.x -= worldMoveX;
+                player.position.z -= worldMoveZ;
+                velocity.x = 0; velocity.z = 0;
+            }
+            
+            // Hazard Reset Process
+            if (shouldReset || player.position.y < -10) {
+                player.position.set(0, 5, 0); 
+                velocity.set(0, 0, 0);
+                player.updateMatrixWorld();
+            }
+
+            // --- CAMERA FOLLOW LOGIC ---
+            var targetCamPos = new THREE.Vector3(
+                player.position.x, 
+                player.position.y + 12, 
+                player.position.z + 10
+            );
+            
+            camera.position.lerp(targetCamPos, 0.1);
+            camera.lookAt(player.position.x, player.position.y, player.position.z);
+
+            // Make NPC face player
+            npcKeeq.lookAt(player.position.x, npcKeeq.position.y, player.position.z);
+
+            prevTime = time;
+            renderer.render(scene, camera);
+        }
+
+        function onWindowResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+
+        // Initialize
+        init();
+    </script>
+</body>
+</html>

@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Arter</title>
+    <!-- Tailwind CSS for clean layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Processing.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/processing.js/1.4.16/processing.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Smooth transitions */
+        .transition-all {
+            transition: all 0.3s ease;
+        }
+        /* Custom scrollbar for control panel */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1f2937;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4b5563;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6b7280;
+        }
+    </style>
+</head>
+<body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col font-sans">
+
+    <!-- Header -->
+    <header class="bg-gray-900 border-b border-gray-800 py-4 px-6 flex justify-between items-center shadow-lg">
+        <div class="flex items-center space-x-3">
+            <div class="bg-indigo-600 p-2 rounded-lg text-white">
+                <i data-lucide="image" class="w-6 h-6"></i>
+            </div>
+            <div>
+                <h1 class="text-xl font-bold bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">
+                    PixelRect Studio
+                </h1>
+                <p class="text-xs text-gray-400">Convert your photos into beautiful ProcessingJS rectangle art</p>
+            </div>
+        </div>
+        <div class="text-xs bg-gray-800 text-indigo-300 px-3 py-1.5 rounded-full font-mono border border-indigo-950">
+            Powered by ProcessingJS & Tailwind
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+        
+        <!-- Sidebar Controls -->
+        <aside class="w-full lg:w-96 bg-gray-900 border-r border-gray-800 p-6 flex flex-col space-y-6 overflow-y-auto">
+            
+            <!-- Upload Area -->
+            <div>
+                <label class="block text-sm font-semibold text-gray-300 mb-2">Upload Source Image</label>
+                <div id="drop-zone" class="border-2 border-dashed border-gray-700 hover:border-indigo-500 rounded-xl p-6 text-center cursor-pointer transition-all bg-gray-950/50 group">
+                    <input type="file" id="image-loader" accept="image/*" class="hidden">
+                    <i data-lucide="upload-cloud" class="w-10 h-10 mx-auto text-gray-500 group-hover:text-indigo-400 mb-2 transition-all"></i>
+                    <p class="text-sm text-gray-300 font-medium group-hover:text-white transition-all">Drag & drop or Click</p>
+                    <p class="text-xs text-gray-500 mt-1">PNG, JPG, JPEG, GIF, WEBP</p>
+                </div>
+            </div>
+
+            <!-- Resolution Settings -->
+            <div class="space-y-4">
+                <div class="flex justify-between items-center">
+                    <label class="text-sm font-semibold text-gray-300 flex items-center gap-1.5">
+                        <i data-lucide="grid" class="w-4 h-4 text-indigo-400"></i>
+                        Rectangle Size (<span id="rect-val">10</span>px)
+                    </label>
+                </div>
+                <input type="range" id="rect-size" min="3" max="40" value="10" 
+                    class="w-full h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-indigo-500">
+                
+                <div class="flex justify-between text-xs text-gray-500">
+                    <span>Ultra-detailed (3px)</span>
+                    <span>Abstract (40px)</span>
+                </div>
+            </div>
+
+            <!-- Stylization Modes -->
+            <div class="space-y-3">
+                <label class="text-sm font-semibold text-gray-300 flex items-center gap-1.5">
+                    <i data-lucide="sliders" class="w-4 h-4 text-indigo-400"></i>
+                    Rendering Mode
+                </label>
+                
+                <div class="grid grid-cols-2 gap-2">
+                    <button id="mode-solid" onclick="setMode('solid')" class="mode-btn px-3 py-2.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white border border-indigo-500 hover:bg-indigo-500 transition-all flex flex-col items-center gap-1">
+                        <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                        Solid Grid
+                    </button>
+                    <button id="mode-rounded" onclick="setMode('rounded')" class="mode-btn px-3 py-2.5 rounded-lg text-xs font-semibold bg-gray-800 text-gray-300 border border-transparent hover:bg-gray-700 transition-all flex flex-col items-center gap-1">
+                        <i data-lucide="square" class="w-4 h-4"></i>
+                        Rounded Cards
+                    </button>
+                    <button id="mode-brightness" onclick="setMode('brightness')" class="mode-btn px-3 py-2.5 rounded-lg text-xs font-semibold bg-gray-800 text-gray-300 border border-transparent hover:bg-gray-700 transition-all flex flex-col items-center gap-1">
+                        <i data-lucide="expand" class="w-4 h-4"></i>
+                        Size by Light
+                    </button>
+                    <button id="mode-striped" onclick="setMode('striped')" class="mode-btn px-3 py-2.5 rounded-lg text-xs font-semibold bg-gray-800 text-gray-300 border border-transparent hover:bg-gray-700 transition-all flex flex-col items-center gap-1">
+                        <i data-lucide="stretch-horizontal" class="w-4 h-4"></i>
+                        Barcode Lines
+                    </button>
+                </div>
+            </div>
+
+            <!-- Fine-Tuning Controls -->
+            <div class="space-y-4 pt-2 border-t border-gray-800">
+                <!-- Color Contrast/Brightness adjustment -->
+                <div>
+                    <div class="flex justify-between items-center mb-1">
+                        <label class="text-xs font-semibold text-gray-400 flex items-center gap-1">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-indigo-400"></i>
+                            Scale Width / Gap (% spacing)
+                        </label>
+                        <span id="gap-val" class="text-xs text-indigo-400 font-mono">100%</span>
+                    </div>
+                    <input type="range" id="rect-gap" min="10" max="100" value="100" 
+                        class="w-full h-1.5 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-indigo-500">
+                </div>
+
+                <!-- Custom Tint / Monochrome Filter -->
+                <div>
+                    <label class="block text-xs font-semibold text-gray-400 mb-2">Color Tint Theme</label>
+                    <select id="color-theme" class="w-full bg-gray-950 border border-gray-800 rounded-lg py-2 px-3 text-xs text-gray-300 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                        <option value="original">Original Colors</option>
+                        <option value="monochrome">Monochrome / Grayscale</option>
+                        <option value="cyberpunk">Cyberpunk (Neon Cyan & Pink)</option>
+                        <option value="sepia">Warm Sepia Tone</option>
+                        <option value="matrix">Digital Green Terminal</option>
+                        <option value="lava">Lava Flow (Red & Yellow)</option>
+                    </select>
+                </div>
+
+                <!-- Stroke Toggle -->
+                <div class="flex items-center justify-between py-2">
+                    <span class="text-xs font-semibold text-gray-400 flex items-center gap-1">
+                        <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-indigo-400"></i>
+                        Outline Borders (stroke)
+                    </span>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="stroke-toggle" class="sr-only peer">
+                        <div class="w-9 h-5 bg-gray-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-gray-300 after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600"></div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Export / Generate Code Box -->
+            <div class="mt-auto pt-4 border-t border-gray-800">
+                <button id="btn-export-image" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2.5 px-4 rounded-lg text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-indigo-900/25">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    Export Art Snapshot
+                </button>
+            </div>
+
+        </aside>
+
+        <!-- Canvas Area & Code Visualizer -->
+        <main class="flex-1 flex flex-col overflow-hidden bg-gray-950">
+            
+            <!-- View Tabs -->
+            <div class="bg-gray-900/60 border-b border-gray-800 px-6 py-3 flex justify-between items-center flex-wrap gap-3">
+                <div class="flex space-x-1.5 bg-gray-950 p-1 rounded-lg border border-gray-800">
+                    <button id="tab-canvas" onclick="switchTab('canvas')" class="tab-btn px-4 py-1.5 rounded-md text-xs font-semibold bg-gray-800 text-white transition-all flex items-center gap-1.5">
+                        <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                        Visual Canvas
+                    </button>
+                    <button id="tab-code" onclick="switchTab('code')" class="tab-btn px-4 py-1.5 rounded-md text-xs font-semibold text-gray-400 hover:text-white transition-all flex items-center gap-1.5">
+                        <i data-lucide="code" class="w-3.5 h-3.5"></i>
+                        ProcessingJS Code
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <div class="text-xs text-gray-400 font-medium">
+                        Original Size: <span id="img-dims" class="font-mono text-gray-200">No image loaded</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Canvas View Container -->
+            <div id="canvas-container-box" class="flex-1 overflow-auto p-8 flex items-center justify-center relative">
+                <!-- Drop Overlay visual guide -->
+                <div class="absolute inset-0 pointer-events-none flex flex-col items-center justify-center bg-gray-950/90 z-20 transition-all opacity-0" id="drop-overlay">
+                    <div class="bg-indigo-600/10 border border-indigo-500/30 p-12 rounded-3xl flex flex-col items-center max-w-sm">
+                        <i data-lucide="file-image" class="w-16 h-16 text-indigo-400 animate-bounce mb-4"></i>
+                        <h3 class="text-xl font-bold text-white mb-2">Drop it here!</h3>
+                        <p class="text-sm text-gray-400 text-center">Release your image to convert it instantly into stunning procedural canvas rectangles.</p>
+                    </div>
+                </div>
+
+                <!-- The Actual Canvas -->
+                <div class="relative bg-gray-900 border border-gray-800 rounded-2xl shadow-2xl p-4 flex items-center justify-center max-w-full max-h-full">
+                    <canvas id="processing-canvas" class="max-w-full max-h-full rounded-lg"></canvas>
+                    
+                    <!-- Preloader / No Image State -->
+                    <div id="no-image-state" class="absolute inset-0 bg-gray-900/90 rounded-2xl flex flex-col items-center justify-center p-6 text-center z-10 transition-all">
+                        <div class="bg-gray-800/80 border border-gray-700/50 p-6 rounded-2xl max-w-md">
+                            <div class="bg-indigo-600/20 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                <i data-lucide="sparkles" class="w-8 h-8 text-indigo-400"></i>
+                            </div>
+                            <h2 class="text-lg font-bold text-white mb-2">Upload an Image to Start</h2>
+                            <p class="text-sm text-gray-400 mb-6">
+                                The system reads each pixel's color values and replaces them dynamically with customized coordinate <code class="bg-gray-950 px-1.5 py-0.5 rounded text-indigo-300 font-mono">rect()</code> elements.
+                            </p>
+                            <button onclick="loadSampleImage()" class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-4 py-2 rounded-lg text-sm transition-all">
+                                <i data-lucide="play" class="w-4 h-4"></i>
+                                Use Demo Sample Image
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Code Code-Visualizer Block -->
+            <div id="code-container-box" class="flex-1 hidden flex-col p-6 overflow-hidden">
+                <div class="bg-gray-900 border border-gray-800 rounded-xl flex-1 flex flex-col overflow-hidden">
+                    <div class="bg-gray-950 px-4 py-2 border-b border-gray-800 flex justify-between items-center">
+                        <span class="text-xs font-mono text-indigo-400">rect_art_program.js</span>
+                        <button onclick="copyToClipboard()" class="bg-gray-800 hover:bg-gray-700 text-gray-200 text-xs px-2.5 py-1.5 rounded-md flex items-center gap-1.5 transition-all">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            Copy Code
+                        </button>
+                    </div>
+                    <textarea id="processingjs-code-area" readonly class="flex-1 bg-gray-950 p-4 font-mono text-xs text-green-400 outline-none resize-none overflow-auto border-none"></textarea>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Hidden standard canvas for reading pixels -->
+    <canvas id="hidden-reader-canvas" style="display:none;"></canvas>
+
+    <!-- Custom alert message toast -->
+    <div id="custom-toast" class="fixed bottom-6 right-6 bg-gray-900 border border-gray-700 text-white px-5 py-3 rounded-xl shadow-2xl transition-all translate-y-24 opacity-0 z-50 flex items-center gap-3">
+        <div class="bg-green-600/20 p-1.5 rounded-lg text-green-400">
+            <i data-lucide="check" class="w-4 h-4"></i>
+        </div>
+        <span id="toast-text" class="text-sm font-medium">Text copied to clipboard!</span>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Application State
+        let loadedImage = null;
+        let rectSize = 10;
+        let rectGap = 1.0; // 10% to 100% of size
+        let renderMode = 'solid'; // 'solid', 'rounded', 'brightness', 'striped'
+        let colorTheme = 'original'; // 'original', 'monochrome', 'cyberpunk', 'sepia', 'matrix', 'lava'
+        let drawStroke = false;
+        let activeTab = 'canvas';
+        let processingInstance = null;
+
+        // Dom Elements
+        const fileInput = document.getElementById('image-loader');
+        const dropZone = document.getElementById('drop-zone');
+        const dropOverlay = document.getElementById('drop-overlay');
+        const sliderSize = document.getElementById('rect-size');
+        const valSize = document.getElementById('rect-val');
+        const sliderGap = document.getElementById('rect-gap');
+        const valGap = document.getElementById('gap-val');
+        const selectTheme = document.getElementById('color-theme');
+        const toggleStroke = document.getElementById('stroke-toggle');
+        const codeTextarea = document.getElementById('processingjs-code-area');
+        const canvasContainer = document.getElementById('canvas-container-box');
+        const codeContainer = document.getElementById('code-container-box');
+        const noImageState = document.getElementById('no-image-state');
+        const imgDimsDisplay = document.getElementById('img-dims');
+
+        // Drag and Drop files
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropZone.addEventListener(eventName, (e) => { e.preventDefault(); dropOverlay.classList.remove('opacity-0'); }, false);
+            canvasContainer.addEventListener(eventName, (e) => { e.preventDefault(); dropOverlay.classList.remove('opacity-0'); }, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, (e) => { e.preventDefault(); dropOverlay.classList.add('opacity-0'); }, false);
+            canvasContainer.addEventListener(eventName, (e) => { e.preventDefault(); dropOverlay.classList.add('opacity-0'); }, false);
+        });
+
+        dropZone.addEventListener('drop', handleDrop, false);
+        canvasContainer.addEventListener('drop', handleDrop, false);
+        dropZone.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', handleFileSelect);
+
+        // Control adjustments
+        sliderSize.addEventListener('input', (e) => {
+            rectSize = parseInt(e.target.value);
+            valSize.textContent = rectSize;
+            triggerRender();
+        });
+
+        sliderGap.addEventListener('input', (e) => {
+            rectGap = parseFloat(e.target.value) / 100;
+            valGap.textContent = e.target.value + '%';
+            triggerRender();
+        });
+
+        selectTheme.addEventListener('change', (e) => {
+            colorTheme = e.target.value;
+            triggerRender();
+        });
+
+        toggleStroke.addEventListener('change', (e) => {
+            drawStroke = e.target.checked;
+            triggerRender();
+        });
+
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            if (files.length > 0) {
+                loadImageFile(files[0]);
+            }
+        }
+
+        function handleFileSelect(e) {
+            const files = e.target.files;
+            if (files.length > 0) {
+                loadImageFile(files[0]);
+            }
+        }
+
+        function loadImageFile(file) {
+            if (!file.type.startsWith('image/')) {
+                showToast("Please upload an image file!");
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const img = new Image();
+                img.onload = function() {
+                    processUploadedImage(img);
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function loadSampleImage() {
+            const img = new Image();
+            img.crossOrigin = "anonymous";
+            // Preload a bright, colorful pixel-friendly graphic
+            img.onload = function() {
+                processUploadedImage(img);
+            };
+            img.onerror = function() {
+                // If remote asset fails, generate a fallback procedural canvas pattern image
+                const fallbackCanvas = document.createElement('canvas');
+                fallbackCanvas.width = 600;
+                fallbackCanvas.height = 400;
+                const ctx = fallbackCanvas.getContext('2d');
+                // Draw a beautiful abstract gradient landscape
+                const grad = ctx.createLinearGradient(0,0, 600, 400);
+                grad.addColorStop(0, '#4f46e5');
+                grad.addColorStop(0.5, '#ec4899');
+                grad.addColorStop(1, '#f59e0b');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, 600, 400);
+                // Draw a few sunburst spheres
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(300, 200, 100, 0, Math.PI * 2);
+                ctx.fill();
+                
+                const fallbackImg = new Image();
+                fallbackImg.onload = function() {
+                    processUploadedImage(fallbackImg);
+                };
+                fallbackImg.src = fallbackCanvas.toDataURL();
+            };
+            img.src = "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?q=80&w=600&auto=format&fit=crop";
+        }
+
+        function processUploadedImage(img) {
+            // Scale down very large images to prevent lag while keeping details
+            const maxDimension = 600;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDimension || h > maxDimension) {
+                if (w > h) {
+                    h = Math.round((h * maxDimension) / w);
+                    w = maxDimension;
+                } else {
+                    w = Math.round((w * maxDimension) / h);
+                    h = maxDimension;
+                }
+            }
+
+            // Draw to our hidden canvas so we can fetch custom pixel colors
+            const readerCanvas = document.getElementById('hidden-reader-canvas');
+            readerCanvas.width = w;
+            readerCanvas.height = h;
+            const ctx = readerCanvas.getContext('2d');
+            ctx.clearRect(0,0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+
+            loadedImage = {
+                width: w,
+                height: h,
+                pixels: ctx.getImageData(0, 0, w, h).data
+            };
+
+            imgDimsDisplay.textContent = `${w} x ${h} px`;
+            noImageState.classList.add('hidden');
+            triggerRender();
+        }
+
+        function setMode(mode) {
+            renderMode = mode;
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.className = "mode-btn px-3 py-2.5 rounded-lg text-xs font-semibold bg-gray-800 text-gray-300 border border-transparent hover:bg-gray-700 transition-all flex flex-col items-center gap-1";
+            });
+            const activeBtn = document.getElementById(`mode-${mode}`);
+            if (activeBtn) {
+                activeBtn.className = "mode-btn px-3 py-2.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white border border-indigo-500 hover:bg-indigo-500 transition-all flex flex-col items-center gap-1";
+            }
+            triggerRender();
+        }
+
+        function switchTab(tab) {
+            activeTab = tab;
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn px-4 py-1.5 rounded-md text-xs font-semibold text-gray-400 hover:text-white transition-all flex items-center gap-1.5";
+            });
+            const activeBtn = document.getElementById(`tab-${tab}`);
+            if (activeBtn) {
+                activeBtn.className = "tab-btn px-4 py-1.5 rounded-md text-xs font-semibold bg-gray-800 text-white transition-all flex items-center gap-1.5";
+            }
+
+            if (tab === 'canvas') {
+                canvasContainer.classList.remove('hidden');
+                canvasContainer.classList.add('flex');
+                codeContainer.classList.add('hidden');
+                codeContainer.classList.remove('flex');
+            } else {
+                canvasContainer.classList.add('hidden');
+                canvasContainer.classList.remove('flex');
+                codeContainer.classList.remove('hidden');
+                codeContainer.classList.add('flex');
+            }
+        }
+
+        // Logic to construct highly optimized code and trigger Processing.js
+        function triggerRender() {
+            if (!loadedImage) return;
+
+            const code = generateProcessingCode();
+            codeTextarea.value = code;
+
+            // Stop existing instance before restarting
+            if (processingInstance) {
+                processingInstance.exit();
+            }
+
+            // Create canvas context and run code
+            const canvas = document.getElementById('processing-canvas');
+            canvas.width = loadedImage.width;
+            canvas.height = loadedImage.height;
+
+            try {
+                processingInstance = new Processing(canvas, code);
+            } catch(e) {
+                console.error("ProcessingJS compiler error: ", e);
+            }
+        }
+
+        // Code Generation Engine
+        function generateProcessingCode() {
+            const w = loadedImage.width;
+            const h = loadedImage.height;
+            const pixelData = loadedImage.pixels;
+
+            // Generate localized array variable declarations
+            // Compressing the huge amount of pixels into a quick-lookup array format
+            let dataArrayRows = [];
+            for (let y = 0; y < h; y += rectSize) {
+                let rowItems = [];
+                for (let x = 0; x < w; x += rectSize) {
+                    const idx = (y * w + x) * 4;
+                    const r = pixelData[idx];
+                    const g = pixelData[idx + 1];
+                    const b = pixelData[idx + 2];
+                    rowItems.push(`${r},${g},${b}`);
+                }
+                dataArrayRows.push(`[${rowItems.join(', ')}]`);
+            }
+
+            const dataGridJS = `[\n  ${dataArrayRows.join(',\n  ')}\n]`;
+
+            // Build pure processing code block complying with your schema
+            return `/* ProcessingJS Image-to-Rect Program */
+/* Turn standard uploads into dynamic rectangular geometric layers */
+
+// Set dynamic parameters computed in UI
+var rectSize = ${rectSize};
+var rectGap = ${rectGap};
+var drawStroke = ${drawStroke};
+var colorTheme = "${colorTheme}";
+var renderMode = "${renderMode}";
+
+// Pre-calculated scaled pixels matrices
+var imgWidth = ${w};
+var imgHeight = ${h};
+
+// Pixel RGB matrix generated from original uploaded graphics
+var imgPixels = ${dataGridJS};
+
+// The Setup execution block
+background(17, 24, 39); // Match gray-900 background for canvas
+
+if (drawStroke === true) {
+    stroke(17, 24, 39, 150);
+    strokeWeight(1);
+} else {
+    noStroke();
+}
+
+// Custom function to process specific theme modifiers dynamically
+var applyTheme = function(r, g, b) {
+    if (colorTheme === "monochrome") {
+        var gray = round(r * 0.299 + g * 0.587 + b * 0.114);
+        fill(gray, gray, gray);
+    } else if (colorTheme === "cyberpunk") {
+        var intensity = (r + g + b) / 3;
+        if (intensity < 128) {
+            fill(15, 23, 42); // slate background
+        } else if (intensity < 180) {
+            fill(0, 242, 254); // Cyan
+        } else {
+            fill(255, 0, 127); // Cyber neon pink
+        }
+    } else if (colorTheme === "sepia") {
+        var tr = round((r * 0.393) + (g * 0.769) + (b * 0.189));
+        var tg = round((r * 0.349) + (g * 0.686) + (b * 0.168));
+        var tb = round((r * 0.272) + (g * 0.534) + (b * 0.131));
+        fill(min(tr, 255), min(tg, 255), min(tb, 255));
+    } else if (colorTheme === "matrix") {
+        var bright = round(r * 0.299 + g * 0.587 + b * 0.114);
+        fill(0, bright, 0);
+    } else if (colorTheme === "lava") {
+        var brightLava = (r + g + b) / 3;
+        fill(brightLava, brightLava * 0.2, 0);
+    } else {
+        fill(r, g, b);
+    }
+};
+
+// Loop and render all shapes over canvas space
+var renderArt = function() {
+    var cols = imgPixels[0].length;
+    var rows = imgPixels.length;
+
+    for (var rIdx = 0; rIdx < rows; rIdx++) {
+        for (var cIdx = 0; cIdx < cols; cIdx++) {
+            var posX = cIdx * rectSize;
+            var posY = rIdx * rectSize;
+            
+            // Extract pre-populated rgb info
+            var pixelR = imgPixels[rIdx][cIdx * 3];
+            var pixelG = imgPixels[rIdx][cIdx * 3 + 1];
+            var pixelB = imgPixels[rIdx][cIdx * 3 + 2];
+            
+            // Apply customized palettes
+            applyTheme(pixelR, pixelG, pixelB);
+
+            // Compute actual visual draw properties
+            var sizeW = rectSize * rectGap;
+            var sizeH = rectSize * rectGap;
+
+            if (renderMode === "rounded") {
+                // Creates sleek rounded cards utilizing custom vertices bounds
+                var rx = posX + (rectSize - sizeW) / 2;
+                var ry = posY + (rectSize - sizeH) / 2;
+                rect(rx, ry, sizeW, sizeH, rectSize * 0.3);
+            } 
+            else if (renderMode === "brightness") {
+                // Size is driven natively by absolute luminosity
+                var brightnessVal = (pixelR + pixelG + pixelB) / 3;
+                var scaleFactor = brightnessVal / 255.0;
+                var dynamicW = sizeW * scaleFactor;
+                var dynamicH = sizeH * scaleFactor;
+                var bx = posX + (rectSize - dynamicW) / 2;
+                var by = posY + (rectSize - dynamicH) / 2;
+                rect(bx, by, dynamicW, dynamicH);
+            } 
+            else if (renderMode === "striped") {
+                // Renders custom barcode columns with varying aspect ratios
+                var barWidth = sizeW * 0.45;
+                var barHeight = sizeH;
+                var sx = posX + (rectSize - barWidth) / 2;
+                rect(sx, posY, barWidth, barHeight);
+            } 
+            else {
+                // Solid Grid Mode
+                rect(posX, posY, sizeW, sizeH);
+            }
+        }
+    }
+};
+
+// Initiate Draw execution loops
+renderArt();
+`;
+        }
+
+        function copyToClipboard() {
+            const textarea = document.getElementById('processingjs-code-area');
+            textarea.select();
+            // Fallback clipboard API
+            document.execCommand('copy');
+            showToast("ProcessingJS Code copied to clipboard!");
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('custom-toast');
+            document.getElementById('toast-text').textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3000);
+        }
+
+        // Trigger snapshot download of raw canvas render
+        document.getElementById('btn-export-image').addEventListener('click', () => {
+            if (!loadedImage) {
+                showToast("Please upload or use a sample image first.");
+                return;
+            }
+            const canvas = document.getElementById('processing-canvas');
+            const link = document.createElement('a');
+            link.download = 'pixelrect-masterpiece.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showToast("Snapshot downloaded successfully!");
+        });
+
+        // Load visual state by default
+        switchTab('canvas');
+    </script>
+</body>
+</html>

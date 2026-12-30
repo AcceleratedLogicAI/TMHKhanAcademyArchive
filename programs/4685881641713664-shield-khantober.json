@@ -1,0 +1,185 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-10-07T11:16:59.733642Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_682972421482671044758972",
+    "kaid": "kaid_682972421482671044758972",
+    "nickname": "TDJ",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/tdj.ka/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4685881641713664",
+  "imagePath": "/computer-programming/shield-khantober/4685881641713664/5727990679257088.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNu1jbmpCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n * \n *              ┏━━━┳┓╋┏┳━━┳━━━┳┓╋╋┏━━━┓\n *              ┃┏━┓┃┃╋┃┣┫┣┫┏━━┫┃╋╋┗┓┏┓┃\n *              ┃┗━━┫┗━┛┃┃┃┃┗━━┫┃╋╋╋┃┃┃┃\n *              ┗━━┓┃┏━┓┃┃┃┃┏━━┫┃╋┏┓┃┃┃┃\n *              ┃┗━┛┃┃╋┃┣┫┣┫┗━━┫┗━┛┣┛┗┛┃\n *              ┗━━━┻┛╋┗┻━━┻━━━┻━━━┻━━━┛\n *                      by TDJ\n *                  Khantober 2024\n *                      Week 1\n * \n * Subscribe?\n * https://www.khanacademy.org/cs/i/4838951661649920\n * \n * \n**/\n\nsmooth();\nsize(600, 600, P2D);\n\nnoStroke();\nrectMode(CENTER);\ntextAlign(CENTER, CENTER);\ntextFont(createFont(\"Trebuchet MS Bold\"));\n\nvar scene = \"logo\";\nvar Transition;\nvar reset;\nvar newHigh = false;\nvar clicked;\nvar hover;\nvar keys = {};\nvar objects = [];\nvar particles = [];\nvar rate = 120;\nfunction outlined(txt, x, y, sz, clr, outlineClr, outlineWidth) {\n    textSize(sz);\n    for (var i = 0; i < 360; i += 10) {\n        fill(outlineClr);\n        text(txt, x + sin(i) * outlineWidth, y + cos(i) * outlineWidth);\n    }\n    fill(clr);\n    text(txt, x, y);\n}\nvar clrs = {\n    green: color(64, 130, 109),\n    yellow: color(252, 186, 4),\n    white: color(255, 255, 255),\n    black: color(27, 27, 27),\n};\nvar logo = {\n    x: 300,\n    y: 300,\n    size: 0,\n    spin: 0,\n    timer: 0,\n};\nvar backdropImg = (function() {\n    background(clrs.green);\n    \n    for (var i = 0; i < height; i += 10) {\n        fill(0, i/4);\n        rect(300, i + 5, width, 10);\n    }\n    \n    for (var i = 0; i < 100; i++) {\n        fill(60, 20);\n        ellipse(i, 30 + i, 300 + i, 300 + i);\n    }\n    \n    for (var i = 0; i < 100; i++) {\n        fill(252, 180, 47, 7);\n        ellipse(600 - i, 600 - i, 250 + i, 250 + i);\n    }\n    \n    return get();\n}) ();\nvar fireballImg = (function() {\n    background(255, 150, 0);\n    for (var i = 0; i < 50; i++) {\n        fill(255, random(80, 180), 0);\n        rect(random(-5, 55), random(-5, 55), random(10, 30), random(10, 30));\n    }\n    filter(BLUR, 2);\n    filter(POSTERIZE, 50);\n    var texture = get();\n    \n    background(0, 0, 0);\n    fill(255);\n    ellipse(35, 35, 50, 50);\n    var shape = get();\n    \n    if (texture) {\n        texture.mask(shape);\n    }\n    \n    background(255, 0);\n    for (var i = 0; i < 20; i++) {\n        fill(255, 100, 0, 20);\n        ellipse(35, 35, 50 + i, 50 + i);\n    }\n    image(texture, 0, 0);\n    \n    return get(0, 0, 100, 100);\n}) ();\n\nvar leaders = [\n    [\"TDJ\", 148],\n    [\"Avenger\", 55],\n    [\"Panda15\", 76],\n    [\"Ibraheem Ahmed\", 63],\n    [\"Duke™\", 128],\n    [\"Cubic Coding\", 25],\n    [\"21262\", 72],\n    [\"seattlegirljewels27\", 98],\n    [\"The Coding Speedster\", 180],\n    [\"caf3820\", 107],\n    [\"Blue Dragon™\", 170],\n    [\"LemonTurtle\", 135],\n    [\"VVhiteTiger\", 150],\n    [\"ASBackup\", 106],\n    [\"honeyghost\", 45],\n    [\"SnackerDavis\", 73],\n    [\"Red Reaper\", 105],\n    [\"Luke Ellis\", 509],\n    [\"octobrush\", 255],\n    [\"Pineapples\", 215],\n    [\"pEEKER21\", 275],\n    [\"p0tat0s_gUn\", 115],\n    [\"Patrick\", 87],\n    [\"CodingChamp01\", 200],\n    [\"Cheesecake Programming\", 56],\n].sort(function(a, b) {\n    return b[1] - a[1];\n});\n\nfunction collide(a, b) {\n    return dist(a.x, a.y, b.x, b.y) < (a.d + b.d) / 2;\n}\n\nfunction Button(config) {\n    this.x = config.x;\n    this.y = config.y;\n    this.w = config.w;\n    this.h = config.h;\n    \n    this.txt = config.txt;\n    this.action = config.action;\n    this.show = config.show;\n    \n    this.size = 0;\n    this.o = 0;\n}\nButton.prototype.run = function() {\n    if (mouseX > this.x - this.w / 2 && mouseX < this.x + this.w / 2 && mouseY > this.y - this.h / 2 && mouseY < this.y + this.h / 2) {\n        this.o = lerp(this.o, 20, 0.1);\n        this.size = lerp(this.size, 1.1, 0.1);\n        hover = true;\n        \n        if (clicked) {\n            this.action();\n        }\n    } else {\n        this.o = lerp(this.o, 0, 0.1);\n        this.size = lerp(this.size, 1, 0.1);\n    }\n    \n    pushMatrix();\n    translate(this.x, this.y);\n    scale(this.size);\n        fill(clrs.white, this.o);\n        stroke(clrs.white);\n        strokeWeight(this.w / 80);\n        rect(0, 0, this.w, this.h);\n        noStroke();\n        outlined(this.txt, 0, 0, this.h * 0.6, clrs.white, clrs.black, 4);\n    popMatrix();\n};\nvar btns = [\n    new Button({\n        x: 300,\n        y: 275,\n        w: 400,\n        h: 60,\n        txt: \"Play\",\n        action: function() {\n            Transition.next = \"game\";\n            reset();\n        },\n        show: \"menu\",\n    }),\n    new Button({\n        x: 300,\n        y: 350,\n        w: 400,\n        h: 60,\n        txt: \"How\",\n        action: function() {\n            Transition.next = \"how\";\n        },\n        show: \"menu\",\n    }),\n    new Button({\n        x: 300,\n        y: 425,\n        w: 400,\n        h: 60,\n        txt: \"Leaderboard\",\n        action: function() {\n            Transition.next = \"lead\";\n        },\n        show: \"menu\",\n    }),\n    new Button({\n        x: 300,\n        y: 500,\n        w: 400,\n        h: 60,\n        txt: \"Sub?\",\n        action: function() {\n            println(\"https://www.khanacademy.org/cs/i/4838951661649920\");\n        },\n        show: \"menu\",\n    }),\n    new Button({\n        x: 300,\n        y: 500,\n        w: 400,\n        h: 70,\n        txt: \"Back\",\n        action: function() {\n            Transition.next = \"menu\";\n        },\n        show: \"how\",\n    }),\n    new Button({\n        x: 300,\n        y: 500,\n        w: 400,\n        h: 70,\n        txt: \"Back\",\n        action: function() {\n            Transition.next = \"menu\";\n        },\n        show: \"lead\",\n    }),\n    new Button({\n        x: 300,\n        y: 450,\n        w: 400,\n        h: 70,\n        txt: \"Replay\",\n        action: function() {\n            Transition.next = \"game\";\n            reset();\n        },\n        show: \"dead\",\n    }),\n    new Button({\n        x: 300,\n        y: 550,\n        w: 400,\n        h: 70,\n        txt: \"Back\",\n        action: function() {\n            Transition.next = \"menu\";\n        },\n        show: \"dead\",\n    }),\n];\n\nfunction Particle(config) {\n    this.x = config.x;\n    this.y = config.y;\n    this.r = random(0, 360);\n    this.d = config.d;\n    this.vel = config.vel;\n    this.clr = config.clr;\n    this.o = config.o;\n    this.fade = config.fade;\n    this.shrink = config.shrink;\n    \n    this.dead = false;\n}\nParticle.prototype.display = function() {\n    pushMatrix();\n    translate(this.x, this.y);\n        fill(this.clr, this.o);\n        ellipse(0, 0, this.d, this.d);\n    popMatrix();\n};\nParticle.prototype.update = function() {\n    this.x += -cos(this.r) * this.vel;\n    this.y += -sin(this.r) * this.vel;\n    this.d -= this.shrink;\n    this.o -= this.fade;\n    \n    if (this.o <= 0) {\n        this.dead = true;\n    }\n};\n\nvar Player = {\n    x: 300,\n    y: 270,\n    d: 30,\n    vel: 0,\n    shield: {\n        sz: 150,\n        w: 60,\n        r: 330,\n        points: [],\n    },\n    \n    health: 5,\n    highscore: 0,\n    score: 0,\n    \n    display: function() {\n        pushMatrix();\n        translate(this.x, this.y);\n        rotate(this.shield.r - 90);\n            noFill();\n            for (var i = 0; i < 8; i++) {\n                stroke(lerpColor(clrs.white, clrs.yellow, 0.5), 10);\n                strokeWeight(6 + i);\n                arc(0, 0, this.shield.sz, this.shield.sz, this.shield.w, 360);\n            }\n            stroke(clrs.yellow, 10);\n            strokeWeight(6);\n            arc(0, 0, this.shield.sz, this.shield.sz, this.shield.w, 360);\n            \n            for (var i = 0; i < 8; i++) {\n                stroke(lerpColor(clrs.white, clrs.yellow, 0.5), 100 - i * 10);\n                strokeWeight(6 + i);\n                arc(0, 0, this.shield.sz, this.shield.sz, 0, this.shield.w);\n            }\n            stroke(clrs.yellow);\n            strokeWeight(6);\n            arc(0, 0, this.shield.sz, this.shield.sz, 0, this.shield.w);\n            noStroke();\n        popMatrix();\n        \n        for (var i = 0; i < 6; i++) {\n            fill(lerpColor(clrs.white, clrs.yellow, 0.5), 100 - i * 10);\n            ellipse(this.x, this.y, this.d + i * 2, this.d + i * 2);\n        }\n        fill(clrs.yellow);\n        ellipse(this.x, this.y, this.d, this.d);\n    },\n    update: function() {\n        if (keys[LEFT] || keys[65]) {\n            this.vel = lerp(this.vel, -5, 0.1);\n        } else if (keys[RIGHT] || keys[68]) {\n            this.vel = lerp(this.vel, 5, 0.1);\n        } else {\n            this.vel = lerp(this.vel, 0, 0.1);\n        }\n        \n        if (this.shield.r > 359) {\n            this.shield.r = 0;\n        }\n        if (this.shield.r < 0) {\n            this.shield.r = 360;\n        }\n        \n        this.shield.r += this.vel;\n        this.shield.r = round(this.shield.r);\n        \n        this.shield.w = constrain(this.shield.w, 0, 90);\n        this.health = constrain(this.health, 0, 5);\n        \n        this.shield.points = [];\n        for (var i = 0; i < 12; i++) {\n            this.shield.points.push({\n                x: Player.x + cos(this.shield.r - 90 + this.shield.w * i/11) * this.shield.sz / 2,\n                y: Player.y + sin(this.shield.r - 90 + this.shield.w * i/11) * this.shield.sz / 2,\n                d: 6,\n            });\n        }\n    },\n    stat_bar: function() {\n        stroke(80);\n        strokeWeight(4);\n        fill(40);\n        beginShape();\n            vertex(-10, 610);\n            vertex(610, 610);\n            vertex(600, 550);\n            vertex(400, 550);\n            vertex(380, 520);\n            vertex(220, 520);\n            vertex(200, 550);\n            vertex(-10, 550);\n        endShape(CLOSE);\n        noStroke();\n        \n        for (var i = 0; i < 5; i++) {\n            fill(80);\n            rect(240 + i * 30, 565, 20, 50, 5);\n        }\n        fill(clrs.yellow);\n        for (var i = 0; i < this.health; i++) {\n            rect(240 + i * 30, 565, 20, 50, 5);\n        }\n        for (var i = 0; i < this.health; i++) {\n            fill(lerpColor(clrs.white, clrs.yellow, 0.5), 10);\n            for (var j = 0; j < 10; j++) {\n                rect(240 + i * 30, 565, 20 + j, 50 + j, 5);\n            }\n        }\n        \n        fill(clrs.yellow);\n        textSize(22);\n        text(\"Score: \" + this.score, 100, 575);\n        textSize(20);\n        text(\"Health: \" + round(this.health/5 * 100) + \"%\", 500, 575);\n    },\n};\n\nfunction Fireball(config) {\n    this.r = config.r;\n    this.d = config.d;\n    this.vel = config.vel;\n    \n    this.distance = 400;\n    this.x = Player.x + cos(this.r) * this.distance;\n    this.y = Player.y + sin(this.r) * this.distance;\n}\nFireball.prototype.display = function() {\n    imageMode(CENTER);\n    image(fireballImg, this.x + this.d / 3.5, this.y + this.d / 3.5, this.d * 2, this.d * 2);\n    imageMode(CORNER);\n};\nFireball.prototype.update = function() {\n    this.x += -cos(this.r) * this.vel;\n    this.y += -sin(this.r) * this.vel;\n    \n    if (frameCount % 5 === 0) {\n        particles.push(new Particle({\n            x: this.x,\n            y: this.y,\n            d: round(random(10, 20)),\n            vel: random(0.5, 1.5),\n            clr: color(255, random(80, 180), 0),\n            o: random(100, 200),\n            fade: 5,\n            shrink: 0.2,\n        }));\n    }\n    \n    for (var i = 0; i < Player.shield.points.length; i++) {\n        if (collide(this, Player.shield.points[i]) && Player.shield.w > 0) {\n            for (var i = 0; i < 30; i++) {\n                particles.push(new Particle({\n                    x: this.x,\n                    y: this.y,\n                    d: round(random(10, 20)),\n                    vel: random(1, 3),\n                    clr: color(255, random(80, 180), 0),\n                    o: random(100, 200),\n                    fade: 3,\n                    shrink: 0.1,\n                }));\n            }\n            Player.score++;\n            Player.shield.w -= this.d / 5;\n            this.dead = true;\n            return;\n        }\n    }\n    \n    if (collide(this, Player)) {\n        for (var i = 0; i < 30; i++) {\n            particles.push(new Particle({\n                x: this.x,\n                y: this.y,\n                d: round(random(10, 20)),\n                vel: random(1, 3),\n                clr: color(255, random(80, 180), 0),\n                o: random(100, 200),\n                fade: 5,\n                shrink: 0.2,\n            }));\n        }\n        Player.health--;\n        this.dead = true;\n    }\n};\n\nfunction Boost(config) {\n    this.r = config.r;\n    this.vel = config.vel;\n    \n    this.distance = 400;\n    this.x = Player.x + cos(this.r) * this.distance;\n    this.y = Player.y + sin(this.r) * this.distance;\n    \n    this.d = 30;\n    this.angle = 0;\n    this.angleVel = random(-1, 1);\n}\nBoost.prototype.display = function() {\n    pushMatrix();\n    translate(this.x, this.y);\n    rotate(this.angle);\n        for (var i = 0; i < 10; i++) {\n            fill(clrs.yellow, 10);\n            ellipse(0, 0, 30 + i, 30 + i);\n        }\n        fill(clrs.yellow);\n        ellipse(0, 0, 30, 30);\n        fill(clrs.white);\n        rect(0, 0, 10, 20);\n        rect(0, 0, 6, 24);\n        rect(0, 0, 20, 10);\n        rect(0, 0, 24, 6);\n    popMatrix();\n};\nBoost.prototype.update = function() {\n    this.x += -cos(this.r) * this.vel;\n    this.y += -sin(this.r) * this.vel;\n    this.angle += this.angleVel;\n    \n    for (var i = 0; i < Player.shield.points.length; i++) {\n        if (collide(this, Player.shield.points[i]) && Player.shield.w > 0) {\n            for (var i = 0; i < 20; i++) {\n                particles.push(new Particle({\n                    x: this.x,\n                    y: this.y,\n                    d: round(random(10, 20)),\n                    vel: random(0.5, 1.5),\n                    clr: clrs.yellow,\n                    o: random(100, 200),\n                    fade: 3,\n                    shrink: 0.5,\n                }));\n            }\n            this.dead = true;\n            return;\n        }\n    }\n    \n    if (collide(this, Player)) {\n        for (var i = 0; i < 20; i++) {\n            particles.push(new Particle({\n                x: this.x,\n                y: this.y,\n                d: round(random(10, 20)),\n                vel: random(0.5, 1.5),\n                clr: clrs.yellow,\n                o: random(100, 200),\n                fade: 3,\n                shrink: 0.5,\n            }));\n        }\n        if (Player.shield.w < 90) {\n            Player.shield.w += 15;\n        }\n        this.dead = true;\n    }\n};\n\nfunction Health(config) {\n    this.r = config.r;\n    this.vel = config.vel;\n    \n    this.distance = 400;\n    this.x = Player.x + cos(this.r) * this.distance;\n    this.y = Player.y + sin(this.r) * this.distance;\n    \n    this.d = 30;\n    this.angle = 0;\n    this.angleVel = random(-1, 1);\n}\nHealth.prototype.display = function() {\n    pushMatrix();\n    translate(this.x, this.y);\n    rotate(this.angle);\n        fill(clrs.white);\n        ellipse(0, 0, 30, 30);\n        for (var i = 0; i < 10; i++) {\n            fill(clrs.white, 10);\n            ellipse(0, 0, 30 + i, 30 + i);\n        }\n        fill(255, 0, 0);\n        rect(0, 0, 5, 20);\n        rect(0, 0, 20, 5);\n        for (var i = 0; i < 5; i++) {\n            fill(255, 0, 0, 30);\n            rect(0, 0, 5 + i, 20 + i);\n            rect(0, 0, 20 + i, 5 + i);\n        }\n    popMatrix();\n};\nHealth.prototype.update = function() {\n    this.x += -cos(this.r) * this.vel;\n    this.y += -sin(this.r) * this.vel;\n    this.angle += this.angleVel;\n    \n    for (var i = 0; i < Player.shield.points.length; i++) {\n        if (collide(this, Player.shield.points[i]) && Player.shield.w > 0) {\n            for (var i = 0; i < 30; i++) {\n                particles.push(new Particle({\n                    x: this.x,\n                    y: this.y,\n                    d: round(random(10, 20)),\n                    vel: random(0.5, 1.5),\n                    clr: clrs.white,\n                    o: random(100, 200),\n                    fade: 3,\n                    shrink: 0.5,\n                }));\n            }\n            this.dead = true;\n            return;\n        }\n    }\n    \n    if (collide(this, Player)) {\n        for (var i = 0; i < 30; i++) {\n            particles.push(new Particle({\n                x: this.x,\n                y: this.y,\n                d: round(random(10, 20)),\n                vel: random(0.5, 1.5),\n                clr: clrs.white,\n                o: random(100, 200),\n                fade: 3,\n                shrink: 0.5,\n            }));\n        }\n        if (Player.health < 5) {\n            Player.health++;\n        }\n        this.dead = true;\n    }\n};\n\nreset = function() {\n    Player.shield.w = 60;\n    Player.health = 5;\n    Player.score = 0;\n    particles = [];\n    objects = [];\n    rate = 120;\n};\n\nTransition = {\n    next: \"\",\n    x: -630,\n    \n    run: function() {\n        if (this.next !== \"\") {\n            this.x = lerp(this.x, 0, 0.1);\n        } else {\n            this.x = lerp(this.x, -630, 0.1);\n        }\n        \n        if (this.x > -10) {\n            scene = this.next;\n            this.next = \"\";\n        }\n        \n        fill(0);\n        for (var i = 0; i < 20; i++) {\n            rect(300 + (i % 2 ? -1 : 1) * this.x, 15 + i * 30, 650, 30);\n        }\n    },\n};\n\nvar Scenes = {\n    logo: function() {\n        background(clrs.black);\n        stroke(50);\n        strokeWeight(1);\n        for (var i = 0; i < width * 2; i+= 10) {\n            line(-600 + i, 600, i, 0);\n        }\n        noStroke();\n        \n        pushMatrix();\n        translate(logo.x, logo.y);\n        scale(logo.size * cos(logo.spin), logo.size);\n            outlined(\"TDJ\", 0, 0, 160, clrs.black, clrs.yellow, 4);\n        popMatrix();\n        \n        logo.timer++;\n        \n        logo.size = lerp(logo.size, 1, 0.02);\n        logo.spin = lerp(logo.spin, 720, 0.02);\n        \n        if (logo.timer >= 300) {\n            Transition.next = \"menu\";\n        }\n    },\n    menu: function() {\n        image(backdropImg, 0, 0);\n        \n        fill(clrs.white);\n        textSize(150);\n        outlined(\"SHIELD\", 300, 100, 150, clrs.white, clrs.black, 6);\n        \n        textSize(10);\n        text(\"© TDJ 2024\" + (year() === 2024 ? \"\" : \"-\" + year()), 300, 590);\n    },\n    game: function() {\n        image(backdropImg, 0, 0);\n        \n        Player.display();\n        Player.update();\n        \n        for (var i = 0; i < particles.length; i++) {\n            particles[i].display();\n            particles[i].update();\n        }\n        for (var i = particles.length - 1; i >= 0; i--) {\n            if (particles[i].dead) {\n                particles.splice(i, 1);\n            }\n        }\n        \n        if (frameCount % (rate * 3) === 0) {\n            objects.push(new Boost({\n                r: random(0, 360),\n                vel: random(2, 5),\n            }));\n            if (rate > 70) {\n                rate--;\n            }\n        }\n        if (frameCount % (rate * 5) === 0) {\n            objects.push(new Health({\n                r: random(0, 360),\n                vel: random(2, 5),\n            }));\n        }\n        if (frameCount % rate === 0) {\n            objects.push(new Fireball({\n                r: random(0, 360),\n                d: round(random(20, 40)),\n                vel: random(2, 5),\n            }));\n        }\n        for (var i = 0; i < objects.length; i++) {\n            objects[i].display();\n            objects[i].update();\n        }\n        for (var i = objects.length - 1; i >= 0; i--) {\n            if (objects[i].dead) {\n                objects.splice(i, 1);\n            }\n        }\n        \n        Player.stat_bar();\n        \n        if (Player.health <= 0) {\n            newHigh = false;\n            Transition.next = \"dead\";\n        }\n    },\n    how: function() {\n        image(backdropImg, 0, 0);\n        \n        outlined(\"HOW\", 300, 100, 80, clrs.white, clrs.black, 6);\n        \n        fill(clrs.white);\n        textSize(22);\n        text(\"Use the left/right arrows or A/D to rotate your shield\\n& block fireballs. Blocking a fireball damages your\\nshield. Collect boosts to repair your shield and\\nregenerate your health. Make sure not to block\\nthe boosts!\\nSurvive as long as possible!\", 300, 250);\n        \n        textSize(18);\n        text(\"Fireball      Shield boost    Health boost\", 300, 430);\n        \n        image(fireballImg, 135, 350, 90, 90);\n        \n        pushMatrix();\n        translate(285, 380);\n        scale(1.5);\n            for (var i = 0; i < 10; i++) {\n                fill(clrs.yellow, 10);\n                ellipse(0, 0, 30 + i, 30 + i);\n            }\n            fill(clrs.yellow);\n            ellipse(0, 0, 30, 30);\n            fill(clrs.white);\n            rect(0, 0, 10, 20);\n            rect(0, 0, 6, 24);\n            rect(0, 0, 20, 10);\n            rect(0, 0, 24, 6);\n        popMatrix();\n        \n        pushMatrix();\n        translate(410, 380);\n        scale(1.5);\n            fill(clrs.white);\n            ellipse(0, 0, 30, 30);\n            for (var i = 0; i < 10; i++) {\n                fill(clrs.white, 10);\n                ellipse(0, 0, 30 + i, 30 + i);\n            }\n            fill(255, 0, 0);\n            rect(0, 0, 5, 20);\n            rect(0, 0, 20, 5);\n            for (var i = 0; i < 5; i++) {\n                fill(255, 0, 0, 30);\n                rect(0, 0, 5 + i, 20 + i);\n                rect(0, 0, 20 + i, 5 + i);\n            }\n        popMatrix();\n    },\n    lead: function() {\n        image(backdropImg, 0, 0);\n        \n        outlined(\"LEADERBOARD\", 300, 100, 80, clrs.white, clrs.black, 6);\n        \n        fill(clrs.white);\n        textSize(20);\n        textAlign(LEFT, CENTER);\n        for (var i = 0; i < 10; i++) {\n            text((i + 1) + \". \" + leaders[i][0] + \" - \" + leaders[i][1], 175, 170 + (i * 27));\n        }\n        textAlign(CENTER, CENTER);\n    },\n    dead: function() {\n        image(backdropImg, 0, 0);\n        \n        outlined(\"GAME OVER!\", 300, 60, 80, clrs.white, clrs.black, 6);\n        \n        if (Player.score > Player.highscore) {\n            Player.highscore = Player.score;\n            newHigh = true;\n        }\n        \n        Player.display();\n        \n        fill(clrs.white);\n        outlined(\"Score: \" + Player.score + \"\\nHighscore: \" + Player.highscore, 300, 270, 45, clrs.white, clrs.black, 4);\n        \n        if (newHigh) {\n            pushMatrix();\n            translate(300, 125);\n            rotate(sin(frameCount * 2) * 5);\n            outlined(\"NEW HIGHSCORE!\", 0, 0, 25, clrs.yellow, clrs.black, 6);\n            popMatrix();\n        }\n    },\n};\n\nfunction draw() {\n    background(0);\n    \n    Scenes[scene]();\n    for (var i = 0; i < btns.length; i++) {\n        var btn = btns[i];\n        if (btn.show === scene) {\n            btn.run();\n        }\n    }\n    Transition.run();\n    \n    cursor(hover ? \"pointer\" : \"default\");\n    hover = false;\n    \n    clicked = false;\n}\n\nmousePressed = function() {\n    clicked = true;\n};\nkeyPressed = function() {\n    keys[keyCode] = true;\n};\nkeyReleased = function() {\n    keys[keyCode] = false;\n};\n",
+    "configVersion": 0,
+    "created": "2024-10-10T19:45:15.777203Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        36,
+        44
+      ],
+      [
+        45,
+        50
+      ],
+      [
+        51,
+        57
+      ],
+      [
+        58,
+        77
+      ],
+      [
+        78,
+        105
+      ],
+      [
+        107,
+        132
+      ],
+      [
+        133,
+        135
+      ],
+      [
+        137,
+        139
+      ],
+      [
+        141,
+        153
+      ],
+      [
+        154,
+        178
+      ],
+      [
+        179,
+        270
+      ],
+      [
+        272,
+        284
+      ],
+      [
+        285,
+        291
+      ],
+      [
+        292,
+        301
+      ],
+      [
+        303,
+        419
+      ],
+      [
+        421,
+        429
+      ],
+      [
+        430,
+        434
+      ],
+      [
+        435,
+        489
+      ],
+      [
+        491,
+        502
+      ],
+      [
+        503,
+        519
+      ],
+      [
+        520,
+        562
+      ],
+      [
+        564,
+        575
+      ],
+      [
+        576,
+        595
+      ],
+      [
+        596,
+        638
+      ],
+      [
+        640,
+        647
+      ],
+      [
+        649,
+        670
+      ],
+      [
+        672,
+        847
+      ],
+      [
+        849,
+        865
+      ],
+      [
+        867,
+        869
+      ],
+      [
+        870,
+        872
+      ],
+      [
+        873,
+        875
+      ]
+    ],
+    "id": "5727990679257088"
+  },
+  "slug": "shield-khantober",
+  "spinoffCount": 2,
+  "sumVotesIncremented": 83,
+  "title": "SHIELD [Khantober]",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "SHIELD [Khantober]",
+  "upVoted": false,
+  "url": "/computer-programming/shield-khantober/4685881641713664",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html>
+
+<!--
+
+
+CLICK ON THE BUILDING TO ZOOM OUT!
+
+-->
+
+<title>3D Skyscraper with Real Clouds</title>
+
+<canvas id='gl-canvas'></canvas>
+<canvas id='ui-canvas'></canvas>
+
+<style>
+    
+    body{
+        
+        margin:0;
+        overflow:hidden;
+    }
+    
+</style>
+
+<script src='https://cdnjs.cloudflare.com/ajax/libs/gl-matrix/2.8.1/gl-matrix-min.js'></script>
+
+<script src='https://cdnjs.cloudflare.com/ajax/libs/cannon.js/0.6.2/cannon.min.js'></script>
+
+
+<script type='application/javascript'>
+
+function main(){
+
+let D=(function(D){
+
+D.HALF_PI=Math.PI*0.5
+D.TO_RAD=Math.PI/180
+D.TO_DEG=180/Math.PI
+D.cos=Math.cos
+D.sin=Math.sin
+D.random=(min,max)=>Math.random()*(max-min)+min
+
+D.initPhysics=(params={})=>{
+    
+    D.world=new CANNON.World()
+    
+    D.world.allowSleep=params.allowSleep??false
+    
+    D.world.broadphase=new CANNON.SAPBroadphase(D.world)
+    D.world.broadphase.useBoundingBoxes=true
+    
+    D.world.gravity.set(...(params.gravity?params.gravity:[0,-1,0]))
+    
+    D.world.quatNormalizeSkip=params.quatNormalizeSkip??2
+    D.world.quatNormalizeFast=params.quatNormalizeFast??true
+    
+    let solver=new CANNON.GSSolver()
+    
+    D.world.iterations=params.iterations??3
+    D.world.tolerance=params.tolerance??10e6
+    
+    D.world.solver=solver
+}
+
+D.getContext=(canv,context='webgl',data={})=>{
+    
+    D.version=['webgl','webgl2'].indexOf(context)+1
+    
+    D.gl=canv.getContext(context,data)
+    
+    if(!D.gl || !D.version){
+        
+        alert('WebGl is not supported by browser, or an error has occured')
+        return
+    }
+
+    return D.gl
+}
+
+D.clear=(r,g,b,a=1)=>{
+    
+    D.gl.clearColor(r,g,b,a)
+    D.gl.clear(D.gl.COLOR_BUFFER_BIT|D.gl.DEPTH_BUFFER_BIT)
+}
+
+D.viewport=(x,y,w,h)=>D.gl.viewport(x,y,w,h)
+
+D.createProgram=(vsh_src,fsh_src)=>{
+    
+    let gl=D.gl,vshText=vsh_src.trim(),fshText=fsh_src.trim()
+    
+    vsh=gl.createShader(gl.VERTEX_SHADER)
+    fsh=gl.createShader(gl.FRAGMENT_SHADER)
+    gl.shaderSource(vsh,vshText)
+    gl.shaderSource(fsh,fshText)
+    gl.compileShader(vsh)
+    gl.compileShader(fsh)
+    
+    let p=gl.createProgram()
+    gl.attachShader(p,vsh)
+    gl.attachShader(p,fsh)
+    gl.linkProgram(p)
+    
+    let locations={},types={},text=vsh_src.trim().split('\n')
+    
+    for(let i in text){
+        
+        let words=text[i].trim().replaceAll(';','').split(' ')
+        
+        if(words[0]==='attribute'||words[0]==='in'||words[0]==='uniform'){
+            
+            locations[words[2]]=gl['get'+({in:'Attrib',attribute:'Attrib',uniform:'Uniform'}[words[0]])+'Location'](p,words[2])
+            types[words[2]]=words[1]
+            
+            if(words[0]==='attribute'||words[0]==='in'){
+                
+                gl.enableVertexAttribArray(locations[words[2]])
+            }
+            
+        }
+    }
+    
+    text=fsh_src.trim().split('\n')
+    
+    for(let i in text){
+        
+        let words=text[i].trim().replaceAll(';','').split(' ')
+        
+        if(words[0]==='uniform'){
+            
+            locations[words[2]]=gl.getUniformLocation(p,words[2])
+            types[words[2]]=words[1]
+        }
+    }
+    
+    for(let i in types){
+        
+        types[i]={
+            
+            float:'1f',
+            vec2:'2fv',
+            vec3:'3fv',
+            vec4:'4fv',
+            int:'1iv',
+            ivec2:'2iv',
+            ivec3:'3iv',
+            ivec4:'4iv',
+            sampler2D:'1i',
+            mat2:'Matrix2fv',
+            mat3:'Matrix3fv',
+            mat4:'Matrix4fv'
+            
+        }[types[i]]
+    }
+    
+    return {gl:p,locations:locations,uniformTypes:types}
+}
+
+D.setUniform=(name,data)=>{
+    
+    let gl=D.gl
+    
+    if(D.currentProgram.uniformTypes[name][0]==='M'){
+        
+        gl['uniform'+D.currentProgram.uniformTypes[name]](D.currentProgram.locations[name],gl.FALSE,data)
+        
+    } else {
+        
+        gl['uniform'+D.currentProgram.uniformTypes[name]](D.currentProgram.locations[name],data)
+        
+    }
+    
+}
+
+D.useProgram=(program)=>{
+    
+    D.gl.useProgram(program.gl)
+    D.currentProgram=program
+}
+
+D.createMesh=(data,pointers,type='STATIC')=>{
+    
+    verts=Float32Array.from(data.verts)
+    index=Uint16Array.from(data.index)
+    
+    type=type.toUpperCase()+'_DRAW'
+    
+    let gl=D.gl,mesh={},pointerStr=''
+    
+    mesh.objs=data.objs
+    
+    mesh.indexAmount=index.length
+    
+    mesh.vertBuffer=gl.createBuffer()
+    mesh.indexBuffer=gl.createBuffer()
+    
+    gl.bindBuffer(gl.ARRAY_BUFFER,mesh.vertBuffer)
+    gl.bufferData(gl.ARRAY_BUFFER,verts,gl[type])
+    
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,mesh.indexBuffer)
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,index,gl[type])
+    
+    for(let i in pointers){
+        
+        let p=pointers[i]
+        
+        pointerStr=pointerStr+'gl.vertexAttribPointer(locations["'+p[0]+'"],'+p[1]+',gl.FLOAT,gl.FALSE,'+p[2]+','+p[3]+');'
+        
+    }
+    
+    mesh.attribFunction=Object.constructor('gl','locations',pointerStr)
+    
+    mesh.attribPointers=pointers
+    
+    return mesh
+}
+
+D.renderMesh=(mesh,primitive='TRIANGLES')=>{
+    
+    let gl=D.gl
+    
+    gl.bindBuffer(gl.ARRAY_BUFFER,mesh.vertBuffer)
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,mesh.indexBuffer)
+    mesh.attribFunction(gl,D.currentProgram.locations)
+    
+    
+    gl.drawElements(gl[primitive],mesh.indexAmount,gl.UNSIGNED_SHORT,0)
+}
+
+D.enable3D=()=>{
+    
+    let gl=D.gl
+    
+    gl.enable(gl.CULL_FACE)
+    gl.cullFace(gl.BACK)
+    gl.enable(gl.DEPTH_TEST)
+    gl.depthFunc(gl.LEQUAL)
+}
+
+D.prespectiveMatrix=(fov,aspect,zn,zf)=>{
+    
+    let f=Math.tan(D.HALF_PI-fov*D.TO_RAD*0.5),
+        rangeInv=1/(zn-zf)
+        
+    return new Float32Array([
+        f/aspect,0,0,0,
+        0,f,0,0,
+        0,0,(zn+zf)*rangeInv,-1,
+        0,0,zn*zf*rangeInv*2,0
+    ])
+}
+
+D.setViewMatrix=(mat,proj,x,y,z,yaw,pitch,roll=0)=>{
+    
+    mat4.fromXRotation(mat,pitch)
+    mat4.rotateY(mat,mat,yaw)
+    
+    if(roll){
+        
+        mat4.rotateZ(mat,mat,roll)
+    }
+    
+    mat4.translate(mat,mat,[-x,-y,-z])
+    
+    mat4.multiply(mat,proj,mat)
+    
+    return mat
+}
+
+D.createTexture=(width,height,data=null,type='CLAMP_TO_EDGE',mipmap)=>{
+    
+    let gl=D.gl,t=gl.createTexture()
+    gl.bindTexture(gl.TEXTURE_2D,t)
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,width,height,0,gl.RGBA,gl.UNSIGNED_BYTE,data)
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR)
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl[type])
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl[type])
+    
+    if(mipmap){
+        
+        gl.generateMipmap(gl.TEXTURE_2D)
+    }
+    
+    return {texture:t,width:width,height:height}
+}
+
+D.createDepthTexture=(width,height)=>{
+    
+    let gl=D.gl,t=gl.createTexture()
+    
+    gl.bindTexture(gl.TEXTURE_2D,t)
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT32F,width,height,0,gl.DEPTH_COMPONENT,gl.FLOAT,null)
+    
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST)
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST)
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE)
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)
+
+    return {texture:t,width:width,height:height}
+}
+
+D.bindTexture=(texture)=>D.gl.bindTexture(gl.TEXTURE_2D,texture===null?null:texture.texture)
+
+D.createFramebuffer=(target,depth)=>{
+    
+    let gl=D.gl,f=gl.createFramebuffer()
+    gl.bindFramebuffer(gl.FRAMEBUFFER,f)
+    gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,target.texture,0)
+    
+    if(depth){
+        
+        let depthBuffer=gl.createRenderbuffer()
+        gl.bindRenderbuffer(gl.RENDERBUFFER,depthBuffer)
+        gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,target.width,target.height)
+        gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,depthBuffer)
+        
+    }
+    
+    return f
+}
+
+D.createDepthFramebuffer=(target)=>{
+    
+    let f=gl.createFramebuffer()
+    gl.bindFramebuffer(gl.FRAMEBUFFER,f)
+    gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,target.texture,0)
+}
+
+D.bindFramebuffer=(framebuffer)=>D.gl.bindFramebuffer(D.gl.FRAMEBUFFER,framebuffer)
+
+D.createMeshData=(params)=>{
+    
+    let verts=[],index=[],key={
+        
+        x:0,
+        y:1,
+        z:2,
+        u:3,
+        v:4,
+        nx:5,
+        ny:6,
+        nz:7,
+        r:8,
+        g:9,
+        b:10
+    }
+    
+    for(let j in params.meshes){
+        
+        let t=params.meshes[j]
+        
+        switch(t.type){
+            
+            case 'box':
+                
+                {
+                    
+                    let x=t.x||0,
+                        y=t.y||0,
+                        z=t.z||0,
+                        rx=t.rx||0,
+                        ry=t.ry||0,
+                        rz=t.rz||0,
+                        w=t.w||1,
+                        h=t.h||1,
+                        l=t.l||1,
+                        c=[t.r||0,t.g||0,t.b||0],
+                        order=params.order,
+                        vl=params.vl+(verts.length/order.length)
+                        _quat=quat.fromEuler([],rx,ry,rz)
+                    
+                    let v=[
+                        
+                        [-0.5*w,0.5*h,-0.5*l],
+                        [-0.5*w,0.5*h,0.5*l],
+                        [0.5*w,0.5*h,0.5*l],
+                        [0.5*w,0.5*h,-0.5*l],
+                        [-0.5*w,-0.5*h,-0.5*l],
+                        [-0.5*w,-0.5*h,0.5*l],
+                        [0.5*w,-0.5*h,0.5*l],
+                        [0.5*w,-0.5*h,-0.5*l],
+                    ],
+                    n=[
+                        
+                        [0,1,0],
+                        [0,0,1],
+                        [0,0,-1],
+                        [1,0,0],
+                        [-1,0,0],
+                        [0,-1,0],
+                    ]
+                    
+                    for(let i in v){
+                        
+                        vec3.transformQuat(v[i],v[i],_quat)
+                        
+                        vec3.add(v[i],v[i],[x,y,z])
+                        
+                        if(i<6){
+                            
+                            vec3.transformQuat(n[i],n[i],_quat)
+                        }
+                    }
+                    
+                    let _verts=[
+                        
+                        ...v[0],0,1,...n[0],...c,
+                        ...v[1],0,0,...n[0],...c,
+                        ...v[2],1,0,...n[0],...c,
+                        ...v[3],1,1,...n[0],...c,
+                        
+                        ...v[1],0,0,...n[1],...c,
+                        ...v[2],1,0,...n[1],...c,
+                        ...v[5],0,1,...n[1],...c,
+                        ...v[6],1,1,...n[1],...c,
+                        
+                        ...v[0],1,0,...n[2],...c,
+                        ...v[3],0,0,...n[2],...c,
+                        ...v[4],1,1,...n[2],...c,
+                        ...v[7],0,1,...n[2],...c,
+                        
+                        ...v[2],0,0,...n[3],...c,
+                        ...v[3],1,0,...n[3],...c,
+                        ...v[6],0,1,...n[3],...c,
+                        ...v[7],1,1,...n[3],...c,
+                        
+                        ...v[0],0,0,...n[4],...c,
+                        ...v[1],1,0,...n[4],...c,
+                        ...v[4],0,1,...n[4],...c,
+                        ...v[5],1,1,...n[4],...c,
+                        
+                        ...v[4],0,1,...n[5],...c,
+                        ...v[5],0,0,...n[5],...c,
+                        ...v[6],1,0,...n[5],...c,
+                        ...v[7],1,1,...n[5],...c
+                        
+                    ]
+                    
+                    index.push(
+                        
+                        vl,1+vl,2+vl,
+                        vl,2+vl,3+vl,
+                        5+vl,6+vl,7+vl,
+                        6+vl,5+vl,4+vl,
+                        8+vl,9+vl,10+vl,
+                        11+vl,10+vl,9+vl,
+                        14+vl,13+vl,12+vl,
+                        13+vl,14+vl,15+vl,
+                        18+vl,17+vl,16+vl,
+                        17+vl,18+vl,19+vl,
+                        22+vl,21+vl,20+vl,
+                        23+vl,22+vl,20+vl
+                    )
+                    
+                    for(let i=0,l=_verts.length;i<l;i+=11){
+                        
+                        for(let k in order){
+                            
+                            verts.push(_verts[i+key[order[k]]])
+                        }
+                    }
+                    
+                }
+            
+            break
+            
+            case 'sphere':
+                
+                {
+                    
+                    let f=(1+5 ** 0.5)*0.5,
+                        T=4 ** t.detail
+                    
+                    let vertices=new Float32Array((10*T+2)*3);
+                    vertices.set(Float32Array.of(
+                    -1,f,0,1,f,0,-1,-f,0,1,-f,0,
+                    0,-1,f,0,1,f,0,-1,-f,0,1,-f,
+                    f,0,-1,f,0,1,-f,0,-1,-f,0,1));
+                    let triangles=Uint32Array.of(
+                    0,11,5,0,5,1,0,1,7,0,7,10,0,10,11,
+                    11,10,2,5,11,4,1,5,9,7,1,8,10,7,6,
+                    3,9,4,3,4,2,3,2,6,3,6,8,3,8,9,
+                    9,8,1,4,9,5,2,4,11,6,2,10,8,6,7);
+                    
+                    let _v=12;
+                    let midCache=t.detail ? new Map() : null; // midpoint vertices cache to avoid duplicating shared vertices
+                    
+                    function addMidPoint(a,b) {
+                        let _key=Math.floor((a+b)*(a+b+1)*0.5)+Math.min(a,b); // Cantor's pairing function
+                        let i=midCache.get(_key);
+                        if (i !== undefined) { midCache.delete(_key); return i; }
+                        midCache.set(_key,_v);
+                        for (let k=0; k < 3; k++)vertices[3*_v+k]=(vertices[3*a+k]+vertices[3*b+k])*0.5;
+                        i=_v++;
+                        return i;
+                    }
+                    
+                    let trianglesPrev=triangles;
+                    for (let i=0; i < t.detail; i++) {
+                    // subdivide each triangle into 4 triangles
+                    triangles=new Uint32Array(trianglesPrev.length<<2);
+                    for (let k=0; k < trianglesPrev.length; k += 3) {
+                      let v1=trianglesPrev[k];
+                      let v2=trianglesPrev[k+1];
+                      let v3=trianglesPrev[k+2];
+                      let a=addMidPoint(v1,v2);
+                      let b=addMidPoint(v2,v3);
+                      let c=addMidPoint(v3,v1);
+                      let t=k<<2;
+                      triangles[t++]=v1; triangles[t++]=a; triangles[t++]=c;
+                      triangles[t++]=v2; triangles[t++]=b; triangles[t++]=a;
+                      triangles[t++]=v3; triangles[t++]=c; triangles[t++]=b;
+                      triangles[t++]=a;  triangles[t++]=b; triangles[t++]=c;
+                    }
+                    trianglesPrev=triangles;
+                    }
+                    
+                    for (let i=0; i < vertices.length; i += 3) {
+                        let m=1 / Math.hypot(vertices[i],vertices[i+1],vertices[i+2]);
+                        vertices[i] *= m;
+                        vertices[i+1] *= m;
+                        vertices[i+2] *= m;
+                    }
+                    
+                    for(let i in triangles){
+                        
+                        index.push(triangles[i]+params.vl+(verts.length/params.order.length))
+                        
+                    }
+                    
+                    let rad=t.radius
+                    __verts=[]
+                    
+                    for(let i=0,l=vertices.length;i<l;i+=3){
+                        
+                        __verts.push(vertices[i]*rad+t.x,vertices[i+1]*rad+t.y,vertices[i+2]*rad+t.z,0,1,vertices[i],vertices[i+1],vertices[i+2],t.r,t.g,t.b)
+                    }
+                    
+                    for(let i=0,l=__verts.length;i<l;i+=11){
+                        
+                        for(let k in params.order){
+                            
+                            verts.push(__verts[i+key[params.order[k]]])
+                        }
+                    }
+                    
+                }
+                
+            break
+            
+            case 'plane':
+                
+                {
+                    
+                    let x=t.x||0,
+                        y=t.y||0,
+                        z=t.z||0,
+                        c=[t.r||0,t.g||0,t.b||0],
+                        order=params.order,
+                        vl=params.vl+(verts.length/order.length),
+                        _quat=quat.fromEuler([],t.rx,t.ry,t.rz),
+                        s=t.size
+                    
+                    let v=[
+                        
+                        [-0.5*s,0,-0.5*s],
+                        [-0.5*s,0,0.5*s],
+                        [0.5*s,0,0.5*s],
+                        [0.5*s,0,-0.5*s]
+                        
+                    ],n=[0,1,0]
+                    
+                    vec3.transformQuat(n,n,_quat)
+                    
+                    for(let i in v){
+                        
+                        vec3.transformQuat(v[i],v[i],_quat)
+                        
+                        vec3.add(v[i],v[i],[x,y,z])
+                    }
+                    
+                    let _verts=[
+                        
+                        ...v[0],0,1,...n,...c,
+                        ...v[1],0,0,...n,...c,
+                        ...v[2],1,0,...n,...c,
+                        ...v[3],1,1,...n,...c,
+                    ]
+                    
+                    index.push(
+                        
+                        vl,1+vl,2+vl,
+                        vl,2+vl,3+vl
+                    )
+                    
+                    for(let i=0,l=_verts.length;i<l;i+=11){
+                        
+                        for(let k in order){
+                            
+                            verts.push(_verts[i+key[order[k]]])
+                        }
+                    }
+                    
+                }
+            
+            break
+        }
+    }
+    
+    let _index=[]
+    
+    if(params.wireframe){
+        
+        for(let i=0,l=index.length;i<l;i+=3){
+            
+            _index.push(index[i],index[i+1],index[i+1],index[i+2],index[i+2],index[i])
+            
+        }
+        
+        return {verts:verts,index:_index,objs:params.meshes}
+    }
+    
+    return {verts:verts,index:index,objs:params.meshes}
+}
+
+D.createCollider=(params)=>{
+    
+    params.type=params.type[0].toUpperCase()+params.type.substr(1,params.type.length)
+    
+    let c=new CANNON[params.type](params.type==='Box'?new CANNON.Vec3(...vec3.scale([],params.size,0.5)):params.radius)
+    
+    return c
+}
+
+D.createColliderFromMesh=(mesh)=>{
+    
+    mesh=mesh.objs[0]
+    
+    mesh.type=mesh.type[0].toUpperCase()+mesh.type.substr(1,mesh.type.length)
+    
+    let c=new CANNON[mesh.type](mesh.type==='Box'?new CANNON.Vec3(mesh.w*0.5,mesh.h*0.5,mesh.l*0.5):mesh.radius)
+    
+    return c
+}
+
+D.createObject=(params)=>{
+    
+    let o={}
+    
+    o.body=new CANNON.Body({
+        
+        shape:params.collider,
+        mass:params.mass,
+    })
+    
+    if(params.pos)
+        o.body.position.set(...params.pos)
+    
+    if(params.quat)
+        o.body.quaternion.set(...params.quat)
+    
+    D.world.addBody(o.body)
+    
+    o.modelMatrix=new Float32Array(16)
+    
+    o.getModelMatrix=()=>mat4.fromRotationTranslation(o.modelMatrix,[o.body.quaternion.x,o.body.quaternion.y,o.body.quaternion.z,o.body.quaternion.w],[o.body.position.x,o.body.position.y,o.body.position.z])
+    
+    return o
+    
+}
+
+D.updatePhysics=(dt)=>D.world.step(dt)
+
+return D
+
+})({})
+
+let width=window.innerWidth,height=window.innerHeight,aspect=width/height
+
+let glCanvas=document.getElementById('gl-canvas')
+let uiCanvas=document.getElementById('ui-canvas')
+
+glCanvas.width=width
+glCanvas.height=height
+uiCanvas.width=width
+uiCanvas.height=height
+
+let ctx=uiCanvas.getContext('2d')
+let gl=D.getContext(glCanvas,'webgl2',{antialias:1})
+
+glCanvas.style.display='none'
+
+D.viewport(0,0,width,height)
+D.enable3D()
+
+let mapProgram=D.createProgram(
+
+`   precision lowp float;
+    
+    attribute vec3 vertPos;
+    attribute vec3 vertColor;
+    attribute vec3 vertNormal;
+    
+    uniform mat4 viewMatrix;
+    
+    varying vec3 pixColor;
+    
+    void main(){
+        
+        float l=max(dot(vertNormal,normalize(vec3(1,3,2))),0.25);
+        pixColor=vertColor*l;
+        gl_Position=viewMatrix*vec4(vertPos,1);
+        
+    }
+`,
+
+`   precision lowp float;
+    
+    varying vec3 pixColor;
+    
+    void main(){
+        
+        gl_FragColor=vec4(pixColor,1);
+    }
+`)
+
+let textureProgram=D.createProgram(
+
+`   precision lowp float;
+    
+    attribute vec3 vertPos;
+    attribute vec3 vertColor;
+    attribute vec3 vertNormal;
+    
+    uniform mat4 viewMatrix;
+    
+    varying vec3 pixColor;
+    
+    void main(){
+        
+        float l=max(dot(vertNormal,normalize(vec3(1,3,2))),0.25);
+        pixColor=vertColor*l;
+        gl_Position=viewMatrix*vec4(vertPos,1);
+        
+    }
+`,
+
+`   precision lowp float;
+    
+    varying vec3 pixColor;
+    
+    uniform sampler2D depthTex;
+    
+    void main(){
+        
+        vec2 ssPos=(gl_FragCoord.xy-300.0)/300.0;
+        ssPos=ssPos*0.5+0.5;
+        
+        gl_FragColor=vec4(vec3(texture2D(depthTex,ssPos).r),1);
+    }
+`)
+
+let program=D.createProgram(
+
+`   precision lowp float;
+    
+    attribute vec3 vertPos;
+    attribute vec3 vertColor;
+    attribute vec3 vertNormal;
+    
+    uniform mat4 viewMatrix;
+    uniform mat4 modelMatrix;
+    
+    varying vec3 pixColor;
+    varying vec3 pixPos;
+    
+    void main(){
+        
+        float l=dot(vertNormal,normalize(vec3(1,3,2)))*0.4+0.6;
+        pixColor=vertColor*l;
+        pixPos=vec3(modelMatrix*vec4(vertPos,1));
+        gl_Position=viewMatrix*modelMatrix*vec4(vertPos,1);
+        
+    }
+`,
+
+`   precision lowp float;
+    
+    uniform sampler2D depthTex;
+    uniform mat4 lightMatrix;
+    
+    varying vec3 pixColor;
+    varying vec3 pixPos;
+    
+    float rand3D(float valueX, float valueY, float valueZ){
+  return fract(sin(100.0*cos(10233.5*sin(valueX)+12013.2*sin(valueY)+1111.1*cos(valueZ))));
+    }
+    
+    float noise3D(float valueX, float valueY, float valueZ){
+      float flooredValueX = floor(valueX);
+      float flooredValueY = floor(valueY);
+      float flooredValueZ = floor(valueZ);
+      float a = rand3D(flooredValueX, flooredValueY, flooredValueZ);
+      float b = rand3D(flooredValueX + 1.0, flooredValueY, flooredValueZ);
+      float c = rand3D(flooredValueX, flooredValueY + 1.0, flooredValueZ);
+      float d = rand3D(flooredValueX + 1.0, flooredValueY + 1.0, flooredValueZ);
+      float e = rand3D(flooredValueX, flooredValueY, flooredValueZ + 1.0);
+      float f = rand3D(flooredValueX + 1.0, flooredValueY, flooredValueZ + 1.0);
+      float g = rand3D(flooredValueX, flooredValueY + 1.0, flooredValueZ + 1.0);
+      float h = rand3D(flooredValueX + 1.0, flooredValueY + 1.0, flooredValueZ + 1.0);
+      float smoothFractX = smoothstep(0.0, 1.0, fract(valueX));
+      float smoothFractY = smoothstep(0.0, 1.0, fract(valueY));
+      float bottom = mix(a,b,smoothFractX)+(c-a)*smoothFractY*(1.0-smoothFractX)+(d-b)*smoothFractX*smoothFractY;
+      float top = mix(e,f,smoothFractX)+(g-e)*smoothFractY*(1.0-smoothFractX)+(h-f)*smoothFractX*smoothFractY;
+      return mix(bottom, top, smoothstep(0.0, 1.0, fract(valueZ)));
+    }
+    
+    float fbm3D(float valueX, float valueY, float valueZ, int detail){
+      float n = 0.5 * noise3D(valueX, valueY, valueZ);
+      float a = 0.25;
+      int iteration = 0;
+      for(int i = 0; i < 10; i++){
+        if(iteration >= detail - 1){
+          return n;
+        }
+    	n += a * noise3D(valueX * 0.5 / a, valueY * 0.5 / a, valueZ * 0.5 / a);
+    	a /= 2.0;
+        iteration ++;
+      }
+      return n;
+    }
+    
+    void main(){
+        
+        if(pixColor.r<0.0){
+            
+            float x=gl_FragCoord.x*0.01;
+            float y=gl_FragCoord.y*0.01;
+            
+            gl_FragColor=vec4(vec3(0.3,0.5,1)+fbm3D(x,y,0.0,5)*0.4,1);
+            
+        } else {
+            
+            vec4 projPos=lightMatrix*vec4(pixPos,1);
+            
+            projPos.xyz/=projPos.w;
+            
+            projPos=projPos*0.5+0.5;
+            
+            vec2 ssPos=projPos.xy;
+            
+            float currentDepth=projPos.z-0.0007;
+            float shadow=0.0;
+            
+            int sampleSize=2;
+            float pixelSize=0.0016667;
+            
+            for(int y=-3;y<=3;y++){
+                
+                for(int x=-3;x<=3;x++){
+                    
+                    float projDepth=texture2D(depthTex,ssPos+vec2(x,y)*pixelSize).r;
+                    
+                    if(projDepth>=currentDepth){
+                        
+                        shadow+=1.0;
+                    }
+                }
+            }
+            
+            shadow/=49.0;
+            
+            shadow=min(shadow+0.2,1.0);
+            
+            bool inRange=ssPos.x>=0.0&&ssPos.x<=1.0&&ssPos.y>=0.0&&ssPos.y<=1.0;
+            
+            if(!inRange){
+                
+                shadow=1.0;
+            }
+            
+            gl_FragColor=vec4(pixColor*shadow,1);
+        }
+    }
+`)
+
+let m=D.createMeshData({
+    
+    meshes:[
+        
+        {type:'box',x:0,y:0,z:-2,w:200,h:200,l:1,r:-1,g:0,b:0,rx:0,ry:0,rz:0},
+        {type:'box',x:0,y:0,z:8,w:1,h:2,l:1,r:0.5,g:0.5,b:0.5,rx:0,ry:0,rz:0},
+        {type:'box',x:0,y:-10,z:8,w:0.5,h:20,l:0.5,r:0.3,g:0.3,b:0.3,rx:0,ry:0,rz:0},
+        {type:'box',x:0,y:0.7,z:8,w:0.8,h:0.15,l:1.1,r:1,g:1,b:1,rx:0,ry:0,rz:0},
+        {type:'box',x:0,y:0.7,z:8,w:1.1,h:0.15,l:0.8,r:1,g:1,b:1,rx:0,ry:0,rz:0},
+        {type:'box',x:0,y:0.2,z:8,w:0.8,h:0.15,l:1.1,r:1,g:1,b:1,rx:0,ry:0,rz:0},
+        {type:'box',x:0,y:0.2,z:8,w:1.1,h:0.15,l:0.8,r:1,g:1,b:1,rx:0,ry:0,rz:0},
+        {type:'box',x:0,y:-0.3,z:8,w:0.8,h:0.15,l:1.1,r:1,g:1,b:1,rx:0,ry:0,rz:0},
+        {type:'box',x:0,y:-0.3,z:8,w:1.1,h:0.15,l:0.8,r:1,g:1,b:1,rx:0,ry:0,rz:0},
+        {type:'box',x:0,y:-0.8,z:8,w:0.8,h:0.15,l:1.1,r:1,g:1,b:1,rx:0,ry:0,rz:0},
+        {type:'box',x:0,y:-0.8,z:8,w:1.1,h:0.15,l:0.8,r:1,g:1,b:1,rx:0,ry:0,rz:0},
+        
+    ],
+    
+    order:['x','y','z','r','g','b','nx','ny','nz'],
+    vl:0,
+})
+
+let mesh=D.createMesh(
+    
+    m,
+    
+    [
+        ['vertPos',3,9*4,0],
+        ['vertColor',3,9*4,12],
+        ['vertNormal',3,9*4,24],
+    ]
+)
+
+m=D.createMeshData({
+    
+    meshes:[
+        
+        {type:'box',x:0.7,y:0.5,z:0.1,w:0.3,h:0.8,l:0.3,r:0.2,g:0.2,b:0.2,rx:-20,ry:0,rz:50},
+        {type:'box',x:0.6,y:0.4,z:0.2,w:0.3,h:0.8,l:0.3,r:0.2,g:0.2,b:0.2,rx:-20,ry:0,rz:-119},
+        {type:'box',x:0.53,y:0.46,z:0.27,w:0.2,h:0.8,l:0.2,r:0.79,g:0.52,b:0.51,rx:-20,ry:0,rz:-119},
+        {type:'box',x:-0.6,y:0.5,z:0.1,w:0.3,h:0.8,l:0.3,r:0.2,g:0.2,b:0.2,rx:-20,ry:0,rz:-17},
+        {type:'box',x:-0.4,y:0.2,z:0.2,w:0.3,h:0.8,l:0.3,r:0.2,g:0.2,b:0.2,rx:-20,ry:0,rz:69},
+        {type:'box',x:-0.33,y:0.19,z:0.26,w:0.2,h:0.8,l:0.2,r:0.79,g:0.52,b:0.52,rx:-20,ry:0,rz:69},
+        {type:'box',x:0,y:0,z:0,w:1,h:2,l:0.5,r:0.1,g:0.1,b:0.1,rx:0,ry:0,rz:0},
+        {type:'box',x:0,y:0,z:0,w:0.5,h:1.9,l:0.51,r:1.2,g:1.2,b:1.2,rx:0,ry:0,rz:0},
+        {type:'box',x:0,y:0,z:0,w:0.65,h:0.1,l:0.52,r:0.1,g:0.1,b:0.1,rx:0,ry:0,rz:0},
+        {type:'box',x:0,y:0.2,z:0,w:0.65,h:0.1,l:0.52,r:0.1,g:0.1,b:0.1,rx:0,ry:0,rz:0},
+        {type:'box',x:0,y:0.4,z:0,w:0.65,h:0.1,l:0.52,r:0.1,g:0.1,b:0.1,rx:0,ry:0,rz:0},
+        {type:'box',x:0,y:0.6,z:0,w:0.65,h:0.1,l:0.52,r:0.1,g:0.1,b:0.1,rx:0,ry:0,rz:0},
+        {type:'box',x:0,y:0.8,z:0,w:0.65,h:0.1,l:0.52,r:0.1,g:0.1,b:0.1,rx:0,ry:0,rz:0},
+        {type:'box',x:0,y:-0.2,z:0,w:0.65,h:0.1,l:0.52,r:0.1,g:0.1,b:0.1,rx:0,ry:0,rz:0},
+        {type:'box',x:0,y:-0.4,z:0,w:0.65,h:0.1,l:0.52,r:0.1,g:0.1,b:0.1,rx:0,ry:0,rz:0},
+        {type:'box',x:0,y:-0.6,z:0,w:0.65,h:0.1,l:0.52,r:0.1,g:0.1,b:0.1,rx:0,ry:0,rz:0},
+        {type:'box',x:0,y:-0.8,z:0,w:0.65,h:0.1,l:0.52,r:0.1,g:0.1,b:0.1,rx:0,ry:0,rz:0},
+        {type:'sphere',x:0,y:1.5,z:0,radius:0.5,r:0.79,g:0.52,b:0.51,detail:3},
+        {type:'sphere',x:0,y:1.64,z:0,radius:0.4,r:1*0.8,g:0.5*0.8,b:0,detail:3},
+        {type:'sphere',x:0.175,y:1.67,z:0.5,radius:0.05,r:0,g:0,b:0,detail:2},
+        {type:'sphere',x:-0.175,y:1.67,z:0.5,radius:0.05,r:0,g:0,b:0,detail:2},
+        {type:'box',x:0,y:1.4,z:0.25,w:0.2,h:0.05,l:0.52,r:0.1,g:0.1,b:0.1,rx:0,ry:0,rz:0},
+        
+    ],
+    
+    order:['x','y','z','r','g','b','nx','ny','nz'],
+    vl:0,
+})
+
+let bestMesh=D.createMesh(
+    
+    m,
+    
+    [
+        ['vertPos',3,9*4,0],
+        ['vertColor',3,9*4,12],
+        ['vertNormal',3,9*4,24],
+    ]
+)
+
+
+let proj,mat=mat4.identity(new Float32Array(16))
+
+let depth_tex=D.createDepthTexture(600,600),
+    depth_fb=D.createDepthFramebuffer(depth_tex)
+
+let then,dt,TIME=0,STARTED=false
+
+let x_pos=-0.7,y_pos=-0.49,z_pos=10.1,yaw_angle=0.3,pitch_angle=-0.5,model_x_translation=-30,model_z_rotation=0
+
+uiCanvas.onmousedown=function(){
+    
+    STARTED=true
+}
+
+function loop(now){
+    
+    if(!then){
+        
+        now=window.performance.now()
+        then=now
+    }
+    
+    dt=(now-then)*0.001
+    
+    if(STARTED)
+        TIME+=dt
+    
+    D.bindTexture(null)
+    D.useProgram(mapProgram)
+    
+    //no shadows cuz it looks wack, too lazy to remove code, so i just moved the light far away
+    proj=D.prespectiveMatrix(30,aspect,2,50)
+    D.setViewMatrix(mat,proj,5.5,102,-5,-2.3,0.94,0)
+    
+    let _mat=mat.slice()
+    
+    D.clear(1,1,1,1)
+    D.setUniform('viewMatrix',mat)
+    D.renderMesh(mesh)
+    
+    proj=D.prespectiveMatrix(80,aspect,0.1,1000)
+    gl.bindFramebuffer(gl.FRAMEBUFFER,null)
+    D.useProgram(program)
+    D.setViewMatrix(mat,proj,-0.7,-0.49,10.1,0.3,-0.5,0)
+    D.setViewMatrix(mat,proj,0,3,20,0,0,0)
+    
+    if(TIME>0){
+        
+        x_pos+=(0-x_pos)*dt*2
+        y_pos+=(3-y_pos)*dt*2
+        z_pos+=(20-z_pos)*dt*2
+        yaw_angle+=(0-yaw_angle)*dt*2
+        pitch_angle+=(0-pitch_angle)*dt*2
+        
+        if(TIME>2){
+            
+            model_x_translation+=(0-model_x_translation)*dt*4
+            
+            if(TIME>3.25){
+                
+                model_z_rotation=Math.sin(TIME*15)*0.1
+            }
+        }
+    }
+    
+    D.setViewMatrix(mat,proj,x_pos,y_pos,z_pos,yaw_angle,pitch_angle,0)
+    D.bindTexture(depth_tex)
+    D.clear(0.2,0.2,0.2,1)
+    D.setUniform('viewMatrix',mat)
+    D.setUniform('lightMatrix',_mat)
+    D.setUniform('modelMatrix',[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1])
+    D.renderMesh(mesh)
+    
+    let model=[7,0,0,0,0,7,0,0,0,0,1,0,model_x_translation,0,0,1]
+    
+    mat4.rotateZ(model,model,model_z_rotation)
+    
+    D.setUniform('modelMatrix',model)
+    D.renderMesh(bestMesh)
+    
+    then=now
+    
+    ctx.drawImage(glCanvas,0,0)
+    
+    if(TIME>3.25){
+        
+        ctx.font='20px cursive'
+        ctx.fillText('haha',100,100)
+    }
+    
+    window.parent.raf=window.requestAnimationFrame(loop)
+}
+
+if(window.parent.raf){
+    
+    window.cancelAnimationFrame(window.parent.raf)
+}
+
+
+loop()
+
+
+
+}
+
+main()
+
+</script>
+
+<!--For restart button-->
+<script></script>
+
+</html>

@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<!--
+    Made by 21262
+    5/10/2024 - I will try to make another webpage
+    Message to my future self
+-->
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Color Theory [Khantober]</title>
+    
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.co m" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+    
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                user-select: none;
+                overflow-x: hidden;
+                box-sizing: border-box;
+            }
+    
+            html {
+                opacity: 0.85;
+                font-size: 1.3rem;
+            }
+            
+            h1 {
+                font-size: 2.25rem;
+            }
+            
+            h2 {
+                font-size: 1.6rem;
+            }
+    
+            body {
+                width: 100vw;
+                color: #2D161E;
+                font-family: "Josefin Sans", system-ui;
+                background-image: linear-gradient(to bottom left, #FEFCFF, #f6e1ff);
+            }
+    
+            header {
+                padding: 2rem;
+            }
+        </style>
+        
+        <style>
+            .semtex {
+                text-align: center;
+            }
+    
+            .title-2 {
+                color: transparent;
+                background-clip: text;
+                text-transform: uppercase;
+                letter-spacing: -0.1rem;
+                -webkit-background-clip: text;
+                font-family: "Gowun Batang", serif;
+                background-image: linear-gradient(#DE8BF9 40%, #FFD0EC);
+            }
+    
+    
+            .title {
+                color: transparent;
+                background-clip: text;
+                -webkit-background-clip: text;
+                background-image: linear-gradient(#d9a1f0 70%, #da9bf3);
+             
+            }
+            
+            .bulleted-txt::before {
+                opacity: 0.7;
+                content: "";
+                height: 0.5rem;
+                aspect-ratio: 1 / 1;
+                margin-top: 0.15rem;
+                position: absolute;
+                border-radius: 50%;
+                color: transparent;
+                background: #D88BF9;
+            }
+    
+            .underlined {
+                text-decoration: 0.075rem underline wavy  #d9a1f0;
+            }
+    
+            .flexbox-center {
+                display: flex;
+                align-items: center;
+                justify-content: space-around;
+            }
+            
+            .grid-box1 {
+                display: grid;
+                padding-top: 1rem;
+                grid-gap: 0.25rem;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr ));
+            }
+    
+            .grid-box2 {
+                display: grid;
+                padding-top: 1rem;
+                grid-gap: 0.25rem;
+                grid-template-columns: repeat(auto-fit, minmax(10px, 1fr ));
+            }
+            
+            .grid-box1 .color {
+                transition: all 0.1s;
+                width: 100%;
+                font-size: 0.95rem;
+                padding: 2rem 1.5rem;
+                position: relative;
+                
+            }
+            
+            .grid-box1 .color::before {
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                content: "";
+                position: absolute;
+                opacity: 0.2;
+                transition: linear 0.1;
+                background-position: center;
+                background-image: url("https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Free_Pink_Palm_Trees_Paradise_Postcard_Creative_Commons_%283090362266%29.jpg/800px-Free_Pink_Palm_Trees_Paradise_Postcard_Creative_Commons_%283090362266%29.jpg?20141215202035");
+            }
+    
+            .grid-box1 .color:hover {
+                cursor: pointer;
+            }
+            
+            .grid-box1 .color.red:hover {
+                background: #FF4242;
+            }
+            
+            .grid-box1 .color.orange:hover {
+                background: #FF9A42;
+            }
+            
+            .grid-box1 .color.yellow:hover {
+                background: #FFDC42;
+            }
+            
+            .grid-box1 .color.blue:hover {
+                background: #42A7FF;
+            }
+            
+            .grid-box1 .color.green:hover {
+                background: #52FF42;
+            }
+    
+            .grid-box1 .color.black:hover {
+                background: #000000;
+            }
+    
+            .grid-box1 .color.white:hover {
+                background: #a4a4a4;
+            }
+            
+            .grid-box1 .color.purple:hover {
+                background: #C642FF;
+            }
+            
+            .grid-box1 .color.brown:hover {
+                background: #965A16;
+            }
+            
+            .grid-box1 .color.pink:hover {
+                background: #FF42B4;
+            }
+    
+            .purpled {
+                color: #211425;
+                text-decoration: 0.05rem underline wavy  #211425;
+            }
+    
+            .red-txt{
+                color: rgba(255, 66, 66, 0.5);
+                font-weight: 700;
+            }
+    
+            .orange-txt{
+                color: rgba(255, 154, 66, 0.5);
+                font-weight: 700;
+            }
+    
+            .yellow-txt{
+                color: rgba(255, 220, 66, 0.5);
+                font-weight: 700;
+            }
+    
+            .green-txt {
+                color: rgba(82, 255, 66, 0.5);
+                font-weight: 700;
+            }
+    
+            .blue-txt {
+                color: rgba(66, 167, 255, 0.5);
+                font-weight: 700;
+            }
+    
+            .big-list {
+                font-size: 1rem;
+            }
+    
+            .oversized-bold-letter {
+                font-size: 1.1rem;
+                font-weight: 700;
+            }
+    
+            .small-p {
+                font-size: 0.85rem;
+            }
+    
+            .med-p {
+                font-size: 0.9rem;
+            } 
+            
+            .mtp05 {
+                margin-top: 0.5rem;
+            }
+    
+            .mtp075 {
+                margin-top: 0.75rem;
+            }
+    
+            .mtp15 {
+                margin-top: 1.5rem;
+            }
+    
+            .mlp15 {
+                margin-left: 1.5rem;
+            }
+    
+            .mlp10 {
+                margin-left: 1rem;
+            }
+    
+            .flexbox-spacebetween {
+                display: flex;
+                align-items: center;
+                justify-content: space-between
+            }
+    
+            .item--flexend {
+                justify-self: end;
+            }
+    
+            .customcolor-wheel {
+                width: 150px;
+                border-radius: 50%;
+                aspect-ratio: 1 / 1;
+            }
+    
+            .monochromatic-wheel-red {
+                background-image: conic-gradient(#be0707 0%, #be0707 20%, #cc3d3d 20%, #cc3d3d 40%, #d86868 40%, #d86868 60%, #ef9c9c 60%, #ef9c9c 80%, #ffc4c4 80%);
+            }
+            
+            .monochromatic-wheel-blue {
+                background-image: conic-gradient(#07BEB8 0%, #07BEB8 20%, #3DCCC7 20%, #3DCCC7 40%, #68D8D6 40%, #68D8D6 60%, #9CEAEF 60%, #9CEAEF 80%, #C4FFF9 80%);
+            }
+    
+            .monochromatic-wheel-green {
+                background-image: conic-gradient(#13be07 0%, #07be13 20%, #3dcc42 20%, #3dcc42 40%, #71d868 40%, #68d86f 60%, #9cefa4 60%, #9cef9f 80%, #c4ffc4 80%);
+            }
+    
+            .monochromatic-wheel-purple {
+                background-image: conic-gradient(#F4EFFA 0%, #F4EFFA 25%, #C8B1E4 25%, #C8B1E4 50%, #532B88 50%, #532B88 75%, #2F184B 75%);
+            }
+    
+            .monochromatic-wheel-yellow {
+                background-image: conic-gradient(#ffde25 0%, #ffde25 33%, #ffeba1 33%, #ffeba1 66%, #F5F7FA 66%);
+            }
+    
+            .monochromatic-wheel-brown {
+                background-image: conic-gradient(#E1BB80 0%, #E1BB80 25%, #7B6B43 25%, #7B6B43 50%, #685634 50%, #685634 75%, #352208 75%);
+            }
+    
+            .complementary-wheel-pole {
+                transform: rotate(70deg);
+                border: 0.1rem solid #211425;
+                background-image: conic-gradient(transparent 0%, transparent 5%, #9825BC 5%, #9825BC 25%, transparent 25%, transparent 55%, #FEFE4E 55%, #FEFE4E 75%, transparent 75%);
+    
+            }
+    
+            .complementary-wheel-yelue {
+                transform: rotate(0deg);
+                border: 0.1rem solid #211425;
+                background-image: conic-gradient(transparent 0%, transparent 5%, #2560FE 5%, #2560FE 25%, transparent 25%, transparent 55%, #FBA825 55%, #FBA825 75%, transparent 75%);
+            }
+    
+            .complementary-wheel-reeen {
+                border: 0.1rem solid #211425;
+                background-image: conic-gradient(transparent 0%, transparent 15%, #7CBD4D 15%, #7CBD4D 35%, transparent 35%, transparent 65%, #FE422E 65%, #FE422E 85%, transparent 85%);
+            }
+    
+            .analogous-wheel-green {
+                border: 0.1rem solid #211425;
+                transform: rotate(-120deg);
+                background-image: conic-gradient(#FEFE4E 0%, #FEFE4E 10%, #D7ED47 10%, #D7ED47 20%, #7CBD4D 20%, #7CBD4D 30%, transparent 30%);
+            }
+    
+            .analogous-wheel-red {
+                border: 0.1rem solid #211425;
+                background-image: conic-gradient(#FAC625 0%, #FAC625 10%, #FD6B27 10%, #FD6B27 20%, #FE422E 20%, #FE422E 30%, transparent 30%);
+            }
+    
+            .analogous-wheel-red {
+                border: 0.1rem solid #211425;
+                background-image: conic-gradient(#FAC625 0%, #FAC625 10%, #FD6B27 10%, #FD6B27 20%, #FE422E 20%, #FE422E 30%, transparent 30%);
+            }
+    
+            .analogous-wheel-purple {
+                transform: rotate(80deg);
+                border: 0.1rem solid #211425;
+                background-image: conic-gradient(#5725B2 0%, #5725B2 10%, #9825BC 10%, #9825BC 20%, #B43564 20%, #B43564 30%, transparent 30%);
+            }
+            
+            .triadic-wheel-rgb {
+                /*transform: rotate(80deg);*/
+                border: 0.1rem solid #211425;
+                background-image: conic-gradient(tra 0%, #5725B2 10%, #9825BC 10%, #9825BC 20%, #B43564 20%, #B43564 30%, transparent 30%);
+            }
+    
+            
+        </style>
+    
+        <style>
+            @media (max-width: 700px) {
+                html {
+                    font-size: 1rem;
+                }
+            }
+            
+            @media(max-width: 600px) {
+                html {
+                    font-size: 1rem;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <h1 class="title">Color Theory</h1>
+            <p class='bulleted-txt mtp05'><span class="mlp10"></span>A theory describing the forces of attraction between eyes and colors</p>
+           
+            <h3 style="position: absolute; right: 0; top: 0; padding: 1.5rem; color: #000000">MADE BY 21262</h3>
+            <br/><hr style="border: 0.05rem dotted #DE8BF9"/><br/>
+            
+            <p class="med-p">To understand what is appeasing to the eye and what is not the knowledge of Color Theory is vital. The knowledge of Color theory is used by people from a vast range of professions. This webpage is intended to teach the <i>patient</i> readers basics about color theory</p>
+            
+            <br/><hr style="border: 0.05rem dotted #DE8BF9"/><br/>
+    
+            <h2 class="title-2">#1 Hue, Saturation, Value</h2>
+            <p class="mtp05">To those who have no idea, how any given color differs from any other.  This is going to start odd.</p>
+            <h3 class="mtp15">Hue:</h3>
+            <p class="med-p mtp05"> Hue is an alternate name for color. <br/>Example of Hues are <span class="red-txt">Red</span>, <span class="blue-txt">Blue</span>, <span class="orange-txt">Orange</span>, <span class="green-txt">Green</span> etc. <br/> Hue has no tint or shade</p>
+            <div class="flexbox-center mtp15">
+                <img style="border-radius: 50%;" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Colors-i54-ring.png/220px-Colors-i54-ring.png"/>
+            </div>
+            <p class="semtex mtp05 med-p underlined purpled">(All colors on this color wheel have the same lightness and saturation, differing only by hue.)</p>
+            
+            <h3 class="mtp15">Saturation:</h3>
+            <p class="med-p mtp05">Saturation is the intensity of color. It is not regarding the darkness or lightness of a color but how much pure color there is. An extremely low saturated hue is grey. A high saturated color is the purest form of hue</p>
+            <div class="grid-box2">
+                <div style="background: #9B82B7; padding: 1.25rem; "></div>
+                <div style="background: #6A29B5; padding: 1.25rem; "></div>
+            </div>
+           
+            <h3 class="mtp15">Value:</h3>
+            <p class="med-p mtp05">Value also called lightness is the about the lightness or darkness of a color/hue. High value is a brighter hue and is also called tint. A darker hue/ low value is called shade.</p>
+            <div class="grid-box2">
+                <div style="background: #fffd8c; padding: 1.5rem; "></div>
+                <div style="background: #c6c16d; padding: 1.5rem; "></div>
+                <div style="background: #7e8248; padding: 1.5rem; "></div>
+                <div style="background: #494729; padding: 1.5rem; "></div>
+            </div>
+            <div class="grid-box2">
+                <div style="background: #8cff99; padding: 1.5rem; "></div>
+                <div style="background: #6fc66d; padding: 1.5rem; "></div>
+                <div style="background: #488256; padding: 1.5rem; "></div>
+                <div style="background: #29492d; padding: 1.5rem; "></div>
+            </div>
+            <div class="grid-box2">
+                <div style="background: #ff8c8c; padding: 1.5rem; "></div>
+                <div style="background: #c66d6d; padding: 1.5rem; "></div>
+                <div style="background: #824848; padding: 1.5rem; "></div>
+                <div style="background: #492929; padding: 1.5rem; "></div>
+            </div>
+            <div class="grid-box2">
+                <div style="background: #8c97ff; padding: 1.5rem; "></div>
+                <div style="background: #6d76c6; padding: 1.5rem; "></div>
+                <div style="background: #484d82; padding: 1.5rem; "></div>
+                <div style="background: #292e49; padding: 1.5rem; "></div>
+            </div>
+            <p class="semtex mtp05 med-p underlined purpled">(These colors have same Hue and Saturation. They differ in values. The colors at left have higher value (tint) and at right are the lower valued color (shade)</p>
+            <br/><hr style="border: 0.05rem dotted #DE8BF9"/><br/>
+            
+            <h2 class="title-2 underlined">#2 Types of Color</h2><br/>
+            <h3>1: Primary Colors (RGB Model)</h3>
+            <p class="med-p mtp05">Since we are talking about computers and digital screens. The <span class="red-txt">R</span><span class="green-txt">G</span><span class="blue-txt">B</span> an abbreviation for Red, Green, Blue are the colors which make up all of the other colors in existence.</p>
+            <br/>
+            <h3>2: Secondary Colors (RGB Model)</h3>
+            <p class="med-p mtp05">It is created by mixing two primary colors. Examples are - <br/> Purple (Red + Blue) <br/> Yellow (Red + Green)   </p>
+            <br/>
+            <h3>3: Tertiary Colors</h3>
+            <p class="med-p mtp05">It is created by mixing a primary with a secondary color. Examples are - Azure Chartreuse</p>
+            <br/>
+            <div class="flexbox-spacebetween">
+                <h3 class="title-3 underlined">4: WARM COLORS</h3>
+                <p class="small-p mtp05 oversized-bold-letter">(Click to expand)</p>
+            </div>
+            <p class="med-p mtp075">Warm colors in general provide a feeling of warmth, excitement, passion. They grab attention and feel much more intimate and close</p>
+            <div class="grid-box1">
+                <div class="color red">
+                    <h3>Red</h3>
+                </div>
+                <div class="color orange">
+                    <h3>Orange</h3>
+                </div>
+                <div class="color yellow">
+                    <h3>Yellow</h3>
+                </div>
+                <div class="color brown">
+                    <h3>Brown</h3>
+                </div>
+            </div>
+            
+            <br/><hr style="border: 0.05rem dotted #DE8BF9"/><br/>
+            
+            <div class="flexbox-spacebetween">
+                <h3 class="title-3 underlined">5: COOL COLORS</h3>
+                <p class="small-p mtp05 oversized-bold-letter">(Click to expand)</p>
+            </div>
+            <p class="mtp075">Looking at them we feel relaxed and calm. They look cozy and spacious.</p>
+            <div class="grid-box1">
+                <div class="color green">
+                    <h3>Green</h3>
+                </div>
+                <div class="color blue">
+                    <h3>Blue</h3>
+                </div>
+                <div class="color pink">
+                   <h3>Pink</h3>
+                </div>
+                <div class="color purple">
+                    <h3>Purple</h3>
+                </div>
+            </div>
+            <br/>
+            <div class="flexbox-spacebetween">
+                <h3 class="title-3 underlined">6: Neutral COLORS</h3>
+                <p class="small-p mtp05 oversized-bold-letter">(Click to expand)</p>
+            </div>
+            <p class="mtp075">Neutral Colors are complementary to all other colors. A brand that doesn't want to have a specific particular vibe uses only neutral colors</p>
+            <div class="grid-box1">
+                <div class="color black">
+                    <h3>Black</h3>
+                </div>
+                <div class="color white">
+                    <h3>White</h3>
+                </div>
+            </div>
+            <br/>
+            <p class="med-p">Those meanings of the color and there probable uses should be tattoed in your mind. Whatever you intend to design or create. Please take in note of the colors that represent or convey the same meaning as what you want your creation to.</p>
+            <br/><hr style="border: 0.05rem dotted #DE8BF9"/><br/>
+            <h2 class="title-2">#3 Color Harmonies</h2>
+            <p class="med-p mtp05">It is not always easy to arbitrarily select colors which also look awesome together. Therefore we learn about something called Harmonies. The color Harmonies are based on there position in the color wheel. They look good together and you can always use these harmonies in any of your project to come up with a good looking palette real quick!</p>
+            <div class="flexbox-center mtp15">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Ryb-colorwheel.svg/220px-Ryb-colorwheel.svg.png"/>    
+            </div>
+            <p class="semtex mtp05 med-p underlined purpled">(The Iconic and Sensational Color Wheel)</p>
+            
+            <h3 class="mtp15 semtex">-Monochromatic Harmony-</h3>
+            <h4 class="semtex">(Shades of a single hue)</h4><br/>
+            <p>They are the tints, tones (lower saturation) and shades of the same Hue. Creations using Monochromatic uses only 1 hue but with variation of value and saturation.</p>
+            <br/>
+            <p class="bulleted-txt small-p"><span class="mlp10"></span>They promise a high visual consistency throughout the the design</p>
+            <p class="bulleted-txt small-p"><span class="mlp10"></span>Elegant, Simple, Minimal and even professional</p>
+            <p class="bulleted-txt small-p"><span class="mlp10"></span>Used for design focused on content</p>
+            <p class="bulleted-txt small-p"><span class="mlp10"></span>Great Cohesion (unity) through the design</p>
+            <p class="mtp15">Examples - Coco Cola, Spotify, Facebook </p>
+            <br/>
+            <div class="flexbox-center">
+                <div class="customcolor-wheel monochromatic-wheel-red"></div>
+                <div class="customcolor-wheel monochromatic-wheel-green"></div>
+                <div class="customcolor-wheel monochromatic-wheel-blue"></div>
+            </div>
+            <div class="flexbox-center mtp15">
+                <div class="customcolor-wheel monochromatic-wheel-purple"></div>
+                <div class="customcolor-wheel monochromatic-wheel-brown"></div>
+                <div class="customcolor-wheel monochromatic-wheel-yellow"></div>
+            </div>
+            <br/>
+            <h3 class="mtp15 semtex">-Complementary Scheme-</h3>
+            <h4 class="semtex">(Opposites attract)</h4><br/>
+            <p class="med-p">In the color wheel colors that lie diametrically opposite to each form the Complementary Color Scheme.  They provide an extreme contrast and balance out each other's effect</p>
+            <br/>
+            <p class="bulleted-txt small-p"><span class="mlp10"></span>Oftentimes one color is used primarily and other is used for emphasizng certain elements</p>
+            <p class="bulleted-txt small-p"><span class="mlp10"></span>Vibrant and makes the palette diverse</p>
+            <p class="bulleted-txt small-p"><span class="mlp10"></span>They maintain balance by equalizing each other's dominance</p>
+            <br/>
+            
+            <div class='flexbox-center'>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Fanta_logo_%282009%29.svg/200px-Fanta_logo_%282009%29.svg.png"/>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/FedEx_Corporation_-_2016_Logo.svg/200px-FedEx_Corporation_-_2016_Logo.svg.png"/>
+            </div>
+            <p class="semtex mtp05 med-p underlined purpled">(Brands using colors that are opposite on the color wheel, (Blue Orange) (Purple Orange) (Red Blue)</p>
+            <div class='flexbox-center mtp15'>
+                <a target="_blank" href="https://www.khanacademy.org/computer-programming/basketball/6036082331664384"><img src="https://www.khanacademy.org/computer-programming/basketball-khantober/6036082331664384/6129458771050496.png"/></a>
+                <a target="_blank" href="https://www.khanacademy.org/computer-programming/animated-seedling/5083453042425856"><img src="https://www.khanacademy.org/computer-programming/animated-seedling/5083453042425856/6320798800510976.png"/></a>
+            </div>
+            <p class="semtex mtp15 med-p underlined purpled">(Featured)</p>
+            <div class="flexbox-center" style="min-height: 200px;">
+                <div class="customcolor-wheel complementary-wheel-pole"></div>
+                <div class="customcolor-wheel complementary-wheel-yelue"></div>
+                <div class="customcolor-wheel complementary-wheel-reeen"></div>
+            </div>
+            
+             <!--<br/> -->
+            <h3 class="mtp15 semtex">-Analogous Colors-</h3>
+            <h4 class="semtex">(Adjacent Peace)</h4><br/>
+            <p class="med-p">An analogous palette is made of 3 colors distinguished in hue which are adjacent to each. The use of Green, Green-Yellow and Green-Blue in nature arts in an example of this scheme</p>
+            <br/>
+            <p class="bulleted-txt small-p"><span class="mlp10"></span>They offer more cohesion than Complementary Color Scheme but less than Monochromatic</p>
+            <p class="bulleted-txt small-p"><span class="mlp10"></span>They tend to feel natural as the 3 colors are not very far away from each other in the color wheel</p>
+            <p class="bulleted-txt small-p"><span class="mlp10"></span>Less contrasting than Complementary Colors</p>
+            <div class="flexbox-center" style="min-height: 250px;">
+                <div class="customcolor-wheel analogous-wheel-green"></div>
+                <div class="customcolor-wheel analogous-wheel-purple"></div>
+                <div class="customcolor-wheel analogous-wheel-red"></div>
+            </div>
+            <div class='grid-box1 mtp15'>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/VanGogh-starry_night_ballance1.jpg/751px-VanGogh-starry_night_ballance1.jpg?20080822032221" width="100%"/>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Monet_w1922.jpg/791px-Monet_w1922.jpg?20201128230620" width="100%"/>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Great_Wave_off_Kanagawa2.jpg/800px-Great_Wave_off_Kanagawa2.jpg?20170429124829"  width="100%"/>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Blue_and_Green_Music_by_Georgia_O%27Keeffe%2C_1921.jpg/501px-Blue_and_Green_Music_by_Georgia_O%27Keeffe%2C_1921.jpg?20090120035434" width="100%" />
+            </div>
+            <p class="semtex mtp05 med-p underlined purpled">(Some popular examples of art using the Analogous Color Harmony.)</p>
+            
+             <h3 class="mtp15 semtex">-Triadic Colors-</h3>
+            <h4 class="semtex">(3 evens out)</h4><br/>
+            <p class="med-p">A Triad is made by 3 colors that are evenly spaced from each other on the color wheel. The most famous of the Triadic colors are <span class="red-txt">Red</span>, <span class="blue-txt">Blue</span>, <span class="green-txt">Green</span>. This scheme is vibrant and balanced, allowing for dynamic contrast</p>
+            <br/>
+            <p class="bulleted-txt small-p"><span class="mlp10"></span>They offer more cohesion than Complementary Color Scheme but less than Analogous and Monochromatic</p>
+            <p class="bulleted-txt small-p"><span class="mlp10"></span>They are a balance of unity and contrast. While Complementary goes for maximum contrast Triadic aims to maintain unity and diversity</p>
+            <p class="bulleted-txt small-p"><span class="mlp10"></span>It is suggested to take one color as a primary and other 2 as accents</p><br/>
+            <div class="flexbox-center">
+                <a target="_blank" href="https://www.khanacademy.org/computer-programming/superman-pixel-art/5938060250791936"><img src="https://www.khanacademy.org/computer-programming/superman-pixel-art/5938060250791936/6352366788362240.png" width="200"/></a>
+                
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Burger_king.JPG/477px-Burger_king.JPG?20101231043228" width="180"/>
+            </div>
+            
+            <!--<div class="flexbox-center" style="min-height: 250px;">-->
+            <!--    <div class="customcolor-wheel triadic-wheel-rgb"></div>-->
+            <!--    <div class="customcolor-wheel analogous-wheel-purple"></div>-->
+            <!--    <div class="customcolor-wheel analogous-wheel-red"></div>-->
+            <!--</div>-->
+        </header>
+        <script></script>
+        <script type='module'>
+            const colorBoxes = document.querySelectorAll(".color");
+            const colors = {
+                red: {
+                    name: "Red",
+                    about: "Red is the color that demands attention. WARNING and DANGER among other meanings", 
+                    indicates: ["Passion", "Love", "Danger", "Power", "Strong Emotion"],
+                },
+    
+                orange: {
+                    name: "Orange",
+                    about: "Orange is the mixture of the energy of red and the happiness of yellow.", 
+                    indicates: ["Energy", "Fun", "Ethusiasm", "Creativity", "Friendliness"],
+                },
+    
+                yellow: {
+                    name: "Yellow",
+                    about: "Yellow is a vibrant, happy color full of energy and warmth. ", 
+                    indicates: ["Happiness", "Optimism", "Warmth", "Caution", "Joy"],
+                },
+    
+                blue: {
+                    name: "Blue",
+                    about: "Blue is the choice of professional and stable brands who have a deep motive", 
+                    indicates: ["Calmness", "Trust", "Stability", "Sadness", "Professionalism"],
+                },
+    
+                green: {
+                    name: "Green",
+                    about: "Green is the color that will brings balance to the force.", 
+                    indicates: ["Nature", "Health", "Balance and Freshness", "Harmony ", "Growth"],
+                },
+    
+                purple: {
+                    name: "Purple",
+                    about: "Purple is the color that goes in hand to hand with royality and luxury", 
+                    indicates: ["Luxury", "Mystery", "Wisdom", "Royality", "Feminine"],
+                },
+    
+                brown: {
+                    name: "Brown",
+                    about: "Brown is a ground to earth person", 
+                    indicates: ["Stability", "Warmth", "Earthliness", "Reliability", "Simplicity"],
+                },
+    
+                pink: {
+                    name: "Pink",
+                    about: "Pink obviously does not need any introduction. It is loved very much", 
+                    indicates: ["Love", "Compassion", "Playfulness", "Fun", "Femininity"],
+                },
+    
+                black: {
+                    name: "Black",
+                    about: "Black's ability to convey different meanings depending on context makes it a staple in design, fashion, and art.",
+                    indicates: ["Power", "Mystery", "Death", "Formality", "Sophistication"],
+    
+                },
+    
+                white: {
+                    name: "White",
+                    about: "Perhap no color finds its place everywhere as much as white does",
+                    indicates: ["Purity", "Simplicity", "Peace", "Neutrality", "Emptiness"],
+    
+                }
+            }
+    
+            colorBoxes.forEach((box) => {
+                box.onclick = () => {
+                    let boxColor = box.classList[1];
+                    box.innerHTML = `
+                        <h3>${colors[boxColor].name}</h3>
+                        <ul class="big-list mlp10 mtp05">
+                        <li>${colors[boxColor].indicates[0]}</li>
+                        <li>${colors[boxColor].indicates[1]}</li>
+                        <li>${colors[boxColor].indicates[2]}</li>
+                        <li>${colors[boxColor].indicates[3]}</li>
+                        <li>${colors[boxColor].indicates[4]}</li>
+                       
+                    </ul>
+                    <p class="small-p mtp05 semtex">${colors[boxColor].about}</p>
+                    `;
+                }
+            })
+        </script>
+        <!--The Thumbnail Script 2.1.0 12/18/2023 by Bluebird@kaid_157624541333313939750668-->
+        <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script><script type>var r=600,s=document.documentElement.clientWidth;window.parent.html2canvas=t=>{try{html2canvas(document.body,{width:s,height:s,useCORS:!0,onclone:t=>t.getAnimations().forEach((t=>{try{t.finish()}catch{}}))}).then((t=>{var e=document.createElement("canvas");e.width=r,e.height=r,e.getContext("2d").drawImage(t,0,0,t.width,t.height,0,0,r,r),window.top.postMessage(e.toDataURL(),"*")})).catch((t=>{alert("Thumbnail Script Error: "+t)}))}catch{window.top.postMessage(document.createElement("canvas").toDataURL(),"*")}};</script>
+    </body>
+</html>

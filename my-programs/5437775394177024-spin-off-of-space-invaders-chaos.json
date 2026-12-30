@@ -1,0 +1,194 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2017-07-24T21:05:04.15258Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5437775394177024",
+  "imagePath": "/computer-programming/spin-off-of-space-invaders-chaos/5437775394177024/5629499534213120.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgPT1i7TUCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Space Invaders Chaos!",
+    "url": "/computer-programming/space-invaders-chaos/4986570100506624"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\nOnly accepting scores higher that the current highest.\nHigh scores requires require a spin off.\n**/\n\nnoStroke();\nrectMode(CENTER);\nimageMode(CENTER);\ntextAlign(CENTER, CENTER);\ntextFont(createFont(\"Copperplate Gothic Bold\"));\n\n/**sound is recomended (unlike most programs, it actualy sounds good) but if it causes problems change this to false*/\nvar sound=true;\n\n//the scene we are on\nvar scene=\"load\";\n\n//score\nvar score=0;\n\n//invader colors\nvar colors=[color(100, 255, 0), color(0, 128, 255), color(255, 0, 0)];\n\n//personal high score\nvar highScore=0;\n\n//group spawn time \nvar gsp=2000;\n\n//group spaawn count\nvar gsc=0;\n\n//all particles\nvar particles=[];\n\n//all pops\nvar pops=[];\n\n//ensures that you get a normal group on your first try\nvar first=true;\n\n//make particle explosion\nvar explode=function(x, y, sp, col){\n    if(particles.length < 200){\n        for(var a=0; a<360; a+=20){\n            var xs=sp*sin(a);\n            var ys=sp*cos(a);\n            particles.push({x:x, y:y, xs:xs+random(-0.5, 0.5), ys:ys+random(-0.5, 0.5), t:0, col:col});\n        }\n    }else{\n        for(var a=0; a<360; a+=40){\n            var xs=sp*sin(a);\n            var ys=sp*cos(a);\n            particles.push({x:x, y:y, xs:xs+random(-0.5, 0.5), ys:ys+random(-0.5, 0.5), t:0, col:col});\n        }\n    }\n};\n\n//do two rects collide?\nvar collide=function(b1, b2){\n    var x1=b1.x;\n    var y1=b1.y;\n    var w1=b1.w/2;\n    var h1=b1.h/2;\n    var x2=b2.x;\n    var y2=b2.y;\n    var w2=b2.w/2;\n    var h2=b2.h/2;\n    return x1 + w1 > x2 - w2 &&\n    x1 - w1 < x2 + w2 &&\n    y1 + h1 > y2 - h2 &&\n    y1 - h1 < y2 + h2;\n};\n\n//code for loading all images\n{\n//holds all images\nvar images={inv1:[], inv2:[], inv3:0, ufo:0, turret:0, bomb:0};\n\n//power bit map\nvar powerBitMap=[\n    \"      1      \",\n    \"     111   \",\n    \"   1111111   \",\n    \"   1111111   \",\n    \"  111111111  \",\n    \" 11111111111 \",\n    \"  111111111  \",\n    \"   1111111   \",\n    \"   1111111   \"\n];\n\n//turret bit map\nvar turretBitMap=[\n    \"   1111   \",\n    \"    11\",\n    \"    11\",\n    \"1111111111\",\n    \"1111111111\",\n    \"1111111111\",\n    \"1111111111\"\n];\n\n//bit maps for invader 1\nvar invader1BitMaps=[\n    [\n    \"  1     1  \",\n    \"   1   1\",\n    \"  1111111\",\n    \" 11 111 11\",\n    \"1 1111111 1\",\n    \"1 1111111 1\",\n    \"1 1     1 1\",\n    \"   11 11   \"\n    ],\n    [\n    \"  1     1  \",\n    \"1  1   1  1\",\n    \"1 1111111 1\",\n    \"111 111 111\",\n    \" 111111111\",\n    \"  1111111\",\n    \"  1     1\",\n    \" 1       1 \"\n    ]\n];\n\n//bit maps for invader 2\nvar invader2BitMaps=[\n    [\n    \"   1111111   \",\n    \" 11111111111\",\n    \"111  111  111\",\n    \"1111111111111\",\n    \"11111   11111\",\n    \"   1111111\",\n    \"  11     11\",\n    \"11         11 \"\n    ],\n    [\n    \"   1111111   \",\n    \" 11111111111\",\n    \"111  111  111\",\n    \"1111111111111\",\n    \"11111   11111\",\n    \"   1111111\",\n    \"  11     11\",\n    \"    11 11\"\n    ]\n];\n\n//bit maps for invader 3\nvar invader3BitMap=[\n\"   11   \",\n\"  1111\",\n\" 111111\",\n\"11 11 11\",\n\"11111111\",\n\"  1  1\",\n\" 1 11 1\",\n\"1 1  1 1\"\n];\n\n//bit maps for UFO\nvar ufoBitMap=[\n    \"     111111     \",\n    \"   1111111111\",\n    \"  111111111111\",\n    \" 11 11 11 11 11\",\n    \"1111111111111111\",\n    \"  111  11  111\",\n    \"   1        1\"\n];\n\n//draws sprite from bit map and makes image\nvar pixelArt=function(array, colors, s){\n    var w=s;\n    var h=s;\n    for(var y=0; y<array.length; y++){\n        for(var x=0; x<array[y].length; x++){\n            var c=array[y][x];\n            \n            if(c!==\" \"){\n                fill(colors[c-1]);\n                \n                rect(x*w+(w/2), y*h+(h/2), w+0.5, h+0.5);\n            }\n        }\n    }\n    \n    return get(0, 0, array[0].length*(w), array.length*(h));\n};\n\n//loading stuff\nvar imCount=0;\n\n//holds code for sprites before they are images and makes them images\nvar preGetIms=[\n    //makes invader1 images\n    function(){\n        images.inv1[0]=pixelArt(invader1BitMaps[0], [color(100, 255, 0)], 10);\n    },\n    function(){\n        images.inv1[1]=pixelArt(invader1BitMaps[1], [color(100, 255, 0)], 10);\n    },\n    //makes invader2 images\n    function(){\n        images.inv2[0]=pixelArt(invader2BitMaps[0], [color(0, 128, 255)], 8);\n    },\n    function(){\n        images.inv2[1]=pixelArt(invader2BitMaps[1], [color(0, 128, 255)], 8);\n    },\n    //makes invader3 image\n    function(){\n        images.inv3=pixelArt(invader3BitMap, [color(255, 0, 0)], 12);\n    },\n    //makes UFo image\n    function(){\n        images.ufo=pixelArt(ufoBitMap, [color(255, 0, 100)], 10);\n    },\n    //makes turret image\n    function(){\n        images.turret=pixelArt(turretBitMap, [255], 10);\n    },\n    //makes powerup images\n    function(){\n        images.bomb=pixelArt(powerBitMap, [color(100, 0, 255)], 5);\n    }\n];\n\n//load images\nvar load=function(g){\n    //clear background\n    background(255, 0, 0, 0);\n    //make im\n    preGetIms[imCount]();\n    //next im\n    imCount++;\n    //next scene\n    if(imCount > preGetIms.length-1){\n        scene=\"menu\";\n    }\n    background(255);\n};\n}\n\nvar Logo=function(){\n    this.transFade=0;\n    this.transSpeed=0;\n    this.draw=true;\n    this.pp=[{x:random(0, 400), y:-50, t:random(10, 50), gx:34, gy:190}, {x:random(0, 400), y\n    :-50, t:random(10, 50), gx:34, gy:200}, {x:random(0, 400), y:-50, t:random(10, 50), gx:34,\n    gy:180}, {x:random(0, 400), y:-50, t:random(10, 50), gx:34, gy:220}, {x:random(0, 400), y:-50, t:random(10, 50), gx:34, gy:210}, {x:random(0, 400), y:-50, t:random(10, 50), gx:39, gy:190}, {x:random(0, 400), y:-50, t:random(10, 50), gx:39, gy:200}, {x:random(0, 400), y:-50, t:random(10, 50), gx:39, gy:180}, {x:random(0, 400), y:-50, t:random(10, 50), gx:39, gy:220}, {x:random(0, 400), y:-50, t:random(10, 50), gx:39, gy:210}, {x:random(0, 400), y:-50, t:random(10, 50), gx:34, gy:170}, {x:random(0, 400), y:-50, t:random(10, 50), gx:39, gy:170}, {x:random(0, 400), y:-50, t:random(10, 50), gx:34, gy:230}, {x:random(0, 400), y:-50, t:random(10, 50), gx:39, gy:230}, {x:random(0, 400), y:-50, t:random(10, 50), gx:44, gy:170}, {x:random(0, 400), y:-50, t:random(10, 50), gx:49, gy:170}, {x:random(0, 400), y:-50, t:random(10, 50), gx:54, gy:170}, {x:random(0, 400), y:-50, t:random(10, 50), gx:59, gy:170}, {x:random(0, 400), y:-50, t:random(10, 50), gx:64, gy:170}, {x:random(0, 400), y:-50, t:random(10, 50), gx:64, gy:180}, {x:random(0, 400), y:-50, t:random(10, 50), gx:64, gy:190}, {x:random(0, 400), y:-50, t:random(10, 50), gx:64, gy:200}, {x:random(0, 400), y:-50, t:random(10, 50), gx:59, gy:180}, {x:random(0, 400), y:-50, t:random(10, 50), gx:59, gy:190}, {x:random(0, 400), y:-50, t:random(10, 50), gx:59, gy:200}, {x:random(0, 400), y:-50, t:random(10, 50), gx:54, gy:200}, {x:random(0, 400), y:-50, t:random(10, 50), gx:49, gy:200}, {x:random(0, 400), y:-50, t:random(10, 50), gx:44, gy:200}];\n    this.hw=0;\n    this.hh=0.01;\n    this.ny=500;\n    this.ey=-100;\n    this.eys=0;\n    this.time=0;\n    this.as=0;\n    this.sx=500;\n    this.sa=50;\n    this.g=0;\n    this.y=0;\n    this.gx=800;\n};\n\nLogo.prototype.display=function(){\n    if(mouseIsPressed){\n        this.time=848;\n    }\n    \n    \n    pushMatrix();\n    \n    scale(width/400, height/400);\n        \n    rectMode(CENTER);\n    \n    if(this.draw){\n        pushMatrix();\n        \n        translate(25, this.y);\n        \n        background(255);\n        \n        noStroke();\n        \n        fill(0, this.g, 0);\n        \n        for(var i=0; i<this.pp.length; i++){\n            rect(this.pp[i].x-15, this.pp[i].y, 6, 10);\n            if(this.time > this.pp[i].t){\n                this.pp[i].x+=(this.pp[i].gx-this.pp[i].x)/10;\n                this.pp[i].y+=(this.pp[i].gy-this.pp[i].y)/10;\n            }\n        }\n        \n        pushMatrix();\n        \n        translate(88, 200);\n        scale(this.hw, this.hh);\n        rect(-20, 0, 10, 70);\n        rect(-5, 0, 40, 10);\n        rect(10, 15, 10, 40);\n        \n        popMatrix();\n        \n        if(this.time > 60){\n            if(this.hw <= 1){\n                this.hw+=(sin(this.time*20)+0.5)/40;\n            }\n            \n            if(this.hh <= 1){\n                this.hh+=(sin(this.time*20)+1)/40;\n            }\n        }\n        \n        if(this.time > 120+random(0, 40)){\n            rect(120, 180, 10, 5);\n        }\n        \n        if(this.time > 120+random(0, 40)){\n            rect(120, 185, 10, 5);\n        }\n        \n        if(this.time > 120+random(0, 40)){\n            rect(120, 197, 15, 5);\n        }\n        \n        if(this.time > 120+random(0, 40)){\n            rect(120, 202, 15, 5);\n        }\n        \n        if(this.time > 120+random(0, 40)){\n            rect(120, 207, 15, 5);\n        }\n        \n        if(this.time > 120+random(0, 40)){\n            rect(120, 212, 15, 5);\n        }\n        \n        if(this.time > 120+random(0, 40)){\n            rect(120, 217, 15, 5);\n        }\n        \n        if(this.time > 120+random(0, 40)){\n            rect(120, 222, 15, 5);\n        }\n        \n        if(this.time > 120+random(0, 40)){\n            rect(120, 227, 15, 5);\n        }\n        \n        if(this.time > 120+random(0, 40)){\n            rect(120, 232, 15, 5);\n        }\n        \n        pushMatrix();\n        \n        translate(144, this.ny+10);\n        rotate(1000-(this.ny*5));\n        \n        rect(0, 0, 10, 50);\n        rect(30, 6, 10, 40);\n        rect(15, -9, 40, 10);\n        \n        popMatrix();\n        \n        pushMatrix();\n        \n        translate(194, this.ey+12);\n        \n        rect(0, 5, 10, 40);\n        rect(30, 0, 10, 20);\n        rect(15, -11, 40, 10);\n        rect(15, 5, 40, 10);\n        rect(15, 20, 40, 10);\n        popMatrix();\n        \n        if(this.time > 160){\n            this.ny+=(200-this.ny)/10;\n        }\n        \n        if(this.time > 180){\n            this.ey+=this.eys;\n            this.eys+=0.2;\n            if(this.ey >= 200){\n                this.eys*=-0.3;\n                this.ey=200;\n            }\n        }\n        \n        pushMatrix();\n        \n        translate(244, 212);\n        \n        rect(0, 3, 10, this.as-(this.as/8));\n        rect(30, 5, 10, this.as);\n        rect(15, -11, this.as, 10);\n        rect(15, 16, this.as, 10);\n        popMatrix();\n        \n        if(this.time > 260 && this.as < 40){\n            this.as++;\n        }\n        \n        pushMatrix();\n        \n        translate(this.sx, 212+this.sa*sin(this.time*5));\n        \n        rect(0, -1, 10, 20);\n        rect(30, 9, 10, 20);\n        rect(15, 4, 40, 10);\n        rect(15, -11, 40, 10);\n        rect(15, 20, 40, 10);\n        popMatrix();\n        \n        if(this.time > 300){\n            this.sx+=(293-this.sx)/20;\n            this.sa+=(0-this.sa)/30;\n        }\n        popMatrix();\n        \n        if(this.time > 540){\n            this.g+=(230-this.g)/10;\n            this.y+=(-35-this.y)/5;\n            this.gx+=(200-this.gx)/25;\n        }\n        \n        textAlign(CENTER, CENTER);\n        textFont(createFont(\"cursive\"), 50);\n        text(String.fromCharCode(0x24bc)+String.fromCharCode(0x24c7)+String.fromCharCode(0x24ba)+String.fromCharCode(0x24ba)+String.fromCharCode(0x24c3)+String.fromCharCode(0x24ba), this.gx, 235);\n    }\n    \n    this.time+=2;\n    \n    if(this.time === 850){\n        this.transSpeed=5;\n    }\n    if(this.transFade > 255){\n        this.transSpeed=-5;\n        this.draw=false;\n    }\n    \n    fill(255, 255, 255, this.transFade);\n    rect(200, 200, 400, 400);\n    \n    this.transFade+=this.transSpeed;\n    \n    popMatrix();\n};\n\nvar logo=new Logo();\n\n//basic bullet\nvar Bullet=function(x, y, xs, ys, type){\n    //position\n    this.x=x;\n    this.y=y;\n    //speed\n    this.xs=xs;\n    this.ys=ys;\n    //size\n    this.w=5;\n    this.h=10;\n    //good or bad\n    this.type=type;\n};\n\n//display bullet\nBullet.prototype.display=function(){\n    fill(255, 150, 0);\n    pushMatrix();\n    translate(this.x, this.y);\n    rotate(atan2(this.ys, this.xs)+90);\n    rect(0, 0, 5, 10);\n    popMatrix();\n};\n\n//update bullet\nBullet.prototype.update=function(){\n    this.x+=this.xs;\n    this.y+=this.ys;\n};\n\n//is the bullet off of the screne?\nBullet.prototype.isOff=function(){\n    if(this.x > 520 || this.x < -20 || this.y > 520 || this.y < -20){\n        return true;\n    }\n};\n\n//holds all bullets\nvar bullets=[];\n\n//invader object\nvar Invader=function(x, y, xs, t, s, ys, next){\n    //position\n    this.x=x;\n    this.y=y;\n    //speed\n    this.xs=xs;\n    this.ys=ys || 0;\n    //type\n    this.type=t;\n    //images\n    this.ims=[];\n    this.makeType=function(){\n        //set image\n        if(this.type===1){\n            this.ims=images.inv1;\n        }else if(this.type===2){\n            this.ims=images.inv2;\n        }else if(this.type===3){\n            this.ims.push(images.inv3);\n        }else{\n            this.ims=images.inv1;\n        }\n        //size\n        this.w=this.ims[0].width/s;\n        this.h=this.ims[0].height/s;\n    };\n    //image num\n    this.im=0;\n    //allows for consistent downward movement\n    this.startY=0;\n    //which way next\n    this.nextXs=0;\n    if(this.x > 250){\n        this.nextXs=-next;\n    }else{\n        this.nextXs=next;\n    }\n    this.makeType();\n};\n\n//dispay invader\nInvader.prototype.display=function(){\n    image(this.ims[this.im], this.x, this.y, this.w, this.h);\n    if(frameCount % 30 === 0){\n        this.im++;\n        if(this.im >= this.ims.length){\n            this.im=0;\n        }\n    }\n};\n\n//update invader\nInvader.prototype.update=function(group){\n    this.x+=this.xs;\n    this.y+=this.ys;\n    \n    if(!group){\n        group={};\n    }\n    \n    if(group.down || this.x > width-this.w*0.7 || this.x < this.w*0.7){\n        if(this.xs !== 0){\n            this.nextXs=-this.xs;\n            this.ys=abs(this.xs);\n            this.xs=0;\n            this.startY=this.y;\n            if(this.nextXs < 0){\n                this.x-=5;\n            }else{\n                this.x+=5;\n            }\n        }\n        group.down=true;\n    }\n    \n    if(this.xs===0 && this.y > this.startY + 40){\n        group.down=false;\n        this.ys=0;\n        this.xs=this.nextXs;\n    }\n};\n\n// is the invader dead\nInvader.prototype.isDead=function(){\n    for(var i=bullets.length-1; i>=0; i--){\n        if(bullets[i].type===\"good\" && collide(this, bullets[i])){\n            score+=round(this.w)*10;\n            explode(this.x, this.y, 3, colors[this.type-1]);\n            if(sound){\n                playSound(getSound(\"retro/hit2\"));\n            }\n            if(this.w > 40){\n                explode(this.x, this.y, 2, colors[this.type-1]);\n                explode(this.x, this.y, 1, colors[this.type-1]);\n                pops.push({x:this.x, y:this.y, s:150, ss:0, col:colors[this.type-1]});\n            }\n            if(this.type > 1){\n                this.type--;\n                this.makeType();\n                bullets.splice(i, 1);\n                break;\n            }else{\n                bullets.splice(i, 1);\n                return true;\n            }\n        }\n    }\n};\n\n//holds all invaders\nvar invaders=[];\n\n//ufos\nvar UFO=function(){\n    this.x=-100;\n    this.y=random(50, 300);\n    this.w=images.ufo.width/2;\n    this.h=images.ufo.height/2;\n    this.health=20;\n};\n\n//display ufo\nUFO.prototype.display=function(){\n    image(images.ufo, this.x, this.y, this.w, this.h);\n};\n\n//update ufo\nUFO.prototype.update=function(){\n    if(this.x > 100 && this.x < 400 && frameCount % 100 === 0){\n        invaders.push(new Invader(this.x, this.y, random() < 0.5 ? -2 : 2, 1, 4));\n    }\n    \n    this.x+=0.5;\n    for(var i=bullets.length-1; i>=0; i--){\n        if(collide(this, bullets[i])){\n            if(sound){\n                playSound(getSound(\"retro/hit2\"));\n            }\n            this.health--;\n            explode(this.x, this.y, 8, color(255, 0, 100));\n            bullets.splice(i, 1);\n            break;\n        }\n    }\n    if(this.health <= 0){\n        score+=5000;\n        pops.push({x:this.x, y:this.y, s:0, col:color(255, 0, 100)});\n        return true;\n    }\n};\n\n//holds all ufos\nvar ufos=[];\n\n//turret\nvar Turret=function(x, y){\n    //position\n    this.x=x;\n    this.y=y;\n    //size\n    this.w=50;\n    this.h=30;\n    //shooting stuff\n    this.fireRate=60;\n    //number of lives left\n    this.lives=3;\n};\n\n//Display turret\nTurret.prototype.display=function(){\n    image(images.turret, this.x, this.y, this.w, this.h);\n};\n\n//shoot\nTurret.prototype.shoot=function(i){\n    if(frameCount % this.fireRate === 0){\n        var angle=atan2(mouseY-this.y, this.x-mouseX)-90;\n        var xs=7*sin(angle);\n        var ys=7*cos(angle);\n        \n        bullets.push(new Bullet(this.x, this.y-10, xs, ys, \"good\"));\n    }\n};\n\n//holds all turrets\nvar turrets=[new Turret(50, 475), new Turret(250, 475), new Turret(450, 475)];\n\n//manages a group of invaders\nvar Group=function(t){\n    //how many times have we sped up\n    this.spedNum=0;\n    //all invaders in group\n    this.invaders=[];\n    //moving down?\n    this.down=false;\n    //types of groups\n    if(t===0 || first){\n        for(var x=50; x<350; x+=50){\n            for(var y=50; y<200; y+=40){\n                if(y <= 50){\n                    this.invaders.push(new Invader(x, y, 0.7, 3, 3));\n                }else if(y <= 90){\n                    this.invaders.push(new Invader(x, y, 0.7, 2, 3));\n                }else{\n                    this.invaders.push(new Invader(x, y, 0.7, 1, 3));\n                }\n            }\n        }\n    }else if(t===1){\n        for(var x=200; x<351; x+=150){\n            for(var y=50; y<181; y+=130){\n                this.invaders.push(new Invader(x, y, 0.7, 3, 1));\n            }\n        }\n    }else if(t===2){\n        for(var y=50; y<120; y+=11){\n            for(var x=50; x<150; x+=16){\n                this.invaders.push(new Invader(x, y, 1, random() < 0.7 ? 1 : 2, 8));\n            }\n        }\n    }else if(t===3){\n        for(var y=50; y<85; y+=14){\n            for(var x=50; x<150; x+=16){\n                this.invaders.push(new Invader(x, y, 1, random() < 0.25 ? 1 : 3, 8));\n            }\n        }\n    }\n    //type\n    this.type=t;\n    \n    first=false;\n};\n\n//runs the group\nGroup.prototype.run=function(){\n    var hyper=random();\n    if(hyper <= 0.0005){\n        this.spedNum++;\n    }\n    \n    for(var i=this.invaders.length-1; i>=0; i--){\n        if(hyper < 0.0005  && this.spedNum < 3){\n            this.invaders[i].xs*=2;\n        }\n        this.invaders[i].display();\n        this.invaders[i].update(this);\n        for(var j=turrets.length-1; j>=0; j--){\n            if(collide(this.invaders[i], turrets[j])){\n                scene=\"post game\";\n            }\n        }\n        if(this.invaders[i].isDead() || this.invaders[i].y > 600){\n            if(this.type===1 && this.invaders[i].w > 40){\n                this.invaders.push(new Invader(this.invaders[i].x-23, this.invaders[i].y-23, this.invaders[i].xs || -this.invaders[i].nextXs, 3, 3));\n                this.invaders.push(new Invader(this.invaders[i].x+23, this.invaders[i].y-23, this.invaders[i].xs || -this.invaders[i].nextXs, 3, 3));\n                this.invaders.push(new Invader(this.invaders[i].x+23, this.invaders[i].y+23, this.invaders[i].xs || -this.invaders[i].nextXs, 3, 3));\n                this.invaders.push(new Invader(this.invaders[i].x-23, this.invaders[i].y+23, this.invaders[i].xs || -this.invaders[i].nextXs, 3, 3));\n            }\n            this.invaders.splice(i, 1);\n            score+=500;\n            break;\n        }\n    }\n};\n\n//ends group \nGroup.prototype.die=function(){\n    if(this.invaders.length===0){\n        score+=10000;\n        return true;\n    }\n};\n\n//holds all groups\nvar groups=[];\n\n//bomb object\nvar Bomb=function(){\n    //position\n    this.x=530;\n    this.y=420;\n    //size\n    this.w=40;\n    this.h=30;\n    //is it dead\n    this.dead=false;\n};\n\n//display bomb\nBomb.prototype.display=function(){\n    image(images.bomb, this.x, this.y, this.w, this.h);\n};\n\n//update bombs\nBomb.prototype.update=function(){\n    this.x+=6*sin(frameCount*5)-6;\n    for(var i=bullets.length-1; i>=0; i--){\n        if(collide(bullets[i], this)){\n            bullets.splice(i, 1);\n            this.dead=true;\n            break;\n        }\n    }\n    \n    if(this.dead){\n        pops.push({x:this.x, y:this.y, s:0, col:color(150, 0, 200)});\n        for(var a=120; a<240; a+=2){\n            bullets.push(new Bullet(this.x, this.y, 6*sin(a), 6*cos(a), \"good\")); \n        }\n        if(sound){\n            playSound(getSound(\"retro/boom1\"));\n        }\n    }\n};\n\n//holds all bombs\nvar bombs=[];\n\n//runs particles\nvar runParticles=function(p){\n    for(var i=p.length-1; i>=0; i--){\n        p[i].t++;\n        fill(p[i].col);\n        pushMatrix();\n        translate(p[i].x, p[i].y);\n        rotate(atan2(p[i].ys, p[i].xs)+90);\n        rect(0, 0, 5, 10);\n        popMatrix();\n        \n        p[i].x+=p[i].xs;\n        p[i].y+=p[i].ys;\n        \n        if(p[i].t > 50){\n            p.splice(i, 1);\n        }\n    }\n};\n\n//runs pops\nvar runPops=function(p){\n    for(var i=p.length-1; i>=0; i--){\n        if(!p[i].ss){\n            if(p[i].s > 0){\n                p[i].ss=-3;\n            }else{\n                p[i].ss=3;\n            }\n            if(sound){\n                playSound(getSound(\"retro/boom2\"));\n            }\n        }\n        fill(p[i].col);\n        ellipse(p[i].x+(10*sin(frameCount*65)), p[i].y+(10*sin(frameCount*50)), p[i].s, p[i].s);\n        ellipse(p[i].x+(-10*sin(frameCount*60)), p[i].y+(-10*sin(frameCount*55)), p[i].s, p[i].s);\n        p[i].s+=p[i].ss;\n        if(p[i].s <= 0){\n            p.splice(i, 1);\n            break;\n        }else if(p[i].s > 150){\n            p.splice(i, 1);\n            break;\n        }\n    }\n};\n\n//holds the WHOLE game\nvar game=function(){\n    gsc++;\n        \n    //add everything\n    if(groups.length===0 || gsc % gsp === 0){\n        gsc=0;\n        var g=random();\n        if(g < 0.25){\n            groups.push(new Group(1));\n        }else if(g < 0.80){\n            groups.push(new Group(0));\n        }else if(g < 0.90){\n            groups.push(new Group(2));\n        }else{\n            groups.push(new Group(3));\n        }\n        if(gsp > 1300){\n            gsp-=50;\n        }\n    }\n    \n    //add ufos\n    if(frameCount % 1000 === 0){\n        ufos.push(new UFO());\n    }\n    \n    //add bombs\n    if(frameCount % 2500 === 0){\n        bombs.push(new Bomb());\n    }\n    \n    //background\n    fill(0, 0, 0, 50);\n    rect(250, 250, 500, 500);\n    \n    //run bullets\n    for(var i=bullets.length-1; i>=0; i--){\n        bullets[i].display();\n        bullets[i].update();\n        if(bullets[i].isOff()){\n            bullets.splice(i, 1);\n            break;\n        }\n    }\n    \n    //run turrets\n    for(var i=turrets.length-1; i>=0; i--){\n        turrets[i].display();\n        turrets[i].shoot(i);\n    }\n    \n    //run bombs\n    for(var i=bombs.length-1; i>=0; i--){\n        bombs[i].display();\n        bombs[i].update();\n        if(bombs[i].dead || bombs.x < -20){\n            bombs.splice(i, 1);\n            break;\n        }\n    }\n    \n    //run loan invaders\n    for(var i=invaders.length-1; i>=0; i--){\n        invaders[i].display();\n        invaders[i].update();\n        if(invaders[i].isDead()){\n            invaders.splice(i, 1);\n            if(sound){\n                playSound(getSound(\"retro/hit2\"));\n            }\n            break;\n        }\n        for(var j=turrets.length-1; j>=0; j--){\n            if(collide(this.invaders[i], turrets[j])){\n                scene=\"post game\";\n            }\n        }\n    }\n    \n    //run groups\n    for(var i=groups.length-1; i>=0; i--){\n        groups[i].run();\n        if(groups[i].die()){\n            groups.splice(i, 1);\n            break;\n        }\n    }\n    \n    //run ufos\n    for(var i=ufos.length-1; i>=0; i--){\n        ufos[i].display();\n        if(ufos[i].update() || ufos[i].x > 600){\n            ufos.splice(i, 1);\n            break;\n        }\n    }\n    \n    //run efects\n    runParticles(particles);\n    runPops(pops);\n    \n    textSize(20);\n    fill(255);\n    var scoreTxt=score.toString().split(\"\");\n    var finalScore=\"\";\n    for(var i=scoreTxt.length-4; i>=0; i-=3){\n        scoreTxt[i]+=\",\";\n    }\n    for(var i=0; i<scoreTxt.length; i++){\n        finalScore+=scoreTxt[i];\n    }\n    \n    scoreTxt=scoreTxt.toString();\n    \n    text(\"Score : \"+finalScore, 250, 20);\n    \n    score++;\n    \n    if(score > highScore){\n        highScore=score;\n    }\n};\n\n//makes the menu\nvar menu=function(){\n    fill(0, 0, 0, 50);\n    rect(250, 250, 500, 500);\n    \n    runParticles(particles);\n    \n    textSize(50);\n    fill(255, 0, 0);\n    textFont(createFont(\"Copperplate Gothic Light\"));\n    text(\"Space Invaders\", 250, 60);\n    textSize(120);\n    fill(colors[0]);\n    textFont(createFont(\"Copperplate Gothic Bold\"));\n    text(\"Chaos\", 250, 150);\n    \n    var ims=[images.inv1[0], images.inv2[0], images.inv3, images.ufo];\n    for(var i=0; i<4; i++){\n        if(frameCount % 30 === 0){\n            explode(64+i*120, 220, 3, colors[i] || color(255, 0, 100));\n        }\n        image(ims[i], 64+i*120, 220, ims[i].width/1.5, ims[i].height/1.5);\n    }\n    \n    fill(colors[1]);\n    \n    textAlign(LEFT, CENTER);\n    textSize(20);\n    textFont(createFont(\"Copperplate Gothic Light\"));\n    text(\"high score :\\nAnthony - 1,374,897\", 30, 410);\n    text(\"Instructions :\\nHoover to shoot.\\nShoot everything!\", 30, 325);\n    textAlign(CENTER);\n    \n    image(images.inv1[1], 365, 363, images.inv1[1].width*2, images.inv1[1].height*2);\n    \n    textSize(30);\n    fill(0);\n    text(\"Play\", 365, 395);\n};\n\n//the scene after the gameSS\nvar postGame=function(){\n    fill(0, 0, 0, 10);\n    rect(250, 250, 600, 600);\n    \n    var scoreTxt=score.toString().split(\"\");\n    var finalScore=\"\";\n    for(var i=scoreTxt.length-4; i>=0; i-=3){\n        scoreTxt[i]+=\",\";\n    }\n    for(var i=0; i<scoreTxt.length; i++){\n        finalScore+=scoreTxt[i];\n    }\n    \n    var highScoreTxt=highScore.toString().split(\"\");\n    var finalHighScore=\"\";\n    for(var i=highScoreTxt.length-4; i>=0; i-=3){\n        highScoreTxt[i]+=\",\";\n    }\n    for(var i=0; i<scoreTxt.length; i++){\n        finalHighScore+=highScoreTxt[i];\n    }\n    \n    textSize(80);\n    fill(255, 255, 255, 20);\n    text(\"Game Over\", 250+3*sin(frameCount * 40), 200);\n    textSize(40);\n    text(\"Score : \"+finalScore, 250+3*sin(frameCount * 40), 280);\n    textSize(30);\n    text(\"Your High Score : \"+finalHighScore, 250+3*sin(frameCount * 40), 320);\n    textSize(20);\n    text(\"Click to re-play.\", 250, 370);\n    \n};\n\ndraw= function() {\n    if(scene===\"load\"){\n        load();\n    }else if(scene===\"menu\"){\n        menu();\n    }else if(scene===\"game\"){\n        game();\n    }else{\n        postGame();\n    }\n    \n    if(logo.transFade > -1){\n        logo.display();\n    }\n    \n    cursor(CROSS);\n};\n\nmouseReleased=function(){\n    if(scene===\"menu\"){\n        scene=\"game\";\n        particles=[];\n    }else if(scene===\"post game\"){\n        scene=\"game\";\n        pops=[];\n        particles=[];\n        bombs=[];\n        invaders=[];\n        groups=[];\n        ufos=[];\n        score=0;\n        first=true;\n        gsc=0;\n        gsp=2000;\n    }\n};",
+    "configVersion": 4,
+    "created": "2017-07-24T21:05:04.17646Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        42,
+        56
+      ],
+      [
+        59,
+        72
+      ],
+      [
+        75,
+        244
+      ],
+      [
+        246,
+        265
+      ],
+      [
+        267,
+        451
+      ],
+      [
+        456,
+        468
+      ],
+      [
+        471,
+        478
+      ],
+      [
+        481,
+        484
+      ],
+      [
+        487,
+        491
+      ],
+      [
+        497,
+        535
+      ],
+      [
+        538,
+        546
+      ],
+      [
+        549,
+        577
+      ],
+      [
+        580,
+        604
+      ],
+      [
+        610,
+        616
+      ],
+      [
+        619,
+        621
+      ],
+      [
+        624,
+        646
+      ],
+      [
+        652,
+        663
+      ],
+      [
+        666,
+        668
+      ],
+      [
+        671,
+        679
+      ],
+      [
+        685,
+        728
+      ],
+      [
+        731,
+        760
+      ],
+      [
+        763,
+        768
+      ],
+      [
+        774,
+        783
+      ],
+      [
+        786,
+        788
+      ],
+      [
+        791,
+        810
+      ],
+      [
+        816,
+        833
+      ],
+      [
+        836,
+        860
+      ],
+      [
+        863,
+        984
+      ],
+      [
+        987,
+        1024
+      ],
+      [
+        1027,
+        1059
+      ],
+      [
+        1061,
+        1077
+      ],
+      [
+        1079,
+        1096
+      ]
+    ],
+    "id": "5629499534213120"
+  },
+  "slug": "spin-off-of-space-invaders-chaos",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"Space Invaders Chaos!\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"Space Invaders Chaos!\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-space-invaders-chaos/5437775394177024",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

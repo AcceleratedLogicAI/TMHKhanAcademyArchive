@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<!--
+    What you really see in a microscope
+    
+    only 900 lines of code =p
+    
+    In many ways the 3D engine was written as a library which is why there is unused functions
+    
+    this was made in VSCode with multiple files which is why code is a little bit wierd =]
+    
+    Instructions >>>>
+    
+     - A/D or </> to rotate the camera
+     - W/S or ^/v to zoom in and out of the center
+    
+    updated it so that the arrow keys do not scroll the window after the end of the contest, that was the only update 
+
+    I did look at the way Iron Programming made custom pushMatrix/popMatrix for this porject as I could not get my method to work
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slimes</title>
+    <!-- CSS -->
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            overflow: hidden;
+            background-color: #222;
+        }
+        .container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #canv {
+            background-color: #333;
+            image-rendering: pixelated;
+        }
+        #fps {
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Canvas container element -->
+    <div class="container">
+        <span id="fps"></span>
+        <canvas id="canv"></canvas>
+    </div>
+
+    <!-- Javascript -->
+    <!--- utilities.js --->
+    <script type="module">
+
+// vector utilities
+const vec = (x=0,y=0,z=0) => ({x: x, y: y, z: z});
+vec.add = (a, b) => vec(a.x+b.x, a.y+b.y, a.z+b.z);
+vec.sub = (a, b) => vec(a.x-b.x, a.y-b.y, a.z-b.z);
+vec.div = (a, b) => vec(a.x/b.x, a.y/b.y, a.z/b.z);
+vec.mult = (a, b) => vec(a.x*b.x, a.y*b.y, a.z*b.z);
+vec.scale = (a, b) => vec(a.x*b, a.y*b, a.z*b);
+vec.xRot = (v, c, s) => vec(v.x, v.y*c-v.z*s, v.z*c+v.y*s);
+vec.yRot = (v, c, s) => vec(v.x*c-v.z*s, v.y, v.z*c+v.x*s);
+vec.zRot = (v, c, s) => vec(v.x*c-v.y*s, v.y*c+v.x*s, v.z);
+vec.copy = (a) => vec(a.x, a.y, a.z);
+vec.dot = (a, b) => (a.x*b.x + a.y*b.y + a.z*b.z);
+vec.mag = (a) => Math.sqrt(a.x*a.x + a.y*a.y + a.z*a.z);
+vec.normalize = (a) => {
+    let m = vec.mag(a);
+    if(m == 0) return vec();
+    return vec.scale(a, 1 / m);
+}
+
+// cross product
+function cross3D (a, b, c) {
+    let s1 = vec.sub(b, a),
+        s2 = vec.sub(c, a);
+    return vec(
+        s1.y*s2.z - s1.z*s2.y,
+        s1.z*s2.x - s1.x*s2.z,
+        s1.x*s2.y - s1.y*s2.x); 
+}
+// lerp function
+function lerp (a, b, amt) {
+    return ((b-a)*amt) + a;
+}
+
+// clip a 3D line against the near clipping plain arguments=(vec1,vec2,uv1,uv2)
+function clipLine (a, b) {
+    let z1 = a.z-0.1, z2 = b.z-0.1,
+        amt = (z1 / (z1 - z2));
+    return {
+        x:lerp(a.x, b.x, amt),
+        y:lerp(a.y, b.y, amt),
+        z:lerp(a.z, b.z, amt),
+        u:lerp(a.u, b.u, amt),
+        v:lerp(a.v, b.v, amt)
+    };
+}
+// clip a triangle
+function clipTriangle (a, b, c, uv=[0,0,1,0,1,1]) {
+    let inside = [], outside = [];
+    let points = [a, b, c];
+    // assign points to the correct catagory
+    for(let i = 0;i < 3; i++) {
+        if(points[i].z < 0.1) {
+            outside.push({ x: points[i].x, y:points[i].y, z:points[i].z, u: uv[i*2], v:uv[i*2+1] } );
+        }else {
+            inside.push( { x: points[i].x, y:points[i].y, z:points[i].z, u: uv[i*2], v:uv[i*2+1] } );
+        }
+    }
+    // everything inside (return original triangle)
+    if(outside.length == 0) return points;
+    // everything outside (return nothing)
+    if(inside.length === 0) return [];
+    
+    // one point outside return quad
+    if(outside.length == 1) {
+        return [
+            inside[0],
+            inside[1],
+            clipLine(inside[1], outside[0]),
+            clipLine(inside[0], outside[0])
+        ];
+    }
+    // two points outside return tringle
+    return [
+        inside[0],
+        clipLine(inside[0], outside[0]),
+        clipLine(inside[0], outside[1])
+    ];
+}
+
+
+/// transformations
+let transformation_stack = [];
+let translations = [],
+    rotations = [],
+    scalations = [];
+function pushMatrix() {
+    transformation_stack.push([translations.length, rotations.length, scalations.length]);
+}
+function popMatrix() {
+    let t = transformation_stack[transformation_stack.length-1];
+    if(translations.length > t[0]) {
+        translations.splice(t[0], translations.length-t[0]);
+    }
+    if(rotations.length > t[1]) {
+        rotations.splice(t[1], rotations.length-t[1]);
+    }
+    if(scalations.length > t[2]) {
+        scalations.splice(t[2], scalations.length-t[2]);
+    }
+    transformation_stack.splice(transformation_stack.length-1);
+}
+function resetMatrix() {
+    translations.length = 0;
+    rotations.length = 0;
+    scalations.length = 0;
+    transformation_stack.length = 0;
+}
+function translate3D(x, y, z) {
+    translations.push(vec(x,y,z));
+}
+function scale3D (x=0,y,z) {
+    if(arguments.length == 1) {
+        y = x;
+        z = x;
+    }
+    scalations.push(vec(x,y,z))
+}
+function rotate3D (yaw, pitch, roll) {
+    let hasRoll = false;
+    if(arguments.length == 2) {
+        roll = 0;
+    }else {
+        hasRoll = true;
+    }
+    rotations.push({ 
+        cosY: Math.cos(yaw),
+        sinY: Math.sin(yaw),
+        cosP: Math.cos(pitch),
+        sinP: Math.sin(pitch),
+        cosR: Math.cos(roll),
+        sinR: Math.sin(roll),
+        hasRoll: hasRoll
+     });
+}
+function transformedTriangle (v0, v1, v2, data={}) {
+    let a = vec.copy(v0), b = vec.copy(v1), c = vec.copy(v2);
+    scalations.forEach(t => {
+        a = vec.mult(a, t);
+        b = vec.mult(b, t);
+        c = vec.mult(c, t);
+    });
+    rotations.forEach(t => {
+        a = vec.yRot(a, t.cosY, t.sinY);
+        b = vec.yRot(b, t.cosY, t.sinY);
+        c = vec.yRot(c, t.cosY, t.sinY);
+        a = vec.xRot(a, t.cosP, t.sinP);
+        b = vec.xRot(b, t.cosP, t.sinP);
+        c = vec.xRot(c, t.cosP, t.sinP);
+        if(t.hasRoll) {
+            a = vec.zRot(a, t.cosR, t.sinR);
+            b = vec.zRot(b, t.cosR, t.sinR);
+            c = vec.zRot(c, t.cosR, t.sinR);
+        }
+    });
+    translations.forEach(t => {
+        a = vec.add(a, t);
+        b = vec.add(b, t);
+        c = vec.add(c, t);
+    });
+    
+    data.normal = vec.normalize(cross3D(a,b,c));
+    data.shading = Math.max(0.1, (vec.dot(data.normal, vec(0,0,1))+1)/2);
+    if(data.uv == undefined) data.uv = [0,0,1,0,1,1];
+    return {
+        vertex0: a,
+        vertex1: b,
+        vertex2: c,
+        data: data
+    };
+}
+function TriangleMesh (v0, v1, v2, verts, data={}) {
+    let a = verts[v0], b = verts[v1], c = verts[v2];
+    data.normal = vec.normalize(cross3D(a,b,c));
+    data.shading = Math.max(0.1, (vec.dot(data.normal, vec(0,0,1))+1)/2);
+    if(data.uv == undefined) data.uv = [0,0,1,0,1,1];
+    return {
+        vertex0: v0,
+        vertex1: v1,
+        vertex2: v2,
+        data: data
+    };
+}
+function TriangleBasic (a, b, c,  data={}) {
+    data.normal = vec.normalize(cross3D(a,b,c));
+    data.shading = Math.max(0.1, (vec.dot(data.normal, vec(0,0,1))+1)/2);
+    if(data.uv == undefined) data.uv = [0,0,1,0,1,1];
+    return {
+        vertex0: a,
+        vertex1: b,
+        vertex2: c,
+        data: data
+    };
+}
+function Cone (radius,sides,height, color=[255,0,0], bottom=false) {
+    let tris = [];
+    for(let i = 0;i < sides;i++) {
+        let v1 = vec(0, height, 0),
+            v2 = vec(0, height, 0);
+
+        let a1 = (i / sides) * (Math.PI*2),
+            a2 = ((i+1) / sides) * (Math.PI*2);
+        v1.x = Math.cos(a1) * radius,
+        v1.z = Math.sin(a1) * radius;
+        v2.x = Math.cos(a2) * radius,
+        v2.z = Math.sin(a2) * radius;
+        
+        if(bottom) {
+            tris.push(transformedTriangle(v1,v2,vec(0,height,0),{
+                color: color
+            }));
+        }
+        let n1 = vec.scale(vec.normalize(v2),-1),
+            n2 = vec.scale(vec.normalize(v1),-1);
+
+        tris.push(transformedTriangle(vec(0,0,0), v2,v1,{
+            color: color,
+            vertex_shading: true,
+            vertex_normals: [
+                vec(0, -1, 0),
+                n1,n2
+            ]
+        }));
+    }
+    return tris;
+}
+
+/// stupid KA one file stuff
+window.vec = vec;
+window.transformedTriangle = transformedTriangle;
+window.pushMatrix = pushMatrix;
+window.popMatrix = popMatrix;
+window.translate3D = translate3D;
+window.scale3D = scale3D;
+window.rotate3D = rotate3D;
+window.resetMatrix = resetMatrix;
+window.cross3D = cross3D;
+window.clipTriangle = clipTriangle;
+window.lerp = lerp;
+window.TriangleMesh = TriangleMesh;
+window.TriangleBasic = TriangleBasic;d
+ 
+    </script>
+    <!--- renderer.js --->
+    <script type="module">
+
+class Renderer {
+    constructor(context, width=300, height=200, fov=70) {
+        // setup
+        this.context = context;
+        this.width = width;
+        this.height = height;
+        // cache it for future use 
+        this.w = width * 0.5;
+        this.h = height * 0.5;
+        this.len = width * height;
+        this.render_distance = 500;
+        // buffers
+        this.image = this.context.createImageData(width, height);
+        this.pixel_buffer = this.image.data;
+        this.depth_buffer = new Array(this.len).fill(this.render_distance+10);
+        
+        // field of view and aspect ration
+        this.FOV = 1 / Math.tan((fov*0.5)*Math.PI / 180);
+        this.aspect_ratio = height / width;
+
+        // camera
+        this.cam = {
+            position: vec(0,0,0),
+            yaw: 0,
+            pitch: 0,
+            cosY: Math.cos(0),
+            cosP: Math.cos(0),
+            sinY: Math.sin(0),
+            sinP: Math.sin(0),
+            update: function (x,y,z,yaw,pitch) {
+                this.position = vec(x,y,z);
+                this.yaw = yaw;
+                this.pitch = pitch;
+                this.cosY = Math.cos(yaw);
+                this.sinY = Math.sin(yaw);
+                this.cosP = Math.cos(pitch);
+                this.sinP = Math.sin(pitch);
+            }
+        };
+        // light direction
+        this.light = vec(0,0,1);
+        this.updateLight = function(x,y,z){
+            this.light = vec(x,y,z);
+        };
+    }
+
+    // renders a solid colored or textured triangle 
+    rasterize(vertex0, vertex1, vertex2, data) {
+        
+        // unpack some variables
+        let z0 = 1 / vertex0.z, 
+            x0 = (((vertex0.x*this.aspect_ratio*this.FOV*z0)+1)*this.w) | 0,
+            y0 = (((vertex0.y*this.FOV*z0)+1)*this.h) | 0;
+        let z1 = 1 / vertex1.z, 
+            x1 = (((vertex1.x*this.aspect_ratio*this.FOV*z1)+1)*this.w) | 0,
+            y1 = (((vertex1.y*this.FOV*z1)+1)*this.h) | 0;
+        let z2 = 1 / vertex2.z, 
+            x2 = (((vertex2.x*this.aspect_ratio*this.FOV*z2)+1)*this.w) | 0,
+            y2 = (((vertex2.y*this.FOV*z2)+1)*this.h) | 0;
+        // create in case they need to be used
+        let u0=0,v0=0,u1=0,v1=0,u2=0,v2=0;
+        // figuring out what needs to be used
+        let shading = 1, va, vb, vc;
+        let hasColor = false, hasTexture = false, hasVertex_normals = false;
+        if(data.color !== undefined) {
+            hasColor = true;
+        }
+        if(data.texture !== undefined) {
+            hasTexture = true;
+            u0 = vertex0.u * z0;
+            v0 = vertex0.v * z0;
+            u1 = vertex1.u * z1;
+            v1 = vertex1.v * z1;
+            u2 = vertex2.u * z2;
+            v2 = vertex2.v * z2;
+        }
+        if(data.shading !== undefined) {
+            shading = data.shading;
+        }
+        if(data.vertex_shading) {
+            hasVertex_normals = true;
+            va = data.vertex_normals[0];
+            vb = data.vertex_normals[1];
+            vc = data.vertex_normals[2];
+        }
+        // get bounding box
+        let minX = Math.max(0, Math.min(x0,x1,x2,this.width)),
+            maxX = Math.min(this.width, Math.max(x0,x1,x2,0)),
+            minY = Math.max(0, Math.min(y0,y1,y2,this.height)),
+            maxY = Math.min(this.height, Math.max(y0,y1,y2,0));
+        // either invisible or small enough to not render
+        if(maxX < minX+1 || maxY < minY+1) return;
+
+        // get total area and its inverse
+        let totalArea = ((x0 - x1) * (y0-y2) - (x0-x2) * (y0-y1));
+        if(totalArea == 0) return;// invisible
+        let invTotalArea = 1 / totalArea;
+
+        // pixel loop
+        for(let ly = (maxY - minY)|0; ly--;) {
+            for(let lx = (maxX - minX)|0; lx--;) {
+                // pixel coordinates
+                let x = lx + minX,
+                    y = ly + minY;
+                // weights
+                let w0 = (x-x1) * (y-y2) - (x-x2) * (y-y1),
+                    w1 = (x-x2) * (y-y0) - (x-x0) * (y-y2),
+                    w2 = totalArea - w0 - w1;
+                // normalize
+                w0 *= invTotalArea;
+                w1 *= invTotalArea;
+                w2 *= invTotalArea;
+                // make sure point is inside triangle
+                if(w0 < 0 || w1 < 0 || w2 < 0) continue; // to new iteration we go
+
+                // index of pixel in array
+                let i0 = (y * this.width + x) | 0;
+
+                // depth calculation
+                let depth = vertex0.z*w0 + vertex1.z*w1 + vertex2.z*w2;
+                if(depth < 0 || this.depth_buffer[i0] < depth) continue; // hidden
+                
+                // colors
+                let rc = 255, gc = 255, bc = 255;
+                // if it is a solid color
+                if(hasColor) {
+                    rc = data.color[0];
+                    gc = data.color[1];
+                    bc = data.color[2];
+                }
+                // if it is textured
+                if(hasTexture) {
+                    let d = 1 / (w0*z0 + w1*z1 + w2*z2); // for perspective correction
+                    // calculate UV coords and round to integer
+                    let u = (u0*w0 + u1*w1 + u2*w2)*d,
+                        v = (v0*w0 + v1*w1 + v2*w2)*d;
+                    u = (u * data.texture.width) | 0;
+                    v = (v * data.texture.height) | 0;
+                    
+                    // constrain 
+                    u = u < 0 ? 0 : (u > data.texture.width-1 ? (u%data.texture.width) : u);
+                    v = v < 0 ? 0 : (v > data.texture.height-1 ? (v%data.texture.height) : v);
+                    // get the color from the texture
+                    let texel = v * data.texture.width + u;
+                    let color = data.texture.pallete[data.texture.bitmap.charAt(texel)] || [0,0,0,0];
+                    // transparent
+                    if(color.length === 4 && color[3] < 255) continue; 
+
+                    rc = color[0];
+                    gc = color[1];
+                    bc = color[2];
+                }
+                // update depth buffer
+                this.depth_buffer[i0] = depth;
+
+                // shading if needed
+                let normal = vec(0,0,0);
+                if(hasVertex_normals) {
+                    normal.x = (va.x*w0 + vb.x*w1 + vc.x*w2);
+                    normal.y = (va.y*w0 + vb.y*w1 + vc.y*w2);
+                    normal.z = (va.z*w0 + vb.z*w1 + vc.z*w2);
+                    shading = Math.max(0.2, (vec.dot(normal, this.light)+1)/2);
+                }
+
+                // correct index for pixel
+                let i4 = i0 << 2;
+                // draw pixel
+                this.pixel_buffer[i4] = rc * shading;
+                this.pixel_buffer[i4+1] = gc * shading;
+                this.pixel_buffer[i4+2] = bc * shading;
+                this.pixel_buffer[i4+3] = 255;
+            }
+        }
+
+    }
+
+    // draws a clear wireframe triangle
+    wireFrame(vertex0, vertex1, vertex2) {
+        
+        // unpack some variables
+        let z0 = 1 / vertex0.z, 
+            x0 = (((vertex0.x*this.aspect_ratio*this.FOV*z0)+1)*this.w) | 0,
+            y0 = (((vertex0.y*this.FOV*z0)+1)*this.h) | 0;
+        let z1 = 1 / vertex1.z, 
+            x1 = (((vertex1.x*this.aspect_ratio*this.FOV*z1)+1)*this.w) | 0,
+            y1 = (((vertex1.y*this.FOV*z1)+1)*this.h) | 0;
+        let z2 = 1 / vertex2.z, 
+            x2 = (((vertex2.x*this.aspect_ratio*this.FOV*z2)+1)*this.w) | 0,
+            y2 = (((vertex2.y*this.FOV*z2)+1)*this.h) | 0;
+        
+        this.context.strokeStyle = "red";
+        this.context.beginPath();
+        this.context.moveTo(x0, y0);
+        this.context.lineTo(x1, y1);
+        this.context.lineTo(x2, y2);
+        this.context.lineTo(x0, y0);
+        this.context.stroke();
+        this.context.closePath();
+    }
+    line(vertex0,vertex1) {
+        let a = vec.copy(vertex0), b = vec.copy(vertex1);
+            // camera translate
+            a = vec.sub(a, this.cam.position);
+            b = vec.sub(b, this.cam.position);
+            // camera rotate
+            a = vec.yRot(a, this.cam.cosY, this.cam.sinY);
+            b = vec.yRot(b, this.cam.cosY, this.cam.sinY);
+            a = vec.xRot(a, this.cam.cosP, this.cam.sinP);
+            b = vec.xRot(b, this.cam.cosP, this.cam.sinP);
+        let z0 = 1 / a.z, 
+            x0 = (((a.x*this.aspect_ratio*this.FOV*z0)+1)*this.w) | 0,
+            y0 = (((a.y*this.FOV*z0)+1)*this.h) | 0;
+        let z1 = 1 / b.z, 
+            x1 = (((b.x*this.aspect_ratio*this.FOV*z1)+1)*this.w) | 0,
+            y1 = (((b.y*this.FOV*z1)+1)*this.h) | 0;
+        this.context.strokeStyle = "red";
+        this.context.beginPath();
+        this.context.moveTo(x0, y0);
+        this.context.lineTo(x1, y1);
+        this.context.stroke();
+        this.context.closePath();
+    }
+
+    // because the clipping function returns the uv coord inside the vector
+    // this does it for non clipped triangles
+    vertex (a, u=0, v=0) {
+        return { x: a.x, y: a.y, z: a.z, u: u, v: v };
+    }
+    drawTriangle (vertex0, vertex1, vertex2, data) {
+        let a = vec.copy(vertex0), b = vec.copy(vertex1), c = vec.copy(vertex2);
+        // camera translate
+        a = vec.sub(a, this.cam.position);
+        b = vec.sub(b, this.cam.position);
+        c = vec.sub(c, this.cam.position);
+        // camera rotate
+        a = vec.yRot(a, this.cam.cosY, this.cam.sinY);
+        b = vec.yRot(b, this.cam.cosY, this.cam.sinY);
+        c = vec.yRot(c, this.cam.cosY, this.cam.sinY);
+        a = vec.xRot(a, this.cam.cosP, this.cam.sinP);
+        b = vec.xRot(b, this.cam.cosP, this.cam.sinP);
+        c = vec.xRot(c, this.cam.cosP, this.cam.sinP);
+
+        // triangle not shown
+        if(a.z < 0.1 && b.z < 0.1 && c.z < 0.1) return;
+
+        // back face culling
+        let normal = cross3D(a,b,c);
+        if((!data.showBackFaces) && vec.dot(normal, vec.sub(a,vec(0,0.001,0)))<0) return;
+        // console.log(data.normal);
+        // needs clipping
+        if(a.z < 0.1 || b.z < 0.1 || c.z < 0.1) {
+            let tris = clipTriangle(a, b, c, data.uv);
+            if(tris.length === 3) {
+                this.rasterize(tris[0], tris[1], tris[2], data);
+            }else if(tris.length === 4) {
+                this.rasterize(tris[0], tris[1], tris[2], data);
+                this.rasterize(tris[0], tris[2], tris[3], data);
+                // this.wireFrame(tris[0], tris[1], tris[2], data);
+                // this.wireFrame(tris[0], tris[2], tris[3], data);
+            }
+        }else {
+            // since the triangle is not clipped
+            a = this.vertex(a, data.uv[0], data.uv[1]);
+            b = this.vertex(b, data.uv[2], data.uv[3]);
+            c = this.vertex(c, data.uv[4], data.uv[5]);
+            this.rasterize(a, b, c, data);
+            // this.wireFrame(a, b, c, data);
+        }
+    }
+
+    renderScene () {
+        // draw it to the context
+        this.context.putImageData(this.image, 0, 0);
+
+        // clear buffers
+        this.image = this.context.createImageData(this.width, this.height);
+        this.pixel_buffer = this.image.data;
+        this.depth_buffer.fill(this.render_distance+10);
+    }
+}
+
+
+/// stupid KA one file stuff
+window.Renderer = Renderer;
+
+
+    </script>
+    <!--- slime.js --->
+    <script type="module">
+    
+let sideTex = {
+    "bitmap": "iiiiiiiiiiihhhhhhhhiihhhhhhhhiihhhhhhhhiihhhhhhhhiihhhhhhhhiihhhhhhhhiihhhhhhhhiihhhhhhhhiiiiiiiiiii",
+    "pallete": {
+        // "h": [0, 155, 0],
+        // "i": [0, 140, 0]
+        "h": [0, 200, 0],
+        "i": [0, 140, 0]
+    },
+    "width": 10,
+    "height": 10
+};
+let frontTex = {
+    "bitmap": "iiiiiiiiiiihhhhhhhhiihhihhihhiihhihhihhiihhihhihhiihhhhhhhhiihihhhhihiihiiiiiihiihhhhhhhhiiiiiiiiiii",
+    "pallete": {
+        // "h": [0, 155, 0],
+        // "i": [0, 140, 0]
+        "h": [0, 200, 0],
+        "i": [0, 140, 0]
+    },
+    "width": 10,
+    "height": 10
+};
+// values for the verlet integration
+let friction = 0.95,
+    bounce = 0.3;
+
+class Slime {
+    constructor(x,z, bw) {
+        // starting location
+        this.x = Math.random()*(x*2) - x;
+        this.z = Math.random()*(z*2) - z;
+        this.y = -3;
+        // where is can roam
+        this.bounds = vec(bw*0.5, 0, bw*0.5);
+
+        // vertices
+        this.vertices = [
+            vec(-0.5,-0.5,-0.5),
+            vec(+0.5,-0.5,-0.5),
+            vec(+0.5,+0.5,-0.5),
+            vec(-0.5,+0.5,-0.5),
+            vec(+0.5,-0.5,+0.5),
+            vec(-0.5,-0.5,+0.5),
+            vec(-0.5,+0.5,+0.5),
+            vec(+0.5,+0.5,+0.5)
+        ];
+        // calculate vertex normals for shading
+        this.vertex_normals = this.vertices.map(v=>vec.scale(v,0.4)); 
+        // transform to starting location
+        this.vertices = this.vertices.map(v => vec.add(v,vec(this.x,this.y,this.z))); 
+
+        // former locations for verlet integration
+        this.pastVertices = this.vertices.map(v => vec.sub(v,vec(Math.random()-0.5,0,Math.random()-0.5))); 
+        // connections for verlet 
+        let b = 1; // how rigid the connection is
+        this.connections = [
+            // outside
+            [0,1,0,b],
+            [1,2,0,b],
+            [2,3,0,b],
+            [3,0,0,b],
+            [4,5,0,b],
+            [5,6,0,b],
+            [6,7,0,b],
+            [7,4,0,b],
+            [0,5,0,b],
+            [1,4,0,b],
+            [2,7,0,b],
+            [3,6,0,b],
+            [0,2,0,b],
+            [4,6,0,b],
+            [5,3,0,b],
+            [1,7,0,b],
+            [5,1,0,b],
+            [2,6,0,b],
+            // inside
+            [0,7,0,b+0.2],
+            [1,6,0,b+0.2],
+            [2,5,0,b+0.2],
+            [3,4,0,b+0.2]
+        ];
+        // get the distance between the points
+        this.connections.forEach(con => {
+            con[2] = vec.mag(vec.sub(this.vertices[con[0]],this.vertices[con[1]]));
+        });
+        this.gravity = [0.02,0.02,0.04,0.04,0.02,0.02,0.04,0.04]; // gravity fot each vertex
+        this.nodesOnGround = 0; // for when to jump
+        this.jump_power = 0.4;
+
+
+        // triangle mesh
+        this.indices = [
+            TriangleMesh(0,1,2,this.vertices,{}),
+            TriangleMesh(0,2,3,this.vertices,{}), // front
+            TriangleMesh(4,5,6,this.vertices,{}),
+            TriangleMesh(4,6,7,this.vertices,{}), // back
+            TriangleMesh(5,4,1,this.vertices,{}),
+            TriangleMesh(5,1,0,this.vertices,{}), // top
+            TriangleMesh(3,2,7,this.vertices,{}),
+            TriangleMesh(3,7,6,this.vertices,{}), // bottom
+            TriangleMesh(5,0,3,this.vertices,{}),
+            TriangleMesh(5,3,6,this.vertices,{}), // left
+            TriangleMesh(1,4,7,this.vertices,{}),
+            TriangleMesh(1,7,2,this.vertices,{}) // right
+        ];
+
+        // pack tiangle data data
+        this.indices.forEach((i,j) => {
+            i.data.texture = sideTex;
+            i.data.vertex_shading = true;
+            i.data.vertex_normals = [
+                this.vertex_normals[i.vertex0],
+                this.vertex_normals[i.vertex1],
+                this.vertex_normals[i.vertex2]
+            ];
+            if((j+1) % 2 == 0) {
+                i.data.uv = [0,0,1,1,0,1];
+            }
+            
+        });
+        // smiley face
+        this.indices[0].data.texture = frontTex;
+        this.indices[1].data.texture = frontTex;
+
+
+    }
+    
+    // physics
+    update() {
+        this.nodesOnGround = 0;
+        // update vertices
+        this.vertices.forEach((p,i) => {
+            let v = vec.sub(p, this.pastVertices[i]); // velocity
+
+            this.pastVertices[i] = vec.copy(p); // reset to current location
+
+            p = vec.add(p, vec.scale(v, friction)); // apply velocity
+            p.y += 0.04; // apply gravity
+
+            if(v.y > -0.1 && v.y < 0.1 && p.y > -0.4) {
+                this.nodesOnGround++;
+            }
+
+            // bounce off stuff
+            // x-axis
+            if(p.x < -this.bounds.x) {
+                p.x = -this.bounds.x;
+                this.pastVertices[i].x = p.x + v.x * bounce;
+            }
+            if(p.x > this.bounds.x) {
+                p.x = this.bounds.x;
+                this.pastVertices[i].x = p.x + v.x * bounce;
+            }
+            // z-axis
+            if(p.z < -this.bounds.z) {
+                p.z = -this.bounds.z;
+                this.pastVertices[i].z = p.z + v.z * bounce;
+            }
+            if(p.z > this.bounds.z) {
+                p.z = this.bounds.z;
+                this.pastVertices[i].z = p.z + v.z * bounce;
+            }
+            // y-axis
+            if(p.y > 0) {
+                p.y = 0;
+                this.pastVertices[i].y = p.y + v.y * bounce;
+            }
+            this.vertices[i] = p;
+            
+        });
+
+        // update connections
+        this.connections.forEach(c => {
+            let v1 = this.vertices[c[0]],
+                v2 = this.vertices[c[1]],
+                distance = c[2],
+                strength = c[3];
+
+            let dir = vec.sub(v2, v1),
+                dist = vec.mag(dir),
+                dif = distance - dist,
+                percent = (dif / dist) * (0.5 * strength),
+                offset = vec.scale(dir, percent);
+            // force the points to where the are supposed to be
+            this.vertices[c[0]] = vec.sub(v1, offset);
+            this.vertices[c[1]] = vec.add(v2, offset);
+        });
+
+        // jump
+        if(this.nodesOnGround > 3) {
+            // calculate average
+            let a = vec(0,0,0);
+            this.vertices.forEach(v => {
+                a = vec.add(a, v);
+            });
+            a = vec.scale(a, 8 / 10);
+            // calculate the direction of the slime
+            let d = vec.scale(vec.add(vec.sub(this.vertices[0],a),vec.sub(this.vertices[1],a)),0.5);
+            d = vec.normalize(d); // a
+            // rotate the direction to give it some fun movement
+            let rot = (Math.random() * 4) - 1;
+            d = vec.yRot(d, Math.cos(rot), Math.sin(rot));
+
+            this.vertices.forEach((v,i) => {
+                // jump
+                v.y -= this.jump_power;
+                // move
+                v.x -= (d.x*0.05) + ((Math.random()*0.4) - 0.2);
+                v.z -= (d.z*0.05) + ((Math.random()*0.4) - 0.2);
+            });
+        }
+    }
+
+    draw () {
+        let tris = [];
+        this.indices.forEach(index => {
+            tris.push({
+                vertex0: this.vertices[index.vertex0],
+                vertex1: this.vertices[index.vertex1],
+                vertex2: this.vertices[index.vertex2],
+                data:index.data
+            });
+        });
+        return tris;
+    }
+}
+
+
+    window.Slime = Slime;
+    </script>
+    <!--- main.js --->
+    <script type="module">
+const canvas = document.getElementById("canv");
+const ctx = canvas.getContext("2d");
+const FPSelement = document.getElementById("fps");
+
+// define stuff
+const width = 600;
+const height = 400;
+const pixel_scale = 1;
+
+// set the canvas width and height
+function Size (cw, ch, s) {
+    canvas.setAttribute("width", cw);
+    canvas.setAttribute("height", ch);
+    canvas.style.width = cw*s + "px";
+    canvas.style.height = ch*s + "px";
+}
+Size(width, height, pixel_scale); // width of 300, height of 200 and scale of 2 in css
+
+// the number of frames that have ellapsed
+let frameCount = 0;
+let lastFrameTime = Date.now(); // for fps calcualting
+
+/// key input
+const keys = {};
+
+// grass texture
+const Grass = {
+    "bitmap":"hhgghhgghhghhgghhgghgghhgghhgghgghhgghhghhgghhgghhghhgghhgghgghhgghhgghgghhgghhghhgghhgghhghhgghgggh",
+    "pallete":{
+        "g": [255, 205, 190],
+        "h": [245, 200, 180]
+    },
+    "width": 10,
+    "height":10
+};
+
+// create a renderer instance
+const renderer = new Renderer(ctx, width, height, 70);
+
+// lighting direction
+renderer.updateLight(-0.2,-0.5,-0.3);
+// slimes
+let slimes = [];
+
+// populate the slimes
+for(let i = 0;i < 10;i++) {
+    slimes.push(new Slime(9,9, 20))
+}
+
+// rotation and position things
+let camPos = vec(0,0,-15),
+    rot = 0;
+
+function loop () {
+    ctx.clearRect(0,0,width,height);
+
+    // ground
+    let t1 =  TriangleBasic(
+        vec(-10, 0, 10),
+        vec(10, 0, 10),
+        vec(10,0,-10),
+        { texture:Grass,uv:[0,0,20,0,20,20] }
+    );
+    let t2 = TriangleBasic(
+        vec(-10,0,10),
+        vec(10,0,-10),
+        vec(-10,0,-10),
+        { texture:Grass,uv:[0,0,20,20,0,20] }
+    );
+    renderer.drawTriangle(t1.vertex0, t1.vertex1, t1.vertex2, t1.data);
+    renderer.drawTriangle(t2.vertex0, t2.vertex1, t2.vertex2, t2.data);
+    
+    slimes.forEach(slime => {
+        slime.update(frameCount);
+        slime.draw().forEach(tri => {
+            renderer.drawTriangle(tri.vertex0, tri.vertex1, tri.vertex2, tri.data);
+        });
+    });
+
+    
+
+
+    let cp = vec.yRot(camPos, Math.cos(rot), Math.sin(rot));
+        cp = vec.xRot(cp, Math.cos(0), Math.sin(0));
+    renderer.cam.update(cp.x, cp.y-4, cp.z, -rot, 0.5);
+
+    
+    // camera rotation
+    if(keys.KeyA || keys.ArrowLeft) {
+        rot -= 0.01;
+    }else if(keys.KeyD || keys.ArrowRight) {
+        rot += 0.01;
+    }
+    if((keys.KeyW||keys.ArrowUp) && camPos.z < -1) {
+        camPos.z += 0.1;
+    }
+    if((keys.KeyS||keys.ArrowDown) && camPos.z > -15) {
+        camPos.z -= 0.1;
+    }
+
+    renderer.renderScene();
+    // animate
+    window.requestAnimationFrame(loop);
+    frameCount++;
+
+    let fps = ((1000/(Date.now() - lastFrameTime)).toFixed(2));
+    lastFrameTime = Date.now();
+    FPSelement.innerText = "FPS: " + fps;
+}
+loop();
+
+
+// events
+document.onkeydown = (e) => {
+    keys[e.code] = true;
+    e.preventDefault();
+}
+document.onkeyup = (e) => {
+    keys[e.code] = false;
+}
+
+
+
+    </script>
+</body>
+</html>

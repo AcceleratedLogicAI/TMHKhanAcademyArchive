@@ -1,0 +1,233 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-08-22T12:40:04.33358Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_460330406411328152379375",
+    "kaid": "kaid_460330406411328152379375",
+    "nickname": "Captain Longtreader",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/ThornSeaclaw/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5863840493912064",
+  "imagePath": "/computer-programming/street-racing-clash/5863840493912064/4768863130009600.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKONnKS1Cgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//8/22/22, top of the hot list!\n//8/24/22, 100 votes! Thanks guys :D\nvar scene = \"mode\", clicked = false, keys = [], shake = 0, lose = false, money = 0;\n\nvar MODE = \"\";\n\nvar MAX_SPEED = 12;\nvar CAR_SPAWN = 70;\nvar ACCEL = 0.1;\nvar TURN_SPEED = 0.2;\nvar BRAKE_SPEED = 0.1;\n\n//for hot pursuit\nvar SHOT_COUNT = 15;\nvar BLASTER = false;\nvar GREN_COUNT = 1000;\n\nvar score;\nvar Score = 0;\nvar high = 0;\nvar sI = 0;\n\nvar ENEMY_SPAWN = 0.7;\n\n\nfunction Text(x, y, tS, txt, c){\n    textAlign(CENTER, CENTER);\n    \n    //textFont(createFont(\"arial Bold\"));\n    \n    fill(0, 100);\n    \n    textSize(tS);\n    \n    text(txt, x+1, y+3);\n    \n    fill(c);\n    text(txt, x, y);\n}\n\nvar trans = {\n    x1 : -200,\n    x2 : 400,\n    s : \"\",\n    run : false,\n    speed : 5,\n    timer : 0,\n    y1: 0,\n    y2: 0\n};\nfunction reset(){\n    trans.y2 = 0;\n    trans.x1 = -200;\n    trans.x2 = 400;\n    trans.y1 = 0;\n    trans.timer = 0;\n}\nfunction Trans(){\n    \n    trans.timer++;\n    noStroke();\n    rectMode(CORNER);\n    textAlign(CENTER, CENTER);\n    \n    fill(0, 0, 0);\n    rect(trans.x1, trans.y1, 200, 400);\n    rect(trans.x2, trans.y2, 200, 400);\n    \n    \n        trans.x1 = lerp(trans.x1, 0, 0.15);\n        trans.x2 = lerp(trans.x2, 200, 0.15);\n        \n        if(trans.timer===52){\n            scene = trans.s;\n        }\n        \n        if(trans.timer>50){\n            trans.y2 = lerp(trans.y2, 400, 0.1);\n            trans.y1 = lerp(trans.y1, -400, 0.1);\n        }\n    \n    \n}\nfunction runTrans(s){\n    reset();\n    trans.run = true;\n    trans.s = s;\n}\n\nfunction button(x, y, w, h, txt, ts, c, s){\n    this.x = x;\n    this.y = y;\n    this.w = w;\n    this.txt = txt;\n    this.ts = ts;\n    this.o = 100;\n    this.r = 0;\n    this.h = h;\n    this.w2 = w;\n    this.h2 = h;\n    this.c = c;\n    this.s = s;\n}\nbutton.prototype.draw = function() {\n    rectMode(CENTER);\n    textAlign(CENTER, CENTER);\n    noStroke();\n    \n    pushMatrix();\n    translate(this.x, this.y);\n    //rotate(this.r);\n    fill(this.c);\n    rect(0, 0, this.w, this.h);\n    \n    fill(0, 50);\n    rect(0, this.h/4, this.w, this.h/2);\n    \n    fill(0, 50);\n    rect(0, 0, this.w2, this.h2);\n    \n    \n    Text(0, 0, this.ts, this.txt, color(255));\n    popMatrix();\n    \n    noStroke();\n    \n    \n    \n    if(mouseX>this.x-this.w/2&&mouseX<this.x+this.w/2&&mouseY>this.y-this.h/2&&mouseY<this.y+this.h/2){\n        this.o = lerp(this.o, 300, 0.06);\n        this.w2 = lerp(this.w2, this.w, 0.1);\n        this.h2 = lerp(this.h2, this.h, 0.1);\n        cursor(\"pointer\");\n        if(clicked){\n            runTrans(this.s);\n            \n            if(this.txt === \"Normal\"){\n                MODE = \"Normal\";\n            }\n            if(this.txt===\"Hot Pursuit\"){\n                MODE = \"Hot Pursuit\";\n            }\n            \n            if(this.txt===\"Retry\"||this.txt===\"Play\"){\n                //reset2();\n            }\n        }\n    }\n    else{\n        this.r = lerp(this.r, 0, 0.06);\n        this.o = lerp(this.o, 100, 0.06);\n        this.w2 = lerp(this.w2, 0, 0.10);\n        this.h2 = lerp(this.h2, 0, 0.1);\n    }\n    \n    rectMode(CORNER);\n};\n\nvar y3 = 25;\nvar playB = new button(100, 100+y3, 200, 50, \"Play\", 35, color(4, 214, 0), \"play\");\nvar howB = new button(100, 175+y3, 200, 50, \"How\", 35, color(4, 214, 0), \"how\");\nvar leadB = new button(100, 250+y3, 200, 50, \"Lead\", 35, color(4, 214, 0), \"lead\");\nvar shopB = new button(100, 325+y3, 200, 50, \"Shop\", 35, color(4, 214, 0), \"shop\");\nvar homeB = new button(200, 325, 200, 50, \"menu\", 35, color(0, 141, 212), \"menu\");\nvar homeB2 = new button(300, 370, 150, 39, \"menu\", 30, color(0, 141, 212), \"menu\");\nvar Normal = new button(95, 320, 150, 40, \"Normal\", 30, color(0, 21, 255), \"menu\");\nvar Hot = new button(300, 320, 150, 40, \"Hot Pursuit\", 25, color(0, 21, 255), \"menu\");\n\nfunction Explo(x, y, c){\n    this.x = x;\n    this.y = y;\n    this.w = random(10, 60);\n    this.c = c;\n    this.o = random(150, 250);\n}\nExplo.prototype.draw = function(){\n    noStroke();\n    fill(this.c, this.o);\n    ellipse(this.x, this.y, this.w, this.w);\n    \n    this.o-=0.3;\n};\nvar explo = [];\n\nfunction Smoke(x, y, c){\n    this.x = x;\n    this.y = y;\n    this.w = random(5, 10);\n    this.c = c;\n    this.xv = random(-0.5, 0.5);\n    this.o = 300;\n}\nSmoke.prototype.draw = function() {\n    fill(this.c, this.o);\n    noStroke();\n    ellipse(this.x, this.y, this.w, this.w);\n    this.x+=this.xv;\n    this.o-=3;\n};\nvar smoke = [];\n\nfunction Bullet(x, y, damage){\n    this.x = x;\n    this.y = y;\n    this.yv = -10;\n    this.damage = damage;\n}\nBullet.prototype.draw = function(){\n    fill(0);\n    \n    if(this.damage===1){\n    ellipse(this.x, this.y, 5, 10);\n}\nelse{\n   \n    ellipse(this.x, this.y, 7, 14);\n}\n    \n    if(this.damage===1){\n    this.y-=10;\n    }\n    else{\n        this.y-=4;\n    }\n    \n    if(this.y<-30){\n        smoke = [];\n        this.live = false;\n        \n    }\n};\nvar bullets = [];\n\nfunction Player(x, y){\n    this.x = x;\n    this.y = y;\n    this.rot = 0;\n    this.xv = 0;\n    this.speed = 0;\n    this.r = 0;\n    this.health = 400;\n    this.shots = 0;\n    this.shoot = false;\n    this.timer = 0;\n}\nPlayer.prototype.draw = function(){\n    noStroke();\n    pushMatrix();\n    translate(this.x, this.y);\n    rotate(this.r);\n    fill(0);\n    pushMatrix();\n    translate(1,13);\n    rotate(this.rot);\n    ellipse(0, 0, 6, 12);\n    popMatrix();\n    \n    pushMatrix();\n    translate(39, 13);\n    rotate(this.rot);\n    ellipse(0, 0, 6, 12);\n    popMatrix();\n    \n    pushMatrix();\n    translate(1, 67);\n    ellipse(0, 0, 6, 12);\n    popMatrix();\n    \n    pushMatrix();\n    translate(39, 67);\n    ellipse(0, 0, 6, 12);\n    popMatrix();\n    \n    if(MODE===\"Hot Pursuit\"){\n        if(BLASTER===false){\n        fill(0);\n        rect(-7, 20, 10, 40);\n        rect(-9, 10, 5, 50);\n        }\n        else{\n            \n        }\n    }\n    \n    \n    fill(17, 0, 171);\n    rect(0, 0, 40, 80, 8);\n    \n    fill(0);\n    rect(9, 5, 8, 68);\n    rect(22, 5.1, 8, 68);\n    \n    fill(26, 26, 26);\n    rect(6, 42, 27, 21);\n    \n    fill(181, 181, 181);\n    quad(6, 42, 6, 58, 4, 62, 4, 37);\n    quad(33, 38, 36, 39, 35, 62, 33, 61);\n    quad(6, 42, 4, 37, 36, 37, 34, 42);\n    quad(4, 62, 6, 57, 34, 57, 35, 62);\n    \n    fill(28, 28, 28);\n    rect(0, 70, 40, 9, 2);\n    //arc(35, 74, 20, 7, -90, 90);\n    \n    if(MODE===\"Hot Pursuit\"){\n        if(BLASTER){\n            fill(28, 28, 28);\n            rect(13, -20, 13, 70);\n            rect(10, -20, 19, 9);\n        }\n    }\n   \n    \n    popMatrix();\n    \n    \n};\nPlayer.prototype.move = function(){\n    this.x+=this.xv;\n    if(keys[RIGHT]){\n        this.rot = lerp(this.rot, 30, 0.06);\n        this.r = lerp(this.r, 10, 0.03);\n        this.xv+=TURN_SPEED;\n    }\n    else if(keys[LEFT]){\n        this.rot = lerp(this.rot, -30, 0.06);\n        this.r = lerp(this.r, -10, 0.03);\n        this.xv-=TURN_SPEED;\n    }\n    else{\n        this.r = lerp(this.r, 0, 0.03);\n        this.rot = lerp(this.rot, 0, 0.04);\n        this.xv/=1.07;\n    }\n    \n    if(keys[UP]){\n        this.y = lerp(this.y, 270, 0.03);\n        \n        if(this.speed<MAX_SPEED){\n        this.speed += ACCEL;\n        }\n    }\n    else if(keys[DOWN]){\n        \n        if(this.speed>1.1){\n            this.speed-=BRAKE_SPEED;\n        }\n    }\n    else{\n        this.y = lerp(this.y, 300, 0.02);\n        //this.speed = lerp(this.speed, 8, 0.0001);\n    }\n    \n    if(this.x<=0||this.x>=360){\n        //this.speed-=3;\n        this.xv = -this.xv;\n    }\n    \n    if(MODE===\"Hot Pursuit\"){\n        if(keys[32]&&this.shots<SHOT_COUNT&&!lose&&this.shoot){\n            \n            this.shots++;\n            if(BLASTER===false){\n            bullets.push(new Bullet(this.x-3, this.y+3, 1));\n            }\n            else{\n                bullets.push(new Bullet(this.x+22, this.y+-18, 3));\n            }\n            this.timer = 14;\n        }\n        \n        if(this.timer<0||!keys[32]){\n            this.shoot = true;\n        }\n        else{\n            this.shoot = false;\n        }\n        \n        if(BLASTER){\n           \n        }\n        \n    }\n    this.timer--;\n    \n    this.xv = constrain(this.xv, -5, 5);\n    this.x = constrain(this.x, 0, 360);\n};\nPlayer.prototype.crash = function(col){\nif(this.x+40>=col.x&&this.x<=col.x+40&&this.y+80>=col.y&&this.y<=col.y+80){\n    shake = 25;\n    lose = true;\n    col.live = false;\n    money+=score;\n    //this.r = 180;\n    \n    for(var i = 0; i<30; i++){\n        explo.push(new Explo(random(this.x-20, this.x+60), random(this.y-30, this.y+60), color(120, 120, 120)));\n    }\n    \n    for(var i = 0; i<30; i++){\n        explo.push(new Explo(random(this.x-20, this.x+60), random(this.y-30, this.y+60), color(255, 77, 0)));\n    }\n    \n    for(var i = 0; i<10; i++){\n        explo.push(new Explo(random(this.x-20, this.x+60), random(this.y-30, this.y+60), color(255, 0, 0)));\n    }\n    \n    \n}\n};\n\nvar player = new Player(100, 300);\nvar menuPlayer = new Player(0, 0);\nvar shopP = new Player(0, 0);\nvar modeP = new Player(0, 0);\n\nfunction Cars(x, y){\n    this.x = x;\n    this.y = y;\n    this.opt = random(0, 2);\n    this.c = color(random(100, 255), random(100, 255), random(100, 255));\n    //this.speed = player.speed-random(4, 10);\n    this.speed = 0;\n    this.rot = 0;\n    this.xv = random(0.5, 1.5);\n    this.live = true;\n    this.xv = 0;\n    this.mood = \"\";\n    this.health = 3;\n    this.c2 = 0;\n}\nCars.prototype.draw = function(){\n    noStroke();\n    fill(0);\n    pushMatrix();\n    translate(this.x+1, this.y+13);\n    rotate(this.rot);\n    ellipse(0, 0, 6, 12);\n    popMatrix();\n    \n    pushMatrix();\n    translate(this.x+39, this.y+13);\n    rotate(this.rot);\n    ellipse(0, 0, 6, 12);\n    popMatrix();\n    \n    pushMatrix();\n    translate(this.x+1, this.y+67);\n    ellipse(0, 0, 6, 12);\n    popMatrix();\n    \n    pushMatrix();\n    translate(this.x+39, this.y+67);\n    ellipse(0, 0, 6, 12);\n    popMatrix();\n    \n    fill(this.c);\n    rect(this.x, this.y, 40, 80, 8);\n    \n    fill(this.c2);\n    rect(this.x+9, this.y+5, 8, 68);\n    rect(this.x+22, this.y+5.1, 8, 68);\n    \n    fill(150, 150, 150);\n    rect(this.x+6, this.y+42, 27, 21);\n    \n    fill(28, 28, 28);\n    rect(this.x, this.y+70, 40, 9, 2);\n    \n    if(MODE===\"Hot Pursuit\"){\n        if(this.mood===\"agressive\"){\n            fill(255, 0, 0);\n            rect(this.x+7, this.y+45, 13, 10);\n            \n            fill(0, 102, 255);\n            rect(this.x+20, this.y+45, 13, 10);\n            \n            this.c = 0;\n            this.c2 = 255;\n        }\n    }\n    \n};\nCars.prototype.run = function(){\nthis.draw();\n\nthis.y+=this.speed;\n\n    if(MODE===\"Hot Pursuit\"){\n        ENEMY_SPAWN = 1.15;\n    }\n    //if .opt > 1, aggressive else, non-agressive\n    \n    if(this.opt<=ENEMY_SPAWN){\n        this.mood = \"agressive\";\n    }\n    else{\n        this.mood = \"neutral\";\n    }\n    \n    if(this.mood===\"agressive\"){\n        if(this.health<=0){\n            score+=50;\n        }\n        \n        if(MODE!==\"Hot Pursuit\"){\n        this.c = color(255, 0, 0);\n        }\n        \n        if(player.x>this.x+40){\n            this.x+=0.7;\n        }\n        if(player.x+40<this.x){\n            this.x-=0.7;\n        }\n        this.speed = player.speed-random(4, 11.5);\n    }\n    else{\n        this.speed = player.speed-random(2, 10);\n    }\n    \n    \n    this.x = constrain(this.x, 40, 320);\n    \n    if(this.y<-200){\n        //this.live = false;\n    }\n};\n//shooting in Hot pursuit\nCars.prototype.col=function(col){\n    if(col.x+1.5>this.x&&col.x-1.5<this.x+40&&col.y-3<this.y+80&&col.y+3>this.y){\n        if(col.damage===3){\n        Score+=15;\n        }\n        else{\n            Score+=5;\n        }\n        \n        col.live = false;\n        this.speed--;\n        this.health-=col.damage;\n        smoke = [];\n        \n        \n    }\n};\n\nvar cars = [];\nvar car = new Cars(0, 0);\n\nvar y = -50, y2 = 403;\n\nfunction Scroll(){\n    stroke(158, 158, 158);\n    strokeWeight(20);\n    fill(89, 74, 74);\n    rect(2, -22, 395, 450);\n    \n    noStroke();\n    fill(255);\n    rect(85, y, 20, 50);\n    rect(290, y, 20, 50);\n    \n    rect(190, y2, 20, 50);\n    \n    \n    if(!lose){\n    y+=player.speed;\n    y2+=player.speed;\n    }\n    if(y>400){\n        y = -50;\n    }\n    \n    if(y2>400){\n        y2 = -50;\n    }\n    \n}\n\nvar lerps = [400, ];\n\nvar message = \"YOU CRASHED\";\n\nfunction resetGame(){\n    lerps[0] = 400;\n    cars = [];\n    lose = false;\n    y = -50;\n    y2 = 403;\n    player.x = 100;\n    player.y = 200;\n    player.speed = 0;\n    player.rot = 0;\n    player.xv = 0;\n    explo = [];\n    Score = 0;\n    bullets = [];\n    sI = 0;\n    message = \"YOU CRASHED\";\n    player.shots = 0;\n    for(var i = 0; i<cars.length; i++){\n        cars[i].health = 3;\n    }\n    smoke = [];\n}\n\nfunction button2(x, y, w, txt, ts, s){\n    this.x = x;\n    this.y = y;\n    this.w = w;\n    this.txt = txt;\n    this.ts = ts;\n    this.s = s;\n    this.l = 0;\n    this.r = 360;\n}\nbutton2.prototype.draw = function() {\n    rectMode(CENTER);\n    textAlign(CENTER, CENTER);\n    noStroke();\n    \n    fill(255, 128, 0);\n    rect(this.x, this.y, this.w, this.w);\n\n    fill(255, 255, 255, 100);\n    triangle(this.x+this.w/2, this.y-this.w/2, this.x+this.w/2, this.y+this.w/2, this.x-this.w/2, this.y+this.w/2);\n    \n    for(var i = 0; i<this.w; i+=5.0){\n        fill(200, 17);\n        ellipse(this.x, this.y, i, i);\n    }\n    \n    \n    fill(0);\n    textSize(this.ts);\n    \n    text(this.txt, this.x, this.y);\n    \n    noStroke();\n    \n    fill(0, 100);\n    pushMatrix();\n    translate(this.x, this.y);\n    rotate(this.r);\n    rect(0, 0, this.l, this.l);\n    popMatrix();\n    \n    if(mouseX>this.x-this.w/2&&mouseX<this.x+this.w/2&&mouseY>this.y-this.w/2&&mouseY<this.y+this.w/2){\n        this.l = lerp(this.l, this.w, 0.2);\n        this.r = lerp(this.r, 0, 0.2);\n        cursor(\"pointer\");\n        if(clicked){\n            runTrans(this.s);\n            \n            if(this.txt===\"Retry\"||this.txt===\"Play\"){\n                resetGame();\n            }\n        }\n    }\n    \n    else{\n        if(this.l>0){\n            this.r-=10;\n            this.l-=4;\n        }\n    }\n    \n};\n\nvar b1 = new button2(75, 240, 100, \"Home\", 32, \"menu\"), b2 = new button2(200, 240, 100, \"Retry\", 32, \"play\"), b3 = new button2(325, 240, 100, \"Shop\", 32, \"shop\");\n\nvar txt;\n\nfunction play(){\n    scene = \"play\";\n    \n    background(122, 111, 105);\n    \n    score = floor(Score);\n    \n    if(score>100){\n        CAR_SPAWN = 75;\n    }\n    \n    pushMatrix();\n    translate(random(-shake, shake), random(-shake, shake));\n    \n    Scroll();\n    \n    if(frameCount%CAR_SPAWN===0&&!lose&&cars.length<6){\n        cars.push(new Cars(random(5, 395), -80));\n    }\n    \n    if(!lose){\n        \n        sI++;\n        \n        if(player.speed>=MAX_SPEED-3){\n            Score+=player.speed/200;\n        }\n        \n    for(var i = cars.length-1; i>0; i--){\n        cars[i].run();\n        player.crash(cars[i]);\n        for(var d = 0; d<bullets.length; d++){\n            \n            if(bullets[d].damage===3){\n                \n    smoke.push(new Smoke(bullets[d].x, bullets[d].y, color(122, 122, 122)));\n    smoke.push(new Smoke(bullets[d].x, bullets[d].y, color(255, 115, 0)));\n    smoke.push(new Smoke(bullets[d].x, bullets[d].y, color(255, 0, 0)));\n                \n                for(var j = smoke.length-1; j>0; j--){\n                    smoke[j].draw();\n                    \n                    if(smoke[j].o<0){\n                        smoke.splice(j, 1);\n                    }\n                }\n            }\n            bullets[d].draw();\n            \n            cars[i].col(bullets[d]);\n            \n            if(bullets[d].live===false||bullets[d].y<-40){\n                bullets.splice(d, 1);\n            }\n        }\n        \n        if(cars[i].health<=0){\n            shake = 25;\n            if(cars[i].mood===\"neutral\"){\n                //lose = true;\n                //message = \"YOU KILLED A CIVILIAN\";\n            }\n            if(cars[i].mood===\"agressive\"){\n                \n            }\n            for(var d = 0; d<30; d++){\n        explo.push(new Explo(random(cars[i].x-20, cars[i].x+60), random(cars[i].y-30, cars[i].y+60), color(120, 120, 120)));\n    }\n    \n    for(var d = 0; d<30; d++){\n        explo.push(new Explo(random(cars[i].x-20, cars[i].x+60), random(cars[i].y-30, cars[i].y+60), color(255, 77, 0)));\n    }\n    \n    for(var d = 0; d<10; d++){\n        explo.push(new Explo(random(cars[i].x-20, cars[i].x+60), random(cars[i].y-30, cars[i].y+60), color(255, 0, 0)));\n    }\n        }\n        \n        if(cars[i].y>700||cars[i].live===false||cars[i].health<=0){\n            if(cars[i].mood===\"agressive\"&&cars[i].health<1){\n                score+=100;\n            }\n            cars.splice(i, 1);\n        }\n    }\n    \n    for(var i = explo.length-1; i>0; i--){\n        explo[i].draw();\n        \n        if(!lose){\n        explo[i].y+=player.speed;\n        }\n        \n        if(explo[i].o<0){\n            explo.splice(i, 1);\n        }\n    }\n    \n    \n    player.draw();\n    \n    player.move();\n    \n    fill(0, 50);\n    textSize(100);\n    text(score, 200, 200);\n    }\n    \n    \n    \n    \n    for(var i = explo.length-1; i>0; i--){\n        explo[i].draw();\n        \n        if(!lose){\n        explo[i].y+=player.speed;\n        }\n        \n        if(explo[i].o<0){\n            explo.splice(i, 1);\n        }\n    }\n    \n    if(MODE===\"Hot Pursuit\"){\n    if(player.shots>=SHOT_COUNT){\n        fill(255, 0, 0);\n        textSize(30);\n        text(\"Out of Ammo\", 200, 50);\n    }\n    else{\n        fill(255, 0, 0);\n        textSize(30);\n        text(\"Shots fired: \"+player.shots+\"/\"+SHOT_COUNT, 200, 50);\n    }\n    }\n    fill(0);\n    textSize(25);\n    text(\"Speed: \"+txt, 200, 20);\n    \n    txt = floor(player.speed*10);\n    \n    shake = lerp(shake, 0, 0.09);\n    \n    if(player.speed*10>10&&!keys[UP]){\n        player.speed-=0.0005;\n    }\n    popMatrix();\n    \n    if(lose){\n        noStroke();\n        fill(0, 200);\n        rect(lerps[0], 100, 400, 200);\n        \n        player.speed = 0;\n        \n        textSize(35);\n        \n        fill(255);\n        text(message, lerps[0]+200, 120);\n        \n        textSize(20);\n        text(\"Score: \"+ score, lerps[0]+200, 148);\n        text(\"Highscore: \"+ high, lerps[0]+200, 170);\n        \n        \n        pushMatrix();\n        translate(lerps[0], 0);\n        b1.draw();\n        b2.draw();\n        b3.draw();\n        popMatrix();\n        \n        lerps[0] = lerp(lerps[0], 0, 0.08);\n    }\n    \n    if(score>high){\n        high = score;\n    }\n        \n}\nfunction bground(){\n    background(135, 135, 135);\n    \n    if(MODE===\"Normal\"){\n    fill(0, 162, 255);\n    triangle(0, 0, 400, 0, 0, 400);\n    }\n    else{\n        fill(51, 51, 51);\n    triangle(0, 0, 400, 0, 0, 400);\n    }\n    noStroke();\n    for(var i = 0; i<400; i+=6.0){\n        fill(255, 4);\n        //ellipse(200, 200, i, i);\n    }\n    \n    pushStyle();\n    rectMode(CENTER);\n    pushMatrix();\n    translate(200, 300);\n    rotate(45);\n    fill(89, 89, 89);\n    rect(0, 0, 250, 800);\n    \n    for(var i = -259; i<228; i+=160){\n        fill(255);\n        rect(0, i, 40, 80);\n    }\n    popMatrix();\n    popStyle();\n    \n    pushMatrix();\n    translate(349, 190);\n    rotate(45);\n    scale(2.0);\n    menuPlayer.draw();\n    popMatrix();\n    \n    if(MODE===\"Normal\"){\n    Text(200, 40, 45, \"STREET RACING\", color(255, 255, 0));\n    }\n    else{\n        Text(200, 30, 45, \"STREET RACING\", color(255, 0, 0));\n        Text(200, 70, 45, \"Hot Pursuit\", color(0, 15, 179));\n    }\n}\nfunction menu(){\n    scene = \"menu\";\n    bground();\n    \n    \n    fill(0);\n    //rect(0, 0, 100, 400);\n    \n    playB.draw();\n    howB.draw();\n    leadB.draw();\n    shopB.draw();\n    \n    Text(300, 120, 30, \"Highscore: \"+high, color(255, 0, 0));\n    Text(300, 162, 26, \"Top of the HL!\", color(0, 0, 0));\n}\nfunction how(){\n    scene = \"how\";\n    background(255);\n    fill(0);\n    textSize(24);\n    text(\"Arrow keys to move side to side. Up arrow to accelerate, down arrow to brake. If you're playing Hot Pursuit, Space bar to fire. Earn money and buy more upgrades in the shop. Missiles are highly lethal and can blow up a car upon impact.\", 15, -55, 378, 400);\n    \n    homeB.draw();\n}\nfunction lead(){\n    scene = \"lead\";\n    background(255);\n    fill(0);\n    textSize(30);\n    if(MODE===\"Hot Pursuit\"){\n    text(\"Rager Studios - 820\\nhey_yall_watch_this - 505\\nSamwise - 303\\nDipper98 - 254\\nbravo bravo - 172\", 200, 150);\n    }\n    else{\n        text(\"SH426 - 273\", 200, 200);\n    }\n    homeB.draw();\n}\n\nfunction button3(x, y, w, maxW, h, maxH, txt, ts, up, c, cost){\n    this.x = x;\n    this.y = y;\n    this.w = w;\n    this.txt = txt;\n    this.ts = ts;\n    this.up = up;\n    this.r = 0;\n    this.c = c;\n    this.originalW = w;\n    this.maxW = maxW;\n    this.cost = cost;\n    this.h = h;\n    this.maxH = maxH;\n    this.oH = h;\n}\nbutton3.prototype.draw = function() {\n    rectMode(CENTER);\n    fill(this.c);\n    pushMatrix();\n    translate(this.x, this.y);\n    rotate(this.r);\n    rect(0, 0, this.w, this.h);\n    \n    fill(0, 40);\n    rect(this.w/4, 0, this.w/2, this.h);\n    \n    fill(255);\n    textSize(this.ts);\n    text(this.txt + \"\\n\" +\"cost: \"+this.cost, 0, 0);\n    popMatrix();\n    \n    if(mouseX>this.x-this.w/2&&mouseX<this.x+this.w/2&&mouseY>this.y-this.h/2&&mouseY<this.y+this.h/2){\n        this.r = lerp(this.r, 720, 0.1);\n        this.w = lerp(this.w, this.maxW, 0.08);\n        this.h = lerp(this.h, this.maxH, 0.08);\n        if(money>=this.cost){\n            cursor(\"pointer\");\n        }\n        else{\n            cursor(\"not-allowed\");\n        }\n        \n        if(clicked&&money>=this.cost){\n            money-=this.cost;\n            this.cost+=50;\n            \n            switch(this.up){\n                case \"max\":\n                    MAX_SPEED+=1;\n                break;    \n                case \"accel\":\n                    ACCEL+=0.1;\n                break;    \n                case \"turn\":\n                    TURN_SPEED+=0.1;\n                break;    \n                case \"brake\":\n                    BRAKE_SPEED+=0.05;\n                break;   \n                \n                case \"shot\":\n                    SHOT_COUNT+=10;\n                break;    \n                case \"blaster\":\n                    SHOT_COUNT = 10;\n                    BLASTER = true;\n                break;   \n                  \n                \n            }\n        }\n    }\n    else{\n        this.w = lerp(this.w, this.originalW, 0.08);\n        this.r = lerp(this.r, 0, 0.1);\n        this.h = lerp(this.h, this.oH, 0.1);\n    }\n    \n    rectMode(CORNER);\n};\n\nvar accelB = new button3(110, 120,  140, 160, 70, 100, \"Acceleration\", 22, \"accel\", color(0, 149, 255), 400);\nvar maxB = new button3(290, 120, 130, 160, 70, 100, \"Max Speed\", 22, \"max\", color(0, 149, 255), 300);\nvar turnB = new button3(290, 210, 130, 160, 70, 100, \"Turn Speed\", 22, \"turn\", color(0, 149, 255), 300);\nvar brakeB = new button3(110, 210, 130, 160, 70, 100, \"Brake Speed\", 22, \"brake\", color(0, 149, 255), 400);\n\nvar X = 110;\n\n//Hot Pursuit Buttons\nvar shotB = new button3(110, 300, 130, 160, 70, 100, \"More Shots\", 22, \"shot\", color(255, 0, 0), 400);\nvar blasterB = new button3(290, 300, 130, 160, 70, 100, \"Missile\", 22, \"blaster\", color(255, 0, 0), 1000);\n\nvar turnText = TURN_SPEED;\n\nfunction shop(){\n    scene = \"shop\";\n    \n    background(255);\n    \n    fill(0);\n    textSize(50);\n    text(\"SHOP\", 200, 35);\n    \n    if(MODE===\"Normal\"){\n    \n    accelB.draw();\n    maxB.draw();\n    turnB.draw();\n    brakeB.draw();\n    \n    pushMatrix();\n    translate(310, 271);\n    scale(1.3);\n    rotate(90);\n    shopP.draw();\n    popMatrix();\n    \n    fill(0);\n    pushStyle();\n    textSize(15);\n    textAlign(RIGHT, TOP);\n    text(\"Acceleration: \"+ACCEL, 175, 265);\n    text(\"Max Speed: \"+MAX_SPEED*10, 195, 280);\n    text(\"Brake Speed: \"+BRAKE_SPEED, 197, 295);\n    text(\"Turn Speed: \"+turnText, 175, 310);\n    popStyle();\n    }\n    \n    else{\n        if(BLASTER===false){\n        blasterB.draw();\n        }\n        else{\n            X = 200;\n        }\n        accelB.draw();\n    maxB.draw();\n    turnB.draw();\n    brakeB.draw();\n        shotB.draw();\n    }\n    \n    textSize(30);\n    fill(0);\n    text(\"Money: \"+money, 120, 370);\n    \n    homeB2.draw();\n}\n\nvar info = {\n    x:415,\n    y : 200,\n    timer : 0,\n    fade:0,\n    rotate:-90,\n    large : 1000\n};\n\nfunction Trail(x, y){\n    this.x = x;\n    this.y = y;\n    this.yv = random(-2, 2);\n    this.o = random(200, 300);\n    this.w = random(20, 30);\n}\nTrail.prototype.draw = function() {\n    noStroke();\n    fill(0, this.o);\n    ellipse(this.x, this.y, this.w, this.w);\n    \n    this.y+=this.yv;\n    this.o-=0.6;\n    this.w++;\n};\nvar trails = [];\n\nfunction Effect(x, y, w){\n    this.x = x;\n    this.y = y;\n    this.w = w;\n    this.rot = 0;\n    this.xs = random(-4, 4);\n    this.ys = random(-4, 4);\n}\nEffect.prototype.draw = function() {\n    noStroke();\n    fill(255, 0, 0, 100);\n    rectMode(CENTER);\n    pushMatrix();\n    translate(this.x, this.y);\n    rotate(this.rot);\n    rect(0, 0, this.w, this.w);\n    popMatrix();\n    rectMode(CORNER);\n};\nEffect.prototype.update = function(){\nthis.draw();\n\nthis.x+=this.xs;\nthis.y+=this.ys;\nthis.rot+=(this.xs*this.ys)*8;\n\nthis.w-=0.1;\n};\nvar e = [];\n\nvar ww = 0, pick = \"Please Choose Game Mode\", t = 0, Y = 400, Y2 = 800;\n\nfunction mode(){\n    scene = \"mode\";   \n    background(82, 82, 82);\n    \n    fill(255);\n    textSize(50);\n    textFont(createFont(\"Trebuchet MS Bold\"));\n    \n    if(info.timer>350){\n    Text(200, 50, 45, \"STREET RACING\", color(255, 0, 0));\n    }\n    \n    for(var i = trails.length-1; i>0; i--){\n        trails[i].draw();\n        \n        if(trails[i].o<0){\n            trails.splice(i, 1);\n        }\n    }\n    \n    pushMatrix();\n    translate(info.x, info.y);\n    rotate(info.rotate);\n    \n    modeP.draw();\n    popMatrix();\n    \n    if(info.timer<170){\n        trails.push(new Trail(info.x+80, info.y-20));\n    }\n    \n    if(info.x>0){\n    \n    info.x-=3;\n    }\n    else{\n        info.rotate = lerp(info.rotate, 0, 0.03);\n    }\n    \n    if(info.timer>230){\n        info.y-=5;\n        info.fade++;\n    }\n    \n    if(info.timer>500){\n        pushMatrix();\n        translate(200, 110);\n        scale(info.large);\n        rotate(0);\n        textSize(1);\n        fill(0, 0, 0);\n        text(\"CLASH\", 0, 0);\n        popMatrix();\n        \n        if(info.large>100){\n        info.large-=5;\n        }\n        if(info.large===105){\n            for(var i = 0; i<200; i++){\n                e.push(new Effect(random(50, 350), 120, random(15, 55)));\n            }\n        }\n    }\n    \n    for(var i = e.length-1; i>0; i--){\n        e[i].update();\n        if(e[i].w<0){\n            e.splice(i, 1);\n            }\n        }\n    \n    info.timer++;\n    \n    if(info.timer>750){\n        ww = lerp(ww, 106, 0.1);\n    }\n    \n    fill(0);\n    pushStyle();\n    rectMode(CENTER);\n    rect(200, 170, ww, 3);\n    popStyle();\n    \n    fill(0);\n    textSize(20);\n    text(pick.substring(0, t), 200, 250);\n    \n    if(info.timer>880){\n    t+=0.3;\n    }\n    \n    if(info.timer>1000){\n        pushMatrix();\n        translate(0, Y);\n        Normal.draw();\n        popMatrix();\n        Y = lerp(Y, 0, 0.06);\n        \n        pushMatrix();\n        translate(0, Y2);\n        Hot.draw();\n        popMatrix();\n        Y2 = lerp(Y2, 0, 0.06);\n    }\n    \n    \n}\n\ndraw = function() {\n    cursor(\"default\");\n    textFont(createFont(\"Trebuchet MS Bold\"));\n    textAlign(CENTER, CENTER);\n    switch(scene){\n        case \"play\":\n            play();\n        break;    \n        case \"menu\":\n            menu();\n        break;    \n        case \"how\":\n            how();\n        break;    \n        case \"lead\":\n            lead();\n        break;    \n        case \"shop\":\n            shop();\n        break;    \n        case \"mode\":\n            mode();\n        break;    \n    }\n    clicked = false;\n    if(trans.run){\n        Trans();\n    }\n};\n\nmouseReleased = function(){\n  clicked = true;  \n};\nkeyPressed = function(){\nkeys[keyCode] = true;\n};\nkeyReleased = function(){\nkeys[keyCode] = false;\n};\n",
+    "configVersion": 4,
+    "created": "2022-10-25T19:58:16.589669Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        25,
+        38
+      ],
+      [
+        40,
+        49
+      ],
+      [
+        50,
+        56
+      ],
+      [
+        57,
+        82
+      ],
+      [
+        83,
+        87
+      ],
+      [
+        89,
+        102
+      ],
+      [
+        103,
+        156
+      ],
+      [
+        168,
+        174
+      ],
+      [
+        175,
+        181
+      ],
+      [
+        184,
+        191
+      ],
+      [
+        192,
+        198
+      ],
+      [
+        201,
+        206
+      ],
+      [
+        207,
+        230
+      ],
+      [
+        233,
+        244
+      ],
+      [
+        245,
+        317
+      ],
+      [
+        318,
+        388
+      ],
+      [
+        389,
+        411
+      ],
+      [
+        418,
+        432
+      ],
+      [
+        433,
+        484
+      ],
+      [
+        485,
+        529
+      ],
+      [
+        531,
+        547
+      ],
+      [
+        554,
+        580
+      ],
+      [
+        586,
+        607
+      ],
+      [
+        609,
+        618
+      ],
+      [
+        619,
+        670
+      ],
+      [
+        676,
+        855
+      ],
+      [
+        856,
+        902
+      ],
+      [
+        919,
+        927
+      ],
+      [
+        928,
+        940
+      ],
+      [
+        942,
+        957
+      ],
+      [
+        958,
+        1022
+      ],
+      [
+        1037,
+        1090
+      ],
+      [
+        1092,
+        1099
+      ],
+      [
+        1101,
+        1107
+      ],
+      [
+        1108,
+        1116
+      ],
+      [
+        1119,
+        1126
+      ],
+      [
+        1127,
+        1137
+      ],
+      [
+        1138,
+        1146
+      ],
+      [
+        1151,
+        1257
+      ],
+      [
+        1259,
+        1287
+      ],
+      [
+        1289,
+        1291
+      ],
+      [
+        1292,
+        1294
+      ],
+      [
+        1295,
+        1297
+      ]
+    ],
+    "id": "4768863130009600"
+  },
+  "slug": "street-racing-clash",
+  "spinoffCount": 10,
+  "sumVotesIncremented": 174,
+  "title": "Street Racing Clash",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Street Racing Clash",
+  "upVoted": false,
+  "url": "/computer-programming/street-racing-clash/5863840493912064",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

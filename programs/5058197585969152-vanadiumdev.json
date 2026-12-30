@@ -1,0 +1,173 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-02-17T23:15:44.789176Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_335279540512177885166674",
+    "kaid": "kaid_335279540512177885166674",
+    "nickname": "hza",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/yk.hza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": true,
+  "id": "5058197585969152",
+  "imagePath": "/computer-programming/vanadiumdev/5058197585969152/6239420213739520.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMOy9oz-CAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/*\nYou know that time of the year when your head is fuzzy and don't know what to do and just make something completely unnecessary? No? Oh well here's a new subpage anyway...\nHope you like it :>\n*/\n\nvar clicked = false;\n\nvar scene = \"home\";\n\nvar b = 0;\nvar speed = 0;\n\nvar keys = [];\nkeyPressed = function(){\n    keys[keyCode]=true;\n};\nkeyReleased = function(){\n    keys[keyCode]=false;\n};\n\n//NO LOOKIE\n//{\n    //{\n        //{\n            //{\n                //{\n                    //{\n                        //{\n                            //{\n                                //{\n                                    //{\n                                        var loadGoogleFont = (function () {\n                                            return this.Function(\n                                            \"gfName\", \n                                            \"gfName = gfName.replace ( /\\\\s+/g, '+' );\" + \n                                            \"var subsets = Array.prototype.slice.call ( arguments, 1, arguments.length - 1 );\" + \n                                            \"var url = 'https://fonts.googleapis.com/css?family=' + gfName + ( subsets.length > 0 ? '&amp;subset=' + subsets : '' ), callback = arguments [ arguments.length - 1 ];\" +\n                                            \"var gfs = document.querySelectorAll('link[href=\\\"' + url+'\\\"]');\" + \n                                            \"if (!gfs.length) {\" + \n                                                \"var f = document.createElement('link');\" + \n                                                \"f.setAttribute('rel', 'stylesheet');\" + \n                                                \"f.setAttribute('type', 'text/css');\" + \n                                                \"f.onload = callback;\" +    \n                                                \"f.setAttribute('href', url);\" + \n                                                \"document.head.appendChild(f);\" + \n                                            \"} else if (typeof callback === 'function') {\" + \n                                                \"callback.call(gfs[0]);\" + \n                                            \"}\"\n                                            );\n                                        })();\n                                        loadGoogleFont(\"Dongle\");\n                                        loadGoogleFont(\"Dongle Bold\");\n                                        loadGoogleFont(\"Pavanam\");\n                                    //}\n                                //}\n                            //}\n                        //}\n                    //}\n                //}\n            //}\n        //}\n    //} \n//}\n\nvar CircleButton = function(x, y, s, txt, txts, sceneSwitch){\n    this.x = x;\n    this.y = y;\n    this.s = s;\n    this.txt = txt;\n    this.txts = txts;\n    this.sceneSwitch = sceneSwitch;\n};\n\nCircleButton.prototype.display = function() {\n    fill(255, 255, 255, 100);\n    stroke(53, 132, 184);\n    strokeWeight(5);\n    textFont(createFont(\"Dongle\"));\n    if(dist(mouseX, mouseY, this.x, this.y) < this.s/2){\n        textFont(createFont(\"Dongle Bold\"));\n        this.s+=15;\n        this.txts+=5;\n        cursor(\"pointer\");\n    }\n    ellipse(this.x, this.y, this.s, this.s);\n    fill(53, 132, 184);\n    textSize(this.txts);\n    textAlign(CENTER, CENTER);\n    text(this.txt, this.x, this.y);\n};\n\nCircleButton.prototype.whenClicked = function() {\n    if(clicked && (dist(mouseX, mouseY, this.x, this.y) < this.s/2)){\n        scene = this.sceneSwitch;\n    }\n};\n\nvar RectButton = function(x, y, w, h, txt, txts, whatHappensWhenClicked){\n    this.x = x;\n    this.y = y;\n    this.w = w;\n    this.h = h;\n    this.txt = txt;\n    this.txts = txts;\n    this.whatHappensWhenClicked = whatHappensWhenClicked;\n};\n\nRectButton.prototype.display = function(){\n    fill(0, 0, 255);\n    textFont(createFont(\"mono\"));\n    if(mouseX >= this.x && mouseX <= this.x + this.w && mouseY >= this.y && mouseY <= this.y + this.h){\n        textFont(createFont(\"mono Bold\"));\n        fill(0, 100, 255);\n        cursor(\"pointer\");\n    }\n    noStroke();\n    rect(this.x, this.y, this.w, this.h, 20);\n    textAlign(CENTER, CENTER);\n    textSize(this.txts);\n    fill(100, 200, 255);\n    text(this.txt, this.x+this.w/2, this.y+this.h/2);\n};\n\nRectButton.prototype.whenClicked = function(){\n    if(clicked && mouseX >= this.x && mouseX <= this.x + this.w && mouseY >= this.y && mouseY <= this.y + this.h){\n        println(this.whatHappensWhenClicked);\n    }\n};\n\nfunction backgroundDesign() {\n    background(255);\n    noStroke();\n    fill(167, 215, 232);\n    ellipse(60, 40 + sin(frameCount * 1) * 10, 70, 70);\n    ellipse(211, 135 + sin(frameCount * 1.25) * 10, 40, 40);\n    fill(217, 237, 255);\n    ellipse(51, 214 + sin(frameCount * 0.75) * 10, 70, 70);\n    ellipse(334, 320 + sin(frameCount * 1.5) * 10, 20, 20);\n    fill(121, 143 + sin(frameCount * 1.75) * 10, 209);\n    ellipse(200, 222 + sin(frameCount * 1.9) * 7, 70, 70);\n    ellipse(385, 40 + sin(frameCount * 0.5) * 20, 60, 60);\n    fill(0, 153, 255);\n    ellipse(121, 353 + sin(frameCount * 1) * 10, 30, 30);\n    ellipse(313, 235 + sin(frameCount * 1) * 5, 50, 50);\n}\n\nvar drawSceneHome = function(){\n    textFont(createFont(\"Pavanam\"));\n    textAlign(CENTER, CENTER);\n    textSize(40);\n    fill(random(0, 100), 0, b);\n    text(\"VanadiumDev\", 200, 100);\n    fill(75, 75, 75);\n    var aboutButton = new CircleButton(100, 275, 75, \"About\", 27.5, \"about\");\n    aboutButton.display();\n    aboutButton.whenClicked();\n    \n    var subButton = new CircleButton(200, 275, 75, \"Sub\", 27.5, \"sub\");\n    subButton.display();\n    subButton.whenClicked();\n    \n    var projectsButton = new CircleButton(300, 275, 75, \"Projects\", 27.5, \"projects\");\n    projectsButton.display();\n    projectsButton.whenClicked();\n    \n    var gamesButton = new CircleButton(200, 355, 60, \"Games\", 25, \"games\");\n    gamesButton.display();\n    gamesButton.whenClicked();\n};\n\nvar translation = 0;\n\nvar drawSceneAbout = function(){\n    pushMatrix();\n    translate(0, translation);\n    textFont(createFont(\"Pavanam\"));\n    textAlign(CENTER, CENTER);\n    textSize(50);\n    fill(100, 100, 100);\n    text(\"About\", 202.5, 102.5);\n    fill(random(0, 100), 0, b);\n    text(\"About\", 200, 100);\n    textSize(15);\n    text(\"(Scroll down using arrow keys)\", 200, 150);\n    textSize(20);\n    fill(random(0, 75), random(0, 75), random(0, 75));\n    text(\"Chill nonchalant dude\", 0, 175, 400, 400);\n    \n    if (keys[UP]){\n        translation +=3;\n    }\n    if (keys[DOWN]){\n        translation -=3;\n    }\n    if(translation >= 0){\n        translation -= 3;\n    } else if(translation <= -200){\n        translation += 3;\n    }\n    popMatrix();\n    \n    var homeButton = new CircleButton(360, 40, 60, \"Home\", 27.5, \"home\");\n    homeButton.display();\n    homeButton.whenClicked();\n};\n\nvar drawSceneSub = function(){\n    textFont(createFont(\"Pavanam\"));\n    textAlign(CENTER, CENTER);\n    textSize(50);\n    fill(100, 100, 100);\n    text(\"Sub\", 202.5, 102.5);\n    fill(random(0, 100), 0, b);\n    text(\"Sub\", 200, 100);\n    textSize(20);\n    fill(random(0, 75), random(0, 75), random(0, 75));\n    text(\"To subscribe to me post a period or anything less than 3 characters. Why should you sub, you ask? Well if you DO sub to me, you'll be getting notifications whenever I release and awesome program or if I just want to tell you guys something :)\", 0, 50, 400, 400);\n    \n    var homeButton = new CircleButton(360, 40, 60, \"Home\", 27.5, \"home\");\n    homeButton.display();\n    homeButton.whenClicked();\n};\n\nvar drawSceneProjects = function(){\n    textFont(createFont(\"Pavanam\"));\n    textAlign(CENTER, CENTER);\n    textSize(50);\n    fill(100, 100, 100);\n    text(\"Projects\", 202.5, 82.5);\n    fill(random(0, 100), 0, b);\n    text(\"Projects\", 200, 80);\n    textSize(18);\n    fill(random(0, 75), random(0, 75), random(0, 75));\n    text(\"Here are my top 5 programs that I love:\", 200, 160);\n    \n    var firstBestProject = new RectButton(25, 200, 100, 40, \"My website\\n(external)\", 11, \"https://vanadium-dev.github.io/\");\n    firstBestProject.display();\n    firstBestProject.whenClicked();\n    \n    var secondBestProject = new RectButton(150, 200, 100, 40, \"Spin Soccer\\nv0.01\", 12, \"https://khanacademy.org/cs/i/5093516188368896\");\n    secondBestProject.display();\n    secondBestProject.whenClicked();\n    \n    var thirdBestProject = new RectButton(275, 200, 100, 40, \"Growing up\\nwith Vortan\", 12, \"https://khanacademy.org/cs/i/6184558471888896\");\n    thirdBestProject.display();\n    thirdBestProject.whenClicked();\n    \n    var fourthBestProject = new RectButton(75, 260, 100, 40, \"Google\", 12, \"https://khanacademy.org/cs/i/4829795099033600\");\n    fourthBestProject.display();\n    fourthBestProject.whenClicked();\n    \n    var fifthBestProject = new RectButton(210, 260, 100, 40, \"Clicker++\", 12, \"https://khanacademy.org/cs/i/5625910695870464\");\n    fifthBestProject.display();\n    fifthBestProject.whenClicked();\n    \n    fill(random(0, 75), random(0, 75), random(0, 75));\n    textFont(createFont(\"arial Bold\"));\n    textSize(19);\n    text(\"To see a full list of my projects, go here:\", 200, 330);\n    \n    var allMyPrograms = new RectButton(150, 350, 100, 30, \"Click Here\", 11, \"https://www.khanacademy.org/profile/HTMLforthewin/projects\");\n    allMyPrograms.display();\n    allMyPrograms.whenClicked();\n    \n    var homeButton = new CircleButton(360, 40, 60, \"Home\", 27.5, \"home\");\n    homeButton.display();\n    homeButton.whenClicked();\n};\n\nvar drawSceneGamesMenu = function(){\n    textAlign(CENTER, CENTER);\n    textSize(30);\n    fill(150, 150, 255);\n    textFont(createFont(\"Pavanam\"));\n    text(\"Room of Games\", 200, 100);\n    fill(0, 50, 200);\n    textSize(15);\n    text(\"Created By: Winter\", 200, 150);\n    \n    var clickerButton = new CircleButton(250, 280 - sin(frameCount * 1.5) * 15, 60, \"Clicker!\", 14, \"clickerHow\");\n    clickerButton.display();\n    clickerButton.whenClicked();\n    \n    var pingPongButton = new CircleButton(150, 280 - sin(frameCount * 1.5) * 15, 60, \"Ping\\nPong!\", 15, \"pingPongHow\");\n    pingPongButton.display();\n    pingPongButton.whenClicked();\n    \n    var runButton = new CircleButton(100 + sin(frameCount * 1.5) * 15, 350, 60, \"Run!\", 15, \"runHow\");\n    runButton.display();\n    runButton.whenClicked();\n    \n    var dodgeButton = new CircleButton(300 - sin(frameCount * 1.5) * 15, 350, 60, \"Dodge!\", 15, \"dodgeHow\");\n    dodgeButton.display();\n    dodgeButton.whenClicked();\n    \n    var homeButton = new CircleButton(360, 40, 60, \"Home\", 27.5, \"home\");\n    homeButton.display();\n    homeButton.whenClicked();\n};\n\nvar drawSceneDodgeGame = function(){\n    background(255, 255, 255);\n};\n\nvar drawSceneDodgeHow = function(){\n    background(255, 255, 255);\n    textAlign(CENTER, CENTER);\n    textSize(30);\n    fill(0, 0, 255);\n    text(\"WILL BE ADDED IN THE FUTURE, SORRY.\", 50, 50, 300, 300);\n    \n    var homeButton = new CircleButton(360, 40, 60, \"Home\", 15, \"home\");\n    homeButton.display();\n    homeButton.whenClicked();\n};\n\nvar clicks = 0,  clicksPerClick = 1;\nvar s = 30;\n    \nvar drawSceneClickerGame = function(){\n    pushMatrix();\n    scale(0.67, 1);\n    \n    var Btn = function(x, y, s, txt, txts, moreClicks, cost){\n        this.x = x;\n        this.y = y;\n        this.s = s;\n        this.txt = txt;\n        this.txts = txts;\n        this.moreClicks = moreClicks;\n        this.cost = cost;\n    };\n\n    Btn.prototype.display = function() {\n        fill(0);\n        if(dist(mouseX, mouseY, this.x, this.y) < this.s/2){\n            fill(30);\n            cursor(\"pointer\");\n        }\n        noStroke();\n        ellipse(this.x, this.y, this.s, this.s);\n        fill(255);\n        textSize(this.txts);\n        textAlign(CENTER, CENTER);\n        text(this.txt, this.x, this.y);\n    };\n\n    Btn.prototype.whenClicked = function() {\n        if(clicked && (dist(mouseX, mouseY, this.x, this.y) < this.s/2)){\n            if(clicks >= this.cost){\n                clicksPerClick+=this.moreClicks;\n                clicks-=this.cost;\n            }\n        }\n    };\n    \n    background(255, 255, 255);\n    noFill();\n    if(mouseX >= 100 && mouseX <= 500 && mouseY >= 175 && mouseY <= 250){\n        fill(200);\n        cursor(\"pointer\");\n    }\n    stroke(0);\n    strokeWeight(5);\n    rect(100, 175, 400, 75);\n    if(clicked && mouseX >= 100 && mouseX <= 500 && mouseY >= 175 && mouseY <= 250){\n        clicks+=clicksPerClick;\n    }\n    textAlign(CENTER, CENTER);\n    textSize(30);\n    fill(0);\n    textFont(createFont(\"arial Bold\"));\n    text(clicks + \" Click(s)\", 300, 200);\n    textSize(12);\n    text(clicksPerClick + \" Click(s) Per Click\", 300, 235);\n    \n    var cpc1Btn = new Btn(65, 70, 70, \"+1 Clicks\\nPer Click\\nCost: 25\", 11, 1, 25);\n    cpc1Btn.display();\n    cpc1Btn.whenClicked();\n    \n    var cpc2Btn = new Btn(220, 70, 70, \"+2 Clicks\\nPer Click\\nCost: 100\", 11, 2, 100);\n    cpc2Btn.display();\n    cpc2Btn.whenClicked();\n    \n    var cpc4Btn = new Btn(375, 70, 70, \"+4 Clicks\\nPer Click\\nCost: 200\", 11, 4, 200);\n    cpc4Btn.display();\n    cpc4Btn.whenClicked();\n    \n    var cpc8Btn = new Btn(535, 70, 70, \"+8 Clicks\\nPer Click\\nCost: 500\", 11, 8, 500);\n    cpc8Btn.display();\n    cpc8Btn.whenClicked();\n    \n    var cpc20Btn = new Btn(550, 160, 70, \"+20 Clicks\\nPer Click\\nCost: 1k\", 11, 20, 1000);\n    cpc20Btn.display();\n    cpc20Btn.whenClicked();\n    \n    var cpc100Btn = new Btn(550, 250, 70, \"+100 Clicks\\nPer Click\\nCost: 5k\", 11, 100, 5000);\n    cpc100Btn.display();\n    cpc100Btn.whenClicked();\n    \n    var cpc500Btn = new Btn(550, 340, 70, \"+500 Clicks\\nPer Click\\nCost: 25k\", 11, 500, 25000);\n    cpc500Btn.display();\n    cpc500Btn.whenClicked();\n    \n    var cpc1kBtn = new Btn(425, 340, 70, \"+1k Clicks\\nPer Click\\nCost: 100k\", 11, 1000, 100000);\n    cpc1kBtn.display();\n    cpc1kBtn.whenClicked();\n    \n    var cpc5kBtn = new Btn(300, 340, 70, \"+5k Clicks\\nPer Click\\nCost: 500k\", 11, 5000, 500000);\n    cpc5kBtn.display();\n    cpc5kBtn.whenClicked();\n    \n    var cpc25kBtn = new Btn(175, 340, 70, \"+25k Clicks\\nPer Click\\nCost: 1m\", 11, 25000, 1000000);\n    cpc25kBtn.display();\n    cpc25kBtn.whenClicked();\n    \n    var cpc50kBtn = new Btn(65, 340, 70, \"+50k Clicks\\nPer Click\\nCost: 5m\", 11, 50000, 5000000);\n    cpc50kBtn.display();\n    cpc50kBtn.whenClicked();\n    \n    var cpc100kBtn = new Btn(50, 250, 70, \"+100k Clicks\\nPer Click\\nCost: 10m\", 11, 100000, 10000000);\n    cpc100kBtn.display();\n    cpc100kBtn.whenClicked();\n    \n    var cpc1mBtn = new Btn(50, 160, 70, \"+1m Clicks\\nPer Click\\nCost: 100m\", 11, 1000000, 100000000);\n    cpc1mBtn.display();\n    cpc1mBtn.whenClicked();\n    \n    popMatrix();\n};\n\nvar drawSceneClickerHow = function(){\n    background(255, 255, 255);\n    textAlign(CENTER, CENTER);\n    textSize(40);\n    fill(200, 200, 200);\n    text(\"How to Play\", 200, 100);\n    textSize(20);\n    fill(100, 100, 100);\n    text(\"Try to click as much as you can! Tell me your score in the Tips and Thanks :)\", 0, 50, 400, 300);\n    \n    var playCollectButton = new CircleButton(200, 315, 100, \"Play\", 25, \"clickerGame\");\n    playCollectButton.display();\n    playCollectButton.whenClicked();\n};\n\nvar drawSceneLose = function(){\n    background(0, 0, 0);\n    textAlign(CENTER, CENTER);\n    textSize(50);\n    fill(255, 255, 255);\n    text(\"YOU LOSE\", 200, 100);\n    \n    var menuButton = new CircleButton(200, 300, 100, \"Menu\", 25, \"home\");\n    menuButton.display();\n    menuButton.whenClicked();\n};\n\nvar drawSceneWin = function(){\n    background(255, 255, 255);\n    textAlign(CENTER, CENTER);\n    textSize(50);\n    fill(0, 0, 0);\n    text(\"YOU WIN\", 200, 100);\n    \n    var menuButton = new CircleButton(200, 300, 100, \"Menu\", 25, \"home\");\n    menuButton.display();\n    menuButton.whenClicked();\n};\n\n//credit to Pamela for making most of this game.\nvar drawScenePingPongGame = function(){\n    var player1Y = height/2;\n    var player2Y = height/2;\n    var player1Score = 0;\n    var player2Score = 0;\n    var ball;\n    var gameStarted = false;\n    var t = 0;\n    var PAUSE_TIME = 60;\n    var PLAYER_MOVE_SPEED = 3;\n    var BALL_SPEED = 5;\n    var PADDLE_HEIGHT = 100;\n    var PADDLE_WIDTH = 20;\n    angleMode = \"degrees\";\n    var Ball = function(position, speed) {\n        this.position = position;\n        this.speed = speed || BALL_SPEED;\n        \n        this.radius = 12;\n        \n        this.resetVelocity = function() {\n            this.theta = random(0, 360);\n            this.velocity = new PVector(\n            this.speed*cos(this.theta), -this.speed*sin(this.theta));\n            player2Y = height/2;\n        };\n        this.resetVelocity();\n        \n        this.draw = function() {\n            fill(0, 100, 255);\n            noStroke();\n            ellipse(this.position.x, this.position.y,\n            this.radius*2, this.radius*2);\n        };\n        \n        this.collideWithPaddle = function(x, y) {\n            if (this.position.x - this.radius < x + PADDLE_WIDTH/2 &&\n            this.position.x + this.radius > x - PADDLE_WIDTH/2) {\n                if (dist(0, this.position.y, 0, y) <\n                PADDLE_HEIGHT/2 + this.radius) {\n                    if (this.position.x > x) {\n                        this.position.x = x + \n                        this.radius + PADDLE_WIDTH/2;\n                    }\n                    else if (this.position.x < x) {\n                        this.position.x = x - \n                        this.radius - PADDLE_WIDTH/2;\n                    }\n                    this.velocity.mult(new PVector(-1, 1));\n                }\n            }\n        };\n        \n        this.update = function() {\n            //Handle wall collisions\n            if (this.position.x < 0) {\n                player2Score++;\n                this.position = new PVector(width/2, height/2);\n                gameStarted = false;\n                this.resetVelocity();\n            }\n            else if (this.position.x > width) {\n                player1Score++;\n                this.position = new PVector(width/2, height/2);\n                gameStarted = false;\n                this.resetVelocity();\n            }\n            if (this.position.y < 0) {\n                this.position.y = 0;\n                this.velocity.mult(new PVector(1, -1));\n            }\n            else if (this.position.y > height) {\n                this.position.y = height;\n                this.velocity.mult(new PVector(1, -1));\n            }\n            \n            //Handle paddle collisions\n            this.collideWithPaddle(20, player1Y);\n            this.collideWithPaddle(width-20, player2Y);\n            \n            this.position.add(this.velocity);\n        };\n    };\n    ball = new Ball(new PVector(width/2, height/2));\n    var drawScores = function() {\n        var s;\n        \n        fill(255, 255, 255);\n        textSize(20);\n        \n        s = \"You: \" + player1Score;\n        text(s, width*0.25-textWidth(s)/2, 25);\n        s = \"COM: \" + player2Score;\n        text(s, width*0.75-textWidth(s)/2, 25);\n    };\n    var updatePlayer2 = function() {\n        if (abs(player2Y-ball.position.y) < PLAYER_MOVE_SPEED){\n            player2Y = ball.position.y;\n        }\n        else if (player2Y-ball.position.y >= PLAYER_MOVE_SPEED) {\n            player2Y -= PLAYER_MOVE_SPEED;\n        }\n        else if (player2Y-ball.position.y <= PLAYER_MOVE_SPEED) {\n            player2Y += PLAYER_MOVE_SPEED;\n        }\n    };\n    //Move the player up\n    var movePlayerUp = function() {\n        player1Y -= PLAYER_MOVE_SPEED;\n    };\n    //Move the player down\n    var movePlayerDown = function() {\n        player1Y += PLAYER_MOVE_SPEED;\n    };\n    var drawPlayers = function() {\n        //Constrain the player movement\n        player1Y = constrain(player1Y, 0, 400);\n        \n        rectMode(CENTER);\n        fill(0, 100, 255);\n        rect(20, player1Y, PADDLE_WIDTH, PADDLE_HEIGHT);\n        rect(width-20, player2Y, PADDLE_WIDTH, PADDLE_HEIGHT);\n    };\n    draw = function() {\n        //Control Player 1\n        if(keyIsPressed){\n            if(keyCode === UP){\n                movePlayerUp();   \n        } else if(keyCode === DOWN){\n                movePlayerDown();   \n        }\n        }\n        //Draw the environment\n        background(100, 0, 200);\n        updatePlayer2();\n        drawPlayers();\n        drawScores();\n        stroke(0, 200, 255);\n        strokeWeight(2);\n        line(width/2, 0, width/2, height);\n        \n        //Draw the ball\n        ball.draw();\n        \n        if (!gameStarted) {\n            t++;\n            if (t >= PAUSE_TIME) {\n                t = 0;\n                gameStarted = true;\n            }\n            return;\n        }\n        \n        ball.update();\n        if(player1Score === 5){\n            scene = \"win\";   \n        }\n        if(player2Score === 5){\n            scene = \"lose\";\n        }\n    };\n};\n\nvar drawScenePingPongHow = function(){\n    background(100, 150, 200);\n    textAlign(CENTER, CENTER);\n    textSize(40);\n    fill(200, 200, 200);\n    text(\"How to Play\", 200, 100);\n    textSize(20);\n    fill(100, 100, 100);\n    text(\"Its quite simple. Move your paddle using\\nthe UP and DOWN or the W ans S keys.\\nWhoever gets to 5 wins!\", 200, 200);\n    var playPingPongButton = new CircleButton(200, 315, 100, \"Play\", 25, \"pingPongGame\");\n    playPingPongButton.display();\n    playPingPongButton.whenClicked();\n    \n};\n\nvar drawSceneRunGame = function(){\n    background(255, 255, 255);\n};\n\nvar drawSceneRunHow = function(){\n    background(255, 255, 255);\n    textAlign(CENTER, CENTER);\n    textSize(30);\n    fill(0, 0, 255);\n    text(\"WILL BE ADDED IN THE FUTURE, SORRY.\", 50, 50, 300, 300);\n    \n    var homeButton = new CircleButton(360, 40, 60, \"Home\", 15, \"home\");\n    homeButton.display();\n    homeButton.whenClicked();\n};\n\ndraw = function() {\n    backgroundDesign();\n    textFont(createFont(\"arial\"));\n    cursor(\"default\");\n    switch(scene) {\n    case \"home\":\n        drawSceneHome();\n    break;\n    case \"about\":\n        drawSceneAbout();\n    break;\n    case \"sub\":\n        drawSceneSub();\n    break;\n    case \"projects\":\n        drawSceneProjects();\n    break;\n    case \"games\":\n        drawSceneGamesMenu();\n    break;\n    case \"dodgeHow\":\n        drawSceneDodgeHow();\n    break;\n    case \"dodgeGame\":\n        drawSceneDodgeGame();\n    break;\n    case \"clickerHow\":\n        drawSceneClickerHow();\n    break;\n    case \"clickerGame\":\n        drawSceneClickerGame();\n    break;\n    case \"pingPongHow\":\n        drawScenePingPongHow();\n    break;\n    case \"pingPongGame\":\n        drawScenePingPongGame();\n    break;\n    case \"runHow\":\n        drawSceneRunHow();\n    break;\n    case \"runGame\":\n        drawSceneRunGame();\n    break;\n    case \"lose\":\n        drawSceneLose();\n    break;\n    case \"win\":\n        drawSceneWin();\n    break;\n    }\n    \n    //{\n    speed+=0.05;\n    b+=speed;\n    \n    if(b >= 255){\n        speed = -5;   \n    }\n    //} //makes the cool background animated for all the scenes\n    \n    clicked = false;\n    //background(255, 255, 255);\n};\n\nmouseClicked = function() {\n    clicked = true;\n};\n\n",
+    "configVersion": 0,
+    "created": "2025-08-24T15:40:13.971307Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        0,
+        3
+      ],
+      [
+        13,
+        15
+      ],
+      [
+        16,
+        18
+      ],
+      [
+        21,
+        62
+      ],
+      [
+        64,
+        71
+      ],
+      [
+        73,
+        89
+      ],
+      [
+        91,
+        95
+      ],
+      [
+        97,
+        105
+      ],
+      [
+        107,
+        121
+      ],
+      [
+        123,
+        127
+      ],
+      [
+        129,
+        144
+      ],
+      [
+        146,
+        168
+      ],
+      [
+        172,
+        204
+      ],
+      [
+        206,
+        221
+      ],
+      [
+        223,
+        267
+      ],
+      [
+        269,
+        298
+      ],
+      [
+        300,
+        302
+      ],
+      [
+        304,
+        314
+      ],
+      [
+        319,
+        429
+      ],
+      [
+        431,
+        444
+      ],
+      [
+        446,
+        456
+      ],
+      [
+        458,
+        468
+      ],
+      [
+        471,
+        632
+      ],
+      [
+        634,
+        647
+      ],
+      [
+        649,
+        651
+      ],
+      [
+        653,
+        663
+      ],
+      [
+        665,
+        728
+      ],
+      [
+        730,
+        732
+      ]
+    ],
+    "id": "6239420213739520"
+  },
+  "slug": "vanadiumdev",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 33,
+  "title": "VanadiumDev",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "VanadiumDev",
+  "upVoted": false,
+  "url": "/computer-programming/vanadiumdev/5058197585969152",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

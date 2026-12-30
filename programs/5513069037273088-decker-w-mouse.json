@@ -1,0 +1,193 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-07T07:54:12.410184Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1078378520650574901650073",
+    "kaid": "kaid_1078378520650574901650073",
+    "nickname": "1001programmer1001",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/programmer1001/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5513069037273088",
+  "imagePath": "/computer-programming/decker-wmouse/5513069037273088/5882456490491904.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNvMtsPlCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var sceneControls = false;\nvar rst = function() {\nrectMode(CENTER);\ntextAlign(CENTER, CENTER);\nnoStroke();\ntextSize(12);\n}; rst();\nvar mia = function(arr) {\n    return mouseX > arr[0] && mouseY > arr[1] && mouseX < arr[0] + arr[2] && mouseY < arr[1] + arr[3];\n};\n\nvar grid = [];\n\nvar email = function(id) {\n    this.id = id;\n    this.unlocked = false;\n    if (this.id === 0) {this.unlocked = true;}\n    this.p = [105, 110 + this.id * 25];\n    this.getId = function() {\n        if (this.id === 0) {\n            \n        } else \n        if(this.id === 1) {\n            \n        } else \n        if(this.id === 2) {\n            \n        } else \n        if(this.id === 3) {\n            \n        }\n    }; this.getId();\n    \n    this.draw = function() {\n        pushMatrix();\n        translate(this.p[0], this.p[1]);\n        \n        fill(1, 69, 25);\n        rect(0, 0, 200, 20);\n        \n        popMatrix();\n    };\n    \n    this.run = function() {\n        this.draw();\n    };\n};\nvar emailFunction = function() {\n    this.emailArr = [];\n    this.readingArr = [false, 0];\n    for (var i = 0; i < 12; i++) {\n        this.emailArr.push(new email(i));\n    }\n    this.serverDraw = function() {\n        pushMatrix();\n        translate(81, 47);\n        fill(2, 120, 44);\n        rect(0, 0, 150, 70);\n        fill(255, 255, 255);\n        textSize(40);\n        text(\"E-MAIL\", 0, 0);\n        fill(13, 227, 35);\n        text(\"E-MAIL\", -2, -2);\n        rst();\n        popMatrix();\n    };\n    this.draw = function() {\n        this.serverDraw();\n        for (var i = 0; i < this.emailArr.length; i++) {\n            this.emailArr[i].run();\n        }\n    };\n    this.run = function() {\n        this.draw();\n    };\n}; var emailSystem = new emailFunction();\n\nvar mission = function(arr) {\n    \n};\nvar missionsFunction = function() {\n    this.missions = [];\n    \n    this.addMission = function(arr) {\n        this.missions.push(new mission(arr));\n    };\n    this.addMission([0, 1, 3]);\n    this.draw = function() {\n        \n    };\n    this.run = function() {\n        \n    };\n};\nvar Charlie = new missionsFunction();\n\nvar cpuArr = [];\nvar cpu = function(id) {\n    this.id = id;\n    this.level = [0, 5];\n    this.unlocked = false;\n    if (this.id === 0) {this.unlocked = true;}\n    this.levels = [100, 150, 200, 250, 300, 500];\n    this.costs = [20000, 40000, 80000, 150000, 250000, 1000000];\n    this.p = [222, 229];\n    \n    \n    this.getId = function() {\n        if (this.id === 0) {\n            this.p = [70, 230];\n        } else \n        if(this.id === 1) {\n            this.p = [160, 230];\n        } else \n        if(this.id === 2) {\n            this.p = [70, 310];\n        } else \n        if(this.id === 3) {\n            this.p = [160, 310];\n        }\n    }; this.getId();\n    \n    this.levelCheck = function() {\n        return this.unlocked && this.level[0] < this.level[1];\n    };\n    \n    this.miaCheck = function() {\n        return this.levelCheck() && \n        mia([(this.p[0] - 40), this.p[1] - 35, 80, 70]);\n    };\n    this.upgrade = function(value) {\n        this.level[0]++;\n    };\n    this.draw = function() {\n        pushMatrix();\n        translate(this.p[0], this.p[1]);\n        var t = this.level;\n        fill(1, 69, 25);\n        rect(0, 0, 80, 70);\n        \n        fill(255, 255, 255);\n        rect(0, -12, 80, 2);\n        textAlign(CENTER, CENTER);\n        text(\"Cpu Slot \" + this.id, 0, -23);\n        textAlign(LEFT, CENTER);\n        text(\"Lvl \" + t[0], -38, -1);\n        \n        text(this.levels[t[0]] + \" TB\", -40, 13);\n        if (t[0] < t[1]) {\n            var nextLevelCost = this.costs[t[0] + 1];\n            text(\"Cost \" + nextLevelCost, -39, 26);\n            \n        }\n        popMatrix();\n    };\n    \n    this.run = function() {\n        this.draw();\n    };\n};\nfor (var i = 0; i < 4; i++) {\n    cpuArr.push(new cpu(i));\n}\n\nvar ramArr = [];\nvar ram = function(id) {\n    this.id = id;\n    this.level = [0, 5];\n    this.unlocked = false;\n    if (this.id === 0 || this.id === 1) {this.unlocked = true;}\n    this.levels = [2, 4, 8, 16, 24, 42];\n    this.costs = [5000, 15000, 40000, 100000, 150000, 300000];\n    this.p = [325 + floor(this.id/4) * 90, 110 + (this.id % 4) * 45];\n    this.wh = [80, 40];\n    this.max = 2;\n    this.used = 0;\n    \n    \n    \n    this.levelCheck = function() {\n        return this.unlocked && this.level[0] < this.level[1];\n    };\n    \n    this.miaCheck = function() {\n        return this.levelCheck() && \n        mia([(this.p[0] - this.wh[0]/2), \n        this.p[1] - this.wh[1] / 2, this.wh[0], this.wh[1]]);\n    };\n    this.upgrade = function(value) {\n        this.level[0]++;\n        this.max = this.levels[this.level[0]];\n    };\n    this.draw = function() {\n        pushMatrix();\n        translate(this.p[0], this.p[1]);\n        var t = this.level;\n        fill(1, 69, 25);\n        rect(0, 0, this.wh[0], this.wh[1]);\n        \n        fill(255, 255, 255);\n        rect(0, -5, this.wh[0], 2);\n        textAlign(CENTER, CENTER);\n        text(\"Ram Slot \" + this.id, 0, -13);\n        textAlign(LEFT, CENTER);\n        \n        text(this.levels[t[0]] + \" GB\", -40, 3);\n        if (t[0] < t[1]) {\n            var nextLevelCost = this.costs[t[0] + 1];\n            text(\"Cost \" + nextLevelCost, -39, 14);\n            \n        }\n        popMatrix();\n    };\n    \n    this.run = function() {\n        this.draw();\n    };\n};\nfor (var i = 0; i < 8; i++) {\n    ramArr.push(new ram(i));\n}\n\nvar HDArr = [];\nvar hd = function(id) {\n    this.id = id;\n    this.level = [0, 5];\n    this.unlocked = false;\n    if (this.id === 0) {this.unlocked = true;}\n    this.levels = [20, 40, 80, 150, 300, 500];\n    this.costs = [20000, 25000, 50000, 150000, 200000, 300000];\n    this.p = [328 + this.id/4 * 378, 298];\n    this.wh = [80, 40];\n    \n    this.levelCheck = function() {\n        return this.unlocked && this.level[0] < this.level[1];\n    };\n    \n    this.miaCheck = function() {\n        return this.levelCheck() && \n        mia([(this.p[0] - this.wh[0]/2), \n        this.p[1] - this.wh[1] / 2, this.wh[0], this.wh[1]]);\n    };\n    this.upgrade = function(value) {\n        this.level[0]++;\n    };\n    this.draw = function() {\n        pushMatrix();\n        translate(this.p[0], this.p[1]);\n        var t = this.level;\n        fill(7, 117, 45);\n        rect(0, 0, this.wh[0], this.wh[1]);\n        \n        fill(255, 255, 255);\n        rect(0, -5, this.wh[0], 2);\n        textAlign(CENTER, CENTER);\n        text(\"Hard Drive \" + this.id, 0, -13);\n        textAlign(LEFT, CENTER);\n        \n        text(this.levels[t[0]] + \" GB\", -40, 3);\n        if (t[0] < t[1]) {\n            var nextLevelCost = this.costs[t[0] + 1];\n            text(\"Cost \" + nextLevelCost, -39, 14);\n            \n        }\n        popMatrix();\n    };\n    \n    this.run = function() {\n        if (this.unlocked) {\n            this.draw();\n        }\n    };\n};\nfor (var i = 0; i < 3; i++) {\n    HDArr.push(new hd(i));\n}\n\nvar motherBoardsArr = [];\nvar motherboard = function(id) {\n    this.id = id;\n    this.name = \"\";\n    this.cpuSlots = 0;\n    this.ramSlots = 0;\n    this.hdSlots = 0;\n    this.cost = 0;\n    \n    \n    this.setter = function(name, v0, v1, v2, v3) {\n        this.name = name;\n        this.cpuSlots = v0;\n        this.ramSlots = v1;\n        this.hdSlots = v2;\n        this.cost = v3;\n    };\n    \n    this.getId = function() {\n        if (this.id === 0) {\n            this.setter(\"ValuTex T-100\", 1, 2, 1, 10000);\n        } else \n        if(this.id === 1) {\n            this.setter(\"Xenabot XC-150\", 1, 4, 1, 50000);\n        } else \n        if(this.id === 2) {\n            this.setter(\"Raptor XLC-200\", 2, 4, 2, 200000);\n        } else \n        if(this.id === 3) {\n            this.setter(\"ARJ-RT 2000\", 2, 6, 2, 325000);\n        } else \n        if(this.id === 4) {\n            this.setter(\"SSJ-XLC 3000\", 3, 6, 2, 750000);\n        } else \n        if(this.id === 5) {\n            this.setter(\"Ulti-Max 4300\", 4, 8, 3, 1500000);\n        }\n    }; this.getId();\n};\n\nfor (var i = 0; i < 6; i++) {\n    motherBoardsArr.push(new motherboard(i));\n}\nvar amountWithCommas = function(val) {\n    return val.toLocaleString();\n};\nvar you = 0;\nvar progEquipSpecs = function() {\n    pushMatrix();\n    translate(85, 48);\n    fill(3, 97, 11);\n    rect(0, 0, 150, 70);\n    fill(0, 255, 26);\n    var totalAvail = 0;\n    var totalUsed = you.equipmentWeight;\n    for (var i = 0; i < ramArr.length; i++) {\n        if (ramArr[i].unlocked) {\n            totalAvail += ramArr[i].max;\n            totalUsed += ramArr[i].used;\n        }\n    }\n    text(totalUsed + \" / \" + totalAvail + \" TB Ram Used\", 0, 0);\n    popMatrix();\n};\n\nvar currentScene = [0, 0];\n\nvar player = function() {\n    this.money = 250000;\n    this.cpuSpecsArr = [\"name\", 0, [0, 1], [0, 2], [0, 1], 0];\n    this.equipmentWeight = 0;\n    this.totalRam = 2;\n    this.missionArr = [0, false, []];\n    this.getMb = function() {\n        var t = this.cpuSpecsArr;\n        var t2 = motherBoardsArr[this.cpuSpecsArr[1]];\n        t[0] = t2.name;\n        t[5] = 10000;\n        \n    }; this.getMb();\n    \n    this.updateMb = function() {\n        var t = this.cpuSpecsArr;\n        var t2 = motherBoardsArr[1 + this.cpuSpecsArr[1]];\n        if (t2.cost <= this.money) {\n        this.money -= t2.cost;\n        t[0] = t2.name;\n        \n        if (t2.cpuSlots > t[2][1]) {\n            for (var i = 0; i < t2.cpuSlots; i++) {\n                if (!cpuArr[i].unlocked) {\n                    cpuArr[i].unlocked = true;\n                }\n            }\n        }\n        t[2][1] = t2.cpuSlots;\n        \n        \n        if (t2.ramSlots > t[2][1]) {\n            for (var i = 0; i < t2.ramSlots; i++) {\n                if (!ramArr[i].unlocked) {\n                    ramArr[i].unlocked = true;\n                }\n            }\n        }\n        t[3][1] = t2.ramSlots;\n        \n        \n        t[4][1] = t2.hdSlots;\n        t[5] = t2.cost;\n        t[1]++;\n        }\n    };\n    \n    this.drawMoney = function(x, y) {\n        pushMatrix();\n        translate(x, y);\n        fill(0, 92, 11);\n        rect(0, 0, 120, 70);\n        fill(255, 255, 255);\n        rect(0, -13, 120, 2);\n        textAlign(LEFT, CENTER);\n        fill(0, 255, 47);\n        text(\"Money\", -59, -25);\n        textAlign(RIGHT, CENTER);\n        var moneyWithCommas = amountWithCommas(this.money);\n        text(\"$ \" + moneyWithCommas, 54, 24);\n        popMatrix();\n    };\n    this.drawSpecs = function(x, y) {\n        pushMatrix();\n        translate(x, y);\n        fill(0, 238, 255);\n        rect(0, 0, 120, 100);\n        fill(255, 255, 255);\n        rect(0, -25, 120, 2);\n        textAlign(LEFT, CENTER);\n        fill(0, 0, 0);\n        text(this.cpuSpecsArr[0], -59, -35);\n        text(\"CPU Slots : \" + this.cpuSpecsArr[2][1], -59, -15);\n        text(\"RAM Slots : \" + this.cpuSpecsArr[3][1], -60, 0);\n        text(\"HDrive Slots : \" + this.cpuSpecsArr[4][1], -60, 15);\n        \n        text(\"Cost : \" + amountWithCommas(this.cpuSpecsArr[5]), -60, 39);\n        popMatrix();\n    };\n    this.drawSpecsUpgrade = function(x, y) {\n        if (this.cpuSpecsArr[1] < 5) {\n            pushMatrix();\n        translate(x, y);\n        fill(43, 222, 40);\n        rect(0, 0, 120, 100);\n        fill(255, 255, 255);\n        rect(0, -25, 120, 2);\n        textAlign(LEFT, CENTER);\n        fill(0, 0, 0);\n        var t = motherBoardsArr[(this.cpuSpecsArr[1] + 1)];\n        text(t.name, -59, -35);\n        text(\"CPU Slots : \" + t.cpuSlots, -59, -15);\n        text(\"RAM Slots : \" + t.ramSlots, -60, 0);\n        text(\"HDrive Slots : \" + t.hdSlots, -60, 15);\n        fill(255, 0, 0);\n        if (this.money >= t.cost) {\n            fill(0, 0, 0);\n        }\n        text(\"Cost : \" + amountWithCommas(t.cost), -60, 39);\n        \n        fill(255, 255, 255);\n        rect(47, 37, 20, 20);\n        fill(0, 0, 0);\n        rect(46, 37, 16, 16);\n        textSize(30);\n        fill(12, 242, 139);\n        text(\"+\", 38, 37);\n        rst();\n        popMatrix();\n        }\n    };\n    this.drawCpuSpecs = function() {\n        pushMatrix();\n        translate(240, 270);\n        fill(2, 77, 19);\n        rect(0, 0, 60, 150);\n        textAlign(RIGHT, CENTER);\n        fill(0, 255, 60);\n        text(\"Cpu Total\", 26, -65);\n        textAlign(RIGHT, CENTER);\n        var total = 0;\n        for (var i = 0; i < cpuArr.length; i++) {\n            if (cpuArr[i].unlocked) {\n                pushMatrix();\n                translate(26, -45 + i * 25);\n                fill(0, 255, 60);\n                text(\"CPU \" + i, 0, 0);\n                fill(242, 255, 0);\n                var t = cpuArr[i];\n                text(t.levels[t.level[0]] + \" TB\", 0, 12);\n                total += t.levels[t.level[0]];\n                popMatrix();\n            }\n        }\n        \n        text(total + \" TB\", 26, 66);\n        \n        popMatrix();\n    };\n    this.drawCpu = function() {\n        for (var i = 0; i < cpuArr.length; i++) {\n            if (cpuArr[i].unlocked) {\n                cpuArr[i].run();\n            }\n        }\n        this.drawCpuSpecs();\n    };\n    this.drawRamSpecs = function() {\n        pushMatrix();\n        translate(510, 176);\n        fill(2, 77, 19);\n        rect(0, 0, 100, 175);\n        \n        var total = 0;\n        for (var i = 0; i < ramArr.length; i++) {\n            var t = ramArr[i];\n            if (t.unlocked) {\n            pushMatrix();\n            textAlign(LEFT, CENTER);\n            if (i >= 4) {\n                textAlign(RIGHT, CENTER);\n            }\n            translate(-42 + floor(i / 4) * 87, -74 + (i % 4) * 30);\n            fill(251, 255, 0);\n            text(t.levels[t.level[0]] + \"GB\", 0, 0);\n            total += t.levels[t.level[0]];\n            popMatrix();\n            }\n        }\n        \n        fill(255, 255, 255);\n        rect(0, 67, 100, 2);\n        rst();\n        fill(230, 255, 0);\n        text(round(this.equipmentWeight) + \" / \" + total + \" GB Used\", 0, 79);\n        \n        popMatrix();\n    };\n    this.drawRam = function() {\n        var count = 0;\n        for (var i = 0; i < ramArr.length; i++) {\n            if (ramArr[i].unlocked) {\n                ramArr[i].run();\n                count += ramArr[i].levels[ramArr[i].level[0]];\n            }\n            this.totalRam = count;\n        }\n        this.drawRamSpecs();\n    };\n    this.drawHDSpecs = function() {\n        fill(0, 46, 8);\n        rect(423, 310, 275, 70);\n    };\n    this.drawHD = function() {\n        this.drawHDSpecs();\n        var total = 0;\n        for (var i = 0; i < HDArr.length; i++) {\n            if (HDArr[i].unlocked) {\n                HDArr[i].run();\n                total += HDArr[i].levels[HDArr[i].level[0]];\n            }\n        }\n        fill(255, 255, 255);\n        rect(423, 325, 275, 2);\n        rst();\n        fill(9, 255, 0);\n        text(total + \" GB Total\" , 423, 335);\n    };\n    \n    this.drawSceneControl = function(x, y) {\n        if (!sceneControls) {\n            sceneControls = true;\n        }\n        pushMatrix();\n        translate(x, y);\n        fill(0, 77, 15);\n        rect(0, 0, 390, 70);\n        fill(0, 255, 102);\n        textSize(12);\n        textAlign(LEFT, CENTER);\n        var locations = [\"Home\", \"ProgEquip\", \"Missions\", \"Shop\", \"Research\", \"Email\", \"Sell Files\", \"Repair\"];\n        for (var i = 0; i < locations.length; i++) {\n            text(locations[i], -190 + floor(i/3) * 160, -25 + (i%3) * 25);\n        }\n        rst();\n        popMatrix();\n    };\n    \n    \n};\nvar you = new player();\n\nvar programsArr = [];\nvar programFunction = function(id) {\n    this.id = id;\n    this.names = [\"Appraise\", \"Lockpick\", \"Radar\", \"Sleaze\", \"Snip\", \"Cloak\", \"Shield\", \"Trace Jam\", \"Poison\", \"Flash\", \"Drill\"];\n    this.name = this.names[this.id] || \"Unknown Program\";\n    this.unlocked = false;\n    this.level = [[0, 10], [0, 10]]; // level, cost reduction\n    this.reductionValue = 0.80;\n    this.equipped = false;\n    \n    this.costsToRun = [1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];\n    this.costsToEquip = [0.25, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];\n    \n    this.currentCost = 0;\n    this.costGrowth = 1.25;\n    \n    this.getInit = function(value) {\n        \n        this.valuesArr = [0.4, 1.8, 1.6, 0.9, 1.3, 2.3, 1.3, 1.4, 2.4, 1.2, 0.8];\n        this.costsToEquip[0] = this.valuesArr[this.id];\n    };\n    \n    this.getCost = function() {\n        this.currentCost = this.costsToEquip[this.level[0][0]];\n        \n        this.getInit();\n        for (var i = 1; i < this.costsToEquip.length; i++) {\n            this.costsToEquip[i] = this.costsToEquip[i - 1] * this.costGrowth;\n            this.costsToEquip[i] = this.costsToEquip[i].toFixed(2);\n            this.costsToEquip[i] *= 1.0;\n        }\n        this.currentCost = this.costsToEquip[0];\n    };this.getCost();\n    \n    this.p = [146, 102 + this.id * 28];\n    this.wh = [270, 26];\n    \n    this.miaCheck = function() {\n        return mia([(this.p[0] - this.wh[0]/2), \n        this.p[1] - this.wh[1] / 2, this.wh[0], this.wh[1]]);\n    };\n    \n    this.drawUnequiped = function() {\n        fill(17, 214, 83);\n        rect(0, 0, this.wh[0], this.wh[1]);\n        textAlign(LEFT, CENTER);\n        fill(0, 0, 0);\n        text(this.name, -131, 0);\n        textAlign(RIGHT, CENTER);\n        text(this.currentCost + \" TB To Equip\", 129, 0);\n        \n        rst();\n    };\n    this.drawEquiped = function() {\n        fill(7, 117, 45);\n        rect(0, 0, this.wh[0], this.wh[1]);\n        textAlign(LEFT, CENTER);\n        fill(255, 251, 0);\n        text(this.name, -131, 0);\n        text(this.currentCost + \" TB\", 76, 0);\n        \n        rst();\n    };\n    \n    this.draw = function() {\n        pushMatrix();\n        translate(this.p[0], this.p[1]);\n        \n        if (this.equipped) {\n            this.drawEquiped();\n        } else {\n            this.drawUnequiped();\n        }\n        \n        \n        popMatrix();\n    };\n    \n    this.run = function() {\n        if (this.unlocked) {\n            this.draw();\n        }\n    };\n};\nfor (var i = 0; i < 11; i++) {\n    programsArr.push(new programFunction(i));\n}\n\nvar bg = 0;\nvar makeBG = function() {\n    var make2dArray =function(cols, rows) {\n    var arr = new Array(cols);\n    for (var i = 0; i < arr.length; i++) {\n        arr[i] = new Array(rows);\n    }\n    return arr;\n};\ntextAlign(CENTER, CENTER); rectMode(CENTER);\nvar xOff = 5;\nvar yOff = 5;\nvar cellWidth = 15;\nvar cols = 40;\nvar rows = 40;\nvar grid = make2dArray(cols, rows);\n\nvar cell = function(x, y, w, i, j) {\n    this.x = x; this.y = y; this.w = w; this.i = i; this.j = j;\n    this.type = floor(random(0, 5));\n    this.C1 = color(0, 0, 0);\n    this.draw = function() {\n        strokeWeight(2);\n        if (this.type === 0) {\n            stroke(this.C1);\n            line(this.x - this.w/2, this.y - this.w/2, this.x + this.w/2, this.y + this.w/2);\n        } else if (this.type === 1){\n            stroke(this.C1);\n            line(this.x + this.w/2, this.y - this.w/2, this.x - this.w/2, this.y + this.w/2);\n        } else if (this.type === 2){\n            fill(191, 191, 191);\n            noStroke();\n            ellipse(this.x + this.w/2, this.y - this.w/2, 5, 5);\n        } else if (this.type === 3){\n            stroke(196, 188, 32);\n            strokeWeight(2);\n            line(this.x - this.w/2, this.y - this.w/2, this.x + this.w/2, this.y + this.w/2);\n            //line(this.x + this.w/2, this.y - this.w/2, this.x - this.w/2, this.y + this.w/2);\n        } else if (this.type === 4){\n            stroke(196, 188, 32);\n            strokeWeight(2);\n            line(this.x + this.w/2, this.y - this.w/2, this.x - this.w/2, this.y + this.w/2);\n        }\n    };\n};\nfor (var i = 0; i < cols; i++) {\n    for (var j = 0; j < rows; j++) {\n        grid[i][j] = new cell(xOff + i * cellWidth, yOff + j * cellWidth, cellWidth, i, j);\n    }\n}\n    \n    \n    \n    background(19, 120, 24);\n    for (var i = 0; i < cols; i++) {\n        for (var j = 0; j < rows; j++) {\n            grid[i][j].draw();\n        }\n    }\n    bg = get(0, 0, 400, 400);\n};\n\nvar colors = [color(0, 0, 0), color(19, 69, 19), color(104, 242, 89), color(14, 153, 56)];\n\nvar vt = function(x, y) {\n    pushMatrix();\n    translate(x, y);\n    beginShape();\n    vertex(80, 200);\n    vertex(100, 180);\n    vertex(300, 180);\n    vertex(320, 200);\n    vertex(320, 250);\n    vertex(300, 270);\n    vertex(100, 270);\n    vertex(80, 250);\n    endShape();\n    popMatrix();\n};\n\n\nvar sceneNames = [\"0Title\", \"1Info\", \"2Shop\", \"3ProgEquip\", \"4Research\", \"5Missions\", \"6Email\", \"7Sell Files\", \"8Repair\"];\n\nvar scenes = [];\n\nvar scene = function(arr) {\n    this.arr = arr;\n    this.infoDrawn = false;\n    this.infoDrawn = true;\n    this.titleDraw = function() {\n        if (bg === 0) {\n        makeBG();\n    }\n    image(bg, 0, 0);\n    fill(19, 214, 91);\n    vt(100, -157);\n    textSize(70);\n    for (var i in colors) {\n        fill(colors[i]);\n        text(\"Decker\", width/2 - i, 64 - i * 2);\n    }\n    noStroke();\n    fill(75, 166, 76);\n    vt(100, 105);\n    \n    fill(227, 227, 227);\n    ellipse(193, 300, 5, 5);\n    ellipse(406, 300, 5, 5);\n    ellipse(193, 355, 5, 5);\n    ellipse(406, 355, 5, 5);\n    rst();\n    textSize(20);\n    fill(255);\n    text(\"Click To Start\", 300, 329);\n    \n    };\n    this.shopDraw = function() {\n        background(0, 0, 0);\n        you.drawSpecs(90, 140);\n        you.drawSpecsUpgrade(210, 140);\n        you.drawMoney(92, 47);\n        you.drawCpu();\n        you.drawRam();\n        you.drawHD();\n        you.drawSceneControl(365, 48);\n    };\n    this.infoDraw = function() {\n        background(4, 94, 26);\n        fill(255, 255, 255);\n        text(\"This is a recreation of a game that never got the recognition it deserved. \", 300, 30);\n    };\n    this.emailDraw = function() {\n        background(0, 0, 0);\n        you.drawSceneControl(365, 48);\n        emailSystem.run();\n        if (!this.infoDrawn) {\n            this.infoDraw();\n        }\n    };\n    this.progEquipDraw = function() {\n        background(0, 0, 0);\n        you.drawSceneControl(365, 48);\n        progEquipSpecs();\n        for (var i = 0; i < programsArr.length; i++) {\n            programsArr[i].run();\n        }\n        \n        \n    };\n    \n    this.missionsDraw = function() {\n        background(4, 71, 12);\n        Charlie.run();\n        \n    };\n    \n    this.draw = function() {\n        background(4, 71, 12);\n    };\n    this.getArr = function() {\n        if (this.arr[0] === 0) {\n            if (this.arr[1] === 0) {\n                this.draw = this.titleDraw;\n            }\n        } else if (this.arr[0] === 1) {\n            if (this.arr[1] === 0) {\n                this.draw = this.emailDraw;\n            }\n        } else if (this.arr[0] === 2) {\n            if (this.arr[1] === 0) {\n                this.draw = this.shopDraw;\n            }\n        } else if (this.arr[0] === 3) {\n            if (this.arr[1] === 0) {\n                this.draw = this.progEquipDraw;\n            }\n        } else if (this.arr[0] === 4) {\n            if (this.arr[1] === 0) {\n                //this.draw = this.progEquipDraw;\n            }\n        } else if (this.arr[0] === 5) {\n            if (this.arr[1] === 0) {\n                this.draw = this.missionsDraw;\n            }\n        }\n    }; this.getArr();\n    this.run = function() {\n        this.draw();\n    };\n};\n\nvar title = new scene([0, 0]);\nvar email = new scene([1, 0]);\nvar shop = new scene([2, 0]);\nvar progEquip = new scene([3, 0]);\n\nvar researchScene = new scene([4, 0]);\nvar missionScene = new scene([5, 0]);\n\n\n\nscenes.push(title);\nscenes.push(email);\nscenes.push(shop);\nscenes.push(progEquip);\nscenes.push(researchScene);\nscenes.push(missionScene);\n\n\n\nvar runScene = function() {\n    sceneControls = false;\n    for (var i = 0; i < scenes.length; i ++) {\n        if (scenes[i].arr[0] === currentScene[0] && scenes[i].arr[1] === currentScene[1]) {\n            scenes[i].run();\n        }\n    }\n};\n\ndraw = function() {\n    runScene();\n};\nvar programEquipper = function() {\n    for (var i = 0; i < programsArr.length; i++) {\n        if (programsArr[i].miaCheck()) {\n            var avail = you.totalRam - you.equipmentWeight;\n            var required = programsArr[i].currentCost;\n            \n            if (!programsArr[i].equipped) {\n            if (avail >= required) {\n                you.equipmentWeight += programsArr[i].currentCost;\n                programsArr[i].equipped = !programsArr[i].equipped;\n            }\n            } else {\n                you.equipmentWeight -= programsArr[i].currentCost;\n                programsArr[i].equipped = !programsArr[i].equipped;\n            }\n        }\n    }\n};\nvar locationsCheckFunction = function() {\n    if (sceneControls) {\n    if (mia([170, 15, 80, 16])) {\n            println(\"127.0.0.1\");\n        } else if (mia([170, 35, 80, 16])) {\n            currentScene[0] = 3;\n            currentScene[1] = 0;\n        } else if (mia([170, 65, 80, 16])) {\n            currentScene[0] = 5;\n            currentScene[1] = 0;\n        } else if (mia([330, 15, 80, 16])) {\n            currentScene[0] = 2;\n            currentScene[1] = 0;\n        } else if (mia([330, 35, 80, 16])) {\n            println(4);\n        } else if (mia([330, 65, 80, 16])) {\n            currentScene[0] = 1;\n            currentScene[1] = 0;\n        } else if (mia([490, 15, 80, 16])) {\n            println(6);\n        } else if (mia([490, 35, 80, 16])) {\n            println(7);\n        } else if (mia([490, 65, 80, 16])) {\n            //println(8);\n        }\n    }\n};\nmouseClicked = function() {\n    if (currentScene[0] === 0 && currentScene[1] === 0) {\n        currentScene[0] = 1;\n        \n    } else if (currentScene[0] === 1 && currentScene[1] === 0) {\n        if (!email.infoDrawn) {\n            email.infoDrawn = true;\n        } else {\n            locationsCheckFunction();\n            \n        }\n    } else if (currentScene[0] === 2 && currentScene[1] === 0) {\n        if (mia([247, 167, 20, 20])) {\n            you.updateMb();\n        }\n        for (var i = 0; i < cpuArr.length; i++) {\n            if (cpuArr[i].miaCheck()) {\n                var nextAmount = cpuArr[i].costs[1 + cpuArr[i].level[0]];\n                if (you.money >= nextAmount) {\n                    cpuArr[i].upgrade(you.money);\n                    you.money -= nextAmount;\n                }\n            }\n        }\n        \n        for (var i = 0; i < ramArr.length; i++) {\n            if (ramArr[i].miaCheck()) {\n                var nextAmount = ramArr[i].costs[1 + ramArr[i].level[0]];\n                if (you.money >= nextAmount) {\n                    ramArr[i].upgrade(you.money);\n                    you.money -= nextAmount;\n                }\n            }\n        }\n        \n        for (var i = 0; i < HDArr.length; i++) {\n            if (HDArr[i].miaCheck()) {\n                var nextAmount = HDArr[i].costs[1 + HDArr[i].level[0]];\n                if (you.money >= nextAmount) {\n                    HDArr[i].upgrade(you.money);\n                    you.money -= nextAmount;\n                }\n            }\n        }\n        \n        locationsCheckFunction();\n    } else if (currentScene[0] === 3 && currentScene[1] === 0) {\n        locationsCheckFunction();\n        programEquipper();\n    }\n};\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+    "configVersion": 0,
+    "created": "2026-04-18T00:48:29.719982Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        1,
+        6
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        13,
+        46
+      ],
+      [
+        47,
+        75
+      ],
+      [
+        77,
+        79
+      ],
+      [
+        80,
+        93
+      ],
+      [
+        97,
+        159
+      ],
+      [
+        160,
+        162
+      ],
+      [
+        165,
+        217
+      ],
+      [
+        218,
+        220
+      ],
+      [
+        223,
+        272
+      ],
+      [
+        273,
+        275
+      ],
+      [
+        278,
+        315
+      ],
+      [
+        317,
+        319
+      ],
+      [
+        320,
+        322
+      ],
+      [
+        324,
+        340
+      ],
+      [
+        344,
+        573
+      ],
+      [
+        577,
+        659
+      ],
+      [
+        660,
+        662
+      ],
+      [
+        728,
+        742
+      ],
+      [
+        780,
+        789
+      ],
+      [
+        790,
+        794
+      ],
+      [
+        795,
+        802
+      ],
+      [
+        803,
+        812
+      ],
+      [
+        814,
+        818
+      ],
+      [
+        820,
+        822
+      ],
+      [
+        823,
+        849
+      ],
+      [
+        850,
+        852
+      ],
+      [
+        874,
+        881
+      ],
+      [
+        883,
+        885
+      ],
+      [
+        886,
+        903
+      ],
+      [
+        904,
+        930
+      ],
+      [
+        931,
+        981
+      ]
+    ],
+    "id": "5882456490491904"
+  },
+  "slug": "decker-wmouse",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "Decker w/Mouse",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Decker w/Mouse",
+  "upVoted": false,
+  "url": "/computer-programming/decker-wmouse/5513069037273088",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}
