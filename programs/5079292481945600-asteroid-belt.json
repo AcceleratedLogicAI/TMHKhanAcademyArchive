@@ -1,0 +1,193 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-09-19T12:27:33.356228Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_460330406411328152379375",
+    "kaid": "kaid_460330406411328152379375",
+    "nickname": "Captain Longtreader",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/ThornSeaclaw/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5079292481945600",
+  "imagePath": "/computer-programming/asteroid-belt/5079292481945600/4951718251249664.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOOA7_KCCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//background\n//[\nfunction planet(x, y, s, c, r){\npushMatrix();\n    translate(x, y);\n    scale(s);\n    rotate(x/4);\n   \n    for(var i = 0; i<120; i+=1.0){\n        noStroke();\n        fill(c, 30);\n        ellipse(0, 0, i, i);\n        \n    }\n\nstroke (c);\nfor (var x = 0; x <134; x += 0.6) {\n    fill (16, 34, 59, 6);\n    ellipse (0, 0, x, x);\n}\n    if(r===0){\n    for(var i = -15; i<15; i+=5.1){\n    stroke(219, 217, 215, 50);\n    noFill();\n    strokeWeight(1.5);\n    arc(0, i, 200, 8, -47, 231);\n    }\n    }\n    popMatrix();\n    \n    noStroke();\n}    \n\nfunction Star(x, y){\n    this.x = x;\n    this.y = y;\n    this.w = random(1, 6);\n}\nStar.prototype.draw = function() {\n    noStroke();\n    for(var i = 0; i<this.w; i+=0.2){\n        fill(255, 10);\n        ellipse(this.x, this.y, i, i);\n    }\n};\nvar stars = [];\n\nfunction setGradient2(x, y,w, h, color1, color2){\n    noFill();\n    for(var i = y; i <= y + h; i++) {\n        \n      var inter = map(i, y, y + h, 0, 1);\n      \n      var c = lerpColor(color1, color2, inter);\n      \n      stroke(c);\n      \n      strokeWeight(2);\n      \n      line(x, i, x+w, x+w);\n      line(i, x, x+w, x+w);\n    }\n    \n}\n\nsetGradient2(0, 0, 600, 600, color(98, 11, 179), color(3, 6, 8));\n\n\nfor(var i = 0; i<1500; i++){\n    stars.push(new Star(random(0, 600), random(0, 600)));\n}\nfor(var i = stars.length-1; i>0; i--){\n    stars[i].draw();\n}\n\nplanet(289, 169, 0.3, color(255, 0, 179));\nplanet(137, 169, 1.0, color(0, 77, 255), 0);\nplanet(512, 360, 1.8, color(0, 255, 230), 0);\nplanet(45, 433, 1.8, color(13, 0, 255));\n\n//]\n\n//background(0);\n\nvar img = get();\n\nvar scene = \"logo\", \nclicked = false, \nkeys = [], \nlose = false, \nshake = 0, \nscore = 0;\n\nfunction Trail(x, y, c){\n    this.x = x;\n    this.y = y;\n    this.w = random(10, 15);\n    this.o = random(50, 150);\n    this.xv = random(-1.5, -2);\n    this.yv = random(-1, 1);\n    this.c = c;\n}\nTrail.prototype.draw = function() {\n    noStroke();\n    fill(this.c, this.o);\n    ellipse(this.x, this.y, this.w, this.w);\n    \n    this.w-=0.2;\n    this.o-=2;\n    this.x+=this.xv;\n    this.y+=this.yv;\n};\nvar trail = [];\nvar trail2 = [];\n\nfunction Explo(x, y, c, w){\n    this.x = x;\n    this.y = y;\n    this.w = w;\n    this.c = c;\n    this.o = 300;\n    this.yv = random(-2, -5);\n    this.xv = random(-3, 3);\n}\nExplo.prototype.draw = function() {\n    noStroke();\n    \n    fill(this.c, this.o);\n    ellipse(this.x, this.y, this.w, this.w);\n    \n    this.o-=2.5;\n    this.y+=this.yv;\n    this.x+=this.xv;\n};\nvar explo1 = [];\n\nfunction Player(x, y){\n    this.x = x;\n    this.y = y;\n    this.yv = 0;\n    this.rot = 0;\n    this.rock = false;\n}\nPlayer.prototype.draw = function() {\n    \n    noStroke();\n    fill(235);\n    pushMatrix();\n    translate(this.x, this.y);\n    if(lose){\n        explo1.push(new Explo(random(0, 100), random(0, 10), color(255, 89, 0), random(15, 45)));\n        explo1.push(new Explo(random(0, 100), random(0, 10), color(110, 108, 107), random(10, 20)));\n        \n        for(var i = explo1.length-1; i>0; i--){\n        explo1[i].draw();\n        \n        if(explo1[i].o<0){\n            explo1.splice(i, 1);\n        }\n    }\n    \n    }\n    rotate(this.rot);\n    \n    if(!lose){\n    trail.push(new Trail(random(-6, 2), 16, color(161, 161, 161)));\n    trail.push(new Trail(random(-6, 2), 16, color(255, 115, 0)));\n    trail.push(new Trail(random(-6, 2), 16, color(255, 98, 0)));\n    }\n    else{\n         \n    }\n    \n    for(var i = trail.length-1; i>0; i--){\n        trail[i].draw();\n        \n        if(trail[i].o<0){\n            trail.splice(i, 1);\n        }\n    }\n   \n    fill(61, 61, 61);\n    arc(50, 16, 95, 30, -180, 0);\n    arc(50, 15, 95, 30, 0, 180);\n    \n    fill(138, 138, 138);\n    arc(2, 15, 25,25, -90, 90);\n    \n    \n    fill(255, 0, 0);\n    triangle(80, 4, 110, 15, 80, 27);\n    arc(24, 1, 30, 15, -123, 69);\n    arc(44, 14, 30, 4, -123, 69);\n    arc(24, 29, 30, 15, -65, 121);\n    popMatrix();\n    \n    if(lose){\n        if(this.rock){\n            //this.y = lerp(this.y, 570, 0.1);\n        }\n    //this.rot+=10;\n    //this.y+=5;\n   \n}\n};\nPlayer.prototype.run = function(){\n    this.y+=this.yv;\nif(keys[UP]){\n    this.rot = lerp(this.rot, -35, 0.01);\n    this.yv-=0.15;\n}\nelse if(keys[DOWN]){\n    this.rot = lerp(this.rot, 35, 0.01);\n    this.yv+=0.15;\n}\nelse{\nthis.rot = lerp(this.rot, 0, 0.05);\n}\nthis.yv/=1.03;\nthis.yv = constrain(this.yv, -6, 6);\n\n\n    if(this.y<-31){\n        this.y = 600;\n    }\n    if(this.y>600){\n        this.y = -31;\n    }\n\n};\nPlayer.prototype.col = function(col){\nif(this.x+105>col.x&&this.x<col.x+40&&this.y+22>col.y&&this.y<col.y+30){\n    lose = true;\n    shake = 20;\n    this.rock = true;\n}\n};\nPlayer.prototype.coll = function(col){\nif(this.x+100>col.x&&this.x+10<col.x+col.w&&this.y-10<col.y+col.h&&this.y+20>col.y){\n    lose = true;\n}\n};\nvar player = new Player(30, 280);\n\nfunction Rock(x, y){\n    this.x = x;\n    this.y = y;\n    this.xv = random(-5, -8);\n    this.yv = random(-0.8, 0.8);\n    this.w = random(10, 50);\n    this.rv = random(-5, 5);\n    this.rot = 0;\n    this.opt = random(0, 2);\n}\nRock.prototype.draw = function() {\n    \n    pushMatrix();\n    translate(this.x+20, this.y+20);\n    scale(4.0);\n    rotate(this.rot);\n    \n    \n    if(this.opt<1){\n        fill(74, 44, 30);\n        beginShape();\n        vertex(-5, 0);\n        vertex(-4, -4);\n        vertex(0, -7);\n        vertex(3, -5);\n        vertex(6, 0);\n        vertex(3, 3);\n        vertex(0, 6);\n        vertex(-4, 3);\n        vertex(-3, 0);\n        endShape();\n    }\n    else{\n        fill(102, 102, 102);\n        beginShape();\n        vertex(-5, 0);\n        vertex(-3, -2);\n        vertex(0, -4);\n        vertex(2, -2);\n        vertex(4, 0);\n        vertex(3, 2);\n        vertex(-2, 5);\n        vertex(-5, 3);\n        vertex(-6, 1);\n        endShape();\n    }\n    popMatrix();\n    \n    this.x+=this.xv;\n    this.y+=this.yv;\n    this.rot+=this.rv;\n    \n    if(lose){\n        //this.yv = -5;\n    }\n};\nvar rocks = [];\n\nfunction Streak(x, y){\n    this.x= x;\n    this.y= y;\n    this.w = random(30, 150);\n    this.xv = random(-10, -14);\n}\nStreak.prototype.draw = function() {\n    noStroke();\n    fill(156, 192, 255, 100);\n    rect(this.x, this.y, this.w, 2, 8);\n    \n    this.x+=this.xv;\n};\nvar streaks = [];\n\nfunction Tunnel(x, y, h){\n    this.x = x;\n    this.y = y;\n    this.h = h;\n    this.w = 50;\n}\nTunnel.prototype.draw = function() {\n    noStroke();\n    fill(115, 58, 0);\n    rect(this.x, this.y,this.w, this.h);\n    \n    if(!lose){\n    this.x-=5;\n    }\n};\nvar tunnel = [];\nvar tunnel2 = [];\n\nvar spawn = 55;\n\nvar lerps = [60000, 700, 0, 16000, 600000, 700, 17000, 1700000, 0];\n\nfunction resetGame(){\n    lerps[0] = 600;\n    lose = false;\n    player.y = 280;\n    player.rot = 0;\n    player.yv = 0;\n    explo1 = [];\n    rocks = [];\n    spawn = 20;\n    tunnel = [];\n    tunnel2 = [];\n    score = 0;\n    player.rock = false;\n}\n\nfunction System(x, y){\n    this.x = x;\n    this.y = y;\n    this.r = 0;\n    this.rv = random(-3, 3);\n    this.xv = random(-1, 1);\n    this.yv = random(-1.3, 1.3);\n    this.w = random(5, 20);\n    this.o = random(100, 300);\n}\nSystem.prototype.draw = function() {\n    noStroke();\n    pushMatrix();\n    rectMode(CENTER);\n    translate(this.x, this.y);\n    rotate(this.r);\n    fill(255, 0, 0, this.o);\n    rect(0, 0, this.w, this.w);\n    rectMode(CORNER);\n    popMatrix();\n    \n    this.x+=this.xv;\n    this.y+=this.yv;\n    this.r+=this.rv;\n    this.o-=3.5;\n};\nvar parts = [];\n\nvar Trans = {\n    run: false, \n    \n    speed: 8,\n    s: \"\",\n    \n    y1: -300, \n    y2: 600\n    \n    \n};\nfunction reset(){\n    \n    Trans.speed = 8;\n    \n    Trans.y1 = -299;\n    Trans.y2 = 599;\n    \n}\nfunction trans(){\n    noStroke();\n    fill(0);\n    rect(-100, Trans.y1, 800, 300);\n    rect(-100, Trans.y2, 800, 300);\n    fill(186, 186, 186);\n    rect(-3, Trans.y1+290, 610, 10);\n    rect(-3, Trans.y2, 610, 10);\n    if(Trans.y1>=0){\n        Trans.speed = -8;\n        \n        for(var i = 0; i<130; i++){\n            parts.push(new System(random(0, 600), 300));\n        }\n        if(Trans.s===\"play\"){\n                resetGame();\n            }\n        scene = Trans.s;\n        \n    }\n    \n    if(Trans.y1<=-300){\n        Trans.speed = 0;\n        \n    }\n    \n    Trans.y1+=Trans.speed;\n    Trans.y2-=Trans.speed;\n    \n}\nfunction runTrans(s){\n    Trans.s = s;\n    reset();\n    Trans.run = true;\n}\n\nfunction button(x, y, w, s, tx, ts, c, r){\n    noStroke();\n    fill(c);\n    pushMatrix();\n    translate(x, y);\n    rotate(r);\n    \n    ellipse(0, 0, w, w);\n    for(var i = 0; i<w; i+=2.5){\n        fill(255, 5);\n        ellipse(0, 0, i, w);\n    }\n    \n    \n    fill(26, 0, 255);\n    textSize(ts);\n    text(tx, 0, 0);\n    \n    \n    for(var i = -15; i<15; i+=5.1){\n    stroke(219, 217, 215, 50);\n    noFill();\n    strokeWeight(1.5);\n    arc(0, i, w*1.48, 8, -47, 231);\n    }\n    popMatrix();\n    \n    if(dist(mouseX, mouseY, x, y)<w/2){\n        fill(0, 110);\n        ellipse(x, y, w, w);\n        cursor(\"Pointer\");\n        if(clicked){\n            runTrans(s);\n            \n            \n            if(s!==\"menu\"){\n                //MAX = 300;\n                //AMOUNT = 0;\n                //lerps[6] = 800;\n                //lerps[8] = 800;\n                //lerps[7] = 800;\n                //lerps[5] = 7000;\n            }\n        }\n    }\n}\nfunction txt(tx, x, y, ts, sc, c1, c2){\n    textAlign(CENTER, CENTER);\n    textSize(ts);\n    //textFont(createFont(tf));\n    for(var i = 0; i < 368; i+= 2) {\n        fill(c1, 10);\n        text(tx, (sin(i) * sc)+x, (cos(i) * sc)+y);\n    }\n                            \n    fill(c2);\n    text(tx,  x, y);\n}\n\nvar scores = [\n    {\n        Name: \"The Witch King of Angmar\",\n        Score: 179\n    }, \n    {\n        Name: \"Samwise #JesusIsKing\",\n        Score: 195\n    },\n    {\n        Name: \"Hawkeye\",\n        Score: 152\n    },\n    {\n        Name: \"Captain Longtreader\",\n        Score: 256\n    }, \n    {\n        Name: \"Prof. P\",\n        Score: 173\n    },\n    {\n        Name: \"TDJ\",\n        Score: 176\n    }\n];\nscores.sort(function(a, b) {\n    return b.Score - a.Score;\n});\n\nvar y = 0, ys = 2;\n\nfunction play(){\n    y  = 300+sin(frameCount*1)*170;\n    pushMatrix();\n    translate(random(-shake, shake), random(-shake, shake));\n    for(var i = trail2.length-1; i>0; i--){\n        trail2[i].draw();\n        \n        if(trail2[i].o<0){\n            trail2.splice(i, 1);\n        }\n    }\n    \n    if(!lose){\n        fill(255, 80);\n        textSize(200);\n        text(score, 300, 300);\n    }\n    \n    for(var i = streaks.length-1; i>0; i--){\n        streaks[i].draw();\n        \n        if(streaks[i].x<-300){\n            streaks.splice(i, 1);\n        }\n    }\n    \n    \n    if(frameCount%spawn===0&&!lose){\n        streaks.push(new Streak(600, random(0, 580)));\n        if(score<=50||score>=125){\n        rocks.push(new Rock(700, random(0, 600)));\n        }\n        score++;\n    }\n    for(var i = rocks.length-1; i>0; i--){\n        rocks[i].draw();\n        \n        player.col(rocks[i]);\n        \n        if(rocks[i].x<-100){\n            rocks.splice(i, 1);\n        }\n    }\n    \n    for(var i = tunnel.length-1; i>0; i--){\n           tunnel[i].draw();\n            player.coll(tunnel[i]);\n            if(tunnel[i].x<-100){\n                tunnel.splice(i, 1);\n            }\n        }\n        for(var i = tunnel2.length-1; i>0; i--){\n            tunnel2[i].draw();\n            player.coll(tunnel2[i]);\n            if(tunnel2[i].x<-100){\n                tunnel2.splice(i, 1);\n            }\n        }\n    \n    player.draw();\n    \n    popMatrix();\n    \n    if(!lose){\n        player.run();\n        \n        if(score>50&&score<125||score>200){\n        tunnel.push(new Tunnel(600, 0, y-200));\n        tunnel2.push(new Tunnel(600, y+200, 600));\n        }\n        \n        \n    }\n    else{\n        noStroke();\n        fill(255, 90);\n        rect(lerps[0], 150, 600, 300);\n        button(lerps[0]+300, 305, 100, \"play\", \"Replay\", 24, color(0, 17, 255));\n        button(lerps[0]+155, 360, 100, \"menu\", \"Menu\", 24, color(0, 17, 255), -20);\n        button(lerps[0]+450, 360, 100, \"lead\", \"Lead\", 24, color(0, 17, 255), 20);\n        \n        txt(\"Run Terminated\", lerps[0]+300, 190,40, 3.5, color(0, 4, 255), color(255, 255, 255));\n        txt(\"Score - \"+score, lerps[0]+300, 230,30, 3.5, color(0, 4, 255), color(255, 255, 255));\n        \n        lerps[0] = lerp(lerps[0], 0, 0.05);\n    }\n    \n    shake = lerp(shake, 0, 0.06);\n}\nfunction menu(){\n    txt(\"ASTEROID\", 300, 95, 80, 3.0, color(105, 105, 105), color(13, 4, 186));\n    txt(\"BELT\", 300, 183, 130, 3.0, color(105, 105, 105), color(0, 174, 255));\n    \n    noStroke();\n    button(300, 400, 140, \"play\", \"Play\", 36, color(0, 255, 43), 0);\n    button(175, 500, 140, \"lead\", \"Lead\", 36, color(2, 204, 96), -20);\n    button(425, 500, 140, \"how\", \"How\", 36, color(0, 255, 208), 20);\n}\nfunction lead(){\n    button(220, lerps[3], 100, \"menu\", \"Menu\", 30, color(0, 98, 255), -10);\n    button(380, lerps[4], 100, \"play\", \"Play\", 30, color(0, 98, 255), 10);\n    \n    txt(\"LEAD\", 300, lerps[1], 80, 2.5, color(0, 255, 38), color(9, 0, 255));\n    \n    for(var i = 0; i < scores.length; i++) {\n        textSize(25);\n        textAlign(RIGHT, RIGHT);\n        fill(255);\ntext(scores[i].Name+\"      \"+scores[i].Score, 465, 200 + i * 45);\n        }\n        \n        textAlign(CENTER, CENTER);\n    \n    lerps[1] = lerp(lerps[1], 80, 0.08);\n    lerps[2] = lerp(lerps[2], 200, 0.06);\n    lerps[3] = lerp(lerps[3], 530, 0.05);\n    lerps[4] = lerp(lerps[4], 530, 0.05);\n}\nfunction how(){\n    button(300, 480, 150, \"menu\", \"Menu\", 35, color(15, 15, 15), 0);\n    txt(\"How\", 300, 80, 90, 2.5, color(130, 128, 128), color(0, 191, 255));\n    fill(255);\n    textSize(25);\n    text(\"Arrow keys/mouse to move;\\ndon't hit asteroids\\ndon't crash in tunnels\", 300, 250);\n}\nfunction logo(){\n    ys++;\n    \n    fill(255);\n    textSize(40);\n    textFont(createFont(\"Tahoma Bold\"));\n    text(\"Captain\", 300, lerps[5]);\n    text(\"Longtreader\", 300, lerps[6]);\n    \n    textSize(50);\n    textFont(createFont(\"Tahoma Bold Italics\"));\n    text(\"PRESENTS\", 300, lerps[7]);\n    \n    rectMode(CENTER);\n    rect(300, 310, lerps[8], 2);\n    rectMode(CORNER);\n    \n    lerps[5] = lerp(lerps[5], 160, 0.08);\n    lerps[6] = lerp(lerps[6],205, 0.08);\n    lerps[7] = lerp(lerps[7],280, 0.08);\n    \n    if(ys>150){\n        lerps[8] = lerp(lerps[8], 150, 0.1);\n    }\n    \n    if(ys===200){\n        runTrans(\"menu\");\n    }\n}\n\ndraw = function() {\n    image(img, 0, 0);\n    textAlign(CENTER, CENTER);\n    textFont(createFont(\"Tahoma Bold Italics\"));\n    cursor(ARROW);\n    \n    switch(scene){\n        case \"play\":\n            play();\n        break;    \n        case \"menu\":\n            menu();\n        break;   \n        case \"lead\":\n            lead();\n        break;    \n        case \"how\":\n            how();\n        break;   \n        case \"logo\":\n            logo();\n        break;    \n    }\n    \n    clicked = false;\n    \n    for(var i = parts.length-1; i>0; i--){\n        parts[i].draw();\n        \n        if(parts[i].o<0){\n            parts.splice(i, 1);\n        }\n    }\n    \n    if(Trans.run){\n        trans();\n    }\n};\n\nmouseClicked = function(){\nclicked = true;\n};\nkeyPressed = function(){\nkeys[keyCode] = true;\n};\nkeyReleased = function(){\nkeys[keyCode] = false;\n};\n",
+    "configVersion": 4,
+    "created": "2023-03-10T21:44:46.572242Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        1,
+        80
+      ],
+      [
+        93,
+        101
+      ],
+      [
+        102,
+        111
+      ],
+      [
+        115,
+        123
+      ],
+      [
+        124,
+        133
+      ],
+      [
+        136,
+        142
+      ],
+      [
+        143,
+        204
+      ],
+      [
+        230,
+        236
+      ],
+      [
+        237,
+        241
+      ],
+      [
+        244,
+        253
+      ],
+      [
+        254,
+        299
+      ],
+      [
+        302,
+        307
+      ],
+      [
+        308,
+        314
+      ],
+      [
+        317,
+        322
+      ],
+      [
+        323,
+        331
+      ],
+      [
+        339,
+        352
+      ],
+      [
+        354,
+        363
+      ],
+      [
+        364,
+        379
+      ],
+      [
+        382,
+        392
+      ],
+      [
+        393,
+        400
+      ],
+      [
+        401,
+        430
+      ],
+      [
+        431,
+        435
+      ],
+      [
+        437,
+        482
+      ],
+      [
+        483,
+        494
+      ],
+      [
+        522,
+        524
+      ],
+      [
+        528,
+        616
+      ],
+      [
+        617,
+        625
+      ],
+      [
+        626,
+        645
+      ],
+      [
+        646,
+        652
+      ],
+      [
+        653,
+        681
+      ],
+      [
+        722,
+        724
+      ],
+      [
+        725,
+        727
+      ],
+      [
+        728,
+        730
+      ]
+    ],
+    "id": "4951718251249664"
+  },
+  "slug": "asteroid-belt",
+  "spinoffCount": 8,
+  "sumVotesIncremented": 113,
+  "title": "Asteroid Belt",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Asteroid Belt",
+  "upVoted": false,
+  "url": "/computer-programming/asteroid-belt/5079292481945600",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

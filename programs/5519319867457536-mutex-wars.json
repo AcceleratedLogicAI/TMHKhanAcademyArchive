@@ -1,0 +1,241 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2015-11-17T20:03:50.20442Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_299166451329195476347369",
+    "kaid": "kaid_299166451329195476347369",
+    "nickname": "Ben Rowan",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/rowandbq/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5519319867457536",
+  "imagePath": "/computer-programming/mutex-wars/5519319867457536/5724160613416960.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOjgrPnmCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//If you don't have the font Chiller, I believe its a free download so downloading it first might make the game more enjoyable.\n\n/***      UPDATE!!! MORE LEVELS NOW AVAILABLE***/\n\n//Credit to Brad Rowan for inspiration, game idea,and the model which this is based off of.\n\n\nvar game = \"main\";\nvar keys = [];\nvar cc = 10000;\nvar cantAlpha = 0;\nvar levelArray = 0;\nvar missionAcc = false;\nvar missionFail = false;\nvar goUpgrade = false;\nvar goAlpha = 0;\nvar chill = createFont(\"Chiller\");\nvar ser = createFont(\"serif\");\ntextFont(ser);\nvar howText = \"Use arrow keys to steer. Up arrow key to shoot.\\n\\n                                          Story: \\n\\n   You are living peacefully on your home planet of Korage, learning the ins and outs of leading a fighter squadron. For hundreds of years your world has been at peace, and your job of being a fighter pilot is looked down upon by most, but you keep your head up and train one of the best squadrons ever. But one day, your planet's intelligence unit picks up hundreds of monsters called Mutex heading toward your planet.  Your people believe they're doomed as this massive attack force bears down on your home. Your squadron and your planet's small fleet of Koragian fighters are immediately dispatched to intercept and attempt to destroy the Mutex fleet. Can you lead your squadron and successfully stop the Mutex, or will the Mutex and their massive fleet wipe you out like nothing? \";\n\nkeyPressed = function() {\n  keys[keyCode] = true;  \n};\nkeyReleased = function() {\n  keys[keyCode] = false;  \n};\n\nvar lastTime = 0;\nvar fps = 60;\nvar lastFrame = 0;\nvar textFPS = function() {\n    if(frameCount>10) {\n    var now = millis();\n    if (now - lastTime > 10) {\n        fps = round(1000 * (frameCount - lastFrame) / (now - lastTime));\n        lastTime = now;\n        lastFrame = frameCount;\n    }\n    fill(255, 0, 0);\n    textSize(15);\n    //text(\"fps: \"+fps, 350, 40); \n    }\n};\n\nvar star = function(x, y, s) {\n   this.x = random(x-25, x+25);\n   this.y = random(y-25, y+25);\n   this.s = s;\n};\nstar.prototype.draw = function(x, y) {\n    noStroke();\n    pushMatrix();\n    translate(x, y);\n    fill(214, 255, 255);\n    ellipse(this.x, this.y, this.s, this.s);\n    popMatrix();\n};\nvar stars = [];\nfor(var i = 0;i<width;i+=40) {\n for(var e = 0;e<height;e+=40) {\n   stars.push(new star(i, e, random(2, 7))); \n }\n}\nvar sky = function() {};\nsky.prototype.draw = function(x, y) {\n   background(0);\n   pushMatrix();\n   translate(x, y);\n   for(var i = stars.length-1;i>=0;i--) {\n    var s = stars[i];\n    s.draw();\n    if(s.x>width-x) {\n        s.x-=width;\n    }\n    if(s.x<-x) {\n        s.x+=width;\n    }\n    if(s.y>height-y) {\n        s.y-=height;\n    }\n    if(s.y<-y) {\n        s.y+=height;\n    }\n   }\n   popMatrix();  \n};\nsky.prototype.re = function() {\n  for(var i = stars.length-1;i>=0;i--) {\n     stars.splice(i, 1);\n }\nfor(var i = width;i>=0;i-=40) {\n for(var e = height;e>=0;e-=40) {\n   stars.push(new star(i, e, random(2, 7))); \n }\n}  \n};\nvar sky1 = new sky();\n\n\nvar drawButton = function(t, x, y, s, func){\n    var word = [];\n    var c = 200;\n    if(mouseX>x&&mouseX<x+s*t.length/1.5&&mouseY>y-s&&mouseY<y) {\n    c=255;\n    if(mouseIsPressed) {\n     func();   \n    }\n}\n    for(var i = 0;i< t.length;i++){\n        word[i] = t.charAt(i);\n        textSize(s);\n        fill(c);\n        if(word[i]!==\"I\") {\n            text(word[i], x+i*s/1.5, y);\n        }else{\n          text(word[i], x+i*s/1.5+s/4, y);  \n        }\n}\n\n};\n\n\n\nvar button = function(x, y, size, t) {\n    this.origX = x;\n    this.origY = y;\n  this.x = x;\n  this.y = y;\n  this.onClick = function() {};\n  this.size = size;\n  this.t = t;\n  this.f = 0;\n  this.diff = 0;\n};\nbutton.prototype.draw = function(func) {\n    this.onClick = func;\n    textAlign(CENTER, CENTER);\n    fill(200, 225, 255);\n    textSize(this.size);\n    if(this.f>360) {\n     this.f = 0;   \n    }\n    for(var e = 0;e<2;e++) {\n    for(var i = 0; i < this.t.length; i ++) {\n        var x = this.t.length/2.7*this.size/2-i*this.size/2;\n        var y = this.diff*tan((this.f-i*50));\n        x+=15*cos(this.f-i*50);\n        if(this.isMouseInside()) {\n            this.f+=1.0;\n            this.diff = 5;\n        }else{\n         this.f -=(20+this.f)/200;\n             this.diff-=this.diff/10;\n             if(this.diff<1) {\n              this.diff = 0;   \n             }\n        }\n     text(this.t[i], this.x-x-e*3, this.y+y-e*3);   \n    }\n    }\n    textAlign(LEFT, BOTTOM);\n};\nbutton.prototype.isMouseInside = function() {\n    return mouseX > this.x-this.size && \n    mouseX < this.x+this.size && \n    mouseY > this.y-this.size/3 && \n    mouseY < this.y+this.size/3;\n           \n};\nbutton.prototype.handleMouseClick = function() {\n    if (this.isMouseInside()) {\n        this.onClick();\n    }\n};\nvar playButton = new button(200, 250, 50, [\"P\", \"L\", \"A\", \"Y\"], \"play\", \"main\");\nvar howButton = new button(200, 300, 50, [\"H\", \"O\", \"W\", \"\", \"T\", \" \", \"O\"], \"how\", \"main\");\nvar mainButton = new button(200, 350, 50, [\"B\", \"A\", \"C\", \"K\"], \"main\", \"how\");\n\nmouseClicked = function() {\n  playButton.handleMouseClick();\n  howButton.handleMouseClick();\n  mainButton.handleMouseClick();\n};\n\n\nvar drawFighter = function(x, y, c) {\n    rectMode(CENTER);\n    noStroke();\n    //frame\n    fill(c[0], c[1], c[2]);\n    rect(x, y, 50, 30); \n    triangle(x, y-17, x-25, y-15, x+25, y-15);\n    triangle(x, y+19, x-25, y+15, x+25, y+15);\n    //cockpit\n    fill(255);\n    rect(x, y+5, 10, 33, 4);\n    fill(0);\n    rect(x, y+7, 10, 25, 4);\n    //wings\n    fill(255);\n    rect(x-25, y, 5, 35, 3);\n    rect(x+25, y, 5, 35, 3);\n    fill(c[0], c[1], c[2]);\n    quad(x-27, y-15, x-45, y-18, x-43, y+2, x-27, y+2);\n    quad(x-27, y+10, x-32, y+10, x-43, y+2, x-27, y+2);\n    \n    quad(x+27, y-15, x+45, y-18, x+43, y+2, x+27, y+2);\n    quad(x+27, y+10, x+32, y+10, x+43, y+2, x+27, y+2);\n    //tail\n    fill(255);\n    rect(x, y+27, 5, 10);\n    fill(c[0], c[1], c[2]);\n    rect(x, y+28, 3, 12);\n    \n    \n};\n\nvar drawEnemy = function(x, y, c) {\n    rectMode(CENTER);\n    noStroke();\n    //frame\n    fill(c[0], c[1], c[2]);\n    rect(x, y, 40, 24); \n    triangle(x, y-15, x-20, y-12, x+20, y-12);\n    triangle(x, y+18, x-20, y+12, x+20, y+12);\n    //wings\n    fill(c[0], c[1], c[2]);\n    quad(x-20, y-12, x-45, y-2, x-43, y+23, x-20, y+12);\n    quad(x+20, y-12, x+45, y-2, x+43, y+23, x+20, y+12);\n    //tail\n    fill(0);\n    rect(x, y+24, 3, 14);\n    \n    \n};\n\nvar drawShieldBar = function(x, y, amount) {\n  noStroke();\n  rectMode(CORNER);\n  fill(190);\n  quad(x, y, x+5, y+15, x+85, y+15, x+80, y);\n  quad(x+5, y+15, x+8, y+24, x+48, y+24, x+45, y+15);\n  fill(200, 0, 0);\n  rect(x+5, y+2, amount/1.4, 10);\n  fill(200, 0, 0);\n  textSize(10);\n  text(\"SHIELD\", x+7, y+22);\n  rectMode(CENTER);\n  \n    \n};\n\nvar drawBar = function(x, y, value, min, max) {\n  rectMode(CORNER);\n  fill(180);\n  strokeWeight(2);\n  stroke(20);\n  rect(x, y, 60, 12, 2);\n  noStroke();\n  fill(255-((value-min)*255/(max-min)), (value-min)*255/(max-min), 0);\n  rect(x+1, y+1, (value-min)*60/(max-min), 11, 2); \n  \n    \n};\n\nvar fighter = function(x, y, c, k, bDam, shotSpeed, armor, user, enemy) {\n  this.x =x;\n  this.y =y;\n  this.user = user;\n  this.kills=0;\n  this.armor = armor;\n  if(this.user) {\n      this.shieldReg = 0;\n      this.shieldMax = 0;\n      this.shield = this.shieldMax;\n  }else{\n   this.shield = 0;\n   this.shieldReg = 0;\n  }\n  this.enemy = enemy;\n  this.damage = 0;\n  this.rot = 0;\n  if(this.enemy) {\n   this.rot = 180;   \n  }\n  this.c = c;\n  this.k = k;\n  this.vel =random(-1.5, -2.2);\n  if(user) {\n   this.vel = -2.1;   \n  }\n  this.steer = 0;\n  this.setParts = false;\n  this.px = [];\n  this.py = [];\n  this.pr = [];\n  this.bullets = [];\n  this.shotSpeed = shotSpeed;\n  \n  this.shotCount= 0;\n  this.hitTimer = 0;\n  this.bDam= bDam;\n  \n};\nfighter.prototype.draw = function() {\n    pushMatrix();\n    if(this.user) {\n    translate(200, 200);\n    }else{\n    translate(this.x, this.y);    \n    }\n    if(this.damage<100) {\n        if(!this.user) {\n         fill(this.c[0]*5, this.c[1]*5, this.c[2]*5);\n         textSize(14);\n         text(round(this.damage)+\"%\", -20, -10);\n         textSize(10);\n         text(\"DMG\", 6, -10);\n        }\n    rotate(this.rot);\n    scale(1/3);\n    if(!this.enemy) {\n    drawFighter(0, 0, this.c);\n    }else{\n     drawEnemy(0, 0, this.c);\n    }\n    }else{\n        this.hitTimer ++;\n      if(!this.setParts) {\n            this.setParts= true;\n         for(var i =0;i<15;i++) {\n          this.px[i]=0;\n          this.py[i]=0;\n          this.pr[i]=random(0, 360);\n         }\n        }\n        for(var i = 0;i<this.px.length;i++) {\n            this.px[i]+=3*cos(this.pr[i]);\n            this.py[i]+=3*sin(this.pr[i]);\n          fill(this.c[0], this.c[1], this.c[2], 255-this.hitTimer*5);\n          pushMatrix();\n          translate(this.px[i], this.py[i]);\n          rotate(frameCount*2);\n          noStroke();\n         rect(0, 0, 7, 7);\n         popMatrix();\n         if(this.hitTimer>50) {\n          this.deleteMe = true;   \n         }\n        }  \n    }\n    popMatrix();\n    \n    \n    \n};\nfighter.prototype.move = function() {\n    var f = 1;\n    if(fps>1) {\n        var f = 60/fps;\n    }\n    this.y+=this.vel*cos(this.rot)*f;\n    this.x+=this.vel*sin(this.rot-180)*f;\n    this.rot+=this.steer*f;\n    this.steer/=1.13;\n  if(keys[this.k[2]]) {\n   this.steer-=this.vel/10;   \n  }\n  if(keys[this.k[3]]) {\n   this.steer+=this.vel/10;   \n  }\n};\nfighter.prototype.regShield = function() {\n    if(this.shield<0) {\n     this.shield=0;   \n    }\n    if(this.shield<this.shieldMax) {\n  this.shield+=this.shieldReg*this.shieldMax/30;  \n    }\n};\nfighter.prototype.getHit = function(that) {\n    for(var i = 0;i<that.bullets.length;i++) {\n        var b = that.bullets[i];\n        var x = b.x;\n        var y = b.y;\n  if(x>this.x-20&&x<this.x+20&&y>this.y-20&&y<this.y+20&&!b.hit) {\n      if(this.shield > 0) {\n       this.shield-=b.damage;   \n      }else{\n          if(this.damage<100) {\n   this.damage+=b.damage*this.armor;\n   if(this.damage>=100) {\n    that.kills++;   \n   }\n          }\n      }\n   b.hit = true;\n  }\n    }\n    \n};\nvar bullet = function(x, y, r, d, c) {\n     this.x = x;\n     this.y = y;\n     this.r = r;\n     this.hit = false;\n     this.hitTimer = 0;\n     this.setParts = false;\n     this.px = [];\n     this.py = [];\n     this.pr = [];\n     this.deleteMe = false;\n     this.life = 50;\n     this.lived = 0;\n     this.damage = d;\n     this.c = c;\n   };\nbullet.prototype.draw = function() {\n    this.lived++;\n    var f = 1;\n    if(fps>1) {\n        var f = 60/fps;\n    }\n    if(!this.hit) {\n    this.y+=10*cos(this.r)*f;\n    this.x+=10*sin(this.r-180)*f;\n    }\n    \n       if(this.lived>this.life) {\n        this.deleteMe = true;   \n       }\n       if(!this.hit) {\n    fill(this.c[0], this.c[1], this.c[2]);\n    pushMatrix();\n    translate(this.x, this.y);\n    rotate(this.r);\n    rect(0, 0, 2, 6);\n    popMatrix();\n       }else{\n           this.hitTimer++;\n        if(!this.setParts) {\n            this.setParts= true;\n         for(var i =0;i<4;i++) {\n          this.px[i] = this.x;\n          this.py[i]=this.y;\n          this.pr[i]=random(0, 360);\n         }\n        }\n        for(var i = 0;i<this.px.length;i++) {\n            this.px[i]+=3*cos(this.pr[i]);\n            this.py[i]+=3*sin(this.pr[i]);\n          fill(this.c[0], this.c[1], this.c[2], 255-this.hitTimer*25);  \n         ellipse(this.px[i], this.py[i], 2, 2);   \n        }\n        if(this.hitTimer>20) {\n         this.deleteMe = true;   \n        }\n       }\n       \n   };\nfighter.prototype.shoot = function() {\n    if(keys[this.k[0]]&&this.damage<100) {\n        var f = 1;\n    if(fps>1) {\n        var f = 60/fps;\n    }\n        this.shotCount++;\n        if(round(this.shotCount) % (21-this.shotSpeed/5)===0) {\n            var dx = this.x;\n            var dy = this.y;\n            var c = [45, 45, 255];\n            if(this.enemy) {\n             c = [255, 45, 45];   \n            }\n     this.bullets.push(new bullet(dx+12*sin(this.rot+90), dy+12*cos(this.rot-90), this.rot-180, this.bDam, c));\n     this.bullets.push(new bullet(dx-12*sin(this.rot+90), dy-12*cos(this.rot-90), this.rot-180, this.bDam, c));\n    }}else{\n     this.shotCount = -1;   \n    }\n};\nfighter.prototype.drawBullets = function() {\n  for(var i = this.bullets.length-1; i >=0; i --) {\n      var b = this.bullets[i];\n      b.draw(this);\n      if(b.deleteMe) {\n          if(b.hitTarg) {\n            //this.targHits ++;  \n          }\n       this.bullets.splice(i, 1);   \n      }\n    }  \n};\nfighter.prototype.CPU = function(that) {\n    stroke(255, 0, 0);\n    strokeWeight(4);\n    //line(this.x, this.y, that.x, that.y);\n    this.targetRot = 90+atan2(that.y-this.y, that.x-this.x);\n    keys[this.k[0]]=true;\n    if(abs(this.rot-this.targetRot)>300) {\n     keys[this.k[2]]=false;\n     keys[this.k[3]]=false;   \n    }else{\n        if(this.rot<this.targetRot-3||this.rot>this.targetRot+3) {\n    if(this.rot<this.targetRot-3) {\n     keys[this.k[2]]=true;\n     keys[this.k[3]]=false;\n    }\n    if(this.rot>this.targetRot+3){\n     keys[this.k[3]]=true;\n     keys[this.k[2]]=false;\n    }}else{\n     keys[this.k[3]]=false;\n     keys[this.k[2]]=false;   \n    }\n    }\n        \n        \n};\nfighter.prototype.findTarget = function(t) {\n    this.tArray = 0;\n    this.tAmount = Infinity;\n    \n  for(var i = 0; i <t.length; i ++) {\n      var d = abs(t[i].x-200-this.x)+abs(t[i].y-200-this.y);\n    if(d<this.tAmount&&!t[i].hit) {\n        if(abs(this.rot-(90+atan2(t[i].y-this.y, t[i].x-this.x)))<100) {\n        this.tAmount = d;\n        this.tArray = i;\n        }\n    }\n  }\n};\n\nvar fighters = [];\nfighters.push(new fighter(200, 200, [0, 0, 100], [UP, DOWN, RIGHT, LEFT], 3, 30, 1, true, false));\n\nvar enemies = [];\n\n\nvar upgrade = function(up, txtUp, min, max, initC, co, head) {\n   this.initC = initC;\n   this.co = co;\n   this.up = up;\n   this.txtUp = txtUp;\n   this.head = head;\n   this.min = min;\n   this.max = max;\n   this.amount = [];\n   this.selected=[];\n   this.can = [];\n   this.bought = [];\n   for(var i = 0;i<up.length;i++) {\n    this.selected[i] = false; \n    this.can[i]=false;\n    this.amount[i]=(this.max[i]-this.up[i])/10;\n    this.bought[i]=0;\n   }\n};\nupgrade.prototype.draw = function(x, y) {\n       for(var i = 0;i<this.txtUp.length;i++) {\n           var cost = round((this.initC[i]+this.initC[i]*this.co[i]*(this.bought[i]/2)*(this.bought[i]/2))/2);\n       textSize(13);\n       fill(200);\n       text(this.txtUp[i]+\":\", x-20, 25+y+i*30);\n       drawBar(x+100, 15+y+i*30, this.up[i], this.min[i], this.max[i], true); \n       if(this.up[i]<this.max[i]-0.01) {\n       fill(0, 200, 0);\n       rect(x+170, y+14+i*30, 60, 14);\n       fill(60);\n       if(mouseX>x+170&&mouseX<x+230&&mouseY>y+14+i*30&&mouseY<y+14+i*30+14) {\n           fill(200);\n           textSize(18);\n           textAlign(CENTER, CENTER);\n           text(\"Cost :\"+cost, 200, 280);\n           textAlign(LEFT, BOTTOM);\n         fill(255);\n         if(mouseIsPressed) {\n          this.can[i]=true;  \n          if(cc<cost) {\n            cantAlpha = 255;  \n          }\n         }else if (this.can[i]&&this.up[i]<this.max[i]) {\n             if(cc>=cost) {\n            this.can[i]=false;\n            this.up[i]+=this.amount[i];\n            cc-=cost;\n            this.bought[i]++;\n             }\n         }\n       }\n       \n       textSize(13);\n       text(\"UPGRADE\", x+170, y+28+i*30);\n       }else {\n          fill(0, 100, 0);\n          text(\"MAX\", x+118, y+29+i*30);\n         }\n       fill(255, 0, 0, cantAlpha);\n       textSize(16);\n       textAlign(CENTER, CENTER);\n       text(\"NOT ENOUGH CREDITS\", 200, 80);\n       cantAlpha--;\n       textAlign(LEFT, BOTTOM);\n       }\n       textSize(15);\n       fill(200);\n       text(this.head, x-40, y); \n       \n};\nvar f = fighters[0];\nvar gunUpgrade = new upgrade([f.bDam, f.shotSpeed], [\"Bullet Damage\", \"Gun Speed\"], [2, 20], [10, 80], [5000, 5000], [1.7, 1.5], \"Gun Attributes\");\nvar f = fighters[0];\nvar shieldUpgrade = new upgrade([f.shieldMax, f.shieldReg], [\"Shield Strength\", \"Shield Regeneration\"], [0, 0], [200, 0.1], [5000, 5000], [1.4, 1.6], \"Shield Attributes\");\n\nvar paintJobs = [[0, 0, 100], [0, 100, 0], [100, 0, 100], [0, 100, 100], [100, 100, 0], [0, 200, 200], [200, 100, 0], [200, 200, 200], [20, 20, 20]];\nvar paintCosts = [];\nvar paintJob = function() {\n    this.equipped = [];\n    this.costs = [];\n    this.bought = [];\n    this.array = 0;\n    this.can = false;\n    for(var i =0;i<paintJobs.length;i++) {\n     this.equipped[i] = false;\n     this.bought[i] = false;\n     this.costs[i]=5000+i*i*500;\n    }\n    this.equipped[0]=true;\n    this.bought[0]=true;\n    \n};\npaintJob.prototype.draw = function() {\n    pushMatrix();\n    translate(200, 200);\n    rotate(frameCount);\n    drawFighter(0, 0, paintJobs[this.array]);\n    popMatrix();\n    pushMatrix();\n    translate(100, 200);\n    rotate(frameCount);\n    scale(1/3);\n    var backArray = this.array-1;\n    if(backArray<0) {\n     backArray=paintJobs.length-1;   \n    }\n    drawFighter(0, 0, paintJobs[backArray]);\n    popMatrix();\n    pushMatrix();\n    translate(300, 200);\n    rotate(frameCount);\n    scale(1/3);\n    var frontArray = this.array+1;\n    if(frontArray>=paintJobs.length) {\n     frontArray=0;   \n    }\n    drawFighter(0, 0, paintJobs[frontArray]);\n    popMatrix();\n    noFill();\n    strokeWeight(3);\n    stroke(200);\n    if(mouseX>30&&mouseX<50&&mouseY>180&&mouseY<220) {\n     stroke(255);\n     if(mouseIsPressed) {\n      this.can = true;   \n     }else if (this.can){\n      this.can = false;\n      this.array--;\n      if(this.array<0) {\n       this.array = paintJobs.length-1; \n    }\n     }\n    }\n    triangle(30, 200, 40, 220, 40, 180);\n    stroke(200);\n    if(mouseX<370&&mouseX>350&&mouseY>180&&mouseY<220) {\n     stroke(255);\n     if(mouseIsPressed) {\n      this.can = true;   \n     }else if (this.can){\n      this.can = false;\n      this.array++;\n      if(this.array>=paintJobs.length) {\n       this.array = 0; \n    }\n     }\n    }\n    triangle(370, 200, 360, 220, 360, 180);\n    var a = this.array;\n    var costs = [];\n    var buy = false;\n    for(var i = 0;i<this.costs.length;i++) {\n    costs[i] = this.costs[i];\n    }\n    if(!this.bought[this.array]) {\n        fill(200);\n    textSize(16);\n    textAlign(CENTER, BOTTOM);\n    text(\"Cost: \"+this.costs[this.array], 200, 130);\n    textAlign(LEFT, BOTTOM);\n    \n    drawButton(\"PURCHASE\", 135, 300, 25, function() {\n    if(cc>=costs[a]) {\n    fighters[0].c = paintJobs[a];\n    cc-=costs[a];\n    buy = true;\n    }else{\n     cantAlpha = 255; \n    }\n    });\n    if(buy) {\n     this.bought[this.array]=true;\n    }\n    }else if(!this.equipped[this.array]){\n        var equip = false;\n      drawButton(\"EQUIP\", 159, 300, 25, function() {equip = true;});\n      if(equip) {\n       for(var i = 0;i<this.equipped.length;i++) {\n           this.equipped[i]=false;   \n          }\n        this.equipped[this.array]=true;   \n      }\n    }else if (this.equipped[this.array]) {\n     fill(200);\n     textSize(25);\n     textAlign(CENTER, BOTTOM);\n     text(\"EQUIPPED\", 200, 300);\n     textAlign(LEFT, BOTTOM);\n    }\n    fill(255, 0, 0, cantAlpha);\n       textSize(16);\n       textAlign(CENTER, CENTER);\n       text(\"NOT ENOUGH CREDITS\", 200, 80);\n       text(\"NOT ENOUGH CREDITS\", 200, 80);\n       text(\"NOT ENOUGH CREDITS\", 200, 80);\n       cantAlpha-=4;\n       textAlign(LEFT, BOTTOM);  \n    \n    \n};\nvar fightPaintJob = new paintJob();\n\nvar drawMiniMap = function(x, y) {\n    stroke(255);\n    strokeWeight(2);\n    fill(0, 100, 0, 100);\n    rect(x, y, 120, 120, 10);\n    noStroke();\n    pushMatrix();\n    translate(x, y);\n    rotate(fighters[0].rot);\n    fill(252, 252, 252);\n    triangle(0, 0-4, 0-3, 0+4, 0+3, 0+4);\n    popMatrix();\n    for(var i = 1; i < fighters.length; i ++) {\n        var xx = fighters[i].x/10-fighters[0].x/10+x;\n        var yy = fighters[i].y/10-fighters[0].y/10+y;\n        xx=min(x+60, max(x-60, xx));\n        yy=min(y+60, max(y-60, yy));\n    pushMatrix();\n    translate(xx, yy);\n    fill(0, 0, 100);\n    ellipse(0, 0, 4, 4);\n    popMatrix();\n    }\n    for(var i = 0; i < enemies.length; i ++) {\n        var xx = enemies[i].x/20-fighters[0].x/20+x;\n        var yy = enemies[i].y/20-fighters[0].y/20+y;\n        xx=min(x+60, max(x-60, xx));\n        yy=min(y+60, max(y-60, yy));\n    pushMatrix();\n    translate(xx, yy);\n    fill(100, 0, 0);\n    ellipse(0, 0, 4, 4);\n    popMatrix();\n    }\n    \n    \n};\nvar drawFighters = function() {\n   for(var i = fighters.length-1;i>0;i--) {\n     var f = fighters[i];\n     f.draw();\n     f.move();\n     if(!missionAcc) {\n     f.shoot();\n     f.drawBullets();\n     if(enemies.length>0) {\n     f.findTarget(enemies);\n     var a  = i-1;\n     while(a>=enemies.length) {\n     if(a>=enemies.length) {\n      a-=enemies.length;   \n     }\n     }\n     f.CPU(enemies[a]);\n     }\n     for(var e = 0;e<enemies.length;e++) {\n      f.getHit(enemies[e]);   \n     }\n     }\n     if(f.deleteMe) {\n      fighters.splice(i, 1);   \n     }\n    } \n    \n};\nvar drawEnemies = function() {\n    for(var i = enemies.length-1;i>=0;i--) {\n     var f = enemies[i];\n     f.draw();\n     f.move();\n     f.shoot();\n     f.drawBullets();\n     keys[f.k[0]]=true;\n     if(fighters.length>0) {\n     f.findTarget(fighters);\n     var a  = i;\n     while(a>=fighters.length) {\n     if(a>=fighters.length) {\n      a-=fighters.length;   \n     }\n     }\n     f.CPU(fighters[a]);\n     }\n     for(var e =0;e<fighters.length;e++) {\n      f.getHit(fighters[e]);   \n     }\n     if(f.deleteMe) {\n      enemies.splice(i, 1);   \n     }\n    }\n};\nvar drawUser = function() {\n    if(fighters[0].damage<100) {\n   var f = fighters[0];\n     f.draw();\n     \n     f.move();\n     if(!missionAcc) {\n     f.shoot();\n     }\n     for(var e = 0;e<enemies.length;e++) {\n     f.getHit(enemies[e]);\n     } \n     f.regShield();\n    }else{\n     fighters[0].damage=100;   \n    }\n    var f = fighters[0];\n    if(f.shieldMax>0) {\n    drawShieldBar(300, 340, f.shield/f.shieldMax*100);\n    }\n    textSize(13);\n    fill(255, 0, 0);\n    text(round(fighters[0].damage)+\"% DAMAGE\", 306, 380);\n    fill(0, 0, 200);\n    if(fighters[0].kills!==1) {\n    text(fighters[0].kills+\" KILLS\", 340, 30);\n    }else{\n     text(fighters[0].kills+\" KILL\", 340, 30);   \n    }\n    if(fighters.length-1!==1) {\n    text(fighters.length-1+\" ALLIES LEFT\", 300, 55);\n    }else{\n     text(fighters.length-1+\" ALLY LEFT\", 300, 55);   \n    }\n};\nvar level = function(f, e, ebd, ess) {\n  this.enemies = e;\n  this.ebd = ebd;\n  this.ess = ess;\n  this.fighters = f;\n  \n};\nlevel.prototype.play = function() {\n    for(var i = fighters.length-1;i>0;i--) {\n     fighters.splice(i, 1);   \n    }\n    for(var i = enemies.length-1;i>=0;i--) {\n     enemies.splice(i, 1);   \n    }\n    for(var i = 1; i < this.fighters+1;i++) {\nfighters.push(new fighter(200+80*cos(i*180), 200+i*40, [0, 0, 100], [1000*i, 1001*i, 1002*i, 1003*i], 2, 40, 1/((levelArray/2+1)), false, false));\n}\n for(var i= 0;i<this.enemies;i++) {\n    enemies.push(new fighter(random(-1200, 1400), random(-1200, -1200-i*200), [100, 0, 0], [-4*i, -4*i-1, -4*i-2, -4*i-3], this.ebd, this.ess, 1, false, true));\n}  \n\n    \n};\n\nvar levels = [];\nfor(var i =0;i<20;i++) {\n levels.push(new level(2+i/3, 2+i/2, 2+i*2, round(4+i/5)*10));   \n}\n\n\nvar missionAccFunc = function() {\n     strokeWeight(3);\n     stroke(200);\n     fill(0, 99, 20, 150);\n     rect(200, 50, 260, 40);\n     textAlign(CENTER, CENTER);\n     textSize(20);\n     fill(200);\n     text(\"MISSION ACCOMPLISHED\", 200, 50);\n     fill(50, 50, 50, 150);\n     rect(200, 160, 200, 180);\n     fill(200);\n     textSize(16);\n     text(\"FLIGHT DATA\", 200, 100);\n     textSize(14);\n     text(\"KILLS: \"+fighters[0].kills,200, 130); \n     text(\"LEVEL BONUS: \"+(levelArray+1)*5000+\" CC's\", 200, 150);\n     text(\"TOTAL: \"+ round(15000*fighters[0].kills+((levelArray+1)*5000))+\" CC's\", 200, 170);\n     textAlign(LEFT, BOTTOM);\n     drawButton(\"ADVANCE\", 155, 228, 20, function() {game=\"upgrade\"; cc+=round(15000*fighters[0].kills+((levelArray+1)*5000));levelArray++;});\n     drawButton(\"RETRY\", 165, 248, 20, function() {game=\"upgrade\"; });\n        };\nvar missionFailFunc = function() {\n     strokeWeight(3);\n     stroke(200);\n     fill(155, 0, 0, 150);\n     rect(200, 50, 250, 40);\n     textAlign(CENTER, CENTER);\n     textSize(26);\n     fill(200);\n     text(\"MISSION FAILED\", 200, 50);\n     fill(50, 50, 50, 150);\n     rect(200, 100, 240, 40);\n     textAlign(LEFT, BOTTOM);\n     drawButton(\"BACK TO HANGAR\", 110, 112, 20, function() {game=\"upgrade\";});\n        };\n     \nvar changeScene = function() {\n  this.x = 0;\n  this.y = 0;\n  this.targX = -1000;\n  this.targY = -500;\n  this.changed = false;\n};\nchangeScene.prototype.change = function() {\n    if(!this.changed) {\n     this.changed = true;\n     this.targX = this.x+1000;\n     this.targY = this.y+1000;\n    }\n  this.x+=(this.targX-this.x)/40;  \n  this.y+=(this.targY-this.y)/40;\n  if(abs(this.targX-this.x)<1) {\n   game = \"how\";\n   this.changed = false;\n   this.doChange = false;\n  }\n};\nchangeScene.prototype.changeBack = function() {\n    if(!this.changed) {\n     this.changed = true;\n     this.targX = this.x+1000;\n     this.targY = this.y+1000;\n    }\n  this.x+=(this.targX-this.x)/40;  \n  this.y+=(this.targY-this.y)/40;\n  if(abs(this.targX-this.x)<1) {\n   game = \"main\";\n   this.changed = false;\n   this.doChange = false;\n  }\n  \n};\nvar howChange = new changeScene();\n\n        \ndraw = function() {\n\n    if(game ===\"play\") {\n    sky1.draw(-fighters[0].x+200, -fighters[0].y+200);\n    drawUser();\n    pushMatrix();\n    translate(-fighters[0].x+200, -fighters[0].y+200);\n    fighters[0].drawBullets();\n    drawFighters();\n    drawEnemies();\n    popMatrix();\n    textFPS();\n    drawMiniMap(70, 330);\n    if(enemies.length===0) {\n      missionAcc = true;  \n    }\n    else if(fighters[0].damage>=100) {\n     missionFail = true;   \n    }\n    if(missionAcc&&!missionFail) {\n        missionAccFunc();\n    }\n    if(missionFail) {\n        missionFailFunc();\n    }\n    }\n    if(game===\"main\") {\n        \n        if(goUpgrade) {\n          howChange.x+=9;\n          howChange.y+=9;\n          goAlpha+=2;\n          if(goAlpha>255) {\n           game=\"upgrade\";   \n          }\n        }\n        \n        howChange.x+=1;\n        howChange.y+=1;\n        sky1.draw(howChange.x, howChange.y);\n        if(howChange.doChange||goUpgrade) {\n         playButton.x+=10;\n         playButton.y+=10;\n         howButton.x+=10;\n         howButton.y+=10;\n        }else{\n         playButton.x = playButton.origX;\n         playButton.y = playButton.origY;\n         howButton.x = howButton.origX;\n         howButton.y = howButton.origY;\n        }\n      playButton.draw(function() {goUpgrade = true;});\n      howButton.draw(function() {howChange.doChange = true;});\n      fill(200, 235, 255);\n      textFont(chill);\n      textSize(90);\n      textAlign(CENTER, CENTER);\n      text(\"MUTEX WARS\", playButton.x, playButton.y-150);\n      rect(playButton.x-180, playButton.y-120, 360, 5);\n      rect(playButton.x-180, playButton.y-110, 360, 5);\n      textAlign(LEFT, BOTTOM);\n      textFont(ser);\n      if(howChange.doChange) {\n       howChange.change();   \n      }\n      fill(0, 0, 0, goAlpha);\n      rect(0, 0, width, height);\n    }\n    if(game===\"upgrade\") {\n        goAlpha-=3;\n       background(50);\n       drawButton(\"UPGRADE FIGHTER\", 100, 320, 19, function() {game=\"fighter\";});\n       drawButton(\"START MISSION \"+(levelArray+1), 51, 370,30, function() {game=\"play\";\n       levels[levelArray].play();\n       fighters[0].bDam = gunUpgrade.up[0];\n       fighters[0].shotSpeed = gunUpgrade.up[1];\n       fighters[0].shieldMax = shieldUpgrade.up[0];\n       fighters[0].shieldReg = shieldUpgrade.up[1];\n       fighters[0].shield=fighters[0].shieldMax;\n       fighters[0].x = 200;\n       fighters[0].y = 200;\n       fighters[0].rot = 0;\n       fighters[0].kills = 0;\n       fighters[0].damage = 0;\n       missionAcc = false;\n       missionFail = false;\n       sky1.re();\n       \n       });\n       noStroke();\n       rect(50, 370, 300, 4);\n       textAlign(CENTER, CENTER);\n       fill(200);\n       textSize(25);\n       text(\"Total CC's: \" + cc, 200, 50);\n       textAlign(LEFT, BOTTOM);\n       gunUpgrade.draw(100, 120);\n       shieldUpgrade.draw(100, 210);\n       fill(0, 0, 0, goAlpha);\n      rect(0, 0, width, height);\n       \n    }\n    if(game===\"fighter\") {\n      background(50);\n       drawButton(\"BACK\", 175, 340, 19, function() {game=\"upgrade\";});\n       textAlign(CENTER, CENTER);\n       fill(200);\n       textSize(25);\n       text(\"Total CC's: \" + cc, 200, 50);\n       textAlign(LEFT, BOTTOM);\n       fightPaintJob.draw();\n    }\n    if(game===\"how\") {\n        howChange.x+=1;\n        howChange.y+=1;\n        sky1.draw(howChange.x, howChange.y);\n        \n        fill(200, 225, 255);\n        textSize(15);\n        text(howText, mainButton.x-190, mainButton.y-330, 400, 400);\n        if(howChange.doChange) {\n         mainButton.x+=10;\n         mainButton.y+=10;\n        }else{\n         mainButton.x = mainButton.origX;\n         mainButton.y = mainButton.origY;\n        }\n      mainButton.draw(function() {howChange.doChange = true;});\n      if(howChange.doChange) {\n       howChange.changeBack();   \n      }\n    }\n};\n\n",
+    "configVersion": 4,
+    "created": "2016-11-23T14:24:52.5264Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        21,
+        23
+      ],
+      [
+        24,
+        26
+      ],
+      [
+        31,
+        43
+      ],
+      [
+        45,
+        49
+      ],
+      [
+        50,
+        57
+      ],
+      [
+        59,
+        63
+      ],
+      [
+        65,
+        86
+      ],
+      [
+        87,
+        96
+      ],
+      [
+        100,
+        120
+      ],
+      [
+        124,
+        134
+      ],
+      [
+        135,
+        162
+      ],
+      [
+        163,
+        169
+      ],
+      [
+        170,
+        174
+      ],
+      [
+        179,
+        183
+      ],
+      [
+        186,
+        216
+      ],
+      [
+        218,
+        235
+      ],
+      [
+        237,
+        251
+      ],
+      [
+        253,
+        264
+      ],
+      [
+        266,
+        304
+      ],
+      [
+        305,
+        356
+      ],
+      [
+        357,
+        372
+      ],
+      [
+        373,
+        380
+      ],
+      [
+        381,
+        401
+      ],
+      [
+        402,
+        417
+      ],
+      [
+        418,
+        460
+      ],
+      [
+        461,
+        480
+      ],
+      [
+        481,
+        492
+      ],
+      [
+        493,
+        518
+      ],
+      [
+        519,
+        532
+      ],
+      [
+        540,
+        558
+      ],
+      [
+        559,
+        609
+      ],
+      [
+        617,
+        631
+      ],
+      [
+        632,
+        739
+      ],
+      [
+        742,
+        778
+      ],
+      [
+        779,
+        806
+      ],
+      [
+        807,
+        832
+      ],
+      [
+        833,
+        867
+      ],
+      [
+        868,
+        874
+      ],
+      [
+        875,
+        890
+      ],
+      [
+        898,
+        919
+      ],
+      [
+        920,
+        933
+      ],
+      [
+        935,
+        941
+      ],
+      [
+        942,
+        955
+      ],
+      [
+        956,
+        970
+      ],
+      [
+        974,
+        1106
+      ]
+    ],
+    "id": "5724160613416960"
+  },
+  "slug": "mutex-wars",
+  "spinoffCount": 79,
+  "sumVotesIncremented": 509,
+  "title": "MUTEX WARS",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "MUTEX WARS",
+  "upVoted": false,
+  "url": "/computer-programming/mutex-wars/5519319867457536",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

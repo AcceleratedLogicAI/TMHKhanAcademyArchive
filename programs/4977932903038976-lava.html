@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<!--
+wasd to move, space to jump, mouse to look, r to restart, p to toggle post-processing
+
+if it's too slow, go to line 664 and increase pxSize. If it runs just fine you can change it to 1
+
+thanks to yokiebob for the block collision method and post processing example
+khanacademy.org/cs/post-processing-ft-mr-pink/4676887673225216
+
+webgl2 fundamentals helped with post processing, this is my first try
+
+and thanks to bearkirb for suggesting the noise in a texture
+
+some of this is probably not the best but i'm pretty happy overall
+-->
+<html>
+    <head>
+        <style>
+            *{margin:0;overflow:clip;}canvas{image-rendering:pixelated;}#fps{position:absolute;top:0;left:0;/* color:white; */}
+        </style>
+        <title>lava</title>
+    </head>
+    <body>
+        <pre id="fps"></pre>
+        <script id="main.vert" type="shader">#version 300 es
+
+            in vec4 a_pos;
+
+            uniform mat3 u_matrix;
+            uniform float u_aspectRatio;
+
+            out vec3 v_rd;
+
+            void main () {
+                gl_Position = a_pos;
+                v_rd = u_matrix * (vec3(u_aspectRatio, 1., 1.) * a_pos.xyz + vec3(0., 0., -1.));
+            }
+        </script>
+        <script id="main.frag" type="shader">#version 300 es
+
+            #define MAX_STEPS 200
+            #define MIN_DIST 0.
+            #define MAX_DIST 35.
+            #define EPSILON 1e-4
+            #define COUNT //count//
+
+            precision highp float;
+
+            uniform bool u_alphaDepth;
+            uniform vec3 u_ro;
+            uniform sampler2D t_noise;
+            uniform vec3[COUNT] u_bpos;
+            uniform float u_height;
+
+            in vec3 v_rd;
+
+            out vec4 outColor;
+
+            float noise (in vec2 p) {
+                return texture(t_noise, p).r * 2. - 1.;
+            }
+
+            float sdRoundBox (in vec3 p, in vec3 b, in float r) {
+                vec3 d = abs(p) - b + r;
+                return min(max(d.x,max(d.y,d.z)),0.) + length(max(d,0.)) - r;
+            }
+
+            float sdBox (in vec3 p, in vec3 b) {
+                vec3 d = abs(p) - b;
+                return min(max(d.x,max(d.y,d.z)),0.) + length(max(d,0.));
+            }
+
+            float sdBumpyBox (in vec3 p, in int idx) {
+                // axis aligned only
+                #define BUMP_SIZE .2
+                #define BOX_SIZE .5
+                #define ROUND .1
+                #define NOISE_SCALE .1
+                float height = 0.;
+                vec3 np = p - u_bpos[idx];
+                // check bigger box
+                if (all(lessThan(abs(np), vec3(BOX_SIZE + BUMP_SIZE + EPSILON)))) {
+                    vec3 s = smoothstep(BOX_SIZE - BUMP_SIZE - EPSILON, BOX_SIZE, abs(np));
+                    vec3 t = p * NOISE_SCALE;
+                    height = ( s.x * noise(t.yz)
+                            + s.y * noise(t.xz)
+                            + s.z * noise(t.xy)) * BUMP_SIZE / (s.x+s.y+s.z);
+                }
+                return sdRoundBox(np, vec3(BOX_SIZE), ROUND) - height;
+            }
+
+            float sdBumpyOutside (in vec3 p) {
+                #define BUMP_SIZE_OUTSIDE 1.
+                #define BIG_BOX_SIZE 10.
+                #define NOISE_SCALE_OUTSIDE .05
+                float height = 0.;
+                if (any(greaterThan(abs(p), vec3(BIG_BOX_SIZE - BUMP_SIZE_OUTSIDE - EPSILON)))) {
+                    vec3 s = smoothstep(BIG_BOX_SIZE - BUMP_SIZE_OUTSIDE - EPSILON, BIG_BOX_SIZE, abs(p));
+                    vec3 t = p * NOISE_SCALE_OUTSIDE;
+                    height = ( s.x * noise(t.yz)
+                            + s.y * noise(t.xz)
+                            + s.z * noise(t.xy)) * BUMP_SIZE_OUTSIDE / (s.x+s.y+s.z);
+                }
+                return -sdBox(p, vec3(BIG_BOX_SIZE)) - height;
+            }
+
+            float sdBlocks (in vec3 p) {
+                float d = sdBumpyOutside(p);
+                for (int i = 0 ; i < COUNT ; i++) {
+                    d = min(d, sdBumpyBox(p, i));
+                }
+                return d;
+            }
+
+            float map (in vec3 p, out int type) {
+                float rock = sdBlocks(p);
+                float lava = p.y - u_height + smoothstep(.15,0.,rock)*.1;
+                type = rock < lava ? 0 : 1;
+                return min(rock, lava);
+            }
+
+            float map (in vec3 p) {
+                return sdBlocks(p);
+            }
+
+            float march (inout vec3 p, in vec3 dir, out int type) {
+                float d = 0.;
+                for (int i = 0 ; i < MAX_STEPS ; i++) {
+                    float m = map(p + d * dir, type);
+                    if (abs(m) < EPSILON) break;
+                    d += m;
+                    if (d > MAX_DIST) return MAX_DIST;
+                    if (d < MIN_DIST - EPSILON) return MAX_DIST;
+                }
+                p += d * dir;
+                return d;
+            }
+
+            float marchs (inout vec3 p, in vec3 dir) {
+                float d = 0.;
+                int nothing;
+                for (int i = 0 ; i < MAX_STEPS ; i++) {
+                    float m = map(p + d * dir,nothing);
+                    if (abs(m) < EPSILON) return float(i);
+                    d += m;
+                    if (d > MAX_DIST) return float(i);
+                }
+                return float(MAX_STEPS);
+            }
+
+            vec3 calcNormal (in vec3 p) {
+                // https://iquilezles.org/articles/normalsSDF/
+                float h = max(EPSILON, EPSILON*dot(p,p));
+                const vec2 k = vec2(1,-1);
+                return normalize(k.xyy*sdBlocks(p + k.xyy*h) +
+                                k.yyx*sdBlocks(p + k.yyx*h) +
+                                k.yxy*sdBlocks(p + k.yxy*h) +
+                                k.xxx*sdBlocks(p + k.xxx*h));
+            }
+
+            void main () {
+                int type = 0;
+                vec3 ro = u_ro;
+                float d = march(ro, normalize(v_rd), type);
+                vec3 n = calcNormal(ro);
+                float ind = dot(n,vec3(0.,-1.,0.));
+                vec3 color = vec3(0.);
+                if (d < MAX_DIST) { // hit
+                    if (type == 0) { // rock
+                        color = mix(vec3(1.,.2,0.),vec3(.3),smoothstep(0.,20.,ro.y - u_height))*(ind*.3+.7);
+                    }
+                    else { // lava
+                        //color = texture(t_noise, vec2(texture(t_noise, ro.xz*.1).r+u_height*.1)).arg;
+                        //color = mix(vec3(1.,0.,0.), color, smoothstep(-.2,0.,ro.y - u_height));
+                        color = vec3(1.,texture(t_noise, vec2(texture(t_noise, ro.xz*.1).r+.2*u_height)).r*smoothstep(-.2,0.,ro.y - u_height),0.);
+                    }
+                }
+                float mid = 20.-(ro.y - d * .5 * v_rd.y - u_height);
+                outColor = vec4(color, 1.);
+                if (u_alphaDepth) outColor.a = max(smoothstep(.2,0.,ro.y - u_height)*.75, mid*.1*d/MAX_DIST);
+                //outColor = vec4(vec3(marchs(ro, normalize(v_rd)))/float(MAX_STEPS),1.);
+            }
+        </script>
+        <script id="post.vert" type="shader">#version 300 es
+
+            in vec4 a_pos;
+
+            out vec2 v_pos;
+
+            void main () {
+                v_pos = (gl_Position = a_pos).xy * .5 + .5;
+            }
+        </script>
+        <script id="post.frag" type="shader">#version 300 es
+
+            precision highp float;
+
+            uniform sampler2D t_noise;
+            uniform sampler2D t_fb;
+
+            uniform float u_height;
+
+            in vec2 v_pos;
+
+            out vec4 outColor;
+
+            void main () {
+                vec4 inColor = texture(t_fb, v_pos);
+                vec4 targColor = texture(t_fb, inColor.a*(texture(t_noise, v_pos*7. + vec2(u_height)*1.7).rr*2.-1.)*.015 + v_pos);
+                outColor = inColor.a - targColor.a < .03 ? targColor : inColor;
+            }
+        </script>
+        <script id="blur.frag" type="shader">#version 300 es
+
+            precision highp float;
+
+            uniform sampler2D t_fb;
+
+            uniform float u_height;
+            uniform vec2 u_dir;
+
+            in vec2 v_pos;
+
+            out vec4 outColor;
+
+            void main () {
+                //wrong
+                vec4 inColor = texture(t_fb, v_pos);
+                vec3 color = inColor.rgb;
+                float c = 1.;
+                for (float i = 0. ; i <= .005*inColor.a ; i += .001) {
+                    vec4 targColor = texture(t_fb, v_pos + i * u_dir);
+                    if (inColor.a - targColor.a > .03) break;
+                    color += targColor.rgb;
+                    c++;
+                }
+                for (float i = 0. ; i >= -.005*inColor.a ; i -= .001) {
+                    vec4 targColor = texture(t_fb, v_pos + i * u_dir);
+                    if (inColor.a - targColor.a > .03) break;
+                    color += targColor.rgb;
+                    c++;
+                }
+                outColor = vec4(color/c, inColor.a);
+                if (u_dir.x < 1.) outColor.a = 1.;
+            }
+        </script>
+        <script type>
+            {(async function () {
+
+                class glp {
+                    constructor (gl, khr) {
+                        this.gl = gl;
+                        this.KHR_compile = khr;
+                    }
+
+                    async makeProgram (vertSrc, fragSrc) {
+                        const gl = this.gl;
+
+                        const createShader = (type, source) => {
+                            const shader = gl.createShader(type);
+                            gl.shaderSource(shader, source);
+                            gl.compileShader(shader);
+                            return shader;
+                        };
+                        const createProgram = (vert, frag) => {
+                            const program = gl.createProgram();
+                            gl.attachShader(program, vert);
+                            gl.attachShader(program, frag);
+                            gl.linkProgram(program);
+                            return program;
+                        };
+
+                        const KHR_ext = gl.getExtension("KHR_parallel_shader_compile");
+                        const sleep = d => new Promise(r => setTimeout(r, d));
+                        const checkComp = this.KHR_compile && KHR_ext
+                            ? async program =>
+                                gl.getProgramParameter(program, KHR_ext.COMPLETION_STATUS_KHR)
+                                    ? gl.getProgramParameter(program, gl.LINK_STATUS)
+                                    : (await sleep(100), await checkComp(program))
+                            : program => gl.getProgramParameter(program, gl.LINK_STATUS);
+                        
+                        const vert = createShader(gl.VERTEX_SHADER, vertSrc);
+                        const frag = createShader(gl.FRAGMENT_SHADER, fragSrc);
+                        const program = this.program = createProgram(vert, frag);
+                        
+                        if (!await checkComp(program)) {
+                            console.log(`vertex:\n${gl.getShaderInfoLog(vert)||"no errors"}`);
+                            console.log(`fragment:\n${gl.getShaderInfoLog(frag)||"no errors"}`);
+                            console.log(`program:\n${gl.getProgramInfoLog(program)||"no errors"}`);
+                            gl.deleteShader(vert);
+                            gl.deleteShader(frag);
+                            gl.deleteProgram(program);
+                            throw "Couldn't link program";
+                        }
+
+                        gl.deleteShader(vert);
+                        gl.deleteShader(frag);
+                    }
+
+                    useProgram () {
+                        this.gl.useProgram(this.program);
+                    }
+
+                    uniform (name, type, ...initial) {
+                        const gl = this.gl;
+
+                        const loc = gl.getUniformLocation(this.program, name);
+                        const method = gl[`uniform${type}`].bind(gl,loc);
+                        method(...initial);
+                        return method;
+                    }
+
+                    draw () {
+                        this.gl.drawArrays(this.gl.TRIANGLES, 0, 3);
+                    }
+                }
+
+                class R extends glp {
+                    constructor (canvas, width, height, options = {}) {
+
+                        options.pxSize = options.pxSize || 1;
+
+                        const c = canvas;
+                        c.style.width  = (c.width  = width)  + "px";
+                        c.style.height = (c.height = height) + "px";
+
+                        c.width  /= options.pxSize;
+                        c.height /= options.pxSize;
+
+                        if (options.highDPI) {
+                            c.width  *= devicePixelRatio;
+                            c.height *= devicePixelRatio;
+                        }
+
+                        const gl = c.getContext("webgl2",{antialias:false, depth:false, powerPreference:"high-performance",preserveDrawingBuffer:true});
+                        if (!gl) throw "Requires WebGL2";
+                        super(gl, options.KHR_compile);
+                        this.options = options;
+                        this.c = canvas;
+
+                    }
+
+                    setupProgram () {
+                        const gl = this.gl;
+
+                        const a_posLoc = gl.getAttribLocation(this.program, "a_pos");
+
+                        const posBuffer = gl.createBuffer();
+                        gl.bindBuffer(gl.ARRAY_BUFFER, posBuffer);
+                        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,-1,3,3,-1]), gl.STATIC_DRAW);
+
+                        const vao = gl.createVertexArray();
+                        gl.bindVertexArray(vao);
+                        gl.enableVertexAttribArray(a_posLoc);
+                        gl.vertexAttribPointer(a_posLoc, 2, gl.FLOAT, false, 0, 0);
+                    }
+                }
+
+                class P {
+                    constructor(keys, blocks) {
+                        this.keys = keys;
+                        this.blocks = blocks;
+                        this.start = {
+                            x: 0, y: -7, z: 0,
+                            dx: 0, dy: 0, dz: 0,
+                            yaw: 0, pitch: 0,
+                            cosp: 1, sinp: 0,
+                            cosy: 1, siny: 0,
+                            rad: .3, grav: 0.01,
+                            airTicks: 50
+                        };
+
+                        this.reset();
+                    }
+
+                    reset () {
+                        for (var i in this.start)
+                            this[i] = this.start[i];
+                    }
+
+                    mouseMove (dmx, dmy) {
+                        this.yaw -= dmx * .01;
+                        this.pitch = ((x, min, max) => x <= min ? min : x >= max ? max : x)(this.pitch - dmy * .01, -Math.PI * .5, Math.PI * .5);
+                    }
+
+                    matrix () {
+                        return [this.cosy,              0,        -this.siny,
+                                this.siny * this.sinp,  this.cosp, this.cosy * this.sinp,
+                                this.siny * this.cosp, -this.sinp, this.cosy * this.cosp];
+                    }
+
+                    update (dt) {
+                        this.cosp = Math.cos(this.pitch);
+                        this.sinp = Math.sin(this.pitch);
+                        this.cosy = Math.cos(this.yaw);
+                        this.siny = Math.sin(this.yaw);
+                        this.move(dt);
+                        this.collide();
+                    }
+
+                    move (dt) {
+                        const s = dt/16.67;
+                        this.x += this.dx*s;
+                        this.y += this.dy*s;
+                        this.z += this.dz*s;
+
+                        this.dy -= this.grav*s;
+
+                        this.dx *= .75**s;
+                        this.dy *= .95**s;
+                        this.dz *= .75**s;
+
+                        const dist = dt * .0015;
+
+                        const sw = !!this.keys.s - !!this.keys.w;
+                        const da = !!this.keys.d - !!this.keys.a;
+                        const c = sw && da ? .707 : 1;
+                        this.dx += (this.siny * sw + this.cosy * da) * c * dist;
+                        this.dz += (this.cosy * sw - this.siny * da) * c * dist;
+
+                        if (this.keys[" "] && this.airTicks < 50) {
+                            this.dy = this.grav * 20;
+                            this.airTicks = 50;
+                        }
+                        this.airTicks += dt;
+
+                        //this.y += (!!this.keys[" "] - !!this.keys.shift) * dist;
+                    }
+
+                    collide () {
+                        const clamp = (x, min, max) => x <= min ? min : x >= max ? max : x;
+
+                        // from yokiebob khanacademy.org/cs/p/4676887673225216
+                        for (var i = 0; i < this.blocks.length; i++) {
+                            const block = this.blocks[i];
+                            var vx = clamp(this.x, block[0] - .5, block[0] + .5);
+                            var vy = clamp(this.y, block[1] - .5, block[1] + .5);
+                            var vz = clamp(this.z, block[2] - .5, block[2] + .5);
+                            var dx = this.x - vx;
+                            var dy = this.y - vy;
+                            var dz = this.z - vz;
+                            var d = dx * dx + dy * dy + dz * dz;
+                            if (d < this.rad * this.rad) {
+                                d = Math.sqrt(d);
+                                if (d) {
+                                    dx /= d; dy /= d; dz /= d;
+                                    const relativeVelocity = [
+                                        0 - this.dx, 0 - this.dy, 0 - this.dz
+                                    ]; //since the block is holding still
+                                    const velAlongNormal = dx * relativeVelocity[0] + dy * relativeVelocity[1] + dz * relativeVelocity[2]; //dot product
+                                    if (velAlongNormal < 0) {
+                                        continue;
+                                    }
+                                    const impulseLength = velAlongNormal * 1.01;
+                                    this.dx += dx * impulseLength;
+                                    this.dy += dy * impulseLength;
+                                    this.dz += dz * impulseLength;
+                                    const far = d - this.rad;
+                                    this.x -= dx * far;
+                                    this.y -= dy * far;
+                                    this.z -= dz * far;
+                                    if (dy > 0.) this.airTicks = 0;
+                                } else {
+                                    this.y = block[1] + this.rad * 2;
+                                    this.dy = 0;
+                                    this.airTicks = 0;
+                                }
+
+                            }
+                        }
+                    }
+                }
+
+                function genNoise () {
+                    /*
+                    * A speed-improved perlin and simplex noise algorithms for 2D.
+                    *
+                    * Based on example code by Stefan Gustavson (stegu@itn.liu.se).
+                    * Optimisations by Peter Eastman (peastman@drizzle.stanford.edu).
+                    * Better rank ordering method by Stefan Gustavson in 2012.
+                    * Converted to Javascript by Joseph Gentle.
+                    *
+                    * Version 2012-03-09
+                    *
+                    * This code was placed in the public domain by its original author,
+                    * Stefan Gustavson. You may use it as you see fit, but
+                    * attribution is appreciated.
+                    *
+                    */
+                    //modified to wrap nice
+                    (function(global){
+                        var module = global.noise = {};
+
+                        function Grad(x, y, z) {
+                            this.x = x; this.y = y; this.z = z;
+                        }
+
+                        Grad.prototype.dot2 = function(x, y) {
+                            return this.x*x + this.y*y;
+                        };
+
+                        Grad.prototype.dot3 = function(x, y, z) {
+                            return this.x*x + this.y*y + this.z*z;
+                        };
+
+                        var grad3 = [new Grad(1,1,0),new Grad(-1,1,0),new Grad(1,-1,0),new Grad(-1,-1,0),
+                                    new Grad(1,0,1),new Grad(-1,0,1),new Grad(1,0,-1),new Grad(-1,0,-1),
+                                    new Grad(0,1,1),new Grad(0,-1,1),new Grad(0,1,-1),new Grad(0,-1,-1)];
+
+                        var g_p = [151,160,137,91,90,15,
+                        131,13,201,95,96,53,194,233,7,225,140,36,103,30,69,142,8,99,37,240,21,10,23,
+                        190, 6,148,247,120,234,75,0,26,197,62,94,252,219,203,117,35,11,32,57,177,33,
+                        88,237,149,56,87,174,20,125,136,171,168, 68,175,74,165,71,134,139,48,27,166,
+                        77,146,158,231,83,111,229,122,60,211,133,230,220,105,92,41,55,46,245,40,244,
+                        102,143,54, 65,25,63,161, 1,216,80,73,209,76,132,187,208, 89,18,169,200,196,
+                        135,130,116,188,159,86,164,100,109,198,173,186, 3,64,52,217,226,250,124,123,
+                        5,202,38,147,118,126,255,82,85,212,207,206,59,227,47,16,58,17,182,189,28,42,
+                        223,183,170,213,119,248,152, 2,44,154,163, 70,221,153,101,155,167, 43,172,9,
+                        129,22,39,253, 19,98,108,110,79,113,224,232,178,185, 112,104,218,246,97,228,
+                        251,34,242,193,238,210,144,12,191,179,162,241, 81,51,145,235,249,14,239,107,
+                        49,192,214, 31,181,199,106,157,184, 84,204,176,115,121,50,45,127, 4,150,254,
+                        138,236,205,93,222,114,67,29,24,72,243,141,128,195,78,66,215,61,156,180];
+                        // To remove the need for index wrapping, double the permutation table length
+                        var g_perm = [];
+                        var g_gradP = [];
+
+                        // This isn't a very good seeding function, but it works ok. It supports 2^16
+                        // different seed values. Write something better if you need more seeds.
+                        module.seed = function(seed, size) {
+                            var eseed = seed;
+                            if (!g_perm[eseed]) g_perm[eseed] = [];
+                            if (!g_perm[eseed][size]) g_perm[eseed][size] = [];
+                            if (!g_gradP[eseed]) g_gradP[eseed] = [];
+                            if (!g_gradP[eseed][size]) g_gradP[eseed][size] = [];
+                            var perm = g_perm[eseed][size];
+                            var gradP = g_gradP[eseed][size];
+                            var p = g_p.filter(v => v < size);
+
+                            if(seed < size) {
+                                seed |= seed << 8;
+                            }
+
+                            for(var i = 0; i < size; i++) {
+                                var v;
+                                if (i & 1) {
+                                    v = p[i] ^ (seed & size-1);
+                                } else {
+                                    v = p[i] ^ ((seed>>8) & size-1);
+                                }
+
+                                perm[i] = perm[i + size] = v;
+                                gradP[i] = gradP[i + size] = grad3[v % 12];
+                            }
+                        };
+
+                        // ##### Perlin noise stuff
+
+                        const fade = t => t*t*t*(t*(t*6-15)+10);
+
+                        const lerp = (a, b, t) => (1-t)*a + t*b;
+
+                        // 2D Perlin Noise
+                        module.perlin2 = function(x, y, size = 256, seed = 0) {
+                            //size should be power of 2
+                            if (!g_perm[seed] || !g_perm[seed][size]) module.seed(seed, size);
+                            var perm = g_perm[seed][size];
+                            var gradP = g_gradP[seed][size];
+
+                            // Find unit grid cell containing point
+                            var X = Math.floor(x), Y = Math.floor(y);
+                            // Get relative xy coordinates of point within that cell
+                            x = x - X; y = y - Y;
+                            // Wrap the integer cells
+                            X = X & size-1; Y = Y & size-1;
+
+                            // Calculate noise contributions from each of the four corners
+                            var n00 = gradP[X+perm[Y]].dot2(x, y);
+                            var n01 = gradP[X+perm[Y+1]].dot2(x, y-1);
+                            var n10 = gradP[X+1+perm[Y]].dot2(x-1, y);
+                            var n11 = gradP[X+1+perm[Y+1]].dot2(x-1, y-1);
+
+                            // Compute the fade curve value for x
+                            var u = fade(x);
+
+                            // Interpolate the four results
+                            return lerp(
+                                lerp(n00, n10, u),
+                                lerp(n01, n11, u),
+                                fade(y));
+                        };
+
+                        // 3D Perlin Noise
+                        module.perlin3 = function(x, y, z, size = 256, seed = 0) {
+                            //size should be power of 2
+                            if (!g_perm[seed] || !g_perm[seed][size]) module.seed(seed, size);
+                            var perm = g_perm[seed][size];
+                            var gradP = g_gradP[seed][size];
+
+                            // Find unit grid cell containing point
+                            var X = Math.floor(x), Y = Math.floor(y), Z = Math.floor(z);
+                            // Get relative xyz coordinates of point within that cell
+                            x = x - X; y = y - Y; z = z - Z;
+                            // Wrap the integer cells at 255 (smaller integer period can be introduced here)
+                            X = X & size - 1; Y = Y & size - 1; Z = Z & size - 1;
+                        
+                            // Calculate noise contributions from each of the eight corners
+                            var n000 = gradP[X+  perm[Y+  perm[Z  ]]].dot3(x,   y,     z);
+                            var n001 = gradP[X+  perm[Y+  perm[Z+1]]].dot3(x,   y,   z-1);
+                            var n010 = gradP[X+  perm[Y+1+perm[Z  ]]].dot3(x,   y-1,   z);
+                            var n011 = gradP[X+  perm[Y+1+perm[Z+1]]].dot3(x,   y-1, z-1);
+                            var n100 = gradP[X+1+perm[Y+  perm[Z  ]]].dot3(x-1,   y,   z);
+                            var n101 = gradP[X+1+perm[Y+  perm[Z+1]]].dot3(x-1,   y, z-1);
+                            var n110 = gradP[X+1+perm[Y+1+perm[Z  ]]].dot3(x-1, y-1,   z);
+                            var n111 = gradP[X+1+perm[Y+1+perm[Z+1]]].dot3(x-1, y-1, z-1);
+                        
+                            // Compute the fade curve value for x, y, z
+                            var u = fade(x);
+                            var v = fade(y);
+                            var w = fade(z);
+                        
+                            // Interpolate
+                            return lerp(
+                                lerp(
+                                lerp(n000, n100, u),
+                                lerp(n001, n101, u), w),
+                                lerp(
+                                lerp(n010, n110, u),
+                                lerp(n011, n111, u), w),
+                            v);
+                        };
+
+                    })(this);
+
+                    function fmb2 (x,y) {
+                        var seed = 0;
+                        var sx = 1.3, sy = 1.7;
+                        var s = 1/64;
+                        var n  = .5    * noise.perlin2(x*s+s*64*sx,y*s+s*64*sy,256*s*2,seed); s*=2;
+                            n += .25   * noise.perlin2(x*s+s*64*sx,y*s+s*64*sy,256*s*2,seed); s*=2;
+                            n += .125  * noise.perlin2(x*s+s*64*sx,y*s+s*64*sy,256*s*2,seed); s*=2;
+                            n += .0625 * noise.perlin2(x*s+s*64*sx,y*s+s*64*sy,256*s*2,seed);
+                        return .5 + .5 * n;
+                    }
+                    
+                    return new Uint8ClampedArray(
+                        Array.from({length:512}, (e,i) =>
+                            Array.from({length:512}, (e,j) =>
+                                    fmb2(i,j)*256)).flat());
+                }
+
+                async function main () {
+                    const c = document.createElement("canvas");
+                    var usePostProcessing = true;
+                    
+                    const [w,h] = [600, 600];
+
+                    const bpos = [[0,-9,0],[-1.5,-8,-2.75],[-1.75,-7,.5],[-2.5,-5.75,-1.75],[.5,-4.75,-1.5],[2.5,-3.5,0],[1.5,-3,2],[-1,-2,1.25],[-2.5,-1,-.25],[0,0,0],[2,1,-1],[.25,2,-2],[0,3,-5],[2.5,4,-3.5],[0,5,-.25]];
+
+                    const keysDown = new (function (element) {
+                        element.addEventListener("keydown", e => this[e.key.toString().toLowerCase()] = true );
+                        element.addEventListener("keyup",   e => this[e.key.toString().toLowerCase()] = false);
+                    })(window);
+                    
+                    const r = new R(c, w, h, {pxSize:2, highDPI:true, KHR_compile:true});
+                    document.body.appendChild(c);
+
+                    const p = new P(keysDown, bpos);
+                    c.addEventListener("mousemove", e => p.mouseMove(e.movementX, e.movementY));
+
+                    await r.makeProgram(document.getElementById("main.vert").innerHTML, document.getElementById("main.frag").innerHTML.replace("//count//", (bpos.length).toString()));
+                    r.setupProgram();
+                    r.useProgram();
+
+                    const post = new glp(r.gl, false);
+                    await post.makeProgram(document.getElementById("post.vert").innerHTML, document.getElementById("post.frag").innerHTML);
+
+                    const blur = new glp(r.gl, false);
+                    await blur.makeProgram(document.getElementById("post.vert").innerHTML, document.getElementById("blur.frag").innerHTML);
+
+                    const u_bpos = r.uniform("u_bpos", "3fv", bpos.flat());
+
+                    const u_matrix = r.uniform("u_matrix", "Matrix3fv", false, p.matrix()).bind(r, false);
+                    const u_ro = r.uniform("u_ro", "3f", p.x, p.y + .2, p.z);
+
+                    var height = -10.3;
+                    const u_height = r.uniform("u_height", "1f", height);
+
+                    const gl = r.gl;
+
+                    r.uniform("t_noise", "1i", 0);
+                    r.uniform("u_aspectRatio", "1f", w/h);
+                    
+                    post.useProgram();
+                    post.uniform("t_noise", "1i", 0);
+                    post.uniform("t_fb", "1i", 1);
+                    const u_heightPost = post.uniform("u_height", "1f", -9);
+
+                    blur.useProgram();
+                    const t_fbUniform = blur.uniform("t_fb", "1i", 2);
+
+                    const t_noise = gl.createTexture();
+                    gl.activeTexture(gl.TEXTURE0);
+                    gl.bindTexture(gl.TEXTURE_2D, t_noise);
+                    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, 512, 512, 0,
+                        gl.RED, gl.UNSIGNED_BYTE, genNoise());
+
+                    gl.generateMipmap(gl.TEXTURE_2D);
+                    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+                    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+                    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+                    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+
+                    const t_fb0 = gl.createTexture();
+                    gl.activeTexture(gl.TEXTURE1);
+                    gl.bindTexture(gl.TEXTURE_2D, t_fb0);
+                    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, c.width, c.height, 0,
+                        gl.RGBA, gl.UNSIGNED_BYTE, null);
+
+                    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+                    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+                    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+                    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+                    const fb0 = gl.createFramebuffer();
+                    gl.bindFramebuffer(gl.FRAMEBUFFER,fb0);
+                    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t_fb0, 0);
+                    gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+
+                    const t_fb1 = gl.createTexture();
+                    gl.activeTexture(gl.TEXTURE2);
+                    gl.bindTexture(gl.TEXTURE_2D, t_fb1);
+                    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, c.width, c.height, 0,
+                        gl.RGBA, gl.UNSIGNED_BYTE, null);
+
+                    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+                    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+                    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+                    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+                    const fb1 = gl.createFramebuffer();
+                    gl.bindFramebuffer(gl.FRAMEBUFFER,fb1);
+                    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t_fb1, 0);
+                    gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+
+                    c.addEventListener("click", c.requestPointerLock);
+
+                    const fps = document.getElementById("fps");
+                    var time = 0;
+                    var count = 0;
+                    const times = [];
+                    r.useProgram();
+                    const u_alphaDepth = r.uniform("u_alphaDepth", "1i", usePostProcessing);
+                    blur.useProgram();
+                    const u_dir = blur.uniform("u_dir", "2f", 1, 0);
+
+                    window.addEventListener("keyup", e => {
+                        switch (e.key.toString().toLowerCase()) {
+                            case "r":
+                                p.reset();
+                                height = -10.3;
+                                break;
+                            case "p":
+                                r.useProgram();
+                                u_alphaDepth(usePostProcessing = !usePostProcessing);
+                                break;
+                        }
+                    });
+                    
+                    function loop (then) {
+                        const now = performance.now();
+                        const dt = now - then;
+
+                        times.push(dt);
+                        if (times.length > 100) times.shift();
+
+                        count++;
+                        time += dt;
+                        if (count == 10) {
+                            fps.innerHTML = (1000 / time * count).toFixed(2) + "  " +
+                                            (1000 / times.reduce((sum, v) => sum + v) * times.length).toFixed(2) + "  " +
+                                            (1000 / times.reduce((m, v) => v > m ? v : m)).toFixed(2);
+                            count = time = 0;
+                        }
+
+                        p.update(dt < 50 ? dt : 50);
+
+                        //height += (!!keysDown.u-!!keysDown.i)*.025;
+                        height += .0005 * (dt < 50 ? dt : 50);
+
+                        if (p.y < height + .3) {
+                            p.reset();
+                            height = -10.3;
+                        }
+
+                        r.useProgram();
+                        u_matrix(p.matrix());
+                        u_ro(p.x, p.y + .2, p.z);
+                        u_height(height);
+                        
+                        if (usePostProcessing) gl.bindFramebuffer(gl.FRAMEBUFFER,fb0);
+                        r.draw();
+
+                        if (usePostProcessing) {
+                            gl.bindFramebuffer(gl.FRAMEBUFFER,fb1);
+                            post.useProgram();
+                            u_heightPost(height);
+                            post.draw();
+                            
+                            gl.bindFramebuffer(gl.FRAMEBUFFER,fb0);
+                            blur.useProgram();
+                            t_fbUniform(2);
+                            u_dir(1,0);
+                            blur.draw();
+                            
+                            gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+                            t_fbUniform(1);
+                            u_dir(0,1);
+                            blur.draw();
+                        }
+
+                        window.parent.raf = requestAnimationFrame(loop.bind(this, now));
+                    }
+                    cancelAnimationFrame(window.parent.raf);
+                    loop(performance.now());
+                }
+                main();
+            })();}
+        </script>
+    </body>
+</html>

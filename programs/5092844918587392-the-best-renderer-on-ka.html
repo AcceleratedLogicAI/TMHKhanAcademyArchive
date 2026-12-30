@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+
+<!-- 
+    -FEATURES
+        -Physically based bi-directional reflectance distribution function
+        -Fresnel effect
+        -Reflections
+        -Soft shadows
+        -Textures
+        -Fast approximate anti aliasing
+        -WebGL of course
+        -Movement (aswd, mouse to look around, shift and space for up and down)
+        -Delta time
+-->
+
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>The best renderer on KA</title>
+    </head>
+    <body>
+        <script type=''>
+        var gl3=function(){const c=WebGL2RenderingContext;Object.keys(c);function i(t,n,e){let i=Reflect.construct(t,n);return"object"==typeof e&&(i=new Proxy(i,e)),i}function e(i){let t={};return(i=i||{}).get&&!i.get.ignore&&(i.get.ignore=[]),i.set&&!i.set.ignore&&(i.set.ignore=[]),i.get&&(t.get=function(t,n){if(!i.get.ignore.includes(n))return i.get[n]?i.get[n](t):t[n]}),i.set&&(t.set=function(t,n,e){if(!i.set.ignore.includes(n))return i.set[n]?i.set[n](t,e):t[n]=e}),t}let f={gl:null,canvas:null};function n(t){let n=[];return Array.from(t).forEach(function(t){!0!=!isNaN(t)?(void 0!==t.x&&n.push(t.x),void 0!==t.y&&n.push(t.y),void 0!==t.z&&n.push(t.z),void 0!==t.w&&n.push(t.w)):n.push(t)}),n}var r,t=(r=e({get:{length:function(t){return Math.sqrt(t.x*t.x+t.y*t.y)}}}),o.prototype={set:function(){var t=n(arguments);this.x=t[0],this.y=t[1]},add:function(t){return 2===t.type?i(o,[this.x+t.x,this.y+t.y],r):-1},subtract:function(t){return 2===t.type?i(o,[this.x-t.x,this.y-t.y],r):-1},multiply:function(t){return 2===t.type?i(o,[this.x*t.x,this.y*t.y],r):-1},divide:function(t){return 2===t.type?i(o,[this.x/t.x,this.y/t.y],r):-1}},function(){return i(o,n(arguments),r)});function o(t,n){this.x=t,this.y=n,this.type=2}var u,s=(u=e({get:{length:function(t){return Math.sqrt(t.x*t.x+t.y*t.y+t.z*t.z)}}}),a.prototype={set:function(){var t=n(arguments);this.x=t[0],this.y=t[1],this.z=t[2]},add:function(t){return 3===t.type?i(a,[this.x+t.x,this.y+t.y,this.z+t.z],u):-1},subtract:function(t){return 3===t.type?i(a,[this.x-t.x,this.y-t.y,this.z-t.z],u):-1},multiply:function(t){return 3===t.type?i(a,[this.x*t.x,this.y*t.y,this.z*t.z],u):-1},divide:function(t){return 3===t.type?i(a,[this.x/t.x,this.y/t.y,this.z/t.z],u):-1},dot:function(t){return 3===t.type?this.x*t.x+this.y*t.y+this.z*t.z:-1}},function(){return i(a,n(arguments),u)});function a(t,n,e){this.x=t,this.y=n,this.z=e,this.type=3}var h,l=(h=e({get:{length:function(t){return Math.sqrt(t.x*t.x+t.y*t.y+t.z*t.z+t.w*t.w)}}}),g.prototype={set:function(){var t=n(arguments);this.x=t[0],this.y=t[1],this.z=t[2],this.w=t[3]},add:function(t){return 4===t.type?i(g,[this.x+t.x,this.y+t.y,this.z+t.z,this.w+t.w],h):-1},subtract:function(t){return 4===t.type?i(g,[this.x-t.x,this.y-t.y,this.z-t.z,this.w-t.w],h):-1},multiply:function(t){return 4===t.type?i(g,[this.x*t.x,this.y*t.y,this.z*t.z,this.w*t.w],h):-1},divide:function(t){return 4===t.type?i(g,[this.x/t.x,this.y/t.y,this.z/t.z,this.w/t.w],h):-1},dot:function(t){return 4===t.type?this.x*t.x+this.y*t.y+this.z*t.z+this.w*t.w:-1}},function(){return i(g,n(arguments),h)});function g(t,n,e,i){this.x=t,this.y=n,this.z=e,this.w=i,this.type=4}var y,E=(y=e({get:{array:function(t){return[t[0],t[1],t[2],t[3]]}}}),x.prototype={},function(){return i(x,arguments,y)});function x(t,n,e,i){this[0]=t,this[1]=n,this[2]=e,this[3]=i,this.length=4}var m,T=(m=e({get:{array:function(t){return[t[0],t[1],t[2],t[3],t[4],t[5],t[6],t[7],t[8]]}}}),v.prototype={},function(){return i(v,arguments,m)});function v(t,n,e,i,r,o,u,s,a){this[0]=t,this[1]=n,this[2]=e,this[3]=i,this[4]=r,this[5]=o,this[6]=u,this[7]=s,this[8]=a,this.length=9}var p,d=(p=e({get:{array:function(t){return[t[0],t[1],t[2],t[3],t[4],t[5],t[6],t[7],t[8],t[9],t[10],t[11],t[12],t[13],t[14],t[15]]}}}),R.prototype={},function(){return i(R,arguments,p)});function R(t,n,e,i,r,o,u,s,a,h,c,f,l,g,y,E){this[0]=t,this[1]=n,this[2]=e,this[3]=i,this[4]=r,this[5]=o,this[6]=u,this[7]=s,this[8]=a,this[9]=h,this[10]=c,this[11]=f,this[12]=l,this[13]=g,this[14]=y,this[15]=E,this.length=16}var A=function(){function t(t,n,e,i){this.x=null==t?10:t,this.y=null==n?10:n,this.width=e||200,this.height=i||200,this.aspect=this.width/this.height,this.resolution=1,this.canvas=document.createElement("canvas"),document.body.appendChild(this.canvas),this.canvas.width=this.width,this.canvas.height=this.height,this.canvas.style.position="absolute",this.canvas.style.left=this.x+"px",this.canvas.style.top=this.y+"px",this.canvas.style.width=this.width+"px",this.canvas.style.height=this.height+"px",this.gl=this.canvas.getContext("webgl2",{preserveDrawingBuffer:!0,antialias:!1})}t.prototype={};var n=e({set:{x:function(t,n){t.x=n,t.canvas.style.left=t.x+"px"},y:function(t,n){t.y=n,t.canvas.style.top=t.y+"px"},width:function(t,n){t.width=n,t.canvas.width=n*t.resolution,t.canvas.style.width=t.width+"px"},height:function(t,n){t.height=n,t.canvas.height=n*n.resolution,t.canvas.style.height=t.height+"px"},aspect:function(t,n){t.aspect=n;n=t.height*n;t.width=n,t.canvas.width=n*t.resolution,t.canvas.style.width=n+"px"},resolution:function(t,n){t.resolution=n,t.canvas.width=t.width*n,t.canvas.height=t.height*n}}});return function(){return i(t,arguments,n)}}();var _=function(){const n=/gl_Position/gm;function e(t,n){let e=n.exec(t),i=[];for(;e;)i.push(e.toString()),e=n.exec(t);return i}function t(t){this.source=function(t){let n=t.trim();return n=n.replace(/ {2,}/gm," "),n=n.replace(/(?<=\s)\n\s+?/gm,""),!1===/#version/gm.test(n)&&(n="#version 300 es\n"+n),!1===/precision/gm.test(n)&&(t=n.indexOf("es")+3,n=n.substring(0,t)+"precision mediump float;\n"+n.slice(t)),n}(t),this.uniforms=e(this.source,/uniform\s\w+\s\w+;/g),this.attributes=e(this.source,/in\s\w+\s\w+;/g),this.type=(t=this.source,!0===n.test(t)?c.VERTEX_SHADER:c.FRAGMENT_SHADER),this.glShader=f.gl.createShader(this.type),f.gl.shaderSource(this.glShader,this.source),f.gl.compileShader(this.glShader)}return t.prototype={},function(){return i(t,arguments)}}(),w=(b.prototype={},function(){return i(b,arguments)});function b(t,n){this.glProgram=f.gl.createProgram(),f.gl.attachShader(this.glProgram,t.glShader),f.gl.attachShader(this.glProgram,n.glShader),f.gl.linkProgram(this.glProgram),f.gl.useProgram(this.glProgram),function(e,t,n){const i=/\w+(?=;)/,r=/(?<=uniform\s)\w+/,o={float:function(n){return function(t){f.gl.uniform1f(n,t)}},"float[]":function(n){return function(t){f.gl.uniform1fv(n,t)}},int:function(n){return function(t){f.gl.uniform1i(n,t)}},"int[]":function(n){return function(t){f.gl.uniform1iv(n,t)}},sampler2D:function(n){return function(t){f.gl.uniform1i(n,t.location)}},vec2:function(n){return function(t){f.gl.uniform2f(n,t.x,t.y)}},"vec2[]":function(n){return function(t){f.gl.uniform2fv(n,t)}},vec3:function(n){return function(t){f.gl.uniform3f(n,t.x,t.y,t.z)}},"vec3[]":function(n){return function(t){f.gl.uniform3fv(n,t)}},vec4:function(n){return function(t){f.gl.uniform4f(n,t.x,t.y,t.z,t.w)}},"vec4[]":function(n){return function(t){f.gl.uniform4fv(n,t)}},mat2:function(n){return function(t){f.gl.uniformMatrix2fv(n,!1,t.array)}},mat3:function(n){return function(t){f.gl.uniformMatrix3fv(n,!1,t.array)}},mat4:function(n){return function(t){f.gl.uniformMatrix4fv(n,!1,t.array)}}};var u={float:1,vec2:2,vec3:3,vec4:4,mat2:4,mat3:9,mat4:16};function s(t){var n=i.exec(t).toString(),t=r.exec(t).toString();e[n]=o[t](f.gl.getUniformLocation(e.glProgram,n))}let a=0;function h(t){var n=/\w+(?=;)/.exec(t).toString(),t=/(?<=in\s)\w+/.exec(t).toString();e[n]={},e[n].location=f.gl.getAttribLocation(e.glProgram,n),f.gl.enableVertexAttribArray(e[n].location),"mat2"!==t&&"mat3"!==t&&"mat4"!==t||(f.gl.enableVertexAttribArray(e[n].location+1),"mat3"===t||"mat4"===t&&f.gl.enableVertexAttribArray(e[n].location+2),"mat4"===t&&f.gl.enableVertexAttribArray(e[n].location+3)),e[n].length=u[t],a++}t.uniforms.forEach(function(t){s(t)}),n.uniforms.forEach(function(t){s(t)}),t.type==c.VERTEX_SHADER&&t.attributes.forEach(function(t){h(t)}),n.type==c.VERTEX_SHADER&&n.attributes.forEach(function(t){h(t)})}(this,t,n)}var D=function(){let t=0;function n(){this.location=t,t++,this.texture=f.gl.createTexture()}return n.prototype={},function(){return i(n,arguments)}}();var U=(P.prototype={},function(){return i(P,arguments)});function P(){this.glFramebuffer=f.gl.createFramebuffer()}function F(t,n,e){f.gl.bindBuffer(c.ARRAY_BUFFER,t.glBuffer),f.gl.bufferData(c.ARRAY_BUFFER,new Float32Array(n),e||c.DYNAMIC_DRAW),t.data=n,t.length=n.length}var S=(z.prototype={},function(){return i(z,arguments)});function z(t){this.data=null,this.length=null,this.glBuffer=f.gl.createBuffer(),t&&F(this,t)}function B(t,n,e,i,r,o){f.gl.bindBuffer(c.ARRAY_BUFFER,n.glBuffer),f.gl.vertexAttribPointer(t.location,e||t.length,c.FLOAT,!1,4*(i||0),4*(r||0)),o&&f.gl.vertexAttribDivisor(t.location,o)}return{STATIC:c.STATIC_DRAW,DYNAMIC:c.DYNAMIC_DRAW,RGB:c.RGB,vec2:t,vec3:s,vec4:l,mat2:E,mat3:T,mat4:d,createFrame:A,viewport:function(t,n,e,i){f.gl.viewport(t,n,e,i)},getImageData:function(){var t=new Uint8Array(f.canvas.width*f.canvas.height*4);return f.gl.readPixels(0,0,f.canvas.width,f.canvas.height,c.RGBA,c.UNSIGNED_BYTE,t),t},bindFrame:function(t){f.gl=t.gl,f.canvas=t.canvas},getError:function(t){return f.gl.getError()},createShader:_,createProgram:w,useProgram:function(t){f.program=t.glProgram,f.gl.useProgram(t.glProgram)},createBuffer:S,bufferData:F,createFramebuffer:U,bindFramebuffer:function(t){f.gl.bindFramebuffer(c.FRAMEBUFFER,null==t?t:t.glFramebuffer)},framebufferPointer:function(t){f.gl.bindTexture(c.TEXTURE_2D,t.texture),f.gl.framebufferTexture2D(c.FRAMEBUFFER,c.COLOR_ATTACHMENT0,c.TEXTURE_2D,t.texture,0)},createIndex:function(t){var n=f.gl.createBuffer();return f.gl.bindBuffer(c.ELEMENT_ARRAY_BUFFER,n),f.gl.bufferData(c.ELEMENT_ARRAY_BUFFER,new Uint8Array(t),c.STATIC_DRAW),{buffer:n,length:t.length}},useIndex:function(t){f.gl.bindBuffer(c.ELEMENT_ARRAY_BUFFER,t.buffer)},createTexture:D,bindTexture:function(t){f.gl.activeTexture(c.TEXTURE0+t.location),f.gl.bindTexture(c.TEXTURE_2D,t.texture)},textureData:function(t,n,e){f.gl.texImage2D(c.TEXTURE_2D,0,c.RGBA,n||1,e||1,0,c.RGBA,c.UNSIGNED_BYTE,t?new Uint8Array(t):null)},textureMode:function(t){return 0===t?(f.gl.texParameteri(c.TEXTURE_2D,c.TEXTURE_MIN_FILTER,c.NEAREST),f.gl.texParameteri(c.TEXTURE_2D,c.TEXTURE_MAG_FILTER,c.NEAREST),f.gl.texParameteri(c.TEXTURE_2D,c.TEXTURE_WRAP_S,c.CLAMP_TO_EDGE),void f.gl.texParameteri(c.TEXTURE_2D,c.TEXTURE_WRAP_T,c.CLAMP_TO_EDGE)):1===t?(f.gl.texParameteri(c.TEXTURE_2D,c.TEXTURE_MIN_FILTER,c.LINEAR),f.gl.texParameteri(c.TEXTURE_2D,c.TEXTURE_MAG_FILTER,c.LINEAR),f.gl.texParameteri(c.TEXTURE_2D,c.TEXTURE_WRAP_S,c.CLAMP_TO_EDGE),void f.gl.texParameteri(c.TEXTURE_2D,c.TEXTURE_WRAP_T,c.CLAMP_TO_EDGE)):void(2===t&&f.gl.generateMipmap(c.TEXTURE_2D))},pointer:B,uniform:function(t,n){t(n)},batch:function(t){let n,e=0,i=0,r;for(n=1;n<arguments.length;n+=2)r=arguments[n+1]||arguments[n].length,e+=r;for(n=1;n<arguments.length;n+=2)r=arguments[n+1]||arguments[n].length,B(arguments[n],t,r,e,i,1),i+=r},background:function(t,n,e){f.gl.clearColor(t,n,e,1)},clear:function(){f.gl.clear(c.COLOR_BUFFER_BIT)},draw:function(t,n,e){!0===n?e?f.gl.drawElementsInstanced(c.TRIANGLES,t,c.UNSIGNED_BYTE,0,e):f.gl.drawElements(c.TRIANGLES,t,c.UNSIGNED_BYTE,0):e?f.gl.drawArraysInstanced(c.TRIANGLES,0,t,e):f.gl.drawArrays(c.TRIANGLES,0,t)}}}();
+        </script>
+        
+        <script id='vsx'type='glsl'>
+            in vec4 positions;
+            void main(){
+                gl_Position = positions;
+            }
+        </script>
+        <script id='fsx'type='glsl'>
+        precision highp float;
+        out vec4 pixel;
+        
+        uniform sampler2D ground;
+        vec3 getTex(const in vec2 uv,const in int index){
+            if (index==1)return texture(ground,uv).rgb;
+        }
+        
+        const float maxz = 50.;
+        const float minz = 0.1;
+        const float PI = 3.14159265;
+        const float EPSILON = 0.001;
+        
+        uniform float time;
+        uniform vec2 res;
+        
+        uniform vec3 position;
+        uniform vec3 direction;
+        mat3 rotation(const in vec3 ang){
+            vec2 a1 = vec2(sin(ang.x),cos(ang.x));
+            vec2 a2 = vec2(sin(ang.y),cos(ang.y));
+            vec2 a3 = vec2(sin(ang.z),cos(ang.z));
+            mat3 m;
+            m[0] = vec3(a1.y*a3.y+a1.x*a2.x*a3.x,a1.y*a2.x*a3.x+a3.y*a1.x,-a2.y*a3.x);
+	        m[1] = vec3(-a2.y*a1.x,a1.y*a2.y,a2.x);
+	        m[2] = vec3(a3.y*a1.x*a2.x+a1.y*a3.x,a1.x*a3.x-a1.y*a3.y*a2.x,a2.y*a3.y);
+            return m;
+        }
+        
+        struct Ray{
+            vec3 origin;
+            vec3 direction;
+        };
+        struct Material{
+            vec3 color;
+            float roughness;
+            float reflectivity;
+            float metallic;
+            int texture;
+        };
+        struct Hit{
+            Ray ray;
+            float t;
+            vec3 p;
+            vec3 normal;
+            Material material;
+        };
+        
+        struct Sphere{
+            vec3 center;
+            float radius;
+            Material material;
+        };
+        bool raysphere(const in Ray ray,const in Sphere sphere,inout Hit hit){
+            float a = dot(ray.direction,ray.direction);
+            vec3 op = ray.origin-sphere.center;
+            float b = dot(ray.direction,op)*2.0;
+            float c = dot(op,op)-(sphere.radius*sphere.radius);
+            float d = b*b-4.0*a*c;
+            if (d<0.){
+                return false;
+            }
+            hit.ray = ray;
+            hit.t = (-b-sqrt(d))/(2.0*a);
+            hit.p = ray.origin+ray.direction*hit.t;
+            
+            hit.normal = normalize(hit.p-sphere.center);
+            hit.material = sphere.material;
+            return true;
+        }
+        float sphereSDF(const in Sphere sphere,const in vec3 p){
+            return length(p-sphere.center)-sphere.radius;
+        }
+        
+        struct Plane{
+            vec3 normal;
+            float offset;
+            vec2 clamp;
+            Material material;
+        };
+        bool rayplane(const in Ray ray,const in Plane plane,inout Hit hit){
+            float denom = dot(plane.normal,ray.direction);
+            if (abs(denom)<EPSILON)return false;
+            
+            
+            vec3 pl = plane.offset-ray.origin;
+            float t = dot(pl,plane.normal)/denom;
+            vec3 p = ray.origin+ray.direction*t;
+            vec3 U = (normalize(vec3(plane.normal.y,-plane.normal.x,0)));
+            vec3 V = cross(plane.normal,U);
+            float u = dot(U,p);
+            float v = dot(V,p);
+            if (abs(u)>plane.clamp.x)return false;
+            if (abs(v)>plane.clamp.y)return false;
+            
+            hit.ray = ray;
+            hit.t = t;
+            hit.p = p;
+            hit.normal = plane.normal;
+            hit.material = plane.material;
+            
+            if (plane.material.texture!=0){
+                hit.material.color = getTex(vec2(mod(u,1.),mod(v,1.))*0.5,plane.material.texture)*hit.material.color;
+            }
+            return true;
+        }
+        float planeSDF(const in Plane plane,const in vec3 p){
+            return dot(p,plane.normal)-plane.offset;
+        }
+        
+        
+        const int spherecount = 7;
+        Sphere spheres[spherecount];
+        
+        const int planecount = 1;
+        Plane planes[planecount];
+        
+        struct Light{
+            int type;
+            vec3 color;
+            float intensity;
+            vec3 vector;
+        };
+        const int lightcount = 4;
+        Light lights[lightcount];
+        
+        vec3 vb(const in float h){
+            float r,g,b;
+            
+            float i = floor(h*6.);
+            float f = h*6.-i;
+            float q = 1.-f;
+            float t = 1.-(1.-f);
+            
+            float c = mod(i,6.);
+            if (c==0.){r=1.;g=t;}
+            if (c==1.){r=q;g=1.;}
+            if (c==2.){g=1.;}
+            if (c==3.){g=q;b=1.;}
+            if (c==4.){r=t;b=1.;}
+            if (c==5.){r=1.;b=q;}
+            
+            return vec3(r,g,b);
+        }
+        void scene(){
+            for (int i=0; i<spherecount; i++){
+                spheres[i].radius = 0.8;
+                float g = float(i)/float(spherecount);
+                spheres[i].material = Material(vb(g),0.005,0.2,0.1,0);
+            }
+            
+            planes[0].normal = vec3(0,1,0);
+            planes[0].clamp = vec2(4.5,4.5);
+            planes[0].offset = -1.;
+            planes[0].material = Material(vec3(1),0.25,0.5,0.3,1);
+            
+            lights[0].type = 1;
+            lights[0].color = vec3(1,1,1);
+            lights[0].intensity = 1.;
+            lights[0].vector = vec3(3,5,3);
+            
+            lights[1].type = 1;
+            lights[1].color = vec3(1);
+            lights[1].intensity = 1.;
+            lights[1].vector = vec3(-3,5,3);
+            
+            lights[2].type = 1;
+            lights[2].color = vec3(1);
+            lights[2].intensity = 1.;
+            lights[2].vector = vec3(3,5,-3);
+            
+            lights[3].type = 1;
+            lights[3].color = vec3(1);
+            lights[3].intensity = 1.;
+            lights[3].vector = vec3(-3,5,-3);
+        }
+        
+        float D(const in float alpha,const in vec3 N,const in vec3 H){
+            float n = alpha*alpha;
+            float nh = max(dot(N,H),0.0);
+            float d = PI*pow((nh*nh)*(alpha*alpha-1.0)+1.0,2.0);
+            return n/d;
+        }
+        float G1(const in float alpha,const in vec3 N,const in vec3 X){
+            float n = max(dot(N,X),0.0);
+            float k = alpha/2.0;
+            float d = max(max(dot(N,X),0.0)*(1.0-k)+k,EPSILON);
+            return n/d;
+        }
+        float G(const in float alpha,const in vec3 N,const in vec3 V,vec3 L){
+            return G1(alpha,N,V)*G1(alpha,N,L);
+        }
+        vec3 F(const in float F0,const in vec3 V,const in vec3 H){
+            return F0+(vec3(1.0)-F0)*pow(1.0-max(dot(V,H),0.0),5.0);
+        }
+        
+        vec3 computeSky(const in Ray ray){
+            float y = clamp(ray.direction.y+0.5,0.,1.);
+            return vec3(smoothstep(0.,1.,y)*0.3);
+        }
+        
+        const float sdfp = 0.1;
+        const float k = 8.0;
+        float SDF(const in vec3 p){
+            float t=maxz,d;
+            
+            int i;
+            for (i=0; i<spherecount; i++){
+                d = sphereSDF(spheres[i],p);
+                t = min(t,d);
+                if (t<sdfp)return t;
+            }
+            for (i=0; i<planecount; i++){
+                d = planeSDF(planes[i],p);
+                t = min(t,d);
+                if (t<sdfp)return t;
+            }
+            
+            return t;
+        }
+        float shadowray(const in Ray ray,const in float m){
+            float res = 1.0;
+            for (float t=0.1; t<m; t++){
+                float h = SDF(ray.origin+t*ray.direction);
+                if (h<EPSILON||t>maxz){return 0.0;}
+                res = min(res,k*h/t);
+                t+=h;
+            }
+            return res;
+        }
+        
+        vec3 computeLight(const in Hit hit,const in Light light){
+            vec3 N = hit.normal;
+            vec3 V = normalize(hit.ray.origin-hit.p);
+            vec3 L;
+            if (light.type==0){
+                L = normalize(light.vector);
+            }else
+            if (light.type==1){
+                L = normalize(light.vector-hit.p);
+            }
+            
+            float shadow = shadowray(Ray(hit.p,L),hit.t);
+            if (shadow==0.)return vec3(0);
+            
+            vec3 H = normalize(V+L);
+            Material m = hit.material;
+            
+            vec3 Ks = F(m.reflectivity,V,H);
+            vec3 Kd = (vec3(1.0)-Ks)*(1.-m.metallic);
+            
+            vec3 lambert = m.color/PI;
+            
+            vec3 n = D(m.roughness,N,H)*G(m.roughness,N,V,L)*F(m.reflectivity,V,H);
+            float d = 4.0*max(dot(V,N),0.0)*max(dot(L,N),0.0);
+            d = max(d,EPSILON);
+            vec3 ct = n/d;
+            
+            vec3 BDRF = Kd*lambert+ct;
+            vec3 color = BDRF*light.color*max(dot(L,N),0.0)*light.intensity*shadow;
+            
+            float fog = smoothstep(minz,maxz,hit.t);
+            return mix(color,vec3(0),fog);
+        }
+        vec3 computeLighting(const in Hit hit){
+            vec3 i;
+            for (int j=0; j<lightcount; j++){
+                i+=computeLight(hit,lights[j]);
+            }
+            return i;
+        }
+        
+        struct reflection{
+            vec3 c;
+            Material material;
+            vec3 p;
+            vec3 normal;
+        };
+        bool trace(const in Ray ray,inout reflection r){
+            Hit final;
+            Hit test;
+            final.t = maxz;
+            
+            bool hit;
+            
+            for (int i=0; i<spherecount; i++){
+                hit = raysphere(ray,spheres[i],test);
+                if (test.t>minz&&test.t<maxz&&test.t<final.t){
+                    final = test;
+                }
+            }
+            for (int i=0; i<planecount; i++){
+                hit = rayplane(ray,planes[i],test);
+                if (test.t>minz&&test.t<maxz&&test.t<final.t){
+                    final = test;
+                }
+            }
+            
+            if (final.t!=maxz){
+                r.c = computeLighting(final);
+                r.material = final.material;
+                r.p = final.p;
+                r.normal = final.normal;
+                return true;
+            }
+            else{
+                r.c = computeSky(ray);
+                return false;
+            }
+            return true;
+        }
+        
+        vec3 finalcolor(const in Ray ray){
+            vec3 f;
+            float frac = 1.;
+            reflection data;
+            Ray casting = ray;
+            for (int i=0; i<=1; i++){
+                bool local = trace(casting,data);
+                if (!local){
+                    if(i<1)return data.c;
+                    return f;
+                }
+                f+=data.c*(1.-data.material.reflectivity)*frac;
+                frac*=data.material.reflectivity;
+                casting.origin = data.p;
+                casting.direction = reflect(casting.direction,data.normal);
+            }
+            return f;
+        }
+        
+        vec2 uv;
+        Ray cameraray;
+        const float speed = 1.5;
+        const float dist = 3.;
+        void main(){
+            scene();
+            
+            const float PIN = PI/(float(spherecount)*0.5);
+            float t = time*speed;
+            for (int i=0; i<spherecount; i++){
+                spheres[i].center.x = cos(t+PIN*float(i))*dist;
+                spheres[i].center.z = sin(t+PIN*float(i))*dist;
+            }
+            
+            cameraray.origin = position;
+            uv = gl_FragCoord.xy/res-0.5;
+            float aspect = res.x/res.y;
+            cameraray.direction = normalize(vec3(uv.x*aspect,uv.y,0.8))*rotation(direction);
+            
+            pixel = vec4(finalcolor(cameraray),1);
+            pixel.rgb = pow(pixel.rgb,vec3(1.0/2.2));
+        }
+        </script>
+        
+        <script id='fxaavsx'type='glsl'>
+            in vec4 positions;
+            
+            in vec2 uvs;
+            out vec2 uv;
+            
+            void main(){
+                gl_Position = positions;
+                uv = uvs;
+            }
+        </script>
+        <script id='fxaafsx'type='glsl'>
+            out vec4 pixel;
+            
+            in vec2 uv;
+            uniform sampler2D tex;
+            uniform vec2 resolution;
+            
+            const bool DEBUG_EDGE_DETECT = false;
+            const bool DEBUG_EDGE_DIRECTION = false;
+            
+            float luminance(const in vec3 c){
+                return (0.2126*c.r+0.7152*c.g+0.0722*c.b);
+            }
+            float getLuma(const in vec2 uv){
+                return luminance(texture(tex,uv).rgb);
+            }
+            struct Luma{
+                float n;
+                float w;
+                float m;
+                float e;
+                float s;
+                
+                float ne;
+                float se;
+                float sw;
+                float nw;
+                
+                float min;
+                float max;
+                float range;
+            };
+            Luma luma;
+            
+            const float FXAA_EDGE_THRESHOLD_MIN = 1.0/16.0;
+            const float FXAA_EDGE_THRESHOLD = 1.0/8.0;
+            
+            bool canSkip(const in Luma luma){
+                return luma.range<max(FXAA_EDGE_THRESHOLD_MIN,luma.max*FXAA_EDGE_THRESHOLD);
+            }
+            bool calcEdge(const in Luma luma){
+                float h = 2.*abs(luma.n+luma.s-2.*luma.m)+abs(luma.ne+luma.se-2.*luma.e)+abs(luma.nw+luma.sw-2.*luma.w);
+                float v = 2.*abs(luma.e+luma.w-2.*luma.m)+abs(luma.ne+luma.nw-2.*luma.n)+abs(luma.se+luma.sw-2.*luma.s);
+                return h>=v;
+            }
+            float calcEdgeStep(const in Luma luma,const in bool edge){
+                float lumaP;
+                float lumaN;
+                
+                if (edge==true){
+                    lumaP = luma.n;
+                    lumaN = luma.s;
+                }
+                else{
+                    lumaP = luma.e;
+                    lumaN = luma.w;
+                }
+                
+                float gradientP = abs(lumaP-luma.m);
+                float gradientN = abs(lumaN-luma.m);
+                if (gradientP<gradientN){
+                    return -1.;
+                }
+                return 1.;
+            }
+            
+            const float FXAA_SUBPIXEL_TRIM = 0.1;
+            const float FXAA_SUBPIXEL_TRIM_SCALE = 1.;
+            const float FXAA_SUBPIXEL_CAP = 1.;
+            float calcSubPixelAlias(const in Luma luma){
+                float lumaL = (luma.n+luma.w+luma.e+luma.s)*0.25;
+                float rangeL = abs(lumaL-luma.m);
+                float blendL = max(0.,rangeL/luma.range-FXAA_SUBPIXEL_TRIM)*FXAA_SUBPIXEL_TRIM_SCALE;
+                blendL = min(FXAA_SUBPIXEL_CAP,blendL);
+                return blendL;
+            }
+            
+            void main(){
+                float step = 1.0/resolution.x;
+                
+                luma.n = getLuma(vec2(uv.x,uv.y-step));
+                luma.w = getLuma(vec2(uv.x-step,uv.y));
+                luma.m = getLuma(vec2(uv.x,uv.y));
+                luma.e = getLuma(vec2(uv.x+step,uv.y));
+                luma.s = getLuma(vec2(uv.x,uv.y+step));
+                
+                luma.ne = getLuma(vec2(uv.x+step,uv.y+step));
+                luma.se = getLuma(vec2(uv.x+step,uv.y-step));
+                luma.sw = getLuma(vec2(uv.x-step,uv.y-step));
+                luma.nw = getLuma(vec2(uv.x-step,uv.y+step));
+                
+                luma.min = min(min(luma.m,luma.n),min(luma.w,min(luma.e,luma.s)));
+                luma.max = max(max(luma.m,luma.n),max(luma.w,max(luma.e,luma.s)));
+                luma.range = luma.max-luma.min;
+                
+                if (canSkip(luma)==true){
+                    pixel = texture(tex,uv);
+                    return;
+                }
+                if (DEBUG_EDGE_DETECT==true){
+                    pixel = vec4(1,0,0,1);
+                    if (DEBUG_EDGE_DIRECTION==true){
+                        bool edge = calcEdge(luma);
+                        if (edge==true){
+                            pixel = vec4(0,1,0,1);
+                        }
+                    }
+                    return;
+                }
+                
+                bool edge = calcEdge(luma);
+                float dir = calcEdgeStep(luma,edge);
+                float blend = calcSubPixelAlias(luma);
+                
+                vec2 blendIndex = uv;
+                if (edge==true){
+                    blendIndex.y+=step*dir;
+                }
+                else{
+                    blendIndex.x+=step*dir;
+                }
+                
+                pixel = vec4((mix(texture(tex,uv),texture(tex,blendIndex),blend)).rgb,1.);
+            }
+        </script>
+        
+        <script type=''>{
+            const frame = gl3.createFrame(0,0,window.innerWidth,window.innerHeight);
+            gl3.bindFrame(frame);
+            
+            const positions = gl3.createBuffer([
+                1,1,
+                -1,1,
+                1,-1,
+                -1,-1
+            ]);
+            const index = gl3.createIndex([
+                0,1,2,
+                1,2,3
+            ]);
+            
+            const vs = gl3.createShader(vsx.text);
+            const fs = gl3.createShader(fsx.text);
+            const program = gl3.createProgram(vs,fs);
+            gl3.useProgram(program);
+            gl3.pointer(program.positions,positions,2);
+            gl3.uniform(program.res,gl3.vec2(frame.width,frame.height));
+            
+            const tex0 = gl3.createTexture();
+            gl3.bindTexture(tex0);
+            gl3.textureData((function(n){
+                let x,y,arr=[];
+                for (x=0; x<n; x++){
+                    for (y=0; y<n; y++){
+                        if ((x+y)%2==0){
+                            arr.push(0,0,0,255);
+                        }
+                        else{
+                            arr.push(255,255,255,255);
+                        }
+                    }
+                }
+                return arr;
+            })(8),8,8);
+            gl3.textureMode(0);
+            gl3.uniform(program.ground,tex0);
+            
+            let pointerX=0.0,pointerY=0.25,locked=false,keys=[];
+            const sensitivity = 0.7;
+            (function initCanvas(canvas){
+                document.exitPointerLock = document.exitPointerLock||document.mozExitPointerLock||document.webkitExitPointerLock;
+                canvas.requestPointerLock = canvas.requestPointerLock||canvas.mozRequestPointerLock||canvas.webkitRequestPointerLock;
+                canvas.addEventListener('mousedown',function(){
+                    canvas.requestPointerLock();
+                },false);
+                function change(){
+                    if (locked===false){
+                        locked=true;
+                    }else
+                    if (locked===true){
+                        locked=false;
+                    }
+                }
+                document.addEventListener('pointerlockchange',change,false);
+                document.addEventListener('mozpointerlockchange',change,false);
+                document.addEventListener('webkitpointerlockchange',change,false);
+                canvas.addEventListener('mousemove',function(e){
+                    if (locked===true){
+                        pointerX+=(e.movementX/window.innerWidth)*sensitivity;
+                        if (pointerX<0){
+                            pointerX = 1;
+                        }else
+                        if (pointerX>1){
+                            pointerX = 0;
+                        }
+                        pointerY+=(e.movementY/window.innerHeight)*sensitivity;
+                        if (pointerY<0){
+                            pointerY = 1;
+                        }else
+                        if (pointerY>1){
+                            pointerY = 0;
+                        }
+                    }
+                },false);
+                canvas.tabIndex = 1;
+                canvas.addEventListener('keydown',function(e){
+                    keys[e.key.toString().toLowerCase()] = true;
+                    keys[e.keyCode] = true;
+                });
+                canvas.addEventListener('keyup',function(e){
+                    keys[e.key.toString().toLowerCase()] = false;
+                    keys[e.keyCode] = false;
+                });
+            })(frame.canvas);
+            
+            const speed = 7;
+            const camera = [0,9,0,0,0,0];
+            function updateCamera(dt){
+                
+                if (keys.w){
+                    camera[0]-=Math.sin(camera[3])*speed*dt;
+                    camera[2]+=Math.cos(camera[3])*speed*dt;
+                }
+                else if (keys.s){
+                    camera[0]+=Math.sin(camera[3])*speed*dt;
+                    camera[2]-=Math.cos(camera[3])*speed*dt;
+                }
+                
+                if (keys.a){
+                    camera[0]-=Math.cos(camera[3])*speed*dt;
+                    camera[2]-=Math.sin(camera[3])*speed*dt;
+                }
+                else if (keys.d){
+                    camera[0]+=Math.cos(camera[3])*speed*dt;
+                    camera[2]+=Math.sin(camera[3])*speed*dt;
+                }
+                
+                if (keys[16]){
+                    camera[1]-=speed*dt;
+                }
+                else if (keys[32]){
+                    camera[1]+=speed*dt;
+                }
+                
+                camera[3] = -pointerX*Math.PI*2;
+                camera[4] = -pointerY*Math.PI*2;
+                
+                gl3.uniform(program.position,gl3.vec3(camera[0],camera[1],camera[2]));
+                gl3.uniform(program.direction,gl3.vec3(camera[5],camera[4],camera[3]));
+            }
+            
+            const fxaatexture = gl3.createTexture();
+            gl3.bindTexture(fxaatexture);
+            gl3.textureData(null,frame.width,frame.height);
+            gl3.textureMode(0);
+            const framebuffer = gl3.createFramebuffer();
+            gl3.bindFramebuffer(framebuffer);
+            gl3.framebufferPointer(fxaatexture);
+            
+            const fxaavs = gl3.createShader(fxaavsx.text);
+            const fxaafs = gl3.createShader(fxaafsx.text);
+            const fxaa = gl3.createProgram(fxaavs,fxaafs);
+            gl3.useProgram(fxaa);
+            const fxaaPositions = gl3.createBuffer([
+                -1,-1,1,-1,-1,1,1,1
+            ]);
+            gl3.pointer(fxaa.positions,fxaaPositions,2);
+            const fxaaUvs = gl3.createBuffer([
+                0,0,1,0,0,1,1,1
+            ]);
+            gl3.pointer(fxaa.uvs,fxaaUvs);
+            const fxaaIndices = gl3.createIndex([
+                0,1,2,1,2,3
+            ]);
+            gl3.uniform(fxaa.tex,fxaatexture);
+            gl3.uniform(fxaa.resolution,gl3.vec2(frame.width,frame.height));
+            
+            let t = 0;
+            let t0 = performance.now(),t1,dt;
+            function main(){
+                t1 = t0;
+                t0 = performance.now();
+                dt = (t0-t1)/1000;
+                t+=dt;
+                
+                gl3.bindFramebuffer(framebuffer);
+                gl3.useProgram(program);
+                gl3.uniform(program.time,t);
+                updateCamera(dt);
+                gl3.clear();
+                gl3.viewport(0,0,frame.width,frame.height);
+                gl3.draw(6,true);
+                gl3.bindFramebuffer(null);
+                
+                gl3.useProgram(fxaa);
+                gl3.clear();
+                gl3.viewport(0,0,frame.width,frame.height);
+                gl3.useIndex(fxaaIndices);
+                gl3.draw(6,true);
+                
+                window.parent.anim=window.requestAnimationFrame(main);
+            }
+            window.parent.anim&&window.cancelAnimationFrame(window.parent.anim);
+            main();
+        }</script>
+    </body>
+</html>

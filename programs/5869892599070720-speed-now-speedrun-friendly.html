@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<!--
+Camera now snaps to player and timer doesn't start untill player moves.
+
+What's your fastest time? 
+
+-->
+
+<!--Credits: Vexcess for pjs in HTML-->
+
+<html>
+
+<head>
+	<meta charset="utf-8">
+	<title>>> Speed >></title>
+	<!--Loads fonts-->
+	<style>
+		body {
+			/*gets ride of scroll bars*/
+			overflow: hidden;
+			/*makes the canvas flush with the edge of the screen*/
+			margin: 0%;
+
+			
+			font-size: 30px;
+
+			background-color: white;
+
+			text-align: center;
+		}
+	</style>
+</head>
+
+<body>
+	<!--Game \/ -->
+	<script id="PJS_code" type="data" data-width="600" data-height="600">
+		console.clear();
+		
+/**general setup**/
+//{
+
+let camera;
+
+let playerMoved = false;
+
+let colors =  [
+    /*color(107, 144, 128),
+    color(164, 195, 178),
+    color(204, 227, 222)*/
+    color(223, 41, 53),
+    color(0, 29, 74),
+    color(236, 164, 0),
+    color(255)
+    
+];
+
+let fonts = [
+
+];
+
+const BLOCK_SIZE = 100;
+
+rectMode(CENTER);
+
+let scene = "menu";
+
+const FRAMERATE = 50;
+frameRate(FRAMERATE);
+
+textAlign(CENTER);
+
+
+//returns true if the dimsions of 1 collide with 2
+const rectCollide1D = (x1, wid1, x2, wid2) => x1 + wid1/2 > x2 - wid2/2 && x1 - wid1/2 < x2 + wid2/2;
+
+
+//anti-aliasing
+smooth();
+//center images
+imageMode(CENTER);
+//}
+	
+/**Images**/
+//{
+noStroke();
+
+var images = { 
+    spikeBall: {
+	    imageType: "block",
+	    base: function () {
+	        fill(colors[1]);
+	        ellipse(300, 300, 400, 400);
+
+	    },
+	    overlay: function () {
+	        fill(colors[1]);
+	        beginShape();
+            vertex(300, 0);
+            vertex(200, 300);
+            vertex(400, 300);
+            endShape();
+            beginShape();
+            vertex(400, 0);
+            vertex(300, 300);
+            vertex(500, 300);
+            endShape();
+            beginShape();
+            vertex(200, 0);
+            vertex(100, 300);
+            vertex(300, 300);
+            endShape();
+	    }
+	},
+	block: {
+	    imageType: "block",
+	    base: function () {
+	        rectMode(CORNER);
+	        fill(colors[1]);
+            for (var i = 0; i < 4; i ++) {
+                fill(colors[1]);
+                pushMatrix();
+                translate(300, 300);
+                rotate(i * 90);
+                /*beginShape();
+                vertex(300, 300);
+                vertex(300, 300 - triSize);
+                vertex(300 - triSize, 300);
+                endShape();*/
+                arc(300, 300, 300, 300, 0, 360);
+                popMatrix();
+            }
+	    },
+	    overlay: function () {
+	        var lineWidth = 2;
+	        fill(colors[1]);
+            for (var i = 0; i < width/lineWidth + 1; i ++) {
+                var n = noise(i/254);
+                n += noise(i/30);
+                n += noise(i/167);
+                var heig = n * 150;
+                rect((i - 1) * lineWidth, -40, lineWidth, heig, 0);
+            }  
+	    }
+	},
+	
+	tree: {
+	    draw: function () {
+	        filter(BLUR);
+            rectMode(CENTER);
+            noStroke();
+            for (var i = 0; i < 577; i ++) {
+                fill(0, 0, 0, 10);
+                rect(width/2 + random(-i, i)/5, i, i/1.4, random(10));
+            }
+            
+            for (var i = 0; i < 6; i ++) {
+                rect(width/2, 595, 142, 40);
+            }
+            filter(BLUR, 2);
+	    }
+	},
+	frontTrees: {
+	    imageType: "multiple",
+	    images: [
+	        function () {
+	            background(0);
+	        }, 
+	        function () {
+	            background(0);
+	        }
+	    ]
+	}
+	
+};
+
+//if the function exists than it is called otherwise the second arugment is called. then a chached image is returned
+const callUnless = (func, fallBackFunc) => {
+    background(0, 0);
+    if (typeof func === "function") {
+        func();
+    } else {
+        fallBackFunc();
+    }
+    return get(0, 0, 600, 600);
+};
+
+imageMode(CENTER);
+
+//draws an image a certain number of times rotated
+const rotatedImage = (img, numberOfTimes = 1, startingRot = 0, rotIncrease = 0) => {
+    for (var i = 0; i < numberOfTimes; i ++) {
+        
+        //console.log(img);
+        pushMatrix();
+        translate(300, 300);
+        rotate(startingRot + (rotIncrease * i));
+        image(img, 0, 0, 600, 600);
+        popMatrix();
+    }
+};
+
+for(var p in images){
+    background(0, 0);
+    switch (images[p].imageType) {
+        case "block":{
+            //draws and chaches base of block
+        images[p].base();
+        images[p].base = get();
+        //draws an chaches block overlay
+        background(0, 0);
+        images[p].overlay();
+        images[p].overlay = get();
+        //puts overlay and base together
+        
+        //x = next to something, o = not next to anything
+        
+        //no sides overlaid
+        images[p].xxxx = callUnless(images[p].xxxx, () => {
+            image(images[p].base, 300, 300);
+            
+        });
+        
+        //all sides overlaid
+        images[p].oooo = callUnless(images[p].oooo, () => {
+            image(images[p].base, 300, 300);
+            rotatedImage(images[p].overlay, 4, 0, 90);
+        });
+        
+        //one side overlaid
+        images[p].oxxx = callUnless(images[p].oxxx, () => {
+            image(images[p].base, 300, 300);
+            image(images[p].overlay, 300, 300);
+        });
+        images[p].xoxx = callUnless(images[p].xoxx, () => {
+            rotatedImage(images[p].oxxx, 1, 90);
+        });
+        images[p].xxox = callUnless(images[p].xxox, () => {
+            rotatedImage(images[p].oxxx, 1, 180);
+        });
+        images[p].xxxo = callUnless(images[p].xxxo, () => {
+            rotatedImage(images[p].oxxx, 1, 270);
+        });
+        
+        //two sides overlaid
+        images[p].ooxx = callUnless(images[p].ooxx, () => {
+            image(images[p].base, 300, 300);
+            rotatedImage(images[p].overlay, 2, 0, 90);
+        });
+        images[p].xoox = callUnless(images[p].xoox, () => {
+            rotatedImage(images[p].ooxx, 1, 90);
+        });
+        images[p].xxoo = callUnless(images[p].xxoo, () => {
+            rotatedImage(images[p].ooxx, 1, 180);
+        });
+        images[p].oxxo = callUnless(images[p].oxxo, () => {
+            rotatedImage(images[p].ooxx, 1, 270);
+        });
+        
+        //two opisite sides overlaid
+        images[p].oxox = callUnless(images[p].oxox, () => {
+            image(images[p].base, 300, 300);
+            rotatedImage(images[p].overlay, 2, 0, 180);
+        });
+        images[p].xoxo = callUnless(images[p].xoxo, () => {
+            rotatedImage(images[p].oxox, 1, 90);
+        });
+        
+        //three sides overlaid
+        images[p].ooox = callUnless(images[p].ooox, () => {
+            image(images[p].base, 300, 300);
+            rotatedImage(images[p].overlay, 3, 0, 90);
+        });
+        images[p].xooo = callUnless(images[p].xooo, () => {
+            rotatedImage(images[p].ooox, 1, 90);
+        });
+        images[p].oxoo = callUnless(images[p].oxoo, () => {
+            rotatedImage(images[p].ooox, 1, 180);
+        });
+        images[p].ooxo = callUnless(images[p].ooxo, () => {
+            rotatedImage(images[p].ooox, 1, 270);
+        });
+        
+        
+            }break;
+        case "multiple":{
+            for (var i = 0; i < images[p].images.length; i ++) {
+                images[p].images[i]();
+                images[p].images[i] = get();
+            }
+            }break;
+            default:
+                images[p].draw();
+                images[p] = get();
+            
+    }
+    
+}
+//}
+
+/**miscellaneous**/
+//{
+//draw circle 
+const circle = (x, y, size) => {
+	ellipse(x, y, size, size);
+};
+
+//if num has a magnitude of magNum
+const magOf = (num, magNum) => abs(num) > magNum;
+
+//returns true if circles touch eachother
+const circlesCollide = (x1, y1, size1, x2, y2, size2) => dist(x1, y1, x2, y2) < size1/2 + size2/2;
+
+//runs elements in array and splices element if "gone" is true
+const run = (element, index, array) => {
+  element.run();
+  if(element.gone){
+    array.splice(index, 1);
+    index --;
+  }
+};
+
+//if the element passed is defiend the element is returned otherwise the second argument is returned
+const isDef = (el, retr = false) => {
+    if (el !== undefined) {
+        return el;
+    } else {
+        return retr;
+    }
+    
+};
+
+const arrayElement = (array, index, otherwiseReturn = undefined) => {
+    if (array && array[index]) {
+        //console.log(index);
+        return array[index];
+    } 
+    
+    return otherwiseReturn;
+};
+
+const adjacentElements = (nestedArray, outerIndex, innerIndex) => {
+    let elements = [
+        arrayElement(nestedArray[outerIndex - 1], innerIndex, " "), 
+        arrayElement(nestedArray[outerIndex], innerIndex + 1, " "), 
+        arrayElement(nestedArray[outerIndex + 1], innerIndex, " "), 
+        arrayElement(nestedArray[outerIndex], innerIndex - 1, " "), 
+        ];
+    return elements;
+    
+};
+
+
+
+
+let gameObjects = {
+    blocks: [],    
+    movers: [],
+};
+
+let player;
+
+//returns a random value up to the arguments value
+const randomValue = (num) => random(-num, num);
+
+
+//returns random item from an array
+const randomItem = (array) => array[(floor(random(array.length)))];
+
+
+let shakeIntensity = 90;
+let shakeDuration = 0;
+//shakes screen
+const shake = (dur, intensity) => {
+  shakeIntensity = intensity;
+  shakeDuration = dur;
+};
+const runScreenShake = () => {
+  if(shakeDuration > 0){    
+    translate(random(-shakeIntensity, shakeIntensity), random(-shakeIntensity, shakeIntensity));
+      shakeDuration --;
+  }
+};
+
+//returns true if the passed arugument is not one of the values in the array
+const isNot = (el, values = []) => {
+    let valuesLength = values.length;
+    for (var i = 0; i < valuesLength; i ++) {
+        if (el === values[i]) {
+            return false;
+        }
+    }
+    return true;
+};
+
+//}
+
+/**Inputs**/
+//{
+
+const TAPPED_TIME = 10;
+
+class Key {
+    constructor () {
+        this.pressed = false;
+        this.tapped = false;
+        //how long key will stay tapped
+        this.tappedTime = TAPPED_TIME;
+    };  
+    
+    press () {
+        if (this.pressed === false) {    
+            this.tapped = true;
+            this.tappedTime = TAPPED_TIME;
+        }
+        this.pressed = true;
+    };
+    
+    unTap () {
+        this.tapped = false;
+        this.tappedTime = 0;
+    };
+    
+    get isTapped () {
+        
+        if (this.tapped === true) {
+            
+            this.tapped = false;
+            this.tappedTime = 0;
+            return true;
+        } else {
+            return false;    
+        }
+    };
+    
+    update () {
+        this.tappedTime --;
+    };
+};
+
+//stores key presses
+let keys = {};
+
+keyPressed = function (){
+    if (!keys[keyCode]) {
+        keys[keyCode] = new Key();
+    }
+    keys[keyCode].press();
+}
+keyReleased = function (){
+  keys[keyCode].pressed=false;
+}
+
+const manageKeys = () => {
+    
+
+    for (let i in keys) {
+        if (keys[i].tapped === true) {
+            
+            keys[i].update();
+            if (keys[i].tappedTime <= 0) {
+                keys[i].tapped = false;
+            }
+        }
+        
+    }
+    
+};
+
+//whether mouse is clicked
+let mc = false;
+
+mouseClicked = () => {
+	
+	mc = true;
+
+};
+
+
+//}
+
+/**Vector class**/
+//{
+//custom 2d PVectors
+class Vector2D {
+  constructor(x = 0, y = 0) {
+  	this.x = x;
+    this.y = y;
+    //if x isn't a number then it copies the vector2d that was passed in
+   	if (typeof x !== "number") {
+   		this.x = x.x;
+   		this.y = x.y;
+   	}
+  }
+  
+  //add vectors
+  add(vector) {
+   this.x += vector.x; 
+   this.y += vector.y;  
+  }
+  //subtracts vectors
+  sub(vector) {
+   this.x -= vector.x; 
+   this.y -= vector.y;  
+  }
+  //multiplys vector times a number
+  mult(num) {
+    this.x *= num;
+    this.y *= num;
+  }
+  //divides vector times a number
+  div(num) {
+    this.x /= num;
+    this.y /= num;
+  }
+  
+  //returns a copy of itself
+  copy = () => new Vector2D(this.x, this.y);
+  
+  //returns the magnitude of vector
+  mag = () => Math.sqrt(this.x ** 2 + this.y ** 2);
+  
+  set (x = 0, y = 0) {
+    this.x = x;
+    this.y = y;
+  }
+  
+  //reduces magnitude of vector to max
+  limit(max) {
+    let mag = this.mag();
+    if(mag > max){
+      this.x = this.x / mag * max;
+      this.y = this.y / mag * max;
+    }
+  }
+  //reduces magnitude of y to max
+  limitY(max) {
+    if(abs(this.y) > max){
+      this.y = this.y / abs(this.y) * max;
+    }
+    
+  }
+  //reduces magnitude of x to max
+  limitX(max) {
+    if(abs(this.x) > max){
+      this.x = this.x / abs(this.x) * max;
+    }
+    
+  }
+  
+  //randomizes vector
+  random(num) {
+    this.x = randomValue(num);
+    this.y = randomValue(num);
+  };
+  
+  
+  //sets vector's magnitude to 1
+  normalize() {
+    let length = this.mag();
+    
+    //avoids dividing by zero
+    if(length > 0){
+      this.x /= length;
+      this.y /= length;
+    }
+    
+  }
+  
+  //returns a Vector that is the difference of two other vectors
+  static sub(vector1, vector2) {
+    let vector = vector1.copy();
+    vector.sub(vector2);
+    return vector;
+  }
+  
+  //returns a Vector that is the sum of two other vectors
+  static add(vector1, vector2) {
+    let vector = vector1.copy();
+    vector.add(vector2);
+    return vector;
+  }
+  
+  //caluclates the distance between two Vectors
+  static dist = (vec1, vec2) => dist(vec1.x, vec1.y, vec2.x, vec2.y)
+  
+  //set vector in the direction of target with a magnitude of mag
+  setDirection(position, target, mag, y) {
+    let direction = Vector2D.sub(target, position);
+    direction.normalize();
+    direction.mult(mag);
+    this.set(direction.x, direction.y);
+      
+  }
+
+};
+
+//}
+
+/**Thing Class**/
+//{
+class Thing {
+	constructor (x, y) {
+		this.position = new Vector2D(x, y);	
+		this.width = BLOCK_SIZE,
+		this.height = BLOCK_SIZE;
+	};
+	
+	//displays mover as a white rect
+  	display() {
+  	    
+	    fill(159, 211, 86);
+	    stroke(159, 211, 86);
+	    rect(this.position.x, this.position.y, this.width, this.height); 
+  	    noStroke();
+	};
+	
+	run () {
+		this.display();
+		
+	};
+
+}
+//}
+
+/**Block Class**/
+//{
+
+
+class Block extends Thing{
+	constructor (x, y, adjacentBlockTypes = undefined, imageName = "block") {
+		super(x, y);
+		this.adjacentBlockTypes = adjacentBlockTypes;
+		
+		//blocks types that are not considered when orienting the block
+		this.irrelevantBlockTypes = ["@", " ", "", "Z", "+","|"];
+		
+		this.imageName = imageName;
+		
+		
+		this.orientBlock();
+	    
+	};
+	
+	formatAdjacentBlockTypes () {
+	    let adjacentBlockTypesString = "";
+	    while(adjacentBlockTypesString.length < this.adjacentBlockTypes.length) {
+	        let element = "x";
+	        
+	        if (isNot(this.adjacentBlockTypes[adjacentBlockTypesString.length], this.irrelevantBlockTypes) === false) {
+	            element = "o";           
+	        } else {
+	            
+	        }
+	        
+	        
+            adjacentBlockTypesString += element;
+	    }
+	    
+	    this.adjacentBlockTypes = adjacentBlockTypesString ;
+	    
+	};
+	
+	display () {
+	    
+	    image(this.img, this.position.x, this.position.y, this.width, this.height);
+	};
+	
+	orientBlock () {
+	    if(this.adjacentBlockTypes) {
+	        this.formatAdjacentBlockTypes();
+	        //this.adjacentBlockTypes = this.adjacentBlockTypes.toString();
+	        //console.log(this.adjacentBlockTypes);
+	        
+	        this.img = images[this.imageName][this.adjacentBlockTypes];
+	    }
+	    //console.log(this.adjacentBlockTypes);
+	};
+	
+	//called when something touches this block
+	collide (obj) {
+		//checks if colldiding verticly 
+			if (rectCollide1D( this.position.x, this.width , obj.position.x - (obj.velocity.x), obj.width)) {
+				//touching top or bottom
+				if (obj.velocity.y > 0) {
+					this.touchTop(obj);
+				} else if (obj.velocity.y < 0) {
+					this.touchBottom(obj);
+				}
+			}
+			
+			if (rectCollide1D( this.position.y, this.height , obj.position.y - (obj.velocity.y), obj.height)) {
+			    
+			    //touching left or right
+    			if (obj.velocity.x > 0) {
+    				this.touchLeft(obj);
+    			} else if (obj.velocity.x < 0) {
+    				this.touchRight(obj);
+    			}
+			}
+	};
+	
+	touchTop (obj) {
+		obj.velocity.y = 0;
+		obj.position.y = this.position.y - this.height/2 - obj.height/2;
+		
+		obj.onTopOfBlock = true;
+	};
+	
+	touchBottom (obj) {
+		obj.velocity.y = 1;
+		
+		obj.position.y = this.position.y + this.height/2 + obj.height/2 + 1
+		
+	};
+	
+	touchSide (obj, direction) {
+		
+		obj.position.x = this.position.x - ((this.width/2 * direction) + (obj.width/2 * direction));
+		;
+		obj.velocity.x = 0;
+		
+	}
+	
+	touchLeft (obj) {
+		this.touchSide(obj, 1)
+		
+	};
+	
+	touchRight (obj) {
+		this.touchSide(obj, -1)
+		
+	};
+	
+	//checks collision with anouther block
+	checkCollision (obj) {
+		
+		if (rectCollide1D( this.position.x, this.width, obj.position.x, obj.width) && rectCollide1D( this.position.y, this.height, obj.position.y, obj.height)) {
+		    
+			this.collide(obj);
+		}
+	
+		
+	};
+	
+	run () {
+		
+		this.display();
+		this.checkCollision(gameObjects.movers[0]);
+	};
+	
+
+}
+
+let portalTouch = true;
+class Portal extends Block {
+    constructor (x, y) {
+        super(x, y);
+    };
+    
+    collide () {
+        portalTouch = true;
+    };
+    
+    display () {
+        fill(colors[3], 50);
+    for (var i = 0; i < 20; i ++) {
+        pushMatrix();
+        translate(this.position.x, this.position.y);
+        rotate(360 + frameCount * (i + 10)/10);
+        rectMode(CENTER);
+        rect(0, 0, this.width/8, this.height/2, -30);
+        popMatrix();
+    }
+    };
+};
+
+class CameraChange extends Block {
+    constructor (x, y, zoomDest) {
+        super(x, y);
+        
+        this.immaterial = true;
+        this.zoomDest = zoomDest;
+    };
+    
+    collide () {
+        camera.zoomDest = this.zoomDest;
+    };
+    
+    display () {
+        
+       
+    };
+};
+
+class CheckPoint extends Block {
+    constructor (x, y, zoomDest) {
+        super(x, y);
+        
+        this.immaterial = true;
+        this.active = false;
+        
+        //how fast the stick waves back and forth
+        this.defaultPoingyness = BLOCK_SIZE/2;
+        this.poingyness = this.defaultPoingyness;
+        
+        
+        this.topOfStick = new Vector2D();
+        
+    };
+    
+    collide (obj) {
+        this.active = true;
+        if(obj.velocity.mag() > 10) {
+            this.poingyness = obj.velocity.mag() * 2;
+        }
+        obj.origin.set(this.position.x, this.position.y);
+    };
+    
+    display () {
+        //bottom of check point
+        fill(colors[1]);
+       ellipse(this.position.x, this.position.y + BLOCK_SIZE/2, BLOCK_SIZE, BLOCK_SIZE/8, 180, 360);
+       
+       //stick
+       stroke(colors[1]);
+       strokeWeight(BLOCK_SIZE/40);
+       line(this.position.x, this.position.y + BLOCK_SIZE/2, this.topOfStick.x, this.topOfStick.y);
+       
+       noStroke();
+       //ball on top of the stick
+       if (this.active) {
+           fill(colors[3]);
+       }
+       circle(this.topOfStick.x, this.topOfStick.y, BLOCK_SIZE/7);
+       
+       //caculates top of stick
+       this.topOfStick.set(this.position.x + sin (frameCount * 40) * this.poingyness, this.position.y - BLOCK_SIZE/20);
+       noStroke();
+       
+       //makes the stick wave back and forth less
+       this.poingyness /= 1.1;
+       
+       
+       
+    };
+};
+
+class SpikeBall extends Block {
+    constructor (x, y, adjacentBlockTypes = undefined) {
+        super(x, y, adjacentBlockTypes, "spikeBall");
+    };
+    
+    collide (obj) {
+        obj.die();
+        
+    }; 
+   
+};
+
+//}
+
+/**Mover class**/
+//{
+//an circle that moves
+class Mover extends Block{
+  constructor(x, y) {
+    super(x, y);
+    
+    
+    //speed of mover
+    this.velocity = new Vector2D(0, 0);
+    this.acceleration = new Vector2D(0, 0.8);
+    
+    this.velocityLimit = 0;
+    this.velocityYLimit = 0;
+    this.velocityXlimit = 0;
+    
+    //if true object is spliced from array
+    this.gone = false;
+    
+    
+    
+  };
+  //updates position of position and velocity
+  update() {
+      
+    if (this.frozen !== true) {
+        this.velocity.add(this.acceleration);
+        
+        if(this.velocityLimit){
+          this.velocity.limit(this.velocityLimit);
+        }
+        if(this.velocityYLimit){
+          this.velocity.limitY(this.velocityYLimit);
+        }
+        if(this.velocityXLimit){
+          this.velocity.limitX(this.velocityXLimit);
+        }
+        
+        this.position.add(this.velocity);
+    } else {
+        this.frozen = false;
+    }
+  };
+  
+  
+  run() {
+    this.update();
+    this.display();
+    background(0);
+  };
+
+};
+//}
+
+/**player class**/
+//{
+class Player extends Mover {
+	
+	constructor (x, y) {
+		super(x, y);
+		
+		this.jumpHeight = 15;
+		
+		this.numberOfJumps = 2;
+		this.maxNumberOfJumps = this.numberOfJumps;
+		
+		this.onTopOfBlock = false;
+		
+		//if the player can do their first jump in the air instead of on the ground
+		this.cheeseJump = false;
+		
+		//how many frames after leaving a block the player can jump
+		this.coyoteTime = 5;
+		this.maxCoyoteTime = this.coyoteTime;
+		
+		this.width = 30;
+		this.height = 30;
+		
+		this.velocityXLimit = 15;
+		this.movementSpeed = 5;
+		this.accelerationSpeed = 0.5;
+		
+		this.origin = new Vector2D(0, 0);
+		
+		//squash and stretch
+		this.squash = 0;
+		this.squashDest = 0;
+		this.jumped = true;
+		
+		this.maxTimeUntilRespawn = 20;
+		this.timeUntilRespawn = this.maxTimeUntilRespawn;
+	};
+	
+	squashing () {
+	    
+	   if (this.velocity.y < -1) {
+	       this.squashDest = -0.2;
+	       this.jumped = true
+	   } else if (this.jumped && this.onTopOfBlock) { 
+	         this.jumped = false;
+	         this.squash = 0.3;
+	   } else {
+	       this.squashDest = 0;
+	   }
+	   
+	   this.squash = lerp(this.squash, this.squashDest, 0.1);
+	};
+	
+	displayOffSet (direction = 1) {
+	    return (this.velocity.x/this.velocityXLimit) * this.width/6 * direction;
+	};
+	
+	display () {
+	    
+	    this.squashing();
+	    
+	    fill(colors[0]);
+	    pushMatrix();
+	    translate(this.position.x, this.position.y + (this.squash * this.height/2));
+	    scale(1 + this.squash, 1 - this.squash);
+	    //rect(0, 0, this.width, this.height);
+	    beginShape();
+	    vertex(-this.width/2 + this.displayOffSet(), - this.height/2);
+	    vertex(this.width/2 + this.displayOffSet(), -this.height/2);
+	    vertex(this.width/2 + this.displayOffSet(-1), this.height/2);
+	    vertex(-this.width/2 + this.displayOffSet(-1), this.height/2);
+	    endShape();
+	    popMatrix();
+	}
+	
+	die (deathType = "explode") {
+	    
+	    switch (deathType) {
+	        case "explode":
+	            addParticles(this.position.x, this.position.y, "explode", 10);
+	            break;
+	    }
+	    
+	    this.frozen = true;
+	    this.velocity.set();
+	    
+        this.timeUntilRespawn --;
+        
+        if (this.timeUntilRespawn <= 0) {
+            this.respawn();
+            this.timeUntilRespawn = this.maxTimeUntilRespawn;
+        }
+	    
+	};
+	
+	respawn () {
+	    this.position.x = this.origin.x
+	    this.position.y = this.origin.y;
+	    centerCamera();
+	    
+	};
+	
+	resetJumps () {
+	  this.numberOfJumps = this.maxNumberOfJumps;
+	  this.coyoteTime = this.maxCoyoteTime;
+	};
+	
+	manageJumps () {
+	    if (this.velocity.y !== 0) {
+	        this.onTopOfBlock = false;
+	        
+	        //if the player can jump in the air
+	        if (!this.cheeseJump) {
+	            if (this.numberOfJumps === this.maxNumberOfJumps && this.coyoteTime <= 0) {
+	                this.numberOfJumps --;
+	            } else {
+	                this.coyoteTime --;    
+	            }
+	        } 
+	        
+	     }
+	    if (this.onTopOfBlock) {  
+	        this.resetJumps ();   
+	        this
+	    }
+	};
+	
+	moveHorizontally (direction) {
+	    this.acceleration.x = this.accelerationSpeed * direction;
+	};
+	
+	jump () {
+	    this.numberOfJumps --;
+		this.velocity.y = - this.jumpHeight;
+		//if it is an air jump than some particles are added
+		if (this.numberOfJumps < this.maxNumberOfJumps - 1 && this.maxNumberOfJumps > 1) {
+		    addParticles(this.position.x, this.position.y + this.height/2, "air jump", 10);
+		}
+	};
+	
+	handleInputs () {
+        
+		if (keys[LEFT]?.pressed) {
+			this.moveHorizontally(-1);
+		} else if (keys[RIGHT]?.pressed) {
+		    this.moveHorizontally(1);
+		    playerMoved = true;
+		    
+		}
+		
+		if (this.numberOfJumps > 0 && keys[UP]?.isTapped || this.numberOfJumps === this.maxNumberOfJumps && keys[UP]?.pressed) {
+		    this.jump();
+		} 
+	};
+	
+	decelerate () {
+	    if (this.acceleration.x === 0) {
+	        this.velocity.x /= (1.1);
+	    }
+	    this.acceleration.x = 0;
+	    
+	};
+	
+	addParticles () {
+	    if (this.onTopOfBlock && this.fell > 0) {
+	        addParticles(this.position.x, this.position.y + this.height/2, "land", this.fell/3);
+	        this.fell = 0;
+	    } else if (this.velocity.y > 3) {
+	        this.fell = this.velocity.y;
+	    }
+	};
+	
+	run () {
+	    
+		this.display();
+		this.decelerate();
+		this.manageJumps();
+		this.handleInputs();
+		this.update();
+		this.addParticles();
+		
+		if (this.position.y > 2500) {
+		    this.respawn();
+		}
+	};
+	
+};
+
+gameObjects.movers.push(new Player(300, 100));
+player = gameObjects.movers[0];
+
+//}
+
+/**particles**/
+//{
+let particles = [];
+
+class Particle extends Mover{
+  constructor(pos, type, extra1, extra2) {
+    super(pos);
+    
+    this.alpha = 255;
+    this.gone = false;
+    
+    this.shrink = 0;
+    
+    this.type = type;
+    switch(this.type){
+      case "portal": {
+        
+        this.origin = this.position.copy();
+        
+        this.color = color(255, 198, 172);
+        this.decayRate = 2;
+        this.size = random(BLOCK_SIZE/5);
+        //this.velocity.random(0.2);
+        this.velocity.set(0.3, 0);
+        
+        this.rotate = 0;
+        this.rotateSpeed = random(5, 10);
+        
+        this.position.set(0, 0);
+        
+        this.acceleration.set(0, 0);
+        
+      }break;
+      case "land": {
+        
+        this.color = colors[1];
+        this.decayRate = 0;
+        this.size = random(BLOCK_SIZE/3);
+        //this.velocity.random(0.2);
+        this.velocity.set(randomValue(BLOCK_SIZE/9), -random(BLOCK_SIZE/5));
+        
+        
+        this.shrink = 0.9;
+        
+        
+        
+        this.acceleration.set(0, 0.8);
+        
+      }break;
+      case "air jump": {
+        
+        this.color = colors[0];
+        this.decayRate = 0;
+        this.size = random(BLOCK_SIZE/4);
+        //this.velocity.random(0.2);
+        this.velocity.set(randomValue(BLOCK_SIZE/10), randomValue(BLOCK_SIZE/50));
+        
+        
+        this.shrink = 1;
+        
+        
+        
+        this.acceleration.set(0, -this.velocity.y/20);
+        
+      }break;
+      case "explode": {
+        
+        this.color = colors[0];
+        this.decayRate = 4;
+        this.size = random(BLOCK_SIZE/4);
+        //this.velocity.random(0.2);
+        this.velocity.random(BLOCK_SIZE/4)
+        
+        
+        
+        
+        this.acceleration.set(0, 0.1);
+        
+      }break;
+      case "move": {
+        this.shape = "square"
+        this.color = color(230, 57, 70);
+        this.decayRate = 0;
+        this.size = BLOCK_SIZE/2.5;
+        
+        this.velocity.set();
+        
+        
+        this.shrink = 1;
+        
+        
+        
+        this.acceleration.set(0, 0);
+        
+      }break;
+      default:
+        throw "invaild particle type, be better at spelling";
+      
+    };
+    
+  }; 
+  
+  display() {
+    noStroke();
+    if(this.img){
+      pushMatrix();
+      rotate(this.rotation);
+      translate(this.position.x, this.position.y);
+      image(this.img, 0, 0, this.size, this.size);
+      popMatrix();
+    }else{
+      fill(this.color, this.alpha);
+      
+      if (this.origin) {
+          this.rotate += 455/(200 +this.alpha) * 5;
+          pushMatrix();
+          translate(this.origin.x, this.origin.y);
+          rotate(this.rotate);
+          circle(this.position.x, this.position.y, this.size);
+          popMatrix();
+      } else if (this.shape === "square") {
+          rect(this.position.x, this.position.y, this.size, this.size);
+      } else {
+        circle(this.position.x, this.position.y, this.size);
+      }
+    }
+  };
+
+  //makes the particle slowly disapear
+  decay() {
+    this.alpha -= this.decayRate;
+    if(this.alpah <= 0 || this.size <= 0 ){
+      if(this.img){
+      }else{
+        this.gone = true;  
+      }
+    }
+    this.size -= this.shrink;
+    
+  };
+
+  run() {
+    this.display();
+    this.update();
+    this.decay();
+  };
+
+};
+
+const addParticles = (x, y, type, num = 1, extra, extra2) => {
+  for(var i = 0; i < num; i ++){
+    particles.push(new Particle(new Vector2D(x, y), type, extra, extra2));
+  }
+};
+
+const runParticles = () => {
+  for(var i = particles.length - 1; i >= 0; i --){
+    particles[i].run();
+    if(particles[i].gone){
+      particles.splice(i, 1);
+    }
+  }
+};
+
+killParticles = () => {
+  particles = [];
+};
+//}
+
+/**camera**/
+//{
+camera = {
+    //player position
+    pos: new Vector2D(width/2 - player.position.x, height/1.5 - player.position.y),
+    moveSpeed: 0.05,
+    
+    zoom: 1,
+    zoomSpeed: 0.03,
+    zoomDest: 1,
+    
+    // how far infront of the player the camera moves
+    movmentOffset: 1.5
+};
+
+const centerCamera = () => {
+    camera.pos.set(width/2 - (player.position.x * camera.zoom), height/1.5 - (player.position.y*camera.zoom));
+};
+
+
+const manageCamera = () => {
+    translate(camera.pos.x, camera.pos.y);
+    scale(camera.zoom);
+    //centers camera on player
+    let camDestX = (width/2 - (player.position.x * camera.zoom));
+    let camDestY = (height/1.5 - (player.position.y*camera.zoom));
+    //moves camera in front of where player is moving
+    camDestX -= ((player.velocity.x/player.velocityXLimit) * width/camera.movmentOffset)*camera.zoom;
+    
+    if (player.velocity.y > 1) {
+    camDestY -= ((player.velocity.y/player.velocityXLimit) * height/camera.movmentOffset)*camera.zoom;
+    }
+    
+    camera.pos.set(lerp(camera.pos.x, camDestX, camera.moveSpeed), lerp (camera.pos.y, camDestY, (camera.moveSpeed)));
+    
+    if(camera.zoom !== camera.zoomDest) {
+        camera.zoom = lerp(camera.zoom, camera.zoomDest, camera.zoomSpeed)
+    }
+
+};
+
+
+//}
+
+/**levels**/
+//{
+let levelNum = -1;
+
+const LEVELS = [
+    
+    [
+    "                        #",
+    "                        #",
+    "@                      P#",
+    "#### ####### ###### #####"
+    ],
+    
+    [
+    "@        ###                    ###### ",
+    "###   ####                ####",
+    "  #####     ############",
+    "",
+    "                                                         #",
+    "                                                         P",
+    "                                        ##################",
+    ],
+    
+    [
+    {
+        zooms:[1, 0.5, 1],
+    },
+    "###########",
+    "#@        #                                 ###",
+    "#Z        #                                   #",
+    "#######   #                                   #",
+    "      #   #                                   #",
+    "      #   #                       #    ###### #",
+    "      #   #                   #####         # #",
+    "      #   #    ###########                  # #",
+    "      #   Z    #                            # #",
+    "      ##########                            # #",
+    "                                            # #",
+    "                                            # #",
+    "                                            # #",
+    "                                            # #",
+    "                                            # #",
+    "                                            # #",
+    "                                            # #####",
+    "                                            #    ZP",
+    "                                            #######",
+    ],
+    [
+    "                             #",
+    "                             #",
+    "                             ##",
+    "@                            P#",
+    "##### + ###### ++ ##### +++ ###",
+    
+    ],
+    [
+    "                   #",
+    "                   #            ##",
+    "       +           #              #",
+    "#@          ###             |     #",
+    "#############      #######+##     #",
+    "#            ++++++               #",
+    "# P    ##                         #",
+    "#####################  ###+########",
+    ],
+    
+    [
+    {
+     zooms:[0.9, 0.7, 0.4, 0.4,0.4, 0.6, 0.7, 0.8, 0.9, 1]   
+    },
+    "           #",
+    "          #@####",
+    "          #Z   +",
+    "          ###Z +",
+    "           +   +",
+    "           +   +",
+    "           +   +",
+    "           +   +",
+    "           +ZZZ+",
+    "          +     +",
+    "         +       +",
+    "         +       +",
+    "         +    +  +",
+    "         +       +",
+    "         +       +",
+    "         +       +",
+    "         + +     +",
+    "         +       +",
+    "         +       +",
+    "         +       +",
+    "         +   +   +",
+    "         +       +++++++++++++++++++++",
+    "         +       Z   Z   Z   Z   Z    P#",     
+    "         #############################+#",
+    "                                     ###",
+    ],
+    [
+    {
+        zooms:[0.8]
+    }, 
+    "                          +         #+++++++#",
+    "#@Z          +           +++ |                  +++++       ##               P",
+    "################################################################  ####   #####",    
+    ],
+    [
+    {
+        zooms:[1]
+    },
+    "                     +",
+    "#                    +",
+    "#                 |  +",
+    "#   #++##+++##+++##  #",
+    "#   #               ##",
+    "#   #@Z            ##",  
+    "#|  ###++###++###++#",  
+    "##                 P",
+    " ########+####++####",
+    ],
+    
+    [
+        
+    "        +",
+    "#@      #",
+    "#####   #          |",   
+    "        #      ######",
+    "        #     +      ####+",
+    "            #+           ##############+",
+    "     ##########                       ###################+         #          #    P#",
+    "                                                        #############################"
+    ],
+    
+    [
+    {
+        zooms: [1, 1, 0.35]
+    },
+    "+   + + +   + + + + + +  + + + + + ",
+    "       +                    + + + + ",
+    "       +       +    +          # +  +  +",
+    "       + +            ++               Z#",
+    "###      +  ++  +      #     +#########P",
+    "#@#   + +      +  +   +##     + + + + +#+",
+    "#Z    Z        + + +      #",
+    "#######               + + +##       +",
+    "       ++++##       |             #",
+    "    +       +   + + ##        ++####",
+    "       +                 ##",
+    "  + +  + + + +   + +   + + + + + +",
+    "+   + + + + + + + + +   + + + + +",
+    " + + +   + + +   + + + + + + + + +",
+    ],
+    [
+    "########",
+    "#      #",
+    "#      #",
+    "#@     #",
+    "########",
+    ]
+   
+    
+    
+    
+    
+    
+    
+];  
+    
+
+let levelSetUp = () => {
+    centerCamera();
+    let level = LEVELS[levelNum];
+    let cameraChangeBlockNum = 0;
+    for (let i = 0; i < level.length; i ++) {
+        for (let j = 0; j < level[i].length; j ++) {
+            let y = i * BLOCK_SIZE;
+            let x = j * BLOCK_SIZE;
+            
+            
+            
+            switch (level[i][j]) {
+                case "#":
+                    gameObjects.blocks.push(new Block(x, y, adjacentElements(level, i, j)));
+                    break;
+                case "+":
+                    gameObjects.blocks.push(new SpikeBall(x, y, adjacentElements(level, i, j)));
+                    break;
+                case "|":
+                    gameObjects.blocks.push(new CheckPoint(x, y, adjacentElements(level, i, j)));
+                    break;
+                case "P":
+                    gameObjects.blocks.push(new Portal(x, y,adjacentElements(level, i, j)));
+                    break;
+                case "Z":
+                    gameObjects.blocks.push(new CameraChange(x, y, level[0].zooms[cameraChangeBlockNum]));
+                    cameraChangeBlockNum ++;
+                    
+                    break;
+                case "@":
+                    player.origin.x = x;
+                    player.origin.y = y;
+                    player.respawn();
+                    player.acceleration.x = 0;
+                    player.velocity.set();
+            };
+        }    
+    }
+    
+};
+
+    
+    
+
+
+
+//}
+
+/**Timer**/
+//{
+
+let time = 0;
+const updateTime = () => {
+    time += 1/FRAMERATE;
+};
+const displayTime = () => {
+    if (playerMoved) {
+    textSize(20 + (sin(frameCount * (10)) * 5)); 
+    } else {
+        textSize(20); 
+
+    }
+    fill(colors[0]);
+    textAlign(LEFT, TOP);
+    text(floor(time), 10, 10);
+    textAlign(CENTER);
+};
+
+const manageTime = () => {
+    if (levelNum !== LEVELS.length - 1) {
+    if (playerMoved) {
+        updateTime();
+    }
+    displayTime();
+    }
+};
+
+//}
+
+/**Transition**/
+//{
+let transition = {};
+
+const transitionTo = (sceneTo = "") => {
+    scene = sceneTo;
+    transition.pic = get();
+    transition.size = width * 1.5;
+};
+
+
+imageMode(CENTER);
+const runTransition = () => {
+    if (transition.size > 0) {    
+        pushMatrix();
+        translate(width/2, height/2);
+        rotate(transition.size);
+        image(transition.pic, 0, 0, transition.size, transition.size);  
+        popMatrix();
+        
+        transition.size -= 30;
+    }
+};
+
+background(0);
+
+transitionTo("setup level");
+//}
+
+/**game**/
+//{
+//stores all objects that need to be run
+
+	
+
+
+const runGameObjects = () => {
+	for(var name in gameObjects){
+		gameObjects[name].forEach(run);
+	}
+	
+};
+
+
+const runGame = () => {
+
+  
+  pushMatrix();
+  //shakes the sceen when the function shake is called
+  runScreenShake();
+  
+  manageCamera();
+
+    background(colors[2]);
+  switch(scene) {
+    case "game":{
+      
+      runGameObjects();
+      if (portalTouch) {
+        transitionTo("setup level");
+        
+        }
+        if (levelNum === LEVELS.length - 1) {
+        fill(colors[0]);
+        textSize(100 + sin(frameCount *10) * 2);
+        
+        text(`VICTORY!`, 350, 140);
+        textSize(40 );
+        text(`Time: ${round(time)}`, 350, 200 + sin(frameCount *10) * 2);
+        }else if (levelNum === 0){
+            fill(colors[0]);
+            textSize(75 + sin(frameCount *20) * 5);
+            
+            text(`>> SPEED >>`, 2, 140);
+        }
+    }break;
+    case "setup level":
+        camera.pos.set (player.position.x, player.position.y);
+        portalTouch = false;
+        gameObjects.blocks = [];
+        killParticles();
+        levelNum ++;
+        levelSetUp ();
+        scene = "game";
+        
+        
+        break;
+    default:
+      throw "invaild scene";
+  };
+  runParticles();
+  popMatrix();
+  manageTime();
+  //runTransition();
+  
+
+};
+
+
+draw = function(){
+  
+  runGame();
+
+
+  //makes sure the mouse isn't clicked for more than one frame
+  mc = false;
+  manageKeys();
+  
+};
+//}
+
+
+
+
+    
+			</script>
+	<!-- Vexcess' libary that runs the PJS code -->
+	<script src="https://cdn.jsdelivr.net/gh/vExcess/library_files@main/runPJS_onKA.js"></script>
+	
+	<script>
+		/*Reload Button*/
+	</script>
+</body>
+
+</html>
+    

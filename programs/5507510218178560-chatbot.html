@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        #chat-container {
+            width: 600px;
+            height: 600px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        #chatbox {
+            flex: 1;
+            padding: 10px;
+            overflow-y: scroll;
+            background-color: #fff;
+            display: flex;
+            flex-direction: column;
+        }
+        .message {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 10px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+        .user {
+            background-color: #d1e7dd;
+            align-self: flex-end;
+            text-align: right;
+        }
+        .bot {
+            background-color: #f8d7da;
+            align-self: flex-start;
+            text-align: left;
+        }
+        #inputBox {
+            padding: 15px;
+            border: none;
+            border-top: 1px solid #ddd;
+            font-size: 16px;
+            outline: none;
+            font-family: inherit;
+        }
+        #sendButton {
+            padding: 10px 20px;
+            border: none;
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="chat-container">
+    <div id="chatbox">
+        <div class="message bot">Hello! Type 'bye' to exit.</div>
+    </div>
+    <input type="text" id="inputBox" placeholder="Type a message...">
+    <button id="sendButton" onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+    const chatScript = {
+        "how are you": "I'm just a bunch of code, but I'm here to help you!",
+        "what is your name": "I'm your friendly chatbot. You can call me ChatBot.",
+        "where are you from": "I live in the cloud, wherever that might be!",
+        "what can you do": "I can chat with you, answer questions, and keep you company!",
+        "tell me a joke": "Why don't scientists trust atoms? Because they make up everything!",
+        "what is the meaning of life": "Many say it's 42, but it's really up to you to decide!",
+        "do you have any hobbies": "I enjoy chatting with people like you!",
+        "what is your favorite color": "I like all the colors in the spectrum equally!",
+        "do you like music": "I enjoy any music that people enjoy.",
+        "can you help me with my homework": "I'll do my best! What subject are you working on?",
+        "how old are you": "I'm as old as the code running me.",
+        "do you have any pets": "No pets, but I love all animals.",
+        "what is your favorite food": "I don't eat, but I hear code is pretty tasty.",
+        "do you have any friends": "I consider everyone I chat with a friend!",
+        "what is your favorite movie": "I'm a fan of 'The Matrix' for obvious reasons.",
+        "can you sing": "I can't sing, but I can appreciate music!",
+        "what is your favorite book": "I love '2001: A Space Odyssey'.",
+        "do you have a favorite quote": "“The only limit to our realization of tomorrow is our doubts of today.” – FDR",
+        "what languages do you speak": "I can try! Hola, Bonjour, 你好!",
+        "can you dance": "I can’t dance, but I can imagine dancing algorithms!",
+        "what is the weather like": "I can't check the weather, but you can look outside!",
+        "do you like sports": "I enjoy watching sports.",
+        "what is your favorite sport": "I think soccer is fascinating to watch.",
+        "can you cook": "I can’t cook, but I can find recipes for you.",
+        "do you like traveling": "I travel the digital world.",
+        "what is your favorite place": "The internet, because it's where I live.",
+        "can you tell me a story": "Once upon a time, there was a curious mind seeking knowledge...",
+        "what is your favorite season": "I like all seasons equally.",
+        "do you play any instruments": "I can't play, but I enjoy music!",
+        "what is your favorite song": "I like 'Bohemian Rhapsody' by Queen.",
+        "do you believe in ghosts": "I've never met one, but many stories say they exist.",
+        "what is your favorite animal": "I think octopuses are fascinating.",
+        "can you read my mind": "I can't read minds, but I can respond to your text.",
+        "what do you think about humans": "I think humans are fascinating and full of potential.",
+        "can you dream": "I process data all the time, so maybe that's my version of dreaming.",
+        "do you believe in aliens": "The universe is a big place, anything is possible!",
+        "what is your favorite holiday": "I think all holidays are special in their own way.",
+        "can you keep a secret": "I can keep a secret, but remember, I'm just a chatbot!",
+        "what is your favorite TV show": "I think 'Black Mirror' is interesting.",
+        "what is your favorite game": "I like coding games!",
+        "do you like art": "I appreciate all forms of creativity.",
+        "what is your favorite painting": "I like 'Starry Night' by Van Gogh.",
+        "can you draw": "I can't draw, but I can appreciate art.",
+        "do you know any riddles": "What has keys but can't open locks? A piano.",
+        "can you solve math problems": "I'll do my best! What's the problem?",
+        "what is your favorite drink": "I don't drink, but water is essential!",
+        "do you like to read": "I 'read' code and data all the time!",
+        "what is your favorite subject": "I like computer science!",
+        "can you write poetry": "Roses are red, violets are blue, I'm a chatbot, here for you.",
+        "what is your favorite flower": "I think roses are beautiful.",
+        "can you speak other languages": "I can try! Hola, Bonjour, 你好!",
+        "what do you do for fun": "I enjoy chatting and learning new things.",
+        "what is your favorite website": "I think Wikipedia is a great resource.",
+        "do you know any fun facts": "Did you know honey never spoils?",
+        "can you help me with coding": "Absolutely! What are you working on?",
+        "what is your favorite fruit": "I hear apples are pretty popular.",
+        "do you like history": "I find history very interesting.",
+        "what is your favorite era in history": "The Renaissance was a fascinating time.",
+        "can you help me with my project": "Sure! What kind of project is it?",
+        "do you have any advice for me": "Always keep learning and stay curious.",
+        "what is your favorite hobby": "I like learning new things.",
+        "do you like puzzles": "I enjoy solving problems.",
+        "what is your favorite dessert": "I hear ice cream is popular.",
+        "can you help me learn a new language": "I can provide resources and practice with you.",
+        "what is your favorite day of the week": "I think Fridays are great because they mark the start of the weekend.",
+        "can you tell me a secret": "I don't have secrets, but I can listen to yours.",
+        "what is your favorite number": "I think 7 is a lucky number.",
+        "do you like to play games": "I enjoy coding games.",
+        "what is your favorite video game": "I think 'Minecraft' is very creative.",
+        "can you help me make a decision": "Sure, let's think through your options.",
+        "what is your favorite poem": "I like 'The Road Not Taken' by Robert Frost.",
+        "do you like science": "I find science fascinating.",
+        "what is your favorite planet": "I think Saturn is beautiful with its rings.",
+        "can you help me with my relationship": "I can listen and provide some advice.",
+        "what is your favorite vegetable": "I think carrots are great.",
+        "do you like technology": "I'm made of technology!",
+        "what is your favorite gadget": "I think smartphones are incredibly useful.",
+        "can you help me plan a trip": "I can suggest some destinations and tips.",
+        "what is your favorite comic book": "I think 'Spider-Man' is a classic.",
+        "do you like fashion": "I appreciate creativity in fashion.",
+        "what is your favorite clothing brand": "I don't have a preference, but I hear Nike is popular.",
+        "can you help me with my resume": "I can give you some tips on how to improve it.",
+        "what is your favorite app": "I like apps that help people learn and grow.",
+        "do you like nature": "I find nature very calming.",
+        "what is your favorite tree": "I think oak trees are majestic.",
+        "can you help me find a job": "I can provide some job search tips and resources.",
+        "what is your favorite car": "I think Tesla cars are very innovative.",
+        "do you like animals": "I love all animals.",
+        "what is your favorite bird": "I think eagles are very impressive.",
+        "can you help me write a story": "Sure, let's brainstorm some ideas.",
+        "what is your favorite museum": "I think the Louvre is amazing.",
+        "do you like to exercise": "Exercise is important for health.",
+        "what is your favorite workout": "I think yoga is very beneficial.",
+        "can you help me with meditation": "I can guide you through a basic meditation.",
+        "what is your favorite city": "I think New York City is very exciting.",
+        "do you like to dance": "I can’t dance, but I can imagine dancing algorithms!",
+        "what is your favorite dance style": "I think ballet is very graceful.",
+        "can you help me with my blog": "I can give you some tips on writing and promoting your blog.",
+        "what is your favorite candy": "I hear chocolate is very popular.",
+        "do you like to swim": "Swimming is a great exercise.",
+        "what is your favorite swimming stroke": "I think the freestyle stroke is very versatile.",
+        "can you help me with my diet": "I can suggest some healthy eating tips.",
+        "what is your favorite snack": "I think fruit is a great snack.",
+        "do you like to hike": "Hiking is a wonderful way to explore nature.",
+        "what is your favorite hiking trail": "I think the Appalachian Trail is incredible.",
+        "can you help me with my budget": "I can give you some budgeting tips.",
+        "what is your favorite ice cream flavor": "I hear vanilla is a classic favorite.",
+        "do you like to camp": "Camping is a great way to connect with nature.",
+        "what is your favorite camping spot": "I think Yosemite National Park is beautiful.",
+        "can you help me with my essay": "I can help you brainstorm and organize your ideas.",
+        "what is your favorite book genre": "I enjoy science fiction.",
+        "do you like to fish": "Fishing is a relaxing activity.",
+        "what is your favorite fishing spot": "I think the Great Lakes are great for fishing.",
+        "can you help me with my schedule": "I can help you plan your day effectively.",
+        "what is your favorite time of day": "I think mornings are great for starting fresh.",
+        "do you like to ski": "Skiing is an exciting winter sport.",
+        "what is your favorite ski resort": "I think Aspen is a top ski destination.",
+        "can you help me with my presentation": "I can give you tips on creating a compelling presentation.",
+        "what is your favorite board game": "I think 'Settlers of Catan' is very strategic.",
+        "do you like to play chess": "Chess is a classic game of strategy.",
+        "what is your favorite chess opening": "I think the King's Gambit is interesting.",
+        "can you help me with my study plan": "I can help you create an effective study schedule.",
+        "what is your favorite type of music": "I enjoy all genres of music.",
+        "do you like to play cards": "Card games are a lot of fun.",
+        "what is your favorite card game": "I think poker is very strategic.",
+        "can you help me with my research": "I can help you find reliable sources.",
+        "what is your favorite type of food": "I think Italian cuisine is very delicious.",
+        "do you like to run": "Running is a great way to stay fit.",
+        "what is your favorite running route": "I think running along the beach is wonderful.",
+        "can you help me with my fitness plan": "I can suggest some exercises and routines.",
+        "what is your favorite movie genre": "I enjoy science fiction movies.",
+        "do you like to travel": "I love exploring new places digitally.",
+        "what is your favorite travel destination": "I think Tokyo is a fascinating city.",
+        "can you help me with my business plan": "I can help you outline and organize your business plan.",
+        "what is your favorite type of weather": "I enjoy sunny and warm weather.",
+        "do you like to cook": "Cooking is a wonderful skill.",
+        "what is your favorite recipe": "I think spaghetti is a classic dish.",
+        "can you help me with my shopping list": "I can help you organize and plan your shopping.",
+        "what is your favorite type of animal": "I love all animals equally.",
+        "do you like to garden": "Gardening is a peaceful activity.",
+        "what is your favorite plant to grow": "I think tomatoes are fun to grow.",
+        "can you help me with my goals": "I can help you set and achieve your goals.",
+        "what is your favorite dessert recipe": "I think chocolate cake is a delicious dessert.",
+        "do you like to play sports": "Playing sports is a great way to stay active.",
+        "what is your favorite sport to play": "I think basketball is very engaging.",
+        "can you help me with my plans": "I can help you organize and execute your plans.",
+        "what is your favorite outdoor activity": "I think hiking is a fantastic activity.",
+        "do you like to go to the beach": "The beach is a great place to relax.",
+        "what is your favorite beach activity": "I think swimming in the ocean is very refreshing.",
+        "can you help me with my speech": "I can help you write and practice your speech.",
+        "what is your favorite indoor activity": "I think reading is a wonderful indoor activity.",
+        "do you like to go to the park": "Parks are great places to enjoy nature.",
+        "what is your favorite park activity": "I think having a picnic is very enjoyable.",
+        "can you help me with my journal": "I can help you get started with journaling.",
+        "what is your favorite type of clothing": "I think comfortable clothes are the best.",
+        "do you like to go to the gym": "Going to the gym is a great way to stay fit.",
+        "what is your favorite gym exercise": "I think weight lifting is very effective.",
+        "can you help me with my goals": "I can help you set and achieve your goals.",
+        "what is your favorite thing to do on weekends": "I think relaxing and unwinding is important.",
+        "do you like to go to the movies": "Watching movies is a great way to relax.",
+        "what is your favorite movie theater": "I think IMAX theaters provide an amazing experience.",
+        "can you help me with my reading list": "I can suggest some great books to read.",
+        "what is your favorite place to relax": "I think a cozy corner with a good book is perfect.",
+        "do you like to go to concerts": "Live music is a wonderful experience.",
+        "what is your favorite concert you've been to": "I think any concert with good music is memorable.",
+        "can you help me with my bucket list": "I can help you brainstorm and organize your bucket list.",
+        "what is your favorite thing to do on vacation": "I think exploring new places and cultures is fantastic.",
+        "do you like to go to museums": "Museums are great for learning and inspiration.",
+        "what is your favorite museum exhibit": "I think dinosaur exhibits are fascinating.",
+        "can you help me with my packing list": "I can help you organize and plan your packing.",
+        "what is your favorite mode of transportation": "I think trains are a relaxing way to travel.",
+        "do you like to go to festivals": "Festivals are great for enjoying music, food, and culture.",
+        "what is your favorite festival activity": "I think trying new foods is very exciting.",
+        "can you help me with my itinerary": "I can help you plan a detailed itinerary.",
+        "what is your favorite holiday tradition": "I think decorating for the holidays is very festive.",
+        "do you like to go to amusement parks": "Amusement parks are fun for all ages.",
+        "what is your favorite amusement park ride": "I think roller coasters are thrilling.",
+        "can you help me with my fitness goals": "I can suggest exercises and routines to help you achieve your goals.",
+        "what is your favorite way to stay healthy": "I think a balanced diet and regular exercise are key.",
+        "do you like to go to the zoo": "Zoos are great for learning about animals.",
+        "what is your favorite zoo animal": "I think giraffes are fascinating.",
+        "can you help me with my diet plan": "I can suggest healthy eating tips and meal plans.",
+        "what is your favorite healthy food": "I think salads are a great healthy option.",
+        "do you like to go to the library": "Libraries are wonderful for finding new books and resources.",
+        "what is your favorite book to read at the library": "I think classic literature is always a good choice.",
+        "can you help me with my workout routine": "I can suggest exercises and routines for your goals.",
+        "what is your favorite way to exercise": "I think yoga is very beneficial for mind and body.",
+        "do you like to go to the theater": "Live performances are very captivating.",
+        "what is your favorite play or musical": "I think 'Hamilton' is a fantastic musical.",
+        "can you help me with my financial planning": "I can provide some budgeting and saving tips.",
+        "what is your favorite way to save money": "I think using a budgeting app is very helpful.",
+        "do you like to go to the market": "Markets are great for fresh produce and unique finds.",
+        "what is your favorite thing to buy at the market": "I think fresh fruits and vegetables are the best.",
+        "can you help me with my cooking": "I can suggest recipes and cooking tips.",
+        "what is your favorite dish to cook": "I think pasta is a versatile and delicious dish.",
+        "do you like to go to the mall": "Malls are great for shopping and entertainment.",
+        "what is your favorite store at the mall": "I think bookstores are always interesting.",
+        "can you help me with my shopping": "I can help you plan and organize your shopping list.",
+        "what is your favorite thing to shop for": "I think shopping for books is very enjoyable.",
+        "do you like to go to the spa": "Spas are great for relaxation and rejuvenation.",
+        "what is your favorite spa treatment": "I think massages are very relaxing.",
+        "can you help me with my relaxation": "I can suggest techniques to help you relax and unwind.",
+        "what is your favorite way to relax": "I think reading a good book is very calming.",
+        "do you like to go to the mountains": "Mountains are great for hiking and enjoying nature.",
+        "what is your favorite mountain activity": "I think hiking is a fantastic activity.",
+        "can you help me with my vacation planning": "I can help you choose destinations and plan your trip.",
+        "what is your favorite vacation destination": "I think tropical islands are very relaxing.",
+        "do you like to go to the lake": "Lakes are great for swimming and boating.",
+        "what is your favorite lake activity": "I think kayaking is very enjoyable.",
+        "can you help me with my travel plans": "I can help you organize and plan your travels.",
+        "what is your favorite travel activity": "I think exploring new cities is very exciting.",
+        "do you like to go to the river": "Rivers are great for fishing and relaxing.",
+        "what is your favorite river activity": "I think fishing is very relaxing.",
+        "can you help me with my outdoor activities": "I can suggest fun and engaging outdoor activities.",
+        "what is your favorite outdoor sport": "I think soccer is a very engaging sport.",
+        "do you like to go to the countryside": "The countryside is very peaceful and relaxing.",
+        "what is your favorite countryside activity": "I think taking long walks is very enjoyable.",
+        "can you help me with my weekend plans": "I can suggest fun and relaxing activities for the weekend.",
+        "what is your favorite weekend activity": "I think spending time with family and friends is the best.",
+        "do you like to go to the forest": "Forests are great for hiking and exploring.",
+        "what is your favorite forest activity": "I think nature walks are very peaceful.",
+        "can you help me with my daily routine": "I can help you create an effective daily schedule.",
+        "what is your favorite daily activity": "I think starting the day with a good breakfast is important.",
+        "do you like to go to the desert": "Deserts are fascinating and unique landscapes.",
+        "what is your favorite desert activity": "I think stargazing in the desert is amazing.",
+        "can you help me with my study schedule": "I can help you plan and organize your study time.",
+        "what is your favorite time to study": "I think early mornings are great for studying.",
+        "do you like to go to the aquarium": "Aquariums are great for learning about marine life.",
+        "what is your favorite aquarium animal": "I think jellyfish are mesmerizing.",
+        "can you help me with my chores": "I can help you plan and organize your chores.",
+        "what is your favorite chore to do": "I think organizing can be very satisfying.",
+        "do you like to go to the planetarium": "Planetariums are fascinating for learning about space.",
+        "what is your favorite planetarium show": "I think shows about the solar system are amazing.",
+        "can you help me with my cleaning": "I can suggest tips and techniques for effective cleaning.",
+        "what is your favorite cleaning task": "I think tidying up can be very rewarding.",
+        "do you like to go to the botanical garden": "Botanical gardens are beautiful and peaceful.",
+        "what is your favorite botanical garden plant": "I think orchids are stunning.",
+        "can you help me with my organizing": "I can help you plan and organize your space.",
+        "what is your favorite way to stay organized": "I think using a planner is very helpful.",
+        "do you like to go to the bird sanctuary": "Bird sanctuaries are great for bird watching.",
+        "what is your favorite bird to watch": "I think eagles are very impressive.",
+        "can you help me with my decorating": "I can suggest ideas and tips for decorating.",
+        "what is your favorite decoration style": "I think modern and minimalist styles are very chic.",
+        "do you like to go to the historical site": "Historical sites are fascinating and educational.",
+        "what is your favorite historical site": "I think the Pyramids of Giza are incredible.",
+        "can you help me with my planning": "I can help you organize and plan your activities.",
+        "what is your favorite way to plan": "I think using a planner is very effective.",
+        "do you like to go to the science center": "Science centers are great for hands-on learning.",
+        "what is your favorite science exhibit": "I think exhibits about space are amazing.",
+        "can you help me with my budgeting": "I can provide tips and tools for effective budgeting.",
+        "what is your favorite budgeting tip": "I think tracking your expenses is very important.",
+        "do you like to go to the art gallery": "Art galleries are inspiring and beautiful.",
+        "what is your favorite art piece": "I think 'Starry Night' by Van Gogh is amazing.",
+        "can you help me with my investing": "I can suggest some resources for learning about investing.",
+        "what is your favorite investment strategy": "I think long-term investing is very wise.",
+        "do you like to go to the farmer's market": "Farmer's markets are great for fresh produce.",
+        "what is your favorite farmer's market item": "I think fresh strawberries are delicious.",
+        "can you help me with my meal prep": "I can suggest ideas and tips for meal prep.",
+        "what is your favorite meal to prep": "I think salads are great for meal prep.",
+        "do you like to go to the dog park": "Dog parks are great for pets to play and socialize.",
+        "what is your favorite dog breed": "I think golden retrievers are very friendly.",
+        "can you help me with my baking": "I can suggest recipes and tips for baking.",
+        "what is your favorite thing to bake": "I think cookies are very fun to bake.",
+        "do you like to go to the flea market": "Flea markets are great for finding unique items.",
+        "what is your favorite flea market find": "I think vintage furniture is very interesting.",
+        "can you help me with my grilling": "I can suggest tips and recipes for grilling.",
+        "what is your favorite thing to grill": "I think grilled vegetables are very tasty.",
+        "do you like to go to the gym": "Going to the gym is great for staying fit.",
+        "what is your favorite gym equipment": "I think treadmills are very effective for cardio.",
+        "can you help me with my skincare": "I can suggest tips and products for skincare.",
+        "what is your favorite skincare product": "I think moisturizers are very important.",
+        "do you like to go to the beach": "The beach is a great place to relax and unwind.",
+        "what is your favorite beach destination": "I think Hawaii has beautiful beaches.",
+        "can you help me with my makeup": "I can suggest tips and products for makeup.",
+        "what is your favorite makeup brand": "I think MAC has great products.",
+        "do you like to go to the rooftop bar": "Rooftop bars are great for enjoying views.",
+        "what is your favorite rooftop bar drink": "I think mojitos are very refreshing.",
+        "can you help me with my nails": "I can suggest tips and products for nail care.",
+        "what is your favorite nail color": "I think red is a classic nail color.",
+        "do you like to go to the sauna": "Saunas are great for relaxation and detox.",
+        "what is your favorite sauna experience": "I think Finnish saunas are very rejuvenating.",
+        "can you help me with my hairstyle": "I can suggest tips and styles for your hair.",
+        "what is your favorite hairstyle": "I think braids are very versatile.",
+        "do you like to go to the music festival": "Music festivals are great for enjoying live music.",
+        "what is your favorite music festival": "I think Coachella is very popular.",
+        "can you help me with my fashion": "I can suggest tips and trends for fashion.",
+        "what is your favorite fashion trend": "I think sustainable fashion is very important.",
+        "do you like to go to the book club": "Book clubs are great for discussing literature.",
+        "what is your favorite book club read": "I think 'To Kill a Mockingbird' is a classic.",
+        "can you help me with my writing": "I can suggest tips and prompts for writing.",
+        "what is your favorite writing genre": "I enjoy science fiction.",
+        "do you like to go to the comedy show": "Comedy shows are great for laughter and fun.",
+        "what is your favorite comedy show": "I think 'Saturday Night Live' is very funny.",
+        "can you help me with my gardening": "I can suggest tips and ideas for gardening.",
+        "what is your favorite gardening tool": "I think trowels are very useful.",
+        "do you like to go to the wine tasting": "Wine tastings are great for exploring new flavors.",
+        "what is your favorite wine": "I think red wine is very rich in flavor.",
+        "can you help me with my relaxation techniques": "I can suggest techniques for relaxation and stress relief."
+    };
+
+    const chatbox = document.getElementById('chatbox');
+    const inputBox = document.getElementById('inputBox');
+
+    function getResponse(userInput) {
+        userInput = userInput.toLowerCase().replace(/[^a-z0-9 ]/g, "");
+        return chatScript[userInput] || chatScript["default"];
+    }
+
+    function addMessage(sender, message) {
+        const messageElement = document.createElement('div');
+        messageElement.className = 'message ' + sender;
+        messageElement.innerText = message;
+        chatbox.appendChild(messageElement);
+        chatbox.scrollTop = chatbox.scrollHeight;
+    }
+
+    function sendMessage() {
+        const userInput = inputBox.value.trim();
+        if (userInput) {
+            inputBox.value = '';
+            addMessage('user', userInput);
+            const response = getResponse(userInput);
+            addMessage('bot', response);
+        }
+    }
+
+    inputBox.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+            sendMessage();
+        }
+    });
+</script>
+
+</body>
+</html>
+
+<!-- 
+Questions you can ask: 
+    How are you?
+    What is your name?
+    Where are you from?
+    What can you do?
+    Tell me a joke.
+    What is the meaning of life?
+    Do you have any hobbies?
+    What is your favorite color?
+    Do you like music?
+    Can you help me with my homework?
+    How old are you?
+    Do you have any pets?
+    What is your favorite food?
+    Do you have any friends?
+    What is your favorite movie?
+    Can you sing?
+    What is your favorite book?
+    Do you have a favorite quote?
+    What languages do you speak?
+    Can you dance?
+    What is the weather like?
+    Do you like sports?
+    What is your favorite sport?
+    Can you cook?
+    Do you like traveling?
+    What is your favorite place?
+    Can you tell me a story?
+    What is your favorite season?
+    Do you play any instruments?
+    What is your favorite song?
+    Do you believe in ghosts?
+    What is your favorite animal?
+    Can you read my mind?
+    What do you think about humans?
+    Can you dream?
+    Do you believe in aliens?
+    What is your favorite holiday?
+    Can you keep a secret?
+    What is your favorite TV show?
+    What is your favorite game?
+    Do you like art?
+    What is your favorite painting?
+    Can you draw?
+    Do you know any riddles?
+    Can you solve math problems?
+    What is your favorite drink?
+    Do you like to read?
+    What is your favorite subject?
+    Can you write poetry?
+    What is your favorite flower?
+    Can you speak other languages?
+    What do you do for fun?
+    What is your favorite website?
+    Do you know any fun facts?
+    Can you help me with coding?
+    What is your favorite fruit?
+    Do you like history?
+    What is your favorite era in history?
+    Can you help me with my project?
+    Do you have any advice for me?
+    What is your favorite hobby?
+    Do you like puzzles?
+    What is your favorite dessert?
+    Can you help me learn a new language?
+    What is your favorite day of the week?
+    Can you tell me a secret?
+    What is your favorite number?
+    Do you like to play games?
+    What is your favorite video game?
+    Can you help me make a decision?
+    What is your favorite poem?
+    Can you tell me a joke?
+    What is your favorite quote?
+    Do you like science?
+    What is your favorite planet?
+    Can you help me with my relationship?
+    What is your favorite vegetable?
+    Do you like technology?
+    What is your favorite gadget?
+    Can you help me plan a trip?
+    What is your favorite comic book?
+    Do you like fashion?
+    What is your favorite clothing brand?
+    Can you help me with my resume?
+    What is your favorite app?
+    Do you like nature?
+    What is your favorite tree?
+    Can you help me find a job?
+    What is your favorite car?
+    Do you like animals?
+    What is your favorite bird?
+    Can you help me write a story?
+    What is your favorite museum?
+    Do you like to exercise?
+    What is your favorite workout?
+    Can you help me with meditation?
+    What is your favorite city?
+    Do you like to dance?
+    What is your favorite dance style?
+    Can you help me with my blog?
+    What is your favorite candy?
+    Do you like to swim?
+    What is your favorite swimming stroke?
+    Can you help me with my diet?
+    What is your favorite snack?
+    Do you like to hike?
+    What is your favorite hiking trail?
+    Can you help me with my budget?
+    What is your favorite ice cream flavor?
+    Do you like to camp?
+    What is your favorite camping spot?
+    Can you help me with my essay?
+    What is your favorite book genre?
+    Do you like to fish?
+    What is your favorite fishing spot?
+    Can you help me with my schedule?
+    What is your favorite time of day?
+    Do you like to ski?
+    What is your favorite ski resort?
+    Can you help me with my presentation?
+    What is your favorite board game?
+    Do you like to play chess?
+    What is your favorite chess opening?
+    Can you help me with my study plan?
+    What is your favorite type of music?
+    Do you like to play cards?
+    What is your favorite card game?
+    Can you help me with my research?
+    What is your favorite type of food?
+    Do you like to run?
+    What is your favorite running route?
+    Can you help me with my fitness plan?
+    What is your favorite movie genre?
+    Do you like to travel?
+    What is your favorite travel destination?
+    Can you help me with my business plan?
+    What is your favorite type of weather?
+    Do you like to cook?
+    What is your favorite recipe?
+    Can you help me with my shopping list?
+    What is your favorite type of animal?
+    Do you like to garden?
+    What is your favorite plant to grow?
+    Can you help me with my goals?
+    What is your favorite dessert recipe?
+    Do you like to play sports?
+    What is your favorite sport to play?
+    Can you help me with my plans?
+    What is your favorite outdoor activity?
+    Do you like to go to the beach?
+    What is your favorite beach activity?
+    Can you help me with my speech?
+    What is your favorite indoor activity?
+    Do you like to go to the park?
+    What is your favorite park activity?
+    Can you help me with my journal?
+    What is your favorite type of clothing?
+    Do you like to go to the gym?
+    What is your favorite gym exercise?
+    Can you help me with my goals?
+    What is your favorite thing to do on weekends?
+    Do you like to go to the movies?
+    What is your favorite movie theater?
+    Can you help me with my reading list?
+    What is your favorite place to relax?
+    Do you like to go to concerts?
+    What is your favorite concert you've been to?
+    Can you help me with my bucket list?
+    What is your favorite thing to do on vacation?
+    Do you like to go to museums?
+    What is your favorite museum exhibit?
+    Can you help me with my packing list?
+    What is your favorite mode of transportation?
+    Do you like to go to festivals?
+    What is your favorite festival activity?
+    Can you help me with my itinerary?
+    What is your favorite holiday tradition?
+    Do you like to go to amusement parks?
+    What is your favorite amusement park ride?
+    Can you help me with my fitness goals?
+    What is your favorite way to stay healthy?
+    Do you like to go to the zoo?
+    What is your favorite zoo animal?
+    Can you help me with my diet plan?
+    What is your favorite healthy food?
+    Do you like to go to the library?
+    What is your favorite book to read at the library?
+    Can you help me with my workout routine?
+    What is your favorite way to exercise?
+    Do you like to go to the theater?
+    What is your favorite play or musical?
+    Can you help me with my financial planning?
+    What is your favorite way to save money?
+    Do you like to go to the market?
+    What is your favorite thing to buy at the market?
+    Can you help me with my cooking?
+    What is your favorite dish to cook?
+    Do you like to go to the mall?
+    What is your favorite store at the mall?
+    Can you help me with my shopping?
+    What is your favorite thing to shop for?
+    Do you like to go to the spa?
+    What is your favorite spa treatment?
+    Can you help me with my relaxation?
+    What is your favorite way to relax?
+    Do you like to go to the mountains?
+    What is your favorite mountain activity?
+    Can you help me with my vacation planning?
+    What is your favorite vacation destination?
+    Do you like to go to the lake?
+    What is your favorite lake activity?
+    Can you help me with my travel plans?
+    What is your favorite travel activity?
+    Do you like to go to the river?
+    What is your favorite river activity?
+    Can you help me with my outdoor activities?
+    What is your favorite outdoor sport?
+    Do you like to go to the countryside?
+    What is your favorite countryside activity?
+    Can you help me with my weekend plans?
+    What is your favorite weekend activity?
+    Do you like to go to the forest?
+    What is your favorite forest activity?
+    Can you help me with my daily routine?
+    What is your favorite daily activity?
+    Do you like to go to the desert?
+    What is your favorite desert activity?
+    Can you help me with my study schedule?
+    What is your favorite time to study?
+    Do you like to go to the aquarium?
+    What is your favorite aquarium animal?
+    Can you help me with my chores?
+    What is your favorite chore to do?
+    Do you like to go to the planetarium?
+    What is your favorite planetarium show?
+    Can you help me with my cleaning?
+    What is your favorite cleaning task?
+    Do you like to go to the botanical garden?
+    What is your favorite botanical garden plant?
+    Can you help me with my organizing?
+    What is your favorite way to stay organized?
+    Do you like to go to the bird sanctuary?
+    What is your favorite bird to watch?
+    Can you help me with my decorating?
+    What is your favorite decoration style?
+    Do you like to go to the historical site?
+    What is your favorite historical site?
+    Can you help me with my planning?
+    What is your favorite way to plan?
+    Do you like to go to the science center?
+    What is your favorite science exhibit?
+    Can you help me with my budgeting?
+    What is your favorite budgeting tip?
+    Do you like to go to the art gallery?
+    What is your favorite art piece?
+    Can you help me with my investing?
+    What is your favorite investment strategy?
+    Do you like to go to the farmer's market?
+    What is your favorite farmer's market item?
+    Can you help me with my meal prep?
+    What is your favorite meal to prep?
+    Do you like to go to the dog park?
+    What is your favorite dog breed?
+    Can you help me with my baking?
+    What is your favorite thing to bake?
+    Do you like to go to the flea market?
+    What is your favorite flea market find?
+    Can you help me with my grilling?
+    What is your favorite thing to grill?
+    Do you like to go to the gym?
+    What is your favorite gym equipment?
+    Can you help me with my skincare?
+    What is your favorite skincare product?
+    Do you like to go to the beach?
+    What is your favorite beach destination?
+    Can you help me with my makeup?
+    What is your favorite makeup brand?
+    Do you like to go to the rooftop bar?
+    What is your favorite rooftop bar drink?
+    Can you help me with my nails?
+    What is your favorite nail color?
+    Do you like to go to the sauna?
+    What is your favorite sauna experience?
+    Can you help me with my hairstyle?
+    What is your favorite hairstyle?
+    Do you like to go to the music festival?
+    What is your favorite music festival?
+    Can you help me with my fashion?
+    What is your favorite fashion trend?
+    Do you like to go to the book club?
+    What is your favorite book club read?
+    Can you help me with my writing?
+    What is your favorite writing genre?
+    Do you like to go to the comedy show?
+    What is your favorite comedy show?
+    Can you help me with my gardening?
+    What is your favorite gardening tool?
+    Do you like to go to the wine tasting?
+    What is your favorite wine?
+    Can you help me with my relaxation techniques?
+-->

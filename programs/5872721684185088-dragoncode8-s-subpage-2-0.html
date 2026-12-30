@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&family=Open+Sans:wght@400;500&family=Stardos+Stencil:wght@400;700&family=Roboto&family=Concert+One&display=swap" rel="stylesheet">
+    <title>DragonCode8's Subpage 2.0</title>
+    <style>
+    :root { 
+        --primary: rgba(81, 106, 176);
+        --secondary: rgba(157, 171, 207);
+
+        --bg:#fff;
+        --bg-two:#fff;
+        --light:rgba(0, 0, 0,0.1);
+        --lighter: rgba(0, 0, 0,0.05);
+        --text:#000;
+        --nav-link:rgba(0, 0, 0, 0.75);
+        --overlay:rgba(0, 0, 0,0.1);
+        --project-hover:rgba(0, 0, 0,0.1);
+    }
+    .dark {
+        --bg:#000;
+        --bg-two:rgba(38, 38, 38);
+        --light:rgba(255, 255, 255,0.1);
+        --lighter: rgba(255, 255, 255,0.1);
+        --text:#fff;
+        --nav-link:#fff;
+        --overlay:rgba(0, 0, 0,0.2);
+        --project-hover:rgba(66, 66, 66);
+    }
+        * { 
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            height:100%;
+        }
+        body {
+            font-family:"Open Sans";
+            background:var(--bg);
+            color:var(--text);
+            transition:0.2s;
+        }
+        
+        a {
+            text-decoration:none;
+            color:var(--secondary);
+        }
+        h1 {
+            font-family:"Stardos Stencil";
+        }
+        h3 {
+            margin-bottom:5px;
+        }
+        hr {
+            margin:20px 0;
+        }
+        figcaption {
+            font-size:0.8rem;
+            text-align:center;
+            color:rgb(161, 161, 161);
+        }
+        
+        nav {
+            position:fixed;
+            background:var(--bg-two);
+            width:100%;
+            height:65px;
+            top:0;
+            left:0;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            padding:0 3vw;
+            border-bottom:1px solid var(--light);
+            z-index:1;
+            transition:0.2s;
+        }
+        nav button {
+            background:none;
+            border:none;
+            margin-left:5px;
+            padding:7px;
+            border-radius:50%;
+            text-align:center;
+            cursor:pointer;
+            transition:0.1s;
+            color:var(--text);
+            transition:0.4s;
+        }
+        nav button:hover {
+            color:var(--primary);
+        }
+        .sidenav {
+            position:fixed;
+            top:0;
+            left:-275px;
+            height:100svh;
+            width:275px;
+            background:var(--bg-two);
+            border-right:1px solid var(--light);
+            z-index:100;
+            padding:1rem;
+            transition:background 0.2s, left 0.3s ease;
+        }
+        .sidenav ul {
+            list-style:none;
+            font-family:"Open Sans";
+            font-size:0.9rem;
+            flex-flow:column nowrap;
+            width:100%;
+        }
+        .sidenav > div a {
+            display:block;
+            width:100%;
+            border:1px solid var(--light);
+            padding:10px 25px;
+            margin:5px 0;
+            border-radius:20px;
+            cursor:pointer;
+            color:var(--nav-link);
+            transition:0.1s;
+        }
+        .sidenav > div a:hover {
+            color:var(--text);
+            background:var(--lighter);
+        }
+        .sidenav > div a.active {
+            background:var(--primary);
+            color:#fff;
+        }
+        
+        .logo {
+            position:relative;
+            color:var(--text);
+            display:flex;
+            align-items:center;
+        }
+        .logo img {
+            width:40px;
+            background:var(--primary);
+            border-radius:50%;
+            padding:3px;
+            margin-right:10px;
+            border:2px solid rgba(0, 0, 0, 0.5);
+        }
+        .logo h3 {
+            font-family:"Concert One";
+            transition:0.2s;
+        }
+        .sidenav .logo {
+            margin-bottom:15px;
+        }
+        .sidenav .logo button {
+            position:absolute;
+            right:-5px;
+            top:10px;
+            vertical-align:center;
+            background:none;
+            border:none;
+            border-radius:50%;
+            text-align:center;
+            cursor:pointer;
+            transition:0.1s;
+            color:var(--text);
+        }
+        .sidenav .logo button:hover {
+            color:var(--primary);
+        }
+        
+        .flex-row {
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+        }
+        .content {
+            padding:5svh 5vw;
+        }
+        .content > ul li, .content > ol li {
+            margin-left:30px;
+            line-height:25px;
+        }
+        
+        .float-left {
+            float:left;
+            margin: 0 5px 0 10px;
+        }
+        .float-right {
+            float:right;
+            margin: 0 0 5px 10px;
+        }
+        
+        #overlay {
+            position:fixed;
+            z-index:99;
+            top:0;
+            left:0;
+            width:100vw;
+            height:100svh;
+            background:rgba(0, 0, 0, 0.3);
+            opacity:0;
+            pointer-events:none;
+            transition:opacity 0.3s ease;
+            -webkit-backdrop-filter:blur(3px);
+            backdrop-filter:blur(3px);
+        }
+        .page {
+            margin-top:65px;
+        }
+        
+        .home-slider {
+            position:relative;
+            overflow-x:hidden;
+            width:100%;
+            height:calc(100svh - 65px);
+        }
+        .home-slider:hover > .slider-btns {
+            opacity:1;
+        }
+        .home-slider-holder {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        .home-slider .slider-btns {
+            position:absolute;
+            top:50%;
+            transform:translateY(-50%);
+            display:flex;
+            justify-content:space-between;
+            width:100%;
+            opacity:0;
+            transition:0.2s;
+        }
+        .home-slider .slider-btns button {
+            background:rgba(255, 255, 255,0.5);
+            border-radius:50%;
+            padding:5px;
+            margin:0 10px;
+            border:1px solid rgba(255, 255, 255,0.3);
+            color:#000;
+            cursor:pointer;
+            transition:0.2s;
+        }
+        .home-slider .slider-btns button:hover {
+            background:rgba(255, 255, 255,0.4);
+        }
+        .home-slider .slider-btns button:active {
+            background:rgba(255, 255, 255,0.5);
+        }
+        .home-slide {
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+            padding: 20px 60px;
+            color:#fff;
+            width: 100%;
+            height:calc(100svh - 65px);
+            flex-shrink: 0;
+        }
+        .home-slide h2 {
+            font-family:"Open Sans";
+        }
+        .home-slide p {
+            line-height:24px;
+            margin-top:8px;
+        }
+        .home-slider button:not(.slider-btns button) {
+            background:var(--primary);
+            color:#fff;
+            border:none;
+            padding:8px 50px;
+            margin-top:20px;
+            border-radius:3px;
+            font-weight:500;
+            font-family:"Open Sans";
+            cursor:pointer;
+            transition:0.2s;
+        }
+        .home-slider button:hover {
+            box-shadow:0 0 10px 1px #fff;
+        }
+        
+        .s1 {
+            background: linear-gradient(var(--overlay)), url("https://upload.wikimedia.org/wikipedia/commons/c/cc/ACD-blue-spud.jpg") no-repeat center/cover;
+        }
+        .s2 {
+            background: linear-gradient(var(--overlay)), url("https://upload.wikimedia.org/wikipedia/commons/8/80/Chien_%40_Plateau_de_Beauregard_%2850882152483%29_%28cropped%29.jpg") no-repeat center/cover;
+        }
+        .s3 {
+            background: linear-gradient(var(--overlay)), url("https://upload.wikimedia.org/wikipedia/commons/f/fd/Afra_013.jpg") no-repeat center/cover;
+        }
+        
+        footer {
+            position:sticky;
+            top:100svh;
+            background:var(--bg-two);
+            padding:5svh 5vw;
+            transition:0.2s;
+            border-top:1px solid var(--light);
+        }
+        footer .logo {
+            margin-bottom:5px;
+        }
+        footer ul {
+            list-style:none;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            margin:15px 0;
+        }
+        footer ul a {
+            color:var(--secondary);
+            transition:0.2s;
+            padding:7px;
+            border-radius:50%;
+            background:var(--lighter);
+        }
+        footer ul a:hover {
+            color:rgba(176, 28, 75);
+            transform:translateY(-5px);
+        }
+        footer > div.flex-row {
+            font-size:0.8rem;
+        }
+        footer > div.flex-row button {
+            background:none;
+            color:var(--text);
+            border:none;
+            padding:5px;
+            border-radius:50%;
+            cursor:pointer;
+            transition:0.1s;
+            margin-left:5px;
+            font-size:1.2rem;
+        }
+        footer > div.flex-row button:hover {
+            background:var(--light);
+        }
+        
+        .home-card {
+            position:relative;
+            display:flex;
+            overflow:hidden;
+            border-radius:5px;
+            border:1px solid var(--light);
+            margin-bottom:15px;
+            min-height:225px;
+        }
+        .home-card img {
+            width:100%;
+            position:absolute;
+            z-index:-1;
+        }
+        .home-card > div {
+            position:relative;
+            display:flex;
+            flex-flow:column nowrap;
+            align-items:baseline;
+            justify-content:center;
+            padding:30px;
+            background:rgba(161, 161, 161,0.5);
+            -webkit-backdrop-filter:blur(10px);
+            backdrop-filter:blur(10px);
+            width:75%;
+            color:#fff;
+            border-right:1px solid rgba(255, 255, 255,0.3);
+            padding-right:50px;
+            left:calc(-75% + 45px);
+            transition:0.5s;
+        }
+        .home-card > div:hover {
+            left:0;
+        }
+        .home-card span {
+            position:absolute;
+            right:10px;
+        }
+        .home-card.switch > div {
+            align-items:end;
+            text-align:right;
+            border-left:1px solid rgba(255, 255, 255,0.3);
+            border-right:none;
+            padding-right:30px;
+            padding-left:50px;
+            left:calc(100% - 45px);
+        }
+        .home-card.switch > div:hover {
+            left:25%;
+        }
+        .home-card.switch > div span {
+            left:10px;
+            text-align:left;
+        }
+        .home-card button {
+            background:var(--primary);
+            color:#fff;
+            border:none;
+            padding:8px 50px;
+            margin-top:10px;
+            border-radius:3px;
+            font-weight:500;
+            font-family:"Open Sans";
+            cursor:pointer;
+            transition:0.2s;
+        }
+        .home-card  button:hover {
+            box-shadow:0 0 10px 1px #fff;
+        }
+        
+        .join-inputs {
+            border-radius: 8px;
+            max-width: 550px;
+            margin: auto;
+            background:var(--bg-two);
+            transition:0.2s;
+        }
+        .join-inputs input,
+        .join-inputs select {
+            position:relative;
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .join-inputs button {
+            background:var(--secondary);
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            transition:0.2s;
+        }
+        .join-inputs button:hover {
+            background:var(--primary);
+        }
+        
+        .projects-holder {
+            display:grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap:10px;
+        }
+        .projects-holder a {
+            background:var(--bg-two);
+            border: 1px solid var(--light);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: 0.2s;
+            text-align: center;
+            color:var(--secondary);
+        }
+        .projects-holder a img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-bottom: 1px solid var(--light);
+        }
+        .projects-holder a h3 {
+            font-size: 1.5rem;
+            margin:5px 0 10px 0;
+            font-family:"Concert One";
+        }
+        .projects-holder a:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 5px var(--project-hover);
+        }
+        
+        .news-holder article + article {
+            margin-top:10px;
+        }
+        .news-holder article {
+            width:100%;
+            border:1px solid var(--light);
+            padding:20px 30px;
+            border-radius:5px;
+            transition:0.2s;
+            background:var(--bg-two);
+        }
+        .news-holder article h3 {
+            position:relative;
+            color:var(--secondary);
+            padding-bottom:20px;
+        }
+        .news-holder article h3::after {
+            content:"";
+            position:absolute;
+            bottom:5px;
+            left:0;
+            background:var(--light);
+            width:100%;
+            height:2px;
+        }
+        .news-holder article h3 span {
+            margin-left:10px;
+            font-size:0.8rem;
+            color:rgb(161, 161, 161);
+            font-weight:500;
+        }
+
+        .members-holder div + div {
+            margin-top:10px;
+        }
+        .members-holder > div {
+            background:var(--bg-two);
+            border:1px solid var(--light);
+            transition:0.2s;
+            border-radius:5px;
+            color:var(--text);
+            cursor:pointer;
+        }
+        .members-holder > div div:first-of-type {
+            text-align:right;
+        }
+        .members-holder > div:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 5px var(--project-hover);
+        }
+        .members-holder > div a {
+            color:var(--text);
+            padding: 10px 20px;
+            display:block;
+            transition:0.2s;
+        }
+        .members-holder h3 span {
+            position:relative;
+            margin-left:10px;
+            font-size:0.8rem;
+            color:var(--secondary);
+            background:var(--bg-two);
+            border:1px solid var(--light);
+            padding:1px 4px;
+            border-radius:3px;
+            font-weight:600;
+            text-transform:uppercase;
+            transition:0.2s;
+        }
+        
+        .page {
+            animation:fade-in 1s forwards;
+        }
+        @keyframes fade-in {
+            from {
+                opacity:0;
+            }
+            to {
+                opacity:1;
+            }
+        }
+        
+        @media (min-width: 800px) {
+            .content {
+                padding:5svh 10vw;
+            }
+            footer {
+                padding:5svh 10vw;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="javascript:changePage(0)" class="logo">
+            <img src="https://cdn.kastatic.org/third_party/javascript-khansrc/live-editor/build/images/landscapes/mountain_matterhorn.png" alt="tcc logo"/>
+            <h3>DragonCode8</h3>
+        </a>
+        <div class="btns">
+            <button class="material-symbols-rounded" onclick="toggleTheme()">dark_mode</button>
+            <button class="material-symbols-rounded" onclick="toggleNav()">menu</button>
+        </div>
+    </nav>
+    <div class="sidenav">
+        <a href="#" class="logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Kitten_sleeping.jpg" alt="tcc logo"/>
+            <h3>DragonCode8's Subpage</h3>
+            <button class="material-symbols-rounded" onclick="toggleNav()">close</button>
+        </a>
+        <div>
+            <a href="javascript:changePage(0);toggleNav()" class="active">Home</a>
+            <a href="javascript:changePage(1);toggleNav()">About</a>
+            <a href="javascript:changePage(2);toggleNav()">Projects</a>
+            <a href="javascript:changePage(3);toggleNav()">News</a>
+            <a href="javascript:changePage(4);toggleNav()">Current Collabs</a>
+            <a href="javascript:changePage(5);toggleNav()">Subscribe</a>
+            <a href="javascript:changePage(6);toggleNav()">Collab Form</a>
+        </div>
+    </div>
+    
+    <main>
+        <div class="page">
+            <section class="home-slider scroll-element up">
+                <div class="home-slider-holder">
+                        <div class="home-slide s1">
+                            <h2>DragonCode's Subpage</h2>
+                            <p>Made by AwesomeOrion.</p>
+                            <button onclick="changePage(1)">More!</button>
+                        </div>
+                        <div class="home-slide s2">
+                            <h2>My Projects</h2>
+                            <p>I mainly focus on graphics</p>
+                            <button onclick="changePage(2)">View My Projects!</button>
+                        </div>
+                        <div class="home-slide s3">
+                            <h2>Sub?</h2>
+                            <p></p>
+                            <button onclick="changePage(5)">Subscribe!</button>
+                        </div>
+                    </div>
+                <div class="slider-btns">
+                        <button onclick="slideLeft()" class="material-symbols-rounded">keyboard_arrow_left</button>
+                        <button onclick="slideRight()" class="material-symbols-rounded">keyboard_arrow_right</button>
+                    </div>
+            </section>
+            <section class="content">
+                <h4>"When Christ died, he died for you individually just as much as if you had been the only person in the world."</h4>
+                <p>-C.S Lewis</p>
+                <hr/>
+                <br/>
+                <div class="home-card">
+                    <img src="https://cdn.kastatic.org/third_party/javascript-khansrc/live-editor/build/images/landscapes/mountains-sunset.png"/>
+                    <div>
+                        <h3>Hi!</h3>
+                        <button onclick="changePage(1)">About Me</button>
+                        <span class="material-symbols-rounded">keyboard_double_arrow_right</span>
+                    </div>
+                </div>
+                <div class="home-card switch">
+                    <div>
+                        <span class="material-symbols-rounded">keyboard_double_arrow_left</span>
+                        <h3>My Projects!</h3>
+                        <button onclick="changePage(2)">Projects</button>
+                    </div>
+                    <img src="https://cdn.kastatic.org/third_party/javascript-khansrc/live-editor/build/images/landscapes/beach-waves-at-sunset.png"/>
+                </div>
+                <div class="home-card">
+                    <img src="https://cdn.kastatic.org/third_party/javascript-khansrc/live-editor/build/images/landscapes/beach-at-dusk.png"/>
+                    <div>
+                        <h3>Subbiscribble?</h3>
+                        <button onclick="changePage(5)">Sub</button>
+                        <span class="material-symbols-rounded">keyboard_double_arrow_right</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <div class="page">
+            <section class="content">
+                <h1>About Me</h1>
+                <hr/>
+                <h3>My Story</h3>
+                <p>Hi! My name is Dragoncode8. I'm a 14 year old female Christian coder, who's homeschooled. I love dogs, as you can see by all the dogs around this subpage. :>  </p>
+                <figure class="float-right">
+                    <img src="https://cdn.kastatic.org/third_party/javascript-khansrc/live-editor/build/images/animals/retriever.png" alt="tcc logo" width="150"/>
+
+
+                </figure>
+                <br/>
+                <p>I have one dog, her name is Lily and she is 7 years old as of June '26. I also have 2 cats: Pumpkin and Donuts.</p>
+                <br/>
+                <p>My favorite books are Harry Potter, Narnia, Warrior Cats, and Keeper of the Lost Cities.</p>
+                <br/>
+                <h3>What I Like</h3>
+                <ul>
+                    <li>Dogs</li>
+                    <li>Reading</li>
+                    <li>Ultimate Frisbee</li>
+                    <li>Hanging out with friends and family</li>
+                </ul>
+                
+                <p>I also like coding, obviously, and I'm trying to get better every day, so any pointers are very welcome.</p>
+                <br/>
+                <h3>About This Page</h3>
+                <p>This page was made completely by <a href="https://www.khanacademy.org/profile/awesomeorion" target="_blank" rel="noopener">AwesomeOrion</a>, a young web-developer interested in all things tech. You can subscribe to them or request a page of your own <a href="https://www.khanacademy.org/computer-programming/orion-studios-v3/4970259604422656" target="_blank" rel="noopener">here</a>.</p>
+            </section>
+        </div>
+        <div class="page">
+            <section class="content">
+                <h1>Projects</h1>
+                <hr/>
+                <p>Here are my projects.</p>
+                <br/>
+                <div class="projects-holder"></div>
+            </section>
+        </div>
+        <div class="page">
+            <section class="content">
+                <h1>News</h1>
+                <hr/>
+                <div class="news-holder"></div>
+            </section>
+        </div>
+        <div class="page">
+            <section class="content">
+                <h1>Current Collabs</h1>
+                <hr/>
+                <div class="members-holder"></div>
+            </section>
+        </div>
+        <div class="page">
+            <section class="content">
+                <h1>Subscribe</h1>
+                <hr/>
+                <h3>How</h3>
+                <ol>
+                    <li>Go down to the T&T</li>
+                    <li>Find the sub thread.</li>
+                    <li>Post a period ( . ) or anything less then three characters in the news thread.</li>
+                </ol>
+                <br/>
+                <h3>Why</h3>
+                <ul>
+                    <li>You will get notified whenever I make and release a new project.</li>
+                    <li>You'll help me be more confident in my coding skills and help me to improve :)</li>
+                </ul>
+            </section>
+        </div>
+        <div class="page">
+            <section class="content">
+                <div class="join-inputs">
+                    <h1>Collab</h1>
+                    <p>Fill this form and paste it in the T&Ts. FYI, I've never done a collab before..</p>
+                    <br/>
+                    <label for="name">Username</label>
+                    <input type="text" id="name" placeholder="Random" />
+                    <label for="kaid">KAID*</label>
+                    <input type="text" id="kaid" placeholder="kaid_1234567890" />
+                    <label for="skill">Skill Level</label>
+                    <select id="skill">
+                        <span class="material-symbols-rounded">keyboard_arrow_down</span>
+                        <option value="1">Noob</option>
+                        <option value="2">Beginner</option>
+                        <option value="3">Intermediate</option>
+                        <option value="4">Advanced</option>
+                        <option value="5">Master</option>
+                    </select>
+                    <datalist id="roles">
+                        <option value="Member">Just a plain member.</option>
+                        <option value="Co-CEO">Second to the CEO.</option>
+                    </datalist>
+                    <label for="bio">Bio (Optional)</label>
+                    <input type="text" id="bio" placeholder="Bio (Optional)" />
+                    <button id="copyButton">Join</button>
+                    <p style="margin-top:30px">* To get KAID:</p>
+                    <p>1. Go to your Khan Academy profile.</p>
+                    <p>2. Press the "View All" projects button.</p>
+                    <p>3. Get the KAID from the url.<br/>(ex. https://www.khanacademy.org/profile/<b>kaid_1234567890</b>/projects)</p>
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer>
+        <div>
+            <a href="#" class="logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Kitten_sleeping.jpg" alt="tcc logo"/>
+                <h3>DragonCode8</h3>
+            </a>
+            <p>
+            "If I find in myself a desire which no experience in this world can satisfy, the most probable explanation is that I was made for another world" - C.S Lewis</p>
+        </div>
+        <ul>
+            <li><a href="javascript:changePage(0)" class="material-symbols-rounded active">home</a></li>
+            <li><a href="javascript:changePage(1)" class="material-symbols-rounded">help</a></li>
+            <li><a href="javascript:changePage(2)" class="material-symbols-rounded">folder_code</a></li>
+            <li><a href="javascript:changePage(3)" class="material-symbols-rounded">article</a></li>
+            <li><a href="javascript:changePage(4)" class="material-symbols-rounded">groups</a></li>
+            <li><a href="javascript:changePage(5)" class="material-symbols-rounded">notifications</a></li>
+            <li><a href="javascript:changePage(6)" class="material-symbols-rounded">add_reaction</a></li>
+        </ul>
+        <div class="flex-row">
+            <p>Copyright © <a href="https://www.khanacademy.org/profile/awesomeorion">AwesomeOrion</a> 2025. All Rights Reserved.</p>
+            <div>
+                <button class="material-symbols-rounded" onclick="toggleTheme()">dark_mode</button>
+                <button class="material-symbols-rounded" onclick="scrollToTop()">arrow_upward_alt</button>
+            </div>
+        </div>
+    </footer>
+    
+    <div id="overlay" onclick="toggleNav()"></div>
+    
+    <!--Insert team data in here-->
+    <script>
+        //format: {title:'[text]',id:'[program id]},
+        var projects = [{title:'Xbox Series X', id:'5898202076790784'}, {title:'Aaron Burr, Sir', id:'5744140600590336'}, {title:'TCO - The Planets', id:'6368575739772928'}, {title:'TCO - Mountains -Day and Night', id:'5535499413471232'}, {title: 'TCO - Sports Time!', id: '4973172576337920'}, {title: 'Facts about me', id: '6066415942615040'}, {title: 'Line Art - TCO', id: '4671535044739072'}, {title: 'Song Art - Forrest Frank', id:'4898566763298816'}]
+        //format: {title:'[text]',content:'[text]',date:'[date]'},
+        //format date in yy:mm:dd (year month day) with dashes in between ex. 2025-10-28
+        //the date is REQUIRED
+        var newsPosts = [{title:'New Subpage!',content:'I got a new subpage!', date:'2026-2-3'}];
+        
+        //to get kaid scroll to bottom of join us page
+        // format: {name: '[text]',skill:[1-5],bio:'[text]',kaid:'[kaid]', role:'[text]', image: '[url]'},
+        var members = [{name: '[]',skill:3,bio:'',kaid:'', role:'', image: ''}];
+    </script>
+    
+    <script>
+    var sidenav = document.querySelector('.sidenav');
+    var overlay = document.querySelector('#overlay');
+    function toggleNav() {
+        var leftValue = window.getComputedStyle(sidenav).left;
+        if (leftValue === '0px') {
+            sidenav.style.left = '-275px';
+            overlay.style.opacity = 0;
+            overlay.style.pointerEvents = 'none';
+        } else {
+            sidenav.style.left = '0px';
+            overlay.style.opacity = 1;
+            overlay.style.pointerEvents = 'all';
+        }
+    }
+
+    function toggleTheme() {
+        document.querySelector(':root').classList.toggle('dark');
+    }
+    function applyThemeBasedOnPreference() {
+        const darkModeMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        if (darkModeMediaQuery.matches) {
+            document.querySelector(':root').classList.add('dark');
+        } else {
+            document.querySelector(':root').classList.remove('dark');
+        }
+
+        darkModeMediaQuery.addEventListener('change', function(e) {
+            if (e.matches) {
+                document.querySelector(':root').classList.add('dark');
+            } else {
+                document.querySelector(':root').classList.remove('dark');
+            }
+        });
+    }
+    applyThemeBasedOnPreference();
+    
+    var homeSlide = 0;
+    var homeSlideCount = 3 - 1;
+    var mainPostHolder = document.querySelector('.home-slider-holder');
+    function showSlide(n) {
+        var translateXValue = -n * 100;
+        mainPostHolder.style.transform = 'translateX(' + translateXValue + '%)';
+    }
+    showSlide(homeSlide);
+    function slideLeft() { 
+        homeSlide--;
+        if (homeSlide < 0) {
+            homeSlide = homeSlideCount;
+        }
+        showSlide(homeSlide);
+    }
+    function slideRight() {
+        homeSlide++;
+        if (homeSlide > homeSlideCount) {
+            homeSlide = 0;
+        }
+        showSlide(homeSlide);
+    }
+    
+    var interval = 0;
+    function startSlideshow() {
+        if (interval) return;
+        interval = setInterval(function() {
+            slideRight();
+            showSlide(homeSlide);
+        }, 10000);
+    }
+    function stopSlideshow() {
+        clearInterval(interval);
+        interval = null;
+    }
+    mainPostHolder.addEventListener('mouseover', function() {
+        stopSlideshow();
+    });
+    mainPostHolder.addEventListener('mouseout', function() {
+        startSlideshow();
+    });
+    startSlideshow();
+    
+    function scrollToTop() {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+    
+    document.getElementById('copyButton').addEventListener('click', function() {
+        var name = document.getElementById('name').value;
+        var kaid = document.getElementById('kaid').value;
+        var skill = document.getElementById('skill').value;
+        var bio = document.getElementById('bio').value;
+        var role = document.getElementById('role').value;
+        var imgSrc = document.getElementById('image').value;
+        
+var combinedText = '{name:"'+name+'",skill:'+skill+',,kaid:"'+kaid+'",},';
+            
+        var tempTextArea = document.createElement('textarea');
+        tempTextArea.value = combinedText;
+        document.body.appendChild(tempTextArea);
+            
+        tempTextArea.select();
+        tempTextArea.setSelectionRange(0, 99999);
+            
+        document.execCommand('copy');
+            
+        document.body.removeChild(tempTextArea);
+            
+        alert('Text copied to clipboard! Go down to the T&T and paste into the join thread, then wait for an admin response.');
+    });
+    
+    function changePage(page) {
+        var pages = document.querySelectorAll('.page');
+        var navLinks = document.querySelectorAll('.sidenav div a');
+    
+        for (var i=0;i<pages.length;i++) {
+            pages[i].style.display = 'none';
+        }
+        window.scroll(0, 0);
+    
+        pages[page].style.animation = 'fade-in 1s forwards';
+        pages[page].style.display = '';
+    
+        navLinks.forEach(function(link) {link.classList.remove('active')});
+        setTimeout(function() {
+            navLinks[page].classList.add('active');
+        },300)
+    }
+    changePage(0);
+    
+    projects.forEach(function(p) {
+        var link = 'https://www.khanacademy.org/cs/'+p.title+'/'+p.id;
+        var imgSrc = link + '/latest.png';
+        document.querySelector('.projects-holder').innerHTML += '<a href="'+link+'" target="_blank" rel="noopener"><img src="'+imgSrc+'"/><h3>'+p.title+'</h3></a>'
+    })
+    
+    function calculateTime(date) {
+        var today = new Date();
+        var dateObj = new Date(date);
+        var diff = today - dateObj;
+    
+        var seconds = Math.floor(diff / 1000);
+        var minutes = Math.floor(seconds / 60);
+        var hours = Math.floor(minutes / 60);
+        var days = Math.floor(hours / 24);
+        var months = Math.floor(days / 30.44);
+        var years = Math.floor(months / 12);
+    
+        if (years > 0) {
+            return years + " year" + (years > 1 ? "s" : "") + " ago";
+        } else if (months > 0) {
+            return months + " month" + (months > 1 ? "s" : "") + " ago";
+        } else if (days > 0) {
+            return days + " day" + (days > 1 ? "s" : "") + " ago";
+        } else {
+            return "Today";
+        }
+    }
+    
+    newsPosts.reverse();
+    newsPosts.forEach(function(p) {
+        document.querySelector('.news-holder').innerHTML += '<article><h3>'+p.title+'<span>'+calculateTime(p.date)+'</span></h3><p>'+p.content+'</p></article>'
+    })
+    
+    members.forEach(function(m) {
+        var href = 'https://www.khanacademy.org/profile/' + m.kaid;
+        if (!m.image || (!m.image.includes('khanacademy') && !m.image.includes('kastatic'))) {
+            m.image = 'https://www.khanacademy.org/computer-programming/new-program/6394872808980480/4787437593804800.png';
+        }
+
+        var skill;
+        switch(m.skill) {
+            case 1:
+                skill = "Rookie";
+            break;
+            case 2:
+                skill = "Beginner";
+            break;
+            case 3:
+                skill = "Intermediate";
+            break;
+            case 4:
+                skill = "Advanced";
+            break;
+            case 5:
+                skill = "Master";
+            break;
+        }
+        if(!m.bio || m.bio.length < 1) {
+            m.bio = "This member has no bio."
+        }
+        if(m.bio.length > 100) {
+            m.bio = m.bio.slice(0,100) + ' ...';
+        }
+        if(!m.role || m.role.length < 1) {
+            m.role = "Unassigned"
+        }
+        document.querySelector('.members-holder').innerHTML += '<div><a href="'+href+'" target="_blank" rel="noopener"><div class="flex-row"><img src="'+m.image+'" alt="'+m.name+' profile picture" width="100"/><p>'+m.bio+'</p></div><div class="flex-row member-info"><h3>'+m.name+'<span>'+m.role+'</span></h3><p>'+skill+'</p></div></a></div>';
+    })
+</script>
+    <!--The Thumbnail Script 2.1.0 12/18/2023 by Bluebird@kaid_157624541333313939750668--><script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script><script type>var r=600,s=document.documentElement.clientWidth;window.parent.html2canvas=t=>{try{html2canvas(document.body,{width:s,height:s,useCORS:!0,onclone:t=>t.getAnimations().forEach((t=>{try{t.finish()}catch{}}))}).then((t=>{var e=document.createElement("canvas");e.width=r,e.height=r,e.getContext("2d").drawImage(t,0,0,t.width,t.height,0,0,r,r),window.top.postMessage(e.toDataURL(),"*")})).catch((t=>{alert("Thumbnail Script Error: "+t)}))}catch{window.top.postMessage(document.createElement("canvas").toDataURL(),"*")}};</script>
+</body>
+</html>
+    
+<!--
+        Made with @awesomeorion Team Template: https://www.khanacademy.org/computer-programming/team-template-khantober/4744380915761152
+        
+-->

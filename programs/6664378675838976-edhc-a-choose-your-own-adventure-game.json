@@ -1,0 +1,321 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-08T20:00:27.116061Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_18529771668022853937763",
+    "kaid": "kaid_18529771668022853937763",
+    "nickname": "TNT Guy [bio]",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/purpleMushroom/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6664378675838976",
+  "imagePath": "/computer-programming/edhc-a-choose-your-own-adventure-game/6664378675838976/4623685094686720.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2c-abrCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/***\n * Thanks to gray wolf for some of the ideas\n * \n * Please do not spend hours trying to find all the endings, if you want to find all of them, then just spend at most 20 minutes each day on this, it is ok if it takes awhile to get all the endings, this project took a whole week to make.\n * \n * This is a choose your own adventure kind of game, but here the line between dreams and reality is blurred. There are 30 endings.\n * \n * Subscribe if you liked this\n * https://www.khanacademy.org/computer-programming/pixel-subpage-re-release/6496762710081536\n * \n * Tell me in the comments which ending did you get first\n***/ \nvar scene=0; \nvar keyPush=false;\nnoStroke();\nrectMode(CENTER);\ntextAlign(CENTER,CENTER);\ndraw= function() {\nfor(var i=0;i<200;i+=10){\nfill(0+i, 255, 153);\nrect(200,200,400-i,400-i);\n}\nif(scene===0){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),30);\ntext(\"EDHC\\n\\nevery decision\\nhas consequences\",200,200);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"press left key or right key to begin\",200,300);\n\nif(keyPush){\nif(keyCode===LEFT){\n    scene=1;\n    keyPush=false;\n  }else if(keyCode===RIGHT){\n    keyPush=false;\n    scene=1;\n  }\n}\n\n}\nif(scene===1){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"you find yourself surrounded by\\ncomplete darkness. Suddenly you hear\\nthe floor cracking under your feet\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"left key - let yourself fall\",200,250);\ntext(\"right key - run\",200,270);\n\nif(keyPush){\nif(keyCode===LEFT){\n    scene=2;\n    keyPush=false;\n  }else if(keyCode===RIGHT){\n    keyPush=false;\n    scene=43;\n  }\n}\n\n}\nif(scene===2){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"you fall down into the light underneath\\nyou, everything starts to break down,\\n and you wake up.\\nIts the middle of night and your pet parrot\\nis sleeping. Your room is full of junk and\\nyou live alone.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"left key - try to sleep\",200,250);\ntext(\"right key - go outside\",200,270);\n\nif(keyPush){\nif(keyCode===LEFT){\n    scene=44;\n    keyPush=false;\n  }else if(keyCode===RIGHT){\n    keyPush=false;\n    scene=3;\n  }\n}\n\n}\nif(scene===3){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You feel sleepy yet somehow manage\\nto successfully go outside. Its nice and\\n quiet here with only a few people\\nstill outside.\\nYou don't really have anything to do here\\nright now, better go back home.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"left key - go back home\",200,250);\ntext(\"right key - search your pockets, maybe you can\\nbuy something\",200,280);\n\nif(keyPush){\nif(keyCode===LEFT){\n    scene=14;\n    keyPush=false;\n  }else if(keyCode===RIGHT){\n    keyPush=false;\n    scene=4;\n  }\n}\n\n}\nif(scene===4){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"Turns out you have some money there.\\nYou go to the nearest shop and buy\\nsomething but because your so sleepy you\\nend up buying carrots instead\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"left key - now go home\",200,250);\ntext(\"right key - stay in the shop\",200,270);\n\nif(keyPush){\nif(keyCode===LEFT){\n    scene=5;\n    keyPush=false;\n  }else if(keyCode===RIGHT){\n    keyPush=false;\n    scene=6;\n  }\n}\n\n}\nif(scene===5){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You finally go to home and hear something\\nin the sky.\\nYou look up and see a giant\\ncarrot falling down on you. What's tha-\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"It wasn't a dream - ending 1\\nrestart to try again\",200,250);\n\n}\nif(scene===6){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You stayed in the shop, and that was\\na good decision since a giant carrot\\n just fell down in front of the shop.\\nMore start to fall down destroying the \\nbuildings and people are running around in\\nfear.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"left key - risk your life for your pet parrot\",200,250);\ntext(\"right key - stay in the shop and call someone\",200,270);\n\nif(keyPush){\nif(keyCode===LEFT){\n    scene=39;\n    keyPush=false;\n  }else if(keyCode===RIGHT){\n    keyPush=false;\n    scene=7;\n  }\n}\n\n}\nif(scene===7){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You find your phone and start to rapidly\\nsearch through contacts, who do you call?\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"left key - call Steve\",200,250);\ntext(\"right key - call the Rabbits\",200,270);\n\nif(keyPush){\nif(keyCode===LEFT){\n    scene=8;\n    keyPush=false;\n  }else if(keyCode===RIGHT){\n    keyPush=false;\n    scene=9;\n  }\n}\n\n}\nif(scene===8){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"Steve mines out of his cube world into\\nyours, robs a shop for diamonds, gets\\ndiamond gear and ender pearls to space,\\ndestroying the giant carrots with TNT.\\nYou thank Steve and he offers you a one\\nway ticket to his world.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"left key - yes, just let me take my parrot first\",200,250);\ntext(\"right key - no thanks\",200,270);\n\nif(keyPush){\nif(keyCode===LEFT){\n    scene=10;\n    keyPush=false;\n  }else if(keyCode===RIGHT){\n    keyPush=false;\n    scene=11;\n  }\n}\n\n}\nif(scene===9){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You call the rabbits, and giant flying rabbits\\nfly towards the giant carrots and eat all of\\nthem. You thank the rabbits in the rabbit\\nlanguage and they fly away.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"left key - go home\",200,250);\ntext(\"right key - party\",200,270);\n\nif(keyPush){\nif(keyCode===LEFT){\n    scene=14;\n    keyPush=false;\n  }else if(keyCode===RIGHT){\n    keyPush=false;\n    scene=15;\n  }\n}\n\n}\nif(scene===10){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You run home, take your parrot and you\\nthree go through the portal.\\nYou spend the rest of your life in\\nMinecraft with Steve, Alex and your parrot.\\nYou make a lot of new friends, enemies,\\nfight bosses together and decide that after\\nall, being trapped here isn't that bad.\\nYou lived a happy life.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"Cubic life - ending 2\\nrestart to try again\",200,300);\n\n\n}\nif(scene===11){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You run home, confused and scared if\\nsomething like that happens again,\\ntake your parrot and other\\nimportant stuff with you, and run away\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"left key - tent\",200,250);\ntext(\"right key - climb a tree and sleep there\",200,270);\n\nif(keyPush){\nif(keyCode===LEFT){\n    scene=12;\n    keyPush=false;\n  }else if(keyCode===RIGHT){\n    keyPush=false;\n    scene=13;\n  }\n}\n\n}\nif(scene===12){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You construct a tent but while you sleep\\na hurricane drags you up and throws you\\ninto the sea, where the dolphins save you\\nand you become friends, they protect\\nyou and you eat sea plants, crabs and fish.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"dolphin buddies - ending 3\\nrestart to try again\",200,250);\n\n}\nif(scene===13){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"you wake up and realize that hundreds\\nof ants are walking on you right now,\\n you try to be as careful as possible\\nbut still get bit a couple times.\\nYou survived and kind of stopped the\\ncarrot apocalypse so you should be\\nproud of yourself.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"survivor - ending 4\\nrestart to try again\",200,270);\n\n}\nif(scene===14){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You went home and fell asleep in your bed.\\nSweet dreams.\\nYou woke up and forgot what were you\\ndreaming and feel like doing something new.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"left key - go outside and enjoy the beauty of nature\",200,250);\ntext(\"right key - message your friends\",200,270);\n\nif(keyPush){\nif(keyCode===LEFT){\n    scene=16;\n    keyPush=false;\n  }else if(keyCode===RIGHT){\n    keyPush=false;\n    scene=59;\n  }\n}\n\n}\nif(scene===15){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"What a great party it was! Your glad you\\nmade that choice yesterday. Now its\\na new day.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"Its not the end - ending 5\\nrestart to try again\",200,250);\n}\nif(scene===16){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"Ah, Nature, its beautiful. You walk\\nand enjoy but this just isn't enough\\nfor you. Maybe travel somewhere else?\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"left key - what's that on the floor?\",200,250);\ntext(\"right key - yeah let's go travel!\",200,270);\n\nif(keyPush){\nif(keyCode===LEFT){\n    scene=17;\n    keyPush=false;\n  }else if(keyCode===RIGHT){\n    keyPush=false;\n    scene=20;\n  }\n}\n\n}\nif(scene===17){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"Nothing much, just a leaf, oh wait WHAT,\\nTHAT'S A REALLY BIG SLUG, its like 20\\ncentimeters long! This is so cool!\\nCan I pick it up?\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"left key - try to pick it up\",200,250);\ntext(\"right key - leave it be\",200,270);\n\nif(keyPush){\nif(keyCode===LEFT){\n    scene=18;\n    keyPush=false;\n  }else if(keyCode===RIGHT){\n    keyPush=false;\n    scene=19;\n  }\n}\n\n}\nif(scene===18){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"Wait what's tha- AAAAHH! You got abducted\\nby aliens which were trying to stop the\\ngiant slugs from taking over by abducting\\ntheir ancestor, but caught you instead.\\nYou flew with the aliens, frozen, so\\nthat you will be preserved for hundreds\\nof years. But they didn't know they catched\\na human and not the slug. While you were\\nflying to that alien planet, the big slug\\nmated with other slugs and the giant slug\\npopulation grew, each generation bigger\\nthan the previous one, until they grew to\\nalmost the size of a whale. Humans were\\nunable to stop them, once they realized the\\nproblem it was too late. They left the earth\\nto its new slug rulers and maybe\\none day slugs will grow bored or earth...\",200,172);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"Slug takeover - ending 6\\nrestart to try again\",200,371);\n}\nif(scene===19){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"while you were leaving the slug, a spaceship\\nappeared and took the slug and\\ndissappeared, preventing the giant slug\\ntakeover. ''Giant slug takeover''? I wonder\\nwhat's that. Well it probably doesn't matter.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"Giant slug contained - ending 7\",200,250);\n\n\n}\nif(scene===20){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You buy a private plane and fly to an\\nunknown island with no people other\\nthan you on it. You step on the island and\\nright after you look back at the plane,\\nit flies away. You probably didn't\\npay enough to the pilot.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"left key - c o c o n u t\",200,250);\ntext(\"right key - swim and try to catch a fish\",200,270);\n\nif(keyPush){\nif(keyCode===LEFT){\n    scene=22;\n    keyPush=false;\n  }else if(keyCode===RIGHT){\n    keyPush=false;\n    scene=21;\n  }\n}\n\n}\nif(scene===21){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You caught a fish, decided to eat it raw,\\nbut the fish had a lot of mercury\\n in it and you died of poisoning.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"Death to a fish - ending 8\\nrestart to try again\",200,250);\n}\nif(scene===22){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"Good idea, after trying and failing over\\nand over you climbed the coconut tree\\nand got the coconuts. Its not that great\\nbut its better than starving. Now you\\nneed to find some drinkable water.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"left key - use the sun and 2 cups, and a piece\\nof paper to evaporate the sea water and drink the\\ncondensated vapor\",200,260);\ntext(\"right key - just drink the sea water\",200,300);\n\nif(keyPush){\nif(keyCode===LEFT){\n    scene=24;\n    keyPush=false;\n  }else if(keyCode===RIGHT){\n    keyPush=false;\n    scene=23;\n  }\n}\n\n}\nif(scene===23){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"It wasn't as great as normal water, but you\\ngot used to it, though, after a week\\nyou got really sick and couldn't survive.\\nThat was a bad idea.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"Why did you drink that? - ending 9\\nrestart to try again\",200,250);\n}\nif(scene===24){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"Alright, you have water and food,\\nbut you still need shelter.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"left key - build a big SOS and swim\",200,250);\ntext(\"right key - go find a shelter\",200,270);\n\nif(keyPush){\nif(keyCode===LEFT){\n    scene=36;\n    keyPush=false;\n  }else if(keyCode===RIGHT){\n    keyPush=false;\n    scene=25;\n  }\n}\n\n}\nif(scene===25){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"After searching for a while you find a\\ncave and a tree you can climb and sleep\\nthere. Where will you rest in the night?\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"left key - cave\",200,250);\ntext(\"right key - tree\",200,270);\n\nif(keyPush){\nif(keyCode===LEFT){\n    scene=33;\n    keyPush=false;\n  }else if(keyCode===RIGHT){\n    keyPush=false;\n    scene=26;\n  }\n}\n\n}\nif(scene===26){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You climbed the tree, but on top of it you\\nsee a giant Pterodactyl nest. WAIT HOW\\nARE THESE THINGS STILL ALIVE?! The big\\npterodactyl sees you, catches you and\\nflies up into the sky and throws you down.\\nYou somehow land in the water.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"left key - catch some fish and bring\\nit to the Pterodactyls\",200,260);\ntext(\"right key - swim away from this island\",200,290);\n\nif(keyPush){\nif(keyCode===LEFT){\n    scene=27;\n    keyPush=false;\n  }else if(keyCode===RIGHT){\n    keyPush=false;\n    scene=28;\n  }\n}\n\n}\nif(scene===27){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You caught some fish and dried it on the\\nsun. You ate some of it but gave the most\\npart to the pterodactyls. It still was angry\\nat you but didn't fly up and throw you down.\\nAfter doing this for a long, long time you\\nand the pterodactyls became friends, and\\none day the big pterodactyl let you ride it.\\nNow do you want to stay of fly back home?\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"left key - I am staying\",200,250);\ntext(\"right key - I am going home\",200,270);\n\nif(keyPush){\nif(keyCode===LEFT){\n    scene=31;\n    keyPush=false;\n  }else if(keyCode===RIGHT){\n    keyPush=false;\n    scene=32;\n  }\n}\n\n}\nif(scene===28){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You got really lucky and you saw a ship! It\\nsailed towards you and you got rescued.\\nYou don't really currently have a job and\\ntraveling across the sea is fun, why\\ndon't you work at the ship?\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"left key - sure!\",200,250);\ntext(\"right key - thanks, but no\",200,270);\n\nif(keyPush){\nif(keyCode===LEFT){\n    scene=29;\n    keyPush=false;\n  }else if(keyCode===RIGHT){\n    keyPush=false;\n    scene=30;\n  }\n}\n\n}\nif(scene===29){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You now work at the ship, swim across the\\nsea, and maybe, sometime, you will \\nget your own ship!\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"Sea life - ending 10\\nrestart to try again\",200,250);\n}\nif(scene===30){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You said no and sailed back home, then\\nthe ship left and you never saw it again.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"Back home - ending 11\\nrestart to try again\",200,250);\n}\nif(scene===31){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"And so, you stayed with your friends. A ship\\nonce came to the island but you stayed.\\nOnce the baby pterodactyls grew up you\\nprotected them from other predators and\\ntried to teach them how to fly.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"I'm friends with a Pterodactyl - ending 12\\nrestart to try again\",200,250);\n}\nif(scene===32){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You flew on the pterodactyl back to your\\nhouse, and even though it was\\nreally hard, you said Goodbye.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"What a journey - ending 13\\nrestart to try again\",200,250);\n}\nif(scene===33){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"With stalactites and stalagmites, this cave is\\nbeautiful. You see some shining water in it\\nand drink it. You don't feel anything at first\\nbut after some time you gain teleportation\\nabilities! You can teleport wherever\\nyou think of!\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"left key - teleport home and only use the powers\\nwhen needed\",200,250);\ntext(\"right key - go mad with the power\",200,280);\n\nif(keyPush){\nif(keyCode===LEFT){\n    scene=34;\n    keyPush=false;\n  }else if(keyCode===RIGHT){\n    keyPush=false;\n    scene=35;\n  }\n}\n\n}\nif(scene===34){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You teleported home and after saving lots\\nof lives with your powers and without them\\nyou became a hero, just like a few other\\npeople who drank that water before it\\nmagically disappeared.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"Hero - ending 14\\nrestart to try again\",200,250);\n}\nif(scene===35){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You went mad with the power...Others with\\nthat power tried to stop you... but you\\ncouldn't be stopped, you were obsessed\\nwith this power and you brought chaos to\\nthis world.\\nUntil your madness killed you.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"M A D N E S S - ending 15\\nrestart to try again\",200,250);\n}\nif(scene===36){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You swam and built a SOS sign, and a small\\nplane landed on the beach and rescued you.\\nBut wait... Its the same pilot that\\nleft you here!\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"left key - REVENGE\",200,250);\ntext(\"right key - thank him for saving you\",200,270);\n\nif(keyPush){\nif(keyCode===LEFT){\n    scene=37;\n    keyPush=false;\n  }else if(keyCode===RIGHT){\n    keyPush=false;\n    scene=38;\n  }\n}\n\n}\nif(scene===37){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You start to fight the pilot and the pilot\\nloses control over the plane and the plane\\nfalls down and crashes. You didn't survive.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"Why did you fight him? - ending 16\\nrestart to try again.\",200,250);\n}\nif(scene===38){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"Even though he left you there, you thank\\nhim for saving you. You both fly\\nhome, and you are glad to be back.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"Glad to be back - ending 17\\nrestart to try again.\",200,250);\n}\nif(scene===39){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You ran to your house, and rescued your\\nparrot, and you ran away from the giant\\nfalling carrots. Its over, this place will\\nbe destroyed.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"left key - save the city\",200,250);\ntext(\"right key - watch as its being destroyed\",200,270);\n\nif(keyPush){\nif(keyCode===LEFT){\n    scene=42;\n    keyPush=false;\n  }else if(keyCode===RIGHT){\n    keyPush=false;\n    scene=40;\n  }\n}\n\n}\nif(scene===40){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You couldn't really help and so you stood\\nthere, seeing your home break apart.\\nBut wait, why do you think all this\\nhappened?\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"left key/right key - continue\",200,250);\n\nif(keyPush){\nif(keyCode===LEFT){\n    scene=41;\n    keyPush=false;\n  }else if(keyCode===RIGHT){\n    keyPush=false;\n    scene=41;\n  }\n}\n\n}\nif(scene===41){\ntextFont(createFont(\"Trebuchet MS\"),20);\nfill(255, 0, 0,160);\ntext(\"You may not know it, but... you are the one\\nwho did this. You are the one who created\\nthis mess, the mess that destoyed\\nyour home.\\nIT'S ALL YOUR FAULT.\\nThe world is just about to end, so have fun!\",200,150);\nfill(0, 255, 0,160);\ntext(\"You may not know it, but... you are the one\\nwho did this. You are the one who created\\nthis mess, the mess that destoyed\\nyour home.\\nIT'S ALL YOUR FAULT.\\nThe world is just about to end, so have fun!\",210,140);\nfill(0, 0, 255,160);\ntext(\"You may not know it, but... you are the one\\nwho did this. You are the one who created\\nthis mess, the mess that destoyed\\nyour home.\\nIT'S ALL YOUR FAULT.\\nThe world is just about to end, so have fun!\",210,160);\n\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"The true end - ending 18\",210,260);\nfill(255, 0, 0,160);\ntext(\"The true end - ending 18\",200,270);\nfill(0, 255, 0,160);\ntext(\"The true end - ending 18\",190,280);\n}\nif(scene===42){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You had no superpowers, but you tried your\\nbest, you couldn't stop the carrots from\\nfalling but you saved as many lives as you\\ncould, but that lead to you being crushed\\nby a giant carrot. You died a hero.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"Legend - ending 19\",200,250);\n}\nif(scene===43){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"Phew, almost fell down there! Now there\\nis 2 doors in front of you, which one\\ndo you go in?\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"left key - exit door\",200,250);\ntext(\"right key - enter door\",200,270);\n\nif(keyPush){\nif(keyCode===LEFT){\n    scene=45;\n    keyPush=false;\n  }else if(keyCode===RIGHT){\n    keyPush=false;\n    scene=46;\n  }\n}\n\n}\nif(scene===44){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You fall asleep. There is 2 doors in front\\nof you, which one do you go in?\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"left key - exit door\",200,250);\ntext(\"right key - enter door\",200,270);\n\nif(keyPush){\nif(keyCode===LEFT){\n    scene=45;\n    keyPush=false;\n  }else if(keyCode===RIGHT){\n    keyPush=false;\n    scene=46;\n  }\n}\n\n}\nif(scene===45){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You go through the exit door, and realize its\\nall a dream. You start to think of weird\\ncrazy ideas to see them appear in your\\ndream, flying animals, giant carrots,\\npterodactyls... You look down and see\\nEarth, and all of your weird ideas start to\\nappear there. You then see your house and a\\nperson walking out of the house into a\\nshop, wait, that's you!\",200,130);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"What? - ending 20\",200,250);\nfill(255, 0, 0,150);\ntext(\"WHAT HAVE YOU DONE\",200,290);\nfill(0, 0, 255,150);\ntext(\"WHAT HAVE YOU DONE\",190,280);\nfill(0, 255, 0,150);\ntext(\"WHAT HAVE YOU DONE\",210,285);\n}\nif(scene===46){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You are in the weird world of dreams and\\nnightmares, here, anything you think of\\nwill impact the dream.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"left key - quack\",200,250);\ntext(\"right key - banana\",200,270);\n\nif(keyPush){\nif(keyCode===LEFT){\n    scene=47;\n    keyPush=false;\n  }else if(keyCode===RIGHT){\n    keyPush=false;\n    scene=50;\n  }\n}\n\n}\nif(scene===47){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"Quack! Quack! Here comes a giant duck!\\nIts running towards you, and it doesn't\\nseem happy.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"left key - disguise as an egg\",200,250);\ntext(\"right key - wait for the duck to come closer\",200,270);\n\nif(keyPush){\nif(keyCode===LEFT){\n    scene=48;\n    keyPush=false;\n  }else if(keyCode===RIGHT){\n    keyPush=false;\n    scene=49;\n  }\n}\n\n}\nif(scene===48){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You disguised as an egg and so when\\nthe duck came, it sat on you. You woke up\\nwith a pillow on your head.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"Bad dream - ending 21\",200,250);\n}\nif(scene===49){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"The duck came closer, and you, you\\nrealized that you are a duck too! And you\\nhad lots of fun together with the giant duck.\\nYou woke up, looked in the mirror and\\nsaw that now your a duck.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"Weird dream - ending 22\",200,250);\n}\nif(scene===50){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You think of a banana, you see a banana.\\nYou go towards it to grab it, but then a\\nmonkey swoops down and grabs you. The\\nmonkey carries you up a tree and you \\nfeel like your starting to fall into the\\nriver below.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"left key - hold on\",200,250);\ntext(\"right key - let yourself fall\",200,270);\n\nif(keyPush){\nif(keyCode===LEFT){\n    scene=52;\n    keyPush=false;\n  }else if(keyCode===RIGHT){\n    keyPush=false;\n    scene=51;\n  }\n}\n\n}\nif(scene===51){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You fall into the river below, and wake up\\nsurronded by monkeys. What is this place?\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"welcome to Africa - ending 23\",200,250);\n}\nif(scene===52){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You hold on to the monkey, and more\\nmonkeys come to help, to not let you fall.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"left key - JETPACK\",200,250);\ntext(\"right key - glide down\",200,270);\n\nif(keyPush){\nif(keyCode===LEFT){\n    scene=53;\n    keyPush=false;\n  }else if(keyCode===RIGHT){\n    keyPush=false;\n    scene=54;\n  }\n}\n\n}\nif(scene===53){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You use your jetpack to fly up but the\\nmonkeys hold on to you and you all fall in\\nthe river. You wake up and there are\\nmonkeys everywhere in your room. How\\ndid they get here? What are you gonna do\\nwith them? you don't have enough money to\\nkeep them.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"left key - sell them\",200,250);\ntext(\"right key - release them into Africa\",200,270);\n\nif(keyPush){\nif(keyCode===LEFT){\n    scene=57;\n    keyPush=false;\n  }else if(keyCode===RIGHT){\n    keyPush=false;\n    scene=58;\n  }\n}\n\n}\nif(scene===54){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You slowly glided down to the river. You\\nsearch your pockets and find a bomb that is\\nabout to explode, quick, do something!\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"left key - run away\",200,250);\ntext(\"right key - boom\",200,270);\n\nif(keyPush){\nif(keyCode===LEFT){\n    scene=55;\n    keyPush=false;\n  }else if(keyCode===RIGHT){\n    keyPush=false;\n    scene=56;\n  }\n}\n\n}\nif(scene===55){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You ran, but then the bomb grew legs and\\nchased you down. Everything exploded and\\nyou woke up.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"Exploded - ending 24\\nrestart to try again\",200,250);\n}\nif(scene===56){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"EHEHEHEHEH.... AHAHAHAHAHAHA!\\nLETS EXPLODE EVERYTHING!\\nYou pressed the big red button and threw all\\nof the explosives in the center of the earth.\\nEverything exploded and you woke up.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"Earth go boom - ending 25\\nrestart to try again\",200,270);\n}\nif(scene===57){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You contacted the aliens, sold the monkeys\\nto them, and they flew away.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"Business - ending 26\\nrestart to try again\",200,250);\n}\nif(scene===58){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You flew to Africa, released the monkeys\\nand said goodbye. Good job.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"Good person - ending 27\\nrestart to try again\",200,250);\n}\nif(scene===59){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You want to message your friends,\\nwhat will you message them?\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"left key - lets meet up and hang out\",200,250);\ntext(\"right key - lets meet up and fly somewhere\\non an airplane, I'll pay\",200,280);\n\nif(keyPush){\nif(keyCode===LEFT){\n    scene=60;\n    keyPush=false;\n  }else if(keyCode===RIGHT){\n    keyPush=false;\n    scene=61;\n  }\n}\n}\nif(scene===60){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You meet up, hang out, have a nice party,\\ndance, until you realise you are\\njust turtles swimming in the coral reef.\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"Nonsense ending - ending 28\\nrestart to try again\",200,250);\n}\nif(scene===61){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"Where will you go?\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"left key - to a lonely island\",200,250);\ntext(\"right key - to SPACE!\",200,280);\n\nif(keyPush){\nif(keyCode===LEFT){\n    scene=62;\n    keyPush=false;\n  }else if(keyCode===RIGHT){\n    keyPush=false;\n    scene=63;\n  }\n}\n}\nif(scene===62){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You all fly to an island and when you come\\nout of the plane the pilot just flies away!\\nMaybe you didn't pay him enough.\\nYou start to feel something... some strange\\nmemories of things that never happened...\\nits almost like you were here before...\\nWell, guess you and your friends are gonna\\nhave to survive now!\",200,130);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"Stuck, but not alone - ending 29\\nrestart to try again\",200,250);\n}\nif(scene===63){\nfill(0, 0, 0);\ntextFont(createFont(\"Trebuchet MS\"),20);\ntext(\"You somehow are rich enough to buy a\\nrocket and you and your friends go to space.\\nThis will be a long trip, Captain.\\nWhere are we heading?\",200,150);\n\ntextFont(createFont(\"Trebuchet MS\"),17);\ntext(\"See ya in part 2! - ending 30\\nrestart to try again\",200,250);\n}\n//background(255, 255, 255);\n};\nkeyPressed=function(){\n  keyPush=true;\n};\nkeyReleased=function(){\n  keyPush=false;\n};",
+    "configVersion": 4,
+    "created": "2021-06-08T20:00:27.127723Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        18,
+        21
+      ],
+      [
+        22,
+        39
+      ],
+      [
+        40,
+        59
+      ],
+      [
+        60,
+        79
+      ],
+      [
+        80,
+        99
+      ],
+      [
+        100,
+        119
+      ],
+      [
+        120,
+        128
+      ],
+      [
+        129,
+        148
+      ],
+      [
+        149,
+        168
+      ],
+      [
+        169,
+        188
+      ],
+      [
+        189,
+        208
+      ],
+      [
+        209,
+        218
+      ],
+      [
+        219,
+        238
+      ],
+      [
+        239,
+        247
+      ],
+      [
+        248,
+        256
+      ],
+      [
+        257,
+        276
+      ],
+      [
+        277,
+        284
+      ],
+      [
+        285,
+        304
+      ],
+      [
+        305,
+        324
+      ],
+      [
+        325,
+        332
+      ],
+      [
+        333,
+        342
+      ],
+      [
+        343,
+        362
+      ],
+      [
+        363,
+        370
+      ],
+      [
+        371,
+        390
+      ],
+      [
+        391,
+        398
+      ],
+      [
+        399,
+        418
+      ],
+      [
+        419,
+        438
+      ],
+      [
+        439,
+        458
+      ],
+      [
+        459,
+        478
+      ],
+      [
+        479,
+        498
+      ],
+      [
+        499,
+        506
+      ],
+      [
+        507,
+        514
+      ],
+      [
+        515,
+        522
+      ],
+      [
+        523,
+        530
+      ],
+      [
+        531,
+        550
+      ],
+      [
+        551,
+        558
+      ],
+      [
+        559,
+        566
+      ],
+      [
+        567,
+        586
+      ],
+      [
+        587,
+        594
+      ],
+      [
+        595,
+        602
+      ],
+      [
+        603,
+        622
+      ],
+      [
+        623,
+        641
+      ],
+      [
+        642,
+        658
+      ],
+      [
+        659,
+        666
+      ],
+      [
+        667,
+        686
+      ],
+      [
+        687,
+        706
+      ],
+      [
+        707,
+        720
+      ],
+      [
+        721,
+        740
+      ],
+      [
+        741,
+        760
+      ],
+      [
+        761,
+        768
+      ],
+      [
+        769,
+        776
+      ],
+      [
+        777,
+        796
+      ],
+      [
+        797,
+        804
+      ],
+      [
+        805,
+        824
+      ],
+      [
+        825,
+        844
+      ],
+      [
+        845,
+        864
+      ],
+      [
+        865,
+        872
+      ],
+      [
+        873,
+        880
+      ],
+      [
+        881,
+        888
+      ],
+      [
+        889,
+        896
+      ],
+      [
+        897,
+        915
+      ],
+      [
+        916,
+        923
+      ],
+      [
+        924,
+        942
+      ],
+      [
+        943,
+        950
+      ],
+      [
+        951,
+        958
+      ]
+    ],
+    "id": "4623685094686720"
+  },
+  "slug": "edhc-a-choose-your-own-adventure-game",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 40,
+  "title": "EDHC - a choose your own adventure game",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "EDHC - a choose your own adventure game",
+  "upVoted": false,
+  "url": "/computer-programming/edhc-a-choose-your-own-adventure-game/6664378675838976",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

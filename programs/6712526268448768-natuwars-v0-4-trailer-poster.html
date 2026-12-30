@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<!--
+NATUWARS v0.4 Official Reveal Trailer
+by LeaferStudios
+
+!! COMING TO KA July 26, 2024 !!
+
+I made it a clickthrough instead of animated since different people read at different speeds.
+
+SUBSCRIBE to get notified when it gets released:
+https://www.khanacademy.org/computer-programming/leaferstudios/4934504502870016
+-->
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NATUWARS v0.4 (Trailer/Poster)</title>
+    <meta name="description" content="description" />
+    <meta name="author" content="LeaferStudios" />
+    <meta name="keywords" content="keywords" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Poppins:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600;1,700;1,800;1,900&family=Bakbak+One&family=Freeman&family=Lato&display=swap" rel="stylesheet">
+    <style type="text/css">
+        * {
+            --fontone: 'Freeman', Helvetica, arial;
+            --fonttwo: 'Lato', Helvetica, arial;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0px;
+            padding: 0px;
+            user-select: none;
+        }
+
+        #game {
+            background-image: radial-gradient(rgb(198, 212, 70), rgb(24, 133, 0));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        #game:focus {
+            outline: none;
+        }
+
+        canvas#main-game {
+            width: fit-content;
+            height: fit-content;
+        }
+
+        canvas#main-game:focus {
+            outline: none;
+        }
+
+        #big-screen {
+            position: fixed;
+            top: 0px;
+            left: 0px;
+            font-size: 17px;
+            font-family: var(--fontone);
+            padding: 16px 5vw;
+            padding-top: 3px;
+            background-color: rgba(255, 255, 255);
+            z-index: 12;
+            box-shadow: 0px 20px 90px rgba(0, 0, 0, 0.2);
+        }
+
+        #big-screen p {
+            font-family: 'Poppins';
+            font-weight: 100;
+            font-size: 16px;
+        }
+
+        button {
+            border: none;
+            background-color: rgb(3, 166, 0);
+            color: #FFF;
+            padding: 0 16px;
+            height: 35px;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+            display: block;
+            font-family: var(--fonttwo);
+        }
+
+        button:hover {
+            background-color: rgb(31, 145, 27);
+            cursor: pointer;
+        }
+
+        button:focus {
+            outline: 2px solid #000;
+        }
+
+        button.red {
+            background-color: rgb(196, 0, 33);
+        }
+
+        button.red:hover {
+            background-color: rgb(171, 9, 38);
+        }
+
+        #subscribe-screen {
+            position: absolute;
+            background-color: rgb(255, 255, 255);
+            box-shadow: 0px 20px 90px rgba(0, 0, 0, 0.2);
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+            left: 0px;
+            font-size: 17px;
+            font-family: var(--fontone);
+            padding: 90px 10vw;
+        }
+
+        #subscribe-screen p {
+            font-size: 30px;
+            font-family: 'Bakbak One';
+        }
+
+        a {
+            color: rgb(15, 130, 0);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .big {
+            transform: scale(1.5);
+            margin-left: 30px;
+            text-decoration: none;
+        }
+
+        button:hover {
+            text-decoration: none;
+        }
+
+        button#yes-please {
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0% {
+                transform: scale(1);
+            }
+
+            25% {
+                transform: scale(1.05);
+            }
+
+            50% {
+                transform: scale(0.97);
+            }
+
+            75% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1.00);
+            }
+        }
+
+        .article {
+            padding: 5vh 5vw;
+        }
+
+        .article h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Poppins', Helvetica, arial;
+            font-weight: 600;
+        }
+
+        .article p,
+        ul,
+        ol,
+        li {
+            font-family: 'Lato', Helvetica, arial;
+            font-weight: 400;
+            font-size: 16px;
+            line-height: 24px;
+        }
+
+        footer {
+            border-top: 1px solid gainsboro;
+            font-family: 'Poppins', Helvetica, arial;
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        #click {
+            position: fixed;
+            bottom: 5px;
+            left: 50%;
+            font-family: 'Lato', arial;
+            font-size: 22px;
+            transform: translateX(-50%)scale(1, 0.9);
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        #clack {
+            position: fixed;
+            top: 5px;
+            left: 50%;
+            font-family: 'Lato', arial;
+            font-size: 22px;
+            transform: translateX(-50%)scale(1, 0.9);
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        hr {
+            background-color: rgb(0, 0, 0, 0.3);
+            height: 1.5px;
+            border: none;
+        }
+    </style>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta charset="UTF-8" />
+</head>
+
+<body>
+    <div id='big-screen'>
+        <p style='margin-top: 0px;'>NATUWARS is a game built for a fullscreen experience (16:9 ratio). Do you want to view it fullscreen?</p>
+        <div style='display: flex;'>
+            <a href='https://www.khanacademy.org/computer-programming/new-webpage/6673746735218688?width=1000&height=563&editor=no' target='_blank'><button onclick='fullscreen();' id='yes-please' style='margin-right: 15px'>Yes Please!
+                    <svg style='margin-left: 5px;' fill="#ffffff" width="10px" height="10px" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 3.414L9.414 8 14 12.586v-2.583h2V16h-6v-1.996h2.59L8 9.414l-4.59 4.59H6V16H0v-5.997h2v2.583L6.586 8 2 3.414v2.588H0V0h16v6.002h-2V3.414zm-1.415-1.413H10V0H6v2H3.415L8 6.586 12.585 2z" fill-rule="evenodd" />
+                    </svg>
+                </button></a>
+            <button class='red' style='padding-right: 35px;' onclick='closeFullscreen();'>Close
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width='18' height='18' style='position: absolute;margin-left: 5px;'>
+                    <path d="M10.0303 8.96965C9.73741 8.67676 9.26253 8.67676 8.96964 8.96965C8.67675 9.26255 8.67675 9.73742 8.96964 10.0303L10.9393 12L8.96966 13.9697C8.67677 14.2625 8.67677 14.7374 8.96966 15.0303C9.26255 15.3232 9.73743 15.3232 10.0303 15.0303L12 13.0607L13.9696 15.0303C14.2625 15.3232 14.7374 15.3232 15.0303 15.0303C15.3232 14.7374 15.3232 14.2625 15.0303 13.9696L13.0606 12L15.0303 10.0303C15.3232 9.73744 15.3232 9.26257 15.0303 8.96968C14.7374 8.67678 14.2625 8.67678 13.9696 8.96968L12 10.9393L10.0303 8.96965Z" fill="#FFF" />
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 1.25C6.06294 1.25 1.25 6.06294 1.25 12C1.25 17.9371 6.06294 22.75 12 22.75C17.9371 22.75 22.75 17.9371 22.75 12C22.75 6.06294 17.9371 1.25 12 1.25ZM2.75 12C2.75 6.89137 6.89137 2.75 12 2.75C17.1086 2.75 21.25 6.89137 21.25 12C21.25 17.1086 17.1086 21.25 12 21.25C6.89137 21.25 2.75 17.1086 2.75 12Z" fill="#FFF" />
+                </svg>
+            </button>
+        </div>
+    </div>
+    <div id='game'>
+        <canvas id='main-game' class="sketch"></canvas>
+    </div>
+    <h1 id='clack'>OFFICIAL REVEAL TRAILER</h1>
+    <h1 id='click'>Click to continue</h1>
+
+    <div id='subscribe-screen'>
+        <p style='font-size: 30px;'>
+            <a href='https://www.khanacademy.org/computer-programming/leaferstudios/4934504502870016' target='_blank'>Subscribe to LeaferStudios to get notified when the next version of NATUWARS is released!</a>
+        </p>
+
+        <div style='display: flex;'>
+            <a href='https://www.khanacademy.org/computer-programming/leaferstudios/4934504502870016' target='_blank'>
+                <button class='big' onclick='' style='margin-right: 39px;padding-right: 35px'>Subscribe
+                    <svg style='position:absolute;margin-left: 5px;' fill="none" width="21px" height="18px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 12V6C5 5.44772 5.44772 5 6 5H18C18.5523 5 19 5.44772 19 6V18C19 18.5523 18.5523 19 18 19H12M8.11111 12H12M12 12V15.8889M12 12L5 19" stroke="#FFF" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+            </a>
+            <button class='red big' style='padding-right: 35px;' onclick='closeSubscribeScreen();'>Close
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width='18' height='18' style='position: absolute;margin-left: 5px;'>
+                    <path d="M10.0303 8.96965C9.73741 8.67676 9.26253 8.67676 8.96964 8.96965C8.67675 9.26255 8.67675 9.73742 8.96964 10.0303L10.9393 12L8.96966 13.9697C8.67677 14.2625 8.67677 14.7374 8.96966 15.0303C9.26255 15.3232 9.73743 15.3232 10.0303 15.0303L12 13.0607L13.9696 15.0303C14.2625 15.3232 14.7374 15.3232 15.0303 15.0303C15.3232 14.7374 15.3232 14.2625 15.0303 13.9696L13.0606 12L15.0303 10.0303C15.3232 9.73744 15.3232 9.26257 15.0303 8.96968C14.7374 8.67678 14.2625 8.67678 13.9696 8.96968L12 10.9393L10.0303 8.96965Z" fill="#FFF" />
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 1.25C6.06294 1.25 1.25 6.06294 1.25 12C1.25 17.9371 6.06294 22.75 12 22.75C17.9371 22.75 22.75 17.9371 22.75 12C22.75 6.06294 17.9371 1.25 12 1.25ZM2.75 12C2.75 6.89137 6.89137 2.75 12 2.75C17.1086 2.75 21.25 6.89137 21.25 12C21.25 17.1086 17.1086 21.25 12 21.25C6.89137 21.25 2.75 17.1086 2.75 12Z" fill="#FFF" />
+                </svg>
+            </button>
+        </div>
+    </div>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/Khan/processing-js@master/processing.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/Mushy-Avocado/KA-exporter@main/exporter.js"></script>
+    <script type="application/javascript">
+        var releaseLink = 'https://www.khanacademy.org/computer-programming/natuwars-v04/5283314913427456';
+        var fontss = ['Bakbak One', 'Freeman', 'Lilita One', 'Lato'];
+
+        function day() {
+            var currentDate = new Date();
+            return currentDate.getDate();
+        }
+
+        function month() {
+            var currentDate = new Date();
+            return currentDate.getMonth() + 1; // getMonth() returns 0-11, so we add 1 to get 1-12
+        }
+
+        function year() {
+            var currentDate = new Date();
+            return currentDate.getFullYear();
+        }
+        var todayDate = day();
+        var todayMonth = month();
+        var todayYear = year();
+
+        var endMonth = 7;
+        var endDay = 26;
+        var endYear = 2024;
+
+        var daysInMonth = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+        function daysUntilFutureDate(currentDay, currentMonth, futureDay, futureMonth) {
+            var daysRemaining = 0;
+            if (currentMonth === futureMonth) {
+                daysRemaining = futureDay - currentDay;
+            } else {
+                daysRemaining += daysInMonth[currentMonth - 1] - currentDay;
+                for (var m = currentMonth; m < futureMonth - 1; m++) {
+                    daysRemaining += daysInMonth[m];
+                }
+                daysRemaining += futureDay;
+            }
+            return daysRemaining;
+        }
+
+        var totalDaysUntilRelease = daysUntilFutureDate(todayDate, todayMonth, endDay, endMonth);
+        var subscribe = false; // open with HTML
+        /*
+        Add this to PJS
+        if(subscribe===true){
+            document.getElementById('subscribe-screen').style.display= 'block';
+        }else{
+            document.getElementById('subscribe-screen').style.display= 'none';
+        }
+        */
+        function program() {
+            size(600, 338);
+            smooth();
+            enableContextMenu();
+
+            function treeSide(x, y, s1, s2, r, f1, f2) {
+                pushMatrix();
+                translate(x, y);
+                scale(s1, s2);
+                rotate(r);
+
+                fill(f1);
+                noStroke();
+                beginShape();
+                vertex(676, 140);
+                bezierVertex(592, 56, 385, 56, 300, 140);
+                bezierVertex(236, 205, 248, 438, 315, 516);
+                bezierVertex(377, 587, 270, 628, 345, 702);
+                bezierVertex(410, 767, 568, 767, 633, 702);
+                bezierVertex(707, 629, 602, 581, 662, 516);
+                bezierVertex(727, 446, 741, 205, 676, 140);
+                endShape(CLOSE);
+                fill(f2);
+                beginShape();
+                vertex(612, 394);
+                bezierVertex(618, 388, 618, 379, 612, 373);
+                bezierVertex(607, 367, 597, 367, 591, 373);
+                vertex(512, 452);
+                vertex(512, 330);
+                bezierVertex(512, 318, 502, 309, 491, 309);
+                bezierVertex(478, 309, 469, 319, 469, 330);
+                vertex(469, 418);
+                vertex(352, 351);
+                bezierVertex(345, 347, 336, 350, 332, 357);
+                bezierVertex(328, 364, 331, 373, 338, 377);
+                vertex(469, 452);
+                vertex(469, 602);
+                vertex(431, 565);
+                bezierVertex(426, 559, 416, 559, 410, 565);
+                bezierVertex(405, 570, 405, 579, 410, 585);
+                vertex(468, 643);
+                vertex(468, 1001);
+                vertex(512, 1001);
+                vertex(512, 698);
+                vertex(573, 663);
+                bezierVertex(580, 659, 582, 650, 578, 643);
+                bezierVertex(574, 636, 565, 633, 558, 637);
+                vertex(512, 664);
+                vertex(512, 493);
+                vertex(612, 394);
+                endShape(CLOSE);
+
+                popMatrix();
+            }
+
+            function NATUWARS_TXT(x, y, s1, s2, r, fl, bg) {
+                pushMatrix();
+                translate(x, y);
+                scale(s1, s2);
+                rotate(r);
+                pushMatrix();
+                translate(18, 100);
+                fill(fl);
+                noStroke();
+                beginShape();
+                vertex(53, -48);
+                vertex(53, -4);
+                vertex(53, -4);
+                bezierVertex(53, -3, 53, -3, 53, -2);
+                vertex(53, -2);
+                vertex(53, -2);
+                bezierVertex(53, -1, 52, -1, 52, -1);
+                vertex(52, -1);
+                vertex(52, -1);
+                bezierVertex(52, 0, 51, 0, 51, 0);
+                vertex(51, 0);
+                vertex(51, 0);
+                bezierVertex(50, 1, 50, 1, 49, 1);
+                vertex(49, 1);
+                vertex(49, 1);
+                bezierVertex(48, 1, 48, 1, 47, 0);
+                vertex(47, 0);
+                vertex(47, 0);
+                bezierVertex(47, 0, 46, 0, 46, -1);
+                vertex(46, -1);
+                vertex(14, -34);
+                vertex(14, 0);
+                vertex(5, 0);
+                vertex(5, -45);
+                vertex(5, -45);
+                bezierVertex(5, -45, 5, -46, 6, -47);
+                vertex(6, -47);
+                vertex(6, -47);
+                bezierVertex(6, -48, 7, -48, 8, -49);
+                vertex(8, -49);
+                vertex(8, -49);
+                bezierVertex(9, -49, 9, -49, 10, -49);
+                vertex(10, -49);
+                vertex(10, -49);
+                bezierVertex(11, -49, 12, -48, 13, -48);
+                vertex(13, -48);
+                vertex(45, -14);
+                vertex(45, -48);
+                vertex(53, -48);
+                endShape(CLOSE);
+                beginShape();
+                vertex(111, -44);
+                vertex(111, 0);
+                vertex(102, 0);
+                vertex(102, -12);
+                vertex(71, -12);
+                vertex(71, 0);
+                vertex(63, 0);
+                vertex(63, -24);
+                vertex(63, -24);
+                bezierVertex(63, -28, 63, -31, 64, -34);
+                vertex(64, -34);
+                vertex(64, -34);
+                bezierVertex(66, -37, 67, -39, 70, -42);
+                vertex(70, -42);
+                vertex(70, -42);
+                bezierVertex(72, -44, 74, -45, 77, -47);
+                vertex(77, -47);
+                vertex(77, -47);
+                bezierVertex(80, -48, 83, -48, 87, -48);
+                vertex(87, -48);
+                vertex(107, -48);
+                vertex(107, -48);
+                bezierVertex(107, -48, 108, -48, 108, -48);
+                vertex(108, -48);
+                vertex(108, -48);
+                bezierVertex(109, -48, 109, -47, 110, -47);
+                vertex(110, -47);
+                vertex(110, -47);
+                bezierVertex(110, -47, 110, -46, 111, -46);
+                vertex(111, -46);
+                vertex(111, -46);
+                bezierVertex(111, -45, 111, -45, 111, -44);
+                vertex(111, -44);
+                endShape(CLOSE);
+                fill(bg);
+                beginShape();
+                vertex(71, -24);
+                vertex(71, -21);
+                vertex(102, -21);
+                vertex(102, -40);
+                vertex(87, -40);
+                vertex(87, -40);
+                bezierVertex(87, -40, 86, -40, 85, -39);
+                vertex(85, -39);
+                vertex(85, -39);
+                bezierVertex(84, -39, 83, -39, 82, -39);
+                vertex(82, -39);
+                vertex(82, -39);
+                bezierVertex(81, -39, 80, -38, 79, -37);
+                vertex(79, -37);
+                vertex(79, -37);
+                bezierVertex(77, -37, 76, -36, 75, -35);
+                vertex(75, -35);
+                vertex(75, -35);
+                bezierVertex(74, -34, 73, -32, 72, -30);
+                vertex(72, -30);
+                vertex(72, -30);
+                bezierVertex(72, -29, 71, -27, 71, -24);
+                vertex(71, -24);
+                endShape(CLOSE);
+                fill(fl);
+                beginShape();
+                vertex(165, -48);
+                vertex(165, -40);
+                vertex(145, -40);
+                vertex(145, 0);
+                vertex(137, 0);
+                vertex(137, -40);
+                vertex(117, -40);
+                vertex(117, -48);
+                vertex(165, -48);
+                endShape(CLOSE);
+                beginShape();
+                vertex(219, -48);
+                vertex(219, -4);
+                vertex(219, -4);
+                bezierVertex(219, -4, 218, -3, 218, -3);
+                vertex(218, -3);
+                vertex(218, -3);
+                bezierVertex(218, -2, 218, -2, 217, -1);
+                vertex(217, -1);
+                vertex(217, -1);
+                bezierVertex(217, -1, 216, -1, 216, 0);
+                vertex(216, 0);
+                vertex(216, 0);
+                bezierVertex(215, 0, 215, 0, 214, 0);
+                vertex(214, 0);
+                vertex(194, 0);
+                vertex(194, 0);
+                bezierVertex(193, 0, 191, 0, 189, -1);
+                vertex(189, -1);
+                vertex(189, -1);
+                bezierVertex(187, -1, 185, -2, 183, -2);
+                vertex(183, -2);
+                vertex(183, -2);
+                bezierVertex(181, -3, 180, -4, 178, -6);
+                vertex(178, -6);
+                vertex(178, -6);
+                bezierVertex(177, -7, 175, -9, 174, -10);
+                vertex(174, -10);
+                vertex(174, -10);
+                bezierVertex(173, -12, 172, -14, 171, -16);
+                vertex(171, -16);
+                vertex(171, -16);
+                bezierVertex(171, -19, 170, -21, 170, -24);
+                vertex(170, -24);
+                vertex(170, -48);
+                vertex(179, -48);
+                vertex(179, -24);
+                vertex(179, -24);
+                bezierVertex(179, -22, 179, -20, 180, -18);
+                vertex(180, -18);
+                vertex(180, -18);
+                bezierVertex(181, -16, 182, -15, 183, -14);
+                vertex(183, -14);
+                vertex(183, -14);
+                bezierVertex(184, -12, 185, -12, 186, -11);
+                vertex(186, -11);
+                vertex(186, -11);
+                bezierVertex(187, -10, 189, -10, 190, -9);
+                vertex(190, -9);
+                vertex(190, -9);
+                bezierVertex(191, -9, 192, -9, 193, -9);
+                vertex(193, -9);
+                vertex(193, -9);
+                bezierVertex(194, -9, 194, -9, 194, -9);
+                vertex(194, -9);
+                vertex(210, -9);
+                vertex(210, -48);
+                vertex(219, -48);
+                endShape(CLOSE);
+                beginShape();
+                vertex(282, -48);
+                vertex(290, -48);
+                vertex(282, -3);
+                vertex(282, -3);
+                bezierVertex(282, -2, 282, -1, 281, -1);
+                vertex(281, -1);
+                vertex(281, -1);
+                bezierVertex(280, 0, 280, 0, 279, 1);
+                vertex(279, 1);
+                vertex(279, 1);
+                bezierVertex(278, 1, 277, 1, 276, 0);
+                vertex(276, 0);
+                vertex(276, 0);
+                bezierVertex(275, 0, 275, -1, 274, -1);
+                vertex(274, -1);
+                vertex(258, -28);
+                vertex(242, -1);
+                vertex(242, -1);
+                bezierVertex(242, -1, 241, 0, 241, 0);
+                vertex(241, 0);
+                vertex(241, 0);
+                bezierVertex(240, 0, 239, 1, 238, 1);
+                vertex(238, 1);
+                vertex(238, 1);
+                bezierVertex(237, 1, 236, 0, 236, 0);
+                vertex(236, 0);
+                vertex(236, 0);
+                bezierVertex(235, -1, 234, -2, 234, -3);
+                vertex(234, -3);
+                vertex(226, -48);
+                vertex(235, -48);
+                vertex(241, -16);
+                vertex(255, -38);
+                vertex(255, -38);
+                bezierVertex(255, -39, 255, -40, 256, -40);
+                vertex(256, -40);
+                vertex(256, -40);
+                bezierVertex(257, -40, 257, -40, 258, -40);
+                vertex(258, -40);
+                vertex(258, -40);
+                bezierVertex(259, -40, 260, -40, 260, -40);
+                vertex(260, -40);
+                vertex(260, -40);
+                bezierVertex(261, -40, 262, -39, 262, -38);
+                vertex(262, -38);
+                vertex(276, -16);
+                vertex(282, -48);
+                endShape(CLOSE);
+                beginShape();
+                vertex(345, -44);
+                vertex(345, 0);
+                vertex(336, 0);
+                vertex(336, -12);
+                vertex(305, -12);
+                vertex(305, 0);
+                vertex(296, 0);
+                vertex(296, -24);
+                vertex(296, -24);
+                bezierVertex(296, -28, 297, -31, 298, -34);
+                vertex(298, -34);
+                vertex(298, -34);
+                bezierVertex(299, -37, 301, -39, 303, -42);
+                vertex(303, -42);
+                vertex(303, -42);
+                bezierVertex(305, -44, 308, -45, 311, -47);
+                vertex(311, -47);
+                vertex(311, -47);
+                bezierVertex(314, -48, 317, -48, 321, -48);
+                vertex(321, -48);
+                vertex(340, -48);
+                vertex(340, -48);
+                bezierVertex(341, -48, 342, -48, 342, -48);
+                vertex(342, -48);
+                vertex(342, -48);
+                bezierVertex(343, -48, 343, -47, 343, -47);
+                vertex(343, -47);
+                vertex(343, -47);
+                bezierVertex(344, -47, 344, -46, 344, -46);
+                vertex(344, -46);
+                vertex(344, -46);
+                bezierVertex(345, -45, 345, -45, 345, -44);
+                vertex(345, -44);
+                endShape(CLOSE);
+                fill(bg);
+                beginShape();
+                vertex(305, -24);
+                vertex(305, -21);
+                vertex(336, -21);
+                vertex(336, -40);
+                vertex(321, -40);
+                vertex(321, -40);
+                bezierVertex(320, -40, 320, -40, 319, -39);
+                vertex(319, -39);
+                vertex(319, -39);
+                bezierVertex(318, -39, 317, -39, 316, -39);
+                vertex(316, -39);
+                vertex(316, -39);
+                bezierVertex(315, -39, 314, -38, 312, -37);
+                vertex(312, -37);
+                vertex(312, -37);
+                bezierVertex(311, -37, 310, -36, 309, -35);
+                vertex(309, -35);
+                vertex(309, -35);
+                bezierVertex(308, -34, 307, -32, 306, -30);
+                vertex(306, -30);
+                vertex(306, -30);
+                bezierVertex(306, -29, 305, -27, 305, -24);
+                vertex(305, -24);
+                endShape(CLOSE);
+                fill(fl);
+
+                beginShape();
+                vertex(403, -38);
+                vertex(403, -32);
+                vertex(403, -32);
+                bezierVertex(403, -30, 403, -28, 402, -27);
+                vertex(402, -27);
+                vertex(402, -27);
+                bezierVertex(402, -25, 401, -24, 400, -23);
+                vertex(400, -23);
+                vertex(400, -23);
+                bezierVertex(400, -21, 399, -20, 398, -19);
+                vertex(398, -19);
+                vertex(398, -19);
+                bezierVertex(396, -19, 395, -18, 394, -17);
+                vertex(394, -17);
+                vertex(394, -17);
+                bezierVertex(393, -17, 392, -16, 390, -16);
+                vertex(390, -16);
+                vertex(390, -16);
+                bezierVertex(389, -16, 388, -16, 387, -16);
+                vertex(387, -16);
+                vertex(405, 0);
+                vertex(392, 0);
+                vertex(374, -16);
+                vertex(367, -16);
+                vertex(367, -25);
+                vertex(387, -25);
+                vertex(387, -25);
+                bezierVertex(388, -25, 389, -25, 390, -25);
+                vertex(390, -25);
+                vertex(390, -25);
+                bezierVertex(391, -26, 392, -26, 392, -27);
+                vertex(392, -27);
+                vertex(392, -27);
+                bezierVertex(393, -27, 394, -28, 394, -29);
+                vertex(394, -29);
+                vertex(394, -29);
+                bezierVertex(394, -30, 394, -31, 394, -32);
+                vertex(394, -32);
+                vertex(394, -38);
+                vertex(394, -38);
+                bezierVertex(394, -38, 394, -38, 394, -39);
+                vertex(394, -39);
+                vertex(394, -39);
+                bezierVertex(394, -39, 394, -39, 394, -39);
+                vertex(394, -39);
+                vertex(394, -39);
+                bezierVertex(394, -39, 393, -39, 393, -40);
+                vertex(393, -40);
+                vertex(393, -40);
+                bezierVertex(393, -40, 393, -40, 393, -40);
+                vertex(393, -40);
+                vertex(364, -40);
+                vertex(364, 0);
+                vertex(355, 0);
+                vertex(355, -44);
+                vertex(355, -44);
+                bezierVertex(355, -45, 355, -45, 355, -46);
+                vertex(355, -46);
+                vertex(355, -46);
+                bezierVertex(356, -46, 356, -47, 356, -47);
+                vertex(356, -47);
+                vertex(356, -47);
+                bezierVertex(357, -47, 357, -48, 358, -48);
+                vertex(358, -48);
+                vertex(358, -48);
+                bezierVertex(358, -48, 359, -48, 359, -48);
+                vertex(359, -48);
+                vertex(393, -48);
+                vertex(393, -48);
+                bezierVertex(395, -48, 396, -48, 398, -47);
+                vertex(398, -47);
+                vertex(398, -47);
+                bezierVertex(399, -47, 400, -46, 401, -45);
+                vertex(401, -45);
+                vertex(401, -45);
+                bezierVertex(402, -44, 402, -42, 403, -41);
+                vertex(403, -41);
+                vertex(403, -41);
+                bezierVertex(403, -40, 403, -39, 403, -38);
+                vertex(403, -38);
+                endShape(CLOSE);
+                beginShape();
+                vertex(458, -14);
+                vertex(458, -14);
+                vertex(458, -14);
+                bezierVertex(458, -12, 458, -11, 458, -10);
+                vertex(458, -10);
+                vertex(458, -10);
+                bezierVertex(457, -8, 457, -7, 456, -6);
+                vertex(456, -6);
+                vertex(456, -6);
+                bezierVertex(455, -5, 454, -4, 454, -3);
+                vertex(454, -3);
+                vertex(454, -3);
+                bezierVertex(453, -2, 452, -2, 451, -1);
+                vertex(451, -1);
+                vertex(451, -1);
+                bezierVertex(449, -1, 448, -1, 447, 0);
+                vertex(447, 0);
+                vertex(447, 0);
+                bezierVertex(446, 0, 445, 0, 444, 0);
+                vertex(444, 0);
+                vertex(411, 0);
+                vertex(411, -9);
+                vertex(444, -9);
+                vertex(444, -9);
+                bezierVertex(446, -9, 447, -9, 448, -10);
+                vertex(448, -10);
+                vertex(448, -10);
+                bezierVertex(449, -11, 450, -13, 450, -14);
+                vertex(450, -14);
+                vertex(450, -14);
+                bezierVertex(450, -15, 450, -16, 449, -16);
+                vertex(449, -16);
+                vertex(449, -16);
+                bezierVertex(449, -17, 449, -18, 448, -18);
+                vertex(448, -18);
+                vertex(448, -18);
+                bezierVertex(448, -19, 447, -19, 447, -19);
+                vertex(447, -19);
+                vertex(447, -19);
+                bezierVertex(446, -20, 445, -20, 444, -20);
+                vertex(444, -20);
+                vertex(424, -20);
+                vertex(424, -20);
+                bezierVertex(423, -20, 421, -20, 420, -20);
+                vertex(420, -20);
+                vertex(420, -20);
+                bezierVertex(418, -21, 416, -22, 415, -23);
+                vertex(415, -23);
+                vertex(415, -23);
+                bezierVertex(414, -24, 412, -26, 412, -27);
+                vertex(412, -27);
+                vertex(412, -27);
+                bezierVertex(411, -29, 410, -31, 410, -34);
+                vertex(410, -34);
+                vertex(410, -34);
+                bezierVertex(410, -37, 411, -39, 412, -41);
+                vertex(412, -41);
+                vertex(412, -41);
+                bezierVertex(412, -42, 414, -44, 415, -45);
+                vertex(415, -45);
+                vertex(415, -45);
+                bezierVertex(416, -46, 418, -47, 420, -48);
+                vertex(420, -48);
+                vertex(420, -48);
+                bezierVertex(421, -48, 423, -48, 424, -48);
+                vertex(424, -48);
+                vertex(454, -48);
+                vertex(454, -40);
+                vertex(424, -40);
+                vertex(424, -40);
+                bezierVertex(423, -40, 421, -39, 420, -38);
+                vertex(420, -38);
+                vertex(420, -38);
+                bezierVertex(419, -37, 419, -36, 419, -34);
+                vertex(419, -34);
+                vertex(419, -34);
+                bezierVertex(419, -32, 419, -31, 420, -30);
+                vertex(420, -30);
+                vertex(420, -30);
+                bezierVertex(421, -29, 423, -29, 424, -29);
+                vertex(424, -29);
+                vertex(444, -29);
+                vertex(444, -29);
+                vertex(444, -29);
+                bezierVertex(445, -29, 446, -28, 447, -28);
+                vertex(447, -28);
+                vertex(447, -28);
+                bezierVertex(448, -28, 450, -28, 451, -27);
+                vertex(451, -27);
+                vertex(451, -27);
+                bezierVertex(452, -27, 453, -26, 454, -25);
+                vertex(454, -25);
+                vertex(454, -25);
+                bezierVertex(454, -24, 455, -24, 456, -23);
+                vertex(456, -23);
+                vertex(456, -23);
+                bezierVertex(457, -21, 457, -20, 458, -19);
+                vertex(458, -19);
+                vertex(458, -19);
+                bezierVertex(458, -17, 458, -16, 458, -14);
+                endShape(CLOSE);
+                popMatrix();
+
+                popMatrix();
+            }
+
+            function game_logo(x, y, s1, s2, r, c1, c2, c3, c4) {
+                pushMatrix();
+                translate(x, y);
+                scale(s1, s2);
+                rotate(r);
+                NATUWARS_TXT(69, 12, 0.7, 0.6, 0, c1, c2);
+                treeSide(32, 36, 0.06, 0.04, 0, c3, c4);
+                popMatrix();
+            }
+
+            var click = false;
+            var c = 0;
+            var c1 = color(168, 240, 172);
+            draw = function() {
+                background(1, 20, 4);
+                if (c === 0) {
+                    game_logo(45, height / 2 - 60, 1, 1, 0, color(36, 125, 1), color(1, 20, 4), color(36, 125, 1), color(24, 82, 2));
+                    fill(color(101, 184, 66));
+                    textFont(createFont(fontss[0]), 28);
+                    text('v0.4', 486, height / 2);
+                    textFont(createFont(fontss[0]), 28);
+                    text('LeaferStudios Presents...', width / 2, 29);
+                } else if (c === 1) {
+                    textFont(createFont(fontss[0]), 28);
+                    fill(255, 255, 255);
+                    text('Praise for NATUWARS v0.4', width / 2, height / 2);
+                } else if (c === 2) {
+                    textFont(createFont(fontss[1]), 28);
+                    fill(255, 255, 255);
+                    text('"Absolutely yes of a game"', width / 2, height / 2 - 40);
+                    text('—NL', width / 2, height / 2 + 90);
+                    textSize(45);
+                    fill(28, 187, 255);
+                    text('9/10', width / 2, height / 2 + 30);
+                } else if (c === 3) {
+                    textFont(createFont(fontss[1]), 28);
+                    fill(255, 255, 255);
+                    text('"An incredibly professional tour de force\n that captivates the audience from\nthe first moment to the last."', width / 2, height / 2 - 40);
+                    text('—Liam K.', width / 2, height / 2 + 90);
+                    textSize(45);
+                    fill(28, 187, 255);
+                    text('10/10', width / 2, height / 2 + 44);
+                } else if (c === 4) {
+                    textFont(createFont(fontss[1]), 28);
+                    fill(255, 255, 255);
+                    text('"A captivating 2D shooter offering an\n assortment of game modes and weapons"', width / 2, height / 2 - 40);
+                    text('—Aliquis', width / 2, height / 2 + 90);
+                    textSize(45);
+                    fill(28, 187, 255);
+                    text('8/10', width / 2, height / 2 + 30);
+                } else if (c === 5) {
+                    textFont(createFont(fontss[0]), 28);
+                    fill(168, 240, 172);
+                    text('Over 7000 lines of code', width / 2, height / 2);
+                } else if (c === 6) {
+                    textFont(createFont(fontss[0]), 28);
+                    fill(168, 240, 172);
+                    text('Featuring...', width / 2, height / 2);
+                } else if (c === 7) {
+                    fill(c1);
+                    textSize(35);
+                    text('6 Game Modes', width / 2, height / 2);
+                } else if (c === 8) {
+                    fill(c1);
+                    textSize(35);
+                    text('In-Game Shop', width / 2, height / 2);
+                } else if (c === 9) {
+                    fill(c1);
+                    textSize(35);
+                    text('Player Stats & Traits', width / 2, height / 2);
+                } else if (c === 10) {
+                    fill(c1);
+                    textSize(28);
+                    text('And for the first time on Khan Academy...', width / 2, height / 2);
+                } else if (c === 11) {
+                    fill(c1);
+                    textSize(28);
+                    text('A truly responsive widescreen experience\n16:9 Aspect Ratio', width / 2, height / 2);
+                } else if (c === 12) {
+                    fill(c1);
+                    textSize(35);
+                    fill(168, 240, 172);
+                    text('Coming July 26, 2024', width / 2, height / 2);
+                } else if (c === 13) {
+                    fill(c1);
+                    textSize(35);
+                    fill(168, 240, 172);
+                    text('Subscribe to get notified\nwhen it gets released!', width / 2, height / 2);
+                } else if (c === 14) {
+                    c = 0;
+                }
+                textFont(createFont(fontss[0]), 19);
+                textAlign(CENTER, CENTER);
+                fill(255, 255, 255, 150);
+                text('(Click to continue)', width / 2, height - 26);
+                if (click) {
+                    c++;
+                }
+                click = false;
+            };
+
+            mouseClicked = function() {
+                click = true;
+            };
+        }
+        runPJS(program);
+
+        if (window.innerWidth <= 800) {
+            document.getElementById('big-screen').style.display = 'block';
+        } else {
+            document.getElementById('big-screen').style.display = 'none';
+        }
+
+        function fullscreen() {
+            document.getElementById('big-screen').remove();
+        }
+        document.getElementById('big-screen').remove();
+
+        function closeSubscribeScreen() {
+            document.getElementById('subscribe-screen').style.display = 'none';
+            subscribe = false;
+        }
+
+        function openSubscribeScreen() {
+            document.getElementById('subscribe-screen').style.display = 'block';
+        }
+
+
+        function closeFullscreen() {
+            document.getElementById('big-screen').style.display = 'none';
+        }
+        var t = '';
+        if (totalDaysUntilRelease <= 0) {
+            t = `Released 26 July 2024<br><a href=${releaseLink} target='_blank'>Play Now</a>`;
+        } else {
+            //t = 'COMING JULY 26, 2024<hr>' + 'ONLY ' + totalDaysUntilRelease + ' DAYS LEFT';
+            t = 'COMING JULY 26, 2024<hr>' + 'PROGRAM RELEASED!';
+        }
+        document.getElementById('click').innerHTML = t;
+
+        closeSubscribeScreen();
+    </script>
+
+    <script></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script type>
+        /**
+         * 
+        Why is this needed?
+        Due to Khan Academy's program thumbnail not being super clear, this makes it extra clear in HTML programs.
+        **/
+        // credit to Bluebird@kaid_157624541333313939750668 for this Khan Academy thumbnail resolution fix (just the 1 line below)
+        var r = 600,
+            s = document.documentElement.clientWidth;
+        window.parent.html2canvas = (t) => {
+            try {
+                html2canvas(document.body, {
+                        width: s,
+                        height: s,
+                        useCORS: !0,
+                    })
+                    .then((t) => {
+                        var e = document.createElement("canvas");
+                        (e.width = r),
+                        (e.height = r),
+                        e
+                            .getContext("2d")
+                            .drawImage(
+                                t,
+                                0,
+                                0,
+                                t.width,
+                                t.height,
+                                0,
+                                0,
+                                r,
+                                r,
+                            ),
+                            window.top.postMessage(e.toDataURL(), "*");
+                    })
+                    .catch((t) => {
+                        alert("Thumbnail Script Error: " + t);
+                    });
+            } catch {
+                window.top.postMessage(
+                    document.createElement("canvas").toDataURL(),
+                    "*",
+                );
+            }
+        };
+    </script>
+</body>
+
+</html>
+<!-- 
+Poster released July 20, 2024
+Poster is 1020 lines with comments
+-->

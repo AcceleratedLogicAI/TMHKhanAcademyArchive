@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<!--
+Entry to Khan Academy Computer Programming Contest: Bucket List.
+
+Deadline: December 29.
+Released: December 29.
+
+Developed on Google Chrome. Please use Chrome for the same experience as me (have not tested on other browsers).
+
+                    Contest: Bucket List!
+                
+         I have completed 100% of Khan Academy's 
+        'Intro to HTML/CSS' and have been programming 
+                    for ~48 months.
+    
+          I would prefer to be placed in the Advanced bracket
+-->
+<html>
+
+<!-- head: contains metadata, <links> and website stylesheet -->
+<head>
+    <!-- meta: ensuring compatibility across browsers and setting character encoding -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta charset="utf-8">
+    <title>32</title>
+    <!-- meta: setting viewport for responsive design -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- links: preconnecting to fonts.googleapis for faster font loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- links: importing various fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=YouTube+Sans&family=Roboto+Serif:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Inclusive+Sans:ital@0;1&display=swap" rel="stylesheet" />
+    <!-- link: material icons from google fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Icons" rel="stylesheet" />
+
+    <style>
+        /* styling for basic html and body setup */
+        html,
+        body {
+            margin: 0;
+            height: 100%;
+            width: 100%;
+            cursor: none;
+            overflow: hidden;
+            padding: 0;
+            background: linear-gradient(black, rgb(9, 54, 79)); /* #000 is black background */
+            color: #FFF; /* #FFF is white text */
+            font-family: 'Noto Sans', ui-sans-serif, -apple-system, system-ui, Segoe UI, Helvetica, Apple Color Emoji, Arial, sans-serif, Segoe UI Emoji, Segoe UI Symbol;
+            display: none;
+        }
+        
+        @media (min-width: 700px) {
+            .box {
+            position: absolute;
+            left: 50%;
+            transform: translate(-50%);
+            height: 600px;
+            width: 600px;
+            max-height: 600px;
+            max-width: 600px;
+            }
+        }
+        
+        /* font utilities */
+        .r-serif {
+            font-family: "Roboto Serif", helvetica, sans-serif;
+        }
+        .r-sans {
+            font-family: 'Roboto', helvetica, sans-serif;
+            transform: scale(1, 1.1);
+            letter-spacing: 1px;
+            text-shadow: 0px 4px 6px rgba(0, 0, 0, 0.6);
+            font-size: 20px;
+            line-height:30px;
+        }
+        
+        @keyframes fadeIn {
+            /* animation for fading in elements */
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+        
+        /* margintop since navbar is fixed */
+        .scene {
+            margin-top: 70px;
+        }
+        /* styling the text sections */
+        #text-top {
+            text-align: center;
+            font-family: 'Roboto Serif'; /* elegant serif font */
+            font-size: 21px;
+            letter-spacing: 6px;
+            padding-top: 30px;
+        }
+
+        h1#text-middle {
+            text-align: center;
+            margin: 0;
+            font-size: 108px;
+            font-family: 'Roboto', sans-serif; /* clean ROBOTO sans-serif font */
+        }
+
+        h2#text-bottom {
+            margin: 0;
+            text-align: center;
+            position: fixed;
+            bottom: 90px;
+            width: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 17px;
+            font-family: 'IBM PLex Sans', sans-serif;
+            font-weight: 300;
+            letter-spacing: 0.3px;
+        }
+
+        /* color-specific animations for words */
+        .blue {
+            color: rgb(0, 145, 255);
+            animation: change 1s forwards;
+            opacity: 0;
+        }
+
+        .orange {
+            color: rgb(252, 127, 10);
+            animation: change 0.3s forwards;
+            opacity: 0;
+        }
+
+        .green {
+            color: rgb(56, 181, 11);
+            animation: change 1s forwards;
+            opacity: 0;
+        }
+
+        .red {
+            color: rgb(240, 9, 86);
+            animation: change 1s forwards;
+            opacity: 0;
+        }
+
+        @keyframes change {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        /* navbar styling */
+        nav {
+            height: 0px; /* fixed height for the navbar */
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: rgb(5, 155, 255, 0.3); 
+            color: #FFF;
+            backdrop-filter: blur(10px);
+            text-align: center;
+            z-index: 100;
+            width: 100%;
+            transition: height 0.4s;
+            animation: slidedown 1s forwards;
+        }
+        @keyframes slidedown {
+            0% {
+                height: 0px;    
+                opacity: 0;
+            }
+            50% {
+                height: 0px;
+                opacity: 0;
+            }
+            100% {
+                height: 70px;
+                opacity: 1;
+            }
+        }
+        #navs.close {
+            height: 70px;
+            opacity: 1;
+            animation: slideup 1s forwards;
+            animation-delay: 3s;
+        }
+        @keyframes slideup {
+            0% {
+                height: 70px;    
+                opacity: 1;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                height: 0px;
+                opacity: 0;
+            }
+        }
+        
+        /* styling links in the navbar */
+        a.navlink {
+            line-height: 70px;
+            padding: 25px 20px; /* space between links */
+            transition: all 0.2s ease;
+            color: rgb(207, 207, 207);
+            margin: 0;
+            font-family: 'IBM Plex Sans','Roboto Serif', arial;
+            height: 70px;
+            letter-spacing: 2.5px;
+            cursor: none; /* removes the default pointer cursor */
+            text-decoration: none;
+        }
+        a.navlink:hover {
+            color: rgb(255, 255, 255);
+        }
+        a.navlink span {
+            position: relative;
+			text-align: center;
+        }
+        a.navlink span:after {
+            color: rgb(0, 187, 255);
+            border-bottom: 2px solid white;cursor: none; /* removes the default pointer cursor */
+            transform: scale(0);
+			content: "";
+			position: absolute;
+			background: #FFF;
+			height: 1.5px;
+			width: 140%;
+			left: -20%;
+			bottom: -25px;
+			transition: all 0.25s;
+        }
+        a.navlink:hover span:after {
+            transform: scale(1);
+        }
+        a.navlink.active {
+            color: #FFF;
+        }
+        a.navlink.active span:after {
+            transform: scale(1);
+        }
+
+        /* animated bar under the text */
+        #fancy {
+            width: 0%;
+            position: relative;
+            left: 50%;
+            transform: translateX(-50%);
+            height: 70px;
+            background-image: linear-gradient(10deg, rgb(242, 171, 58), rgb(247, 10, 148)); /* gradient colors */
+            border-radius: 50px;
+            animation: fancy-grow 1s forwards ease-out;
+            z-index: 1;
+        }
+
+        @keyframes fancy-grow {
+            0% {
+                width: 0%;
+            }
+            50% {
+                width: 10%;
+            }
+            100% {
+                width: 80%;
+            }
+        }
+        
+        /* custom cursor css */
+        .cursor-point {
+            position: fixed;
+            top: 0;
+            left: 0; pointer-events: none;
+            width: 8px;
+            height: 8px;
+            z-index: 1000;
+            mix-blend-mode: difference;
+            background-color: rgb(255, 252, 191); /* yellow dot */
+            border-radius: 50%; /* circle */
+        }
+
+        .cursor-circle {
+            position: absolute;
+            mix-blend-mode: difference; pointer-events: none;
+            top: 0;
+            left: 0;
+            width: 40px; /* larger circle */
+            height: 40px;
+             z-index: 1000;
+            border: 2px solid yellow;
+            border-radius: 50%; /* makes it circular */
+            transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+        
+        #about {
+            padding: 0 40px;
+        }
+        
+        /* Utilities */
+        .center {
+            text-align: center;
+        }
+        .big {
+            font-size: 72px;
+        }
+        .nomargin {
+            margin: 0;
+        }
+        
+        .card {
+            background-color: rgb(2, 99, 46);
+            padding: 0px 24px;
+            position: absolute;
+            bottom: -10px;
+            left: 0px;
+            right: 0px;
+            box-shadow: 0px 10px 50px rgba(255, 255, 255, 0.3);
+            border-top-left-radius: 26px;
+            border-top-right-radius: 26px;
+            transition: all 0.15s ease;
+            color: rgb(255, 205, 112);
+            user-select: none;
+            -webkit-user-select: none; /* Safari */
+            box-shadow: inset 20px 20px 68px #222, inset -20px -20px 68px #333;
+        }
+        .card:hover {
+            background-color: rgb(28, 74, 33);
+            transform: translateY(-5px)scale(0.95);
+            color: rgb(250, 181, 90);
+        }
+        .card:active {
+            transform: translateY(-5px)scale(0.8);
+        }
+        
+        @keyframes float {
+            /* personal goal anim */
+            0% {
+                transform: translateY(0%);
+            }
+            10% {
+                transform: translateY(20px)scale(0.9);
+            }
+            50% {
+                transform: translateY(-30%)rotate(5deg);
+            }
+            75% {
+                transform: translateY(-750%)rotate(-15deg);
+            }
+            100% {
+                transform: translateY(-800%);
+            }
+        }
+        @keyframes grows {
+            /* personal goal anim */
+            0% {
+                transform: translateY(0%)scale(1);
+            }
+            50% {
+                transform: translateY(-120px)rotate(36deg)scale(1);
+            }
+            100% {
+                transform: translateX(-1200px)rotate(36deg)scale(0);
+            }
+        }
+        
+        #goal {
+            padding: 0 20px;
+            margin: 0;
+            background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Warinerbeijing.jpg/1200px-Warinerbeijing.jpg');
+            background-size: 150%;
+            background-repeat: no-repeat;
+            background-position: right;
+            box-shadow: inset -3000px -3000px 90px rgb(0, 0, 0, 0.5);
+            height: 100%;
+        }
+        
+        button.fab {
+            height: 60px;
+            width: 60px;
+            border: 0px solid rgb(11, 135, 212);
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            text-align: center;
+            color: #FFF;
+            transition: all 0.15s;
+            font-size: 14px;
+        }
+        button.fab:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        button.fab:active {
+            transform: scale(0.95);
+        }
+        i {
+            vertical-align: middle;
+        }
+        
+        /* navigation buttons */
+        #prevSlide {
+            position: absolute;
+            bottom: 20px;
+            right: 100px;
+        }
+        #nextSlide {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+        }
+        
+        /* home fab button */
+        #homeFAB {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+        }
+        
+        .slide {
+            display: none;
+        }
+        .slide.active {
+            display: block;
+        }
+        
+        .scene#feel {
+            margin: 0;
+            padding: 0;
+        }
+        canvas {
+            background: white;
+            width: 600px;
+            height: 300px;
+        }
+        canvas:focus {
+            outline: 1px solid white;
+        }
+        #restartButton,#startButton {
+            background-color: rgb(245, 245, 245);
+            font-family: 'IBM Plex Sans', arial;
+            padding: 0 16px;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            height: 36px;
+            border: none;
+            border-radius: 4px;
+            transition: all 0.12s;
+            margin-left: 20px;
+            margin-top: 20px;
+        }
+        #restartButton,#startButton:hover {
+            background-color: rgb(219, 219, 219);
+        }
+        #restartButton,#startButton:active {
+            transform: scale(0.9);
+        }
+    </style>
+</head>
+
+<!-- body: contains html and javascript code -->
+<body>
+    <!-- div: cursor's inner point -->
+    <div class="cursor-point"></div>
+    <!-- div: cursor's outer circle -->
+    <div class="cursor-circle"></div>
+
+    <!-- navbar section -->
+    <nav id='navs'>
+        <!-- links for navigation -->
+        <a class='navlink' href='#!' onclick='javascript:scene(0);'><span>HOME</span></a>
+        <a class='navlink' href='#!' onclick='javascript:scene(1);'><span>ABOUT</span></a>
+        <a class='navlink' href='#!' onclick='javascript:scene(2);'><span>FEEL</span></a>
+    </nav>
+
+    <!-- main scene content -->
+    <div class='scene box' id='home'>
+        <p id='text-top'><em>THE DREAM OF...</em></p>
+        <h1 id='text-middle'>
+            <span class='blue'>OL</span><span class='orange'>YM</span><span class='green'>PI</span><span class='red'>CS</span>
+            <div id='fancy'></div>
+            <span class='num'>2032</span>
+        </h1>
+        <h2 id='text-bottom'>A personal goal like no other. My biggest bucket list item.</h2>
+    </div>
+    <div class='scene' id='about'>
+        <div class='box'>
+            <h1 class='center big nomargin' id='about-1'>Everyone</h1>
+            <p id='about-2'>has a personal goals. Some are day to day goals and some are exciting goals that will take years to achieve.</p>
+
+            <h2 id='about-3'>An <span class='red'>exciting personal goal</span> that you don't <span class='blue'>consistently work</span> on is just a <span class='green'>dream...</span></h2>
+            <p id='about-4'>Being specific is very important because then you will know what exactly you need to change or start doing in order to improve your performance to get closer to achieving that goal.</p>
+        </div>
+        <div class='card' onclick='launchGoal();' id='about-5'>
+            <h1>Personal Goal: 2032 Summer Olympic Games <i class='material-icons'>arrow_forward</i></h1>
+        </div>
+    </div>
+
+    <!-- feel page -->
+    <div class='scene' id='feel'>
+        <div class='box'>
+            <h2 style='margin-top: 80px;padding-left: 20px;'>Feel the Thrill of a 100m Race</h2>
+            <p style='padding-left: 20px;'>Smash Left and Right arrow keys in order as fast as possible to generate speed.</p>
+            <canvas id="gameCanvas"></canvas>
+            <button id="startButton">Start Race</button>
+            <button id="restartButton">Restart</button>
+        </div>
+    </div>
+
+    <!-- personal goal page -->
+    <div class='scene' id='goal'>
+
+        <!-- slides -->
+        <div class="slide active">
+            <h1 class="center">2032 Summer Olympic Games</h1>
+            <div class='r-sans'>
+                <p>Date: Friday, July 23, 2032 – Sunday, August 8, 2032.</p>
+                <p>Time Left: 2,763 days (92 months) away from December 29 2024).</p>
+                <p>Location: Brisbane, Australia.</p>
+                <p><span class='orange'>Q: </span>Why didn't you try for Los Angeles 2028 Summer Olympic Games?<br /><span class='green'>A: </span>Due to age reasons, 2032 will give me more time to prepare and get faster.</p>
+                <p></p>
+            </div>
+        </div>
+
+
+        <div class="slide">
+            <h1><span class="blue">Specific Event:</span> <span class="orange">Men's 100m Dash</span></h1>
+            <p class='r-sans'>Coming from a country underrepresented in the Olympic Games in general, I am proud to say that my biggest personal goal in athletics is to represent my country in the 2032 Summer Olympic Games.</p>
+        </div>
+
+        <div class="slide">
+            <h1><span class="blue">Event Overview:</span></h1>
+            <p class='r-sans'>The men's 100m dash is very competitive at the Olympic final level, with everyone running sub 10s. However, the preliminary rounds can be easier. The slowest time in Paris 2024 was 12.11s. The expected performance depends based on what country you are representing. For example, it is guaranteed that all of the sprinters representing the United States of America will run well below sub 10s.</p>
+        </div>
+
+        <div class="slide">
+            <h2><span class="blue">All Large Goals Should Be Broken Down into</span> <span class='orange'>Smaller Steps</span> </h2>
+            <p>For example...</p>
+            <ul class='r-sans'>
+                <li>Consistently work my <span class='green'>body</span> for increased speed and muscle (especially in legs).</li>
+                <li>Represent my <span class='green'>school</span> in track and field.</li>
+                <li>Make it to state/province/territory/region <span class='green'>qualifiers</span> in track and field.</li>
+                <li>Represent my country in <span class='green'>youth Olympics</span> or similar competitions.</li>
+                <li>Consistently beat the fastest man competing in my <span class='green'>country</span>.</li>
+                <li>Make the sprinting team when I get into <span class='green'>university/college/institution</span>.</li>
+                <li>Break the <span class='green'>national record</span>.</li>
+            </ul>
+        </div>
+
+        <div class="slide">
+            <h2 class='blue'>Ultimately...</h2>
+            <p class='r-sans'><span class='blue'>My goal</span> is something I am very passionate about because it depends on me. I like sprinting because unlike in team sports, the result only depends on your performance.</p>
+            <p class='r-sans'><span class="blue">Sprinting</span> as a part of a healthy lifestyle, because humans were made to run. This goal exceeds the scope of the Olympic games because winning a race is not as important as having a healthy life.</p>
+        </div>
+
+        <div class="slide">
+            <h2 class='red'>Want to join me?</h2>
+            <p class='r-sans'>Many kids are inactive nowadays. Say you spend 6 hours in school... that's basically 6 hours of sitting down if you don't have physical education and spend lunch eating while sitting. After school, many kids stay home and sit even longer doing tasks like programming. The majority of kids likely spend less time outdoors than most prison inmates, who go outside for around 1 hour everyday.<br /><span class="orange">Sprinting is a great way to become healthier, and you can do it almost anywhere outside. You don't need a fancy track, you can just run!</span></p>
+        </div>
+
+        <!-- navigation Buttons -->
+
+        <button class="fab" id="nextSlide"><i class="material-icons">arrow_forward</i></button>
+        <button class="fab" id="prevSlide"><i class="material-icons">arrow_back</i></button>
+        <button class="fab" id="homeFAB" onclick='closeGoal();'><i class="material-icons">home</i></button>
+
+    </div>
+
+    <!-- fallback javascript and helper functions -->
+    <script>
+        function $(selector) {
+            if (selector.startsWith("#")) {
+                // Returns the 1 element in an array for consistency with other queries
+                return [document.getElementById(selector.substring(1))];
+            } else {
+                return document.querySelectorAll(selector);
+            }
+        }
+        window.requestAnimFrame = (function() {
+            return window.requestAnimationFrame ||
+                window.webkitRequestAnimationFrame ||
+                window.mozRequestAnimationFrame ||
+                window.oRequestAnimationFrame ||
+                window.msRequestAnimationFrame ||
+                function(callback) {
+                    window.setTimeout(callback, 1000 / 60);
+                };
+        })();
+    </script>
+
+    <!-- javascript for cursor interaction -->
+    <script>
+        var cursorPoint = document.querySelector('.cursor-point'); // smaller cursor point
+        var cursorCircle = document.querySelector('.cursor-circle'); // larger circle
+
+        // variables for smooth movement of the circle
+        var circleX = 0;
+        var circleY = 0;
+        var targetX = 0;
+        var targetY = 0;
+        var easeFactor = 0.1; // easing factor for lag effect
+
+        // track mouse movements and update cursor positions
+        document.addEventListener('mousemove', function(e) {
+            targetX = e.clientX;
+            targetY = e.clientY;
+            cursorPoint.style.transform = 'translate(' + (targetX - 4) + 'px, ' + (targetY - 4) + 'px)';
+        });
+
+        // animate circle following the mouse
+        function animate() {
+            circleX += (targetX - circleX) * easeFactor;
+            circleY += (targetY - circleY) * easeFactor;
+            cursorCircle.style.transform = 'translate(' + (circleX - 20) + 'px, ' + (circleY - 20) + 'px)scale(1) ';
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // change cursor style on click
+        document.addEventListener('mousedown', function() {
+            cursorCircle.style.transform = 'translate(' + (circleX - 20) + 'px, ' + (circleY - 20) + 'px)scale(0.8) ';
+        });
+
+        document.addEventListener('mouseup', function() {});
+    </script>
+
+    <!-- scene switching javascript -->
+    <script type>
+        // scene switch function
+        function scene(index) {
+            // scroll to top of page (and left of page if applicable)
+            window.scroll({
+                top: 0,
+                left: 0,
+                behavior: 'smooth'
+            });
+            // loop over all scenes
+            for (var i = 0; i < $('.scene').length; i++) {
+                // hide all pages
+                $('.scene')[i].style.display = 'none'; // visibility = hidden/visible does not work with fadeIn
+                // if page isnt first page, show fadein animation
+                if (index !== 0) {
+                    $('.scene')[i].style.animation = '1s fadeIn forwards';
+                }
+            }
+            // navlink decoration (underline)
+            for (var i = 0; i < $('.navlink').length; i++) {
+                $('.navlink')[i].className = 'navlink';
+            }
+            // show called scene and corresponding navlink decoration based on index
+            $('.scene')[index].style.display = 'block';
+            $('.navlink')[index].className = 'navlink active';
+        }
+
+        scene(0);
+
+        // for thumbnail - keydown ESCAPE character to show thumbnail
+        document.body.addEventListener("keydown", function(e) {
+            if (e.code === "Escape") {
+                document.body.innerHTML = `<p id='text-top'><em>THE DREAM OF...</em></p>
+        <h1 style='text-align: center;
+            margin: 0;
+            font-size: 108px;
+            font-family: 'Roboto', sans-serif; '>
+            <span style='color:blue;'>OL</span><span style='color:orange;'>YM</span><span style='color:green;'>PI</span><span style='color:red;'>CS</span>
+            <div style='width: 0%;
+            position: relative;
+            left: 50%;
+            transform: translateX(-50%);
+            height: 70px;
+            background-image: linear-gradient(10deg, rgb(242, 171, 58), rgb(247, 10, 148)); 
+            border-radius: 50px;
+            width: 80%;
+            z-index: 1;'></div>
+            <span class='num'>2032</span>
+        </h1>
+        <h2 id='text-bottom'>A personal goal like no other. My biggest bucket list item.</h2>`;
+            }
+        });
+    </script>
+
+    <!-- open goal -->
+    <script type>
+        function launchGoal() {
+            for (var i = 0; i < 4; i++) {
+                document.getElementById(['about-1', 'about-2', 'about-3', 'about-4'][i]).style.animation = '3s float forwards';
+            }
+            document.getElementById('about-2').style.animationDelay = '1s';
+            document.getElementById('about-3').style.animationDelay = '1.2s';
+            document.getElementById('about-4').style.animationDelay = '1.4s';
+            document.getElementById('about-5').style.animation = '3s grows forwards ease-in-out';
+            document.getElementById('about-5').style.animationDelay = '2s';
+
+            document.getElementById('navs').className = 'close';
+            // after 4 seconds, switch to scene #3
+            setTimeout(function() {
+                scene(3);
+            }, 4400);
+        }
+        //launchGoal();
+    </script>
+
+    <!-- close goal -->
+    <script>
+        function closeGoal() {
+            for (var i = 0; i < 5; i++) {
+                document.getElementById(['about-1', 'about-2', 'about-3', 'about-4', 'about-5'][i]).style.animation = '';
+            }
+            scene(1);
+            document.getElementById('navs').className = '';
+        }
+    </script>
+
+    <!-- run slideshow -->
+    <script type>
+        // get all slides
+        var slides = document.querySelectorAll('.slide');
+        // get current slide
+        var currentSlide = 0;
+
+        // show current slide
+        function showSlide(index) {
+            for (var i = 0; i < slides.length; i++) {
+                slides[i].classList.toggle('active', i === index);
+            }
+        }
+
+        // next slide
+        document.getElementById('nextSlide').onclick = function() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        };
+
+        // previous slide
+        document.getElementById('prevSlide').onclick = function() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+        };
+    </script>
+
+    <!-- game script -->
+    <script type>
+        var canvas = document.getElementById("gameCanvas");
+        var ctx = canvas.getContext("2d");
+
+        canvas.width = 800;
+        canvas.height = 400;
+
+        // vars
+        var TRACK_COUNT = 8;
+        var TRACK_HEIGHT = 40;
+        var FINISH_LINE = 1000;
+        var PLAYER_BASE_TIME = 9.58;
+
+        var runners = [];
+        var playerIndex = 0;
+        var playerSpeed = 0;
+        var playerPosition = 0;
+        var gameOver = false;
+        var countdown = 3;
+        var raceStarted = false;
+        var startTime = null;
+        var playerFinishTime = null;
+        var playerHasFinished = false;
+
+        // initialize runners
+        function initializeRunners() {
+            runners = [];
+            for (var i = 0; i < TRACK_COUNT; i++) {
+                runners.push({
+                    x: 0,
+                    y: (i * TRACK_HEIGHT) + 10,
+                    speed: (1000 / (Math.random() * (13.42 - 9.58) + 9.58)) / 60, // Speed per frame
+                    finalTime: null,
+                    finished: false,
+                    time: 0,
+                    timerRunning: true // initialize timerRunning
+                });
+            }
+        }
+
+        initializeRunners();
+
+        var lastDirection = null;
+        var lastPressTime = 0;
+
+        document.addEventListener("keydown", function(e) {
+            if (!raceStarted || gameOver || playerHasFinished) return;
+
+            var now = performance.now();
+
+            if (e.keyCode === 37 || e.keyCode === 39) {
+                var isAlternating = (e.keyCode === 37 && lastDirection !== "left") ||
+                    (e.keyCode === 39 && lastDirection !== "right");
+
+                if (isAlternating) {
+                    var deltaTime = now - lastPressTime;
+                    var normalizedSpeed = Math.max(0.1, Math.min(1, 300 / deltaTime));
+                    playerSpeed = Math.min(FINISH_LINE / (PLAYER_BASE_TIME * 60), playerSpeed + normalizedSpeed);
+                    lastPressTime = now;
+                    lastDirection = e.keyCode === 37 ? "left" : "right";
+                }
+            }
+        });
+
+        function update() {
+            if (countdown > 0 || !raceStarted) return;
+
+            var elapsedTime = (performance.now() - startTime) / 1000;
+
+            if (!gameOver) {
+                // update player position and speed
+                if (!playerHasFinished && playerPosition < FINISH_LINE) {
+                    playerPosition += playerSpeed;
+                    playerSpeed *= 0.98; // deceleration to simulate fatigue
+                }
+                if (playerPosition >= FINISH_LINE && !playerHasFinished) {
+                    playerPosition = FINISH_LINE;
+                    playerFinishTime = elapsedTime.toFixed(2);
+                    playerHasFinished = true;
+                    showRestartButton(); // show restart button when player finishes
+                }
+
+                // update AI runners
+                for (var i = 0; i < runners.length; i++) {
+                    var runner = runners[i];
+
+                    // run AI only if timerRunning is true
+                    if (runner.x < FINISH_LINE && runner.timerRunning) {
+                        runner.x += runner.speed;
+                        runner.time += 1 / 60; // increment AI runner time
+                    }
+
+                    // once AI crosses the finish line, stop its timer and record final time
+                    if (runner.x >= FINISH_LINE && runner.timerRunning) {
+                        runner.finalTime = runner.time.toFixed(2); // record final time
+                        runner.finished = true;
+                        runner.timerRunning = false; // stop AI timer
+                    }
+                }
+
+                // check if all runners finished
+                if (runners.every(function(runner) {
+                        return runner.finished;
+                    }) && !gameOver) {
+                    gameOver = true;
+                }
+            }
+        }
+
+        // draw game elements
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // draw tracks
+            for (var i = 0; i < TRACK_COUNT; i++) {
+                ctx.fillStyle = "#ccc";
+                ctx.fillRect(0, i * TRACK_HEIGHT, canvas.width, 2);
+            }
+
+            // draw runners
+            for (var i = 0; i < runners.length; i++) {
+                var runner = runners[i];
+                var isPlayer = i === playerIndex;
+
+                ctx.fillStyle = isPlayer ? "blue" : "red";
+                var drawX = isPlayer ? canvas.width / 2 : runner.x - playerPosition + canvas.width / 2;
+                ctx.fillRect(drawX, runner.y, 20, 20);
+
+                // display live or final time next to runner
+                ctx.fillStyle = "black";
+                ctx.font = "12px Arial";
+                var displayTime = runner.finished ?
+                    runner.finalTime + "s" :
+                    raceStarted ?
+                    ((performance.now() - startTime) / 1000).toFixed(2) + "s" :
+                    "0.00s";
+                ctx.fillText(displayTime, drawX + 25, runner.y + 15);
+            }
+
+            // draw finish line
+            var finishX = FINISH_LINE - playerPosition + canvas.width / 2;
+            ctx.fillStyle = "black";
+            ctx.fillRect(finishX, 0, 4, canvas.height);
+
+            // countdown display
+            if (countdown > 0) {
+                ctx.fillStyle = "black";
+                ctx.font = "48px Arial";
+                ctx.fillText(countdown, canvas.width / 2 - 24, canvas.height / 2);
+            }
+
+            // display final times after all runners finish
+            if (gameOver) {
+                ctx.fillStyle = "black";
+                ctx.font = "18px Arial";
+                ctx.fillText("Final Results:", 50, 20);
+                for (var i = 0; i < runners.length; i++) {
+                    var runner = runners[i];
+                    var resultText = "Racer " + (i + 1) + ": " + runner.finalTime + "s";
+                    ctx.fillText(resultText, 50, 40 + i * 20);
+                }
+            }
+        }
+
+        // start countdown
+        function startCountdown() {
+            var interval = setInterval(function() {
+                if (countdown > 0) {
+                    countdown--;
+                } else {
+                    clearInterval(interval);
+                    startRace();
+                }
+            }, 1000);
+        }
+
+        function startRace() {
+            raceStarted = true;
+            startTime = performance.now();
+            document.getElementById("startButton").style.display = "none"; // hide Start button
+        }
+
+        function showRestartButton() {
+            document.getElementById("restartButton").style.display = "block"; // show restart button when the player finishes
+        }
+
+        function resetGame() {
+            initializeRunners();
+            playerPosition = 0;
+            playerSpeed = 0;
+            gameOver = false;
+            countdown = 3;
+            raceStarted = false;
+            playerFinishTime = null;
+            playerHasFinished = false;
+            startTime = null; // Reset startTime
+            document.getElementById("restartButton").style.display = "none"; // hide restart button initially
+            document.getElementById("startButton").style.display = "block"; // show start button
+            startCountdown();
+        }
+
+        function gameLoop() {
+            update();
+            draw();
+            requestAnimationFrame(gameLoop);
+        }
+
+        document.getElementById("restartButton").addEventListener("click", resetGame);
+        document.getElementById("startButton").addEventListener("click", function() {
+            startCountdown();
+            document.getElementById("startButton").style.display = "none"; // hide start button after click
+        });
+
+        gameLoop();
+        document.body.innerHTML = '...';
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script type>
+        // credit to Bluebird@birdwatcher03 for this thumbnail script (only needed on Khan Academy, makes the thumbnail resolution better)
+        var r = 600;
+        var s = document.documentElement.clientWidth;
+        window.parent.html2canvas = (e) => {
+            try {
+                html2canvas(document.body, {
+                        width: s,
+                        height: s,
+                        useCORS: true,
+                    })
+                    .then((e) => {
+                        var c = document.createElement("canvas");
+                        c.width = r;
+                        c.height = r;
+                        c.getContext("2d").drawImage(
+                            e,
+                            0,
+                            0,
+                            e.width,
+                            e.height,
+                            0,
+                            0,
+                            r,
+                            r
+                        );
+                        window.top.postMessage(c.toDataURL(), "*");
+                    })
+                    .catch((e) => {
+                        alert("Thumbnail Script Error: " + e);
+                    });
+            } catch {
+                window.top.postMessage(
+                    document.createElement("canvas").toDataURL(),
+                    "*"
+                );
+            }
+        };
+    </script>
+</body>
+
+</html>
