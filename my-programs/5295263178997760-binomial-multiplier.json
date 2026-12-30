@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-05T23:26:06.016382Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/intro-to-python-fundamentals/python-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5295263178997760",
+  "imagePath": "/computer-programming/binomial-multiplier/5295263178997760/6590436143972352.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvGuIC0CQw",
+  "newUrlPath": "/computer-programming/new/python",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "{\"files\":[{\"code\":\"\\na = int\\nb = int\\nc = int\\nd = int\\nx2 = int\\nprint(\\\"Enter value of a,b,c, and d when (ax+b)(cx+d)\\\")\\na = input(\\\"a = \\\")\\nb = input(\\\"b = \\\")\\nc = input(\\\"c = \\\")\\nd = input(\\\"d = \\\")\\nx2 = a*c\\nprint(x2)\",\"filename\":\"main.py\",\"language\":\"python\"}]}",
+    "configVersion": 0,
+    "created": "2024-07-05T23:37:10.521522Z",
+    "editorType": "python",
+    "folds": [],
+    "id": "6590436143972352"
+  },
+  "slug": "binomial-multiplier",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "Binomial Multiplier",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "x5279a44ae0ab15d6",
+    "kaLocale": "en",
+    "nodeSlug": "intro-to-python-fundamentals",
+    "relativeUrl": "/computing/intro-to-python-fundamentals",
+    "slug": "intro-to-python-fundamentals",
+    "translatedTitle": "Intro to computer science - Python"
+  },
+  "translatedTitle": "Binomial Multiplier",
+  "upVoted": false,
+  "url": "/python-program/binomial-multiplier/5295263178997760",
+  "userAuthoredContentType": "PYTHON",
+  "width": 400
+}

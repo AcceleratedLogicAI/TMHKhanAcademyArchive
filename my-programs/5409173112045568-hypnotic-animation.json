@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-07-12T22:39:58.784891Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5409173112045568",
+  "imagePath": "/computer-programming/hypnotic-animation/5409173112045568/6535073018888192.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2O1PPNCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// 7/12/2021\n// The Variables\nvar rot = 861;\nvar vel = 0;\nvar col = color(0, 0, 0);\nnoStroke();\n// The Draw Function\ndraw = function() {\n    rectMode(CENTER);\n    pushMatrix();\n    translate(200, 200);\n    rotate(rot);\n    image(getImage(\"avatars/aqualine-sapling\"), 20, 20, 100, 100);\n    image(getImage(\"avatars/duskpin-sapling\"), 20, 137, 100, 100);\n    fill(col);\n    rect(20, 20, 20, 20);\n    rot++;\n    col++;\n    popMatrix();\n    \n};\n",
+    "configVersion": 4,
+    "created": "2021-07-12T22:39:58.79775Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "6535073018888192"
+  },
+  "slug": "hypnotic-animation",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 5,
+  "title": "Hypnotic Animation",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Hypnotic Animation",
+  "upVoted": false,
+  "url": "/computer-programming/hypnotic-animation/5409173112045568",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

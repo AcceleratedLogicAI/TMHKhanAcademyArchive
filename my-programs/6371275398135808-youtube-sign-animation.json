@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-07-13T23:34:33.128741Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6371275398135808",
+  "imagePath": "/computer-programming/youtube-sign-animation/6371275398135808/5463422390976512.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP22wtSoCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// The Variable\nvar x = 25;\ndraw = function() {\n// Background\nbackground(107, 107, 107);\n// The Text\nfill(0, 0, 0);\ntextSize(40);\ntext(\"YouTube\", x, 150);\n// The Rect\nfill(255, 0, 0);\nnoStroke();\nrect(20, 110, 70, 60, 100);\n// The Triangle\nfill(255, 255, 255);\npushMatrix();\ntranslate(5, 0);\ntriangle(40, 150, 40, 125, 65, 137.5);\npopMatrix();\nx++;\nif (x >= 100){\nx--;\n}\n};\n",
+    "configVersion": 4,
+    "created": "2021-07-14T01:04:54.389066Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5463422390976512"
+  },
+  "slug": "youtube-sign-animation",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Youtube Sign [Animation]",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Youtube Sign [Animation]",
+  "upVoted": false,
+  "url": "/computer-programming/youtube-sign-animation/6371275398135808",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

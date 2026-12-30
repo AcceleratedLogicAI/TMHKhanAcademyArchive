@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-10T20:44:25.936755Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_6041427118405358519035406",
+    "kaid": "kaid_6041427118405358519035406",
+    "nickname": "Uranium Coder",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/UraniumCoder6464/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5412059829190656",
+  "imagePath": "/computer-programming/comedies-contest-create-a-jokememe/5412059829190656/5569571714973696.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP381cfOCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//Create a spin-off. Deadline is June 25\n//Winner gets their joke/meme in one of the comedies, and in a future comedies, I will have them appear in the show for 1 episode\n\n//create a meme/joke for comedies\n//jshint asi:true\n\ntextSize(40)\nfill(0);\ntext(\"Winner gets there\\nmeme featured in a\\ncomedies episode, \\nand they will make\\nan appearance in\\na future comedies\",10,100)\n\n//And if I can, winner will get a preview of a future comedies, but I might not do this if I can't do it. \n\n",
+    "configVersion": 4,
+    "created": "2021-06-10T22:39:27.101665Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5569571714973696"
+  },
+  "slug": "comedies-contest-create-a-jokememe",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 7,
+  "title": "Comedies Contest: Create a Joke/Meme",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Comedies Contest: Create a Joke/Meme",
+  "upVoted": false,
+  "url": "/computer-programming/comedies-contest-create-a-jokememe/5412059829190656",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

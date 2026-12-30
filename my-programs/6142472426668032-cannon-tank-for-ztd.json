@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-05-26T23:03:16.301881Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-science/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6142472426668032",
+  "imagePath": "/computer-programming/cannon-tank-for-ztd/6142472426668032/5318079224004608.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKP4vNH0Cgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Variables\nvar rotates = 0;\nvar cannonTankGraphic = function(x, y, r){\npushMatrix();\ntranslate(x, y);\nnoStroke();\nfill(110, 110, 110);\n// Base\nellipse(0, 0, 50, 50);\n// Cannon\npushMatrix();\nrotate(r);\nfill(0, 0, 0);\n// Barrel\nrect(-10, -10, 20, 75);\n// Tip\nrect(-20, 50, 40, 20);\n// Stripes, starting with the closest to middle\nstroke(255, 0, 0);\nstrokeWeight(3);\n// 1\nline(-7.5, 0, 0, 20);\nline(7.5, 0, 0, 20);\n// 2\nline(-7.5, 20, 0, 47.5);\nline(7.5, 20, 0, 47.5);\npopMatrix();\npopMatrix();\n};\ndraw = function() {\n    background(255, 255, 255);\ncannonTankGraphic(200, 200, rotates);\nrotates++;\n};\n",
+    "configVersion": 4,
+    "created": "2022-05-26T23:06:08.951352Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5318079224004608"
+  },
+  "slug": "cannon-tank-for-ztd",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Cannon Tank for ZTD",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "x301707a0",
+    "kaLocale": "en",
+    "nodeSlug": "computer-science",
+    "relativeUrl": "/computing/computer-science",
+    "slug": "computer-science",
+    "translatedTitle": "Computer science theory"
+  },
+  "translatedTitle": "Cannon Tank for ZTD",
+  "upVoted": false,
+  "url": "/computer-programming/cannon-tank-for-ztd/6142472426668032",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

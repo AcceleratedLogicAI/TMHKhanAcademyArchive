@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-05-31T22:21:49.60488Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4976431143108608",
+  "imagePath": "/computer-programming/new-program/4976431143108608/6508009434431488.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKPUmsHrCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "pushMatrix();\ntranslate(100, 250);\n// Base\nnoStroke();\nfill(0, 0, 0);\nrect(0, 0, 400, 50);\n// Pillars\nrect(0, 0, 20, -100);\nrect(380, 0, 20, -100);\n// Ceiling\ntriangle(0, -100, 200, -200, 400, -100);\n// Burger in the Front\n// You found the Easter Egg, Put \"Hey TMH, really liked this simulation.\" I'll reply, \"Thanks, subscribe if you want some more projects like this.\" You'll reply, \"COOKIE MONSTER!\" Then you'll subscribe. Easy, Right?\n// First Bun\nfill(255, 200, 0);\narc(200, -150, 50, 40, -180, 0);\n// Tomato\nfill(255, 46, 46);\nrect(175, -150, 50, 10);\n// Patty\nfill(148, 0, 0);\nrect(175, -140, 50, 10);\n// Second Bun\nfill(255, 200, 0);\narc(200, -130, 50, -30, -180, 0);\npopMatrix();\n",
+    "configVersion": 4,
+    "created": "2022-05-31T23:05:11.304933Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "6508009434431488"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/4976431143108608",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

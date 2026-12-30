@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-08T21:58:02.717428Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6698999065034752",
+  "imagePath": "/computer-programming/title-screen-for-xstream/6698999065034752/5637590407397376.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2cxJbzCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// The Variable\nvar description = \"Lorem Ipsum Dotum\";\nvar name = \"Lorem meets Ipsum\";\nvar cover = function(){};\n// The Background\nbackground(45, 122, 125);\n// The Description\ntextSize(20);\nfill(0, 0, 0);\ntext(description, 10, 160);\n// The Buttons\nfill(255, 255, 255);\nstroke(179, 179, 179);\nstrokeWeight(5);\nrect(0, 300, width/4, 40);\nrect(0, 370, width/4, 40);\nrect(0, 440, width/4, 40);\n// The Words\nfill(0, 0, 0);\ntextSize(30);\ntext(\"Play\", 20, 330);\ntext(\"Trailer\", 20, 400);\ntext(\"Info\", 20, 470);",
+    "configVersion": 4,
+    "created": "2021-06-08T21:58:46.108585Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5637590407397376"
+  },
+  "slug": "title-screen-for-xstream",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Title Screen for Xstream",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Title Screen for Xstream",
+  "upVoted": false,
+  "url": "/computer-programming/title-screen-for-xstream/6698999065034752",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

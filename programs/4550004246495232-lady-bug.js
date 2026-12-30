@@ -1,0 +1,20 @@
+var F=createFont("cursive");
+background(0,0,0);
+fill(255, 0, 0);
+textSize(25);
+
+text("Come to the doom dome!!!", 10, 30);
+textSize(50);
+rotate(-24); 
+textFont(F,20);
+text("maybe it's a trap but we got free pizza!!!",-54,174);
+fill(74, 70, 74);
+ellipse(107,488,200,200);
+textSize(30);
+fill(255,0,0);
+text("a trap",82,450);
+textSize(60);
+text("PIZZA!!!!!!!!!!",-62,260);
+rotate(24);
+rect(264,292,30,20);
+rect(269,266,20,30);

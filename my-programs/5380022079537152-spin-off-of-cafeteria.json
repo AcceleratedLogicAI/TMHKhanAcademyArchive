@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-12T17:16:02.065658Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5380022079537152",
+  "imagePath": "/computer-programming/spin-off-of-cafeteria/5380022079537152/4554768507682816.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgL2HoKPHCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "noStroke();\nvar navig = function(){\nbackground(117, 117, 117);\nfill(161, 8, 8);\nrect(300, 300, 20, 40);\nrect(300, 339, 58, 18);\nstroke(0, 0, 0);\nstrokeWeight(13);\nline(321, 388, 321, 362);\nline(347, 389, 301, 389);\nnoStroke();\nfill(48, 150, 32);\nrect(421, 267, 75, 75);\nstroke(0, 0, 0);\nstrokeWeight(6);\nline(376, 338, 375, 315);\nline(377, 338, 387, 354);\nline(390, 356, 396, 322);\nline(381, 348, 382, 381);\nnoStroke();\nfill(158, 6, 6);\nellipse(377, 309, 18, 18);\nellipse(397, 318, 18, 18);\n};\nnavig();\n",
+    "configVersion": 4,
+    "created": "2021-05-12T17:23:23.759438Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "4554768507682816"
+  },
+  "slug": "spin-off-of-cafeteria",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"Cafeteria\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"Cafeteria\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-cafeteria/5380022079537152",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

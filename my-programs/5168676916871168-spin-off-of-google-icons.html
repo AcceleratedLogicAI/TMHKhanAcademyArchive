@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Spin-off of "google icons"</title>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&family=Mate"/>
+        <style>
+            *{
+                padding: 0;
+                margin: 0;
+                font-family: "Mate";
+            }
+            body{
+                padding: 2px;
+                overflow-x: hidden;
+            }
+            #imgs{
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-evenly;
+            }
+            .img{
+                background: rgb(230, 230, 230);
+                margin: 2px 2px 5px 2px;
+                width: 100px;
+                height: 130px;
+                padding: 5px;
+                color: rgb(100, 100, 100);
+                border: 2px solid rgb(100, 100, 100);
+                border-radius: 10px;
+            }
+            .material-symbols-outlined{
+                font-size: 40px;
+                width: 100px;
+                margin-top: 8px;
+                text-align: center;
+            }
+            .name{
+                text-align: center;
+                margin-top: 15px;
+            }
+            #full{
+                position: fixed;
+                top: -5px;
+                right: 5px;
+                font-size: 25px;
+                width: 50px;
+                height: 50px;
+                text-align: center;
+                background: rgba(0, 0, 0, 0.5);
+                border: none;
+                border-radius: 50%;
+                transition: 100ms;
+            }
+            #full:hover{
+                cursor: pointer;
+                transform: scale(0.9) rotate(180deg);
+            }
+        </style>
+    </head>
+    <body>
+<div id="imgs"></div>
+<button class="material-symbols-outlined" id="full">fullscreen</button>
+<a href = "https://zomsbroyale.io">dsad</a>
+<script type>
+    document.getElementById("full").addEventListener("click", function(){
+        var Window = window.open();
+        document.getElementById("full").remove();
+        Window.document.open();
+        Window.document.write(`<!DOCTYPE html>
+<html>`+
+$("html").html()+
+`</html>
+`
+);
+    });
+</script>
+    </body>
+</html>

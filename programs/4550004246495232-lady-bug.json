@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-26T17:14:38.421341Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_57199730855366304885445",
+    "kaid": "kaid_57199730855366304885445",
+    "nickname": "Rylan",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/kaid_57199730855366304885445/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4550004246495232",
+  "imagePath": "/computer-programming/lady-bug/4550004246495232/6507214686044160.png",
+  "isOwner": false,
+  "isProjectOrFork": true,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNvWxsaKCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Project: Ad design",
+    "url": "/computing/computer-programming/programming/text-basics/pp/project-ad-design"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var F=createFont(\"cursive\");\nbackground(0,0,0);\nfill(255, 0, 0);\ntextSize(25);\n\ntext(\"Come to the doom dome!!!\", 10, 30);\ntextSize(50);\nrotate(-24); \ntextFont(F,20);\ntext(\"maybe it's a trap but we got free pizza!!!\",-54,174);\nfill(74, 70, 74);\nellipse(107,488,200,200);\ntextSize(30);\nfill(255,0,0);\ntext(\"a trap\",82,450);\ntextSize(60);\ntext(\"PIZZA!!!!!!!!!!\",-62,260);\nrotate(24);\nrect(264,292,30,20);\nrect(269,266,20,30);\n",
+    "configVersion": 0,
+    "created": "2024-09-26T17:14:38.151754Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "6507214686044160"
+  },
+  "slug": "lady-bug",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 4,
+  "title": "Lady bug",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xb0180d93",
+    "kaLocale": "en",
+    "nodeSlug": "text-basics",
+    "relativeUrl": "/computing/computer-programming/programming/text-basics",
+    "slug": "text-basics",
+    "translatedTitle": "Text and strings"
+  },
+  "translatedTitle": "Lady bug",
+  "upVoted": false,
+  "url": "/computer-programming/lady-bug/4550004246495232",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

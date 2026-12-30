@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2020-10-20T12:32:49.962743Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_21815918665385404677508",
+    "kaid": "kaid_21815918665385404677508",
+    "nickname": "Ace",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/AceDev/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4917216143949824",
+  "imagePath": "/computer-programming/funics-1/4917216143949824/6113084958523392.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgK3M6YXeCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "strokeWeight(5);\nellipse(73, 131, 100, 100);\nline(100, 100, 100, 128);\nline(80, 100, 80, 128);\nline(63, 133, 87, 155);\nline(89, 157, 115, 144);\nline(69, 267, 68, 180);\nline(102, 388, 67, 252);\nline(68, 243, 45, 386);\nline(191, 200, 72, 235);\nline(147, 289, 68, 224);\nline(198, 264, 192, 136);\nellipse(299, 131, 100, 100);\nline(390, 155, 299, 193);\nline(299, 215, 297, 182);\nline(296, 193, 235, 157);\nellipse(313, 149, 36, 38);\nline(285, 100, 288, 127);\nline(313, 96, 315, 117);\nline(313, 294, 348, 380);\nline(309, 292, 258, 419);\nfill(3, 3, 3);\n\ntextSize(20);\nvar f = createFont(\"Tahoma Bold\");\ntextFont(f);\ntext(\"Don't worry\", 115, 44);\ntextSize(20);\ntext(\"I've got your back\", 101, 337);\n",
+    "configVersion": 4,
+    "created": "2021-05-03T07:17:46.146262Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "6113084958523392"
+  },
+  "slug": "funics-1",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 86,
+  "title": "Funics #1",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Funics #1",
+  "upVoted": false,
+  "url": "/computer-programming/funics-1/4917216143949824",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

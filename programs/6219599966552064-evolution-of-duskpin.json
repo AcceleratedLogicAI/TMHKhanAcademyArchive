@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-28T16:39:28.017711Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_4215174567239759114753281",
+    "kaid": "kaid_4215174567239759114753281",
+    "nickname": "EVELYN",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/kaid_4215174567239759114753281/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6219599966552064",
+  "imagePath": "/computer-programming/evolution-of-duskpin/6219599966552064/4592470061400064.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJu1l5aGCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "background(205, 140, 255);\nimage(getImage(\"avatars/duskpin-ultimate\"),283,-7);\nimage(getImage(\"avatars/duskpin-seed\"),-25,305);\nimage(getImage(\"avatars/duskpin-seedling\"),48,213);\nimage(getImage(\"avatars/duskpin-sapling\"),129,122);\nimage(getImage(\"avatars/duskpin-tree\"),226,47);\nfill(0, 0, 0);\nstrokeWeight(10);\nline(5,453,3044,-2000);\nline(-49,451,1206,-1938);\n\n",
+    "configVersion": 4,
+    "created": "2024-07-28T16:39:38.842601Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "4592470061400064"
+  },
+  "slug": "evolution-of-duskpin",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 7,
+  "title": "Evolution of Duskpin",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Evolution of Duskpin",
+  "upVoted": false,
+  "url": "/computer-programming/evolution-of-duskpin/6219599966552064",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

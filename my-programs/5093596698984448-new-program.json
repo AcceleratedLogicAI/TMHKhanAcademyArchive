@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-07-14T01:19:53.395359Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5093596698984448",
+  "imagePath": "/computer-programming/new-program/5093596698984448/5890530210693120.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2ulpOGCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// The Variables\nvar btn1y = 198;\nvar btn1x = 155;\nvar num = 1;\ndraw = function() {\n// The Background\nbackground(255, 0, 0);\n// The Play Button Object\nfill(23, 89, 255);\nnoStroke();\nrect(btn1x, btn1y, 200, 100);\ntextSize(30);\nfill(0, 0, 0);\ntext(\"Vote Up • \" + num, btn1x + 1, btn1y + 50);\n// The Text\ntextSize(60);\ntext(\"If This Could Be Real\\n\\n\\n\\n\\n\\n            Votes\", 20, 108);\n// Makes The Buttons Work\nif (mouseIsPressed && mouseX >= btn1x && mouseX <= btn1x + 200 && mouseY <= btn1y + 100 && mouseY >= btn1y){\n    num = num + 1;\ncursor(\"pointer\");\n}\nif (mouseX >= btn1x && mouseX <= btn1x + 200 && mouseY <= btn1y + 100 && mouseY >= btn1y){\ncursor(\"pointer\");\n} else{\n    cursor();\n}\n};\n",
+    "configVersion": 4,
+    "created": "2021-08-04T17:36:18.375721Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5890530210693120"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/5093596698984448",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

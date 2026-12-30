@@ -1,0 +1,73 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-31T18:59:54.7744Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1152620490185361154142770",
+    "kaid": "kaid_1152620490185361154142770",
+    "nickname": "Levi F. 🍍",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/LeviCoder/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6162833333469184",
+  "imagePath": "/computer-programming/golfing/6162833333469184/6347865457082368.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJudh6L5Cgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n\n// 500x600\n\nvar f = \"background,beginShape,bezier,bezierVertex,ellipse,enableContextMenu,endShape,fill,line,noFill,noStroke,popMatrix,pushMatrix,rotate,stroke,strokeWeight,translate,vertex\".split(\",\");\nvar f2 = {};\nfor(var i = 0; i < f.length; i++) {\n    f2[f[i]] = i;\n}\n\n\n\nvar n = 26;\nvar l = \"abcdefghijklmnopqrstuvwxyz\";\nvar l2 = {};\nfor(var i = 0; i < l.length; i++) {\n    l2[l[i]] = i;\n}\n\nfunction toLetters(n) {\n    if(n >= 26) {\n        return l[~~(n/26)] + l[n % 26];\n    }\n    return l[0]+l[n];\n}\nfunction toInt(s) {\n    return l2[s[0]]*26 + l2[s[1]];\n}\n\nprintln(toInt(toLetters(512)));\n\n",
+    "configVersion": 4,
+    "created": "2024-07-31T18:59:54.599079Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        15,
+        17
+      ],
+      [
+        19,
+        24
+      ],
+      [
+        25,
+        27
+      ]
+    ],
+    "id": "6347865457082368"
+  },
+  "slug": "golfing",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 7,
+  "title": "golfing??",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "golfing??",
+  "upVoted": false,
+  "url": "/computer-programming/golfing/6162833333469184",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

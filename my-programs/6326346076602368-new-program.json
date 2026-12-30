@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-05T02:36:06.464833Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6326346076602368",
+  "imagePath": "/computer-programming/new-program/6326346076602368/4604980159791104.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3U87ieCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// The Variable\nvar livM = 10;\ndraw = function() {\n// The Background\nbackground(0, 255, 242);\n// The Table\nnoStroke();\nfill(133, 133, 133);\nrect(150, 400, 300, 200);\n// The Roller\nfill(255, 255, 255);\nrect(0, 539, width, 30);\n// The Live\nfill(255, 0, 0);\nrect(15, 20, 80, 50);\ntextSize(23);\nfill(255, 255, 255);\ntext(\"LIVE\", 20, 51);\nellipse(83, 42, livM, livM);\n// Makes The Live Circle Get Big\n\nif (livM >= 20){\nlivM = livM - 10;\n} \n\n};\n",
+    "configVersion": 4,
+    "created": "2021-06-05T15:03:51.065355Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "4604980159791104"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/6326346076602368",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

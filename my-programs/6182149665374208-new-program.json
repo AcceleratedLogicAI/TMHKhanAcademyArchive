@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-10-26T21:16:18.710666Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6182149665374208",
+  "imagePath": "/computer-programming/new-program/6182149665374208/5200445769302016.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIOWntT9Cgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// The Background\nbackground(158, 158, 158);\n/** \nTable\nfill(0, 0, 0);\nrect(200, 200, 200, 50);\nrect(200, 200, 50, 200);\nrect(400, 200, 50, 200);**/\n// Winston\nimage(getImage(\"creatures/Winston\"), 4, 197, 200, 200);\n// Spunky Sam\nimage(getImage(\"avatars/spunky-sam\"), 266, 147, 250, 250);\nfill(0, 166, 255);\nnoStroke();\n// Text\ntextSize(20);\nfill(0, 0, 0);\ntext(\"I think we need to call a \\ncouncil of the avatars\", 28, 127);",
+    "configVersion": 4,
+    "created": "2021-10-27T14:46:42.968717Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5200445769302016"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/6182149665374208",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-12-15T20:53:10.154732Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_117061054145957092515447",
+    "kaid": "kaid_117061054145957092515447",
+    "nickname": "Snoopy",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/somebudyelse/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5303256225464320",
+  "imagePath": "/computer-programming/updated-es6-in-pjs/5303256225464320/4779915802624000.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOP7iOm1CQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//{\nvar pjsContext = function() {\n    return this;\n};\npjsContext = pjsContext();\nvar PJSCodeInjector; \nPJSCodeInjector.prototype.realExec = PJSCodeInjector.prototype.exec;\nPJSCodeInjector.prototype.exec = function() {\n    PJSCodeInjector.prototype.realExec(arguments);\n    Object.constructor(\"ctx\", \"with(ctx){\\n\" + arguments[0].split(\"ES6_START\\n\")[1].split(\"ES6_END\")[0] + \"\\n}\")(pjsContext);\n};\n//}\n/*\nES6_START\nrect(0, 0, 20, 20);\nfill(0);\nconst test = \"template literals\";\ntext(`Multi-\nline\nstrings + ${test}`, 200, 200);\nES6_END\n*/\nProgram.restart();",
+    "configVersion": 4,
+    "created": "2022-12-15T20:53:27.191482Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        0,
+        11
+      ]
+    ],
+    "id": "4779915802624000"
+  },
+  "slug": "updated-es6-in-pjs",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 4,
+  "title": "Updated ES6+ in PJS",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Updated ES6+ in PJS",
+  "upVoted": false,
+  "url": "/computer-programming/updated-es6-in-pjs/5303256225464320",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

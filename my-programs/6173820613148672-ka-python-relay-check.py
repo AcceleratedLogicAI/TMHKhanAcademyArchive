@@ -1,0 +1,1 @@
+{"files":[{"code":"import socket\ns = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\ntry:\n    s.bind(('127.0.0.1', 0))\n    s.listen(1)\n    print('local bind/listen: available')\n    print(s.getsockname())\nexcept Exception as e:\n    print('local bind/listen: blocked')\n    print(type(e).__name__ + ': ' + str(e))\ns.close()\n","filename":"main.py","language":"python"}]}

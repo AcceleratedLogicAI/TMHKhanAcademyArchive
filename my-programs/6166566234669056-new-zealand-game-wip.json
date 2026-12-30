@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-23T19:54:12.838183Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6166566234669056",
+  "imagePath": "/computer-programming/new-zealand-game-wip/6166566234669056/6379577456115712.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJuv2Y76Cgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/** New Zealand **/\n// Base\npushMatrix();\nrotate(40);\nnoStroke();\nfill(0, 255, 34);\nrect(275, 0, 20, 70);\npopMatrix();\n// Vertex Tool???\nvar points = [];\nmousePressed = function(){\npoints.push(mouseX, mouseY);\n};\ndraw = function() {\n    stroke(255, 0, 0);\n    background(191, 76, 76);\n    strokeWeight(5);\n    for (var i = 0; i <= points.length; i+=4){\n        point(points[0+i],points[1+i]);\n        line(points[0+i],points[1+i],points[2+i],points[3+i]);\n    }\n    // Giving The Code\n    for (var i1 = 0; i1 <= points.length; i1++){ \n    println(\"point(\" + points[0+i1] + \",\" + points[1+i1] + \",\" + points[2+i1] + \",\" + points[3+i1] + \");\");\n    \n    }\n};\n",
+    "configVersion": 0,
+    "created": "2024-08-28T12:41:30.209168Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "6379577456115712"
+  },
+  "slug": "new-zealand-game-wip",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New Zealand Game WIP",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New Zealand Game WIP",
+  "upVoted": false,
+  "url": "/computer-programming/new-zealand-game-wip/6166566234669056",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

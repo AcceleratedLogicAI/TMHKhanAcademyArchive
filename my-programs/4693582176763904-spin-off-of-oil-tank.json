@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2025-01-21T15:57:08.421175Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4693582176763904",
+  "imagePath": "/computer-programming/spin-off-of-oil-tank/4693582176763904/5944642899984384.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgPuSnJmrCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "rock",
+    "url": "/computer-programming/rock/5617566409998336"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "strokeWeight(2);\n// rock\npushMatrix();\ntranslate(100, 100);\nscale(2);\nfill(143, 143, 143);\nellipse(0, 0, 50, 50);\nellipse(100, 0, 50, 50);\nellipse(0, 100, 50, 50);\nellipse(100, 100, 50, 50);\nfill(184, 184, 184);\nnoStroke();\nellipse(-5, 5, 20, 10);\nellipse(105, -5, 10, 10);\nellipse(5, 90, 20, 20);\nellipse(105, -5, 10, 10);\nstrokeWeight(2);\npopMatrix();\n",
+    "configVersion": 0,
+    "created": "2025-01-21T17:09:38.689713Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5944642899984384"
+  },
+  "slug": "spin-off-of-oil-tank",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"Oil Tank\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"Oil Tank\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-oil-tank/4693582176763904",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

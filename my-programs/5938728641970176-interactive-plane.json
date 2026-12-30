@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-30T17:03:40.791364Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5938728641970176",
+  "imagePath": "/computer-programming/interactive-plane/5938728641970176/5136307151912960.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2Y4KfGCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "draw = function() {\n// The Variables and Setup\nangleMode = \"degrees\";\n// The Background\nbackground(117, 82, 82);\n// The Chassis\nfill(0, 44, 64);\nnoStroke();\nbeginShape();\nvertex(500, 512);\nvertex(490, 490);\nvertex(394, 420);\nvertex(253, 395);\nvertex(57, 293);\nvertex(93, 400);\nendShape();\n// The Machine Gun\nrect(295, 425, 20, 75, 20);\n// The Cockpit\nfill(0, 196, 255);\nquad(253, 394, 252, 399, 392, 453, 394, 419);\n// The Gun\npushMatrix();\ntranslate(width/2, height/2);\nvar a = atan2(mouseY-height/2, mouseX-width/2);\nfill(0, 44, 64);\ntranslate(3, 188);\nrotate(a);\nrect(-12, -5, width/5, 10);\n\nif (mouseIsPressed){\nfill(255, 0, 0);\nrect(89, 5, 200, -10);\n\n}\npopMatrix();\n};\n",
+    "configVersion": 4,
+    "created": "2021-08-03T22:20:51.090654Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5136307151912960"
+  },
+  "slug": "interactive-plane",
+  "spinoffCount": 2,
+  "sumVotesIncremented": 1,
+  "title": "Interactive Plane",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Interactive Plane",
+  "upVoted": false,
+  "url": "/computer-programming/interactive-plane/5938728641970176",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

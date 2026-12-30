@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-02T16:51:06.382648Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6575591987822592",
+  "imagePath": "/computer-programming/magma-360/6575591987822592/6435387444510720.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2E9Y7XCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var drawMagMa = function(x, y, s) {\npushMatrix();\ntranslate(x, y);\nscale(s);\n// The Top Part\nfill(255, 0, 0);\nstrokeWeight(5);\nbeginShape();\nvertex(164, 114);\nvertex(346, 114);\nvertex(375, 136);\nvertex(375, 166);\nvertex(346, 180);\nvertex(164, 180);\nendShape(CLOSE);\n// The Back\nquad(164, 180, 220, 180, 236, 272, 180, 272);\nline(279, 179, 231, 240);\n// The Trigger\nline(241, 181, 251, 197);\n// The Ammo Clip\nrect(294, 179, 35, 18);\nrect(294, 198, 35, 18);\npopMatrix();\n};\ndrawMagMa(-64, 0, 1);",
+    "configVersion": 4,
+    "created": "2021-06-04T17:13:22.634135Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "6435387444510720"
+  },
+  "slug": "magma-360",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 3,
+  "title": "MagMa 360",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "MagMa 360",
+  "upVoted": false,
+  "url": "/computer-programming/magma-360/6575591987822592",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

@@ -1,0 +1,14 @@
+  background(255, 255, 255);
+  textFont(createFont("Blackadder ITC"));
+  fill(0, 0, 0);
+  textSize(44);
+  text("Hurricane Times",173,50);
+    textSize(13);
+      textFont(createFont("arial"));
+  text("Published at\n10/26/2021",472,33);
+    text("                   Writer:\n Timothy Kostenko Productions",-1,33);
+  rect(178,55,243,1);
+  textSize(20);
+    text("What Rude Words/Rude Activity Can Do To This Community",31,107);
+      textSize(13);
+    text("                     Have you ever wondered why many great coders just\n                                          leave Khan Academy?\n                   Have You ever wondered why many projects disappear?\nThe main reason Is that many don't give support, instead, for the people that worked alot,\n               and are not that good at coding yet, people give mean words,\nalso, if you noticed, there was many coders that lost their projects, i was one of them,\n              if you can not do what you claim, then at least say that it was a wip,\n                    You will help out this community, and please do not hack,\n                                 or anything that will be hurtful for Khan. \n\n\n Thank you for reading this, and forgive us for late release, and have a good weekend,\n                                       see you on next monday!",67,143);

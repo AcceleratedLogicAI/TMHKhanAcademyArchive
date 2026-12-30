@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-10-01T12:54:32.718995Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/intro-to-python-fundamentals/python-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5250919729381376",
+  "imagePath": "/computer-programming/new-program/5250919729381376/5513616538648576.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNup8PWpCQw",
+  "newUrlPath": "/computer-programming/new/python",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "{\"files\":[{\"code\":\"# Variables\\ninterestLenght = int()\\n\\n# List of All Interests\\ninterests = [\\\"Math\\\", \\\"Science\\\", \\\"History\\\", \\\"Civics\\\", \\\"Computer Programming\\\",\\n             \\\"Graphic Design\\\", \\\"Sports\\\", \\\"Art\\\", \\\"Music\\\"]\\n\\n# What the person likes\\npersonInterests = int(input())\\n\\n# Asking For Their Interests\\nfor i in \\nprint(interests[0])\\nprint(interests[1])\\nprint(interests[2])\\nprint(personInterests)\\n\\n\\n\\n\\n\",\"filename\":\"main.py\",\"language\":\"python\"}]}",
+    "configVersion": 0,
+    "created": "2024-10-01T13:09:35.447637Z",
+    "editorType": "python",
+    "folds": [],
+    "id": "5513616538648576"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New Program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "x5279a44ae0ab15d6",
+    "kaLocale": "en",
+    "nodeSlug": "intro-to-python-fundamentals",
+    "relativeUrl": "/computing/intro-to-python-fundamentals",
+    "slug": "intro-to-python-fundamentals",
+    "translatedTitle": "Intro to computer science - Python"
+  },
+  "translatedTitle": "New Program",
+  "upVoted": false,
+  "url": "/python-program/new-program/5250919729381376",
+  "userAuthoredContentType": "PYTHON",
+  "width": 400
+}

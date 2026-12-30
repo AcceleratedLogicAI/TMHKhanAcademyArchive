@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-08-18T16:43:23.990874Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5652881768136704",
+  "imagePath": "/computer-programming/new-program/5652881768136704/6085165159759872.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3NwaiFCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Variables\nvar acceleration = 0;\nvar deceleration = 0;\nvar plus = 100;\n\n// The Draw Functin\ndraw = function() {\n// The Background\nbackground(255, 255, 255);\n// Pendulum\npushMatrix();\ntranslate(169, 182);\nrotate(plus - deceleration);\nline(0, 0, 100, 100);\nplus = plus + 5.02;\ndeceleration = deceleration +5.01;\npopMatrix();\nif (plus === deceleration){\n    deceleration = false;\n    plus = false;\n    fill(255, 0, 0);\ntext(deceleration + \" , \" + plus, 20, 200); \n}\nfill(255, 0, 0);\ntext(deceleration + \" , \" + plus, 20, 20); \n};\n",
+    "configVersion": 4,
+    "created": "2021-08-18T16:45:40.906746Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "6085165159759872"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/5652881768136704",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

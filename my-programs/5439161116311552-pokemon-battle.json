@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-27T14:17:22.772037Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/intro-to-python-fundamentals/python-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5439161116311552",
+  "imagePath": "/computer-programming/pokemon-battle/5439161116311552/5210483123994624.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNuRttzUCQw",
+  "newUrlPath": "/computer-programming/new/python",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "{\"files\":[{\"code\":\"\\n# Variables\\n\\n# General Functions\\n\\n# Classes\\nclass Pokemon:\\n  def __init__(self, name, level, attacks, health):\\n    self.name = name\\n    self.level = level\\n    self.attacks = attacks\\n    self.health = health\\n\\np1 = Pokemon(\\\"Pikachu\\\", 36, {\\n    \\\"punch\\\":3,\\n    \\\"kick\\\":2,\\n}, 20)\\n\\np2 = Pokemon(\\\"Raichu\\\", 46, {\\n    \\\"electric shock\\\":5,\\n    \\\"electric kick\\\":4,\\n}, 20)\\n\\nprint(p1.name + \\\" challenged \\\" + p2.name)\\nprint(p1.name + \\\" used\\\")\\nfirstHitInput = int(input(p1.attacks))\\n\\n\",\"filename\":\"main.py\",\"language\":\"python\"}]}",
+    "configVersion": 0,
+    "created": "2024-10-11T14:20:41.814445Z",
+    "editorType": "python",
+    "folds": [],
+    "id": "5210483123994624"
+  },
+  "slug": "pokemon-battle",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Pokemon Battle",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "x5279a44ae0ab15d6",
+    "kaLocale": "en",
+    "nodeSlug": "intro-to-python-fundamentals",
+    "relativeUrl": "/computing/intro-to-python-fundamentals",
+    "slug": "intro-to-python-fundamentals",
+    "translatedTitle": "Intro to computer science - Python"
+  },
+  "translatedTitle": "Pokemon Battle",
+  "upVoted": false,
+  "url": "/python-program/pokemon-battle/5439161116311552",
+  "userAuthoredContentType": "PYTHON",
+  "width": 400
+}

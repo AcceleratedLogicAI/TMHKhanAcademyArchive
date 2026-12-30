@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-05-26T12:41:07.950063Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6456872782053376",
+  "imagePath": "/computer-programming/grave-for-ztd/6456872782053376/4574780842360832.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKPE3Y-8Cww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var grave = function(x, y, s){\npushMatrix();\ntranslate(x, y);\nscale(s);\n// Body\nnoStroke();\nfill(143, 143, 143);\nellipse(0, 0, 50, 50);\nrect(-25, 0, 50, 50);\n// R\nstroke(0, 0, 0);\nnoFill();\nline(-20, 0, -20, 20);\narc(-20, 5, 10, 10, -90, 90);\nline(-20, 10, -15, 20);\n// I\nline(-10, 0, 0, 0);\nline(-5, 20, -5, 0);\nline(-10, 20, 0, 20);\n// P\narc(10, 5, 10, 10, -90, 90);\nline(10, 0, 10, 20);\n// Crack\nline(20, 5, 0, 20);\nline(20, 30, 0, 20);\nline(20, 30, 0, 30);\n// Zombie \"STUFF\"\nnoStroke();\nfill(55, 255, 0, 60);\nellipse(-10, 20, 20, 10);\nellipse(-5, 10, 20, 10);\npopMatrix();};\ngrave(200, 200, 2);",
+    "configVersion": 4,
+    "created": "2022-05-26T12:43:27.113218Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "4574780842360832"
+  },
+  "slug": "grave-for-ztd",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Grave for ZTD",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Grave for ZTD",
+  "upVoted": false,
+  "url": "/computer-programming/grave-for-ztd/6456872782053376",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

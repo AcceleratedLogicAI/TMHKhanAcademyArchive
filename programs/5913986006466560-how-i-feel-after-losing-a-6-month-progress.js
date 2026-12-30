@@ -1,0 +1,21 @@
+background(255, 0, 0);
+textSize(20);
+fill(77, 255, 0);
+rect(-1,-1,601,103);
+fill(255, 255, 255);
+text("You might be wondering where my programs went",50,59);
+text("(Left For Summer after depression)",11,25);
+text("Where did among us go? Did he delete it?",213,152);
+text("Or did someone flag it?",10,232);
+fill(60, 255, 0);
+text("BUT THAT IS NOT FOREVER",10,367);
+text("When i come back, you will see it, I will be better, but meanwhile\n i am depressed of being stupid",10,413);
+
+text("HOPEFULLY THE KHAN PEOPLE WILL SOLVE THE PROBLEM!",6,477);
+text("I will be back.",10,506);
+text("Well, i lost it, and now i am depressed,",239,292);
+fill(255, 255, 255);
+textSize(29);
+text("                    Timothy Kostenko Productions,\n                            TimothyKPro",5,537);
+textSize(29);
+text("             (Depressed)",-102,537);

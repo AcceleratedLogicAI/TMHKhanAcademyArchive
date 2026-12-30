@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-08-26T10:43:52.137031Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_73675219064122292488524",
+    "kaid": "kaid_73675219064122292488524",
+    "nickname": "Mp\"code\"",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/kaid_73675219064122292488524/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5187583243927552",
+  "imagePath": "/computer-programming/video-game/5187583243927552/5894090325082112.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3DxcKbCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var x = 173;\nvar y = 289;\nvar x1 = 0;\nvar x2 = 0;\nvar xe = 0;\nvar xf = 0;\n\nvar xnuages = 32;\n\ndraw = function() {\n    \nnoStroke();\nbackground(127, 167, 171);\nfill(0, 0, 0);\nellipse(116,y,10,10);\nfill(171, 168, 168);\nrect(-1,294,401,106);\n//obstace ayant x pour variable\nfill(105, 89, 89);\nrect(x,250,79,12);\n\nif (keyIsPressed && keyCode === RIGHT){\n    x -= 1;\n    \n} else if (keyIsPressed && keyCode === LEFT){\n    \n    x += 1;\n} else if(keyIsPressed && keyCode === UP && y > 50){\n    y -= 2;\n    xe = 0;\n}\n\n\n if( y < 288 && xe < 2){\n     y += xe;\n     xe += 0.02;\n } else if (y < 288){\n     y += 2;\n }\n\n\n\n};\n",
+    "configVersion": 4,
+    "created": "2025-12-18T14:58:24.993219Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5894090325082112"
+  },
+  "slug": "video-game",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 3,
+  "title": "Video Game",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Video Game",
+  "upVoted": false,
+  "url": "/computer-programming/video-game/5187583243927552",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

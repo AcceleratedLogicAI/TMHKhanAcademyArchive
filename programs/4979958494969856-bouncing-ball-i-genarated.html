@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Bouncing Ball ΑI genarated</title>
+        
+    </head>
+    <body>
+        <!--the canvas the js uses-->
+        <canvas id="myCanvas" width="400" height="300" style="border:black double;"></canvas>
+        <p>DO NOT CLICK RELOAD! If you want it to restart, CTRL+R instead!</p>
+        <script>
+        //consts
+        const canvas = document.getElementById('myCanvas');
+        const ctx = canvas.getContext('2d');
+        //vars
+        let x = canvas.width / 2;
+        let y = canvas.height - 30;
+        let dx = 2;
+        let dy = -2;
+        //draw
+        function draw() {
+            //display movement
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.beginPath();
+            ctx.arc(x, y, 
+         20, 0, 2 * Math.PI);
+            ctx.fillStyle = "#0095DD";
+            ctx.fill();
+            ctx.closePath();
+            
+            //velocity
+            x += dx;
+            y += dy;
+        
+            //collision check
+            if (x + 20 > canvas.width || x - 20 < 0) {
+                dx = -dx;
+            }
+            if (y + 20 > canvas.height || y - 20 < 0) {
+                dy = -dy;
+            }
+        }
+        
+        //repeat the draw function
+        setInterval(draw, 10);
+        </script>
+    </body>
+</html>

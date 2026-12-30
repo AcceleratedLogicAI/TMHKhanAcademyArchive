@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2025-04-04T11:50:37.892893Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5286385498046464",
+  "imagePath": "/computer-programming/new-program/5286385498046464/4998252449611776.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIfOiP6xCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// jshint esnext:true\n/**Man, it's been a while since I was on KA**/\ndraw = function() {\nbackground(255, 255, 255);\n\n// With pistol\n{pushMatrix();\ntranslate(200, 200);\n// Pistol\nstrokeWeight(4);\nstroke(74, 74, 74);\nfill(125, 125, 125);\nrect(0, -5, 70, 10, 40);\n// Hands\nfill(0, 0, 0);\nstroke(51, 51, 51);\nrect(40, 0, 20, 20, 20);\nrect(20, -20, 20, 20, 20);\n// Base\nellipse(0, 0, 60, 60);\n// Sunglasses 🕶\nnoStroke();\nfill(255, 0, 0);\nrect(0, -20, 10, 40, 20);\n\npopMatrix();}\n\n};\n",
+    "configVersion": 4,
+    "created": "2025-04-04T12:08:46.168991Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        6,
+        25
+      ]
+    ],
+    "id": "4998252449611776"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/5286385498046464",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-06-04T22:51:32.498752Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4764456102445056",
+  "imagePath": "/computer-programming/realistic-gravity-simulation/4764456102445056/4811149325942784.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKOM9qe7CAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/** Sub for better programs:\n * https://www.khanacademy.org/computer-programming/subpage-for-the-multiverse-hero/4953095865843712**/\nvar t = 0;\nvar gravRate = 0.98; // play around with this\nvar grav;\nvar pY = 0;\ndraw = function() {\n    background(255, 255, 255);\n    noStroke();\n    fill(0, 0, 0);\n    ellipse(height/2, pY, 20, 20);\n    grav = gravRate * t;\n    t++;\n    pY = pY + grav;\n    stroke(0, 0, 0);\n    line(0, 380, width, 380);\n    if (pY >= 375){\n        pY = pY - grav;\n    }\n    text(\"rounded gravity \" + round(grav), 20, 20);\n    text(\"real gravity \" + grav, 20, 40);\n    \n};",
+    "configVersion": 4,
+    "created": "2022-06-04T22:57:25.148478Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "4811149325942784"
+  },
+  "slug": "realistic-gravity-simulation",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "Realistic Gravity Simulation",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Realistic Gravity Simulation",
+  "upVoted": false,
+  "url": "/computer-programming/realistic-gravity-simulation/4764456102445056",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

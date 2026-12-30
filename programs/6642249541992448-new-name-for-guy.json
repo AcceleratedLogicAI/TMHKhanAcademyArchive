@@ -1,0 +1,69 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-09-20T18:15:24.463325Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_610545938384140835720062",
+    "kaid": "kaid_610545938384140835720062",
+    "nickname": "PizzaBug",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/PizzaBug/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6642249541992448",
+  "imagePath": "/computer-programming/new-name-for-guy/6642249541992448/6734184914993152.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNfj86LmCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var feet = 181;\nvar feat = 215;\nvar foots = 1;\nvar fooots = 1;\ndraw= function() {\nbackground(0, 0, 0);\nfeet+=foots;\nif (feet===215){\n    foots=-1;\n}\nif(feet===181){\n    foots=1;\n}\nfeat+=fooots;\nif (feat>=215){\n    fooots=-1;\n}\nif(feat<=181){\n    fooots=1;\n}\n\nfill(54, 255, 158);\nellipse(feat,228,41,23);\nellipse(200,200,67,70);\nellipse(feet,234,41,22);\narc(179,196,30,30,17,103);\nfill(255, 255, 255);\nellipse(182,186,10,20);\nfill(0, 0, 0);\nellipse(181,187,7,10);\nfill(255, 255, 255);\ntextAlign(CENTER);\ntextSize(46);\ntext(\"i need a new name\\n for this guy\\n\\n\\n\\n his old name\\n was noodle\",200,44);\n};",
+    "configVersion": 4,
+    "created": "2026-09-22T20:08:46.536716Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        7,
+        9
+      ],
+      [
+        10,
+        12
+      ]
+    ],
+    "id": "6734184914993152"
+  },
+  "slug": "new-name-for-guy",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 16,
+  "title": "New name for guy",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New name for guy",
+  "upVoted": false,
+  "url": "/computer-programming/new-name-for-guy/6642249541992448",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

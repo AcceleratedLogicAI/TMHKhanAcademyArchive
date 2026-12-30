@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-11-08T15:32:58.225096Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5406314046865408",
+  "imagePath": "/computer-programming/power-crate/5406314046865408/6345899211931648.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgLuiuaDNCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Square Crate",
+    "url": "/computer-programming/square-crate/5992481339392000"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Crate\nstrokeWeight(10);\nfill(125, 0, 0);\nrect(0, 0, 200, 200);\nrect(25, 25, 150, 150, 5);\n// Lines\nline(0, 0, 25, 25);\nline(200, 0, 175, 25);\nline(0, 200, 25, 175);\nline(200, 200, 175, 175);\n// Power Symbol\nfill(230, 255, 0);\nbeginShape();\nvertex(100, 50);\nvertex(75, 100);\nvertex(125, 100);\nvertex(100, 150);\nendShape();\n",
+    "configVersion": 0,
+    "created": "2024-11-08T16:13:39.273309Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "6345899211931648"
+  },
+  "slug": "power-crate",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Power Crate",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Power Crate",
+  "upVoted": false,
+  "url": "/computer-programming/power-crate/5406314046865408",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

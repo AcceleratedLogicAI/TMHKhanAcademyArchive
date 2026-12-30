@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-07-15T03:26:25.661734Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4945183835635712",
+  "imagePath": "/computer-programming/target-logo/4945183835635712/5822132093140992.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2u5bPkCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Jul 14/2021\n// Malycia Peace helped me with this\nvar targ = 200;\nnoFill();\nstroke(232, 0, 24);\nstrokeWeight(25);\nellipse(targ, targ, targ, targ);\nfill(232, 0, 24);\nellipse(targ, targ, targ*3/8, targ*3/8);",
+    "configVersion": 4,
+    "created": "2021-08-07T03:30:21.803472Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5822132093140992"
+  },
+  "slug": "target-logo",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Target Logo",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Target Logo",
+  "upVoted": false,
+  "url": "/computer-programming/target-logo/4945183835635712",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

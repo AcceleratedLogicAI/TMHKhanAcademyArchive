@@ -1,0 +1,1 @@
+{"files":[{"code":"\na = int\nb = int\nc = int\nd = int\nx2 = int\nprint(\"Enter value of a,b,c, and d when (ax+b)(cx+d)\")\na = input(\"a = \")\nb = input(\"b = \")\nc = input(\"c = \")\nd = input(\"d = \")\nx2 = a*c\nprint(x2)","filename":"main.py","language":"python"}]}

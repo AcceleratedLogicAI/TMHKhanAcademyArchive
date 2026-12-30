@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-08T12:42:49.703548Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1104715485232917447381055",
+    "kaid": "kaid_1104715485232917447381055",
+    "nickname": "Sanjeev",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/kaid_1104715485232917447381055/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6416937167273984",
+  "imagePath": "/computer-programming/lemonade-ad/6416937167273984/5233800848523264.png",
+  "isOwner": false,
+  "isProjectOrFork": true,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvjuYWzCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Project: Ad design",
+    "url": "/computing/computer-programming/programming/text-basics/pp/project-ad-design"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n\n\nbackground(38, 140, 235);\n\nfill(242, 255, 0);\n\n\n\n\ntextSize(35);\n\n\n\ntext(\"ZARA'S LEMONADE!\", 10, 50);\n\n\ntextSize(20);\n\ntext(\"Come and get some amazing lemonade!\", 10, 88);\n\n\nimage(\ngetImage(\"avatars/aqualine-ultimate\"),\n202,89,200,214);\n\ntextSize(50);\n\ntext(\"ONLY 5 P!\", 73, 354);\nimage(\ngetImage(\"avatars/aqualine-seed\"),\n3,135,191,212);\n\nfill(181, 225, 255);\nrect(17,345,47,55);\nfill(247, 255, 0);\nrect(17,369,46,32);\n\n\nfill(181, 225, 255);\nrect(328,345,47,55);\nfill(247, 255, 0);\nrect(329,369,46,32);\n\n\n\n\n\n\n",
+    "configVersion": 0,
+    "created": "2024-08-08T12:43:45.919765Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5233800848523264"
+  },
+  "slug": "lemonade-ad",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 4,
+  "title": "Lemonade ad",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xb0180d93",
+    "kaLocale": "en",
+    "nodeSlug": "text-basics",
+    "relativeUrl": "/computing/computer-programming/programming/text-basics",
+    "slug": "text-basics",
+    "translatedTitle": "Text and strings"
+  },
+  "translatedTitle": "Lemonade ad",
+  "upVoted": false,
+  "url": "/computer-programming/lemonade-ad/6416937167273984",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

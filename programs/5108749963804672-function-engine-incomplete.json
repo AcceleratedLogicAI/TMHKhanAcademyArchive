@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-21T17:49:42.560013Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_242134941783502199246710",
+    "kaid": "kaid_242134941783502199246710",
+    "nickname": "Jay",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/jmitros31/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5108749963804672",
+  "imagePath": "/computer-programming/function-engine-incomplete/5108749963804672/6078493841866752.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNvWmMyJCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//This is the function we are taking the derivative/intagral of\nangleMode = \"radians\";\nvar zoom = 0.01; //changable\nvar yzoom = 1/zoom;\nvar xzoom = 1/zoom;\n\nfunction f(x){\n    var y = sin(x);//random function\n    return y;\n}\n\nfunction render(func){//you can change the name\n    for(var x = -10000; x<10000; x++){\n        var y = func(x/yzoom)*yzoom;\n        //point(x+200,200-y);\n        line(x*xzoom/100+200,200-y,x*xzoom/100+201,200-func((x+1)/yzoom)*yzoom);\n    }\n}\n\nfunction axis(){\n    stroke(75, 51, 171);\n    strokeWeight(2);\n    line(0,200,400,200);\n    line(200,0,200,400);\n    stroke(0, 0, 0);\n    strokeWeight(1);\n}\n\nbackground(255);\naxis();\nrender(f);",
+    "configVersion": 0,
+    "created": "2024-09-29T23:03:24.777116Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "6078493841866752"
+  },
+  "slug": "function-engine-incomplete",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 4,
+  "title": "Function Engine (incomplete)",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Function Engine (incomplete)",
+  "upVoted": false,
+  "url": "/computer-programming/function-engine-incomplete/5108749963804672",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

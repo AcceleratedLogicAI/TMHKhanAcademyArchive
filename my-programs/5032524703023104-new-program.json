@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-08-04T16:34:48.919573Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5032524703023104",
+  "imagePath": "/computer-programming/new-program/5032524703023104/5899351402430464.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2536H4CAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// The Background\nbackground(0, 115, 255);\n// The Transformer\nvar tf = function(x, y, s){\npushMatrix();\ntranslate(x, y);\nscale(s);\n// The T\nfill(51, 51, 51);\nstrokeWeight(5);\nstroke(124, 148, 148);\nquad(125 + 30, 119, 81 + 30, 119, 81 + 30, 218, 124 + 30, 268);\n// The F\nquad(235, 136, 302, 136, 280, 171, 235, 171);\nquad(125 + 70, 119, 81 + 160, 119, 81 + 160, 218, 124 + 70, 268);\n// The Big Header\nquad(303, 117, 329, 75, 29, 75, 71, 117);\nfilter(BLUR, 2);\npopMatrix();\n};\ntf(104, 281, 1);\ntextSize(15);\ntext(\"T   R   A   N   S   F   O   R   M   E   R   S\", 158, 563);\ntextSize(12);\ntext(\"The Series\", 254, 575);",
+    "configVersion": 4,
+    "created": "2021-08-04T16:36:08.885754Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5899351402430464"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/5032524703023104",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

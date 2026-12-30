@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-08-08T16:14:38.148696Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5833660078964736",
+  "imagePath": "/computer-programming/new-program/5833660078964736/6417150084333568.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2l7bWuCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// The Base\nfill(158, 158, 158);\nstrokeWeight(5);\nrect(20, 20, 200, 200);\nrect(220, 20, 30, 50);\nnoStroke();\nrect(215, 22.5, 10, 45);\n// Top Lines\nstroke(138, 138, 138);\nline(215, 140, 25, 140);\nline(40, 215, 40, 25);\nline(90, 215, 90, 25);\nline(140, 215, 140, 25);\nline(190, 215, 190, 25);\nline(220, 65, 220, 25);\nline(235, 65, 235, 25);\nline(220, 45, 245, 45);",
+    "configVersion": 4,
+    "created": "2021-08-08T16:50:22.145266Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "6417150084333568"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/5833660078964736",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

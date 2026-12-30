@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-12T19:00:25.348548Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_564864940916602673994676",
+    "kaid": "kaid_564864940916602673994676",
+    "nickname": "pacevedo",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/kaid_564864940916602673994676/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5590111512117248",
+  "imagePath": "/computer-programming/animation-3-godzilla/5590111512117248/5581960721154048.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgL2X1IX3CQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "noStroke();\nbackground(0, 230, 255);\n\nvar eyeSize =70;\ndraw= function() {\n//atomic breath\nfill(0, 26, 255);\nrect(118,190,eyeSize-47,47,14);\n//dorsal spines\nfill(0, 4, 255);\ntriangle(81,192,124,196,99,154);\ntriangle(68,191,109,202,81,160);\ntriangle(44,203,122,192,58,165);\ntriangle(-2,186,30,152,103,209);\ntriangle(-33,201,33,209,2,154);\ntriangle(1,227,70,209,54,142);\ntriangle(-37,301,130,194,65,158);\ntriangle(81,192,-21,223,12,149);\n//neck\nfill(3, 3, 3);\nquad(-34,337,-10,171,101,181,101,218);\n//head\nfill(13, 8, 8);\narc(138,211,121,81,-304,-43);\n//eye\nfill(63, 10, 255);\nellipse(139,188,23,13);\neyeSize = eyeSize+2;   \n};\n",
+    "configVersion": 4,
+    "created": "2021-05-12T19:33:17.966804Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5581960721154048"
+  },
+  "slug": "animation-3-godzilla",
+  "spinoffCount": 2,
+  "sumVotesIncremented": 23,
+  "title": "Animation 3: Godzilla",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Animation 3: Godzilla",
+  "upVoted": false,
+  "url": "/computer-programming/animation-3-godzilla/5590111512117248",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

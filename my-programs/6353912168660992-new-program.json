@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-08-17T22:09:33.200826Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6353912168660992",
+  "imagePath": "/computer-programming/new-program/6353912168660992/5715019652186112.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2tl9ukCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// The Variables\nvar lhX = 0;\nvar rhx = 0;\ndraw = function() {\n    // The Background\n    background(193, 219, 0);\n// The Left Hand\nstrokeWeight(5);\nfill(255, 255, 0);\nrect(lhX + 100, 230, 10, 40);\nlhX--;\nif (lhX <= -10){\nlhX++;\n}\n// The Back\nrect(100, 200, 50, 100);\n// The Windshield\nfill(0, 166, 255);\nrect(100, 200, 50, 20);\n// The Roof Windshield\nrect(110, 240, 30, 30, 10);\n\n};\n",
+    "configVersion": 4,
+    "created": "2021-10-13T12:24:05.134983Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5715019652186112"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/6353912168660992",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

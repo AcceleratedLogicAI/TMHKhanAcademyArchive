@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-15T21:48:15.013706Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1152620490185361154142770",
+    "kaid": "kaid_1152620490185361154142770",
+    "nickname": "Levi F. 🍍",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/LeviCoder/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4601842577620992",
+  "imagePath": "/computer-programming/salt-and-pepper/4601842577620992/5870105013960704.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvBn6uWCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\nvar img = get(0, 0, 200, 200);\n\nvar r = [];\nfor(var i = 0; i < 255; i++) {\n    r.push(color(i));\n}\n\nframeRate(undefined);\ndraw = function() {\n    img.loadPixels();\n    for(var i = 0; i < img.width; i++) {\n        for(var j = 0; j < img.height; j++) {\n            img.set(i, j, r[((i + 28)*(j + 28) + frameCount*3) % r.length]);\n        }\n    }\n    img.updatePixels();\n    image(img, 0, 0, 400, 400);\n    println(this.__frameRate);\n};",
+    "configVersion": 4,
+    "created": "2024-07-16T01:45:53.857239Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5870105013960704"
+  },
+  "slug": "salt-and-pepper",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 16,
+  "title": "salt and pepper",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "salt and pepper",
+  "upVoted": false,
+  "url": "/computer-programming/salt-and-pepper/4601842577620992",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

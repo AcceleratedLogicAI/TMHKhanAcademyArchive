@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-01T02:40:36.769054Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5299931579367424",
+  "imagePath": "/computer-programming/new-program/5299931579367424/5086375403536384.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3Yp4i1CQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// The Head\nfill(0, 0, 0);\nellipse(204, 71, 100, 100);\n// The Teeth\nrect(170, 89, 10, 50);\nrect(190, 89, 10, 50);\nrect(210, 89, 10, 50);\nrect(230, 89, 10, 50);\n// The Eyes\nfill(255, 255, 255);\nellipse(184, 65, 30, 30);\nellipse(226, 65, 30, 30);\n// The Nose\ntriangle(215, 100, 202.5, 80, 190, 100);\n// The ",
+    "configVersion": 4,
+    "created": "2021-06-01T03:34:54.663302Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5086375403536384"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/5299931579367424",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

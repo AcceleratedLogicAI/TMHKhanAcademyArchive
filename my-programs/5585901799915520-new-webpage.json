@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-06-02T23:55:15.833072Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5585901799915520",
+  "imagePath": "/computer-programming/new-webpage/5585901799915520/5516653941538816.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKPkkYv2CQw",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n<html>\n    <head>\n        <meta charset=\"utf-8\">\n        <title>New webpage</title>\n    </head>\n    <style>\n    body {\n        color :#66544;\n        padding : 10px;\n    }\n        h2 {\n            border: 5px dashed #665544;\n            color :\n            rgb(255, 0, 255);\n            background-color: #efefef;\n            padding : inherit;\n        }\n    </style>\n    <body>\n<h2><p>awasdaa</p></h2>\n\n    </body>\n</html>",
+    "configVersion": 4,
+    "created": "2022-06-03T00:02:59.729864Z",
+    "editorType": "ace_webpage",
+    "folds": [],
+    "id": "5516653941538816"
+  },
+  "slug": "new-webpage",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New webpage",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New webpage",
+  "upVoted": false,
+  "url": "/computer-programming/new-webpage/5585901799915520",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

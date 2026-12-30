@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-30T21:12:49.99595Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6037668716560384",
+  "imagePath": "/computer-programming/bangladesh-flag-interactive-graphic/6037668716560384/4610298478542848.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3YpOfcCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "draw = function() {\n// The Variable\nvar a = atan2(mouseY-height/2, mouseX-width/2);\n// The \npushMatrix();\ntranslate(width/2, height/2);\nnoStroke();\nfill(255, 0, 0);\ntranslate(3, -3);\nrotate(a);\nrect(-12, -5, width/6, 10);\nfill(0, 102, 36);\nrect(89, 6.5, 300, -10);\npopMatrix();\n// The Secret Rectangles\nfill(255, 255, 255);\nrect(0, 0, width/10, height);\nrect(0, 0, width, height/6);\nrect(540, 0, width/10, height);\nrect(0, 500, width, height/6);\n};\n",
+    "configVersion": 4,
+    "created": "2021-05-30T21:30:49.398186Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "4610298478542848"
+  },
+  "slug": "bangladesh-flag-interactive-graphic",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "Bangladesh Flag Interactive Graphic",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Bangladesh Flag Interactive Graphic",
+  "upVoted": false,
+  "url": "/computer-programming/bangladesh-flag-interactive-graphic/6037668716560384",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

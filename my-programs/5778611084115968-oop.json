@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-10-21T14:47:37.099339Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5778611084115968",
+  "imagePath": "/computer-programming/oop/5778611084115968/5050722541813760.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNvn2_OhCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var bullets = [];\nvar bullet = function(x, y, x1, y1){\n    this.x = x;\n    this.y = y;\n    \n    bullet.prototype.draw = function() {\n        ellipse(this.x1, this.y1, 20, 20);\n        \n    };\n    \n    bullet.prototype.run = function(){\n    \n    bullets.push(mouseX, mouseY);\n    if (this.x1 <= this.x){\n        this.x1++;\n    }\n    };\n};\n\ndraw = function() {\n    background(255, 0, 0);\n\n    for (var i = 0; i <= bullets.length; i += 2){\n    var bullet1 = new bullet(bullets[0 + i], bullets[1 + i], 20, 20);\n    bullet1.draw();\n\n    }\n    \n    \n    mouseClicked = function(){\n    bullet1.run();\n    println(bullets);\n    };\n    \n};\n\n",
+    "configVersion": 0,
+    "created": "2024-10-22T14:26:09.976946Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5050722541813760"
+  },
+  "slug": "oop",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "OOP",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "OOP",
+  "upVoted": false,
+  "url": "/computer-programming/oop/5778611084115968",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

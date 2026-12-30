@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-05-19T00:36:59.681039Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4898909776822272",
+  "imagePath": "/computer-programming/shiny-sword/4898909776822272/6251453765697536.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKOIhfHZCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "noStroke();\npushMatrix();\nscale(1, 1.5);\n// Blade\nfill(161, 161, 161);\ntranslate(200, 100);\nquad(0, 0, 0, 100, 10, 100, 10, 10);\n// Base\nfill(0, 0, 0);\nrect(0, 100, 10, 50);\n// Balance\nrect(0, 100, 30, 10);\npopMatrix();\npushMatrix();\nscale(-1, 1.5);\n// Blade\nfill(201, 201, 201);\ntranslate(-200, 100);\nquad(0, 0, 0, 100, 10, 100, 10, 10);\n// Base\nfill(0, 0, 0);\nrect(0, 100, 10, 50);\n// Balance\nrect(0, 100, 30, 10);\npopMatrix();\n",
+    "configVersion": 4,
+    "created": "2022-05-19T00:47:23.293158Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "6251453765697536"
+  },
+  "slug": "shiny-sword",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Shiny Sword",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Shiny Sword",
+  "upVoted": false,
+  "url": "/computer-programming/shiny-sword/4898909776822272",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

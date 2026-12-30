@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-10-26T23:09:45.576901Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4569765255364608",
+  "imagePath": "/computer-programming/new-program/4569765255364608/5960049390305280.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIOW1oWPCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Old Spice Man\nimage(getImage(\"avatars/old-spice-man\"), 350, 150, 100, 100);\n// The Podium\nfill(143, 0, 0);\nnoStroke();\nrect(400, 330, 200, 70);\nquad(400, 200, 450, 180, 450, 330, 400, 330);\n\n// Winston\npushMatrix();\nscale(-1, 1);\nimage(getImage(\"creatures/Winston\"), -662, 128, 200, 200);\n// PIceratops\nimage(getImage(\"avatars/piceratops-ultimate\"), -242, 171, 100, 100);\n// Hopper\nimage(getImage(\"creatures/Hopper-Happy\"), -217, 286, 100, 100);\npopMatrix();\n// Oh Noes! It's the error buddy!\nimage(getImage(\"creatures/OhNoes-Hmm\"), 20, 20, 100, 100);\n// The Text\nfill(0, 0, 0);\ntextSize(20);\ntext(\"As you all know, Mr. Green is gone.\", 206, 121);",
+    "configVersion": 4,
+    "created": "2021-10-27T12:30:48.591832Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5960049390305280"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/4569765255364608",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

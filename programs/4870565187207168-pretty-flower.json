@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-22T10:42:52.48048Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_73656865894951272751214",
+    "kaid": "kaid_73656865894951272751214",
+    "nickname": "Boazon",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/boazon/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4870565187207168",
+  "imagePath": "/computer-programming/pretty-flower/4870565187207168/4567360779763712.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNuejbjTCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\nvar x = 10;\nvar px = 0;\n\n//strokeWeight(2);\n\ndraw = function() {\n    pushMatrix();\n    translate(200,200);\n    scale(0.5);\n    line(sin(frameCount)*x,cos(frameCount)*x, sin(frameCount) * px, cos(frameCount) * px);\n    line(-sin(frameCount)*x,-cos(frameCount)*x, -sin(frameCount) * px, -cos(frameCount) * px);\n    px = x;\n    x += (tan(px));\n    popMatrix();\n    if (frameCount > 1056) {\n        noLoop();\n    }\n};\n",
+    "configVersion": 4,
+    "created": "2024-09-22T10:42:52.221525Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        6,
+        18
+      ]
+    ],
+    "id": "4567360779763712"
+  },
+  "slug": "pretty-flower",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 19,
+  "title": "Pretty Flower",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Pretty Flower",
+  "upVoted": false,
+  "url": "/computer-programming/pretty-flower/4870565187207168",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

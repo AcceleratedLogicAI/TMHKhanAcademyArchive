@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-27T02:11:14.324112Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4710346062741504",
+  "imagePath": "/computer-programming/spin-off-of-interesting/4710346062741504/4828575036784640.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNu-joGvCAw",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Interesting",
+    "url": "/computer-programming/interesting/5685815948001280"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n<html>\n    <head>\n        <meta charset=\"utf-8\">\n        <title>Spin-off of \"Interesting\"</title>\n    </head>\n    <body>\n    <a href='javascript:a()'>Double Click</a>\n<script>\n    function a() {\n        parent.document.documentElement.innerHTML = \"<a href='https://www.khanacademy.org/computer-programming/new/webpage'>Double Click</a>\"\n    }\n</script>\n    </body>\n</html>",
+    "configVersion": 4,
+    "created": "2024-09-27T02:11:14.091749Z",
+    "editorType": "webpage",
+    "folds": [],
+    "id": "4828575036784640"
+  },
+  "slug": "spin-off-of-interesting",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"Interesting\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"Interesting\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-interesting/4710346062741504",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

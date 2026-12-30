@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-27T23:07:31.810984Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_286229724490605800583292",
+    "kaid": "kaid_286229724490605800583292",
+    "nickname": "Cubic Coding",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/CubicCoding/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6020285859282944",
+  "imagePath": "/computer-programming/logo/6020285859282944/5415550705909760.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNvAsO3YCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "background(230);\ntranslate(0, 40);\nfill(30);\nnoStroke();\nrect(120, 260, 160, 30);\nquad(120, 260, 150, 230, 250, 230, 280, 260);\nrect(150, 130, 180, 100);\narc(150, 150, 160, 120, 90, 180);\npushMatrix();\ntranslate(140, 70);\nrotate(70);\nrect(-10, 0, 20, 100);\nrect(-50, -50, 100, 50);\npopMatrix();\n\nfill(230);\nellipse(200, 290, 40, 40);\narc(330, 230, 160, 120, 180, 270);\n\nfill(235, 110, 0);\nquad(170, 130, 230, 130, 230, 100, 170, 120);\n\nstroke(235, 110, 0);\nstrokeWeight(8);\ntranslate(20, -7);\nline(190, 90, 190, 70);\nline(200, 100, 220, 90);\nline(202, 85, 215, 67);\nresetMatrix();\nnoFill();\nstroke(30);\nstrokeWeight(110);\n// ellipse(200, 200, 500, 500);\n\n\n\nenableContextMenu();",
+    "configVersion": 4,
+    "created": "2024-08-27T23:07:31.638706Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5415550705909760"
+  },
+  "slug": "logo",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 21,
+  "title": "Logo",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Logo",
+  "upVoted": false,
+  "url": "/computer-programming/logo/6020285859282944",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

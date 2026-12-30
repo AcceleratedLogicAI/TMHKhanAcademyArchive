@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-09-14T15:33:16.789867Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6575810398437376",
+  "imagePath": "/computer-programming/new-program/6575810398437376/4638458813923328.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKPXopXXCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Pistol\npushMatrix();\ntranslate(200, 300);\nnoFill();\nstrokeWeight(3);\n// Handle\nquad(0, 0, -30, 50, -10, 50, 20, 0);\n// Body\nbeginShape();\nvertex(150, -5);\nvertex(0, -5);\nvertex(0, -30);\nvertex(140, -30);\nvertex(150, -25);\nvertex(150, -5);\nendShape();\npopMatrix();",
+    "configVersion": 4,
+    "created": "2022-09-14T15:48:48.654254Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "4638458813923328"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/6575810398437376",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

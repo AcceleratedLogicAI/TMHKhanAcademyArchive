@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-05T16:54:33.274659Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6616295896203264",
+  "imagePath": "/computer-programming/new-program/6616295896203264/6361663777226752.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP30xq_gCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// The Mask\nfill(143, 143, 143);\nnoStroke();\nquad(274, 137, 217, 137, 227, 167, 262, 167);\nrect(220, 117, 50, 20);\nstroke(0, 0, 0);\nstrokeWeight(1);\nline(244, 138, 244, 167);\nnoStroke();\n// The Side\nfill(0, 123, 255);\nquad(230, 168, 228, 122, 216, 134, 214, 157);\nquad(260, 168, 265, 122, 277, 134, 274, 157);\n// The Top of the Head\nbeginShape();\nvertex(273, 125);\nvertex(218, 125);\nvertex(225, 100);\nvertex(249, 117);\nvertex(268, 98);\nendShape();\n// The Eyes\nfill(0, 255, 255);\nquad(244, 135, 237, 135, 230, 128, 241, 128);\nquad(262, 135, 250, 135, 247, 128, 254, 128);",
+    "configVersion": 4,
+    "created": "2021-06-05T18:19:32.133952Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "6361663777226752"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/6616295896203264",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2023-10-20T14:48:36.77017Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4822969918210048",
+  "imagePath": "/computer-programming/split-logo/4822969918210048/5946338990407680.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgPOF887ICAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var lineF = 0;\nvar programmerPlus = 0;\ndraw = function() {\n    \n\n// Background\nbackground(255, 255, 255);\n// Line\nstroke(0, 0, 0);\nstrokeWeight(4);\nline(0, 600, lineF, -lineF + 600);\nlineF += 3;\n// Text\ntextSize(20);\nfill(0, 0, 0);\ntextFont(createFont(\"cursive\"));\ntext(\"1001programmer1001\", -250 + programmerPlus, 200);\ntext(\"The Multiverse Hero\", 650 - programmerPlus, 400);\nif (lineF >= 600 && lineF <= 1000){\n    programmerPlus += 3;\n}\n};\n",
+    "configVersion": 0,
+    "created": "2023-10-20T15:00:27.997105Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5946338990407680"
+  },
+  "slug": "split-logo",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 2,
+  "title": "Split Logo ",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Split Logo ",
+  "upVoted": false,
+  "url": "/computer-programming/split-logo/4822969918210048",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

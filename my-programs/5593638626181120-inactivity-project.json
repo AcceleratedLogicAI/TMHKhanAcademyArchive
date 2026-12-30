@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-02-28T13:08:29.261821Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5593638626181120",
+  "imagePath": "/computer-programming/inactivity-project/5593638626181120/6719538533023744.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMPap-z3CQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Variables\nvar scene1 = [];\n// Draw Function\ndraw = function() {\n    background(240, 240, 240);\n    fill(255, 0, 0);\n        text(pmouseX + \", \" + pmouseY, 20, 20);\n    if (mouseIsPressed){\n        strokeWeight(10);\n        point(pmouseX, pmouseY);\n        scene1.push(pmouseX, pmouseY);\n        \n    }\n    \n};\n",
+    "configVersion": 4,
+    "created": "2022-02-28T13:08:29.273386Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "6719538533023744"
+  },
+  "slug": "inactivity-project",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Inactivity project",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Inactivity project",
+  "upVoted": false,
+  "url": "/computer-programming/inactivity-project/5593638626181120",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

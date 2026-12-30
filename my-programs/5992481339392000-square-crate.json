@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-11-08T15:26:33.315641Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5992481339392000",
+  "imagePath": "/computer-programming/square-crate/5992481339392000/6357451801542656.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgLvMlMTSCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Crate\nstrokeWeight(10);\nfill(125, 0, 0);\nrect(0, 0, 200, 200);\nrect(25, 25, 150, 150, 5);\n// Lines\nline(0, 0, 25, 25);\nline(200, 0, 175, 25);\nline(0, 200, 25, 175);\nline(200, 200, 175, 175);\n\n",
+    "configVersion": 0,
+    "created": "2024-11-08T15:32:44.188382Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "6357451801542656"
+  },
+  "slug": "square-crate",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Square Crate",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Square Crate",
+  "upVoted": false,
+  "url": "/computer-programming/square-crate/5992481339392000",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

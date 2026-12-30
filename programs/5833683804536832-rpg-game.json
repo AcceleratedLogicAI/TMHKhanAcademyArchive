@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-17T15:39:32.323864Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_445727322108138005956874",
+    "kaid": "kaid_445727322108138005956874",
+    "nickname": "Jason",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/JasonZepedaCool/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5833683804536832",
+  "imagePath": "/computer-programming/rpg-game/5833683804536832/6625933941719040.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvXxbauCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var keys = [];\n\nvar posX = 0;\nvar posY = 0;\n\ndraw = function() {\n    background(70, 201, 103);\n    \n    function character() {\n        fill(0, 251, 255);\n        ellipse(300, 300, 25, 25);\n    }\n    \n    function moveCam(camX, camY) {\n    fill(11, 189, 35);\n    rect(100 + camX, -100 + camY, 300, 200);\n    rect(236 + camX, -67 + camY, 300, 217);\n    }\n    \n    textSize(20);\n    fill(0, 0, 0);\n    text(posY, 100, 100);\n    \n\n    if (keys[UP]) {posY+=3;}\n    if (keys[DOWN]) {posY-=3;}\n    if (keys[LEFT]) {posX+=3;}\n    if (keys[RIGHT]) {posX-=3;}\n    \n    moveCam(posX, posY);\n    character();\n};\nkeyPressed = function() {keys[keyCode] = true;};\nkeyReleased = function() {keys[keyCode] = false;};",
+    "configVersion": 4,
+    "created": "2024-08-17T18:51:18.557498Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "6625933941719040"
+  },
+  "slug": "rpg-game",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "RPG game",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "RPG game",
+  "upVoted": false,
+  "url": "/computer-programming/rpg-game/5833683804536832",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

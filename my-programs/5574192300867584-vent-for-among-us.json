@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-09-17T15:04:49.617719Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5574192300867584",
+  "imagePath": "/computer-programming/vent-for-among-us/5574192300867584/4523036545957888.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIPArLbzCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var vent = function(x, y){\n// The Back\npushMatrix();\nstroke(255, 0, 0);\nstrokeWeight(1);\ntranslate(x, y);\nfill(0, 0, 0);\nquad(0, 0, 50, 0, 60, -20, 10, -20);\n// Top\nquad(0, -40, 50, -40, 60, -20, 10, -20);\n// Little Guy\nfill(255, 0, 0);\nbezier(10, 0, 30, -30, 30, -30, 45, 0);\n// Little Guy's Glasses\nfill(0, 179, 255);\nnoStroke();\nrect(20, -15, 15, 10, 20);\n// Text\nfill(255, 0, 0);\ntextSize(20);\ntext(\"VENT\", 0, 10);\npopMatrix();\n};\n// Background\nbackground(0, 0, 0);\n// Vent Icon\nvent(20, 81);\n// Text\nfill(255, 255, 255);\n",
+    "configVersion": 4,
+    "created": "2021-11-29T23:21:20.104373Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "4523036545957888"
+  },
+  "slug": "vent-for-among-us",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Vent for Among Us",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Vent for Among Us",
+  "upVoted": false,
+  "url": "/computer-programming/vent-for-among-us/5574192300867584",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

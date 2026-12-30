@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-27T12:06:13.537441Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/intro-to-python-fundamentals/python-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4947391924322304",
+  "imagePath": "/computer-programming/german-verb-congugater/4947391924322304/6723320501682176.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNuRh_TkCAw",
+  "newUrlPath": "/computer-programming/new/python",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "{\"files\":[{\"code\":\"# Hey guys, let's just say I knew python since a while ago\\n\\n# Variables\\nverbStems = [\\\"spiel\\\", \\\"jogg\\\"]\\nverbUsed = int(input())\\n\\n# Asking for a verb stem\\nprint(verbUsed)\\n\\n# Conjugating\\nprint(\\\"Ich \\\" + verbStems[verbUsed] + \\\"e\\\")\\nprint(\\\"Du \\\" + verbStems[verbUsed] + \\\"st\\\")\\nprint(\\\"Er/Sie/Es \\\" + verbStems[verbUsed] + \\\"t\\\")\\nprint(\\\"Wir \\\" + verbStems[verbUsed] + \\\"en\\\")\\nprint(\\\"Ihr \\\" + verbStems[verbUsed] + \\\"t\\\")\\nprint(\\\"Sie/sie \\\" + verbStems[verbUsed] + \\\"en\\\")\\n\",\"filename\":\"main.py\",\"language\":\"python\"}]}",
+    "configVersion": 0,
+    "created": "2024-09-27T12:15:33.338376Z",
+    "editorType": "python",
+    "folds": [],
+    "id": "6723320501682176"
+  },
+  "slug": "german-verb-congugater",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 6,
+  "title": "German Verb Congugater",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "x5279a44ae0ab15d6",
+    "kaLocale": "en",
+    "nodeSlug": "intro-to-python-fundamentals",
+    "relativeUrl": "/computing/intro-to-python-fundamentals",
+    "slug": "intro-to-python-fundamentals",
+    "translatedTitle": "Intro to computer science - Python"
+  },
+  "translatedTitle": "German Verb Congugater",
+  "upVoted": false,
+  "url": "/python-program/german-verb-congugater/4947391924322304",
+  "userAuthoredContentType": "PYTHON",
+  "width": 400
+}

@@ -1,0 +1,25 @@
+noStroke();
+var navig = function(){
+background(117, 117, 117);
+fill(161, 8, 8);
+rect(300, 300, 20, 40);
+rect(300, 339, 58, 18);
+stroke(0, 0, 0);
+strokeWeight(13);
+line(321, 388, 321, 362);
+line(347, 389, 301, 389);
+noStroke();
+fill(48, 150, 32);
+rect(421, 267, 75, 75);
+stroke(0, 0, 0);
+strokeWeight(6);
+line(376, 338, 375, 315);
+line(377, 338, 387, 354);
+line(390, 356, 396, 322);
+line(381, 348, 382, 381);
+noStroke();
+fill(158, 6, 6);
+ellipse(377, 309, 18, 18);
+ellipse(397, 318, 18, 18);
+};
+navig();

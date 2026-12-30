@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-08-05T20:06:56.721411Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6232047060205568",
+  "imagePath": "/computer-programming/clock/6232047060205568/5419673885556736.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP25uICJCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "draw = function() {\nbackground(255, 255, 255);\n// Back\nstrokeWeight(10);\nellipse(200, 200, 150, 150);\nstrokeWeight(1);\n// Hour Line\npushMatrix();\ntranslate(200, 200);\nrotate(360/hour());\nline(0, 0, 70, 20);\npopMatrix();\n// Minute Line\npushMatrix();\ntranslate(200, 200);\nrotate(360/minute());\nline(20, 20, 0, 0);\npopMatrix();\n// Minute Line\npushMatrix();\ntranslate(200, 200);\nrotate(360/second());\nline(20, 20, 0, 0);\npopMatrix();\n};",
+    "configVersion": 4,
+    "created": "2021-08-05T20:18:25.668256Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5419673885556736"
+  },
+  "slug": "clock",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Clock",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Clock",
+  "upVoted": false,
+  "url": "/computer-programming/clock/6232047060205568",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

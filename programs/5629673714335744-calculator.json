@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2025-09-03T02:29:09.55578Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1045512614745494165745527",
+    "kaid": "kaid_1045512614745494165745527",
+    "nickname": "StrikingJedi",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/StrikingJedi/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/intro-to-python-fundamentals/python-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5629673714335744",
+  "imagePath": "/computer-programming/calculator/5629673714335744/5390063662907392.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMfviIWACgw",
+  "newUrlPath": "/computer-programming/new/python",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "{\"files\":[{\"code\":\"# Input values\\nnum_1 = float(input(\\\"Enter any real number: \\\"))\\n\\noperator = input(\\\"Choose the operator (+, -, *, /): \\\")\\n\\nnum_2 = float(input(\\\"Enter another real number: \\\"))\\n\\n# Operator\\nif operator == \\\"+\\\":\\n    answer = num_1 + num_2\\nelif operator == \\\"-\\\":\\n    answer = num_1 - num_2\\nelif operator == \\\"*\\\":\\n    answer = num_1 * num_2\\nelif operator == \\\"/\\\":\\n    answer = num_1 / num_2\\n\\n# Answer\\nprint(\\\"The result of this computation is\\\",str(round(answer, 2)))\\n\\n\",\"filename\":\"main.py\",\"language\":\"python\"}]}",
+    "configVersion": 0,
+    "created": "2025-09-03T02:31:35.498442Z",
+    "editorType": "python",
+    "folds": [],
+    "id": "5390063662907392"
+  },
+  "slug": "calculator",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 6,
+  "title": "Calculator",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "x5279a44ae0ab15d6",
+    "kaLocale": "en",
+    "nodeSlug": "intro-to-python-fundamentals",
+    "relativeUrl": "/computing/intro-to-python-fundamentals",
+    "slug": "intro-to-python-fundamentals",
+    "translatedTitle": "Intro to computer science - Python"
+  },
+  "translatedTitle": "Calculator",
+  "upVoted": false,
+  "url": "/python-program/calculator/5629673714335744",
+  "userAuthoredContentType": "PYTHON",
+  "width": 400
+}

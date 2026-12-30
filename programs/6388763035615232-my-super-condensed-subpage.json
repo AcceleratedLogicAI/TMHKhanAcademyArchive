@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-03-11T03:16:19.014062Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1418532449612597727143882",
+    "kaid": "kaid_1418532449612597727143882",
+    "nickname": "Cyan Spirit",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/CyanSpirit/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": true,
+  "id": "6388763035615232",
+  "imagePath": "/computer-programming/my-super-condensed-subpage/6388763035615232/5076800078790656.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKv6vNGsCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var f=fill,t=text,s=textSize,o=255,q=20,h=[\"at\",\"o\",\"ere\",\"y\",\"en\"],w=[\"Get subscribed.\",\"Cyan Spirit, that's me!\",\"   In the T&T thread.\",\"To see when I make things.\",\" Right now!\"],draw=function(){var x=mouseX,y=mouseY;background(0,o-x/5,o-y/5);f(o);s(100);t(\"Sub\",115-x/q,115-y/q);s(25);for(var i=0;i<5;i++){var m,d=175-y/q+i*50;s(25);if(y>d-25&&y<d+5&&x<120){m=w[i];f(150);s(q);t(m,40-x/q+100,d);s(30);}f(o);t(\"Wh\"+h[i]+\"?\",35-x/q,d);}};textFont(createFont(\"cursive\"));",
+    "configVersion": 4,
+    "created": "2024-03-11T03:16:18.765546Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5076800078790656"
+  },
+  "slug": "my-super-condensed-subpage",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 53,
+  "title": "My Super Condensed Subpage",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "My Super Condensed Subpage",
+  "upVoted": false,
+  "url": "/computer-programming/my-super-condensed-subpage/6388763035615232",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

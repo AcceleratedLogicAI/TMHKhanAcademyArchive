@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-07-07T02:38:17.310069Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6256982815522816",
+  "imagePath": "/computer-programming/pixel-art-base/6256982815522816/6472595475382272.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNewldaOCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "background(240, 240, 240);\n\nnoStroke();\n\n\n\nvar artGridSize = 32;\n\nvar artCellSize = 400 / artGridSize; \n\n\n\nvar artPalette = [\n\n];\n\n\n\nvar artData = [\n\n\n\n];\n\n\n\n// --- 2. RENDER LOOP ---\n\nfor (var i = 0; i < artData.length; i++) {\n\n    if (artData[i] !== 1) { \n\n        var cIdx = artData[i];\n\n        fill(artPalette[cIdx].r, artPalette[cIdx].g, artPalette[cIdx].b);\n\n        \n\n        var col = i % artGridSize;\n\n        var row = floor(i / artGridSize);\n\n        \n\n        rect(col * artCellSize, row * artCellSize, artCellSize, artCellSize);\n\n    }\n\n}",
+    "configVersion": 4,
+    "created": "2026-07-07T02:40:03.075053Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "6472595475382272"
+  },
+  "slug": "pixel-art-base",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Pixel Art Base",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Pixel Art Base",
+  "upVoted": false,
+  "url": "/computer-programming/pixel-art-base/6256982815522816",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

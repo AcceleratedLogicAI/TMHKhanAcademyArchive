@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-10-14T15:39:06.046156Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5444346115571712",
+  "imagePath": "/computer-programming/spin-off-of-task-pointer/5444346115571712/6098570138664960.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIPiqfPVCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Task Pointer",
+    "url": "/computer-programming/task-pointer/6242103910776832"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Vars\nvar x = -198;\nvar y = -97;\nvar rot = 0;\n// The Draw Function\ndraw = function() {\n    // Atan2\n    var a = atan2(x, y);\n// Background\nbackground(119, 130, 133);\n// The First Thing\nstroke(0, 0, 0);\nstrokeWeight(2);\npushMatrix();\ntranslate(200, 200);\nrotate(a);\nfill(247, 255, 0);\nquad(0, 0, -10, -10, 20, 0, -10, 10);\n// Dark Part\nnoStroke();\nfill(204, 207, 0);\ntriangle(0, 0, 20, 0, -10, 10);\npopMatrix();\n// Circle\nellipse(-x, -y, 20, 20);\n// Animation\nrot++;\n};",
+    "configVersion": 4,
+    "created": "2021-10-27T12:06:51.494118Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "6098570138664960"
+  },
+  "slug": "spin-off-of-task-pointer",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"Task Pointer\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"Task Pointer\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-task-pointer/5444346115571712",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

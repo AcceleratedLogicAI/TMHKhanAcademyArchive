@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-29T23:56:48.995957Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4745725642489856",
+  "imagePath": "/computer-programming/new-program/4745725642489856/5790522205487104.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3Y5Ya3CAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// The High Part\nnoStroke();\nfill(255, 242, 0);\nquad(207, 20, 38, 91, 63, 53, 134, 144);\n// The Lines\nstrokeWeight(1);\nstroke(0, 0, 0);\nline(194, 20, 205, 53);\nline(244, 20, 236, 53);\n// The Head Part\nnoStroke();\nfill(255, 242, 0);\nquad(229, 56, 216, 56, 206, 20, 237, 20);\nfill(0, 0, 0);\nrect(217, 23, 10, 30, 20);\n",
+    "configVersion": 4,
+    "created": "2021-05-30T20:14:49.279837Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5790522205487104"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/4745725642489856",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

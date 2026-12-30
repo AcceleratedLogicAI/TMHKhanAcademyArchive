@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-08-04T16:08:17.330713Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4719601866719232",
+  "imagePath": "/computer-programming/new-program/4719601866719232/6381552288088064.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2Fv46xCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var ciX = 0;\ndraw = function() {\n// The Outer Circle\nstroke(0, 0, 0);\nstrokeWeight(100);\nfill(163, 163, 163);\nellipse(width/2, height/2, width/1.2, height/1.2);\n// Laser\nfill(0, 115, 255);\nnoStroke();\nellipse(width/2, height/2, ciX, ciX);\nciX = ciX + 6;\n};\n",
+    "configVersion": 4,
+    "created": "2021-08-04T16:49:37.952421Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "6381552288088064"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/4719601866719232",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-10-24T19:52:59.842074Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/intro-to-python-fundamentals/python-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6173820613148672",
+  "imagePath": "/computer-programming/ka-python-relay-check/6173820613148672/4644635725905920.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgLeE6uH7Cgw",
+  "newUrlPath": "/computer-programming/new/python",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "{\"files\":[{\"code\":\"import socket\\ns = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\\ntry:\\n    s.bind(('127.0.0.1', 0))\\n    s.listen(1)\\n    print('local bind/listen: available')\\n    print(s.getsockname())\\nexcept Exception as e:\\n    print('local bind/listen: blocked')\\n    print(type(e).__name__ + ': ' + str(e))\\ns.close()\\n\",\"filename\":\"main.py\",\"language\":\"python\"}]}",
+    "configVersion": 0,
+    "created": "2026-10-24T19:54:01.722239Z",
+    "editorType": "python",
+    "folds": [],
+    "id": "4644635725905920"
+  },
+  "slug": "ka-python-relay-check",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "KA Python Relay Check",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "x5279a44ae0ab15d6",
+    "kaLocale": "en",
+    "nodeSlug": "intro-to-python-fundamentals",
+    "relativeUrl": "/computing/intro-to-python-fundamentals",
+    "slug": "intro-to-python-fundamentals",
+    "translatedTitle": "Intro to computer science - Python"
+  },
+  "translatedTitle": "KA Python Relay Check",
+  "upVoted": false,
+  "url": "/python-program/ka-python-relay-check/6173820613148672",
+  "userAuthoredContentType": "PYTHON",
+  "width": 400
+}

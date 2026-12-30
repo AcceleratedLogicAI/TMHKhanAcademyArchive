@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2023-09-07T12:42:28.621929Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5266482102321152",
+  "imagePath": "/computer-programming/new-program/5266482102321152/5423346773442560.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgLPX5rqtCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "pushMatrix();\ntranslate(200, 200);\n// Base\nnoStroke();\nfill(255, 0, 0);\nellipse(0, 0, 40, 40);\n// Shine\nfill(255, 255, 255, 100);\nellipse(5, -10, 38, 20);\n// Text\nfill(255, 255, 255);\ntextSize(10);\ntextFont(\"courier\");\ntext(\"M\", -5, 5);\npopMatrix();\n",
+    "configVersion": 0,
+    "created": "2023-09-07T12:48:26.603558Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5423346773442560"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/5266482102321152",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

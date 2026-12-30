@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-03-20T05:55:01.681986Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_72122171908645044855494",
+    "kaid": "kaid_72122171908645044855494",
+    "nickname": "LL892 [USUALLY INACTIVE]",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/LanguageLover892/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5584301281296384",
+  "imagePath": "/computer-programming/random-number-gen/5584301281296384/4568103965999104.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMOxx9z1CQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//sus\n\n    \nvar txt = \"Click\";\n\nvar rando = function(lo, hi) {\n    \n    return(floor(random(lo, hi)));\n};\n\ndraw = function() {\n    \n    background(0);\n    fill(255);\n    textSize(50);\n    textFont(createFont('comic sans ms'));\n    textAlign(CENTER, CENTER);\n    text(txt, 200, 200);\n};\n\nmousePressed = function() {\n    txt = rando(0, 43);\n};\n\nvoid(random() || 0);\n",
+    "configVersion": 4,
+    "created": "2022-03-20T06:01:17.045998Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "4568103965999104"
+  },
+  "slug": "random-number-gen",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "random number gen",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "random number gen",
+  "upVoted": false,
+  "url": "/computer-programming/random-number-gen/5584301281296384",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

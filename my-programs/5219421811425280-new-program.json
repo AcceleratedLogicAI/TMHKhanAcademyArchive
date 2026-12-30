@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-09-28T21:30:03.456272Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5219421811425280",
+  "imagePath": "/computer-programming/new-program/5219421811425280/6146608882302976.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIO4leGiCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// The Variables and setup\nvar scene = 1;\nvar rot1 = 60;\n// The Draw function\ndraw = function() {\n// Background\nbackground(130, 31, 31);\n// The Pocket Watch\nfill(255, 255, 255);\nstroke(255, 221, 0);\nstrokeWeight(10);\npushMatrix();\ntranslate(200, 0);\nrotate(rot1);\nline(0, 0, 0, 200);\nellipse(0, 200, 50, 50);\nstroke(0, 0, 0);\npoint(0, 200);\npopMatrix();\nrot1--;\n// Text\ntextSize(20);\nfill(0, 0, 0);\ntext(\"Hypnosis is easy\", 20, 20);\n};\n",
+    "configVersion": 4,
+    "created": "2021-09-28T21:51:53.457325Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "6146608882302976"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/5219421811425280",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

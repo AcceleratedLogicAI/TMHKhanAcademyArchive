@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-03T01:29:51.741644Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1117106395006641178253070",
+    "kaid": "kaid_1117106395006641178253070",
+    "nickname": "Velociraptor105",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/Velociraptor105/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6393977952976896",
+  "imagePath": "/computer-programming/switching-to-linux/6393977952976896/6095047734247424.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNuEoOmtCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/*\nI'm getting rid of my Windows 10 OS and swiching to Linux Mint. Not sorry to see Windows go;\njust gonna miss some of the apps. -Velociraptor105\n\n*/\n\n\nnoStroke();\nfor(var i = 0; i < 400; i ++){\nvar start = color(33, 229, 255);\nvar end = color(0, 0, 255);\nvar lepo = lerpColor(start, end, i / 400);\nfill(lepo);\nrect(i, 0, 1, 400);\n}\nstroke(99, 232, 255, 200);\nstrokeWeight(3);\nfill(33, 169, 255);\n\nquad(150, 126, 196, 115, 196, 171, 150, 164);\nquad(211, 113, 279, 98, 279, 181, 211, 173);\nquad(150, 176, 196, 185, 196, 228, 150, 212);\nquad(211, 187, 279, 199, 279, 255, 211, 231);\n\nfill(230, 231, 235);\ntextSize(36);\ntextAlign(CENTER);\ntext(\"Goodbye Windows.\", 200, 350);\n",
+    "configVersion": 4,
+    "created": "2024-09-03T01:29:56.601874Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "6095047734247424"
+  },
+  "slug": "switching-to-linux",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 20,
+  "title": "Switching to Linux",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Switching to Linux",
+  "upVoted": false,
+  "url": "/computer-programming/switching-to-linux/6393977952976896",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}
