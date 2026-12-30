@@ -1,0 +1,341 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2023-10-09T14:07:43.051993Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_460330406411328152379375",
+    "kaid": "kaid_460330406411328152379375",
+    "nickname": "Captain Longtreader",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/ThornSeaclaw/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4637965630095360",
+  "imagePath": "/computer-programming/danger-zone-full-game/4637965630095360/5690549118091264.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgPOuyMaeCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/*\n    ===DANGER ZONE===\n  by Captain Longtreader\n  \n    Made for Khantober 2023, Week 2\n   \n*/\n\nsize(600, 600, P2D);\n\nvar ww = 62, hh = 95;\n\nangleMode = \"degrees\";\n\nvar scene = \"logo\", clicked = false, keys = [];\n\nvar speed = 2;\nvar shake = 0;\nvar fade = 0;\n\nvar thumb = false;\n\nvar score = 0, high = 0;\n\nvar Health = 200;\nvar Shots = 500;\nvar Missiles = 10;\n\n//for shop\nvar turn = 0.4;\nvar damage = 5;\nvar shots = Shots;\nvar missiles = Missiles;\nvar health = Health;\nvar weakness = 10;\n\nvar Class = 1;\n\nvar scale1 = 0, scale2 = 0, fade1 = 300, fade2 = 300;\n\nvar Money = 0;\n\nvar X = 600;\nvar X2 = 600;\n\nvar level = 1, kills = 0, headCount = 5, runTime = 15, missionTime = 0, missed = 0;\n\nvar plane1 = (function(){\n        background(0, 0);\n            \n            var msk = createGraphics(width, height, P2D);\n            \n            msk.pushMatrix();\n            msk.translate(0, 0);\n            msk.background(0);\n            msk.noStroke();\n            msk.rect(25, 31, ww/5, hh-5);\n            msk.beginShape();\n                msk.vertex(25, 35);\n                msk.vertex(22, 43);\n                msk.vertex(10, 60);\n                msk.vertex(20, 67);\n                msk.vertex(25, 85);\n            msk.endShape();\n            \n            msk.pushMatrix();\n            msk.translate(60, 0);\n            msk.scale(-1.0, 1.0);\n            msk.beginShape();\n                msk.vertex(25, 35);\n                msk.vertex(22, 43);\n                msk.vertex(10, 60);\n                msk.vertex(20, 67);\n                msk.vertex(25, 85);\n            msk.endShape();\n            msk.popMatrix();\n            \n            msk.triangle(24, 32, 30, 20, 36, 32);\n            \n            msk.popMatrix();\n            \n            msk = msk.get();\n            \n            var bkg = createGraphics(width, height, P2D);\n            \n            bkg.fill(110, 110, 110);\n            for(var i = 0; i<600; i+=random(0.0, 0.2)){\n                bkg.fill(0, 8);\n                bkg.noStroke();\n                bkg.rect(i, random(0, 600), 50, 20);\n            }\n    \n            bkg = bkg.get();\n            bkg.mask(msk);\n            \n            image(bkg,0,0);\n        \n            return get();\n    })();\nfunction plane(x, y, xs, xy, c){\n        noStroke();\n        fill(c||48);\n        pushMatrix();\n    \n        translate(-25, -25);\n            pushMatrix();\n             translate(x, y);\n             scale(xs, xy);\n             \n             noStroke();\n             \n             rect(25, 31, 10, 45);\n             \n             pushMatrix();\n                 translate(0, 0);\n                 beginShape();\n                     vertex(26, 35);\n                     vertex(22, 43);\n                     vertex(10, 60);\n                     vertex(20, 67);\n                     vertex(26, 82);\n                 endShape();\n             popMatrix();\n            \n             pushMatrix();\n                 translate(59, 0);\n                 scale(-1.0, 1.0);\n                 beginShape();\n                     vertex(26, 35);\n                     vertex(22, 43);\n                     vertex(10, 60);\n                     vertex(20, 67);\n                     vertex(26, 82);\n                 endShape();\n             popMatrix();\n             \n             rect(10, 51, 2, 15);\n             rect(47, 51, 2, 15);\n             \n             \n             triangle(9, 52, 11, 45, 13, 52);\n             triangle(9, 67, 11, 60, 13, 67);\n             \n             pushMatrix();\n             translate(37, 0);\n             triangle(9, 52, 11, 45, 13, 52);\n             triangle(9, 67, 11, 60, 13, 67);\n             popMatrix();\n            \n             triangle(24, 32, 30, 20, 36, 32);\n             \n             fill(255);\n             stroke(2, 2, 184);\n             strokeWeight(2);\n             rect(26, 44, 8, 22);\n             \n             noStroke();\n             fill(255, 0, 0);\n             rect(29, 45, 2, 20);\n             \n             fill(2, 2, 184);\n             ellipse(30, 55, 16, 16);\n             \n             pushMatrix();\n             translate(10, 40);\n             scale(0.1);\n                 fill(255);\n                 beginShape();\n                    vertex(176, 162);\n                    vertex(147, 134);\n                    vertex(182, 133);\n                    vertex(204, 99);\n                    vertex(223, 133);\n                    vertex(260, 133);\n                    vertex(233, 162);\n                    vertex(240, 200);\n                    vertex(205, 174);\n                    vertex(168, 200);\n                endShape(CLOSE);\n            popMatrix();\n            \n             popMatrix();\n             \n             popMatrix();\n}\n\nfunction Trail(x, y, c, o){\n    this.x = x;\n    this.y = y;\n    this.c = c;\n    this.o = o||90;\n    this.w = 80;\n    this.yv = 8;\n    this.xv = random(-0.5, 0.5);\n}\nTrail.prototype.draw = function() {\n    noStroke();\n    fill(this.c, this.o);\n    ellipse(this.x, this.y, this.w, this.w);\n    \n    this.y+=this.yv;\n    this.o-=2;\n    this.w-=2.5;\n    this.x+=this.xv;\n};\nvar trails = [];\n\nfunction enemyPlane(x, y, s, c){\n    pushMatrix();\n        translate(x, y);\n        scale(s);\n        rectMode(CENTER);\n            noStroke();\n            fill(c);\n            rect(0, 0, 40, 10, 0, 0, 10, 10);\n            rect(0, 30, 10, 70);\n            rect(0, 40, 60, 10, 10, 10, 0, 0);\n            arc(0, 65, 10, 10, 0, 180);\n            \n            rect(0, 70, 4, 10);\n            rect(0, 75, 10+sin(frameCount*66)*4, 2, 10);\n            rect(18, 46, 10+sin(frameCount*40)*4, 2, 10);\n            rect(-17, 46, 10+sin(frameCount*40)*4, 2, 10);\n        rectMode(CORNER);    \n    popMatrix();\n}\nfunction enemyPlane2(x, y, s){\n    pushMatrix();\n        translate(x, y);\n        scale(s);\n        \n        noStroke();\n        fill(0, 0, 0);\n        pushMatrix();\n    \n        translate(-25, -25);\n            \n             noStroke();\n             \n             rect(25, 31, 10, 45);\n             \n             pushMatrix();\n                 translate(0, 0);\n                 beginShape();\n                     vertex(26, 35);\n                     vertex(22, 43);\n                     vertex(10, 60);\n                     vertex(20, 67);\n                     vertex(26, 90);\n                 endShape();\n             popMatrix();\n            \n             pushMatrix();\n                 translate(59, 0);\n                 scale(-1.0, 1.0);\n                 beginShape();\n                     vertex(26, 35);\n                     vertex(22, 43);\n                     vertex(10, 60);\n                     vertex(20, 67);\n                     vertex(26, 90);\n                 endShape();\n             popMatrix();\n             \n             //rect(13, 51, 2, 15);\n             //rect(47, 51, 2, 15);\n             \n             pushMatrix();\n             translate(4, 0);\n             triangle(9, 52, 11, 45, 13, 52);\n             triangle(9, 67, 11, 60, 13, 67);\n             popMatrix();\n             \n             pushMatrix();\n             translate(33, 0);\n             triangle(9, 52, 11, 45, 13, 52);\n             triangle(9, 67, 11, 60, 13, 67);\n             popMatrix();\n            \n             triangle(25, 32, 30, 20, 35, 32);\n             \n             \n            \n             popMatrix();\n             \n    popMatrix();\n}\n\nfunction Enemy(x, y, grade){\n    this.x = x;\n    this.y = y;\n    this.xv = 0;\n    this.w = 70;\n    this.h = 70;\n    this.grade = grade;\n    this.health = 60;\n}\nEnemy.prototype.draw = function() {\n    noFill();\n    stroke(0);\n    strokeWeight(2);\n    //rect(this.x, this.y, this.w, this.h);\n    \n    switch(this.grade){\n        case 1:\n            enemyPlane(this.x+this.w/2, this.y, 1.0, 0);\n        break;    \n        case 2:\n            enemyPlane2(this.x+this.w/1.7, this.y+this.h*1.1, -1.5, 0);\n        break; \n        case 3:\n            enemyPlane(this.x+this.w/2, this.y, 1.0, 100);\n        break;    \n    }\n};\nvar enemies = [];\n\nfunction Bullet(x, y, damage){\n    this.x = x;\n    this.y = y;\n    this.d = damage;\n    this.g = 0.1;\n    this.yv = 0;\n    \n    this.Trail = function(xx, yy){\n        this.x = xx;\n        this.y = yy;\n        this.w = 10;\n        this.o = 200;\n        this.xv = 0;\n        this.yv = random(speed+1, speed+3);\n        \n        this.draw = function() {\n            noStroke();\n            fill(255, 183, 0, this.o);\n            ellipse(this.x, this.y, this.w, this.w);\n            \n            this.x+=this.xv;\n            this.y+=this.yv;\n            this.o-=2;\n            this.w-=0.5;\n        };\n    };\n    \n    this.trail = [];\n}\nBullet.prototype.draw = function() {\n    switch(this.d){\n        case 1:\n            this.xv = random(-1.5, 1.5);\n            this.x+=this.xv;\n            fill(255, 149, 0, 90);\n            noStroke();\n            triangle(this.x-this.w/2, this.y, this.x, this.y+150, this.x+this.w/2, this.y);\n            \n            fill(0);\n            ellipse(this.x, this.y, this.w, this.w);\n            \n            this.yv = 13;\n            this.w = 4;\n        break;\n        \n        case 2:\n            this.trail.push(new this.Trail(this.x, this.y+this.w/2));\n            for(var i = this.trail.length-1; i>-1; i--){\n                this.trail[i].draw();\n                \n                if(this.trail[i].o<0||this.trail[i].w<0){\n                    this.trail.splice(i, 1);\n                }\n            }\n            fill(255, 149, 0, 90);\n            //triangle(this.x-this.w/2, this.y+this.w, this.x, this.y+150, this.x+this.w/2, this.y+this.w);\n        \n            fill(0);\n            noStroke();\n            rect(this.x-this.w/2, this.y-this.w, this.w, this.w*2);\n            triangle(this.x-this.w/2, (this.y-this.w)+1, this.x, this.y-this.w*2.0, this.x+this.w/2, (this.y-this.w)+1); \n            \n            pushMatrix();\n            translate(-this.w/2.5, this.w+8);\n            triangle(this.x-this.w/2, (this.y-this.w)+5, this.x, this.y-this.w*2.0, this.x+this.w/2, (this.y-this.w)+1); \n            popMatrix();\n            \n            pushMatrix();\n            translate(this.w/2.5, this.w+8);\n            triangle(this.x-this.w/2, (this.y-this.w)+1, this.x, this.y-this.w*2.0, this.x+this.w/2, (this.y-this.w)+5); \n            popMatrix();\n            \n            //this.yv = 1.0;\n            this.w = 10;\n            this.yv+=this.g;\n            for(var i = 0; i<enemies.length; i++){\n                \n                if(this.y>enemies[i].y){\n                    this.x = lerp(this.x, enemies[i].x+enemies[i].w/2, 0.04);\n                }\n            }\n            if(this.x<0){\n                this.x = 500;\n            }\n            if(this.x>500){\n                this.x = 0;\n            }\n        break;    \n        \n        case 3:\n            fill(255, 149, 0, 90);\n            noStroke();\n            triangle(this.x-this.w/2, this.y, this.x, this.y-150, this.x+this.w/2, this.y);\n            \n            fill(0);\n            ellipse(this.x, this.y, this.w, this.w);\n            \n            this.yv = -15;\n            this.w = 4;\n            \n            if(this.y>700){\n                this.live = false;\n            }\n        break;\n    }\n    this.y-=this.yv;\n    \n};\nvar bullets = [];\nvar bullets2 = [];\n\nfunction Explo(x, y, c, w){\n    this.x = x;\n    this.y = y;\n    this.w = w||random(5, 38);\n    this.o = 100;\n    this.c = c||color(89, 89, 89);\n}\nExplo.prototype.draw = function() {\n    noStroke();\n    fill(this.c, this.o);\n    ellipse(this.x, this.y, this.w, this.w);\n};\nExplo.prototype.run = function(){\n    this.o-=2;\n    \n    this.draw();\n    \n    this.y+=speed+1;\n};\nvar explo = [];\n    \nfunction Player(x, y){\n    this.x = x;\n    this.y = y;\n    this.w = ww;\n    this.h = hh;\n    this.xv = 0;\n    this.r = 0;\n    this.shotTime = 0;\n    this.missile = 0;\n    this.s = 1.5;\n}\nPlayer.prototype.draw = function() {\n    \n    pushMatrix();\n    translate(this.x, this.y);\n    rotate(this.r);\n\n    popMatrix();\n    \n    pushMatrix();\n    translate(this.x, this.y);\n    rotate(this.r);\n    \n    stroke(0);\n    noFill();\n    //rect(0, 0, this.w, this.h);\n    \n    \n    \n    \n    plane(12, 0, this.s);\n    popMatrix();\n};\nPlayer.prototype.run = function(){\n    if(keys[LEFT]){\n        this.xv-=turn;\n        this.r-=turn+0.3;\n    }\n    if(keys[RIGHT]){\n        this.xv+=turn;\n        this.r+=turn+0.3;\n    }\n    \n    this.x+=this.xv;\n    this.xv/=1.1;\n    \n    //this.xv = constrain(this.xv, -6, 6);\n    this.r = lerp(this.r, 0, 0.05);\n    //this.r = constrain(this.r, -30, 12);\n    \n    this.x = constrain(this.x, 0, 450);\n    \n    if(keys[UP]){\n        this.shotTime++;\n    }\n    \n    if(this.shotTime%4===0&&keys[UP]&&shots>0){\n        bullets.push(new Bullet(this.x+32, this.y+7, 1));\n        shots--;\n    }\n    \n    if(keys[DOWN]&&this.missile<=0&&missiles>0){\n        bullets.push(new Bullet(this.x+32, this.y+7, 2));\n        this.missile = 500;\n        shake = 5;\n        missiles--;\n    }\n    \n    if(this.x+this.w<0){\n        this.x = 530;\n    }\n    if(this.x>550){\n        this.x = -this.w;\n    }\n    \n    if(this.y<-30){\n        this.live = false;\n    }\n    \n    this.missile-=6;\n    \n    this.missile = constrain(this.missile, 0, 500);\n};\nPlayer.prototype.shot = function(col){\n    if(col.x>this.x&&col.x<this.x+this.w&&col.y>this.y&&col.y<this.y+this.h){\n        for(var i = 0; i<17; i++){\n            explo.push(new Explo(random(col.x-15, col.x+15)+7, random(col.y-7, col.y+7)+7, color(255, 111, 0)));\n            explo.push(new Explo(random(col.x-15, col.x+15), random(col.y-15, col.y+15), color(87, 87, 87)));\n        }\n        \n        health-=weakness;\n        shake = 12;\n        \n        col.live = false;\n    }\n};\nPlayer.prototype.crash = function(col){\nif(this.x+this.w>col.x&&this.x<col.x+col.w&&this.y+15<col.y+col.h&&this.y+this.h>col.y){\n    for(var i = 0; i<11; i++){\n            explo.push(new Explo(random(this.x-this.w, this.x+this.w), random(this.y-this.h/2, this.y+this.h), color(255, 111, 0)));\n            explo.push(new Explo(random(this.x-this.w, this.x+this.w), random(this.y-this.h/2, this.y+this.h), color(87, 87, 87)));\n        }\n        //col.live = false;\n    health = 0;\n    shake = 25;\n}\n};\nvar player = new Player(225, 450);\n\nvar money = 0;\n\nfunction Pieces(x, y){\n    this.x = x;\n    this.y = y;\n    this.w = random(4, 15);\n    this.xv = random(-5, 5);\n    this.yv = random(speed-1, speed+1);\n}\nPieces.prototype.draw = function() {\n    noStroke();\n    fill(54, 54, 54);\n    rect(this.x, this.y, this.w, this.w);\n};\nPieces.prototype.run = function(){\n    this.draw();\n    \n    this.x+=this.xv;\n    this.y+=this.yv;\n    this.w-=0.1;\n    this.xv = lerp(this.xv, 0, 0.04);\n};\nvar pieces = [];\n\nEnemy.prototype.run = function(){\n   \n    switch(this.grade){\n        case 1:\n            if(frameCount%35===0){\n                bullets2.push(new Bullet(this.x+this.w/2, this.y+this.h/1.1, 3));\n            }\n            \n            for(var i = 0; i<bullets.length; i++){\n                if(bullets.length>0){\n                    if(bullets[i].x>this.x&&bullets[i].x<this.x+this.w/2){\n                        this.xv = lerp(this.xv, 8, 0.08);\n                    }\n                    else if(bullets[i].x>this.x+this.w/2&&bullets[i].x<this.x+this.w){\n                        this.xv = lerp(this.xv, -8, 0.08);\n                    }\n                    else{\n                        this.xv = 0;\n                    }\n                }\n            }\n            \n            \n            \n            this.yv = speed+0.5;\n            \n            this.weakness = 5;\n    break;\n    \n    case 2:\n        if(this.y>20){\n            if(frameCount%5===0){\n                    bullets2.push(new Bullet(this.x+this.w/2, this.y+this.h/1.1, 3));\n            }\n        }\n        \n            if(player.x<this.x+5){\n                this.xv = lerp(this.xv, -3, 0.1);\n            }\n            if(player.x>this.x){\n                this.xv = lerp(this.xv, 3, 0.1);\n            }\n            \n            \n            this.yv = speed-1;\n            this.weakness = 0;\n            \n            if(this.x+this.w<0){\n                this.x = 500;\n            }\n            if(this.x>500){\n                this.x = -this.w;\n            }\n    break;    \n    \n    case 3:\n        for(var i = 0; i<bullets.length; i++){\n                if(bullets.length>0){\n                    if(bullets[i].x>this.x&&bullets[i].x<this.x+this.w/2){\n                        this.xv = lerp(this.xv, 11, 0.2);\n                    }\n                    else if(bullets[i].x>this.x+this.w/2&&bullets[i].x<this.x+this.w){\n                        this.xv = lerp(this.xv, -11, 0.2);\n                    }\n                    else{\n                        this.xv = 0;\n                    }\n                }\n            }\n            \n            this.yv = speed+1;\n            \n            this.weakness = 10;\n    break;    \n    \n    }\n    this.x+=this.xv;\n    this.y+=this.yv;\n    \n    if(this.y>600){\n        \n    }\n    \n    this.x = constrain(this.x, 0, 450);\n   \n    if(this.y>610){\n        missed++;\n        this.live = false;\n    }\n    \n    if(this.health<=0){\n        money+=50;\n        shake = 25;\n        score+=25;\n        fade = 255;\n        for(var i = 0; i<50; i++){\n            explo.push(new Explo(random(this.x-35, this.x+35)+7, random(this.y-37, this.y+37)+7, color(255, 111, 0)));\n            explo.push(new Explo(random(this.x-35, this.x+35), random(this.y-35, this.y+35), color(87, 87, 87)));\n        }\n        kills++;\n        this.live = false;\n    }\n    \n    //this.x = constrain(this.x, 35, 450);\n};\nEnemy.prototype.shot = function(col){\nif(col.x>this.x&&col.x<this.x+this.w&&col.y>this.y&&col.y<this.y+this.h){\n        for(var i = 0; i<17; i++){\n            explo.push(new Explo(random(col.x-15, col.x+15)+7, random(col.y-7, col.y+7)+7, color(255, 111, 0)));\n            explo.push(new Explo(random(col.x-15, col.x+15), random(col.y-15, col.y+15), color(87, 87, 87)));\n        }\n        \n        if(col.d===1){\n            this.health-=this.weakness+damage;\n            shake = 5;\n        }\n        if(col.d===2){\n            for(var i = 0; i<20; i++){\n                pieces.push(new Pieces(random(col.x-15, col.x+15), random(col.y-15, col.y+15)));\n            }\n            this.health = 0;\n            shake = 15;\n        }\n        \n        \n        col.live = false;\n    }\n};\n\n\nvar plain = (function(){\n    for(var i = -3; i<31; i++){\n        for(var j = -4; j<31; j++){\n            noStroke();\n            fill(15, noise(i/4, j/4)*364, noise(i/4, j/4)*65);\n            rect(i*45, j*50, 80, 80);\n        }\n    }\n        \n    return get();\n})();\n\nfunction Ground(y){\n    this.y = y;\n    \n    this.draw = function() {\n        image(plain, 0, this.y, width, height);\n        \n        this.y+=speed;\n    };\n}\nvar ground = [];\n\nfunction cloud2(x, y, s){\n    pushMatrix();\n        translate(x, y);\n        scale(s);\n        \n        noStroke();\n        fill(255, 40);\n        \n            ellipse(50, 50, 25, 25);\n        \n    popMatrix();\n}\n\nfunction Cloud(x, y){\n    this.x = x;\n    this.y = y;\n    this.s = random(1, 3);\n    this.draw = function() {\n        \n        cloud2(this.x, this.y, this.s);\n        \n        this.y+=(speed+6);\n    };\n}\nvar clouds = [];\n\nfor(var i = 0; i<5; i++){\n    ground.push(new Ground(i*-600));\n}\n\nfunction Smoke(x, y){\n    this.x = x;\n    this.y = y;\n    this.w = random(90, 180);\n    this.o = 200;\n    this.yv = random(-2, -5);\n}\nSmoke.prototype.draw = function() {\n    noStroke();\n    fill(100, this.o);\n    ellipse(this.x, this.y, this.w, this.w);\n    \n    this.y+=this.yv;\n    this.o-=1;\n    this.w-=1;\n};\nvar smoke = [];\n\n//Graphic Functions\n//////////////[\n\nfunction tree2(x, y, s, c){\n    pushMatrix();\n    translate(x, y);\n    scale(s);\n    \n    noStroke();\n    \n    fill(0, 100);\n    ellipse(-2, 75, 70, 60);\n    \n    fill(89, 53, 0);\n    rect(-10, 0, 17, 95, 5);\n    \n    fill(c);\n    \n    ellipse(0, 0, 100, 100);\n    \n    noStroke();\n    \n    fill(255, 25);\n    ellipse(-5, -6, 84, 83);\n    \n    popMatrix();\n}\nfunction mountain2(x, y, s, c1, c2){\n    pushMatrix();\n    translate(x, y);\n    scale(s);\n    fill(c1);\n    noStroke();\n    \n    triangle(-9, 300, 200, 100, 350, 300);\n    \n    fill(c2);\n    triangle(50, 300, 200, 100, 350, 300);\n    popMatrix();\n}\nfunction clump(x, y, s){\n    pushMatrix();\n    translate(x, y);\n    scale(s);\n        tree2(227, 450, 0.1, color(3, 133, 20));\n        tree2(237, 452, 0.1, color(3, 133, 20));\n        tree2(245, 450, 0.1, color(3, 133, 20));\n        tree2(252, 452, 0.1, color(3, 133, 20));\n        tree2(213, 450, 0.1, color(3, 133, 20));\n        tree2(220, 452, 0.1, color(3, 133, 20));\n        tree2(263, 450, 0.13, color(3, 133, 20));\n        tree2(273, 452, 0.1, color(3, 133, 20));\n    popMatrix();\n}\nfunction cloud(x, y, c, s){\n    noStroke();\n    fill(c);\n    pushMatrix();\n    translate(x, y);\n    scale(s);\n    rect(-10, 0, 60, 15, 10);\n    ellipse(7, -5, 30, 30);\n    ellipse(33, -5, 30, 30);\n    \n    popMatrix();\n}\nfunction mountain1(x, y, sx, sy, c1, c2, c3, c4){\n    noStroke();\n    \n    pushMatrix();\n    translate(x, y);\n    scale(sx, sy);\n   \n    fill(c1);\n    beginShape();\n    \n    vertex(0, 400);\n    vertex(50, 390);\n    vertex(80, 360);\n    vertex(120, 350);\n    vertex(140, 300);\n    vertex(180, 280);\n    vertex(193, 270);\n    vertex(227, 300);\n    vertex(231, 300);\n    vertex(235, 301);\n    vertex(243, 318);\n    vertex(269, 347);\n    vertex(330, 400);\n    \n    endShape();\n    \n    fill(c2);\n    \n    beginShape();\n    vertex(140, 300);\n    vertex(160, 290);\n    vertex(175, 282);\n    vertex(186, 276);\n    vertex(197, 310);\n    vertex(197, 316);\n    vertex(202, 319);\n    vertex(197, 323);\n    vertex(195, 328);\n    vertex(197, 332);\n    vertex(195, 338);\n    vertex(191, 342);\n    vertex(195, 349);\n    vertex(195, 361);\n    vertex(192, 369);\n    vertex(199, 376);\n    vertex(197, 386);\n    vertex(195, 390);\n    vertex(198, 395);\n    vertex(194, 400);\n    vertex(131, 349);\n    vertex(129, 353);\n    vertex(116, 362);\n    vertex(106, 379);\n    endShape();\n    \n    fill(c3);\n    \n    beginShape();\n    vertex(212, 288);\n    vertex(228, 300);\n    vertex(234, 302);\n    vertex(239, 310);\n    vertex(247, 322);\n    vertex(247, 323);\n    vertex(262, 338);\n    vertex(275, 352);\n    vertex(285, 368);\n    vertex(293, 368);\n    vertex(309, 385);\n    vertex(311, 385);\n    vertex(318, 390);\n    vertex(330, 400);\n    vertex(288, 400);\n    vertex(273, 386);\n    vertex(273, 379);\n    vertex(263, 370);\n    vertex(268, 358);\n    vertex(239, 345);\n    vertex(221, 321);\n    vertex(208, 313);\n    vertex(211, 304);\n    //vertex(249, 355);\n    endShape();\n    \n    fill(c4);\n    beginShape();\n    vertex(0, 400);\n    vertex(50, 390);\n    vertex(60, 380);\n    vertex(67, 380);\n    vertex(67, 374);\n    vertex(77, 365);\n    vertex(81, 360);\n    vertex(97, 357);\n    vertex(99, 360);\n    vertex(109, 360);\n    vertex(114, 354);\n    vertex(115, 354);\n    vertex(111, 365);\n    vertex(101, 372);\n    vertex(109, 379);\n    vertex(128, 386);\n    vertex(108, 390);\n    vertex(112, 394);\n    vertex(94, 400);\n    endShape();\n    \n    \n    popMatrix();\n}\n\n//]\n\nvar bground = (function(){\n    //background(255, 255, 255);\n    \n    pushMatrix();\n            scale(6/6);\n            \n            background(6, 107, 207);\n\n            \n            cloud(140, 151, 255, 2.9);\n            cloud(459, 151, 255, 2.9);\n            \n            \n            noStroke();\n            fill(12, 199, 43);\n            rect(-5, 403, 700, 400);\n            \n            mountain1(-206, -591, 2.2, 2.5, color(77, 75, 75), color(166, 166, 166), color(77, 75, 75), color(166, 166, 166));\n            cloud(316, 246, 255, 2.9);\n            mountain1(28, -468, 1.9, 2.2, color(161, 161, 161), color(87, 82, 87), color(112, 112, 112), color(71, 70, 71));\n            mountain1(245, -190, 2.2, 1.5, color(77, 75, 75), color(166, 166, 166), color(77, 75, 75), color(166, 166, 166));\n            cloud(320, 50, 255, 3.1);\n            cloud(0, 243, 255, 3.5);\n            \n            clump(327, 30, 0.9);\n            clump(348, 35, 0.9);\n            clump(261, 30, 0.9);\n            clump(211, 35, 0.9);\n            clump(254, -8, 1.0);\n            clump(330, -3, 1.0);\n            \n            clump(330, -3, 1.0);\n            clump(127, -8, 1.0);\n            clump(208, -5, 1.0);\n            clump(301, -3, 1.0);\n            clump(179, 2, 1.0);\n            clump(254, 2, 1.0);\n            clump(257, 17, 1.0);\n            clump(325, 24, 1.0);\n            clump(325, 22, 1.0);\n            clump(309, 10, 1.0);\n            clump(0, 0, 1.0);\n            \n            clump(41, 3, 1.0);\n            clump(108, 3, 1.0);\n            clump(108, -120, 1.3);\n            clump(47, -115, 1.3);\n            clump(-28, -115, 1.3);\n            clump(131, -107, 1.3);\n            clump(203, -107, 1.3);\n            clump(215, -139, 1.4);\n            clump(135, -137, 1.4);\n            clump(135, -212, 1.6);\n            clump(178, -212, 1.6);\n            \n            tree2(102, 482, 2.0, color(1, 115, 17));\n            tree2(208, 494, 2.0, color(0, 156, 21));\n            \n            popMatrix();\n            \n            filter(BLUR, 2.5);\n    \n    return get();\n\n})();\n\nvar lerps = [300, 500, 600];\n\n//for clouds\nvar x;\n\nvar difficulty = 200;\n\nvar lost = 36;\n\nfunction resetGame(){\n    difficulty = 200;\n    enemies = [];\n    //smoke = [];\n    score = 0;\n    shake = 0;\n    health = Health;\n    shots = Shots;\n    missiles = Missiles;\n    lost = 24;\n    player.s = 1.5;\n    player.r = 0;\n    explo = [];\n    player.missile = 0;\n    bullets = [];\n    bullets2 = [];\n    runTime = 15;\n    kills = 0;\n    X = 9700;\n    X2 = 4400;\n    missed = 0;\n    scale1 = 0;\n    scale2 = 0;\n    fade1 = 300;\n    fade2 = 300;\n    player.x = 225;\n}\n\nvar Trans = {\n    run: false, \n    \n    speed: 11,\n    s: \"\",\n    \n    y1: -300, \n    y2: 600\n    \n    \n};\nfunction reset(){\n    \n    Trans.speed = 8;\n    \n    Trans.y1 = -299;\n    Trans.y2 = 599;\n    \n}\nfunction trans(){\n    noStroke();\n    fill(0);\n    rect(-100, Trans.y1-10, 800, 310);\n    rect(-100, Trans.y2, 800, 400);\n    fill(186, 186, 186);\n    //rect(-3, Trans.y1+290, 610, 10);\n    //rect(-3, Trans.y2, 610, 10);\n    if(Trans.y1>=0){\n        Trans.speed = -Trans.speed;\n        \n        for(var i = 0; i<130; i++){\n            //parts.push(new System(random(0, 600), 300));\n        }\n        if(Trans.s===\"game\"){\n                resetGame();\n            }\n        scene = Trans.s;\n        \n    }\n    \n    if(Trans.y1<=-300){\n        Trans.speed = 0;\n        \n    }\n    \n    Trans.y1+=Trans.speed;\n    Trans.y2-=Trans.speed;\n    \n}\nfunction runTrans(s){\n    Trans.s = s;\n    reset();\n    Trans.run = true;\n}\n\nfunction button(x, y, w, h, txt, ts, s){\n    this.txt = txt;\n    this.ts = ts;\n    this.w2 = 0;\n    this.w = w;\n    this.h = h;\n    this.s = s;\n    this.x = x;\n    this.y = y;\n    this.o = 0;\n    \n    this.draw = function() {\n        rectMode(CORNER);\n        noStroke();\n        fill(0, 119, 255);\n        rect(this.x, this.y, this.w, this.h, 0, 0, 10, 10);\n        \n        textAlign(CENTER, CENTER);\n        \n        //fill(255, 255, 255);\n        rectMode(CENTER);\n        rect(this.x+this.w/2, this.y+this.h*1.1, this.w2/1.25, this.h/16);\n        rect(this.x+this.w/2, this.y-this.h*0.1, this.w2, this.h/16);\n        \n        rectMode(CORNER);\n        \n        fill(255);\n        textSize(this.ts);\n        text(this.txt, this.x+this.w/2, this.y+this.h/2);\n        \n        fill(255, this.o);\n        rect(this.x, this.y, this.w, this.h, 0, 0, 10, 10);\n        \n        if(scene===\"menu\"){\n            this.y = y+lerps[0];\n        }\n        if(scene===\"lose\"){\n            this.y = y+lerps[2];\n        }\n        \n        if(mouseX>this.x&&mouseX<this.x+this.w&&mouseY>this.y&&mouseY<this.y+this.h){\n            this.w2 = lerp(this.w2, this.w, 0.12);\n            cursor(\"Pointer\"); \n            \n            this.o = lerp(this.o, 185, 0.08);\n            \n            if(clicked){\n                runTrans(this.s);\n                trails = [];\n                \n                if(this.s===\"game\"){\n                    resetGame();\n                }\n                if(this.txt===\"CONTINUE\"){\n                    level++;\n                }\n            }\n        }\n        else{\n            this.w2 = lerp(this.w2, 0, 0.16);\n            this.o = lerp(this.o, 0, 0.06);\n        }\n    };\n}\nvar b1 = new button(30, 25, 150, 40, \"PLAY\", 25, \"game\");\nvar b2 = new button(30, 95, 150, 40, \"HOW\", 25, \"how\");\nvar b3 = new button(30, 165, 150, 40, \"SHOP\", 25, \"shop\");\nvar b4 = new button(30, 235, 150, 40, \"LEAD\", 25, \"lead\");\nvar b5 = new button(200, 315, 200, 50, \"REPLAY\", 30, \"game\");\nvar b6 = new button(125, 385, 150, 40, \"HOME\", 25, \"menu\");\nvar b7 = new button(325, 385, 150, 40, \"SHOP\", 25, \"shop\");\nvar b8 = new button(175, 455, 250, 50, \"HOME\", 35, \"menu\");\nvar b9 = new button(125, 170, 350, 50, \"CONTINUE\", 35, \"game\");\nvar b10 = new button(45, 525, 150, 40, \"SHOP\", 25, \"shop\");\n\nfunction terrain(){\n    for(var i = 0; i<ground.length; i++){\n        ground[i].draw();\n        \n        if(ground[i].y>600){\n            ground[i].y = -2390;\n        }\n    }\n}\nfunction weaponSystem(){\n    for(var i = bullets.length-1; i>-1; i--){\n        bullets[i].draw();\n        \n        if(bullets[i].live===false){\n            bullets.splice(i, 1);\n        }\n    }\n}\nfunction cloudGen(){\n    if(frameCount%30===0){\n        for(var i = 0; i<50; i++){\n            clouds.push(new Cloud(x+random(-50, 50), -270+random(-50, 50)));\n        }\n    }\n    for(var i = clouds.length-1; i>-1; i--){\n        clouds[i].draw();\n        \n        if(clouds[i].y>600){\n            clouds.splice(i, 1);\n        }\n    }\n}\nfunction sideBar(){\n    noStroke();\n    fill(110, 110, 110);\n    rect(510, -5, 600, 700);\n    \n    noFill();\n    stroke(0);\n    strokeWeight(4);\n    rect(525, 50, 20, Shots/2.5);\n    rect(565, 50, 20, Missiles*20.0);\n    rect(525, 375, 20, Health);\n    \n    fill(0, 255, 0);\n    rect(565, 375, 20, 200);\n    \n    noStroke();\n    fill(0, 255, 0);\n    rectMode(RIGHT);\n    rect(527, 52, 16, shots/2.55);\n    rect(527, 377, 16, health/1.02);\n    rect(567, 52, 16, missiles*19.6);\n    \n    fill(110, 110, 110);\n    rect(567, 377, 16, player.missile/2.5);\n    \n    textAlign(CENTER, CENTER);\n    fill(0);\n    textSize(15);\n    text(\"B\\nU\\nL\\nL\\nE\\nT\\nS\", 534, 100+Shots/10);\n    text(\"M\\nI\\nS\\nS\\nI\\nL\\nE\\nS\", 574, 100+(Missiles*5));\n    text(\"S\\nH\\nI\\nE\\nL\\nD\", 534, 475);\n    \n    textSize(10);\n    text(\"M\\nI\\nS\\nS\\nI\\nL\\nE\\n\\nR\\nE\\nL\\nO\\nA\\nD\", 574, 474);\n\n    \n}\nfunction enemySystem(){\n    \n    switch(Class){\n        case 1:\n            if(frameCount%(difficulty)===0){\n                enemies.push(new Enemy(random(0, 500), -100, 3));\n            }\n        break; \n        case 2:\n            if(frameCount%(difficulty+150)===0){\n                enemies.push(new Enemy(random(0, 500), -100, 1));\n            }\n        break; \n        case 3:\n            if(frameCount%(difficulty+200)===0){\n                enemies.push(new Enemy(random(0, 500), -100, 2));\n            }\n        break; \n        case 4:\n            if(frameCount%(difficulty+150)===0){\n                enemies.push(new Enemy(random(0, 500), -100, 1));\n            }\n            if(frameCount%difficulty===0){\n                enemies.push(new Enemy(random(0, 500), -100, 3));\n            }\n        break; \n        case 5:\n           if(frameCount%(difficulty+150)===0&&missionTime>=5){\n                enemies.push(new Enemy(random(0, 500), -100, 1));\n            }\n            if(frameCount%difficulty===0){\n                enemies.push(new Enemy(random(0, 500), -100, 3));\n            }\n            if(frameCount%(difficulty+200)===0&&missionTime>13){\n                enemies.push(new Enemy(random(0, 500), -100, 2));\n            }\n        break; \n    }\n    \n    for(var i = bullets2.length-1; i>-1; i--){\n        bullets2[i].draw();\n        \n        if(bullets2[i].live===false){\n            bullets2.splice(i, 1);\n        }\n    }\n    \n    for(var i = enemies.length-1; i>-1; i--){\n        enemies[i].draw();\n        enemies[i].run();\n        \n        player.crash(enemies[i]);\n        \n        if(enemies[i].live===false){\n            enemies.splice(i, 1);\n        }\n    }\n    \n    if(frameCount%75===0){\n        score+=5;\n    }\n    \n}\nfunction exploSystem(){\n    for(var i = 0; i<bullets2.length; i++){\n        player.shot(bullets2[i]);\n    }\n    for(var i = 0; i<bullets.length; i++){\n        for(var d = 0; d<enemies.length; d++){\n            enemies[d].shot(bullets[i]);\n        }\n    }\n    for(var i = pieces.length-1; i>0; i--){\n        pieces[i].run();\n        \n        if(pieces[i].w<0){\n            pieces.splice(i, 1);\n        }\n    }\n    for(var i = explo.length-1; i>0; i--){\n        explo[i].run();\n        \n        if(explo[i].o<0){\n            explo.splice(i, 1);\n        }\n    }\n}\nfunction txtAnimation(){\n    pushMatrix();\n        translate(250, 100);\n        scale(50+sin(frameCount*3)*8);\n        rotate(0+sin(frameCount*2)*8);\n            textSize(1);\n            fill(255, 0, 0, fade);\n            text(\"+ $50\", 0, 0);\n    popMatrix();\n}\nfunction Lost(){\n    if(health<=0){\n        lost--;\n        player.s-=0.02;\n        //player.xv = -2;\n        player.r +=9;\n    }\n    if(lost===0){\n        runTrans(\"lose\");\n        lerps[0] = 300;\n        lerps[1] = 500;\n        lerps[2] = 600;\n    }\n}\n\nvar title1 = (function(){\n\n    background(0, 0);\n            \n            var msk = createGraphics(width, height, P2D);\n            \n            msk.background(0);\n            msk.noStroke();\n            msk.fill(255, 255, 255);\n            msk.textSize(78);\n            msk.textAlign(CENTER, CENTER);\n            msk.textFont(msk.createFont(\"Tahoma Bold\"));\n            msk.text(\"DANGER ZONE\", 300, 300);\n            \n            msk = msk.get();\n            \n            var bkg = createGraphics(width, height, P2D);\n        \n            bkg.textSize(78);\n            bkg.textAlign(CENTER, CENTER);\n            bkg.textFont(bkg.createFont(\"Tahoma Bold\"));\n            bkg.fill(255, 0, 0);\n            bkg.text(\"DANGER ZONE\", 300, 300);\n            \n            bkg.randomSeed(11);\n            \n            for(var i = 0; i<600; i+=random(0.1, 0.9)){\n                bkg.fill(38, 38, 38, 50);\n                bkg.noStroke();\n                bkg.rect(i, random(0, 554), 50, 20);\n            }\n    \n        \n            bkg = bkg.get();\n            bkg.mask(msk);\n            \n            image(bkg,0,0);\n        \n            return get();\n\n})();\nvar title2 = (function(){\n\n    background(0, 0);\n            \n            var msk = createGraphics(width, height, P2D);\n            \n            msk.background(0);\n            msk.noStroke();\n            msk.fill(255, 255, 255);\n            msk.textSize(70);\n            msk.textAlign(CENTER, CENTER);\n            msk.textFont(msk.createFont(\"Trebuchet MS Bold\"));\n            msk.text(\"DANGER\", 300, 300);\n            msk.text(\"ZONE\", 300, 360);\n            \n            msk = msk.get();\n            \n            var bkg = createGraphics(width, height, P2D);\n        \n            bkg.textSize(70);\n            bkg.textAlign(CENTER, CENTER);\n            bkg.textFont(bkg.createFont(\"Trebuchet MS Bold\"));\n            bkg.fill(255, 0, 0);\n            bkg.text(\"DANGER\", 300, 304);\n            bkg.text(\"ZONE\", 300, 364);\n            \n            bkg.randomSeed(11);\n            \n            for(var i = 0; i<600; i+=random(0.1, 0.9)){\n                bkg.fill(38, 38, 38, 50);\n                bkg.noStroke();\n                bkg.rect(i, random(0, 554), 50, 20);\n            }\n    \n        \n            bkg = bkg.get();\n            bkg.mask(msk);\n            \n            image(bkg,0,0);\n        \n            return get();\n\n})();\n\nfunction Text(txt, x, y, tS, c){\n    textFont(createFont(\"Trebuchet MS Bold\"));\n    textAlign(CENTER, CENTER);\n    fill(c);\n    textSize(tS);\n    text(txt, x, y);\n    \n    fill(0, 100);\n    textSize(tS);\n    \n    text(txt, x+tS/19, y+tS/32);\n}\n\n//LOGO DATA\n//[\n\nvar s = 8.3, logoTimer = 0;\n\nvar theme = color(224, 155, 7);\n\n//Animated Text\nfunction Txt(startY, endY, msg, x, ts, Space, c){\n    this.endY = endY;\n    this.startY = startY;\n    this.msg = msg;\n    this.x = x;\n    this.txt = [];\n    this.ts = ts;\n    this.Space = Space;\n    this.TS = 0;\n    this.c = c;\n    \n    for(var i = 0; i<this.msg.length; i++){\n        this.txt.push(startY);\n        this.space = this.x;\n        \n    }\n    \n    this.draw = function() {\n        var spacing = this.x;\n        for(var i = 0; i<this.msg.length; i++){\n            pushMatrix();\n            translate(spacing, this.txt[i]);\n            \n            scale(((this.endY-this.txt[i])/(this.startY-this.endY)*2)+this.TS);\n            textSize(12);\n            \n            fill(this.c);\n            \n            text(this.msg[i], 0, 0);\n            \n            \n            popMatrix();\n            \n            spacing += this.Space;\n            this.TS = lerp(this.TS, this.ts, 0.013);\n        }\n    };\n    this.run = function(){\n        this.draw();\n        for(var i = 0; i<this.msg.length; i++){\n            if (i === 0){\n                    this.txt[0] = lerp(this.txt[0], this.endY, 0.12);\n                }\n                else if (this.txt[i-1]<this.endY+120){\n                    this.txt[i] = lerp(this.txt[i], this.endY, 0.12);\n                }\n        }\n        \n        this.done = this.txt[this.txt.length-1] < this.endY + 1;\n    \n    };\n}\nvar t1 = new Txt(-600, 150, \"THORN\", 100, 5, 50, color(theme));\nvar t2 = new Txt(500, 285, \"presents...\", 130, 2, 16, color(theme));\nvar t3 = new Txt(500, 185, \"Captain Longtreader\", 60, 2, 16, color(theme));\nvar t4 = new Txt(600, 125, \"MISSION COMPLETE\", 115, 2, 25, color(255, 255, 255));\n\n//Mask\nvar Boom = (function(){\n    background(0, 0);\n    \n           background(0, 0);\n    \n            var msk = createGraphics(width, height, P2D);\n            \n            msk.background(0);\n            msk.noStroke();\n            msk.fill(255, 255, 255);\n            msk.textSize(50);\n            msk.textAlign(CENTER, CENTER);\n            msk.textFont(msk.createFont(\"Trebuchet MS Bold\"));\n            msk.text(\"SEACLAW\", 200, 200);\n            \n            msk = msk.get();\n            \n            var bkg = createGraphics(width, height, P2D);\n        \n            bkg.textSize(50);\n            bkg.textAlign(CENTER, CENTER);\n            bkg.textFont(bkg.createFont(\"Trebuchet MS Bold\"));\n            \n            bkg.fill(theme);\n            bkg.text(\"SEACLAW\", 200, 200);\n            \n            for(var i = 0; i<400; i++){\n                bkg.fill(0, 10);\n                bkg.noStroke();\n                bkg.rect(i, random(0, 400), 50, 50);\n            }\n        \n            bkg = bkg.get();\n            bkg.mask(msk);\n            \n            image(bkg,0,0);\n    \n    return get();\n})();\n\n\n//Explosion Particles\nfunction Particles(x, y){\n    this.x = x;\n    this.y = y;\n    this.w = random(1, 5);\n    this.r = random(360);\n    this.o = 255;\n    this.xv = random(-5, 5);\n    this.yv = random(-2, 2);\n    \n    this.draw = function() {\n        rectMode(CENTER);\n        \n        pushMatrix();\n            translate(this.x, this.y);\n            rotate(this.r);\n            fill(theme, this.o);\n            noStroke();\n            rect(0, 0, this.w, this.w);\n        popMatrix();\n        \n        rectMode(CORNER);\n        \n        this.x+=this.xv;\n        this.y+=this.yv;\n        \n        this.o--;\n    };\n}\nvar parts = [];\n\n//]\n\n//Shop\n//[\n\nfunction buyButton(x, y, w, h, txt, ts, cost, type){\n    this.x = x;\n    this.y = y;\n    this.w = w;\n    this.txt = txt;\n    this.ts = ts;\n    this.cost = cost;\n    this.type = type;\n    this.r = 0;\n    this.h = h;\n    this.w2 = 0;\n}\nbuyButton.prototype.draw = function() {\n    noStroke();\n    \n    rectMode(CENTER);\n    fill(255);\n    pushMatrix();\n        translate(this.x, this.y);\n        rotate(this.r);\n        \n        rect(0, 0, this.w, this.h);\n        \n        fill(0, 75);\n        rect(0, this.h/4, this.w, this.h/2);\n        \n        fill(0);\n        textSize(this.ts);\n        text(this.txt+\"\\n\"+this.cost, 0, 0);\n        \n        fill(0, 80);\n        rect(0, 0, this.w2, this.h);\n    popMatrix();\n    \n    rectMode(CORNER);\n};\nbuyButton.prototype.run = function(){\n    this.draw();\n\n    if(mouseX>this.x-this.w/2&&mouseX<this.x+this.w/2&&mouseY>this.y-this.h/2&&mouseY<this.y+this.h/2){\n        \n        this.w2 = lerp(this.w2, this.w, 0.14);\n        \n        if(money>=this.cost){\n            cursor(\"Pointer\");\n        }\n        else{\n            cursor(\"Not-Allowed\");\n        }\n        \n        if(clicked){\n            if(money>=this.cost){\n                money-=this.cost;\n                this.cost+=250;\n                \n                switch(this.type){\n                    case \"turn\":\n                        turn+=0.1;\n                    break;\n                    case \"shield\":\n                        weakness/=2;\n                    break;\n                    case \"bullets\":\n                        Shots+=50;\n                    break;\n                    case \"missiles\":\n                        Missiles +=5;\n                    break;    \n                }\n            }\n        }\n    }\n    else{\n        this.w2 = lerp(this.w2, 0, 0.12);\n    }\n};\nvar buy1 = new buyButton(170, 260, 200, 75, \"TURN SPEED\", 25, 250, \"turn\");  \nvar buy2 = new buyButton(440, 260, 200, 75, \"SHIELD\", 25, 1000, \"shield\");  \nvar buy3 = new buyButton(440, 360, 200, 75, \"GUNS\", 25, 500, \"bullets\");  \nvar buy4 = new buyButton(170, 360, 200, 75, \"MISSILES\", 25, 750, \"missiles\");  \n\n//]\n\nfunction complete(){\n    image(bground, 0, 0);\n    \n    fill(0, 190);\n    stroke(0);\n    strokeWeight(4);\n    rect(-100, 100, 800, 50);\n    \n    noStroke();\n    rect(100, 150, 400, 90);\n    \n    pushMatrix();\n        translate(35, 320);\n        rotate(-45);\n        \n        plane(5, 0, 7.0);\n        \n    popMatrix();\n    \n    fill(0, 190);\n    noStroke();\n    rect(30, 270, 180, 600);\n    \n    fill(255);\n    textSize(40);\n    text(\"S T A T S\", 120, 310);\n    \n    textSize(30);\n    text(\"KILLS: \" + kills, 120, 370);\n    text(\"TIME: \" + missionTime, 120, 420);\n    text(\"MISSED: \" + missed, 120, 470);\n    \n    b10.draw();\n    b9.draw();\n    \n    t4.run();\n}\nfunction levelGenerator(){\n    switch(level){\n        case 1:\n            headCount = 5;\n            \n            Class = 1;\n        break;    \n        case 2:\n            headCount = 5;\n            \n            Class = 2;\n        break;    \n        case 3:\n            headCount = 5;\n            \n            Class = 3;\n        break;  \n        case 4:\n            headCount = 5;\n            \n            Class = 4;\n        break;  \n        case 5:\n            headCount = 10;\n            \n            Class = 3;\n        break;    \n        case 6:\n            headCount = 15;\n            \n            Class = 4;\n        break;\n        case 7:\n            headCount = 15;\n            \n            Class = 5;\n        break;   \n        case 8:\n            headCount = 15;\n            \n            Class = 3;\n        break;   \n        case 9:\n            headCount = 20;\n            \n            Class = 5;\n        break;    \n        case 10:\n            headCount = 35;\n            \n            Class = 5;\n        break;    \n    }\n    \n    if(kills>=headCount){\n        runTime--;\n    }\n    if(runTime===0){\n        if(level<10){\n            runTrans(\"complete\");\n        }\n        else{\n            runTrans(\"win\");\n        }\n    }\n    \n    if(frameCount%100===0){\n        missionTime++;\n    }\n    \n    fill(0, fade1);\n    \n    pushMatrix();\n        translate(300, 300);\n        //rotate(0+sin(frameCount*3)*18);\n        scale(scale1);\n        textSize(1);\n        text(\"LEVEL  \"+level, 0, 0);\n    \n    popMatrix();\n    \n    fill(0, fade2);\n     pushMatrix();\n        translate(300, 300);\n        //rotate(0+sin(frameCount*3)*18);\n        scale(scale2);\n        textSize(1);\n        text(headCount+\" KILLS\" , 0, 0);\n    \n    popMatrix();\n    \n    scale1+=3;\n    \n    fade1-=3;\n    \n    if(fade1<0){\n        scale2+=3;\n        fade2-=3;\n    }\n    \n}\n\n//buttons that print links\nfunction links(x, y, w, h, txt, ts, link, H){\n    noStroke();\n    fill(110);\n    rect(x, y, w, h, 0, 10, 0, 10);\n    \n    fill(255);\n    textSize(ts);\n    text(txt, x+w/2, y+h/2);\n    \n    if(mouseX>x&&\n        mouseX<x+w&&\n        mouseY>y&&\n        mouseY<y+h){\n        \n        fill(255, 100);\n        rect(x, y, w, h, 0, 10, 0, 10);\n        \n        h = H;\n        \n        cursor(\"Pointer\");\n        \n        if(clicked){\n            _clearLogs();\n            println(link);\n        }\n    }\n}\n\nfunction game(){\n    background(0, 181, 3);\n    \n    pushMatrix();\n    translate(random(-shake, shake), random(-shake, shake));\n        terrain();\n    popMatrix();\n    \n    fill(0, 70);\n    textSize(200);\n    text(score, 250, 300);\n    \n    pushMatrix();\n    translate(random(-shake, shake), random(-shake, shake));\n    \n    weaponSystem();\n    \n    enemySystem();\n    \n    player.draw();\n    \n    if(health>0){\n        player.run();\n    }\n    \n    exploSystem();\n    \n    cloudGen();\n    \n    popMatrix();\n    \n    x = random(0, 450);\n    \n    sideBar();\n    txtAnimation();\n    Lost();\n    \n    levelGenerator();\n    \n    \n    \n}\nfunction menu(){\n    image(bground, 0, 0);\n    \n    pushMatrix();\n    translate(random(-shake, shake), random(-shake, shake));\n    \n    //background(255, 0, 0);\n    \n    shake = lerp(shake, 2, 0.08);\n    \n    pushMatrix();\n        translate(35, 320);\n        rotate(-45);\n        trails.push(new Trail(185, lerps[1]+450, color(255, 132, 0)));\n    \n    for(var i = trails.length-1; i>0; i--){\n        trails[i].draw();\n        \n        if(trails[i].w<0){\n            trails.splice(i, 1);\n        }\n    }\n        plane(5, lerps[1], 7.0);\n    popMatrix();\n    \n    lerps[1] = lerp(lerps[1], 0, 0.06);\n    \n    popMatrix();\n    \n    fill(0, 160);\n    noStroke();\n    rect(10, 300, 190, 500, 0, 10, 0, 0);\n    \n    b1.draw();\n    b2.draw();\n    b3.draw();\n    b4.draw();\n    \n    fill(0, 160);\n    rect(-50, 50, 700, 200);\n    \n    image(title1, 0, -175);\n    \n    fill(255);\n    textSize(20);\n    text(\"C   A   P   T   A   I   N       L   O   N   G   T   R   E   A   D   E  R\", 300, 168);\n    \n    textSize(30);\n    text(\"HIGHSCORE  \"+high, 300, 210);\n}\nfunction lose(){\n    image(bground, 0, 0);\n    \n    smoke.push(new Smoke(random(0, 600), 650));\n    \n    noStroke();\n    \n    for(var i = smoke.length-1; i>0; i--){\n        smoke[i].draw();\n        \n        if(smoke[i].o<0){\n            smoke.splice(i, 1);\n        }\n    }\n    \n    \n    if(score>high){\n        high = score;\n    }\n    \n    fill(0, 150);\n    rect(lerps[2], 0, 620, 600);\n    \n    lerps[2] = lerp(lerps[2], 0, 0.08);\n    \n    fill(0, 119, 255);\n    textSize(50);\n    text(\"MISSION TERMINATED\", 300, lerps[2]+200);\n    \n    textSize(30);\n    text(\"SCORE \"+score, 300, lerps[2]+250);\n    \n    b5.draw();\n    b6.draw();\n    b7.draw();\n}\nfunction lead(){\n    image(bground, 0, 0);\n    \n    noStroke();\n    fill(0, 160);\n    rect(-5, 50, 700, 500);\n    \n    Text(\"LEAD\", 300, 145, 80, color(255, 0, 0));\n    \n    Text(\"THE MULTIVERSE HERO\\nAUGUST BERNING\", 300, 240, 25, color(255));\n    Text(\"\\n\\n\\nBeat level 10 to get \\nadded to the leaderboard\\nSpin-off proof necessary\", 300, 370, 15, color(255));\n    \n    b8.draw();\n    \n}\nfunction how(){\n    image(bground, 0, 0);\n    \n    noStroke();\n    fill(0, 160);\n    rect(-5, 50, 700, 500);\n    \n    Text(\"HOW\", 300, 125, 80, color(255, 0, 0));\n    \n    Text(\"Arrow keys to move side to side\\nUp arrow to fire guns\\nDown arrow to fire missiles\\n\\nPS:\\nMissiles are guided\\nBuy upgrades in the shop\", 300, 300, 25, color(255));\n    \n    b8.draw();\n}\nfunction shop(){\n    image(bground, 0, 0);\n    \n    noStroke();\n    fill(0, 160);\n    rect(-5, 50, 700, 500);\n    \n    Text(\"SHOP\", 300, 125, 80, color(255, 0, 0));\n    Text(\"MONEY \"+money, 300, 175, 30, color(255, 0, 0));\n    \n    b8.draw();\n    \n    buy1.run();\n    buy2.run();\n    buy3.run();\n    buy4.run();\n}\nfunction logo(){\n    background(255);\n    \n    pushMatrix();\n    scale(width/400, height/400);\n    \n    logoTimer++;\n    \n    if(logoTimer>150){\n        t2.run();\n    }\n    t1.run();\n    \n    imageMode(CENTER);\n    \n    if(logoTimer>100){\n        pushMatrix();\n            translate(330, 360);\n            scale(s);\n            image(Boom, 0, 0);\n        \n        \n        if(s<4.3&&s>2.3){\n            for(var i = 0; i<80; i++){\n                parts.push(new Particles(random(30, 470), random(200, 250)));\n            }\n        }\n        \n        popMatrix();\n        \n        if(s>2.3){\n            s-=1;\n        }\n    }\n    \n    for(var i = parts.length-1; i>-1; i--){\n        parts[i].draw();\n        if(parts[i].o<0){\n            parts.splice(i, 1);\n        }\n    }\n    \n    if(logoTimer===290){\n        runTrans(\"menu\");\n    }\n    \n    popMatrix();\n    \n    imageMode(CORNER);\n}\nfunction win(){\n    image(bground, 0, 0);\n    \n    Text(\"VICTORY\", 300, 100, 120, color(255, 0, 0));\n    Text(\"M I S S I O N   A C C O M P L I S H E D\", 300, 165, 25, 0);\n    noStroke();\n    fill(0, 120);\n    rect(-5, 250, 700, 130);\n    \n    fill(255);\n    textSize(17);\n    text(\"LIKE THIS? CONSIDER SUBSCRIBING:\", 300, 270);\n    \n    textSize(15);\n    text(\"Spin-off now to get on the leaderboard!!!\", 300, 580);\n    links(100, 302, 400, 50, \"HOMEPAGE\", 30, \"https://www.khanacademy.org/computer-programming/homepage/5745065487974400\", 70);\n}\n\nfunction thumbnail(){\n    image(bground, 0, 0);\n    noStroke();\n    fill(0, 190);\n    //rect(-5, -5, 700, 700);\n    \n    translate(-285, 300);\n    rotate(-50);\n    plane(0, 50, 10.0, 10.0, color(31, 31, 31));\n    \n    resetMatrix();\n    \n    fill(0, 200);\n    rect(-5, 25, 700, 300);\n    \n    image(title2, -240, -450, 1100, 1100);\n    \n    fill(255);\n    textSize(40);\n    text(\"C  A  P  T  A  I  N\\n\\nL  O  N  G  T  R  E  A  D  E  R\", 300, 160);\n    \n    for(var i = 0; i<16; i++){\n            explo.push(new Explo(random(0, 600), random(300, 600), color(255, 111, 0)));\n            explo.push(new Explo(random(0, 600), random(300, 600), color(87, 87, 87)));\n        }\n        \n        for(var i = explo.length-1; i>0; i--){\n            explo[i].run();\n            \n            if(explo[i].o<0){\n                explo.splice(i, 1);\n            }\n        }\n}\n\nfunction setup(){\n    imageMode(CORNER);\n    \n    cursor();\n    \n    textAlign(CENTER, CENTER);\n    \n    textFont(createFont(\"Trebuchet MS Bold\"));\n    \n    fade-=3;\n    \n    switch(scene){\n        case \"game\":\n            game();\n        break;    \n        case \"menu\":\n            menu();\n        break;    \n        case \"lose\":\n            lose();\n        break;    \n        case \"lead\":\n            lead();\n        break;    \n        case \"how\":\n            how();\n        break;    \n        case \"shop\":\n            shop();\n        break;    \n        case \"logo\":\n            logo();\n        break;    \n        case \"complete\":\n            complete();\n        break;    \n        case \"win\":\n            win();\n        break;    \n    }\n    \n    if(Trans.run){\n        trans();\n    }\n    \n    if(keys[CONTROL]){\n        noLoop();\n    }\n    \n    //background(255);\n    //image(title1, 0, 0);\n    \n    if(thumb){\n        thumbnail();\n    }\n    if(keys[90]){\n        thumb = true;\n    }\n    \n    shake = lerp(shake, 0, 0.06);\n    \n    clicked = false;\n}\n\ndraw = function() {\n    setup();\n};\n\nfunction keyPressed(){\n    keys[keyCode] = true;\n}\nfunction keyReleased(){\n    keys[keyCode] = false;\n}\n\nfunction mouseClicked(){\n    clicked = true;\n}\n\n\n//I am good, rooster. I'm very good.\n\n\n\n",
+    "configVersion": 0,
+    "created": "2023-12-03T17:07:15.621664Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        47,
+        98
+      ],
+      [
+        99,
+        184
+      ],
+      [
+        186,
+        194
+      ],
+      [
+        195,
+        204
+      ],
+      [
+        207,
+        225
+      ],
+      [
+        226,
+        286
+      ],
+      [
+        288,
+        296
+      ],
+      [
+        297,
+        314
+      ],
+      [
+        317,
+        345
+      ],
+      [
+        346,
+        424
+      ],
+      [
+        428,
+        434
+      ],
+      [
+        435,
+        439
+      ],
+      [
+        440,
+        446
+      ],
+      [
+        449,
+        459
+      ],
+      [
+        460,
+        481
+      ],
+      [
+        482,
+        531
+      ],
+      [
+        532,
+        544
+      ],
+      [
+        545,
+        555
+      ],
+      [
+        560,
+        566
+      ],
+      [
+        567,
+        571
+      ],
+      [
+        572,
+        579
+      ],
+      [
+        582,
+        686
+      ],
+      [
+        687,
+        709
+      ],
+      [
+        712,
+        722
+      ],
+      [
+        724,
+        732
+      ],
+      [
+        735,
+        746
+      ],
+      [
+        748,
+        758
+      ],
+      [
+        761,
+        763
+      ],
+      [
+        765,
+        771
+      ],
+      [
+        772,
+        780
+      ],
+      [
+        784,
+        960
+      ],
+      [
+        962,
+        1026
+      ],
+      [
+        1037,
+        1063
+      ],
+      [
+        1065,
+        1075
+      ],
+      [
+        1114,
+        1118
+      ],
+      [
+        1120,
+        1183
+      ],
+      [
+        1195,
+        1203
+      ],
+      [
+        1204,
+        1212
+      ],
+      [
+        1213,
+        1226
+      ],
+      [
+        1227,
+        1263
+      ],
+      [
+        1264,
+        1326
+      ],
+      [
+        1327,
+        1350
+      ],
+      [
+        1351,
+        1360
+      ],
+      [
+        1361,
+        1374
+      ],
+      [
+        1402,
+        1406
+      ],
+      [
+        1482,
+        1533
+      ],
+      [
+        1566,
+        1570
+      ],
+      [
+        1582,
+        1609
+      ],
+      [
+        1615,
+        1698
+      ],
+      [
+        1700,
+        1736
+      ],
+      [
+        1738,
+        1789
+      ],
+      [
+        1791,
+        1793
+      ],
+      [
+        1794,
+        1801
+      ],
+      [
+        1803,
+        1805
+      ],
+      [
+        1840,
+        1866
+      ],
+      [
+        1889,
+        1891
+      ],
+      [
+        1910,
+        1959
+      ],
+      [
+        1960,
+        1995
+      ],
+      [
+        2011,
+        2023
+      ],
+      [
+        2024,
+        2040
+      ],
+      [
+        2041,
+        2090
+      ],
+      [
+        2155,
+        2183
+      ],
+      [
+        2185,
+        2187
+      ],
+      [
+        2189,
+        2191
+      ],
+      [
+        2196,
+        2198
+      ],
+      [
+        2199,
+        2201
+      ],
+      [
+        2208,
+        2210
+      ],
+      [
+        2212,
+        2214
+      ],
+      [
+        2215,
+        2217
+      ],
+      [
+        2219,
+        2221
+      ]
+    ],
+    "id": "5690549118091264"
+  },
+  "slug": "danger-zone-full-game",
+  "spinoffCount": 6,
+  "sumVotesIncremented": 94,
+  "title": "Danger Zone | Full Game",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Danger Zone | Full Game",
+  "upVoted": false,
+  "url": "/computer-programming/danger-zone-full-game/4637965630095360",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

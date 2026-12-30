@@ -1,0 +1,2151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Neon Rift: Platformer Shooter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!--I used AI on this program to just refactor some of my old 3D engine into this, please don't vote this up, I was just doing some benchmarking.-->
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #050711;
+  font-family: Manrope, sans-serif;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+}
+
+#world {
+  z-index: 0;
+  cursor: crosshair;
+}
+
+#overlay {
+  z-index: 2;
+  pointer-events: none;
+}
+
+#crosshair {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 24px;
+  height: 24px;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 0 5px rgba(38, 220, 255, 0.8));
+}
+
+#crosshair:before,
+#crosshair:after {
+  content: "";
+  position: absolute;
+  background: #c8fbff;
+  box-shadow: 0 0 5px #00c8ff;
+  transition: background 0.1s, box-shadow 0.1s;
+}
+
+#crosshair:before {
+  width: 20px;
+  height: 2px;
+  left: 2px;
+  top: 11px;
+}
+
+#crosshair:after {
+  width: 2px;
+  height: 20px;
+  left: 11px;
+  top: 2px;
+}
+
+#crosshair.enemy:before,
+#crosshair.enemy:after {
+  background: #ff4f79;
+  box-shadow: 0 0 7px #ff174e;
+}
+
+#hud {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  color: #effcff;
+}
+
+#top-left {
+  position: absolute;
+  left: 22px;
+  top: 20px;
+  width: 244px;
+}
+
+#brand {
+  color: #f4feff;
+  font-family: Anton, sans-serif;
+  font-size: 23px;
+  letter-spacing: 2px;
+  text-shadow: 0 0 14px rgba(26, 218, 255, 0.8);
+}
+
+#brand span {
+  color: #39dbff;
+}
+
+#status {
+  margin-top: 8px;
+  color: #96bdd1;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.meter-label {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+  color: #bed3df;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.meter {
+  width: 100%;
+  height: 10px;
+  margin-top: 5px;
+  overflow: hidden;
+  border: 1px solid rgba(146, 220, 255, 0.5);
+  background: rgba(7, 18, 32, 0.75);
+  transform: skewX(-18deg);
+}
+
+.fill {
+  width: 100%;
+  height: 100%;
+  transition: width 0.12s linear;
+}
+
+#health-fill {
+  background: linear-gradient(90deg, #ff245b, #ff7b53);
+  box-shadow: 0 0 13px #ff315a;
+}
+
+#energy-fill {
+  background: linear-gradient(90deg, #00b6ff, #74f9ff);
+  box-shadow: 0 0 13px #00d9ff;
+}
+
+#top-right {
+  position: absolute;
+  right: 24px;
+  top: 20px;
+  text-align: right;
+}
+
+#score {
+  font-family: Anton, sans-serif;
+  color: #f4feff;
+  font-size: 30px;
+  letter-spacing: 1px;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+}
+
+#score-label,
+#wave-info {
+  color: #89abc1;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+#wave-info {
+  margin-top: 9px;
+  color: #ffcf69;
+}
+
+#weapon-card {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  width: 330px;
+  padding: 12px 18px;
+  transform: translateX(-50%) skewX(-12deg);
+  border: 1px solid rgba(90, 218, 255, 0.65);
+  background: rgba(5, 14, 29, 0.83);
+  box-shadow: 0 0 20px rgba(0, 174, 255, 0.18), inset 0 0 20px rgba(28, 141, 255, 0.09);
+}
+
+#weapon-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transform: skewX(12deg);
+}
+
+#weapon-name {
+  color: #eafdff;
+  font-family: Anton, sans-serif;
+  font-size: 19px;
+  letter-spacing: 1.3px;
+}
+
+#weapon-sub {
+  margin-top: 2px;
+  color: #7aa8c3;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+#weapon-charge {
+  color: #51eaff;
+  font-family: Anton, sans-serif;
+  font-size: 24px;
+  text-shadow: 0 0 10px #00bfff;
+}
+
+#message {
+  position: absolute;
+  left: 50%;
+  top: 19%;
+  min-width: 280px;
+  transform: translateX(-50%);
+  color: #d7fbff;
+  font-family: Anton, sans-serif;
+  text-align: center;
+  font-size: 28px;
+  letter-spacing: 2px;
+  text-shadow: 0 0 16px #00b7ff;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+#message.show {
+  opacity: 1;
+}
+
+#menu {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(11, 108, 175, 0.28), transparent 34%),
+    rgba(2, 4, 11, 0.88);
+  color: #effcff;
+  text-align: center;
+}
+
+#menu-box {
+  width: min(650px, 100%);
+  padding: 38px 34px;
+  border: 1px solid rgba(76, 210, 255, 0.65);
+  background: rgba(6, 14, 30, 0.88);
+  box-shadow: 0 0 50px rgba(0, 170, 255, 0.2), inset 0 0 45px rgba(0, 105, 220, 0.1);
+}
+
+#menu h1 {
+  color: #efffff;
+  font-family: Anton, sans-serif;
+  font-size: clamp(44px, 9vw, 85px);
+  line-height: 0.92;
+  letter-spacing: 4px;
+  text-shadow: 4px 4px 0 #123f76, 0 0 26px #00c8ff;
+}
+
+#menu h1 span {
+  color: #35d9ff;
+}
+
+#menu p {
+  max-width: 520px;
+  margin: 22px auto;
+  color: #a8c5d8;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 22px auto;
+  text-align: left;
+}
+
+.control {
+  padding: 10px 12px;
+  border: 1px solid rgba(103, 178, 214, 0.3);
+  background: rgba(32, 71, 103, 0.19);
+  color: #b8d9e8;
+  font-size: 12px;
+}
+
+.key {
+  display: inline-block;
+  min-width: 25px;
+  padding: 2px 6px;
+  margin-right: 5px;
+  border: 1px solid #66c9ee;
+  background: #173956;
+  color: #fff;
+  font-weight: 800;
+  text-align: center;
+}
+
+#start {
+  padding: 14px 34px;
+  border: 1px solid #9ff4ff;
+  background: linear-gradient(135deg, #008de0, #16d4ff);
+  color: #fff;
+  font-family: Anton, sans-serif;
+  font-size: 22px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(0, 207, 255, 0.6);
+}
+
+#start:hover {
+  background: linear-gradient(135deg, #14b6ff, #66edff);
+}
+
+@media (max-width: 620px) {
+  #top-left {
+    left: 12px;
+    top: 12px;
+    transform: scale(0.85);
+    transform-origin: top left;
+  }
+
+  #top-right {
+    right: 12px;
+    top: 12px;
+    transform: scale(0.85);
+    transform-origin: top right;
+  }
+
+  #weapon-card {
+    bottom: 12px;
+    width: 280px;
+  }
+
+  .controls {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+
+<canvas id="world"></canvas>
+<canvas id="overlay"></canvas>
+<div id="crosshair"></div>
+
+<div id="hud">
+  <div id="top-left">
+    <div id="brand">NEON <span>RIFT</span></div>
+    <div id="status">SECTOR 07 // SKYLINE ARENA</div>
+
+    <div class="meter-label">
+      <span>VITAL INTEGRITY</span>
+      <span id="health-number">100</span>
+    </div>
+    <div class="meter"><div class="fill" id="health-fill"></div></div>
+
+    <div class="meter-label">
+      <span>PHASE ENERGY</span>
+      <span id="energy-number">100</span>
+    </div>
+    <div class="meter"><div class="fill" id="energy-fill"></div></div>
+  </div>
+
+  <div id="top-right">
+    <div id="score">000000</div>
+    <div id="score-label">RIFT SCORE</div>
+    <div id="wave-info">WAVE INITIALIZING</div>
+  </div>
+
+  <div id="message"></div>
+
+  <div id="weapon-card">
+    <div id="weapon-inner">
+      <div>
+        <div id="weapon-name">PULSE CARBINE</div>
+        <div id="weapon-sub">LEFT CLICK TO DISCHARGE</div>
+      </div>
+      <div id="weapon-charge">100</div>
+    </div>
+  </div>
+</div>
+
+<div id="menu">
+  <div id="menu-box">
+    <h1>NEON <span>RIFT</span></h1>
+    <p>Launch through a vertical combat arena, chain double jumps, ride moving platforms, use phase pads, and survive escalating drone waves.</p>
+
+    <div class="controls">
+      <div class="control"><span class="key">WASD</span>Move</div>
+      <div class="control"><span class="key">SPACE</span>Double Jump</div>
+      <div class="control"><span class="key">SHIFT</span>Sprint</div>
+      <div class="control"><span class="key">Q</span>Phase Dash</div>
+      <div class="control"><span class="key">MOUSE</span>Look</div>
+      <div class="control"><span class="key">CLICK</span>Pulse Fire</div>
+    </div>
+
+    <button id="start">ENTER THE RIFT</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gl-matrix/2.8.1/gl-matrix-min.js"></script>
+<script type="application/javascript">
+(function () {
+  "use strict";
+
+  var world = document.getElementById("world");
+  var overlay = document.getElementById("overlay");
+  var overlayCtx = overlay.getContext("2d");
+  var menu = document.getElementById("menu");
+  var startBtn = document.getElementById("start");
+  var crosshair = document.getElementById("crosshair");
+  var healthFill = document.getElementById("health-fill");
+  var energyFill = document.getElementById("energy-fill");
+  var healthNumber = document.getElementById("health-number");
+  var energyNumber = document.getElementById("energy-number");
+  var weaponCharge = document.getElementById("weapon-charge");
+  var scoreEl = document.getElementById("score");
+  var waveInfo = document.getElementById("wave-info");
+  var messageEl = document.getElementById("message");
+
+  var screenW = window.innerWidth;
+  var screenH = window.innerHeight;
+  world.width = screenW;
+  world.height = screenH;
+  overlay.width = screenW;
+  overlay.height = screenH;
+
+  var gl = world.getContext("webgl2", {
+    antialias: true,
+    alpha: false,
+    preserveDrawingBuffer: false
+  });
+
+  if (!gl) {
+    document.body.innerHTML = "<div style='height:100vh;display:flex;align-items:center;justify-content:center;background:#050711;color:#dffaff;font:700 18px Manrope,sans-serif;text-align:center;padding:30px'>WebGL2 is required to run Neon Rift.</div>";
+    return;
+  }
+
+  var audioCtx = null;
+  var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+
+  function initAudio() {
+    if (!audioCtx && AudioContextClass) {
+      audioCtx = new AudioContextClass();
+    }
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume();
+    }
+  }
+
+  function sound(freq, duration, volume, wave, endFreq) {
+    if (!audioCtx) return;
+    try {
+      var now = audioCtx.currentTime;
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      osc.type = wave || "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.exponentialRampToValueAtTime(endFreq || Math.max(20, freq * 0.6), now + duration);
+      gain.gain.setValueAtTime(volume, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration);
+    } catch (e) {}
+  }
+
+  function noise(duration, volume) {
+    if (!audioCtx) return;
+    try {
+      var size = Math.floor(audioCtx.sampleRate * duration);
+      var buffer = audioCtx.createBuffer(1, size, audioCtx.sampleRate);
+      var values = buffer.getChannelData(0);
+      var source = audioCtx.createBufferSource();
+      var gain = audioCtx.createGain();
+      var i;
+      for (i = 0; i < size; i++) {
+        values[i] = Math.random() * 2 - 1;
+      }
+      source.buffer = buffer;
+      gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      source.connect(gain);
+      gain.connect(audioCtx.destination);
+      source.start();
+    } catch (e) {}
+  }
+
+  function addShaderSource(type, lines) {
+    return lines.join("\n");
+  }
+
+  var solidVS = addShaderSource("vs", [
+    "#version 300 es",
+    "in vec3 a_pos;",
+    "in vec3 a_nrm;",
+    "uniform mat4 u_mvp;",
+    "uniform mat4 u_model;",
+    "out vec3 v_nrm;",
+    "out vec3 v_world;",
+    "void main(){",
+    "vec4 w=u_model*vec4(a_pos,1.0);",
+    "v_world=w.xyz;",
+    "v_nrm=mat3(u_model)*a_nrm;",
+    "gl_Position=u_mvp*vec4(a_pos,1.0);",
+    "}"
+  ]);
+
+  var solidFS = addShaderSource("fs", [
+    "#version 300 es",
+    "precision highp float;",
+    "in vec3 v_nrm;",
+    "in vec3 v_world;",
+    "uniform vec3 u_color;",
+    "uniform vec3 u_cam;",
+    "uniform vec3 u_sun;",
+    "uniform float u_emissive;",
+    "uniform int u_kind;",
+    "out vec4 o_frag;",
+    "void main(){",
+    "vec3 n=normalize(v_nrm);",
+    "float ndl=max(dot(n,normalize(u_sun)),0.0);",
+    "float hemi=0.28+0.40*(n.y*0.5+0.5);",
+    "float light=hemi+ndl*0.52;",
+    "vec3 col=u_color*light;",
+    "if(u_kind==1){",
+    "float gx=min(fract(v_world.x*0.5),1.0-fract(v_world.x*0.5));",
+    "float gz=min(fract(v_world.z*0.5),1.0-fract(v_world.z*0.5));",
+    "float line=min(gx,gz);",
+    "if(n.y>0.7) col=mix(col,vec3(0.03,0.24,0.38),1.0-smoothstep(0.0,0.028,line));",
+    "}",
+    "if(u_kind==2){",
+    "float pulse=0.5+0.5*sin(v_world.x*4.0+v_world.z*3.0);",
+    "col+=u_color*pulse*0.08;",
+    "}",
+    "col+=u_color*u_emissive;",
+    "float d=length(v_world-u_cam);",
+    "float fog=clamp((d-22.0)/55.0,0.0,1.0);",
+    "col=mix(col,vec3(0.025,0.055,0.13),fog*fog);",
+    "o_frag=vec4(col,1.0);",
+    "}"
+  ]);
+
+  var skyVS = addShaderSource("skyvs", [
+    "#version 300 es",
+    "in vec2 a_pos;",
+    "out vec2 v_uv;",
+    "void main(){",
+    "v_uv=a_pos;",
+    "gl_Position=vec4(a_pos,0.999,1.0);",
+    "}"
+  ]);
+
+  var skyFS = addShaderSource("skyfs", [
+    "#version 300 es",
+    "precision highp float;",
+    "in vec2 v_uv;",
+    "uniform float u_time;",
+    "uniform float u_yaw;",
+    "uniform float u_pitch;",
+    "uniform float u_aspect;",
+    "out vec4 o_frag;",
+    "void main(){",
+    "vec2 uv=v_uv;",
+    "float h=uv.y*0.5+0.5;",
+    "vec3 low=vec3(0.018,0.035,0.10);",
+    "vec3 high=vec3(0.06,0.12,0.30);",
+    "vec3 col=mix(low,high,smoothstep(0.0,1.0,h));",
+    "float band=0.5+0.5*sin(uv.x*3.0+u_yaw*0.7+u_time*0.18);",
+    "col+=vec3(0.015,0.04,0.11)*band*(1.0-h);",
+    "float star=fract(sin(dot(floor((uv+1.0)*180.0),vec2(12.9898,78.233)))*43758.5453);",
+    "float stars=step(0.995,star)*smoothstep(-0.05,0.75,h);",
+    "col+=vec3(0.4,0.8,1.0)*stars;",
+    "float glow=pow(max(0.0,1.0-length(uv-vec2(-0.25+sin(u_time*0.12)*0.15,0.25))),9.0);",
+    "col+=vec3(0.08,0.38,0.8)*glow;",
+    "o_frag=vec4(col,1.0);",
+    "}"
+  ]);
+
+  function compile(source, type) {
+    var shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    return shader;
+  }
+
+  function buildProgram(vs, fs, attributes) {
+    var program = gl.createProgram();
+    var i;
+    gl.attachShader(program, compile(vs, gl.VERTEX_SHADER));
+    gl.attachShader(program, compile(fs, gl.FRAGMENT_SHADER));
+    for (i = 0; i < attributes.length; i++) {
+      gl.bindAttribLocation(program, i, attributes[i]);
+    }
+    gl.linkProgram(program);
+    return program;
+  }
+
+  function uniforms(program) {
+    var output = {};
+    var count = gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS);
+    var i;
+    var item;
+    for (i = 0; i < count; i++) {
+      item = gl.getActiveUniform(program, i);
+      output[item.name] = gl.getUniformLocation(program, item.name);
+    }
+    return output;
+  }
+
+  var solidProgram = buildProgram(solidVS, solidFS, ["a_pos", "a_nrm"]);
+  var skyProgram = buildProgram(skyVS, skyFS, ["a_pos"]);
+  var solidU = uniforms(solidProgram);
+  var skyU = uniforms(skyProgram);
+
+  var cubePos = new Float32Array([
+    -0.5,-0.5, 0.5, 0.5,-0.5, 0.5, 0.5, 0.5, 0.5,-0.5, 0.5, 0.5,
+    -0.5,-0.5,-0.5,-0.5, 0.5,-0.5, 0.5, 0.5,-0.5, 0.5,-0.5,-0.5,
+    -0.5, 0.5,-0.5,-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5,-0.5,
+    -0.5,-0.5,-0.5, 0.5,-0.5,-0.5, 0.5,-0.5, 0.5,-0.5,-0.5, 0.5,
+     0.5,-0.5,-0.5, 0.5, 0.5,-0.5, 0.5, 0.5, 0.5, 0.5,-0.5, 0.5,
+    -0.5,-0.5,-0.5,-0.5,-0.5, 0.5,-0.5, 0.5, 0.5,-0.5, 0.5,-0.5
+  ]);
+
+  var cubeNrm = new Float32Array([
+     0,0,1, 0,0,1, 0,0,1, 0,0,1,
+     0,0,-1, 0,0,-1, 0,0,-1, 0,0,-1,
+     0,1,0, 0,1,0, 0,1,0, 0,1,0,
+     0,-1,0, 0,-1,0, 0,-1,0, 0,-1,0,
+     1,0,0, 1,0,0, 1,0,0, 1,0,0,
+    -1,0,0,-1,0,0,-1,0,0,-1,0,0
+  ]);
+
+  var cubeIdx = new Uint16Array([
+    0,1,2,0,2,3,
+    4,5,6,4,6,7,
+    8,9,10,8,10,11,
+    12,13,14,12,14,15,
+    16,17,18,16,18,19,
+    20,21,22,20,22,23
+  ]);
+
+  function createCube() {
+    var vao = gl.createVertexArray();
+    var buffer;
+
+    gl.bindVertexArray(vao);
+
+    buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, cubePos, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+
+    buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, cubeNrm, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(1);
+    gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 0, 0);
+
+    buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, cubeIdx, gl.STATIC_DRAW);
+
+    gl.bindVertexArray(null);
+    return vao;
+  }
+
+  function createQuad() {
+    var vao = gl.createVertexArray();
+    var buffer;
+
+    gl.bindVertexArray(vao);
+
+    buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+      -1,-1,
+       1,-1,
+       1, 1,
+      -1, 1
+    ]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+
+    buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array([0,1,2,0,2,3]), gl.STATIC_DRAW);
+
+    gl.bindVertexArray(null);
+    return vao;
+  }
+
+  var cubeVao = createCube();
+  var quadVao = createQuad();
+
+  var model = mat4.create();
+  var view = mat4.create();
+  var projection = mat4.create();
+  var viewProjection = mat4.create();
+  var mvp = mat4.create();
+
+  function material(r, g, b, emissive, kind) {
+    return {
+      color: [r / 255, g / 255, b / 255],
+      emissive: emissive || 0,
+      kind: kind || 0
+    };
+  }
+
+  var MAT = {
+    floor: material(22, 58, 90, 0.02, 1),
+    wall: material(30, 62, 96, 0.03, 2),
+    platform: material(40, 95, 130, 0.04, 2),
+    trim: material(17, 145, 207, 0.48, 0),
+    pad: material(28, 200, 255, 1.0, 0),
+    enemy: material(145, 30, 74, 0.3, 2),
+    enemyGlow: material(255, 40, 97, 1.25, 0),
+    pickupHealth: material(255, 69, 103, 1.0, 0),
+    pickupEnergy: material(46, 238, 255, 1.0, 0),
+    gun: material(37, 68, 94, 0.15, 2),
+    gunGlow: material(57, 235, 255, 1.3, 0),
+    yellow: material(255, 191, 69, 1.1, 0),
+    white: material(195, 249, 255, 1.3, 0)
+  };
+
+  var solids = [];
+  var decorations = [];
+  var movingPlatforms = [];
+  var pads = [];
+  var pickups = [];
+  var enemies = [];
+  var bullets = [];
+  var particles = [];
+  var tracers = [];
+
+  function addBox(x, y, z, sx, sy, sz, mat, solid) {
+    var box = {
+      x: x,
+      y: y,
+      z: z,
+      sx: sx,
+      sy: sy,
+      sz: sz,
+      mat: mat
+    };
+
+    decorations.push(box);
+
+    if (solid) {
+      solids.push(box);
+    }
+
+    return box;
+  }
+
+  function addMoving(x, y, z, sx, sy, sz, axis, range, speed, mat) {
+    var box = addBox(x, y, z, sx, sy, sz, mat, true);
+
+    movingPlatforms.push({
+      box: box,
+      x: x,
+      y: y,
+      z: z,
+      axis: axis,
+      range: range,
+      speed: speed,
+      phase: Math.random() * Math.PI * 2
+    });
+  }
+
+  function addPad(x, z) {
+    var padBox = addBox(x, 0.13, z, 2.7, 0.26, 2.7, MAT.pad, true);
+    pads.push({
+      x: x,
+      y: 0.26,
+      z: z,
+      box: padBox,
+      glow: Math.random() * 6
+    });
+  }
+
+  function addPickup(x, y, z, type) {
+    pickups.push({
+      x: x,
+      y: y,
+      z: z,
+      baseY: y,
+      type: type,
+      phase: Math.random() * 6.28,
+      alive: true
+    });
+  }
+
+  function buildArena() {
+    addBox(0, -1.0, 0, 54, 2, 54, MAT.floor, true);
+
+    addBox(-26.5, 4, 0, 1, 8, 54, MAT.wall, true);
+    addBox(26.5, 4, 0, 1, 8, 54, MAT.wall, true);
+    addBox(0, 4, -26.5, 54, 8, 1, MAT.wall, true);
+    addBox(0, 4, 26.5, 54, 8, 1, MAT.wall, true);
+
+    addBox(-25.8, 4.2, 0, 0.15, 0.25, 49, MAT.trim, false);
+    addBox(25.8, 4.2, 0, 0.15, 0.25, 49, MAT.trim, false);
+    addBox(0, 4.2, -25.8, 49, 0.25, 0.15, MAT.trim, false);
+    addBox(0, 4.2, 25.8, 49, 0.25, 0.15, MAT.trim, false);
+
+    addBox(0, 0.48, -4, 10, 0.96, 7, MAT.platform, true);
+    addBox(-10, 0.52, 6, 6, 1.04, 5, MAT.platform, true);
+    addBox(11, 0.52, 7, 6, 1.04, 5, MAT.platform, true);
+    addBox(10, 0.52, -12, 6, 1.04, 6, MAT.platform, true);
+    addBox(-12, 0.52, -14, 6, 1.04, 5, MAT.platform, true);
+
+    addBox(-16, 1.18, 1, 4, 0.55, 3, MAT.platform, true);
+    addBox(-19, 2.0, -3, 3, 0.55, 3, MAT.platform, true);
+    addBox(-19, 2.85, -7, 3, 0.55, 3, MAT.platform, true);
+
+    addBox(16, 1.18, -1, 4, 0.55, 3, MAT.platform, true);
+    addBox(19, 2.0, 3, 3, 0.55, 3, MAT.platform, true);
+    addBox(19, 2.85, 7, 3, 0.55, 3, MAT.platform, true);
+
+    addBox(-4, 2.0, 12, 5, 0.55, 4, MAT.platform, true);
+    addBox(4, 3.0, 15, 4, 0.55, 4, MAT.platform, true);
+    addBox(12, 4.0, 13, 4, 0.55, 4, MAT.platform, true);
+
+    addBox(2, 2.2, -18, 5, 0.55, 4, MAT.platform, true);
+    addBox(-5, 3.15, -19, 4, 0.55, 4, MAT.platform, true);
+    addBox(-12, 4.0, -18, 4, 0.55, 4, MAT.platform, true);
+
+    addBox(0, 4.8, 0, 6, 0.65, 6, MAT.platform, true);
+    addBox(0, 7.2, 0, 2.5, 0.55, 2.5, MAT.trim, true);
+
+    addBox(-5, 1.25, -2, 1.3, 1.5, 1.3, MAT.wall, true);
+    addBox(5, 1.25, -2, 1.3, 1.5, 1.3, MAT.wall, true);
+    addBox(-5, 1.25, 3, 1.3, 1.5, 1.3, MAT.wall, true);
+    addBox(5, 1.25, 3, 1.3, 1.5, 1.3, MAT.wall, true);
+
+    addBox(-5, 2.1, -2, 1.55, 0.12, 1.55, MAT.trim, false);
+    addBox(5, 2.1, -2, 1.55, 0.12, 1.55, MAT.trim, false);
+    addBox(-5, 2.1, 3, 1.55, 0.12, 1.55, MAT.trim, false);
+    addBox(5, 2.1, 3, 1.55, 0.12, 1.55, MAT.trim, false);
+
+    addMoving(-6, 3.2, -9, 4.6, 0.5, 3.2, "x", 7, 0.65, MAT.trim);
+    addMoving(8, 4.8, -4, 3.8, 0.5, 3.2, "z", 8, 0.52, MAT.trim);
+    addMoving(-3, 5.8, 9, 4.2, 0.5, 3.2, "x", 8, 0.58, MAT.trim);
+
+    addPad(-14, 10);
+    addPad(14, -10);
+    addPad(0, -11);
+
+    addPickup(-10, 1.55, 6, "energy");
+    addPickup(11, 1.55, 7, "health");
+    addPickup(-19, 3.65, -7, "energy");
+    addPickup(19, 3.65, 7, "health");
+    addPickup(0, 5.75, 0, "energy");
+    addPickup(0, 8.2, 0, "health");
+
+    addBox(0, 8.6, 0, 0.25, 2.5, 0.25, MAT.trim, false);
+    addBox(0, 10.1, 0, 1.8, 0.18, 1.8, MAT.yellow, false);
+  }
+
+  buildArena();
+
+  var player = {
+    x: 0,
+    y: 0.04,
+    z: 15,
+    vx: 0,
+    vy: 0,
+    vz: 0,
+    yaw: 0,
+    pitch: -0.08,
+    radius: 0.32,
+    height: 1.68,
+    onGround: false,
+    jumps: 2,
+    health: 100,
+    energy: 100,
+    dashTime: 0,
+    dashCool: 0,
+    dashX: 0,
+    dashZ: 0,
+    padCool: 0,
+    invuln: 0
+  };
+
+  var keys = {};
+  var firing = false;
+  var started = false;
+  var locked = false;
+  var gameTime = 0;
+  var fireCool = 0;
+  var hitTime = 0;
+  var hurtTime = 0;
+  var score = 0;
+  var wave = 0;
+  var waveState = 2.2;
+  var hudTimer = 0;
+  var messageTimer = 0;
+
+  var spawnPoints = [
+    [-18, 2.5, -12],
+    [18, 2.5, 12],
+    [-18, 2.5, 9],
+    [18, 2.5, -8],
+    [-8, 4.0, 15],
+    [8, 4.0, -18],
+    [0, 6.4, 0],
+    [-13, 3.4, -17],
+    [13, 3.4, 14]
+  ];
+
+  function showMessage(text, time) {
+    messageEl.textContent = text;
+    messageEl.classList.add("show");
+    messageTimer = time || 1.4;
+  }
+
+  function getEye() {
+    return [player.x, player.y + 1.4, player.z];
+  }
+
+  function getForward() {
+    return [
+      Math.sin(player.yaw) * Math.cos(player.pitch),
+      Math.sin(player.pitch),
+      -Math.cos(player.yaw) * Math.cos(player.pitch)
+    ];
+  }
+
+  function length3(x, y, z) {
+    return Math.sqrt(x * x + y * y + z * z);
+  }
+
+  function collides(x, y, z) {
+    var i;
+    var b;
+    var minX = x - player.radius;
+    var maxX = x + player.radius;
+    var minY = y;
+    var maxY = y + player.height;
+    var minZ = z - player.radius;
+    var maxZ = z + player.radius;
+
+    for (i = 0; i < solids.length; i++) {
+      b = solids[i];
+      if (
+        maxX > b.x - b.sx * 0.5 &&
+        minX < b.x + b.sx * 0.5 &&
+        maxY > b.y - b.sy * 0.5 &&
+        minY < b.y + b.sy * 0.5 &&
+        maxZ > b.z - b.sz * 0.5 &&
+        minZ < b.z + b.sz * 0.5
+      ) {
+        return true;
+      }
+    }
+
+    return false;
+  }
+
+  function moveAxis(axis, amount) {
+    var stepSize = 0.08;
+    var count = Math.ceil(Math.abs(amount) / stepSize);
+    var step;
+    var i;
+    var old;
+
+    if (count < 1) return;
+
+    step = amount / count;
+
+    for (i = 0; i < count; i++) {
+      old = player[axis];
+      player[axis] += step;
+
+      if (collides(player.x, player.y, player.z)) {
+        player[axis] = old;
+
+        if (axis === "y") {
+          if (step < 0) {
+            player.onGround = true;
+            player.jumps = 2;
+          }
+          player.vy = 0;
+        }
+
+        break;
+      }
+    }
+  }
+
+  function tryJump() {
+    if (!started || !locked) return;
+
+    if (player.jumps > 0) {
+      player.vy = player.jumps === 2 ? 7.5 : 6.8;
+      player.jumps--;
+      player.onGround = false;
+      sound(player.jumps === 1 ? 260 : 360, 0.12, 0.14, "triangle", 550);
+      spawnBurst(player.x, player.y + 0.08, player.z, [0.18, 0.85, 1], 8, 2.5);
+    }
+  }
+
+  function tryDash() {
+    var forwardX;
+    var forwardZ;
+    var sideX;
+    var sideZ;
+    var x = 0;
+    var z = 0;
+    var len;
+
+    if (!started || !locked) return;
+    if (player.dashCool > 0 || player.energy < 24) return;
+
+    forwardX = Math.sin(player.yaw);
+    forwardZ = -Math.cos(player.yaw);
+    sideX = Math.cos(player.yaw);
+    sideZ = Math.sin(player.yaw);
+
+    if (keys.KeyW) {
+      x += forwardX;
+      z += forwardZ;
+    }
+
+    if (keys.KeyS) {
+      x -= forwardX;
+      z -= forwardZ;
+    }
+
+    if (keys.KeyA) {
+      x -= sideX;
+      z -= sideZ;
+    }
+
+    if (keys.KeyD) {
+      x += sideX;
+      z += sideZ;
+    }
+
+    len = Math.sqrt(x * x + z * z);
+
+    if (len < 0.01) {
+      x = forwardX;
+      z = forwardZ;
+      len = 1;
+    }
+
+    player.dashX = x / len;
+    player.dashZ = z / len;
+    player.dashTime = 0.17;
+    player.dashCool = 0.82;
+    player.energy -= 24;
+
+    sound(170, 0.18, 0.16, "sawtooth", 700);
+    spawnBurst(player.x, player.y + 0.8, player.z, [0.1, 0.85, 1], 18, 5.5);
+  }
+
+  function updateMovingPlatforms() {
+    var i;
+    var p;
+    var value;
+
+    for (i = 0; i < movingPlatforms.length; i++) {
+      p = movingPlatforms[i];
+      value = Math.sin(gameTime * p.speed + p.phase) * p.range;
+
+      p.box.x = p.x;
+      p.box.y = p.y;
+      p.box.z = p.z;
+
+      if (p.axis === "x") p.box.x += value;
+      if (p.axis === "y") p.box.y += value;
+      if (p.axis === "z") p.box.z += value;
+    }
+  }
+
+  function checkPads(dt) {
+    var i;
+    var p;
+    var dx;
+    var dz;
+
+    if (player.padCool > 0) {
+      player.padCool -= dt;
+      return;
+    }
+
+    for (i = 0; i < pads.length; i++) {
+      p = pads[i];
+      dx = player.x - p.x;
+      dz = player.z - p.z;
+
+      if (dx * dx + dz * dz < 1.5 && player.y < 0.8) {
+        player.vy = 12.5;
+        player.jumps = 1;
+        player.padCool = 0.34;
+        sound(140, 0.25, 0.2, "sine", 920);
+        spawnBurst(p.x, 0.6, p.z, [0.1, 0.9, 1], 28, 7);
+        showMessage("PHASE LAUNCH", 0.7);
+        break;
+      }
+    }
+  }
+
+  function updatePickups(dt) {
+    var i;
+    var item;
+    var dx;
+    var dy;
+    var dz;
+
+    for (i = pickups.length - 1; i >= 0; i--) {
+      item = pickups[i];
+      item.phase += dt * 2.2;
+      item.y = item.baseY + Math.sin(item.phase) * 0.22;
+
+      dx = player.x - item.x;
+      dy = player.y + 0.8 - item.y;
+      dz = player.z - item.z;
+
+      if (dx * dx + dy * dy + dz * dz < 1.3) {
+        if (item.type === "health") {
+          player.health = Math.min(100, player.health + 32);
+          showMessage("VITALITY RESTORED", 0.9);
+          sound(420, 0.18, 0.14, "sine", 900);
+          spawnBurst(item.x, item.y, item.z, [1, 0.18, 0.35], 18, 4);
+        } else {
+          player.energy = Math.min(100, player.energy + 45);
+          showMessage("ENERGY OVERCHARGE", 0.9);
+          sound(280, 0.19, 0.14, "triangle", 1000);
+          spawnBurst(item.x, item.y, item.z, [0.1, 0.9, 1], 18, 4);
+        }
+
+        pickups.splice(i, 1);
+      }
+    }
+  }
+
+  function spawnEnemy(x, y, z, type) {
+    enemies.push({
+      x: x,
+      y: y,
+      z: z,
+      baseY: y,
+      vx: 0,
+      vz: 0,
+      yaw: 0,
+      hp: type === "turret" ? 115 + wave * 10 : 68 + wave * 7,
+      maxHp: type === "turret" ? 115 + wave * 10 : 68 + wave * 7,
+      type: type,
+      phase: Math.random() * 6.28,
+      cool: 0.8 + Math.random() * 1.5,
+      bob: Math.random() * 6.28,
+      dead: false,
+      flash: 0
+    });
+  }
+
+  function startWave() {
+    var count = Math.min(4 + wave * 2, 13);
+    var i;
+    var point;
+    var type;
+
+    wave++;
+    waveState = 0;
+
+    for (i = 0; i < count; i++) {
+      point = spawnPoints[(i * 3 + wave * 2) % spawnPoints.length];
+      type = (i + wave) % 4 === 0 ? "turret" : "drone";
+      spawnEnemy(point[0], point[1], point[2], type);
+    }
+
+    showMessage("WAVE " + wave + " ENGAGED", 1.8);
+    sound(120, 0.35, 0.18, "sawtooth", 420);
+  }
+
+  function damagePlayer(amount) {
+    if (player.invuln > 0) return;
+
+    player.health -= amount;
+    player.invuln = 0.3;
+    hurtTime = 0.35;
+    sound(95, 0.2, 0.2, "sawtooth", 35);
+    noise(0.08, 0.05);
+
+    if (player.health <= 0) {
+      player.health = 100;
+      player.energy = 100;
+      player.x = 0;
+      player.y = 0.06;
+      player.z = 15;
+      player.vy = 0;
+      player.dashTime = 0;
+      player.invuln = 1.5;
+      bullets.length = 0;
+      showMessage("RIFT RECONSTRUCTION", 2);
+      sound(80, 0.5, 0.22, "sawtooth", 30);
+    }
+  }
+
+  function enemyShoot(enemy) {
+    var eye = getEye();
+    var sx = enemy.x;
+    var sy = enemy.y + 0.1;
+    var sz = enemy.z;
+    var dx = eye[0] - sx;
+    var dy = eye[1] - sy;
+    var dz = eye[2] - sz;
+    var len = length3(dx, dy, dz);
+
+    if (len < 0.01) return;
+
+    bullets.push({
+      x: sx,
+      y: sy,
+      z: sz,
+      vx: dx / len * 17,
+      vy: dy / len * 17,
+      vz: dz / len * 17,
+      life: 2.5,
+      enemy: true
+    });
+
+    sound(190, 0.11, 0.055, "square", 95);
+  }
+
+  function updateEnemies(dt) {
+    var i;
+    var e;
+    var dx;
+    var dz;
+    var dist;
+    var speed;
+    var moveX;
+    var moveZ;
+
+    for (i = enemies.length - 1; i >= 0; i--) {
+      e = enemies[i];
+
+      if (e.dead) {
+        spawnBurst(e.x, e.y, e.z, [1, 0.1, 0.25], 34, 6.5);
+        spawnBurst(e.x, e.y, e.z, [0.1, 0.85, 1], 18, 5);
+        score += 125 + wave * 20;
+        sound(115, 0.27, 0.17, "sawtooth", 35);
+        noise(0.09, 0.08);
+        enemies.splice(i, 1);
+        continue;
+      }
+
+      dx = player.x - e.x;
+      dz = player.z - e.z;
+      dist = Math.sqrt(dx * dx + dz * dz);
+      e.yaw = Math.atan2(dx, dz);
+      e.flash -= dt;
+
+      if (e.type === "drone") {
+        e.bob += dt * 2.1;
+        e.y = e.baseY + Math.sin(e.bob) * 0.38;
+
+        if (dist > 8) {
+          speed = 1.4 + wave * 0.03;
+          moveX = dx / Math.max(dist, 0.01) * speed * dt;
+          moveZ = dz / Math.max(dist, 0.01) * speed * dt;
+          e.x += moveX;
+          e.z += moveZ;
+        } else if (dist < 4.5) {
+          e.x -= dx / Math.max(dist, 0.01) * dt;
+          e.z -= dz / Math.max(dist, 0.01) * dt;
+        }
+
+        e.x += Math.sin(e.bob * 0.8 + e.phase) * dt * 0.75;
+        e.z += Math.cos(e.bob * 0.7 + e.phase) * dt * 0.75;
+      }
+
+      e.x = Math.max(-23, Math.min(23, e.x));
+      e.z = Math.max(-23, Math.min(23, e.z));
+
+      e.cool -= dt;
+
+      if (dist < 31 && e.cool <= 0) {
+        enemyShoot(e);
+        e.cool = e.type === "turret" ? 0.72 : 1.15 + Math.random() * 0.45;
+      }
+    }
+  }
+
+  function pointInsideSolid(x, y, z) {
+    var i;
+    var b;
+
+    for (i = 0; i < solids.length; i++) {
+      b = solids[i];
+      if (
+        x > b.x - b.sx * 0.5 &&
+        x < b.x + b.sx * 0.5 &&
+        y > b.y - b.sy * 0.5 &&
+        y < b.y + b.sy * 0.5 &&
+        z > b.z - b.sz * 0.5 &&
+        z < b.z + b.sz * 0.5
+      ) {
+        return true;
+      }
+    }
+
+    return false;
+  }
+
+  function updateBullets(dt) {
+    var i;
+    var b;
+    var dx;
+    var dy;
+    var dz;
+
+    for (i = bullets.length - 1; i >= 0; i--) {
+      b = bullets[i];
+      b.life -= dt;
+      b.x += b.vx * dt;
+      b.y += b.vy * dt;
+      b.z += b.vz * dt;
+
+      if (b.life <= 0 || pointInsideSolid(b.x, b.y, b.z)) {
+        bullets.splice(i, 1);
+        continue;
+      }
+
+      dx = b.x - player.x;
+      dy = b.y - (player.y + 0.85);
+      dz = b.z - player.z;
+
+      if (dx * dx + dy * dy + dz * dz < 0.58) {
+        damagePlayer(11 + wave);
+        spawnBurst(b.x, b.y, b.z, [1, 0.1, 0.3], 10, 3.5);
+        bullets.splice(i, 1);
+      }
+    }
+  }
+
+  function raySphere(ox, oy, oz, dx, dy, dz, cx, cy, cz, radius) {
+    var lx = ox - cx;
+    var ly = oy - cy;
+    var lz = oz - cz;
+    var b = lx * dx + ly * dy + lz * dz;
+    var c = lx * lx + ly * ly + lz * lz - radius * radius;
+    var h = b * b - c;
+    var t;
+
+    if (h < 0) return -1;
+
+    h = Math.sqrt(h);
+    t = -b - h;
+
+    if (t < 0) t = -b + h;
+    return t < 0 ? -1 : t;
+  }
+
+  function rayBox(ox, oy, oz, dx, dy, dz, box, maxDistance) {
+    var minX = box.x - box.sx * 0.5;
+    var maxX = box.x + box.sx * 0.5;
+    var minY = box.y - box.sy * 0.5;
+    var maxY = box.y + box.sy * 0.5;
+    var minZ = box.z - box.sz * 0.5;
+    var maxZ = box.z + box.sz * 0.5;
+    var tMin = 0;
+    var tMax = maxDistance;
+    var t1;
+    var t2;
+    var temp;
+
+    function slab(origin, direction, low, high) {
+      if (Math.abs(direction) < 0.00001) {
+        if (origin < low || origin > high) return null;
+        return [0, maxDistance];
+      }
+
+      t1 = (low - origin) / direction;
+      t2 = (high - origin) / direction;
+
+      if (t1 > t2) {
+        temp = t1;
+        t1 = t2;
+        t2 = temp;
+      }
+
+      return [t1, t2];
+    }
+
+    var sx = slab(ox, dx, minX, maxX);
+    var sy = slab(oy, dy, minY, maxY);
+    var sz = slab(oz, dz, minZ, maxZ);
+
+    if (!sx || !sy || !sz) return -1;
+
+    tMin = Math.max(tMin, sx[0], sy[0], sz[0]);
+    tMax = Math.min(tMax, sx[1], sy[1], sz[1]);
+
+    if (tMax < tMin || tMin > maxDistance) return -1;
+    return tMin;
+  }
+
+  function nearestWall(ox, oy, oz, dx, dy, dz, maxDistance) {
+    var i;
+    var t;
+    var nearest = maxDistance;
+
+    for (i = 0; i < solids.length; i++) {
+      t = rayBox(ox, oy, oz, dx, dy, dz, solids[i], maxDistance);
+      if (t >= 0 && t < nearest) {
+        nearest = t;
+      }
+    }
+
+    return nearest;
+  }
+
+  function spawnParticle(x, y, z, vx, vy, vz, color, life, size) {
+    if (particles.length > 290) particles.shift();
+
+    particles.push({
+      x: x,
+      y: y,
+      z: z,
+      vx: vx,
+      vy: vy,
+      vz: vz,
+      color: color,
+      life: life,
+      maxLife: life,
+      size: size
+    });
+  }
+
+  function spawnBurst(x, y, z, color, count, power) {
+    var i;
+    var dx;
+    var dy;
+    var dz;
+    var len;
+
+    for (i = 0; i < count; i++) {
+      dx = Math.random() * 2 - 1;
+      dy = Math.random() * 2 - 1;
+      dz = Math.random() * 2 - 1;
+      len = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
+
+      spawnParticle(
+        x,
+        y,
+        z,
+        dx / len * (Math.random() * power),
+        dy / len * (Math.random() * power),
+        dz / len * (Math.random() * power),
+        color,
+        0.25 + Math.random() * 0.5,
+        0.04 + Math.random() * 0.08
+      );
+    }
+  }
+
+  function updateParticles(dt) {
+    var i;
+    var p;
+
+    for (i = particles.length - 1; i >= 0; i--) {
+      p = particles[i];
+      p.life -= dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.z += p.vz * dt;
+      p.vy -= 5.0 * dt;
+      p.vx *= 0.98;
+      p.vz *= 0.98;
+
+      if (p.life <= 0) {
+        particles.splice(i, 1);
+      }
+    }
+
+    for (i = tracers.length - 1; i >= 0; i--) {
+      tracers[i].life -= dt;
+      if (tracers[i].life <= 0) {
+        tracers.splice(i, 1);
+      }
+    }
+  }
+
+  function shoot() {
+    var eye;
+    var dir;
+    var wallDistance;
+    var nearestEnemy = null;
+    var nearestDistance;
+    var i;
+    var e;
+    var t;
+    var hitX;
+    var hitY;
+    var hitZ;
+
+    if (fireCool > 0 || player.energy < 7 || !locked) return;
+
+    eye = getEye();
+    dir = getForward();
+    wallDistance = nearestWall(eye[0], eye[1], eye[2], dir[0], dir[1], dir[2], 60);
+    nearestDistance = wallDistance;
+
+    for (i = 0; i < enemies.length; i++) {
+      e = enemies[i];
+      if (e.dead) continue;
+
+      t = raySphere(eye[0], eye[1], eye[2], dir[0], dir[1], dir[2], e.x, e.y, e.z, e.type === "turret" ? 0.72 : 0.62);
+
+      if (t >= 0 && t < nearestDistance) {
+        nearestDistance = t;
+        nearestEnemy = e;
+      }
+    }
+
+    hitX = eye[0] + dir[0] * nearestDistance;
+    hitY = eye[1] + dir[1] * nearestDistance;
+    hitZ = eye[2] + dir[2] * nearestDistance;
+
+    tracers.push({
+      x1: eye[0],
+      y1: eye[1] - 0.12,
+      z1: eye[2],
+      x2: hitX,
+      y2: hitY,
+      z2: hitZ,
+      life: 0.075,
+      color: [0.15, 0.9, 1]
+    });
+
+    player.energy -= 7;
+    fireCool = 0.105;
+    sound(430, 0.09, 0.075, "square", 130);
+
+    if (nearestEnemy) {
+      nearestEnemy.hp -= 31;
+      nearestEnemy.flash = 0.1;
+      hitTime = 0.15;
+      score += 15;
+      sound(780, 0.06, 0.08, "triangle", 1250);
+      spawnBurst(hitX, hitY, hitZ, [0.2, 0.95, 1], 10, 3.2);
+
+      if (nearestEnemy.hp <= 0) {
+        nearestEnemy.dead = true;
+      }
+    } else {
+      spawnBurst(hitX, hitY, hitZ, [0.08, 0.55, 1], 4, 1.5);
+    }
+  }
+
+  function updateAim() {
+    var eye = getEye();
+    var dir = getForward();
+    var wall = nearestWall(eye[0], eye[1], eye[2], dir[0], dir[1], dir[2], 50);
+    var i;
+    var e;
+    var hit = false;
+    var t;
+
+    for (i = 0; i < enemies.length; i++) {
+      e = enemies[i];
+      if (e.dead) continue;
+
+      t = raySphere(eye[0], eye[1], eye[2], dir[0], dir[1], dir[2], e.x, e.y, e.z, 0.7);
+
+      if (t >= 0 && t < wall) {
+        hit = true;
+        break;
+      }
+    }
+
+    if (hit) crosshair.classList.add("enemy");
+    else crosshair.classList.remove("enemy");
+  }
+
+  function updatePlayer(dt) {
+    var moveF = 0;
+    var moveS = 0;
+    var length;
+    var forwardX;
+    var forwardZ;
+    var sideX;
+    var sideZ;
+    var speed;
+    var dx;
+    var dz;
+
+    if (player.invuln > 0) player.invuln -= dt;
+    if (player.dashCool > 0) player.dashCool -= dt;
+    if (fireCool > 0) fireCool -= dt;
+    if (hitTime > 0) hitTime -= dt;
+    if (hurtTime > 0) hurtTime -= dt;
+
+    player.energy = Math.min(100, player.energy + dt * 18);
+
+    if (keys.KeyW) moveF += 1;
+    if (keys.KeyS) moveF -= 1;
+    if (keys.KeyA) moveS -= 1;
+    if (keys.KeyD) moveS += 1;
+
+    length = Math.sqrt(moveF * moveF + moveS * moveS);
+
+    if (length > 0) {
+      moveF /= length;
+      moveS /= length;
+    }
+
+    forwardX = Math.sin(player.yaw);
+    forwardZ = -Math.cos(player.yaw);
+    sideX = Math.cos(player.yaw);
+    sideZ = Math.sin(player.yaw);
+
+    if (player.dashTime > 0) {
+      player.dashTime -= dt;
+      dx = player.dashX * 16 * dt;
+      dz = player.dashZ * 16 * dt;
+    } else {
+      speed = keys.ShiftLeft || keys.ShiftRight ? 7.2 : 4.6;
+      dx = (forwardX * moveF + sideX * moveS) * speed * dt;
+      dz = (forwardZ * moveF + sideZ * moveS) * speed * dt;
+    }
+
+    moveAxis("x", dx);
+    moveAxis("z", dz);
+
+    player.onGround = false;
+    player.vy -= 20.5 * dt;
+    moveAxis("y", player.vy * dt);
+
+    checkPads(dt);
+    updatePickups(dt);
+
+    if (player.y < -8) {
+      player.x = 0;
+      player.y = 0.1;
+      player.z = 15;
+      player.vy = 0;
+      player.health = Math.max(player.health, 50);
+      showMessage("RIFT RECOVERY", 1);
+    }
+
+    if (firing) shoot();
+  }
+
+  function updateGame(dt) {
+    gameTime += dt;
+    updateMovingPlatforms();
+    updatePlayer(dt);
+    updateEnemies(dt);
+    updateBullets(dt);
+    updateParticles(dt);
+    updateAim();
+
+    if (waveState > 0) {
+      waveState -= dt;
+
+      if (waveState <= 0) {
+        startWave();
+      }
+    } else if (enemies.length === 0) {
+      waveState = 2.6;
+      showMessage("RIFT STABILIZED", 1.2);
+      player.health = Math.min(100, player.health + 12);
+      player.energy = Math.min(100, player.energy + 30);
+    }
+
+    if (messageTimer > 0) {
+      messageTimer -= dt;
+      if (messageTimer <= 0) {
+        messageEl.classList.remove("show");
+      }
+    }
+
+    hudTimer -= dt;
+
+    if (hudTimer <= 0) {
+      hudTimer = 0.06;
+      updateHUD();
+    }
+  }
+
+  function updateHUD() {
+    var shownWave;
+
+    healthFill.style.width = Math.max(0, player.health) + "%";
+    energyFill.style.width = Math.max(0, player.energy) + "%";
+    healthNumber.textContent = Math.max(0, Math.ceil(player.health));
+    energyNumber.textContent = Math.ceil(player.energy);
+    weaponCharge.textContent = Math.ceil(player.energy);
+    scoreEl.textContent = ("000000" + score).slice(-6);
+
+    if (waveState > 0 && enemies.length === 0) {
+      shownWave = wave + 1;
+      waveInfo.textContent = "NEXT WAVE " + shownWave + " IN " + Math.max(0, waveState).toFixed(1);
+    } else {
+      waveInfo.textContent = "WAVE " + wave + " // HOSTILES " + enemies.length;
+    }
+  }
+
+  function beginSolid(eye, sun) {
+    gl.useProgram(solidProgram);
+    gl.bindVertexArray(cubeVao);
+    gl.uniform3f(solidU.u_cam, eye[0], eye[1], eye[2]);
+    gl.uniform3f(solidU.u_sun, sun[0], sun[1], sun[2]);
+  }
+
+  function drawBox(x, y, z, sx, sy, sz, mat, rotY, rotX) {
+    mat4.identity(model);
+    mat4.translate(model, model, [x, y, z]);
+
+    if (rotY) mat4.rotateY(model, model, rotY);
+    if (rotX) mat4.rotateX(model, model, rotX);
+
+    mat4.scale(model, model, [sx, sy, sz]);
+    mat4.multiply(mvp, viewProjection, model);
+
+    gl.uniformMatrix4fv(solidU.u_model, false, model);
+    gl.uniformMatrix4fv(solidU.u_mvp, false, mvp);
+    gl.uniform3f(solidU.u_color, mat.color[0], mat.color[1], mat.color[2]);
+    gl.uniform1f(solidU.u_emissive, mat.emissive);
+    gl.uniform1i(solidU.u_kind, mat.kind);
+    gl.drawElements(gl.TRIANGLES, 36, gl.UNSIGNED_SHORT, 0);
+  }
+
+  function drawBeam(x1, y1, z1, x2, y2, z2, width, mat) {
+    var dx = x2 - x1;
+    var dy = y2 - y1;
+    var dz = z2 - z1;
+    var len = length3(dx, dy, dz);
+    var yaw;
+    var pitch;
+
+    if (len < 0.001) return;
+
+    yaw = Math.atan2(dx, dz);
+    pitch = -Math.asin(dy / len);
+
+    drawBox(
+      (x1 + x2) * 0.5,
+      (y1 + y2) * 0.5,
+      (z1 + z2) * 0.5,
+      width,
+      width,
+      len,
+      mat,
+      yaw,
+      pitch
+    );
+  }
+
+  function drawEnemy(e) {
+    var baseMat = e.flash > 0 ? MAT.white : MAT.enemy;
+    var glowMat = e.flash > 0 ? MAT.white : MAT.enemyGlow;
+    var headX = e.x + Math.sin(e.yaw) * 0.43;
+    var headZ = e.z + Math.cos(e.yaw) * 0.43;
+
+    if (e.type === "turret") {
+      drawBox(e.x, e.y - 0.35, e.z, 1.1, 0.35, 1.1, baseMat, e.yaw, 0);
+      drawBox(e.x, e.y + 0.05, e.z, 0.82, 0.42, 0.82, baseMat, e.yaw, 0);
+      drawBox(headX, e.y + 0.12, headZ, 0.34, 0.22, 0.7, glowMat, e.yaw, 0);
+      drawBox(e.x, e.y + 0.48, e.z, 0.2, 0.2, 0.2, MAT.yellow, 0, 0);
+    } else {
+      drawBox(e.x, e.y, e.z, 0.92, 0.28, 0.78, baseMat, e.yaw, 0);
+      drawBox(headX, e.y + 0.1, headZ, 0.42, 0.22, 0.32, glowMat, e.yaw, 0);
+      drawBox(e.x, e.y - 0.38, e.z, 0.43, 0.18, 0.43, glowMat, e.yaw, 0);
+      drawBox(e.x - Math.cos(e.yaw) * 0.57, e.y, e.z + Math.sin(e.yaw) * 0.57, 0.56, 0.08, 0.16, baseMat, e.yaw, 0);
+      drawBox(e.x + Math.cos(e.yaw) * 0.57, e.y, e.z - Math.sin(e.yaw) * 0.57, 0.56, 0.08, 0.16, baseMat, e.yaw, 0);
+    }
+  }
+
+  function drawPickup(item) {
+    var spin = item.phase * 1.6;
+    var mat = item.type === "health" ? MAT.pickupHealth : MAT.pickupEnergy;
+
+    drawBox(item.x, item.y, item.z, 0.34, 0.34, 0.34, mat, spin, spin * 0.3);
+    drawBox(item.x, item.y, item.z, 0.65, 0.04, 0.65, mat, spin, 0);
+  }
+
+  function drawGun(eye) {
+    function part(x, y, z, sx, sy, sz, mat, ry, rx) {
+      mat4.identity(model);
+      mat4.translate(model, model, [x, y, z]);
+
+      if (ry) mat4.rotateY(model, model, ry);
+      if (rx) mat4.rotateX(model, model, rx);
+
+      mat4.scale(model, model, [sx, sy, sz]);
+      mat4.multiply(mvp, projection, model);
+
+      gl.uniformMatrix4fv(solidU.u_model, false, model);
+      gl.uniformMatrix4fv(solidU.u_mvp, false, mvp);
+      gl.uniform3f(solidU.u_color, mat.color[0], mat.color[1], mat.color[2]);
+      gl.uniform1f(solidU.u_emissive, mat.emissive);
+      gl.uniform1i(solidU.u_kind, mat.kind);
+      gl.drawElements(gl.TRIANGLES, 36, gl.UNSIGNED_SHORT, 0);
+    }
+
+    var kick = fireCool > 0 ? -0.12 : 0;
+    var bob = Math.sin(gameTime * 5) * 0.012;
+
+    gl.clear(gl.DEPTH_BUFFER_BIT);
+
+    part(0.48, -0.42 + bob, -0.78 + kick, 0.18, 0.16, 0.48, MAT.gun, -0.28, 0.05);
+    part(0.48, -0.34 + bob, -1.06 + kick, 0.1, 0.09, 0.28, MAT.gunGlow, -0.28, 0.05);
+    part(0.34, -0.55 + bob, -0.65 + kick, 0.12, 0.25, 0.12, MAT.gun, -0.38, -0.22);
+    part(0.58, -0.43 + bob, -0.82 + kick, 0.07, 0.07, 0.35, MAT.white, -0.28, 0.05);
+  }
+
+  function projectPoint(x, y, z) {
+    var clipX = viewProjection[0] * x + viewProjection[4] * y + viewProjection[8] * z + viewProjection[12];
+    var clipY = viewProjection[1] * x + viewProjection[5] * y + viewProjection[9] * z + viewProjection[13];
+    var clipW = viewProjection[3] * x + viewProjection[7] * y + viewProjection[11] * z + viewProjection[15];
+
+    if (clipW <= 0.01) return null;
+
+    return {
+      x: (clipX / clipW * 0.5 + 0.5) * screenW,
+      y: (-clipY / clipW * 0.5 + 0.5) * screenH,
+      w: clipW
+    };
+  }
+
+  function drawOverlay() {
+    var i;
+    var e;
+    var p;
+    var ratio;
+    var radarX = screenW - 84;
+    var radarY = screenH - 100;
+    var dx;
+    var dz;
+    var rx;
+    var rz;
+    var dist;
+    var alpha;
+
+    overlayCtx.clearRect(0, 0, screenW, screenH);
+
+    overlayCtx.save();
+
+    if (hurtTime > 0) {
+      overlayCtx.fillStyle = "rgba(255,20,60," + (hurtTime * 0.45) + ")";
+      overlayCtx.fillRect(0, 0, screenW, screenH);
+    }
+
+    for (i = 0; i < enemies.length; i++) {
+      e = enemies[i];
+      p = projectPoint(e.x, e.y + 0.9, e.z);
+
+      if (p && p.x > -80 && p.x < screenW + 80 && p.y > -30 && p.y < screenH + 30) {
+        ratio = Math.max(0, e.hp / e.maxHp);
+        overlayCtx.fillStyle = "rgba(0,0,0,0.7)";
+        overlayCtx.fillRect(p.x - 23, p.y - 25, 46, 5);
+        overlayCtx.fillStyle = e.type === "turret" ? "#ffbd48" : "#ff456d";
+        overlayCtx.fillRect(p.x - 22, p.y - 24, 44 * ratio, 3);
+      }
+    }
+
+    overlayCtx.translate(radarX, radarY);
+    overlayCtx.strokeStyle = "rgba(85,228,255,0.55)";
+    overlayCtx.lineWidth = 1;
+    overlayCtx.beginPath();
+    overlayCtx.arc(0, 0, 48, 0, Math.PI * 2);
+    overlayCtx.stroke();
+    overlayCtx.beginPath();
+    overlayCtx.moveTo(-48, 0);
+    overlayCtx.lineTo(48, 0);
+    overlayCtx.moveTo(0, -48);
+    overlayCtx.lineTo(0, 48);
+    overlayCtx.stroke();
+
+    overlayCtx.fillStyle = "#79f7ff";
+    overlayCtx.beginPath();
+    overlayCtx.moveTo(0, -7);
+    overlayCtx.lineTo(-5, 6);
+    overlayCtx.lineTo(5, 6);
+    overlayCtx.closePath();
+    overlayCtx.fill();
+
+    for (i = 0; i < enemies.length; i++) {
+      e = enemies[i];
+      dx = e.x - player.x;
+      dz = e.z - player.z;
+      dist = Math.sqrt(dx * dx + dz * dz);
+
+      if (dist < 38) {
+        rx = (dx * Math.cos(player.yaw) + dz * Math.sin(player.yaw)) * 1.18;
+        rz = (dx * Math.sin(player.yaw) - dz * Math.cos(player.yaw)) * 1.18;
+
+        overlayCtx.fillStyle = e.type === "turret" ? "#ffc55c" : "#ff426b";
+        overlayCtx.fillRect(rx - 2, rz - 2, 4, 4);
+      }
+    }
+
+    overlayCtx.restore();
+
+    if (hitTime > 0) {
+      alpha = hitTime / 0.15;
+      overlayCtx.strokeStyle = "rgba(220,255,255," + alpha + ")";
+      overlayCtx.lineWidth = 2;
+      overlayCtx.beginPath();
+      overlayCtx.moveTo(screenW * 0.5 - 15, screenH * 0.5 - 15);
+      overlayCtx.lineTo(screenW * 0.5 - 7, screenH * 0.5 - 7);
+      overlayCtx.moveTo(screenW * 0.5 + 15, screenH * 0.5 - 15);
+      overlayCtx.lineTo(screenW * 0.5 + 7, screenH * 0.5 - 7);
+      overlayCtx.moveTo(screenW * 0.5 - 15, screenH * 0.5 + 15);
+      overlayCtx.lineTo(screenW * 0.5 - 7, screenH * 0.5 + 7);
+      overlayCtx.moveTo(screenW * 0.5 + 15, screenH * 0.5 + 15);
+      overlayCtx.lineTo(screenW * 0.5 + 7, screenH * 0.5 + 7);
+      overlayCtx.stroke();
+    }
+  }
+
+  function render() {
+    var eye = getEye();
+    var forward = getForward();
+    var target = [
+      eye[0] + forward[0],
+      eye[1] + forward[1],
+      eye[2] + forward[2]
+    ];
+    var sun = [
+      Math.cos(gameTime * 0.18) * 0.6,
+      0.75,
+      Math.sin(gameTime * 0.18) * 0.4
+    ];
+    var i;
+    var item;
+    var e;
+    var p;
+    var tracer;
+    var particle;
+    var fade;
+    var particleMat;
+
+    mat4.perspective(projection, Math.PI / 2.45, screenW / Math.max(1, screenH), 0.06, 110);
+    mat4.lookAt(view, eye, target, [0, 1, 0]);
+    mat4.multiply(viewProjection, projection, view);
+
+    gl.viewport(0, 0, screenW, screenH);
+    gl.clearColor(0.01, 0.025, 0.07, 1);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+    gl.disable(gl.DEPTH_TEST);
+    gl.useProgram(skyProgram);
+    gl.uniform1f(skyU.u_time, gameTime);
+    gl.uniform1f(skyU.u_yaw, player.yaw);
+    gl.uniform1f(skyU.u_pitch, player.pitch);
+    gl.uniform1f(skyU.u_aspect, screenW / Math.max(1, screenH));
+    gl.bindVertexArray(quadVao);
+    gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0);
+    gl.enable(gl.DEPTH_TEST);
+
+    beginSolid(eye, sun);
+
+    for (i = 0; i < decorations.length; i++) {
+      item = decorations[i];
+      drawBox(item.x, item.y, item.z, item.sx, item.sy, item.sz, item.mat, 0, 0);
+    }
+
+    for (i = 0; i < pads.length; i++) {
+      p = pads[i];
+      drawBox(p.x, 0.34 + Math.sin(gameTime * 5 + p.glow) * 0.04, p.z, 2.2, 0.08, 2.2, MAT.white, gameTime * 0.5, 0);
+      drawBox(p.x, 0.48, p.z, 0.8, 0.05, 0.8, MAT.yellow, -gameTime, 0);
+    }
+
+    for (i = 0; i < pickups.length; i++) {
+      drawPickup(pickups[i]);
+    }
+
+    for (i = 0; i < enemies.length; i++) {
+      drawEnemy(enemies[i]);
+    }
+
+    for (i = 0; i < bullets.length; i++) {
+      item = bullets[i];
+      drawBox(item.x, item.y, item.z, 0.16, 0.16, 0.16, MAT.enemyGlow, gameTime * 4, gameTime * 2);
+    }
+
+    for (i = 0; i < tracers.length; i++) {
+      tracer = tracers[i];
+      drawBeam(tracer.x1, tracer.y1, tracer.z1, tracer.x2, tracer.y2, tracer.z2, 0.022, MAT.white);
+    }
+
+    for (i = 0; i < particles.length; i++) {
+      particle = particles[i];
+      fade = particle.life / particle.maxLife;
+      particleMat = {
+        color: particle.color,
+        emissive: fade * 1.3,
+        kind: 0
+      };
+
+      drawBox(
+        particle.x,
+        particle.y,
+        particle.z,
+        particle.size * fade,
+        particle.size * fade,
+        particle.size * fade,
+        particleMat,
+        gameTime * 3,
+        gameTime * 2
+      );
+    }
+
+    drawGun(eye);
+    drawOverlay();
+  }
+
+  function requestLock() {
+    initAudio();
+    world.requestPointerLock = world.requestPointerLock || world.mozRequestPointerLock;
+    if (world.requestPointerLock) {
+      world.requestPointerLock();
+    }
+  }
+
+  startBtn.addEventListener("click", function () {
+    started = true;
+    requestLock();
+  });
+
+  world.addEventListener("click", function () {
+    if (started && !locked) requestLock();
+  });
+
+  document.addEventListener("pointerlockchange", function () {
+    locked = document.pointerLockElement === world || document.mozPointerLockElement === world;
+
+    if (locked) {
+      menu.style.display = "none";
+      initAudio();
+    } else if (started) {
+      menu.style.display = "flex";
+      startBtn.textContent = "RESUME RIFT";
+    }
+  });
+
+  document.addEventListener("mousemove", function (event) {
+    var sensitivity;
+
+    if (!locked) return;
+
+    sensitivity = 0.00235;
+    player.yaw += event.movementX * sensitivity;
+    player.pitch -= event.movementY * sensitivity;
+    player.pitch = Math.max(-1.45, Math.min(1.45, player.pitch));
+  });
+
+  window.addEventListener("keydown", function (event) {
+    var wasDown = keys[event.code];
+    keys[event.code] = true;
+
+    if (event.code === "Space") {
+      event.preventDefault();
+      if (!wasDown) tryJump();
+    }
+
+    if (event.code === "KeyQ" && !wasDown) {
+      tryDash();
+    }
+  });
+
+  window.addEventListener("keyup", function (event) {
+    keys[event.code] = false;
+  });
+
+  window.addEventListener("mousedown", function (event) {
+    if (!locked) return;
+
+    if (event.button === 0) {
+      firing = true;
+      shoot();
+    }
+  });
+
+  window.addEventListener("mouseup", function (event) {
+    if (event.button === 0) {
+      firing = false;
+    }
+  });
+
+  window.addEventListener("contextmenu", function (event) {
+    event.preventDefault();
+  });
+
+  window.addEventListener("blur", function () {
+    firing = false;
+    keys = {};
+  });
+
+  window.addEventListener("resize", function () {
+    screenW = window.innerWidth;
+    screenH = window.innerHeight;
+    world.width = screenW;
+    world.height = screenH;
+    overlay.width = screenW;
+    overlay.height = screenH;
+  });
+
+  var lastTime = 0;
+
+  function frame(now) {
+    var dt;
+
+    if (!lastTime) lastTime = now;
+    dt = Math.min((now - lastTime) * 0.001, 0.05);
+    lastTime = now;
+
+    if (started && locked) {
+      updateGame(dt);
+    }
+
+    render();
+    requestAnimationFrame(frame);
+  }
+
+  updateHUD();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

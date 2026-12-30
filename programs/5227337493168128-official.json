@@ -1,0 +1,141 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-12T17:57:07.651092Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_388945265474133862728997",
+    "kaid": "kaid_388945265474133862728997",
+    "nickname": "Thorn Seaclaw",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/CaptainLongtreader/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5227337493168128",
+  "imagePath": "/computer-programming/official/5227337493168128/4523444966703104.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvTxcekCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n    The first ever KACP GOAT power rankings!! 👑 \n    Though a potentially contraversial discussion this is my vision.\n    Let me know what you think down below and don't forget to check out my subscription page at the link below! 🤟 The captain has some bangers in development... 🫣\n    \n   \n\n*/\n\nsize(500, 500, P2D);\n\nvar scene = 0, clicked = false, num = 0, shake = 0;\n\n\nfunction RiseTxt(startY, endY, msg, x, ts, Space, c, s, S){\n    this.endY = endY;\n    this.startY = startY;\n    this.msg = msg;\n    this.x = x;\n    this.txt = [];\n    this.ts = ts;\n    this.Space = Space;\n    this.TS = 0;\n    this.c = c;\n    this.S = S;\n    \n    for(var i = 0; i<this.msg.length; i++){\n        this.txt.push(startY);\n        this.space = this.x;\n        \n    }\n    this.draw = function() {\n        \n        var spacing = this.x;\n        for(var i = 0; i<this.msg.length; i++){\n            pushMatrix();\n            translate(spacing, this.txt[i]);\n            \n            this.s = this.s = lerp(this.s, this.S, 0.06)||(this.endY-this.txt[i])/(this.startY-this.endY)*2+this.TS;\n            if(this.s===s){\n                \n            }\n            \n            scale(this.s);\n            textSize(12);\n            \n            fill(0, 100);\n            \n            text(this.msg[i], 2, 2);\n            \n            fill(this.c);\n            \n            text(this.msg[i], 0, 0);\n            \n            \n            popMatrix();\n            \n            spacing += this.Space;\n            this.TS = lerp(this.TS, this.ts, 0.013);\n        }\n    };\n    this.run = function(){\n        this.draw();\n        \n        for(var i = 0; i<this.msg.length; i++){\n            if (i === 0){\n                    this.txt[0] = lerp(this.txt[0], this.endY, 0.12);\n                }\n                else if (this.txt[i-1]<this.endY+120){\n                    this.txt[i] = lerp(this.txt[i], this.endY, 0.12);\n                }\n        }\n        \n        this.done = this.txt[this.txt.length-1] < this.endY + 1;\n    \n    };\n}\n\nvar txts = [\n\n    //Python\n    new RiseTxt(600, 210, \"TOP PROJECT: RIDDLE SCHOOL (1600+)\", 40, 1.2, 12, color(255)),\n    \n    //Larry\n    new RiseTxt(600, 210, \"   TOP PROJECT: KAmazed (300+)\", 40, 1.2, 12, color(255)),\n    \n    //Tegoon\n    new RiseTxt(600, 210, \"TOP PROJECT: Ice and Fire (2100+)\", 40, 1.2, 12, color(255)),\n    \n    //Iron\n    new RiseTxt(600, 210, \"TOP PROJECT: Escape the Castle 2 (300+)\", 40, 1.1, 10.5, color(255)),\n    \n    //Legolas\n    new RiseTxt(600, 210, \"TOP PROJECT: VOLCANO RUN (1600+)\", 40, 1.2, 12, color(255)),\n    \n    //Mushy\n    new RiseTxt(600, 210, \"     TOP PROJECT: Tablet (600+)\", 40, 1.1, 11, color(255)),\n    \n    //Levi\n    new RiseTxt(600, 210, \"TOP PROJECT: The Small Things (1000+)\", 40, 1.1, 11, color(255)),\n    \n    //NitOwl\n    new RiseTxt(600, 210, \"TOP PROJECT: Midnight Wonders (400+)\", 40, 1.1, 11, color(255)),\n    \n    //Xenon\n    new RiseTxt(600, 210, \"  TOP PROJECT: Tank Attack (1800+)\", 40, 1.1, 11, color(255)),\n    \n    //Arc\n    new RiseTxt(600, 210, \"  TOP PROJECT: Happy Blockz (700+)\", 40, 1.1, 11, color(255)),\n    \n    //Lite\n    new RiseTxt(600, 210, \"  TOP PROJECT: Harry and Rese (400+)\", 40, 1.1, 11, color(255)),\n    \n    //Emerald\n    new RiseTxt(600, 210, \"  TOP PROJECT: Current (2000+)\", 40, 1.1, 11, color(255)),\n    \n    //Arrow\n    new RiseTxt(600, 210, \"  TOP PROJECT: Nova (500+)\", 40, 1.1, 11, color(255)),\n    \n    //loyalty\n    new RiseTxt(600, 210, \"  TOP PROJECT: 75 things (1200+)\", 40, 1.1, 11, color(255)),\n    \n    //Chester\n    new RiseTxt(600, 210, \"  TOP PROJECT: Frost (1400+)\", 60, 1.1, 11, color(255)),\n    \n    //czs\n    new RiseTxt(600, 210, \"  TOP PROJECT: Lost Realm of Arthor (200+)\", 10, 1.1, 11, color(255)),\n  \n    //xacer\n    new RiseTxt(600, 210, \"  TOP PROJECT: don't fall (1600+)\", 10, 1.1, 11, color(255)),\n    \n    //Liam K\n    new RiseTxt(600, 210, \"  TOP PROJECT: KhanRoyale (900+)\", 10, 1.1, 11, color(255)),\n    \n    //mo\n    new RiseTxt(600, 210, \"  TOP PROJECT: HELIX JUMP (6700+)\", 40, 1.1, 11, color(255)),\n    \n    //willard\n    new RiseTxt(600, 210, \"  TOP PROJECT: Minekhan (4600+)\", 60, 1.1, 11, color(255)),\n    \n    //gray wolf\n    new RiseTxt(600, 210, \"  TOP PROJECT: Dragon (2100+)\", 70, 1.1, 11, color(255)),\n    \n    //jentgent\n    new RiseTxt(600, 210, \"  TOP PROJECT: RODEO STAMPEDE (1100+)\", 30, 1.1, 11, color(255)),\n    \n    //Daniel T\n    new RiseTxt(600, 210, \"  TOP PROJECT: Don't Dare Your Friend 3 (600+)\", -10, 1.1, 11, color(255)),\n    \n    //Corin\n    new RiseTxt(600, 210, \"  TOP PROJECT: MooMoo.io (900+)\", 30, 1.1, 11, color(255)),\n    \n    //gg\n    new RiseTxt(600, 210, \"  TOP PROJECT: The Secret World (3800+)\", 30, 1.1, 11, color(255)),\n    \n     new RiseTxt(600, 210, \"\", 30, 1.1, 11, color(255)),\n     new RiseTxt(600, 210, \"\", 30, 1.1, 11, color(255)),\n     new RiseTxt(600, 210, \"That's a rap! Let me know what you think in the comments!\", 25, 1.0, 8, color(0, 0, 0)),\n    new RiseTxt(600, 210, \"\", 30, 1.1, 11, color(255)),\n];    \n\n//Transition\n//[\n\nvar Trans = {\n    run: false, \n    faded:0,\n    speed: 6,\n    s: \"\",\n    r:0,\n    w:0,\n    i:0\n    \n};\nfunction reset(){\n    Trans.faded = 0;\n    Trans.speed = 6;\n    Trans.i = get();\n    Trans.w = 500;\n    Trans.r = 0;\n    \n}\nfunction trans(){\n    scene = Trans.s;\n    imageMode(CENTER);\n    pushMatrix();\n    translate(250, 250);\n    scale(Trans.w);\n    rotate(Trans.r);\n        image(Trans.i, 0, 0, 1, 1);\n    popMatrix();\n    \n    Trans.r = lerp(Trans.r, -390, 0.12);\n    \n    if(Trans.faded<20){\n        Trans.w+=15;\n    }\n    else{\n        Trans.w-=15;\n    }\n    \n    if(Trans.w === 20){\n        shake = 20;\n    }\n    \n    Trans.w = constrain(Trans.w, 0, 2000);\n    \n    Trans.faded++;\n}\nfunction runTrans(s){\n    Trans.run = true;\n    reset();\n    Trans.s = s;\n}\n\n//]\n\nfunction setGradient(x, y, w, h, color1, color2) {\n    noFill();\n    \n    for(var i = y; i <= y + h; i++) {\n        var inter = map(i, y, y + h, 0, 1);\n        var c = lerpColor(color1, color2, inter);\n        stroke(c);\n        line(i, x, i, x+w);\n    }\n}\n\nfunction Bubble(x, y){\n    this.x = x;\n    this.y = y;\n    this.w = 0;\n    this.W = random(10, 30);\n    this.xv = random(-1, 1);\n    this.yv = random(-1, 1);\n}\nBubble.prototype.draw = function() {\n    stroke(255, 100);\n    strokeWeight(this.w/5);\n    fill(255, 80);\n    ellipse(this.x, this.y, this.w, this.w);\n    \n    ellipse(this.x+this.w/6, this.y-this.w/4, this.w/4, this.w/4);\n};\nBubble.prototype.run = function(){\n    this.draw();\n    \n    this.x+=this.xv;\n    this.y+=this.yv;\n    \n    this.w = lerp(this.w, this.W, 0.01);\n\n    if(this.x-this.w/2<=0){\n        this.xv = -this.xv;\n    }\n    if(this.x+this.w/2>=width){\n        this.xv = -this.xv;\n    }\n    if(this.y-this.w/2>height||this.y+this.w/2<0){\n        this.live = false;\n    }\n};\nvar bubbles = [];\n\nfor(var i = 0; i<15; i++){\n    bubbles.push(new Bubble(random(50, 450), random(50, 450)));\n}\n\nfunction drawBubbles(){\n    for(var j = bubbles.length-1; j>-1; j--){\n        \n        bubbles[j].run();\n        \n        if(bubbles[j].live===false){\n            bubbles.splice(j, 1);\n        }\n    }\n}\n\nfunction bground(){\n    setGradient(0, 0, width, height, color(255, 136, 0), color(255, 181, 97));\n    \n    for(var i = 0; i<500; i+=68){\n        strokeWeight(10);\n        stroke(255, 70+sin(frameCount*1)*40);\n        line(-10, i, 510, i+7);\n    }\n    \n    drawBubbles();\n    \n    for(var i = 0; i<500; i+=68){\n        strokeWeight(10);\n        stroke(255, 70-sin(frameCount*1)*40);\n        line(-10, i-32, 510, i-25);\n    }\n    \n    if(bubbles.length<15){\n        bubbles.push(new Bubble(random(15, 485), random(15, 485)));\n    }\n    \n}\n\nvar msg = [\n    \n//Python    \n\"Last active: 4 years ago\\n\\nProjects include:\\n   Adventure in Dreamland\\n    Uncharted Land\\n    World of Kapros\", \n\n//Larry Serflaten\n\"Currently Active\\n\\nProjects include:\\n   Free Form TD\\n    Cannon Wars\\n    Maze Run\\n\\nMember of KA Challenge Council\",\n\n//Tegoon\n\"Last active: 2 years ago\\n\\nProjects include:\\n   Zombie Arena 2\\n    Aurora\\n    Frontier Offensive\",\n\n//Iron\n\"Semi-Active\\n\\nProjects include:\\n   Infinite 3D Runner\\n    Hoppy Beaver Extreme\\n    Planes 1\\n\\nFounder of Primavera\",\n\n//Legolas\n\"Last active: 1 year ago\\n\\nProjects include:\\n   EON ATTACK (ft Tegoon)\\n    Lakeside Cottage\\n    Magical Midnight\",\n\n//Mushy\n//Levi\n\"Barely Active\\n\\nProjects include:\\n   Save the Universe\\n    Jumpermen (1 & 2)\\n    Dessert Defense\",\n\n//Levi\n\"Semi-Active\\n\\nProjects include:\\n   Superhot KA\\n    Soulfire TD\\n    ssspiders\",\n\n//NitOwl\n\"Last Active: 2 years ago\\n\\nProjects include:\\n   Willow Tree\\n    Nature Creek\\n    Fairy Meadow\",\n\n//Xenon\n\"Last Active: 5 months ago\\n\\nProjects include:\\n   Kingdom Rush\\n    Survivalist (1 & 2)\\n    Ruin Runner\",\n\n//Arc\n\"Last Active: 2 years ago\\n\\nProjects include:\\n   Unblock It (ft Xacer)\\n    Color Jump\\n    SPIKEZ\\n    Home (ft NitOwl007)\",\n\n//Lite\n\"Last Active: 2 months ago\\n\\nProjects include:\\n   Downtown\\n    Mad Hatter\\n    Naranja Estate\\n\\nMost 1000 Kelvins in KACP history\\n60,000,000+ Energy Points\",\n\n//Emerald\n\"Last Active: 1 year ago\\n\\nProjects include:\\n   Emoji Game\\n    Adventures of the South Pole\\n    Fly Bird\\nGRAVITY\",\n\n//Arrow\n\"Last Active: 2 years ago\\n\\nProjects include:\\n   Stacky Block\\n    Natasha\\n    Skis\\n    Joe.\\n• Coc Champs Captain\\n• 2nd Most under-rated coder in KACP\",\n\n//loyalty\n\"Active\\n\\nProjects include:\\n   Interstellar\\n    Inspire\\n    Darkness\\n    okay?\\n• Guardian\",\n\n//chester\n\"Last Active: 10 months ago\\n\\nProjects include:\\n   Monsters University\\n    Legend of the Last Ninja\\n    Fly Home\\n    Obi Run Kenobi\\n• Founder of Khantober - biggest and\\nlongest-running event in KACP history\",\n\n//czs\n\"semi-active\\n\\nProjects include:\\n   Avatar\\n    Kingdom Invasion\\n    Rocket Wars\\n    Journey to the Underworld\\n• Most under-rated coder in KACP history\",\n\n//xacer\n\"semi-active\\n\\nProjects include:\\n   Green Homepage\\n    Geometry Smash\\n    Planet\\n    4d Julia Fractal\",\n\n//liam\n\"semi-active\\n\\nProjects include:\\n   Risk\\n    Elf Ski\\n    Pro Racerz\\n    TANKS\",\n\n//arrowhead\n\"Last Active: 4 years ago\\n\\nProjects include:\\n   Falling Ballz\\n    CIV - I\\n    John Doe\\n    Flashbender 3D\",\n\n//willard\n\"Semi-active\\n\\nProjects include:\\n   High Quality Update\\n    Destroy the Bottle\\n    \\n    \",\n\n//Gray Wolf\n\"Last Active: 6 months ago\\n\\nProjects include:\\n   Baby Groot\\n    Halloween\\n    Baby Yoda\\n    Flappy Bird\\n    BB-8\",\n\n//JentGent\n\"Last Active: 1 year ago\\n\\nProjects include:\\n   Redball Hook\\n    SKI\\n    To the Moon and Back\\n    Jelly Shift\\n    Golf!\",\n\n//Daniel T\n\"Last Active: 2 years ago\\n\\nProjects include:\\n   2021 Porsche Taycan\\n    Just Beginning\\n    Reaching Higher\\n    Infinite\\n    Abduction\\n    SPECTRAL\",\n\n//Corin\n\"Last Active: 3 months ago\\n\\nProjects include:\\n   AVAWARS\\n    Lego Star Wars\\n    Infiltration\\n    Night of the Ninja\\n    Spell Bound\\n• CoC Scoring Champion\",\n\n//Green Ghost\n\"Semi-active\\n\\nProjects include:\\n   Kingdom Defense\\n    Snake 2\\n    Relativity\\n    Chromatic Quadrilaterals 2\\n    The Wanderer\\n    Mystys\",\n\n\"\",\n\"\",\n\"\",\n\"\",\n\"\",\n];\n\nvar links = [\"https://www.khanacademy.org/profile/kaid_608263976290021020967717\", \"https://www.khanacademy.org/profile/larryserflaten\", \"https://www.khanacademy.org/profile/kaid_496323856316872262554856\", \"https://www.khanacademy.org/profile/ncochran2\", \"https://www.khanacademy.org/profile/indeluin\", \"https://www.khanacademy.org/profile/mushyavocado\", \"https://www.khanacademy.org/profile/levicoder\", \"https://www.khanacademy.org/profile/kaid_607413902639112014082643\", \"https://www.khanacademy.org/profile/kaid_1088685075013843225245914\", \"https://www.khanacademy.org/profile/kaid_1173743019606462635001282/projects\", \"https://www.khanacademy.org/profile/kaid_486291797225131982323911/projects\", \"https://www.khanacademy.org/profile/kaid_98250319499372249175870/projects\", \"https://www.khanacademy.org/profile/kaid_125546068146291180258877/projects\", \"https://www.khanacademy.org/profile/kaid_716488551714127278797372/projects\", \"https://www.khanacademy.org/profile/kaid_910220310264858588057640/projects\", \"https://www.khanacademy.org/profile/kaid_676584471536152741627316\", \"https://www.khanacademy.org/profile/kaid_936620259368561719366955/projects\", \"https://www.khanacademy.org/profile/kaid_160653079463992085090428/projects\", \"https://www.khanacademy.org/profile/kaid_1088841568924126317052037/projects\",\"https://www.khanacademy.org/profile/kaid_585930138674289802884730/projects\", \"https://www.khanacademy.org/profile/kaid_639291037700385781852565/projects\", \"https://www.khanacademy.org/profile/kaid_1111444645373975142506044/projects\", \"https://www.khanacademy.org/profile/kaid_1088724296543359205380923/projects\", \"https://www.khanacademy.org/profile/kaid_900163032076602341489733/projects\", \"https://www.khanacademy.org/profile/kaid_145655330786057731504264/projects\", \"\",\"\",\"https://www.khanacademy.org/computer-programming/homepage/5745065487974400\",\"\",\"\",\"\",\"\",];\n\nfunction Text(txt, x, y, tS, c){\n    //textFont(createFont(\"Trebuchet MS Bold\"));\n\n    fill(0, 100);\n    textSize(tS);\n    \n    text(txt, x+tS/19, y+tS/32);\n    \n    fill(c);\n    textSize(tS);\n    text(txt, x, y);\n}\n\nfunction linkButton(x, y, w, h, other){\n    noStroke();\n    fill(0, 30);\n    rect(x+3, y+3, w, h, 10, 0, 10, 0);\n    \n    fill(255, 100);\n    rect(x, y, w, h, 10, 0, 10, 0);\n    \n    textSize(20);\n    \n    if(other===\"\"){\n        fill(0, 30);\n        text(\"P   R   O   F   I   L   E\", (x+w/2)+3, (y+h/2)+1);\n        \n        fill(255);\n        text(\"P   R   O   F   I   L   E\", x+w/2, y+h/2);\n    }\n    else{\n        fill(0, 30);\n        text(\"S  U  B  S  C  R  I  B  E\", (x+w/2)+3, (y+h/2)+1);\n        \n        fill(255);\n        text(\"S  U  B  S  C  R  I  B  E\", x+w/2, y+h/2);\n    }\n    \n    if(mouseX>x&&mouseX<x+w&&mouseY>y&&mouseY<y+h){\n        fill(0, 30);\n        rect(x, y, w, h, 10, 0, 10, 0);\n        \n        cursor(\"Pointer\");\n        \n        if(clicked){\n            println(links[scene]);\n        }\n    }\n}\n\nfunction pushText(){\n    textAlign(CORNER, CORNER);\n    Text(msg[scene].substring(0,num), 101, 255, 20, 255);\n    num+=0.56;\n    textAlign(CENTER, CENTER);\n}\n\nvar hover = false;\n\nfunction Rect(x, y, w, h){\n    this.x = x;\n    this.y = y;\n    this.w = w;\n    this.h = h;\n    this.o = 255;\n    this.r = 0;\n    this.oW = w+25;\n    this.rot = random(-20, 20);\n}\nRect.prototype.draw = function() {\n    noFill();\n    stroke(255, 255, 255, this.o);\n    strokeWeight(2);\n    \n    rectMode(CENTER);\n    pushMatrix();\n    translate(this.x, this.y);\n    rotate(this.r);\n    rect(0, 0, this.w, this.h, 10);\n    popMatrix();\n    \n    rectMode(CORNER);\n    \n    this.w+=2;\n    this.h+=2;\n    this.o-=3;\n    \n    if(this.w>this.oW){\n        this.r = lerp(this.r, this.rot, 0.02);\n    }\n};\nvar Rects = [];\n\nfunction button(x, y, w, dir, s){\n    noStroke();\n    \n    fill(0, 20);\n    ellipse(x+4, y+4, w, w);\n    \n    fill(255, 100);\n    ellipse(x, y, w, w);\n    \n    textSize(w/2);\n    \n    fill(0, 100);\n    text(dir, x+2, y+2);\n    \n    fill(255);\n    text(dir, x, y);\n    \n    if(dist(mouseX, mouseY, x, y)<w/2){\n        fill(0, 50);\n        ellipse(x, y, w, w);\n        cursor(\"Pointer\");\n        \n        hover = true;\n        \n        if(clicked){\n            runTrans(s);\n            num = -50;\n        }\n    }\n    else{\n        hover = false;\n    }\n}\n\n\n//thumbnail\n//[\nvar title = (function(){\n    \nbackground(0, 0);\nvar msk = createGraphics(width, height, P2D);\n\nmsk.background(0);\nmsk.noStroke();\nmsk.fill(255, 255, 255);\nmsk.textSize(120);\nmsk.textAlign(CENTER, CENTER);\nmsk.textFont(msk.createFont(\"Tahoma Bold\"));\nmsk.text(\"POWER\", 250, 80);\n\nmsk.textSize(90);\nmsk.text(\"RANKINGS\", 250, 153);\nmsk.textSize(30);\n//msk.text(\"for The Code Wars 2022\", 250, 135);\n\nmsk = msk.get();\n\nvar bkg = createGraphics(width, height, P2D);\n\n    \n    var c1 = color(255, 106, 0);// gradient top color\n    var c2 = color(255, 0, 0);// gradient bottom color\n    for (var i = 0; i < 600; i += 1) {\n        bkg.strokeWeight(1);\n        bkg.stroke(lerpColor(c1,c2, i / 600));\n        bkg.line(i,0,i,500);\n    }\n    \n    bkg.noStroke();\n    bkg.fill(255, 251, 0);\n    bkg.ellipse(185, 200, 200, 200);\n    \n    bkg.fill(0, 0, 0);\n    bkg.ellipse(296, 153, 200, 200);\n    \n    bkg.fill(255, 119, 0);\n    bkg.ellipse(360, 153, 150, 150);\n    \n    for(var i = 1; i<217; i+=5.8){\n        bkg.fill(255, 255, 255, 8);\n        bkg.noStroke();\n        bkg.ellipse(259, 134, i, i);\n        bkg.ellipse(129, 134, i, i);\n        bkg.ellipse(392, 134, i, i);\n    }\n    var w = random(10, 132);\n    \n    bkg = bkg.get();\n    bkg.mask(msk);\n    \n    image(bkg,0,0);\n\nreturn get();\n\n})();\n\nfunction cloud(x, y, w, h, xOff, yOff, min, d){\n    pushMatrix();\n    translate(x, y);\n    \n    var x = 0;\n    for(var i = 0; i < w; i++) {\n        var y2 = 0;\n        for(var j = 0; j<h; j++){\n            //var h2 = -125+j*0.30;\n            \n            var c = map(noise(x, y2), 0, 1, min+j*d, 800);\n            strokeWeight(1);\n            stroke(173, 173, 173, c);\n            point(i, j);\n            \n            y2-=yOff;\n        }\n        x+=xOff;\n}\n    popMatrix();\n}\n\nvar mist = (function(){\n    background(0, 0);\n    \n    \n    cloud(0, 81, 500, (500*0.9), 0.005, 0.0036, -1749, 4);\n    \n   // filter(BLUR, 2.0);\n    \n    //background(0, 0);\n    \n    return get();\n})();\n\nvar orb = (function(){\n\n    for(var i = 0; i<400; i+=3){\n        fill(255, 0, 0, 1);\n        noStroke();\n        ellipse(250, 250, i, i);\n    }\n    \n    return get();\n\n})();\n\nvar power = (function(){\n    background(0, 0, 0);\n    \n    textAlign(CENTER, CENTER);\n    \n    fill(255);\n    textSize(26);\n    text(\"C A P T A I N   L O N G T R E A D E R ' S\", 250, 145);\n    \n    image(orb, 0, 0);\n    image(title, 0, 129);\n    image(mist, 0, 0);\n   \n    return get();\n})();\n\n//]\n\ndraw = function() {\n    pushMatrix();\n        translate(random(-shake, shake), random(-shake, shake));\n        shake = lerp(shake, 0, 0.06);\n    \n    bground();\n    \n    cursor();\n    \n    textAlign(CENTER, CENTER);\n    textFont(createFont(\"Tahoma\"));\n    \n    switch(scene){\n        case 0:\n            Text(\"25\", 109, 100, 43, 255);\n            Text(\"Python\", 250, 100, 75, 255);\n        break;    \n        case 1:\n            Text(\"24\", 45, 100, 43, 255);\n            Text(\"Larry Serflaten\", 250, 100, 55, 255);\n        break; \n        case 2:\n            Text(\"23\", 109, 100, 43, 255);\n            Text(\"Tegoon\", 250, 100, 75, 255);\n            \n        break;   \n        case 3:\n            Text(\"22\", 41, 100, 43, 255);\n            Text(\"Iron Programming\", 275, 100, 52, 255);\n        break;   \n        case 4:\n            Text(\"21\", 45, 100, 43, 255);\n            Text(\"Legolas Greenleaf\", 275, 100, 52, 255);\n        break;   \n        case 5:\n            Text(\"20\", 43, 100, 43, 255);\n            Text(\"Mushy Avocado\", 280, 100, 60, 255);\n            \n        break;\n        case 6:\n            Text(\"19\", 109, 100, 43, 255);\n            Text(\"Levi F\", 250, 100, 75, 255);\n            \n        break; \n        case 7:\n            Text(\"18\", 50, 100, 43, 255);\n            Text(\"NitOwl007\", 250, 100, 75, 255);\n            \n        break; \n        case 8:\n            Text(\"17\", 110, 100, 43, 255);\n            Text(\"Xenon\", 250, 100, 75, 255);\n            \n        break; \n        case 9:\n            Text(\"16\", 30, 100, 43, 255);\n            Text(\"A Random Coder\", 275, 100, 58, 255);\n            \n        break; \n        case 10:\n            Text(\"15\", 71, 100, 43, 255);\n            Text(\"Light Runner\", 275, 100, 58, 255);\n            \n        break; \n        case 11:\n            Text(\"14\", 58, 100, 43, 255);\n            Text(\"Isaac Emerald\", 275, 100, 58, 255);\n            \n        break; \n        case 12:\n            Text(\"13\", 85, 100, 43, 255);\n            Text(\"Red Arrow\", 254, 100, 58, 255);\n            \n        break; \n        case 13:\n            Text(\"12\", 83, 106, 43, 255);\n            Text(\"Cavan P\", 254, 100, 73, 255);\n            \n        break; \n        case 14:\n            Text(\"11\", 77, 106, 39, 255);\n            Text(\"Chester Banks\", 285, 100, 58, 255);\n            \n        break; \n        case 15:\n            Text(\"10\", 138, 106, 39, 255);\n            Text(\"CZS\", 249, 100, 83, 255);\n            \n        break; \n        case 16:\n            Text(\"9\", 116, 106, 39, 255);\n            Text(\"xacer\", 249, 100, 83, 255);\n            \n        break; \n        case 17:\n            Text(\"8\", 116, 106, 39, 255);\n            Text(\"Liam K.\", 249, 100, 68, 255);\n            \n        break; \n        case 18:\n            Text(\"7\", 89, 106, 31, 255);\n            Text(\"Arrowhead Co.\", 285, 100, 52, 255);\n            \n        break; \n        case 19:\n            Text(\"6\", 124, 106, 42, 255);\n            Text(\"Willard\", 246, 100, 63, 255);\n            \n        break; \n        case 20:\n            Text(\"5\", 95, 106, 36, 255);\n            Text(\"Gray Wolf\", 246, 100, 63, 255);\n            \n        break; \n        case 21:\n            Text(\"4\", 95, 106, 36, 255);\n            Text(\"JentGent\", 246, 100, 63, 255);\n            \n        break; \n        case 22:\n            Text(\"3\", 95, 106, 36, 255);\n            Text(\"Daniel T\", 246, 100, 63, 255);\n            \n        break; \n        case 23:\n            Text(\"2\", 95, 106, 36, 255);\n            Text(\"Corin Fist\", 246, 100, 63, 255);\n            \n        break; \n        case 24:\n            Text(\"1\", 63, 106, 36, 255);\n            Text(\"Green Ghost\", 253, 100, 63, 255);\n            \n        break; \n        \n        case 26:\n            fill(255);\n            rect(150, 20, 200, 460, 10);\n            \n            textAlign(CORNER);\n            Text(\"1.  ___________\\n2.  _____________\\n3.  ______________\\n4.  _____________\\n5.  _____________\\n6.  _______________\\n7.  _________\\n8.  _______________\\n9.  ________________\\n10.  _________________\\n11.  _________\\n12.  ______________\\n13.  ____________\\n14.  _________\\n15.  __________\\n16.  _______\\n17.  _______________\\n18.  ____________\\n19.  _______________\\n20.  ________\\n21.  ______\\n22.  ______\\n23.  ______________\\n24.  _________\\n25.  ______________\", 160, 40, 13, color(255, 136, 0));\n            \n            textAlign(RIGHT);\n            Text(\"Green Ghost\\nCorin Fist\\nDaniel T\\nJentGent\\nGray Wolf\\nWillard\\nArrowhead Co.\\nLiam K.\\nxacer\\nCZS\\nChester Banks\\nCavan P\\nRed Arrow\\nIsaac Emerald\\nLight Runner\\nA Random Coder\\nXenon\\nNitOwl007\\nLevi F\\nMushy Avocado\\nLegolas Greenleaf\\nIron programming\\nTegoon\\nLarry Serflaten\\nPython\", 340, 40, 13, color(255, 136, 0));\n            \n            textAlign(CENTER, CENTER);\n            \n        break; \n        \n        case 25:\n            fill(255);\n            rect(50, 50, 400, 100, 10);\n            Text(\"Honorable Mentions\", 250, 100, 43, color(255, 136, 0));\n            \n            Text(\"KWC\\nPrisha B.\\nBenNimus\\nLin Gh.\\nLittleMoose\", 250, 291, 30, 255);\n        break; \n        \n        case 27:\n            \n            if(frameCount%80===0){\n                  Rects.push(new Rect(250, 100, 300, 50));\n              }\n              for(var i = Rects.length-1; i>0; i--){\n                  Rects[i].draw();\n                  if(Rects[i].o<0){\n                      Rects.splice(i, 1);\n                  }\n              }\n            \n            fill(255);\n            rect(10, 184, 480, 50, 10);\n            \n            linkButton(100, 85, 300, 33, \"sub\");\n            \n        break; \n        \n    }\n    \n    pushText();\n    \n    txts[scene].run();\n    txts[scene].run();\n    \n    button(50, 380, 50, \"<\", scene-1);\n    \n    if(scene<27){\n        button(450, 380, 50, \">\", scene+1);\n    }\n    \n    if(scene<25){\n        linkButton(80, 150, 300, 33, \"\");\n    }\n    \n    if(Trans.run){\n        trans();\n    }\n    \n    popMatrix();\n    \n    scene = constrain(scene, 0, 27);\n    \n    clicked = false;\n    \n    \n};\nmouseClicked = function(){\n    clicked = true;\n};\n\nkeyPressed = function(){\n    noLoop();\n    image(power, 0, 0);\n};\n\n",
+    "configVersion": 0,
+    "created": "2024-08-12T17:57:07.333104Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        14,
+        76
+      ],
+      [
+        78,
+        159
+      ],
+      [
+        164,
+        173
+      ],
+      [
+        174,
+        181
+      ],
+      [
+        182,
+        208
+      ],
+      [
+        217,
+        226
+      ],
+      [
+        228,
+        235
+      ],
+      [
+        236,
+        243
+      ],
+      [
+        244,
+        261
+      ],
+      [
+        264,
+        266
+      ],
+      [
+        268,
+        277
+      ],
+      [
+        279,
+        300
+      ],
+      [
+        302,
+        385
+      ],
+      [
+        389,
+        400
+      ],
+      [
+        402,
+        437
+      ],
+      [
+        448,
+        457
+      ],
+      [
+        458,
+        479
+      ],
+      [
+        519,
+        576
+      ],
+      [
+        578,
+        598
+      ],
+      [
+        613,
+        623
+      ]
+    ],
+    "id": "4523444966703104"
+  },
+  "slug": "official",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 3,
+  "title": "official",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "official",
+  "upVoted": false,
+  "url": "/computer-programming/official/5227337493168128",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

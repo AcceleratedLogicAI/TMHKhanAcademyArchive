@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiplayer Top-Down Shooter</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Use Inter font */
+        body {
+            font-family: "Inter", sans-serif;
+            background-color: #1a1a1a;
+            color: #f0f0f0;
+            overflow: hidden; /* Prevent scrolling */
+        }
+        canvas {
+            display: block;
+            background-color: #2A5224; /* Original colorBackground */
+            cursor: crosshair;
+        }
+        /* Style the HUD elements */
+        #hud {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            color: white;
+            font-size: 16px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+            pointer-events: none; /* Allow clicks to pass through to canvas */
+        }
+        #userIdDisplay {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: rgba(0,0,0,0.5);
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body class="w-screen h-screen m-0 p-0 flex items-center justify-center">
+
+    <!-- Game Canvas -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Heads-Up Display (HUD) -->
+    <div id="hud">
+        <div id="modeText"></div>
+        <div id="optionsText" class="text-sm"></div>
+        <div id="selectionText" class="text-sm"></div>
+        <div id="helpText" class="text-xs mt-1"></div>
+    </div>
+
+    <!-- User ID Display -->
+    <div id="userIdDisplay">Connecting...</div>
+
+    <!-- Firebase SDK Imports -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { 
+            getAuth, 
+            signInAnonymously, 
+            onAuthStateChanged,
+            signInWithCustomToken 
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { 
+            getFirestore, 
+            doc, 
+            setDoc, 
+            addDoc, 
+            collection, 
+            onSnapshot, 
+            query, 
+            where, 
+            deleteDoc, 
+            serverTimestamp,
+            getDocs,
+            Timestamp,
+            setLogLevel
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // --- Firebase Config and App ID ---
+        // These are global variables provided by the environment.
+        const firebaseConfig = typeof __firebase_config !== 'undefined' 
+            ? JSON.parse(__firebase_config) 
+            : { apiKey: "YOUR_FALLBACK_API_KEY", authDomain: "YOUR_FALLBACK_AUTH_DOMAIN", projectId: "YOUR_FALLBACK_PROJECT_ID" };
+        
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+        setLogLevel('Debug');
+
+        // --- Canvas & Context ---
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // --- HUD Elements ---
+        const hudModeText = document.getElementById('modeText');
+        const hudOptionsText = document.getElementById('optionsText');
+        const hudSelectionText = document.getElementById('selectionText');
+        const hudHelpText = document.getElementById('helpText');
+        const userIdDisplay = document.getElementById('userIdDisplay');
+
+        // --- Game State Containers ---
+        let myUserId = null;
+        const gameState = {
+            players: {},
+            projectiles: {},
+            buildings: {},
+            troops: {},
+            boxes: {}, // Static boxes from original code
+            explosions: {}
+        };
+        
+        let myPlayer = {
+            x: 200,
+            y: 200,
+            angle: 0,
+            currentWeapon: 1,
+            // Add other properties that need to be synced
+        };
+
+        // --- Game Logic Variables ---
+        // (Converted from original global vars)
+        let isBuildMode = false;
+        let isCommandMode = false;
+        let buildCategory = 'none'; // 'towers', 'buildings'
+        let buildSelection = 1; // 1, 2, 3...
+        let selectedTroopGroup = 'all';
+
+        let lastShotTime = 0;
+        let lastFirestoreUpdate = 0;
+        const firestoreUpdateInterval = 100; // ms
+
+        // --- Input State ---
+        const keys = {};
+        const mouse = { x: 0, y: 0, worldX: 0, worldY: 0, down: false };
+
+        // --- Camera & Zoom ---
+        let camX = 200;
+        let camY = 200;
+        let currentZoom = 1.0;
+        let targetZoom = 1.0;
+        const cameraLag = 0.08;
+        const zoomSpeed = 0.05;
+
+        // --- Constants (from original code) ---
+        // Color Palette
+        const colorBackground = "#2A5224";
+        const colorGridLines = "#386E2F";
+        const colorPlayerBody = "#C2C2C2";
+        const colorPlayerHead = "#E8E8E8";
+        const colorPlayerWeapon = "#63666A";
+        const colorWood = "#855E42";
+        const colorExplosive = "#DB3535";
+        const colorBox = "#A87A56";
+        const colorFrost = "#7DDBE0";
+        const colorFire = "#E0832B";
+        const colorTroop = "#5082DC";
+        const colorArcher = "#28B464";
+        const colorInvalidPlacement = "rgba(255, 0, 0, 0.6)";
+
+        // Player & Weapon Stats
+        const playerBaseSpeed = 3;
+        const playerSize = 25;
+        const weaponCooldowns = { 1: 500, 2: 700, 3: 800, 4: 1200, 5: 1500, 6: 1000 };
+        const weaponSpeedModifiers = { 1: 1.1, 2: 1.0, 3: 0.85, 4: 0.7, 5: 0.6, 6: 1.0 };
+        
+        // --- Firestore Collection Paths ---
+        const playersPath = `/artifacts/${appId}/public/data/players`;
+        const projectilesPath = `/artifacts/${appId}/public/data/projectiles`;
+        const buildingsPath = `/artifacts/${appId}/public/data/buildings`;
+        const troopsPath = `/artifacts/${appId}/public/data/troops`;
+        const explosionsPath = `/artifacts/${appId}/public/data/explosions`;
+
+        // --- Helper Functions ---
+
+        /** Resizes canvas to fill the window */
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        /** Lerps a value */
+        function lerp(start, end, amt) {
+            return (1 - amt) * start + amt * end;
+        }
+
+        /** Converts degrees to radians */
+        function toRadians(deg) {
+            return deg * (Math.PI / 180);
+        }
+
+        /** Checks AABB collision. Note: Original code was center-based, this is top-left based. */
+        function checkCollision(rect1, rect2) {
+            return (rect1.x < rect2.x + rect2.w &&
+                    rect1.x + rect1.w > rect2.x &&
+                    rect1.y < rect2.y + rect2.h &&
+                    rect1.y + rect1.h > rect2.y);
+        }
+
+        /**
+         * Checks if a new build item (center-based) collides with existing objects.
+         * newRect = { x, y, w, h } (center coordinates)
+         */
+        function isAreaClear(newRect) {
+            const newHitbox = { x: newRect.x - newRect.w / 2, y: newRect.y - newRect.h / 2, w: newRect.w, h: newRect.h };
+            
+            const allObjects = [
+                ...Object.values(gameState.boxes), 
+                ...Object.values(gameState.buildings)
+            ];
+
+            for (const obj of allObjects) {
+                const objHitbox = { x: obj.x - obj.w / 2, y: obj.y - obj.h / 2, w: obj.w, h: obj.h };
+                if (checkCollision(newHitbox, objHitbox)) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        // --- Firebase Authentication ---
+        
+        async function handleAuth() {
+            onAuthStateChanged(auth, async (user) => {
+                if (user) {
+                    console.log("User is signed in:", user.uid);
+                    myUserId = user.uid;
+                    userIdDisplay.textContent = `Your ID: ${myUserId}`;
+                    // User is in, start the game
+                    await initGame();
+                } else {
+                    console.log("User is signed out. Signing in...");
+                    try {
+                        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                            console.log("Signing in with custom token...");
+                            await signInWithCustomToken(auth, __initial_auth_token);
+                        } else {
+                            console.log("Signing in anonymously...");
+                            await signInAnonymously(auth);
+                        }
+                    } catch (error) {
+                        console.error("Error signing in:", error);
+                        userIdDisplay.textContent = "Error connecting. Please refresh.";
+                    }
+                }
+            });
+        }
+
+        // --- Game Initialization ---
+        
+        async function initGame() {
+            console.log("Initializing game for user:", myUserId);
+
+            // Add static boxes from original code
+            gameState.boxes['box1'] = { x: 375, y: 170, w: 150, h: 40 };
+            gameState.boxes['box2'] = { x: 525, y: 460, w: 50, h: 120 };
+            gameState.boxes['box3'] = { x: -75, y: 300, w: 50, h: 200 };
+
+            // Set up local player state
+            myPlayer.x = Math.random() * 400 + 100;
+            myPlayer.y = Math.random() * 400 + 100;
+            myPlayer.currentWeapon = 1;
+            myPlayer.size = playerSize;
+            myPlayer.lastSeen = serverTimestamp(); // For potential cleanup
+            
+            // Write initial player doc
+            await setDoc(doc(db, playersPath, myUserId), myPlayer);
+
+            // Start Firestore Listeners
+            startListeners();
+            
+            // Start input listeners
+            startInputListeners();
+
+            // Start the game loop
+            gameLoop();
+            
+            // Start cleanup interval
+            setInterval(cleanupOldDocs, 10000); // Every 10 seconds
+        }
+
+        // --- Firestore Listeners ---
+
+        function startListeners() {
+            // Listen for all players
+            onSnapshot(collection(db, playersPath), (snapshot) => {
+                const newPlayers = {};
+                snapshot.forEach((doc) => {
+                    newPlayers[doc.id] = doc.data();
+                });
+                gameState.players = newPlayers;
+            });
+
+            // Listen for projectiles (only new ones)
+            const projectilesQuery = query(collection(db, projectilesPath), where("createdAt", ">", new Timestamp(Date.now() / 1000 - 5, 0)));
+            onSnapshot(projectilesQuery, (snapshot) => {
+                snapshot.docChanges().forEach((change) => {
+                    if (change.type === "added") {
+                        gameState.projectiles[change.doc.id] = { ...change.doc.data(), id: change.doc.id };
+                    }
+                    if (change.type === "removed") {
+                        delete gameState.projectiles[change.doc.id];
+                    }
+                });
+            });
+
+            // Listen for buildings
+            onSnapshot(collection(db, buildingsPath), (snapshot) => {
+                snapshot.docChanges().forEach((change) => {
+                    const docData = change.doc.data();
+                    const docId = change.doc.id;
+                    if (change.type === "added" || change.type === "modified") {
+                        gameState.buildings[docId] = { ...docData, id: docId, lastSpawnTime: docData.lastSpawnTime.toMillis() };
+                    }
+                    if (change.type === "removed") {
+                        delete gameState.buildings[docId];
+                    }
+                });
+            });
+            
+            // Listen for troops
+            onSnapshot(collection(db, troopsPath), (snapshot) => {
+                snapshot.docChanges().forEach((change) => {
+                    const docData = change.doc.data();
+                    const docId = change.doc.id;
+                    if (change.type === "added" || change.type === "modified") {
+                        // Ensure targetX/Y are initialized
+                        if (!docData.targetX) docData.targetX = docData.x;
+                        if (!docData.targetY) docData.targetY = docData.y;
+                        gameState.troops[docId] = { ...docData, id: docId };
+                    }
+                    if (change.type === "removed") {
+                        delete gameState.troops[docId];
+                    }
+                });
+            });
+            
+            // Listen for explosions
+            const explosionsQuery = query(collection(db, explosionsPath), where("createdAt", ">", new Timestamp(Date.now() / 1000 - 2, 0)));
+            onSnapshot(explosionsQuery, (snapshot) => {
+                snapshot.docChanges().forEach((change) => {
+                    if (change.type === "added") {
+                        const data = change.doc.data();
+                        gameState.explosions[change.doc.id] = { ...data, id: change.doc.id, r: 0, timer: 20 }; // Add local sim state
+                    }
+                    if (change.type === "removed") {
+                        delete gameState.explosions[change.doc.id];
+                    }
+                });
+            });
+        }
+        
+        // --- Input Handlers ---
+        
+        function startInputListeners() {
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas(); // Initial size
+            
+            document.addEventListener('keydown', (e) => {
+                keys[e.key.toLowerCase()] = true;
+                if (e.keyCode === 16) keys['shift'] = true;
+                handleKeyPress(e); // For one-time presses
+            });
+            
+            document.addEventListener('keyup', (e) => {
+                keys[e.key.toLowerCase()] = false;
+                if (e.keyCode === 16) keys['shift'] = false;
+            });
+            
+            canvas.addEventListener('mousemove', (e) => {
+                mouse.x = e.clientX;
+                mouse.y = e.clientY;
+                // Calculate world coordinates
+                mouse.worldX = (mouse.x - canvas.width / 2) / currentZoom + camX;
+                mouse.worldY = (mouse.y - canvas.height / 2) / currentZoom + camY;
+            });
+            
+            canvas.addEventListener('mousedown', (e) => {
+                mouse.down = true;
+                handleMousePress();
+            });
+            
+            canvas.addEventListener('mouseup', (e) => {
+                mouse.down = false;
+            });
+        }
+
+        /** Handle one-time key presses (toggles, weapon switching) */
+        function handleKeyPress(e) {
+            const k = e.key.toLowerCase();
+            const shiftPressed = keys['shift'] || false;
+
+            if (e.keyCode === 27) { // Esc
+                isBuildMode = false;
+                isCommandMode = false;
+            }
+
+            if (k >= '0' && k <= '9') {
+                const num = parseInt(k);
+                if (shiftPressed) {
+                    if (num === 0) { selectedTroopGroup = 'all'; }
+                    else { selectedTroopGroup = num; }
+                } else {
+                    if (isBuildMode) { buildSelection = num; }
+                    else if (num > 0 && num < 7) {
+                        isCommandMode = false;
+                        myPlayer.currentWeapon = num;
+                        targetZoom = (myPlayer.currentWeapon === 4) ? 0.7 : 1.0;
+                    }
+                }
+            }
+
+            const toggleBuild = (category) => {
+                isCommandMode = false;
+                if (isBuildMode && buildCategory === category) {
+                    isBuildMode = false;
+                } else {
+                    isBuildMode = true;
+                    buildCategory = category;
+                    buildSelection = 1;
+                }
+            };
+
+            if (k === 't') { toggleBuild('towers'); }
+            if (k === 'b') { toggleBuild('buildings'); }
+            if (k === 'c') {
+                isBuildMode = false;
+                isCommandMode = !isCommandMode;
+            }
+        }
+        
+        /** Handle mouse clicks (shoot, build, command) */
+        async function handleMousePress() {
+            // 1. Build Mode
+            if (isBuildMode) {
+                await placeItem(mouse.worldX, mouse.worldY);
+                return;
+            }
+            
+            // 2. Command Mode
+            if (isCommandMode) {
+                // Find all troops owned by me and in the selected group
+                const troopsToCommand = [];
+                for (const troopId in gameState.troops) {
+                    const t = gameState.troops[troopId];
+                    if (t.owner === myUserId && (selectedTroopGroup === 'all' || t.group === selectedTroopGroup)) {
+                        troopsToCommand.push(troopId);
+                    }
+                }
+                
+                // Update all their targets in Firestore
+                for (const troopId of troopsToCommand) {
+                    const troopRef = doc(db, troopsPath, troopId);
+                    await setDoc(troopRef, { 
+                        targetX: mouse.worldX, 
+                        targetY: mouse.worldY 
+                    }, { merge: true });
+                }
+                return;
+            }
+
+            // 3. Shoot Mode
+            const now = Date.now();
+            if (now - lastShotTime < (weaponCooldowns[myPlayer.currentWeapon] || 500)) {
+                return; // Cooldown active
+            }
+            lastShotTime = now;
+
+            const angle = Math.atan2(mouse.worldY - myPlayer.y, mouse.worldX - myPlayer.x);
+            const dirX = Math.cos(angle);
+            const dirY = Math.sin(angle);
+            let weaponLength = 0;
+            switch (myPlayer.currentWeapon) {
+                case 2: weaponLength = playerSize * 1.5; break;
+                case 4: weaponLength = playerSize * 2.9; break;
+                case 5: weaponLength = playerSize * 2.1; break;
+                case 6: weaponLength = playerSize * 0.8; break;
+                default: weaponLength = playerSize * 0.5; break;
+            }
+            
+            const startX = myPlayer.x + dirX * weaponLength;
+            const startY = myPlayer.y + dirY * weaponLength;
+            
+            let p = {
+                x: startX,
+                y: startY,
+                dirX: dirX,
+                dirY: dirY,
+                type: myPlayer.currentWeapon,
+                angle: angle,
+                owner: myUserId,
+                createdAt: serverTimestamp(),
+            };
+
+            switch (myPlayer.currentWeapon) {
+                case 2: p.speed = 10; break;
+                case 4: p.speed = 20; break;
+                case 5: p.speed = 8; break;
+                case 6: p.speed = 8; p.rotation = 0; break;
+                default: p.speed = 0; break; // Weapon 1?
+            }
+
+            if (p.speed > 0) {
+                await addDoc(collection(db, projectilesPath), p);
+            }
+        }
+        
+        /** Creates a new building/tower doc in Firestore */
+        async function placeItem(worldX, worldY) {
+            let newItem = {
+                x: worldX, 
+                y: worldY, 
+                owner: myUserId, 
+                lastSpawnTime: serverTimestamp() 
+            };
+            let collectionPath;
+
+            if (buildCategory === 'towers') {
+                newItem.w = 30;
+                newItem.h = 30;
+                if (buildSelection === 1) { newItem.type = 'Normal'; }
+                else if (buildSelection === 2) { newItem.type = 'Fire'; }
+                else if (buildSelection === 3) { newItem.type = 'Frost'; }
+                else { return; }
+                collectionPath = buildingsPath; // Combine towers/buildings for simplicity
+            } else if (buildCategory === 'buildings') {
+                if (buildSelection === 1) { newItem.w = 60; newItem.h = 80; newItem.type = 'Barracks'; }
+                else if (buildSelection === 2) { newItem.w = 70; newItem.h = 60; newItem.type = 'Archery Range'; }
+                else { return; }
+                collectionPath = buildingsPath;
+            } else {
+                return;
+            }
+            
+            // Check area clearance before writing
+            if (!isAreaClear(newItem)) {
+                console.log("Area not clear!");
+                return;
+            }
+            
+            await addDoc(collection(db, collectionPath), newItem);
+        }
+
+        // --- Game Loop ---
+        
+        function gameLoop() {
+            const now = Date.now();
+            
+            // 1. Update Local Player (Input)
+            updateMyPlayer();
+
+            // 2. Update Local Simulation (for all objects)
+            updateSimulation(now);
+            
+            // 3. Render Game
+            renderGame();
+            
+            // 4. Update HUD
+            updateHUD();
+
+            // 5. Throttled Firestore Update
+            if (now - lastFirestoreUpdate > firestoreUpdateInterval) {
+                updateFirestore();
+                lastFirestoreUpdate = now;
+            }
+            
+            // Request next frame
+            requestAnimationFrame(gameLoop);
+        }
+        
+        // --- Update Functions ---
+
+        /** Update local player from keyboard input */
+        function updateMyPlayer() {
+            const speedMod = weaponSpeedModifiers[myPlayer.currentWeapon] || 1.0;
+            const speed = playerBaseSpeed * speedMod;
+            let velX = 0, velY = 0;
+            
+            if (keys['a']) velX -= speed;
+            if (keys['d']) velX += speed;
+            if (keys['w']) velY -= speed;
+            if (keys['s']) velY += speed;
+
+            // Update angle based on mouse
+            myPlayer.angle = Math.atan2(mouse.worldY - myPlayer.y, mouse.worldX - myPlayer.x);
+
+            // Collision-aware movement (from original)
+            const halfSize = myPlayer.size / 2;
+            const collidables = [...Object.values(gameState.boxes), ...Object.values(gameState.buildings)];
+
+            let nextXRect = { x: myPlayer.x + velX - halfSize, y: myPlayer.y - halfSize, w: myPlayer.size, h: myPlayer.size };
+            let isCollidingX = false;
+            for (const c of collidables) {
+                let cHitbox = { x: c.x - c.w/2, y: c.y - c.h/2, w: c.w, h: c.h };
+                if (checkCollision(nextXRect, cHitbox)) { isCollidingX = true; break; }
+            }
+            if (!isCollidingX) { myPlayer.x += velX; }
+
+            let nextYRect = { x: myPlayer.x - halfSize, y: myPlayer.y + velY - halfSize, w: myPlayer.size, h: myPlayer.size };
+            let isCollidingY = false;
+            for (const c of collidables) {
+                let cHitbox = { x: c.x - c.w/2, y: c.y - c.h/2, w: c.w, h: c.h };
+                if (checkCollision(nextYRect, cHitbox)) { isCollidingY = true; break; }
+            }
+            if (!isCollidingY) { myPlayer.y += velY; }
+            
+            // Update camera
+            camX = lerp(camX, myPlayer.x, cameraLag);
+            camY = lerp(camY, myPlayer.y, cameraLag);
+            currentZoom = lerp(currentZoom, targetZoom, zoomSpeed);
+        }
+        
+        /** Update simulation for all dynamic objects */
+        function updateSimulation(now) {
+            // Update Projectiles
+            handleProjectiles(now);
+            
+            // Update Explosions
+            handleExplosions(now);
+            
+            // Update Troop Production
+            handleTroopProduction(now);
+            
+            // Update Troop Movement
+            handleTroopMovement();
+        }
+
+        /** Send local player data to Firestore */
+        function updateFirestore() {
+            if (!myUserId) return;
+            
+            // Update myPlayer doc
+            const playerRef = doc(db, playersPath, myUserId);
+            myPlayer.lastSeen = serverTimestamp(); // Heartbeat
+            setDoc(playerRef, myPlayer, { merge: true });
+        }
+        
+        /** Update HTML HUD elements */
+        function updateHUD() {
+            let modeText = "", optionsText = "", selectionText = "", helpText = "";
+            
+            if (isBuildMode) {
+                let categoryText = buildCategory.charAt(0).toUpperCase() + buildCategory.slice(1);
+                modeText = `Build Mode: ${categoryText}`;
+                if (buildCategory === 'towers') {
+                    optionsText = "1:Normal | 2:Fire | 3:Frost";
+                    if (buildSelection === 1) { selectionText = "Selected: Normal"; }
+                    else if (buildSelection === 2) { selectionText = "Selected: Fire"; }
+                    else if (buildSelection === 3) { selectionText = "Selected: Frost"; }
+                } else if (buildCategory === 'buildings') {
+                    optionsText = "1:Barracks | 2:Archery Range";
+                    if (buildSelection === 1) { selectionText = "Selected: Barracks"; }
+                    else if (buildSelection === 2) { selectionText = "Selected: Archery Range"; }
+                }
+                helpText = `Click to place. Press '${buildCategory.charAt(0)}' or Esc to exit.`;
+            } else if (isCommandMode) {
+                modeText = `Command Mode | Group: ${selectedTroopGroup.toString().toUpperCase()}`;
+                optionsText = "Shift + 1-9 to change group, Shift + 0 for all.";
+                helpText = "Click to set move target. Press 'c' or Esc to exit.";
+            } else {
+                modeText = `Weapon: ${myPlayer.currentWeapon}`;
+            }
+            
+            hudModeText.textContent = modeText;
+            hudOptionsText.textContent = optionsText;
+            hudSelectionText.textContent = selectionText;
+            hudHelpText.textContent = helpText;
+        }
+        
+        // --- Simulation Logic Sub-functions ---
+
+        function handleProjectiles(now) {
+            const collidables = [...Object.values(gameState.boxes), ...Object.values(gameState.buildings)];
+            
+            for (const id in gameState.projectiles) {
+                const p = gameState.projectiles[id];
+                
+                // --- Simulation ---
+                const prevX = p.x, prevY = p.y;
+                if (p.type === 6) { 
+                    p.speed *= 0.985; 
+                    p.rotation += p.speed; // This was in original, assuming for visual spin
+                }
+                p.x += p.dirX * p.speed;
+                p.y += p.dirY * p.speed;
+                
+                // --- Collision ---
+                const projectileHitbox = { x: p.x - 2, y: p.y - 2, w: 5, h: 5 };
+                let hasCollided = false;
+                
+                for (const c of collidables) {
+                    const cHitbox = { x: c.x - c.w/2, y: c.y - c.h/2, w: c.w, h: c.h };
+                    if (checkCollision(projectileHitbox, cHitbox)) {
+                        hasCollided = true;
+                        
+                        if (p.type === 6) { // Bouncy grenade
+                            p.x = prevX; p.y = prevY;
+                            // Simple bounce logic
+                            const hHitbox = {x: p.x + p.dirX*p.speed, y: p.y, w:5, h:5};
+                            if(checkCollision(hHitbox, cHitbox)) { p.dirX *= -1; }
+                            const vHitbox = {x: p.x, y: p.y + p.dirY*p.speed, w:5, h:5};
+                            if(checkCollision(vHitbox, cHitbox)) { p.dirY *= -1; }
+                            p.speed *= 0.8;
+                        } else {
+                            // Non-bouncy, delete it (only owner deletes)
+                            if (p.owner === myUserId) {
+                                deleteDoc(doc(db, projectilesPath, p.id));
+                            }
+                        }
+                        break; // Stop checking collisions for this projectile
+                    }
+                }
+                if (hasCollided && p.type !== 6) continue;
+
+                // --- Lifetime & End-of-life effects ---
+                const projectileAge = now - p.createdAt.toMillis();
+                
+                if (p.type === 6 && (projectileAge > 5000 || p.speed < 0.1)) {
+                    // Create explosion
+                    addDoc(collection(db, explosionsPath), {
+                        x: p.x, y: p.y, maxR: 70, createdAt: serverTimestamp()
+                    });
+                    if (p.owner === myUserId) {
+                        deleteDoc(doc(db, projectilesPath, p.id));
+                    }
+                    continue;
+                }
+
+                // Despawn far-away projectiles
+                const border = 1500;
+                if (p.x < camX - border || p.x > camX + border || p.y < camY - border || p.y > camY + border) {
+                     if (p.owner === myUserId) {
+                        deleteDoc(doc(db, projectilesPath, p.id));
+                    }
+                }
+            }
+        }
+        
+        function handleExplosions(now) {
+            for (const id in gameState.explosions) {
+                const e = gameState.explosions[id];
+                // Local-only simulation properties
+                e.r = lerp(e.r, e.maxR, 0.2);
+                e.timer--;
+                
+                if (e.timer <= 0) {
+                    // This is a local-only removal
+                    delete gameState.explosions[id];
+                    
+                    // The creator of the explosion is responsible for deleting the doc
+                    if (e.owner === myUserId) {
+                        deleteDoc(doc(db, explosionsPath, e.id));
+                    }
+                }
+            }
+        }
+        
+        /** Check buildings and spawn troops if cooldown is up */
+        function handleTroopProduction(now) {
+            for (const id in gameState.buildings) {
+                const b = gameState.buildings[id];
+                
+                // Only the owner of the building can spawn troops
+                if (b.owner !== myUserId) continue;
+                
+                if (now - b.lastSpawnTime > 5000) { // 5 second cooldown
+                    let troopType, troopGroup;
+                    
+                    if (b.type === 'Barracks') { troopType = 'Soldier'; troopGroup = 1; }
+                    else if (b.type === 'Archery Range') { troopType = 'Archer'; troopGroup = 2; }
+                    else { continue; } // Not a spawner
+                    
+                    // Update building's lastSpawnTime in Firestore *first*
+                    setDoc(doc(db, buildingsPath, id), { lastSpawnTime: serverTimestamp() }, { merge: true });
+                    
+                    // Get spawn point
+                    const spawnOffset = 10;
+                    const side = Math.floor(Math.random() * 4);
+                    let spawnX, spawnY;
+                    if (side === 0) { // Top
+                        spawnX = b.x + (Math.random() - 0.5) * b.w;
+                        spawnY = b.y - b.h / 2 - spawnOffset;
+                    } else if (side === 1) { // Right
+                        spawnX = b.x + b.w / 2 + spawnOffset;
+                        spawnY = b.y + (Math.random() - 0.5) * b.h;
+                    } else if (side === 2) { // Bottom
+                        spawnX = b.x + (Math.random() - 0.5) * b.w;
+                        spawnY = b.y + b.h / 2 + spawnOffset;
+                    } else { // Left
+                        spawnX = b.x - b.w / 2 - spawnOffset;
+                        spawnY = b.y + (Math.random() - 0.5) * b.h;
+                    }
+                    
+                    // Create new troop doc
+                    addDoc(collection(db, troopsPath), {
+                        x: spawnX,
+                        y: spawnY,
+                        size: 15,
+                        type: troopType,
+                        rotation: 0,
+                        group: troopGroup,
+                        targetX: spawnX,
+                        targetY: spawnY,
+                        owner: myUserId,
+                        createdAt: serverTimestamp()
+                    });
+                }
+            }
+        }
+        
+        /** Move all troops based on their targets */
+        function handleTroopMovement() {
+            const speed = 1.5;
+            const collidables = [...Object.values(gameState.boxes), ...Object.values(gameState.buildings)];
+            
+            for (const id in gameState.troops) {
+                const t = gameState.troops[id];
+                let velX = 0, velY = 0;
+
+                // Movement logic
+                if (Math.hypot(t.targetX - t.x, t.targetY - t.y) > 5) {
+                    const angle = Math.atan2(t.targetY - t.y, t.targetX - t.x);
+                    velX = Math.cos(angle) * speed;
+                    velY = Math.sin(angle) * speed;
+                    t.rotation = angle;
+                }
+
+                // Collision logic (same as player)
+                const halfSize = t.size / 2;
+                let nextXRect = { x: t.x + velX - halfSize, y: t.y - halfSize, w: t.size, h: t.size };
+                let isCollidingX = false;
+                for (const c of collidables) {
+                    let cHitbox = { x: c.x - c.w/2, y: c.y - c.h/2, w: c.w, h: c.h };
+                    if (checkCollision(nextXRect, cHitbox)) { isCollidingX = true; break; }
+                }
+                if (!isCollidingX) { t.x += velX; }
+
+                let nextYRect = { x: t.x - halfSize, y: t.y + velY - halfSize, w: t.size, h: t.size };
+                let isCollidingY = false;
+                for (const c of collidables) {
+                    let cHitbox = { x: c.x - c.w/2, y: c.y - c.h/2, w: c.w, h: c.h };
+                    if (checkCollision(nextYRect, cHitbox)) { isCollidingY = true; break; }
+                }
+                if (!isCollidingY) { t.y += velY; }
+                
+                // Only the owner updates the troop's position in Firestore
+                // This is chatty, but required for sync
+                // Note: This could be optimized to only update if moved significantly
+                if (t.owner === myUserId && (velX !== 0 || velY !== 0)) {
+                   setDoc(doc(db, troopsPath, t.id), { x: t.x, y: t.y, rotation: t.rotation }, { merge: true });
+                }
+            }
+        }
+        
+        /** Clean up old documents from Firestore */
+        async function cleanupOldDocs() {
+            const now = Date.now();
+            const cutoff = new Timestamp(Math.floor(now / 1000) - 30, 0); // 30 seconds ago
+            
+            // Clean projectiles
+            const oldProjectilesQuery = query(collection(db, projectilesPath), where("createdAt", "<", cutoff));
+            const oldProjectilesSnap = await getDocs(oldProjectilesQuery);
+            oldProjectilesSnap.forEach((doc) => deleteDoc(doc.ref));
+
+            // Clean explosions
+            const oldExplosionsQuery = query(collection(db, explosionsPath), where("createdAt", "<", cutoff));
+            const oldExplosionsSnap = await getDocs(oldExplosionsQuery);
+            oldExplosionsSnap.forEach((doc) => deleteDoc(doc.ref));
+            
+            // Clean "ghost" players
+            const oldPlayersQuery = query(collection(db, playersPath), where("lastSeen", "<", cutoff));
+            const oldPlayersSnap = await getDocs(oldPlayersQuery);
+            oldPlayersSnap.forEach((doc) => deleteDoc(doc.ref));
+            
+            // Clean old troops
+            const oldTroopsQuery = query(collection(db, troopsPath), where("createdAt", "<", new Timestamp(Math.floor(now / 1000) - 300, 0))); // 5 mins
+            const oldTroopsSnap = await getDocs(oldTroopsQuery);
+            oldTroopsSnap.forEach((doc) => deleteDoc(doc.ref));
+        }
+
+        // --- Render Functions ---
+
+        /** Main render function */
+        function renderGame() {
+            ctx.save();
+            ctx.fillStyle = colorBackground;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // --- Camera Transform ---
+            ctx.translate(canvas.width / 2, canvas.height / 2);
+            ctx.scale(currentZoom, currentZoom);
+            ctx.translate(-camX, -camY);
+
+            // --- World Space Drawing ---
+            drawGridBackground();
+            drawBoxes(gameState.boxes);
+            drawBuildings(gameState.buildings);
+            drawTroops(gameState.troops);
+            drawProjectiles(gameState.projectiles);
+            drawExplosions(gameState.explosions);
+            drawPlayers(gameState.players);
+            
+            drawBuildPreview(); // Draw preview of item to be built
+
+            // --- End Camera Transform ---
+            ctx.restore();
+        }
+
+        function drawGridBackground() {
+            ctx.strokeStyle = colorGridLines;
+            ctx.lineWidth = 1;
+            
+            const gridSize = 50;
+            const left = camX - (canvas.width / 2) / currentZoom;
+            const top = camY - (canvas.height / 2) / currentZoom;
+            const right = camX + (canvas.width / 2) / currentZoom;
+            const bottom = camY + (canvas.height / 2) / currentZoom;
+            
+            const startX = Math.floor(left / gridSize) * gridSize;
+            const startY = Math.floor(top / gridSize) * gridSize;
+
+            ctx.beginPath();
+            for (let x = startX; x < right; x += gridSize) {
+                ctx.moveTo(x, top);
+                ctx.lineTo(x, bottom);
+            }
+            for (let y = startY; y < bottom; y += gridSize) {
+                ctx.moveTo(left, y);
+                ctx.lineTo(right, y);
+            }
+            ctx.stroke();
+        }
+        
+        function drawBoxes(boxes) {
+            ctx.strokeStyle = colorWood;
+            ctx.fillStyle = colorBox;
+            ctx.lineWidth = 4;
+            for (const id in boxes) {
+                const box = boxes[id];
+                ctx.beginPath();
+                ctx.rect(box.x - box.w / 2, box.y - box.h / 2, box.w, box.h);
+                ctx.fill();
+                ctx.stroke();
+            }
+        }
+        
+        function drawBuildings(buildings) {
+            for (const id in buildings) {
+                const b = buildings[id];
+                ctx.strokeStyle = "#282828";
+                ctx.lineWidth = 3;
+                ctx.fillStyle = colorWood;
+                
+                // Base
+                ctx.beginPath();
+                ctx.rect(b.x - b.w / 2, b.y - b.h / 2, b.w, b.h);
+                ctx.fill();
+                ctx.stroke();
+                
+                // Type-specific details
+                ctx.fillStyle = colorBox;
+                if (b.type === 'Barracks') {
+                    ctx.beginPath();
+                    ctx.moveTo(b.x, b.y - b.h / 2 - 10);
+                    ctx.lineTo(b.x - 10, b.y - b.h / 2);
+                    ctx.lineTo(b.x + 10, b.y - b.h / 2);
+                    ctx.closePath();
+                    ctx.fill();
+                } else if (b.type === 'Fire') {
+                    ctx.fillStyle = colorFire;
+                    ctx.beginPath();
+                    ctx.ellipse(b.x, b.j, 10, 10, 0, 0, 2 * Math.PI);
+                    ctx.fill();
+                }
+                // Add other types...
+            }
+        }
+        
+        function drawTroops(troops) {
+            for (const id in troops) {
+                const t = troops[id];
+                
+                ctx.save();
+                ctx.translate(t.x, t.y);
+                ctx.rotate(t.rotation);
+                
+                // Draw weapon
+                ctx.strokeStyle = "#282828";
+                ctx.lineWidth = 1;
+                const troopWeaponSize = t.size * 0.8;
+                if (t.type === 'Archer') {
+                    ctx.fillStyle = colorWood;
+                    ctx.beginPath();
+                    ctx.arc(troopWeaponSize * 0.1, 0, troopWeaponSize * 1.2, -Math.PI/2, Math.PI/2);
+                    ctx.stroke();
+                } else { // Soldier
+                    ctx.fillStyle = colorPlayerWeapon;
+                    ctx.beginPath();
+                    ctx.rect(troopWeaponSize * 0.4, -2, troopWeaponSize, 4);
+                    ctx.fill();
+                    ctx.stroke();
+                }
+
+                // Draw body
+                ctx.lineWidth = 2;
+                ctx.fillStyle = (t.type === 'Archer') ? colorArcher : colorTroop;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, t.size / 2, t.size / 2, 0, 0, 2 * Math.PI);
+                ctx.fill();
+                ctx.stroke();
+                
+                // Draw head
+                ctx.fillStyle = colorPlayerHead;
+                ctx.beginPath();
+                ctx.ellipse(t.size * 0.2, 0, t.size * 0.8 / 2, t.size * 0.8 / 2, 0, 0, 2 * Math.PI);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.restore();
+            }
+            
+            // Draw command flag
+            if (isCommandMode) {
+                let representativeTroop = null;
+                for(const id in troops) {
+                    const t = troops[id];
+                    if (t.owner === myUserId && (selectedTroopGroup === 'all' || t.group === selectedTroopGroup)) {
+                        representativeTroop = t; // Just need one
+                        
+                        // Draw line from troop to target
+                        if (Math.hypot(t.targetX - t.x, t.targetY - t.y) > 5) {
+                            ctx.strokeStyle = "rgba(255, 255, 255, 0.4)";
+                            ctx.lineWidth = 1;
+                            ctx.beginPath();
+                            ctx.moveTo(t.x, t.y);
+                            ctx.lineTo(t.targetX, t.targetY);
+                            ctx.stroke();
+                        }
+                    }
+                }
+                
+                if (representativeTroop && representativeTroop.targetX) {
+                    const { targetX, targetY } = representativeTroop;
+                    ctx.strokeStyle = "#FFFFFF";
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(targetX, targetY);
+                    ctx.lineTo(targetX, targetY - 20);
+                    ctx.stroke();
+                    
+                    ctx.fillStyle = "#FFFF00";
+                    ctx.beginPath();
+                    ctx.moveTo(targetX, targetY - 20);
+                    ctx.lineTo(targetX, targetY - 30);
+                    ctx.lineTo(targetX + 10, targetY - 25);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+            }
+        }
+        
+        function drawProjectiles(projectiles) {
+            for (const id in projectiles) {
+                const p = projectiles[id];
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.strokeStyle = "transparent";
+                
+                switch (p.type) {
+                    case 2: // Arrow
+                        ctx.rotate(p.angle);
+                        ctx.fillStyle = colorWood; ctx.fillRect(-10, -1.5, 20, 3);
+                        ctx.fillStyle = "#CCCCCC"; ctx.beginPath(); ctx.moveTo(10, 0); ctx.lineTo(5, -4); ctx.lineTo(5, 4); ctx.closePath(); ctx.fill();
+                        break;
+                    case 4: // Laser
+                        ctx.rotate(p.angle);
+                        ctx.fillStyle = "#FFDF00"; ctx.fillRect(-10, -1, 20, 2);
+                        break;
+                    case 5: // Rocket
+                        ctx.rotate(p.angle);
+                        ctx.fillStyle = "#787878"; ctx.fillRect(-12, -4, 24, 8);
+                        ctx.fillStyle = colorExplosive; ctx.beginPath(); ctx.moveTo(12, 0); ctx.lineTo(8, -4); ctx.lineTo(8, 4); ctx.closePath(); ctx.fill();
+                        break;
+                    case 6: // Grenade
+                        ctx.rotate(p.rotation); // Use its own rotation
+                        ctx.strokeStyle = "#282828"; ctx.lineWidth = 2; ctx.fillStyle = colorBackground;
+                        ctx.beginPath(); ctx.ellipse(0, 0, 7.5, 7.5, 0, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+                        ctx.fillStyle = "#787878"; ctx.fillRect(-3, -10, 6, 4);
+                        break;
+                    default:
+                        ctx.fillStyle = "#FFFF00";
+                        ctx.beginPath(); ctx.ellipse(0, 0, 4, 4, 0, 0, 2 * Math.PI); ctx.fill();
+                        break;
+                }
+                ctx.restore();
+            }
+        }
+        
+        function drawExplosions(explosions) {
+             for (const id in explosions) {
+                const e = explosions[id];
+                ctx.fillStyle = `rgba(219, 53, 53, ${e.timer / 20})`;
+                ctx.strokeStyle = "transparent";
+                ctx.beginPath();
+                ctx.ellipse(e.x, e.y, e.r, e.r, 0, 0, 2 * Math.PI);
+                ctx.fill();
+            }
+        }
+        
+        function drawPlayers(players) {
+            for (const id in players) {
+                const player = players[id];
+                
+                ctx.save();
+                ctx.translate(player.x, player.y);
+                ctx.rotate(player.angle);
+
+                // Draw weapon (if not building)
+                // We don't know other players' build mode, so just check local
+                if (id === myUserId && (isBuildMode || isCommandMode)) {
+                    // Don't draw weapon
+                } else {
+                    drawWeapon(player.currentWeapon, player.size);
+                }
+                
+                // Draw body
+                ctx.strokeStyle = "#282828";
+                ctx.lineWidth = 2;
+                ctx.fillStyle = colorPlayerBody;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, player.size / 2, player.size / 2, 0, 0, 2 * Math.PI);
+                ctx.fill();
+                ctx.stroke();
+
+                // Draw head
+                ctx.fillStyle = colorPlayerHead;
+                ctx.beginPath();
+                ctx.ellipse(player.size * 0.2, 0, player.size * 0.8 / 2, player.size * 0.8 / 2, 0, 0, 2 * Math.PI);
+                ctx.fill();
+                ctx.stroke();
+                
+                ctx.restore();
+            }
+        }
+        
+        /** Sub-function for drawing a weapon */
+        function drawWeapon(weaponType, pSize) {
+            ctx.strokeStyle = "#282828";
+            ctx.lineWidth = 2;
+            switch (weaponType) {
+                case 1: 
+                    ctx.fillStyle = colorPlayerWeapon; ctx.fillRect(pSize * 0.4, -4, pSize, 8); ctx.strokeRect(pSize * 0.4, -4, pSize, 8);
+                    break;
+                case 2: 
+                    ctx.strokeStyle = colorWood; ctx.fillStyle="transparent"; ctx.beginPath(); ctx.arc(pSize*0.2, 0, pSize*0.75, -Math.PI/2, Math.PI/2); ctx.stroke();
+                    ctx.strokeStyle = "#C8C8C8"; ctx.beginPath(); ctx.moveTo(pSize*0.2, -pSize*0.75); ctx.lineTo(pSize*0.2, pSize*0.75); ctx.stroke();
+                    ctx.fillStyle = "#C8C8C8"; ctx.beginPath(); ctx.moveTo(pSize*0.2, 0); ctx.lineTo(pSize*1.5, 0); ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(pSize*1.5, 0); ctx.lineTo(pSize*1.2, -4); ctx.lineTo(pSize*1.2, 4); ctx.closePath(); ctx.fill();
+                    break;
+                case 3: 
+                    ctx.fillStyle = colorWood; ctx.fillRect(pSize*0.4, -4, pSize, 8); ctx.strokeRect(pSize*0.4, -4, pSize, 8);
+                    ctx.fillStyle = colorPlayerWeapon; ctx.fillRect(pSize*1.2, -12, 25, 25); ctx.strokeRect(pSize*1.2, -12, 25, 25);
+                    break;
+                case 4: 
+                    ctx.fillStyle = colorPlayerWeapon; ctx.fillRect(pSize*0.4, -3, pSize*2.5, 6); ctx.strokeRect(pSize*0.4, -3, pSize*2.5, 6);
+                
+                    ctx.fillStyle = "#505050"; ctx.fillRect(pSize*0.6, -6, 20, 3); ctx.strokeRect(pSize*0.6, -6, 20, 3);
+                    break;
+                case 5: 
+                    ctx.fillStyle = colorBackground; ctx.fillRect(pSize*0.3, -8, pSize*1.8, 16); ctx.strokeRect(pSize*0.3, -8, pSize*1.8, 16);
+                    ctx.fillStyle = colorExplosive; ctx.beginPath(); ctx.moveTo(pSize*2.1, 0); ctx.lineTo(pSize*1.8, -8); ctx.lineTo(pSize*1.8, 8); ctx.closePath(); ctx.fill();
+                    break;
+                case 6: 
+                    ctx.fillStyle = colorBackground; ctx.beginPath(); ctx.ellipse(pSize*0.6, 0, 7.5, 7.5, 0, 0, 2*Math.PI); ctx.fill(); ctx.stroke();
+                    ctx.fillStyle = "#787878"; ctx.fillRect(pSize*0.6 - 3, -10, 6, 4); ctx.strokeRect(pSize*0.6 - 3, -10, 6, 4);
+                    break;
+            }
+        }
+        
+        function drawBuildPreview() {
+            if (!isBuildMode) return;
+            
+            let previewRect = { x: mouse.worldX, y: mouse.worldY, w: 0, h: 0 };
+            
+            if (buildCategory === 'towers') {
+                previewRect.w = 30; previewRect.h = 30;
+            } else if (buildCategory === 'buildings') {
+                if (buildSelection === 1) { previewRect.w = 60; previewRect.h = 80; }
+                else if (buildSelection === 2) { previewRect.w = 70; previewRect.h = 60; }
+            } else { return; }
+
+            const canPlace = isAreaClear(previewRect);
+            
+            if (canPlace) {
+                ctx.strokeStyle = "rgba(255, 255, 255, 0.7)";
+                ctx.fillStyle = "rgba(255, 255, 255, 0.2)";
+            } else {
+                ctx.strokeStyle = "#FF0000";
+                ctx.fillStyle = colorInvalidPlacement;
+            }
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.rect(previewRect.x - previewRect.w / 2, previewRect.y - previewRect.h / 2, previewRect.w, previewRect.h);
+            ctx.fill();
+            ctx.stroke();
+        }
+
+        // --- Start Authentication ---
+        handleAuth();
+
+    </script>
+</body>
+</html>

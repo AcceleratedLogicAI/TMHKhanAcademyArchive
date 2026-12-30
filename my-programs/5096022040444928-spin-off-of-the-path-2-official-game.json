@@ -1,0 +1,293 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2017-07-24T21:28:24.8451Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5096022040444928",
+  "imagePath": "/computer-programming/spin-off-of-the-path-2-official-game/5096022040444928/5629499534213120.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgPS74dmGCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n* Presenting the 6th game in my Cube Series: The Path 2!\n* \n* I put a lot of work into this game.\n* I hope you enjoy it :)\n* \n* Give this game a rating out of 10.\n* Tell me what you think :)\n* \n* If you find any bugs, tell me in the T&T.\n* I'll do my best to fix it.\n* \n* And also, new logo!\n* \n* Press 'Z' to skip the Logo.\n* Press'Q' to quit the game.\n* \n* Go to EXTRAS to change the background color.\n* \n* LIST OF GAMES IN MY CUBE SERIES SO FAR:\n* 1. ESCAPE\n* 2. The Path\n* 3. ESCAPE 2: Haunted House\n* 4. Hyperspace\n* 5. Reality: The Story\n* 6. The Path 2\n* \n* GAMES COMING SOON:\n* 1. Path of the Ninja\n* 2. The Possessed\n* 3. iPad\n* \n* OTHER GAMES:\n* 1. Night of Chaos 3: Poisonous Planet\n* 2. Lost in the Void\n*/\n\n//Logo Variables\nvar fadeAway = 255;\nvar blastFade = 0;\nvar blastRadius = 0;\nvar logoFade = 0;\n\n//Creator of this Game\nvar Creator = \"TALHA  MUHIB\";\n\n//Scenes\nvar scene = 0;\n\n//Player Position\nvar playerX = 250;\nvar playerY = 250;\n\n//Portals\nvar gcol = 0;\nvar gcol2 = 0;\nvar rcol = 255;\nvar rcol2 = 255;\nvar hatch = 50;\nvar hatch2 = 50;\nvar portalLight = 0;\nvar portalLight2 = 0;\n\n//Teleporters\nvar telLight = 0;\nvar telLight2 = 0;\n\n//Lasers\nvar TI = 0;\nvar LA = 0;\n\n//Life Bar\nvar lifeBar = 100;\nvar LBC = 255;\nvar LBC2 = 0;\n\n//Code\nvar num1 = 0;\nvar num2 = 0;\nvar num3 = 0;\nvar num4 = 0;\n\n//Backgrounds\nvar bg1 = true;\nvar bg2 = false;\nvar bg3 = false;\nvar bg4 = false;\nvar bg5 = false;\nvar bg6 = false;\nvar showBackgrounds = false;\n\n//Search Light\nvar lightX = 0;\nvar lightY = 0;\n\n//Ghosts\nvar ghostPosX = 0;\nvar ghostPosX2 = 500;\nvar ghostPosY = 50;\nvar ghostPosY2 = 80;\nvar frozen = false;\nvar ghostIsVisible = true;\nvar timerInterval = 0;\n\n//Player Colors\nvar PCol1 = true;\nvar PCol2 = false;\nvar PCol3 = false;\nvar PCol4 = false;\nvar PCol5 = false;\nvar PCol6 = false;\n\n//Credits\nvar credits = 530;\nvar sceneChange = 0;\nvar converse = 0;\nvar afterCredits = 0;\nvar awoken = 0;\n\n//Controls\nvar keys = [];\nvar playerResponds = true;\n\n//Font\nvar font3 = createFont(\"Trebuchet MS Bold\", 20);\nvar font2 = createFont(\"monospace\", 20);\nvar font = createFont(\"Herculanum\", 20);\ntextAlign(CENTER, CENTER);\n\n//Player\nvar Player = function(px, py) {\n    strokeWeight(2);\n    \n    if(PCol1) {\n        stroke(94, 94, 94);\n        fill(46, 46, 46);\n    }\n    \n    if(PCol2) {\n        stroke(33, 71, 37);\n        fill(84, 138, 80);\n    }\n    \n    if(PCol3) {\n        stroke(54, 16, 82);\n        fill(150, 34, 171);\n    }\n    \n    if(PCol4) {\n        stroke(255, 0, 0);\n        fill(133, 0, 0);\n    }\n    \n    if(PCol5) {\n        stroke(0, 119, 255);\n        fill(0, 26, 255);\n    }\n    \n    if(PCol6) {\n        stroke(255, 119, 0);\n        fill(255, 234, 0);\n    }\n    \n    rectMode(CENTER);\n    rect(px, py, 25, 25, 5);\n    rect(px + 5, py, 2, 8, 5);\n    rect(px - 4, py, 2, 8, 5);\n};\n\n//Text in Manual, Menu, Credits\nvar Txt = function(col1, col2, col3, Txtsize, tex, tx, ty) {\n    fill(col1, col2, col3);\n    textFont(font3, Txtsize);\n    text(tex, tx, ty);\n};\n\n//Test in Levels\nvar Gametext = function(gtsize, gtext, gPosX, gPosY) {\n    if(bg1) {\n        fill(46);\n    }\n    \n    if(bg2) {\n        fill(0, 200, 0);\n    }\n    \n    if(bg3) {\n        fill(255, 0, 0);\n    }\n    \n    if(bg4) {\n        fill(40, 198, 250);\n    }\n    \n    if(bg5) {\n        fill(255, 253, 181);\n    }\n    \n    if(bg6) {\n        fill(55, 158, 72);\n    }\n    \n    textFont(font3, gtsize);\n    text(gtext, gPosX, gPosY);\n};\n\n//Monsters\nvar monster = function(monsterX, monsterY) {\n    strokeWeight(2);\n    stroke(61, 61, 61);\n    fill(38);\n    rect(monsterX, monsterY, 30, 30, 5);\n            \n    noStroke();\n    fill(255, 0, 0);\n    rect(monsterX + 8, monsterY + 10, 3, 9, 10);\n    rect(monsterX + 18, monsterY + 10, 3, 9, 10);\n        \n    if(monsterX > playerX - 42.5 && monsterX < playerX + 12.5) {\n        if(monsterY > playerY - 42.5 && monsterY < playerY + 12.5) {\n            lifeBar -= 2;\n            LBC -= 5.1;\n            LBC2 += 5.1;\n        }\n    }\n};\n\n//Lasers\nvar laser = function(laserX, laserY, laserWidth, laserHeight) {\n        TI += 0.1;\n            \n        noStroke();\n        fill(random(165, 255), random(0, 30), 0, LA);\n        rect(laserX, laserY, laserWidth, laserHeight);\n            \n        if(TI > 0 && TI < 30) {\n            LA = 0;\n        }\n            \n        if(TI > 30 && TI < 65) {\n            LA = 255;\n                \n            if(playerX > laserX - 12.5 && playerX < laserX + 12.5 + laserWidth) {\n                if(playerY > laserY - 12.5 && playerY < laserY + 12.5 + laserHeight) {\n                    lifeBar -= 2;\n                    LBC -= 5.1;\n                    LBC2 += 5.1;\n                }\n            }\n        }\n            \n        if(TI > 60) {\n            TI = 0;\n        }\n};\n\n//Reset Game\nvar reset = function() {\n    if(scene === 0) {\n        playerX = 250;\n        playerY = 250;\n    }\n    \n    if(scene === 1) {\n        playerX = 250;\n        playerY = 250;\n    }\n    \n    if(scene === 2) {\n        playerX = 465;\n        playerY = 465;\n    }\n    \n    if(scene === 3) {\n        playerX = 35;\n        playerY = 125;\n    }\n    \n    if(scene === 4) {\n        playerX = 465;\n        playerY = 465;\n    }\n    \n    if(scene === 5) {\n        playerX = 250;\n        playerY = 250;\n    }\n    \n    if(scene === 6) {\n        playerX = 35;\n        playerY = 465;\n    }\n    \n    if(scene === 7) {\n        playerX = 465;\n        playerY = 415;\n    }\n    \n    if(scene === 9) {\n        playerX = 35;\n        playerY = 155;\n    }\n    \n    laser(0, 0);\n    lifeBar = 100;\n    LBC = 255;\n    LBC2 = 0;\n    hatch = 50;\n    hatch2 = 50;\n    gcol = 0;\n    gcol2 = 0;\n    rcol = 255;\n    rcol2 = 255;\n    num1 = 0;\n    num2 = 0;\n    num3 = 0;\n    num4 = 0;\n    playerResponds = true;\n};\n\n//Quit Game\nvar quit = function() {\n    scene = 0;\n    reset();\n};\n\n//Laser Mines\nvar lmines = function(lmx, lmy) {\n    if(playerX > lmx - 12.5 && playerX < lmx + 62.5) {\n        if(playerY > lmy - 12.5 && playerY < lmy + 62.5) {\n            stroke(255, 0, 0);\n            strokeWeight(1);\n            fill(255, 0, 0, 165);\n            rectMode(CORNER);\n            rect(lmx, lmy, 50, 50);\n            reset();\n        }\n    }\n};\n\n//Search Light\nvar SL = function(slx, sly) {\n    noStroke();\n    fill(255, 253, 181, 180);\n    ellipse(slx, sly, 130, 130);\n};\n\n//Search Light Glow\nvar SLG = function(slgx, slgy) {\n    fill(255, 252, 171, 40);\n    ellipse(slgx, slgy, 180, 180);\n    \n    fill(255, 253, 181, 50);\n    ellipse(slgx, slgy, 160, 160);\n    \n    fill(255, 253, 181, 60);\n    ellipse(slgx, slgy, 140, 140);\n    \n    fill(255, 253, 181, 40);\n    ellipse(slgx, slgy, 120, 120);\n};\n\n//Black Mines\nvar bmines = function(bmx, bmy) {\n    noStroke();\n    fill(0, 0, 0);\n    ellipse(bmx, bmy, 25, 20);\n    \n    if(playerX > bmx - 25 && playerX < bmx + 25) {\n        if(playerY > bmy - 22.5 && playerY < bmy + 22.5) {\n            strokeWeight(1);\n            stroke(255, 0, 0);\n            fill(255, 0, 0, 100);\n            ellipse(playerX, playerY, 100, 100);\n            reset();\n        }\n    }\n};\n\n//Ghosts\nvar Ghost = function(ghostX, ghostY) {\n    //Show Ghosts\n    if(ghostIsVisible) {\n        stroke(0, 255, 0);\n        strokeWeight(1);\n        fill(119, 171, 105, 10);\n        ellipse(ghostX, ghostY, 50, 50);\n        \n        noStroke();\n        fill(105, 204, 88, 50);\n        arc(ghostX - 8, ghostY - 7, 18, 15, 45, 225);\n        arc(ghostX + 8, ghostY - 7, 18, 15, 315, 495);\n        arc(ghostX, ghostY + 9, 28, 17, 0, 180);\n\n        if(playerX > ghostX - 37.5 && playerX < ghostX + 37.5) {\n            if(playerY > ghostY - 37.5 && playerY < ghostY + 37.5) {\n                frozen = true;\n            }\n        }\n    }\n    \n    //Possessed\n    if(frozen) {\n        playerResponds = false;\n        timerInterval += 0.01;\n        ghostIsVisible = false;\n        lifeBar -= 0.05;\n        LBC -= 0.1275;\n        LBC2 += 0.1275;\n        Gametext(13, \"Possession: \" + round(timerInterval) + \" Seconds\", 250, 20);        \n        stroke(0, 255, 0);\n        strokeWeight(2);\n        fill(0, 255, 0);\n        rectMode(CENTER);\n        rect(playerX + 5, playerY, 2, 8, 5);\n        rect(playerX - 4, playerY, 2, 8, 5);\n    }\n    \n    //How Long You Are Possessed\n    if(timerInterval > 3) {\n        timerInterval = 0;\n        playerResponds = true;\n        frozen = false;\n        ghostIsVisible = true;\n    }\n};\n\n//Portals\nvar portal = function(portalX, portalY, portalX2, portalY2) {\n        strokeWeight(2);\n        stroke(46, 46, 46, 180);\n        rectMode(CORNER);\n        fill(189, 189, 189, 255);\n        rect(portalX, portalY, 50, 50);\n        rect(portalX2, portalY2, 50, 50);\n        \n        fill(33, 33, 33, 255);\n        rect(portalX, portalY, 50, hatch);\n        rect(portalX2, portalY2, 50, hatch2);\n        \n        fill(64, 64, 64, 255);\n        rect(portalX, portalY - 10, 50, 10);\n        rect(portalX2, portalY2 - 10, 50, 10);\n        \n        strokeWeight(1);\n        stroke(rcol, gcol, 0);\n        fill(rcol, gcol, 0, 150);\n        ellipse(portalX + 25, portalY - 5, 6, 6);\n        \n        stroke(rcol2, gcol2, 0);\n        fill(rcol2, gcol2, 0, 150);\n        ellipse(portalX2 + 25, portalY2 - 5, 6, 6);\n\n        if(playerX > portalX && playerX < portalX + 50) {\n            if(playerY > portalY && playerY < portalY + 50) {\n                hatch -= 1;\n                \n                if(hatch < 0) {\n                    hatch = 0;\n                    portalLight += 3;\n                    gcol = 255;\n                    rcol = 0;\n                        \n                    if(portalLight > 254) {\n                        scene++;\n                        portalLight = 0;\n                        lifeBar = 100;\n                        LBC = 255;\n                        LBC2 = 0;\n                        hatch = 50;\n                        gcol = 0;\n                        rcol = 255;\n                    }\n                }\n            }\n                \n            else {\n                portalLight = 0; \n            }\n        }\n            \n        else {\n            portalLight = 0;  \n        }\n\n    if(playerX > portalX2 && playerX < portalX2 + 50) {\n        if(playerY > portalY2 && playerY < portalY2 + 50) {\n            hatch2 -= 1;\n            \n            if(hatch2 < 0) {\n                hatch2 = 0;\n                portalLight2 += 3;\n                gcol2 = 255;\n                rcol2 = 0;\n                            \n                if(portalLight2 > 254) {\n                    reset();\n                }\n            }\n        }\n                    \n        else {\n            portalLight2 = 0;\n        }\n    }\n                \n    else {\n        portalLight2 = 0;\n    }\n};\n\n//Teleporters\nvar teleporters = function(x, y, x2, y2) {\n    strokeWeight(2);\n    stroke(0, 140, 255);\n    fill(30, 92, 209, 165);\n    rectMode(CORNER);\n    rect(x, y, 40, 40, 10);\n    rect(x2, y2, 40, 40, 10);\n    \n    noStroke();\n    fill(76, 157, 255, telLight);\n    rect(x, y, 40, 40, 10);\n    \n    fill(76, 157, 255, telLight2);\n    rect(x2, y2, 40, 40, 10);\n    \n    if(playerX > x - 12.5 && playerX < x + 52.5) {\n        if(playerY > y - 12.5 && playerY < y + 52.5) {\n            telLight += 0.8;\n            \n            if(telLight > 180) {\n                playerX = x2 + 20;\n                playerY = y2 + 20;\n                telLight = 0;\n            }\n        }\n        \n        else {\n            telLight = 0;\n        }\n    }\n    \n    else {\n        telLight = 0;\n    }\n    \n    if(playerX > x2 - 12.5 && playerX < x2 + 52.5) {\n        if(playerY > y2 - 12.5 && playerY < y2 + 52.5) {\n            telLight2 += 0.8;\n            \n            if(telLight2 > 180) {\n                playerX = x + 20;\n                playerY = y + 20;\n                telLight2 = 0;\n            }\n        }\n        \n        else {\n            telLight2 = 0;\n        }\n    }\n    \n    else {\n        telLight2 = 0;\n    }\n};\n\n//Lava\nvar lava = function(lavaX, lavaY, lavaW, lavaH) {\n    noStroke();\n    fill(random(0, 180), 0, 0);\n    rect(lavaX, lavaY, lavaW, lavaH);\n    \n    if(playerX > lavaX - 12.5 && playerX < lavaX + lavaW + 12.5) {\n        if(playerY > lavaY - 12.5 && playerY < lavaY + lavaH + 12.5) {\n            lifeBar -= 2;\n            LBC -= 5.1;\n            LBC2 += 5.1;\n        }\n    }\n};\n\n//Code\nvar code = function(c1, c2, c3, c4) {\n    strokeWeight(1);\n    stroke(145, 145, 145);\n    fill(59);\n    rect(200, 250, 25, 25);\n    rect(225, 250, 25, 25);\n    rect(250, 250, 25, 25);\n    rect(275, 250, 25, 25);\n    \n    fill(145);\n    textFont(font2, 20);\n    text(num1, 212.5, 262.5);\n    text(num2, 237.5, 262.5);\n    text(num3, 262.5, 262.5);\n    text(num4, 287.5, 262.5);\n    \n    if(num1 > 9) {\n        num1 = 0;\n    }\n    \n    if(num2 > 9) {\n        num2 = 0;\n    }\n    \n    if(num3 > 9) {\n        num3 = 0;\n    }\n    \n    if(num4 > 9) {\n        num4 = 0;\n    }\n    \n    if(num1 === c1 && num2 === c2 && num3 === c3 && num4 === c4) {\n        portalLight += 2;\n            \n        if(portalLight > 254) {\n            scene++;\n            portalLight = 0;\n            num1 = 0;\n            num2 = 0;\n            num3 = 0;\n            num4 = 0;\n        }\n    }\n    \n    else {\n        portalLight = 0;\n    }\n};\n\n//Hills\nvar hills = function(hx, hy) {\n    noStroke();\n    fill(14, 64, 21);\n    arc(hx - 50, hy, 350, 220, 181, 360);\n    \n    fill(22, 66, 22);\n    arc(hx + 200, hy, 350, 240, 181, 360);\n    \n    fill(35, 82, 24);\n    arc(hx + 20, hy, 300, 150, 181, 360);\n    \n    fill(31, 77, 19);\n    arc(hx + 300, hy, 300, 180, 181, 360);\n};\n\n//Evening Sky\nvar sky = function() {\n    for(var i = 0; i < 100; i++) {\n        noStroke();\n        fill(lerpColor(color(0, 0, 0), color(26, 26, 96), i/60));\n        rect(0, i * 7, 600, 115);\n    }\n};\n\n//Mountains\nvar Mount = function(mcol, mcol2, mcol3, TranslateX, TranslateY) {\n    resetMatrix();\n    translate(TranslateX, TranslateY);\n    \n    stroke(8, 8, 8);\n    strokeWeight(2);\n    fill(mcol, mcol2, mcol3);\n    beginShape();\n    vertex(169, 192);\n    vertex(140, 212);\n    vertex(130, 210);\n    vertex(70, 240);\n    vertex(30, 250);\n    vertex(-10, 265);\n    vertex(-10, 400);\n    vertex(410, 400);\n    vertex(410, 280);\n    vertex(370, 270);\n    vertex(350, 261);\n    vertex(320, 251);\n    vertex(290, 221);\n    vertex(278, 200);\n    vertex(255, 176);\n    vertex(239, 186);\n    vertex(223, 191);\n    vertex(200, 206);\n    vertex(184, 201);\n    vertex(169, 192);\n    endShape();\n    resetMatrix();\n};\n\n//Magma\nvar magma = function(lavaY) {\n    resetMatrix();\n    translate(0, lavaY);\n    \n    var c = color(255, 51, 0);\n    var c2 = color(255, 247, 0);\n    var num = 25;\n    \n    for(var i = 0; i < 100; i++) {\n        noStroke();\n        fill(lerpColor(c, c2, i/num));\n        rect(0, i * 7, 500, 70);\n    }\n    resetMatrix();\n};\n\n//Lava Bubbles\nvar la = [];\nvar lavabubbles = function(bubbleY) {\n    resetMatrix();\n    translate(0, bubbleY);\n    \n    for(var lb = 0; lb < 75; lb++) {\n        var bubblePos = {\n            x: random(0, 400),\n            y: random(0, 75)\n        };\n        \n        la.push(bubblePos);\n        stroke(255, 128, 0, 25);\n        strokeWeight(1);\n        fill(255, 179, 0, 55);\n        ellipse(la[lb].x, la[lb].y + lb * 7, random(100), 3);\n    }\n    resetMatrix();\n    \n    noStroke();\n    fill(255, 90, 0, 30);\n    rect(0, 0, 500, 400);\n};\n\n//Underground\nvar ground = function(ScaleX, ScaleY, translateX, translateY, SW) {\n    resetMatrix();\n    scale(ScaleX, ScaleY);\n    translate(translateX, translateY);\n    strokeWeight(SW);\n    stroke(0);\n    fill(64, 48, 9, 255);\n    beginShape();\n    vertex(-10, 385);\n    vertex(25, 381);\n    vertex(40, 379);\n    vertex(52, 370);\n    vertex(57, 372);\n    vertex(67, 367);\n    vertex(70, 369);\n    vertex(80, 371);\n    vertex(95, 361);\n    vertex(105, 363);\n    vertex(116, 356);\n    vertex(135, 364);\n    vertex(145, 365);\n    vertex(162, 371);\n    vertex(180, 376);\n    vertex(200, 400);\n    endShape();\n    resetMatrix();\n};\n\n//Ash Constructor\nvar Ash = function(x, y) {\n    this.x = x;\n    this.y = y;\n};\n\n//Draw Ashes\nAsh.prototype.draw = function() {\n    noStroke();\n    fill(255, 123, 0, 30);\n    ellipse(this.x, this.y, 5, 7);\n    \n    fill(89, 89, 89, 20);\n    ellipse(this.x + 10, this.y + 5, 5, 7);\n    \n    if(this.y < -10) {\n        this.y = 410;\n    }\n};\n\n//How Many Ashes?\nvar ashes = [];\nfor(var ah = 0; ah < 65; ah++) {\n    ashes.push(new Ash(random(0, 400), ah * 10 + 2));\n}\n\n//Stars\nvar st = [],\nNightStars = function () {\n    for (var stars = 0; stars < 50; stars++) {\n        var starPos = {\n            x: random(0, 500),\n            y: random(0, 105)\n        };\n        \n        st.push(starPos);\n        noStroke();\n        fill(random(100, 247));\n        ellipse(st[stars].x, st[stars].y + stars * 8, random(2), 2);\n    }\n};\n\n//Background 1\nvar Background1 = function() {\n    strokeWeight(3);\n    stroke(48, 48, 48);\n    fill(74, 74, 74);\n    rectMode(CORNER);\n    rect(0, 0, 499, 499);\n    \n    noStroke();\n    fill(64, 64, 64);\n    triangle(3, 3, 498, 3, 3, 498);\n};\n\n//Background 2\nvar Background2 = function() {\n    resetMatrix();\n    scale(2);\n    rotate(30);\n    translate(-100, -150);\n    strokeWeight(2);\n    stroke(0, 255, 0);\n    fill(30, 43, 30);\n    rectMode(CORNER);\n    rect(0, 0, 499, 499);\n    \n    fill(30, 46, 29);\n    stroke(15, 54, 10);\n    triangle(3, 3, 496, 3, 250, 250);\n    triangle(3, 498, 496, 498, 250, 250);\n    resetMatrix();\n};\n\n//Background 3\nvar Background3 = function() {\n    noStroke();\n    fill(89, 0, 0);\n    rect(0, 0, 500, 500);\n    \n    for(var b3x = 0; b3x < 10; b3x++) {\n        for(var b3y = 0; b3y < 10; b3y++) {\n            strokeWeight(1);\n            stroke(255, 0, 0);\n            fill(255, 0, 0, 60);\n            rect(b3x * 50 + 0, b3y * 50 + 0, 50, 50);\n        }\n    }\n};\n\n//Background 4\nvar Background4 = function() {\n    noStroke();\n    fill(0, 74, 158);\n    rectMode(CORNER);\n    rect(0, 0, 500, 500);\n    \n    strokeWeight(10);\n    stroke(0, 179, 255, 165);\n    noFill();\n    ellipse(250, 250, 400, 400);\n    ellipse(250, 150, 10, 10);\n    ellipse(250, 350, 10, 10);\n    arc(250, 150, 100, 200, 91, 270);\n    arc(250, 350, 100, 200, 271, 450);\n};\n\n//Background 5\nvar Background5 = function() {\n    noStroke();\n    fill(0, 0, 0, 50);\n    rectMode(CORNER);\n    rect(0, 0, 500, 500);\n};\n\n//Background 6\nvar Background6 = function() {\n    for(var grb = 0; grb < 100; grb++) {\n        noStroke();\n        fill(lerpColor(color(0, 0, 0), color(93, 212, 91), grb/180));\n        rect(0, grb * 7, 600, 115);\n    }\n    \n    NightStars();\n};\n\n//Particle Constructor: Thanks, Aqil!\nvar Particle = function(x, y, s, pn) {\n    this.x = x;\n    this.y = y;\n    this.s = s;\n    this.place = [];\n    for(var i = 0; i < pn; i++){\n        this.place.push({\n            rot : random(360),\n            x : this.s,\n            s : random(this.s/40),\n            spd : random(1,5)*this.s/50,\n            trans : 250\n        });\n    }\n};\n\n//Draw the Particles\nParticle.prototype.draw = function() {\n    for(var i = 0; i < this.place.length; i++){\n        pushMatrix();\n        translate(this.x,this.y);\n        rotate(this.place[i].rot);\n        translate(this.place[i].x,0);\n        fill(30, 30, 20,this.place[i].trans);\n        noStroke();\n        ellipse(0,0,this.place[i].s,this.place[i].s);\n        popMatrix();\n    }\n};\n\n//Make the Particles Implode\nParticle.prototype.move = function() {\n    for(var i = 0; i < this.place.length; i++){\n        this.place[i].x -= this.place[i].spd;\n        this.place[i].trans = this.place[i].x*3; \n        if(this.place[i].x+this.x <= this.x){\n            this.place[i].x = this.s;\n            this.place[i].rot = random(360);\n            this.place[i].s = random(this.s/40);\n            this.place[i].spd = random(1,5)*this.s/100;\n        }\n    }\n};\n\n//Draw New Particle\nvar particle = new Particle(200, 200, 300, 300);\n\n//Animate!\nvar draw = function() {\n    //Backgrounds\n    if(showBackgrounds === true) {\n        if(bg1) {\n            Background1();\n        }\n        \n        if(bg2) {\n            Background2();\n        }\n        \n        if(bg3) {\n            Background3();\n        }\n        \n        if(bg4) {\n            Background4();\n        }\n        \n        if(bg5) {\n            Background5();\n            SL(lightX, lightY);\n            SLG(lightX, lightY);\n        }\n        \n        if(bg6) {\n            Background6();\n        }\n    }\n    \n    //Extra\n    if(scene < -1) {\n        Player(250, 420);\n        \n        strokeWeight(2);\n        stroke(25);\n        noFill();\n        rectMode(CORNER);\n        rect(30, 420, 60, 40, 5);\n        \n        fill(22, 92, 27);\n        rect(230, 65, 40, 40, 5);\n        \n        fill(0);\n        rect(230, 125, 40, 40, 5);\n        \n        fill(38, 38, 38);\n        rect(160, 65, 40, 40, 5);\n        \n        fill(22, 196, 227);\n        rect(160, 125, 40, 40, 5);\n        \n        fill(209, 0, 0);\n        rect(300, 65, 40, 40, 5);\n        \n        fill(84, 189, 68);\n        rect(300, 125, 40, 40, 5);\n        \n        fill(59);\n        rect(160, 265, 40, 40, 5);\n        \n        fill(91, 143, 92);\n        rect(230, 265, 40, 40, 5);\n        \n        fill(136, 0, 255);\n        rect(300, 265, 40, 40, 5);\n        \n        fill(255, 0, 0);\n        rect(160, 325, 40, 40, 5);\n        \n        fill(0, 55, 255);\n        rect(230, 325, 40, 40, 5);\n        \n        fill(255, 225, 0);\n        rect(300, 325, 40, 40, 5);\n        \n        Gametext(20, \"BACK\", 60, 441);\n        Txt(25, 25, 25, 20, \"BACK\", 60, 440);\n        Gametext(30, \"BACKGROUND COLORS\", 250, 40);\n        Gametext(30, \"PLAYER COLORS\", 250, 240);\n        Txt(25, 25, 25, 30, \"BACKGROUND COLORS\", 250, 38);\n        Txt(25, 25, 25, 30, \"PLAYER COLORS\", 250, 238);\n        \n        noStroke();\n        fill(255, 255, 255, 50);\n        if(mouseX > 160 && mouseX < 200 && mouseY > 65 && mouseY < 105) {\n            rect(160, 65, 40, 40, 5);\n        }\n        \n        if(mouseX > 230 && mouseX < 270 && mouseY > 65 && mouseY < 105) {\n            rect(230, 65, 40, 40, 5);\n        }\n        \n        if(mouseX > 300 && mouseX < 340 && mouseY > 65 && mouseY < 105) {\n            rect(300, 65, 40, 40, 5);\n        }\n        \n        if(mouseX > 160 && mouseX < 200 && mouseY > 125 && mouseY < 165) {\n            rect(160, 125, 40, 40, 5);\n        }\n        \n        if(mouseX > 230 && mouseX < 270 && mouseY > 125 && mouseY < 165) {\n            rect(230, 125, 40, 40, 5);\n        }\n        \n        if(mouseX > 300 && mouseX < 340 && mouseY > 125 && mouseY < 165) {\n            rect(300, 125, 40, 40, 5);\n        }\n        \n        if(mouseX > 160 && mouseX < 200 && mouseY > 265 && mouseY < 305) {\n            rect(160, 265, 40, 40, 5);\n        }\n        \n        if(mouseX > 230 && mouseX < 270 && mouseY > 265 && mouseY < 305) {\n            rect(230, 265, 40, 40, 5);\n        }\n        \n        if(mouseX > 300 && mouseX < 340 && mouseY > 265 && mouseY < 305) {\n            rect(300, 265, 40, 40, 5);\n        }\n        \n        if(mouseX > 160 && mouseX < 200 && mouseY > 325 && mouseY < 365) {\n            rect(160, 325, 40, 40, 5);\n        }\n        \n        if(mouseX > 230 && mouseX < 270 && mouseY > 325 && mouseY < 365) {\n            rect(230, 325, 40, 40, 5);\n        }\n        \n        if(mouseX > 300 && mouseX < 340 && mouseY > 325 && mouseY < 365) {\n            rect(300, 325, 40, 40, 5);\n        }\n        \n        if(mouseX > 30 && mouseX < 90 && mouseY > 420 && mouseY < 460) {\n            noStroke();\n            fill(255, 255, 255, 75);\n            rect(30, 420, 60, 40, 5);\n            \n            if(mouseIsPressed) {\n                scene = 0;\n            }\n        }\n    }\n    \n    //Manual\n    else if(scene < 0) {\n        Gametext(15, \"Story:\\nA naughty cube walked off the path that\\nhis mother told him to stay on, and now\\nhe's lost in a mysterious world filled\\nwith crazy monsters and other such dangers.\\nHelp the cube find his way home, before he\\nends up dead. Remember this law as you help\\nthe poor cube; ''The strong prey on the weak!''\\n\\nInstructions:\\nThey will appear as the game goes on.\\nIf you want to change the background\\ncolor, go to EXTRAS. If you want a special\\nchallenge, choose the red, black, or light\\ngreen backgrounds. Arrow keys to move.\\n\\nGood Luck.\\nRemember, the little cube is\\ncounting on you to get him home.\", 250, 251);\n        Txt(25, 25, 25, 15, \"Story:\\nA naughty cube walked off the path that\\nhis mother told him to stay on, and now\\nhe's lost in a mysterious world filled\\nwith crazy monsters and other such dangers.\\nHelp the cube find his way home, before he\\nends up dead. Remember this law as you help\\nthe poor cube; ''The strong prey on the weak!''\\n\\nInstructions:\\nThey will appear as the game goes on.\\nIf you want to change the background\\ncolor, go to EXTRAS. If you want a special\\nchallenge, choose the red, black, or light\\ngreen backgrounds. Arrow keys to move.\\n\\nGood Luck.\\nRemember, the little cube is\\ncounting on you to get him home.\", 250, 250);\n        Gametext(20, \"BACK\", 60, 441);\n        Txt(25, 25, 25, 20, \"BACK\", 60, 440);\n        \n        stroke(25);\n        strokeWeight(2);\n        noFill();\n        rect(30, 420, 60, 40, 5);\n        \n        if(mouseX > 30 && mouseX < 90 && mouseY > 420 && mouseY < 460) {\n            noStroke();\n            fill(255, 255, 255, 75);\n            rect(30, 420, 60, 40, 5);\n            \n            if(mouseIsPressed) {\n                scene = 0;\n            }\n        }\n    }\n    \n    //Logo + Menu\n    else if(scene < 1) {\n        //Logo\n        if(logoFade < 253) {\n            if(keys[90]) {\n                showBackgrounds = true;\n                logoFade = 255;\n            }\n            \n            resetMatrix();\n            scale(5/4);\n            noStroke();\n            fill(0, 0, 0, 60);\n            rectMode(CORNER);\n            rect(0, 0, 400, 400);\n                \n            for(var w = 0; w < 5; w++) {\n                noStroke();\n                fill(200, 255, 200, w/2 + 3);\n                ellipse(200, 200, w * 50 + 80, w * 50 + 80);\n            }\n                \n            particle.draw();\n            particle.move();\n            \n            for(var m = 0; m < 4; m++) {    \n                strokeWeight(2);\n                stroke(0, 255, 0);\n                fill(0, 255, 0, 5);\n                rect(10.5, 165, 182, 80);\n                rect(207.5, 165, 182, 5);\n                rect(207.5, 240, 182, 5);\n                    \n                fill(0, 255, 0, 65);\n                textFont(font3, 55);\n                text(Creator, 200, m * 2 + 200);\n                    \n                fill(107, 107, 107, fadeAway);\n                text(Creator, 200, m * 2 + 200);\n            }\n                \n            fill(9, 64, 16);\n            text(Creator, 200, 202);\n                \n            noStroke();\n            fill(255, 0, 0, fadeAway);\n            rect(0, 0, 400, 400);\n                    \n            stroke(94, 94, 94, fadeAway);\n            fill(150, 150, 150, fadeAway);\n            rect(10.5, 165, 182, 80);\n            rect(207.5, 165, 182, 5);\n            rect(207.5, 240, 182, 5);\n                \n            fill(255, 0, 0, fadeAway);\n            text(\"TALHA\", 101.5, 202);\n            \n            fill(150, 150, 150, fadeAway);\n            text(\"MUHIB\", 300.5, 202);\n                \n            noStroke();\n            fill(0, 200, 0, blastFade);\n            ellipse(200, 200, blastRadius, blastRadius);\n                \n            fill(0, 0, 0, logoFade);\n            rect(0, 0, 400, 400);\n            resetMatrix();\n            \n            fadeAway -= 1;\n            \n            if(fadeAway < -110) {\n                blastFade += 3;\n                blastRadius += 15;\n                \n                if(blastRadius > 1000) {\n                    logoFade += 2;\n                }\n                \n                if(logoFade > 252) {\n                    showBackgrounds = true;\n                }\n            }\n        }\n        \n        //Menu\n        if(logoFade > 252) {\n            Txt(25, 25, 25, 60, \"PATH 2\", 250, 100);\n            Gametext(60, \"PATH 2\", 250, 98);\n            Txt(25, 25, 25, 20, \"Made By:\\n\" + Creator +  \" 2017\", 250, 460);\n            Txt(25, 25, 25, 20, \"''It doesn't take much to get lost''\", 250, 140);\n            Gametext(20, \"Made By:\\n\" + Creator +  \" 2017\", 250, 459);\n            Gametext(20, \"''It doesn't take much to get lost''\", 250, 139);       \n            Txt(25, 25, 25, 20, \"PLAY\", 250, 215);\n            Txt(25, 25, 25, 20, \"HOW\", 250, 290);\n            Txt(25, 25, 25, 15, \"EXTRA\", 251, 365);\n            Gametext(20, \"PLAY\", 250, 213.5);\n            Gametext(20, \"HOW\", 250, 288.5);\n            Gametext(15, \"EXTRA\", 251, 363.5);\n            \n            strokeWeight(2);\n            stroke(23, 23, 23);\n            noFill();\n            rect(220, 195, 60, 40, 5);\n            rect(220, 270, 60, 40, 5);\n            rect(220, 345, 60, 40, 5);\n            \n            if(mouseX > 220 && mouseX < 280 && mouseY > 195 && mouseY < 235) {\n                noStroke();\n                fill(255, 255, 255, 75);\n                rect(220, 195, 60, 40, 5);\n                \n                if(mouseIsPressed) {\n                    scene = 1;\n                }\n            }\n            \n            if(mouseX > 220 && mouseX < 280 && mouseY > 270 && mouseY < 310) {\n                noStroke();\n                fill(255, 255, 255, 75);\n                rect(220, 270, 60, 40, 5);\n                \n                if(mouseIsPressed) {\n                    scene = -1;\n                }\n            }\n            \n            if(mouseX > 220 && mouseX < 280 && mouseY > 345 && mouseY < 385) {\n                noStroke();\n                fill(255, 255, 255, 75);\n                rect(220, 345, 60, 40, 5);\n                \n                if(mouseIsPressed) {\n                    scene = -2;\n                }\n            }\n        }\n    }\n    \n    //Level 1\n    if(scene === 1) {\n        Gametext(13, \"Security in this world is tight.\\nYou know the drill. If you\\nsee anything strange, stay\\naway from it. Also, stay away\\nfrom the border. Also, get to the portal.\", 180, 460);\n        portal(440, 440);\n        Player(playerX, playerY);\n    }\n    \n    //Level 2\n    if(scene === 2) {\n        monster(225, 225);\n        monster(125, 130);\n        Gametext(13, \"Security Drones.\\nStay away from them.\", 385, 430);\n        portal(10, 100);\n        Player(playerX, playerY);\n        \n        if(bg3) {\n            Gametext(13, \"In this background\\nmode, you should look\\nout for laser mines.\\nThey are instant killers.\", 385, 130);\n            lmines(350, 300);\n            lmines(300, 450);\n            lmines(150, 300);\n            lmines(50, 200);\n            lmines(350, 100);\n        }\n        \n        if(bg5) {\n            Gametext(13, \"In this background\\nmode, keep an eye\\nout for mines.\", 385, 130);\n            bmines(485, 390);\n            bmines(325, 220);\n            bmines(205, 260);\n            bmines(55, 180);\n        }\n        \n        if(bg6) {\n            Gametext(13, \"You are in the Cursed Realm.\\nStay away from the ghosts.\\nIf you touch one of them, you\\nyou will be immobile for 3\\nseconds and you will lose life.\", 385, 130);\n            Ghost(ghostPosX, ghostPosY);\n            Ghost(ghostPosX2, ghostPosY2);\n        }\n    }\n    \n    //Level 3\n    if(scene === 3) {\n        monster(380, 390);\n        monster(390, 450);\n        monster(450, 380);\n        Gametext(13, \"More Drones.\", 250, 50);\n        portal(440, 440);\n        Player(playerX, playerY);\n        \n        if(bg3) {\n            lmines(450, 300);\n            lmines(400, 300);\n            lmines(300, 350);\n            lmines(300, 400);\n            lmines(300, 450);\n        }\n        \n        if(bg5) {\n            bmines(95, 170);\n            bmines(325, 220);\n            bmines(205, 260);\n            bmines(355, 40);\n            bmines(455, 350);\n            bmines(350, 465);\n        }\n        \n        if(bg6) {\n            Ghost(ghostPosX, ghostPosY);\n            Ghost(ghostPosX2, ghostPosY2);\n        }\n    }\n    \n    //Level 4\n    if(scene === 4) {\n        laser(0, 280, 500, 5);\n        laser(0, 205, 500, 5);\n        laser(215, 0, 5, 500);\n        laser(280, 0, 5, 500);\n        Gametext(13, \"And now it's lasers.\", 135, 100);\n        portal(225, 225);\n        Player(playerX, playerY);\n        \n        if(bg3) {\n            lmines(350, 300);\n            lmines(300, 200);\n            lmines(150, 300);\n            lmines(50, 200);\n            lmines(350, 100);\n        }\n        \n        if(bg5) {\n            bmines(365, 300);\n            bmines(325, 220);\n            bmines(195, 260);\n            bmines(55, 180);\n        }\n        \n        if(bg6) {\n            Ghost(ghostPosX, ghostPosY);\n            Ghost(ghostPosX2, ghostPosY2);\n        }\n    }\n    \n    //Level 5\n    if(scene === 5) {\n        monster(65, 460);\n        monster(405, 45);\n        monster(405, 10);\n        monster(65, 425);\n        Gametext(13, \"Now there's a fake portal?\", 250, 150);\n        laser(0, 100, 500, 5);\n        laser(0, 400, 500, 5);\n        laser(100, 0, 5, 500);\n        laser(400, 0, 5, 500);\n        portal(10, 440, 440, 20);\n        Player(playerX, playerY);\n        \n        if(bg3) {\n            lmines(0, 350);\n            lmines(450, 100);\n            lmines(150, 450);\n            lmines(150, 250);\n            lmines(350, 100);\n        }\n        \n        if(bg5) {\n            bmines(485, 380);\n            bmines(325, 220);\n            bmines(205, 260);\n            bmines(55, 180);\n            bmines(175, 465);\n            bmines(145, 385);\n            bmines(355, 50);\n            bmines(455, 120);\n        }\n        \n        if(bg6) {\n            Ghost(ghostPosX, ghostPosY);\n            Ghost(ghostPosX2, ghostPosY2);\n        }\n    }\n    \n    //Level 6\n    if(scene === 6) {\n        for(var i = 0; i < 5; i++) {\n            for(var j = 0; j < 12; j++) {\n                monster(i * 35 + 190, j * 40 + 15);\n            }\n        }\n        \n        Gametext(13, \"There's no way you\\ncan get past these\\nmonsters unless you\\nuse the teleporters.\", 90, 250);\n        portal(440, 390, 440, 110);\n        Player(playerX, playerY);\n        teleporters(30, 100, 430, 250);\n        \n        if(bg3) {\n            lmines(0, 300);\n            lmines(50, 350);\n            lmines(350, 300);\n            lmines(400, 150);\n            lmines(450, 300);\n        }\n        \n        if(bg5) {\n            bmines(445, 320);\n            bmines(425, 60);\n            bmines(105, 460);\n            bmines(55, 180);\n            bmines(115, 325);\n            bmines(105, 135);\n            bmines(385, 420);\n            bmines(455, 180);\n        }\n        \n        if(bg6) {\n            Ghost(ghostPosX, ghostPosY);\n            Ghost(ghostPosX2, ghostPosY2);\n        }\n    }\n    \n    //Level 7\n    if(scene === 7) {\n        Gametext(13, \"Also, stay away\\nfrom the lava.\", 250, 410);\n        portal(10, 130, 440, 130);\n        monster(20, 80);\n        monster(70, 110);\n        monster(70, 160);\n        monster(20, 190);\n        laser(420, 110, 80, 5);\n        laser(420, 185, 80, 5);\n        laser(420, 0, 5, 240);\n        Player(playerX, playerY);\n        teleporters(230, 450, 230, 10);\n        \n        for(var l = 0; l < 30; l++) {\n            for(var l2 = 0; l2 < 6; l2++) {\n                lava(l * 20 + 0, l2 * 20 + 240, 20, 20);\n            }\n        }\n        \n        if(bg3) {\n            lmines(250, 400);\n            lmines(200, 400);\n            lmines(250, 50);\n            lmines(450, 50);\n            lmines(150, 100);\n            lmines(350, 150);\n        }\n        \n        if(bg5) {\n            bmines(315, 420);\n            bmines(325, 120);\n            bmines(205, 60);\n            bmines(155, 180);\n            bmines(175, 465);\n            bmines(145, 385);\n            bmines(355, 50);\n            bmines(455, 80);\n        }\n        \n        if(bg6) {\n            Ghost(ghostPosX, ghostPosY);\n            Ghost(ghostPosX2, ghostPosY2);\n        }\n    }\n    \n    //Level 8\n    if(scene === 8) {\n        code(5, 3, 1, 7);  \n        Gametext(13, \"This level is different.\\nAs you can see, there are no\\nmonsters or portals. Instead,\\nthere's a keypad. Enter the right\\nnumbers. The only clue you have\\nis a scrap of paper with the word, ''LIES.''\", 250, 80);\n        Player(playerX, playerY);\n        playerResponds = false;\n    }\n    \n    //Level 9\n    if(scene === 9) {\n        playerResponds = true;\n        monster(10, 390);\n        monster(50, 390);\n        monster(420, 75);\n        monster(455, 135);\n        Gametext(13, \"Looks like you're\\nin a tight spot.\", 350, 480);\n        portal(430, 20, 20, 440);\n        Player(playerX, playerY);\n        teleporters(20, 330, 230, 230);\n        \n        for(var l3 = 0; l3 < 7; l3++) {\n            for(var l4 = 0; l4 < 30; l4++) {\n                lava(l3 * 20 + 85, l4 * 20 + 0, 20, 20);\n                lava(l3 * 20 + 275, l4 * 20 - 135, 20, 20);\n            }\n        }\n        \n        if(bg3) {\n            lmines(0, 250);\n            lmines(0, 200);\n            lmines(450, 400);\n            lmines(450, 350);\n            lmines(450, 300);\n            lmines(450, 250);\n            lmines(450, 200);\n            lmines(400, 100);\n        }\n        \n        if(bg5) {\n            bmines(485, 380);\n            bmines(435, 220);\n            bmines(25, 280);\n            bmines(55, 220);\n            bmines(475, 465);\n            bmines(45, 95);\n            bmines(355, 50);\n            bmines(455, 120);\n        }\n        \n        if(bg6) {\n            Ghost(ghostPosX, ghostPosY);\n            Ghost(ghostPosX2, ghostPosY2);\n        }\n    }\n    \n    //Level 10\n    if(scene === 10) {\n        playerResponds = false;\n        Gametext(13, \"What year is it?\\nMultiply by 2. Then add 5.\\nThen subtract 2022.\", 120, 460);\n        code(2, 0, 1, 7);\n        Player(playerX, playerY);\n    }\n    \n    //Win Screen\n    if(scene === 11) {\n        sky();\n        NightStars();\n        \n        resetMatrix();\n        scale(5/4);\n        noStroke();\n        fill(40, 92, 40);\n        rectMode(CORNER);\n        rect(0, 285, 400, 115);\n        \n        fill(125, 117, 84);\n        rect(0, 305, 400, 30);\n        \n        hills(-600, 285);\n        hills(550, 285);\n        hills(0, 285);\n        \n        resetMatrix();\n        scale(1.8);\n        translate(-150, -135);\n        Player(250, 350);\n        resetMatrix();\n        \n        if(converse < 30) {\n            noStroke();\n            fill(255);\n            ellipse(230, 280, 150, 75);\n            triangle(230, 280, 210, 280, 200, 360);\n            Txt(0, 0, 0, 13, \"Finally!\\nI made it out.\", 230, 280);\n        }\n        \n        if(converse > 30) {\n            sceneChange += 2;\n            \n            if(sceneChange > 254) {\n                scene = 12;\n                sceneChange = 0;\n                converse = 0;\n            }\n        }\n        \n        noStroke();\n        rectMode(CORNER);\n        fill(255, 255, 255, sceneChange);\n        rect(0, 0, 500, 500);\n        \n        converse += 0.2;\n    }\n    \n    //Credits\n    if(scene > 11 && scene < 13) {\n        Gametext(30, \"CREDITS:\\n1. Talha Muhib-\\nCreated the Game.\\n\\n2. 990016784-\\nReviewed the Game.\\n\\n3. Lin Gh-\\nReviewed the Game.\\n\\n4. Ranger Studios-\\nReviewed the Game.\\n\\nGREY CUBE-\\nPlayed as a Character.\\n\\nGREEN CUBE-\\nPlayed as a Character.\\n\\nPURPLE CUBE-\\nPlayed as a Character.\\n\\nRED CUBE-\\nPlayed as a Character.\\n\\nBLUE CUBE-\\nPlayed as a Character.\\n\\nYELLOW CUBE-\\nPlayed as a character.\\n\\nNINJAGO:\\nThe Cursed Realm.\\n\\nMARVEL STUDIOS:\\nIdea For Logo.\\n\\nI don't want\\nto get sued :P\", 250, credits + 290);\n        Txt(25, 25, 25, 30, \"CREDITS:\\n1. Talha Muhib-\\nCreated the Game.\\n\\n2. 990016784-\\nReviewed the Game.\\n\\n3. Lin Gh-\\nReviewed the Game.\\n\\n4. Ranger Studios-\\nReviewed the Game.\\n\\nGREY CUBE-\\nPlayed as a Character.\\n\\nGREEN CUBE-\\nPlayed as a Character.\\n\\nPURPLE CUBE-\\nPlayed as a Character.\\n\\nRED CUBE-\\nPlayed as a Character.\\n\\nBLUE CUBE-\\nPlayed as a Character.\\n\\nYELLOW CUBE-\\nPlayed as a character.\\n\\nNINJAGO:\\nThe Cursed Realm.\\n\\nMARVEL STUDIOS:\\nIdea For Logo.\\n\\nI don't want\\nto get sued :P\", 250, credits + 288);\n        \n        noStroke();\n        fill(255, 255, 255, sceneChange);\n        rectMode(CORNER);\n        rect(0, 0, 500, 500);\n        \n        if(credits < -750) {\n            sceneChange += 2;\n            \n            if(sceneChange > 254) {\n                scene = 13;\n                credits = 530;\n                sceneChange = 0;\n            }\n        }\n        \n        credits -= 4;\n    }\n    \n    //After Credits Scene\n    if(scene > 12 && scene < 14) {\n        sky();\n        NightStars();\n        \n        resetMatrix();\n        scale(5/4);\n        noStroke();\n        fill(40, 92, 40);\n        rectMode(CORNER);\n        rect(0, 285, 400, 115);\n        \n        fill(125, 117, 84);\n        rect(0, 305, 400, 30);\n        hills(afterCredits - 600, 285);\n        hills(afterCredits + 550, 285);\n        hills(afterCredits, 285);\n        portal(afterCredits + 430, 265);\n        resetMatrix();\n        scale(1.8);\n        translate(-150, -135);\n        Player(250, 350);\n        resetMatrix();\n        \n        if(afterCredits < -310) {\n            afterCredits = -310;\n            hatch -= 0.5;\n            \n            if(hatch < 0) {\n                hatch = 0;\n                rcol = 0;\n                gcol = 255;\n                converse += 0.2;\n                sceneChange += 1;\n                \n                if(converse < 30) {\n                    noStroke();\n                    fill(255);\n                    ellipse(230, 280, 150, 75);\n                    triangle(230, 280, 210, 280, 200, 360);\n                    Txt(0, 0, 0, 13, \"What's happening?!\", 230, 280);\n                }\n                \n                if(sceneChange > 254) {\n                    scene = 14;\n                    sceneChange = 0;\n                    converse = 0;\n                    afterCredits = 0;\n                    hatch = 50;\n                }\n            }\n        }\n        \n        afterCredits -= 1;\n        \n        noStroke();\n        fill(255, 255, 255, sceneChange);\n        rectMode(CORNER);\n        rect(0, 0, 500, 500);\n    }\n    \n    //The Mystic...\n    if(scene > 13 && scene < 15) {\n        sky();\n        Mount(74, 58, 19, -90, -55);\n        Mount(64, 48, 9, 170, -15);\n        Mount(84, 68, 29, 0, 45);\n        magma(325);\n        lavabubbles(324);\n        ground(5, 1.4, -60, -100, 2);\n        ground(5, -0.5, -60, -1200, 5);\n        \n        for(var ah = 0; ah < ashes.length; ah++) {\n            ashes[ah].draw();\n            ashes[ah].y -= 1.5;\n        }\n        \n        fill(255, 197, 0, awoken);\n        textFont(font3, 23);\n        text(\"THE MYSTIC HAS SUMMONED A CHAMPION...\", 250, 40);\n        \n        fill(255, 81, 0, awoken);\n        text(\"THE MYSTIC HAS SUMMONED A CHAMPION...\", 250, 38.5);\n        \n        awoken += 0.3;\n    }\n    \n    //Functions of Game\n    if(scene > 0 && scene < 11) {\n        if(playerResponds) {\n            if(keys[UP]) {\n                playerY -= 3;\n            }\n            \n            if(keys[DOWN]) {\n                playerY += 3;\n            }\n            \n            if(keys[RIGHT]) {\n                playerX += 3;\n            }\n            \n            if(keys[LEFT]) {\n                playerX -= 3;\n            }\n        }\n        \n        if(keys[81]) {\n            quit();\n        }\n        \n        if(playerX < 15) {\n            reset();\n        }\n        \n        if(playerX > 485) {\n            reset();\n        }\n        \n        if(playerY < 15) {\n            reset();\n        }\n        \n        if(playerY > 485) {\n            reset();\n        }\n\n        strokeWeight(2);\n        stroke(LBC2, LBC, 0);\n        noFill();\n        rectMode(CORNER);\n        rect(10, 10, lifeBar, 20, 5);\n        \n        fill(LBC2, LBC, 0);\n        textSize(20);\n        text(round(lifeBar) + \"%\", lifeBar + 40, 20);\n        \n        noStroke();\n        fill(255, 255, 255, portalLight);\n        rect(0, 0, 500, 500);\n        \n        fill(255, 0, 0, portalLight2);\n        rect(0, 0, 500, 500);\n        \n        if(lifeBar < 1) {\n            reset();\n        }\n        \n        if(bg6) {\n            if(ghostPosX > 525) {\n                ghostPosX = -25;\n                ghostPosY = random(0, 500);\n            }\n            \n            if(ghostPosX2 < -25) {\n                ghostPosX2 = 525;\n                ghostPosY2 = random(0, 500);\n            }\n            \n            ghostPosX += 2;\n            ghostPosX2 -= 2;\n        }\n    }\n    \n    //Search Light Movement\n    if(scene >= -2 && scene < 11) {\n        if(lightX > 600) {\n            lightX = -100;\n            lightY = random(0, 500);\n        }\n        \n        lightX += 2;\n    }\n};\n\n//Keys Are Pressed, Player Moves\nvar keyPressed = function() {\n    keys[keyCode] = true;\n};\n\n//keys Are Released, Player Stops\nvar keyReleased = function() {\n    keys[keyCode] = false;\n};\n\n//Mouse is Clicked, Things Happen :P\nvar mouseClicked = function() {\n    //Code in Level 8\n    if(scene > 7 && scene < 9) {\n        if(mouseX > 200 && mouseX < 225 && mouseY > 250 && mouseY < 275) {\n            num1++;\n        }\n        \n        if(mouseX > 225 && mouseX < 250 && mouseY > 250 && mouseY < 275) {\n            num2++;\n        }\n        \n        if(mouseX > 250 && mouseX < 275 && mouseY > 250 && mouseY < 275) {\n            num3++;\n        }\n        \n        if(mouseX > 275 && mouseX < 300 && mouseY > 250 && mouseY < 275) {\n            num4++;\n        }\n    }\n    \n    //Code in Last Level\n    if(scene > 9 && scene < 11) {\n        if(mouseX > 200 && mouseX < 225 && mouseY > 250 && mouseY < 275) {\n            num1++;\n        }\n        \n        if(mouseX > 225 && mouseX < 250 && mouseY > 250 && mouseY < 275) {\n            num2++;\n        }\n        \n        if(mouseX > 250 && mouseX < 275 && mouseY > 250 && mouseY < 275) {\n            num3++;\n        }\n        \n        if(mouseX > 275 && mouseX < 300 && mouseY > 250 && mouseY < 275) {\n            num4++;\n        }\n    }\n    \n    //Choosing Your Colors\n    if(scene < -1) {\n        //1st B Color\n        if(mouseX > 160 && mouseX < 200 && mouseY > 65 && mouseY < 105) {\n            bg1 = true;\n            bg2 = false;\n            bg3 = false;\n            bg4 = false;\n            bg5 = false;\n            bg6 = false;\n        }\n        \n        //2nd B Color\n        if(mouseX > 230 && mouseX < 270 && mouseY > 65 && mouseY < 105) {\n            bg1 = false;\n            bg2 = true;\n            bg3 = false;\n            bg4 = false;\n            bg5 = false;\n            bg6 = false;\n        }\n        \n        //3rd B Color\n        if(mouseX > 300 && mouseX < 340 && mouseY > 65 && mouseY < 105) {\n            bg1 = false;\n            bg2 = false;\n            bg3 = true;\n            bg4 = false;\n            bg5 = false;\n            bg6 = false;\n        }   \n        \n        //4th B Color\n        if(mouseX > 160 && mouseX < 200 && mouseY > 125 && mouseY < 165) {\n            bg1 = false;\n            bg2 = false;\n            bg3 = false;\n            bg4 = true;\n            bg5 = false;\n            bg6 = false;\n        }   \n        \n        //5th B Color\n        if(mouseX > 230 && mouseX < 270 && mouseY > 125 && mouseY < 165) {\n            bg1 = false;\n            bg2 = false;\n            bg3 = false;\n            bg4 = false;\n            bg5 = true;\n            bg6 = false;\n        }   \n        \n        //6th B Color\n        if(mouseX > 300 && mouseX < 340 && mouseY > 125 && mouseY < 165) {\n            bg1 = false;\n            bg2 = false;\n            bg3 = false;\n            bg4 = false;\n            bg5 = false;\n            bg6 = true;\n        }\n        \n        //1st P Color\n        if(mouseX > 160 && mouseX < 200 && mouseY > 265 && mouseY < 305) {\n            PCol1 = true;\n            PCol2 = false;\n            PCol3 = false;\n            PCol4 = false;\n            PCol5 = false;\n            PCol6 = false;\n        }\n        \n        //2nd P Color\n        if(mouseX > 230 && mouseX < 270 && mouseY > 265 && mouseY < 305) {\n            PCol1 = false;\n            PCol2 = true;\n            PCol3 = false;\n            PCol4 = false;\n            PCol5 = false;\n            PCol6 = false;\n        }\n        \n        //3rd P Color\n        if(mouseX > 300 && mouseX < 340 && mouseY > 265 && mouseY < 305) {\n            PCol1 = false;\n            PCol2 = false;\n            PCol3 = true;\n            PCol4 = false;\n            PCol5 = false;\n            PCol6 = false;\n        }\n        \n        //4th P Color\n        if(mouseX > 160 && mouseX < 200 && mouseY > 325 && mouseY < 365) {\n            PCol1 = false;\n            PCol2 = false;\n            PCol3 = false;\n            PCol4 = true;\n            PCol5 = false;\n            PCol6 = false;\n        }\n        \n        //5th P Color\n        if(mouseX > 230 && mouseX < 270 && mouseY > 325 && mouseY < 365) {\n            PCol1 = false;\n            PCol2 = false;\n            PCol3 = false;\n            PCol4 = false;\n            PCol5 = true;\n            PCol6 = false;\n        }\n        \n        //6th P Color\n        if(mouseX > 300 && mouseX < 340 && mouseY > 325 && mouseY < 365) {\n            PCol1 = false;\n            PCol2 = false;\n            PCol3 = false;\n            PCol4 = false;\n            PCol5 = false;\n            PCol6 = true;\n        }\n    }\n};",
+    "configVersion": 4,
+    "created": "2017-07-24T21:28:24.86445Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        130,
+        167
+      ],
+      [
+        170,
+        174
+      ],
+      [
+        177,
+        204
+      ],
+      [
+        207,
+        225
+      ],
+      [
+        228,
+        254
+      ],
+      [
+        257,
+        318
+      ],
+      [
+        321,
+        324
+      ],
+      [
+        327,
+        338
+      ],
+      [
+        341,
+        345
+      ],
+      [
+        348,
+        360
+      ],
+      [
+        363,
+        377
+      ],
+      [
+        380,
+        425
+      ],
+      [
+        428,
+        509
+      ],
+      [
+        512,
+        566
+      ],
+      [
+        569,
+        581
+      ],
+      [
+        584,
+        632
+      ],
+      [
+        635,
+        648
+      ],
+      [
+        651,
+        657
+      ],
+      [
+        660,
+        690
+      ],
+      [
+        693,
+        707
+      ],
+      [
+        711,
+        732
+      ],
+      [
+        735,
+        761
+      ],
+      [
+        764,
+        767
+      ],
+      [
+        770,
+        781
+      ],
+      [
+        785,
+        787
+      ],
+      [
+        791,
+        803
+      ],
+      [
+        806,
+        816
+      ],
+      [
+        819,
+        835
+      ],
+      [
+        838,
+        851
+      ],
+      [
+        854,
+        868
+      ],
+      [
+        871,
+        876
+      ],
+      [
+        879,
+        887
+      ],
+      [
+        890,
+        904
+      ],
+      [
+        907,
+        918
+      ],
+      [
+        921,
+        932
+      ],
+      [
+        940,
+        966
+      ],
+      [
+        969,
+        1080
+      ],
+      [
+        1083,
+        1103
+      ],
+      [
+        1106,
+        1241
+      ],
+      [
+        1244,
+        1248
+      ],
+      [
+        1251,
+        1280
+      ],
+      [
+        1283,
+        1312
+      ],
+      [
+        1315,
+        1343
+      ],
+      [
+        1346,
+        1382
+      ],
+      [
+        1385,
+        1420
+      ],
+      [
+        1423,
+        1466
+      ],
+      [
+        1469,
+        1474
+      ],
+      [
+        1477,
+        1521
+      ],
+      [
+        1524,
+        1529
+      ],
+      [
+        1532,
+        1580
+      ],
+      [
+        1583,
+        1603
+      ],
+      [
+        1606,
+        1664
+      ],
+      [
+        1667,
+        1690
+      ],
+      [
+        1693,
+        1767
+      ],
+      [
+        1770,
+        1777
+      ],
+      [
+        1793,
+        1809
+      ],
+      [
+        1812,
+        1828
+      ],
+      [
+        1831,
+        1951
+      ]
+    ],
+    "id": "5629499534213120"
+  },
+  "slug": "spin-off-of-the-path-2-official-game",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"The Path 2 (Official Game)\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"The Path 2 (Official Game)\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-the-path-2-official-game/5096022040444928",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}
