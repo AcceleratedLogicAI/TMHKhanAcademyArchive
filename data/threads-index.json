@@ -1,0 +1,32 @@
+{
+  "originalFile": "data/threads.json",
+  "note": "Split for GitHub push size limits; concatenate threads arrays in part order to reconstruct.",
+  "threadCount": 1683,
+  "replyCount": 9531,
+  "parts": [
+    {
+      "file": "data/threads-part-1.json",
+      "threads": 188,
+      "bytes": 6814906,
+      "sha256": "c2ddc0eddc0161ec986b725d1cf05482cb561dca060bbed461838de1fffc8ee3"
+    },
+    {
+      "file": "data/threads-part-2.json",
+      "threads": 180,
+      "bytes": 6981910,
+      "sha256": "19cbe4b0185e043fb595fbb4bec26fe52957523c23b38247670920a1664e6ba1"
+    },
+    {
+      "file": "data/threads-part-3.json",
+      "threads": 456,
+      "bytes": 6998705,
+      "sha256": "868e3faa30db1853bef6d139bd4aba2818964d0314617c6c2b417ed856c9c4bd"
+    },
+    {
+      "file": "data/threads-part-4.json",
+      "threads": 859,
+      "bytes": 6980159,
+      "sha256": "695e86d85c996f23afb964e02a95017668ae5021b2941d0a3f559fe845ffac8e"
+    }
+  ]
+}
