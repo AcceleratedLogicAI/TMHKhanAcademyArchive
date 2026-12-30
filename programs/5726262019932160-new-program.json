@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-10T23:33:56.914548Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_51518766668545629580011",
+    "kaid": "kaid_51518766668545629580011",
+    "nickname": "ΛGΞПТ Ж",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/xXMoonLightXx/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5726262019932160",
+  "imagePath": "/computer-programming/new-program/5726262019932160/4846484991688704.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNuslICWCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "smooth();\n\nvar g = createGraphics(200, 200, JAVA2D);\n    \n    g.smooth();\n    g.background(0, 0, 0);\n    g.noStroke();\n    \n    //main eye\n    g.fill(0, 0, 255);\n    g.ellipse(100, 100, 200, 200);\n\n\n    g.angleMode = 'degrees';\n\n    //removal\n    g.noStroke();\n    g.fill(0, 0, 0);\n    g.ellipse(100, 100, 132, 132);\n    \n    g.rectMode(CENTER);\n    for(var i = 0; i < 360; i += 15) {\n        g.pushMatrix();\n        g.translate(100, 100);\n        g.rotate(i);\n        g.rect(89, 0, 13, 9, 10);\n        g.rect(80, 0, 28, 4);\n        g.popMatrix();\n    }\n    \nvar outerRim = g.get();\n\n\nvar g = createGraphics(200, 200, JAVA2D);\n\n    g.background(255);\n    for(var i = 0; i < 1000; i ++) {\n        g.stroke(random(100, 200), 50);\n        g.strokeWeight(random(50));\n        g.point(random(300), random(300));\n    }\n    g.filter(BLUR, 9);\n    for(var i = 0; i < 5500; i ++) {\n        g.stroke(random(0, 255), 190);\n        g.strokeWeight(random(0.5,1.5));\n        g.point(random(300), random(300));\n    }\n    g.filter(BLUR, 1.1);\n\nvar outerEyeDetail = g.get();\n\nouterEyeDetail.mask(outerRim);\n\nbackground(0, 0, 0);\nimage(outerEyeDetail, 0, 0);\n\n//red glow\n\nfor(var i = 0; i < 140; i ++) {\n    fill(199, 0, 0, 5);\n    ellipse(100, 100, i, i);\n}",
+    "configVersion": 4,
+    "created": "2024-09-11T00:29:57.26477Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "4846484991688704"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 3,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/5726262019932160",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

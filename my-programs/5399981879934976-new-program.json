@@ -1,0 +1,85 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-08-11T16:11:06.60435Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5399981879934976",
+  "imagePath": "/computer-programming/new-program/5399981879934976/4932840181514240.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2NlOjLCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// The Variables and Setup\nvar carY = 373;\nvar carR = 0;\nvar explosionM = 0;\nvar fade = 300;\nvar pinkY = 300;\nframeRate(100);\nvar scene = 0;\nvar timer = 0;\nvar logox = 0;\ndraw = function() {\n// The Timer\ntimer++;\n// The Ifs\nif (timer >= 0 && timer <= 500){\nscene = 0;\n}\nif (timer >= 500 && timer <= 1000){\nscene = 1;\n}\nif (timer >= 1000 && timer <= 1500){\nscene = 2;\n}\nif (timer >= 1500 && timer <= 2000){\nscene = 3;\n}\nif (timer >= 2000 && timer <= 2500){\nscene = 4;\n}\nif (timer >= 2500 && timer <= 3000){\nscene = 5;\n}\nif (timer >= 3000 && timer <= 3500){\nscene = 6;\n}\n// The Scenes\nif (scene === 0){// Background\nbackground(0, 217, 255);\npushMatrix();\nscale(2, 2);\ntranslate(-173, -115);\n// The Hilt\nfill(128, 0, 0);\nnoStroke();\nrect(190, 190, 15, 30);\nrect(170, 197.5, 20, 15);\n// The Sword\nfill(161, 161, 161);\nbeginShape();\nvertex(205, 200);\nvertex(205, 215);\nvertex(300, 215);\nvertex(310, 210);\nvertex(300, 200);\nendShape();\n// The Text\ntextSize(10);\nfill(0, 0, 0);\ntext(\"The Multiverse Hero\", 207, 215);\n\n// The Hilt\nfill(128, 0, 0);\npushMatrix();\ntranslate(logox, 0);\nbeginShape();\nvertex(205, 200);\nvertex(205, 215);\nvertex(300, 215);\nvertex(310, 210);\nvertex(300, 200);\nendShape();\npopMatrix();\nlogox++;\npopMatrix();} \nif (scene === 1){\n// The Background\nbackground(0, 217, 255);\n// Road\nnoStroke();\nfill(0, 0, 0);\nrect(0, height - 30, width, 30);\nfill(225, 255, 0);\nfor (var x = 33; x <= 600; x += 100){\nrect(x, 380, 50, 10);\n}\n// Building\nfill(184, 184, 184);\nrect(0, 120, width, 250);\nfill(0, 0, 0);\nrect(150, 300, 20, 70);\nrect(350, 300, 20, 70);\nrect(105, 280, 300, 30);\n// Text\nfill(255, 255, 255);\ntextSize(20);\ntext(\"Khan Square\", 208, 301);\n// The Car\npushMatrix();\ntranslate(174, carY);\nrotate(carR);\nfill(235, 235, 5);\narc(0, 0, 90, 75, -180, 0);\nfill(0, 255, 234);\narc(-5, -12, 70, 45, -180, 0);\nfill(0, 0, 0);\nellipse(23, 5, 20, 20);\nellipse(-26, 5, 20, 20);\npopMatrix();\nfill(255, 0, 0, fade);\nellipse(227, 405, explosionM, explosionM);\ncarR += 2;\ncarY -= 2;\nexplosionM += 1;\nif (explosionM >= 200){\nexplosionM -= 1;\nfade--;\n}\nimage(getImage(\"creatures/Winston\"), 20, 337, 50, 50);\npushMatrix();\ntranslate(288, pinkY + 10);\nrotate(pinkY - 300);\nimage(getImage(\"avatars/mr-pink-green\"), 0, 0, 50, 50);\npopMatrix();\npinkY -= 1;}\nif (scene === 2){\n// The Background\nbackground(0, 217, 255);\n// Road\nnoStroke();\nfill(0, 0, 0);\nrect(0, height - 30, width, 30);\nfill(225, 255, 0);\nfor (var x = 33; x <= 600; x += 100){\nrect(x, 380, 50, 10);\n}\n// Building\nfill(184, 184, 184);\nrect(0, 120, width, 250);\nfill(0, 0, 0);\nrect(150, 300, 20, 70);\nrect(350, 300, 20, 70);\nrect(105, 280, 300, 30);\n// Text\nfill(255, 255, 255);\ntextSize(20);\ntext(\"Khan Square\", 208, 301);\n// The Car\npushMatrix();\ntranslate(174, carY);\nrotate(carR);\nfill(235, 235, 5);\narc(0, 0, 90, 75, -180, 0);\nfill(0, 255, 234);\narc(-5, -12, 70, 45, -180, 0);\nfill(0, 0, 0);\nellipse(23, 5, 20, 20);\nellipse(-26, 5, 20, 20);\npopMatrix();\nfill(255, 0, 0, fade);\nellipse(227, 405, explosionM, explosionM);\n\nimage(getImage(\"creatures/Winston\"), 20, 337, 50, 50);\n// Text\nfill(255, 255, 255);\ntext(\"NOOOOO\", 20, 326);\n}\nif (scene === 3){\n// The Background\nbackground(0, 217, 255);\n// Road\nnoStroke();\nfill(0, 0, 0);\nrect(0, height - 30, width, 30);\nfill(225, 255, 0);\nfor (var x = 33; x <= 600; x += 100){\nrect(x, 380, 50, 10);\n}\n// Building\nfill(184, 184, 184);\nrect(0, 120, width, 250);\nfill(0, 0, 0);\nrect(150, 300, 20, 70);\nrect(350, 300, 20, 70);\nrect(105, 280, 300, 30);\n// Text\nfill(255, 255, 255);\ntextSize(20);\ntext(\"Khan Square\", 208, 301);\n// The Car\npushMatrix();\ntranslate(174, carY);\nrotate(carR);\nfill(235, 235, 5);\narc(0, 0, 90, 75, -180, 0);\nfill(0, 255, 234);\narc(-5, -12, 70, 45, -180, 0);\nfill(0, 0, 0);\nellipse(23, 5, 20, 20);\nellipse(-26, 5, 20, 20);\npopMatrix();\nfill(255, 0, 0, fade);\nellipse(227, 405, explosionM, explosionM);\n\nimage(getImage(\"creatures/Winston\"), 20, 337, 50, 50);\n// Text\nfill(255, 255, 255);\ntext(\"Mr. Green!\", 20, 326);\n}\nif (scene === 4){// The Background\nbackground(158, 158, 158);\n/** \nTable\nfill(0, 0, 0);\nrect(200, 200, 200, 50);\nrect(200, 200, 50, 200);\nrect(400, 200, 50, 200);**/\n// Winston\nimage(getImage(\"creatures/Winston\"), 4, 197, 200, 200);\n// Spunky Sam\nimage(getImage(\"avatars/spunky-sam\"), 266, 147, 250, 250);\nfill(0, 166, 255);\nnoStroke();\n// Text\ntextSize(20);\nfill(0, 0, 0);\ntext(\"He's really gone?\\n He was so young\", 342, 127);}\nif (scene === 5){// The Background\nbackground(158, 158, 158);\n/** \nTable\nfill(0, 0, 0);\nrect(200, 200, 200, 50);\nrect(200, 200, 50, 200);\nrect(400, 200, 50, 200);**/\n// Winston\nimage(getImage(\"creatures/Winston\"), 4, 197, 200, 200);\n// Spunky Sam\nimage(getImage(\"avatars/spunky-sam\"), 266, 147, 250, 250);\nfill(0, 166, 255);\nnoStroke();\n// Text\ntextSize(20);\nfill(0, 0, 0);\ntext(\"I think we need to call a \\ncouncil of the avatars\", 28, 127);}\nif (scene === 6){\n// Background\nbackground(255, 255, 255);\n// Old Spice Man\nimage(getImage(\"avatars/old-spice-man\"), 350, 150, 100, 100);\n// The Podium\nfill(143, 0, 0);\nnoStroke();\nrect(400, 330, 200, 70);\nquad(400, 200, 450, 180, 450, 330, 400, 330);\n\n// Winston\npushMatrix();\nscale(-1, 1);\nimage(getImage(\"creatures/Winston\"), -662, 128, 200, 200);\n// PIceratops\nimage(getImage(\"avatars/piceratops-ultimate\"), -242, 171, 100, 100);\n// Hopper\nimage(getImage(\"creatures/Hopper-Happy\"), -217, 286, 100, 100);\npopMatrix();\n// Oh Noes! It's the error buddy!\nimage(getImage(\"creatures/OhNoes-Hmm\"), 20, 20, 100, 100);\n// The Text\nfill(0, 0, 0);\ntextSize(20);\ntext(\"As you all know, Mr. Green is gone.\", 206, 121);\n}\n};\n",
+    "configVersion": 4,
+    "created": "2021-10-27T22:44:24.159204Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        36,
+        73
+      ],
+      [
+        74,
+        123
+      ],
+      [
+        124,
+        165
+      ],
+      [
+        166,
+        207
+      ],
+      [
+        208,
+        225
+      ],
+      [
+        226,
+        243
+      ]
+    ],
+    "id": "4932840181514240"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/5399981879934976",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

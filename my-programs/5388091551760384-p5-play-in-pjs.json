@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-10-03T12:20:00.891846Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5388091551760384",
+  "imagePath": "/computer-programming/p5play-in-pjs/5388091551760384/4907402234544128.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNeXjY7JCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": true,
+    "translatedTitle": "Matter.js in PJS",
+    "url": "/computer-programming/matterjs-in-pjs/6439279898509312"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//jshint ignore:start\n//jshint esnext: true\n(/\\/*/);\nsmooth();\n\n$.getScript(\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\", function() {\n    $.getScript(\"https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js\", function() {\n        const Engine = Matter.Engine,\n              World = Matter.World,\n              Bodies = Matter.Bodies,\n              Body = Matter.Body;\n\n        const engine = Engine.create();\n        const world = engine.world;\n\n        const scene = new THREE.Scene();\n        scene.background = new THREE.Color(0x282828);\n\n        // 1. TILT CAMERA TO SHOW 3D DEPTH (Perspective Perspective)\n        const camera = new THREE.PerspectiveCamera(60, width / height, 0.1, 1000);\n        camera.position.set(0, -100, 400); // Shift down and back\n        camera.lookAt(0, -50, 0);          // Look slightly downward\n\n        const renderer = new THREE.WebGLRenderer({ canvas: externals.canvas, antialias: true });\n        renderer.setSize(width, height);\n\n        // 2. DIRECTIONAL LIGHTING FOR SHADING\n        const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);\n        scene.add(ambientLight);\n\n        const dirLight = new THREE.DirectionalLight(0xffffff, 0.8);\n        dirLight.position.set(200, 300, 400); // Angle light from top-right-front\n        scene.add(dirLight);\n\n        // Ground Physics + 3D Mesh\n        const groundBody = Bodies.rectangle(300, 390, 200, 20, { isStatic: true });\n        World.add(world, groundBody);\n\n        const groundGeo = new THREE.BoxGeometry(200, 20, 100); // 100px Depth\n        const groundMat = new THREE.MeshStandardMaterial({ color: 0x888888 });\n        const groundMesh = new THREE.Mesh(groundGeo, groundMat);\n        scene.add(groundMesh);\n\n        // Spinner Physics + 3D Mesh\n        const spinnerBody = Bodies.rectangle(200, 200, 350, 20, { isStatic: true });\n        World.add(world, spinnerBody);\n\n        const spinnerGeo = new THREE.BoxGeometry(350, 20, 80); // 80px Depth\n        const spinnerMat = new THREE.MeshStandardMaterial({ color: 0xaaaaaa });\n        const spinnerMesh = new THREE.Mesh(spinnerGeo, spinnerMat);\n        scene.add(spinnerMesh);\n\n        const objects = [];\n\n        function spawnCircle(x, y, color) {\n            const r = random(10, 25);\n            const body = Bodies.circle(x, y, r, { restitution: 0.8, friction: 0.05 });\n            World.add(world, body);\n\n            const geo = new THREE.SphereGeometry(r, 16, 16);\n            const mat = new THREE.MeshStandardMaterial({ color: color, roughness: 0.3 });\n            const mesh = new THREE.Mesh(geo, mat);\n            scene.add(mesh);\n\n            // Add subtle random 3D spin speed\n            objects.push({ body: body, mesh: mesh, rotX: random(-0.05, 0.05), rotY: random(-0.05, 0.05) });\n        }\n\n        function spawnSquare(x, y, color) {\n            const s = random(20, 50);\n            const body = Bodies.rectangle(x, y, s, s, { restitution: 0.8, friction: 0.05 });\n            World.add(world, body);\n\n            const geo = new THREE.BoxGeometry(s, s, s); // Equal 3D cube dimensions\n            const mat = new THREE.MeshStandardMaterial({ color: color, roughness: 0.3 });\n            const mesh = new THREE.Mesh(geo, mat);\n            scene.add(mesh);\n\n            // Add 3D rotation speed for dynamic tumbling\n            objects.push({ body: body, mesh: mesh, rotX: random(-0.05, 0.05), rotY: random(-0.05, 0.05) });\n        }\n\n        var pastMillis = 0;\n        function nonBlockingDelay(delay) {\n            var currentMillis = millis();\n            if (currentMillis - pastMillis >= delay) {\n                pastMillis = currentMillis;\n                return true;\n            }\n            return false;\n        }\n\n        externals.canvas.addEventListener('click', function(event) {\n            const rect = externals.canvas.getBoundingClientRect();\n            const x = event.clientX - rect.left;\n            const y = event.clientY - rect.top;\n            spawnSquare(x, y, 0xf35e66);\n        });\n\n        function animate() {\n            requestAnimationFrame(animate);\n\n            Engine.update(engine, 1000 / 60);\n\n            Body.rotate(spinnerBody, 0.02);\n\n            if (nonBlockingDelay(500)) {\n                spawnCircle(200, -50, 0x0f9ccf);\n            }\n\n            // Sync Ground & Spinner\n            groundMesh.position.set(groundBody.position.x - width / 2, -(groundBody.position.y - height / 2), 0);\n            groundMesh.rotation.z = -groundBody.angle;\n\n            spinnerMesh.position.set(spinnerBody.position.x - width / 2, -(spinnerBody.position.y - height / 2), 0);\n            spinnerMesh.rotation.z = -spinnerBody.angle;\n\n            // Sync Shapes and add 3D Tumbling\n            for (let i = objects.length - 1; i >= 0; i--) {\n                const item = objects[i];\n                const b = item.body;\n                const m = item.mesh;\n\n                // Sync 2D position to 3D space\n                m.position.set(b.position.x - width / 2, -(b.position.y - height / 2), 0);\n                \n                // Sync 2D rotation on Z-axis\n                m.rotation.z = -b.angle;\n                \n                // Add continuous 3D rotation on X and Y axes to make depth visible\n                m.rotation.x += item.rotX;\n                m.rotation.y += item.rotY;\n\n                // Cleanup off-screen\n                if (b.position.y > height + 100) {\n                    World.remove(world, b);\n                    scene.remove(m);\n                    m.geometry.dispose();\n                    m.material.dispose();\n                    objects.splice(i, 1);\n                }\n            }\n\n            renderer.render(scene, camera);\n        }\n\n        animate();\n    });\n});",
+    "configVersion": 0,
+    "created": "2026-10-03T12:32:22.684811Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "4907402234544128"
+  },
+  "slug": "p5play-in-pjs",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "P5.play In PJS",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "P5.play In PJS",
+  "upVoted": false,
+  "url": "/computer-programming/p5play-in-pjs/5388091551760384",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

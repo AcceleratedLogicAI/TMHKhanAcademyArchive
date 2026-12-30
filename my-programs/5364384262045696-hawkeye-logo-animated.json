@@ -1,0 +1,74 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-12-16T16:06:36.098934Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5364384262045696",
+  "imagePath": "/computer-programming/hawkeye-logo-animated/5364384262045696/5511550058676224.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIPTkNzDCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Hawkeye [Logo] [Animated]",
+    "url": "/computer-programming/hawkeye-logo-animated/5620572283256832"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**Sub for more marvel programs\nhttps://www.khanacademy.org/computer-programming/subpage-for-the-multiverse-hero/4953095865843712**/\nnoFill();\n// Variables\nvar arrowX = 0;\nvar arrowX2 = 0;\nvar r = 0;\nvar e = function(x, y, s, r){\n// E\n    pushMatrix();\n    translate(x, y);\n    scale(s);\n    rotate(r);\n    stroke(0, 0, 0);\n    ellipse(0, 0, 80, 80);\n    line(0, -55, 0, 55);\n    line(-55, 0, 55, 0);\n    popMatrix();\n};\nvar f = createFont(\"cursive\", 20);\ndraw = function() {\n    background(255, 255, 255);\n    // A\n    fill(255, 56, 56);\n    noStroke();\n    ellipse(160, 160, 100, 100);\n    fill(255, 255, 255);\n    ellipse(160, 160, 75, 75);\n    fill(255, 56, 56);\n    ellipse(160, 160, 56.25, 56.25);\n    fill(255, 255, 255);\n    ellipse(160, 160, 42.1875, 42.1875);\n    // E's\n    e(370, 170, 0.9, r);\n    e(480, 170, 0.9, r);\n// Text\nfill(230, 173, 0);\ntextSize(130);\ntextFont(f, 130);\ntext(\"H  wk y \", 20, 200);\nvar arrow = function(x, y, rot){\n// The \npushMatrix();\ntranslate(x, y);\nrotate(rot);\nstroke(0, 0, 0);\nstrokeWeight(2);\n// The Last One Is The POINT!!\nnoFill();\ntriangle(-20, 5, -20, -5, 0, 0);\n// Shaft\nline(-20, 0, -100, 0);\n// Upper Stuff\nline(-90, 0, -95, -5);\nline(-80, 0, -85, -5);\n// Lower Stuff\nline(-90, 0, -95, 5);\nline(-80, 0, -85, 5);\n\npopMatrix();};\narrowX += 10;\narrowX += 10;\narrow(arrowX, 160, 0);\narrow(arrowX2, arrowX2, 45);\nif (arrowX >= 140){\n    arrowX = 140;\n    arrowX2 += 10;\n}\nif (arrowX2 >= 150){\n    arrowX2 = 150;\n    \n}\nr = r + 5;\nif (r >= 720){\n    r-=5;\n}\n};",
+    "configVersion": 4,
+    "created": "2022-09-06T10:18:31.061996Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        7,
+        18
+      ],
+      [
+        40,
+        59
+      ]
+    ],
+    "id": "5511550058676224"
+  },
+  "slug": "hawkeye-logo-animated",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "Hawkeye [Logo] [Animated]",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Hawkeye [Logo] [Animated]",
+  "upVoted": false,
+  "url": "/computer-programming/hawkeye-logo-animated/5364384262045696",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

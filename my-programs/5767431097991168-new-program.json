@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2023-10-08T13:08:28.545475Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5767431097991168",
+  "imagePath": "/computer-programming/new-program/5767431097991168/5040995563257856.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgPOOq66fCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "background(0, 0, 0);\n// 20 gap 50 height, 30 width\nnoFill();\npushMatrix();\ntranslate(10, 10);\nscale(0.7);\nstrokeWeight(5);\nstroke(255, 255, 255);\n// T\nline(0, 0, 50, 0);\nline(25, 0, 25, 50);\n// H\nline(70, 0, 70, 50);\nline(65, 25, 105, 25);\nline(100, 0, 100, 50);\n// E\nline(120, 0, 120, 50);\nline(115, 0, 150, 0);\nline(115, 25, 150, 25);\nline(115, 50, 150, 50);\n// C\narc(205, 25, 50, 50, -270, -90);\n// H\nline(220, 0, 220, 50);\nline(215, 25, 255, 25);\nline(250, 0, 250, 50);\n// O\nellipse(285, 25, 30, 50);\n// C\narc(335, 25, 50, 50, -270, -90);\n// O\nellipse(360, 25, 30, 50);\n// L\nline(390, 0, 390, 50);\nline(390, 50, 410, 50);\n// A\nline(445, 0, 430, 50);\nline(445, 0, 460, 50);\nline(430, 30, 460, 30);\n// T\nline(480, 0, 530, 0);\nline(505, 0, 505, 50);\n// I\nline(565, 0, 565, 50);\nline(550, 0, 580, 0);\nline(550, 50, 580, 50);\n// E\nline(600, 0, 600, 50);\nline(595, 0, 630, 0);\nline(595, 25, 630, 25);\nline(595, 50, 630, 50);\n// R\nline(650, 0, 650, 50);\narc(650, 15, 50, 30, -90, 90);\nline(650, 30, 670, 50);\n// S\narc(700, 10, 20, 25, -273, -40);\narc(700, 35, 20, 25, -90, 150);\n// O\nellipse(760, 25, 30, 30);\n// F\nline(800, 15, 800, 40);\nline(820, 15, 800, 15);\nline(815, 25, 800, 25);\npopMatrix();\npushMatrix();\ntranslate(30, 0);\nscale(0.7);\nnoStroke();\nfill(255, 157, 0);\n// H\nrect(10, 100, 10, 100, 10);\nrect(10, 150, 50, 10, 10);\nrect(50, 100, 10, 100, 10);\n// A\nnoFill();\nstroke(255, 157, 0);\nstrokeWeight(10);\nline(115, 105, 90, 195);\nline(115, 105, 150, 195);\nline(105, 140, 127.5, 140);\n// L\nline(180, 195, 180, 105);\nline(180, 195, 225, 195);\n// L\nline(250, 195, 250, 105);\nline(250, 195, 295, 195);\n// O\nellipse(350, 150, 50, 95);\n// W\nline(425, 195, 400, 105);\nline(425, 195, 450, 105);\nline(475, 195, 450, 105);\nline(475, 195, 500, 105);\n// E\nline(530, 105, 530, 195);\nline(530, 105, 580, 105);\nline(530, 145, 580, 145);\nline(530, 195, 580, 195);\n// E\nline(610, 105, 610, 195);\nline(610, 105, 660, 105);\nline(610, 145, 660, 145);\nline(610, 195, 660, 195);\n// N\nline(690, 105, 690, 195);\nline(690, 105, 730, 195);\nline(730, 105, 730, 195);\npopMatrix();\n\n\n\n\n",
+    "configVersion": 0,
+    "created": "2023-10-12T15:02:46.553766Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5040995563257856"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/5767431097991168",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

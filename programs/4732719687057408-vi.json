@@ -1,0 +1,73 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2023-02-16T22:04:48.257708Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_157697076862987796014963",
+    "kaid": "kaid_157697076862987796014963",
+    "nickname": "Razzrack",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/RazzRack/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 500,
+  "hideFromHotlist": false,
+  "id": "4732719687057408",
+  "imagePath": "/computer-programming/vi/4732719687057408/4674869848096768.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJPeooy0CAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var start = false; \n\nvar cueball = function(x,y,m,color){\nthis.x = x;\nthis.y = y;\nthis.m = m;\nthis.color = color;\n\n\n};\ncueball.prototype.draw = function() {\nif(this.color === 1){fill(114, 225, 242);}else{fill(176, 60, 176);}\nellipse(this.x,this.y,this.m/2,this.m/2);    \n\n\n\n};\ncueball.prototype.shoot = function(v,a){\nthis.a = a;\nthis.velocity = v;\n\n};\ncueball.prototype.move = function () {\nthis.Vy =this.velocity * -sin(this.a);   \nthis.Vx =this.velocity * cos(this.a);\nthis.y = this.y + this.Vy;\nthis.x = this.x + this.Vx;\n};\n\ncueball.prototype.col = function(){\nif(this.x >= 300){\n\n\n}\n\n\n};\n\n\n\nvar ball1 = new cueball(251,227,60,blue);\nvar ball2 = new cueball(400,227,60,green);\nvar angleFind = function(){\nstroke(0, 173, 0);\nstrokeWeight(3);\n\n//line(ball1.x,ball1.y,mouseX,mouseY);\n\n\nthis.Dx = mouseX-ball1.x;\nthis.Dy = ball1.y-mouseY;\nacos(this.Dx);\n\n//line(ball1.x,ball1.y,this.Dx+ball1.x,ball1.y);\n//line(ball1.x+this.Dx,ball1.y,ball1.x+this.Dx,ball1.y-this.Dy);\n//line(ball1.x,ball1.y,ball1.x+this.Dx,ball1.y-this.Dy);\n\nthis.ang = atan2(this.Dy,this.Dx);\n\nif(this.ang < 0){\n    this.ang = this.ang+360;\n}\n\n//println(this.ang+180);\nnoStroke();\nreturn this.ang;\n\n};\nvar ang = 0;\nmouseClicked = function(){\nstart = true;\nangleFind();\n\nang = angleFind();\nball1.shoot(2,angleFind());\n//println(angleFind());\n};\n\n\n\ndraw = function() {\n  background(255, 255, 255);\n  ball1.draw();\n \n  if(start){\nball1.move();\n\n} \nball1.col();\n\nangleFind();\n};\n",
+    "configVersion": 0,
+    "created": "2024-03-22T18:26:10.023138Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        2,
+        9
+      ],
+      [
+        10,
+        16
+      ],
+      [
+        17,
+        21
+      ]
+    ],
+    "id": "4674869848096768"
+  },
+  "slug": "vi",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "vi",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "vi",
+  "upVoted": false,
+  "url": "/computer-programming/vi/4732719687057408",
+  "userAuthoredContentType": "PJS",
+  "width": 500
+}

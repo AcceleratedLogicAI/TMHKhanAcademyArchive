@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-09-18T01:37:07.440803Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5161934357118976",
+  "imagePath": "/computer-programming/idea-board-ai/5161934357118976/5336636916613120.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNf9h9iVCQw",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html><html><head><meta charset=\"utf-8\">\n<!--Give me ideas for games in t and t this is ai generated --><style>\n  * { box-sizing: border-box; }\n  body { background: #0f1115; color: #e1e4e8; font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif; margin: 0; padding: 24px; }\n  .header { max-width: 800px; margin: 0 auto 24px auto; display: flex; gap: 12px; }\n  input, textarea { background: #161b22; border: 1px solid #30363d; border-radius: 6px; color: #f0f6fc; padding: 10px 14px; font-size: 14px; outline: none; }\n  input:focus, textarea:focus { border-color: #58a6ff; }\n  #note-title { flex: 1; }\n  #note-tag { width: 140px; }\n  button { background: #238636; color: #ffffff; border: none; border-radius: 6px; padding: 10px 18px; font-weight: 600; font-size: 14px; cursor: pointer; }\n  button:hover { background: #2ea043; }\n  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; max-width: 800px; margin: 0 auto; }\n  .card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }\n  .card-header { display: flex; justify-content: space-between; align-items: center; }\n  .card-title { font-weight: 600; font-size: 15px; color: #f0f6fc; word-break: break-word; }\n  .card-tag { font-size: 11px; background: #21262d; color: #8b949e; padding: 2px 8px; border-radius: 12px; border: 1px solid #30363d; text-transform: uppercase; letter-spacing: 0.5px; }\n  .card-body { font-size: 14px; color: #8b949e; line-height: 1.4; white-space: pre-wrap; word-break: break-word; flex: 1; }\n  .card-footer { display: flex; justify-content: flex-end; margin-top: 4px; }\n  .btn-del { background: transparent; color: #8b949e; padding: 4px 8px; font-size: 12px; border-radius: 4px; }\n  .btn-del:hover { background: #21262d; color: #f85149; }\n</style></head><body>\n  <div class=\"header\">\n    <input type=\"text\" id=\"note-title\" placeholder=\"Idea title...\">\n    <input type=\"text\" id=\"note-tag\" placeholder=\"Tag (optional)\">\n    <button id=\"btn-add\">Add Idea</button>\n  </div>\n  <div class=\"header\">\n    <textarea id=\"note-body\" placeholder=\"Describe your idea...\" rows=\"2\" style=\"width: 100%; resize: vertical;\"></textarea>\n  </div>\n  <div class=\"grid\" id=\"board\"></div>\n<script type=\"application/javascript\">\n(function() {  'use strict';\n\n  var notes = [\n    {\n      id: 1,\n      title: \"Dungeon Crawler Concept\",\n      tag: \"GameDev\",\n      body: \"I know that it will be a lot to code but a pixelated dungeon crawler with an upgrade system like this could be cool\"\n    }\n  ];\n\n  var board = document.getElementById(\"board\");\n  var titleInput = document.getElementById(\"note-title\");\n  var tagInput = document.getElementById(\"note-tag\");\n  var bodyInput = document.getElementById(\"note-body\");\n  var addBtn = document.getElementById(\"btn-add\");\n\n  function render() {\n    board.innerHTML = \"\";\n    for (var i = 0; i < notes.length; i++) {\n      var note = notes[i];\n\n      var card = document.createElement(\"div\");\n      card.className = \"card\";\n\n      var header = document.createElement(\"div\");\n      header.className = \"card-header\";\n\n      var title = document.createElement(\"div\");\n      title.className = \"card-title\";\n      title.innerText = note.title;\n\n      header.appendChild(title);\n\n      if (note.tag) {\n        var tag = document.createElement(\"span\");\n        tag.className = \"card-tag\";\n        tag.innerText = note.tag;\n        header.appendChild(tag);\n      }\n\n      var body = document.createElement(\"div\");\n      body.className = \"card-body\";\n      body.innerText = note.body;\n\n      var footer = document.createElement(\"div\");\n      footer.className = \"card-footer\";\n\n      var delBtn = document.createElement(\"button\");\n      delBtn.className = \"btn-del\";\n      delBtn.innerText = \"Delete\";\n      delBtn.setAttribute(\"data-id\", note.id);\n      delBtn.addEventListener(\"click\", function() {\n        var id = parseInt(this.getAttribute(\"data-id\"), 10);\n        deleteNote(id);\n      });\n\n      footer.appendChild(delBtn);\n      card.appendChild(header);\n      card.appendChild(body);\n      card.appendChild(footer);\n\n      board.appendChild(card);\n    }\n  }\n\n  function deleteNote(id) {\n    for (var i = 0; i < notes.length; i++) {\n      if (notes[i].id === id) {\n        notes.splice(i, 1);\n        break;\n      }\n    }\n    render();\n  }\n\n  addBtn.addEventListener(\"click\", function() {\n    var titleText = titleInput.value.replace(/^\\s+|\\s+$/g, '');\n    var bodyText = bodyInput.value.replace(/^\\s+|\\s+$/g, '');\n    var tagText = tagInput.value.replace(/^\\s+|\\s+$/g, '');\n\n    if (!titleText && !bodyText) return;\n\n    notes.unshift({\n      id: new Date().getTime(),\n      title: titleText || \"Untitled Idea\",\n      tag: tagText,\n      body: bodyText\n    });\n\n    titleInput.value = \"\";\n    tagInput.value = \"\";\n    bodyInput.value = \"\";\n    render();\n  });\n\n  render();\n})();</script></body></html>",
+    "configVersion": 0,
+    "created": "2026-09-18T01:39:08.225435Z",
+    "editorType": "webpage",
+    "folds": [],
+    "id": "5336636916613120"
+  },
+  "slug": "idea-board-ai",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Idea Board AI",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Idea Board AI",
+  "upVoted": false,
+  "url": "/computer-programming/idea-board-ai/5161934357118976",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

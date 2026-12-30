@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2020-04-09T17:46:46.553981Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_7470203523962490919958",
+    "kaid": "kaid_7470203523962490919958",
+    "nickname": "Agent T",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/Climbist/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6655987952533504",
+  "imagePath": "/computer-programming/chicks-comics-pebble/6655987952533504/5086090040918016.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKms37LpCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/* Yeah, so... I made this. Hopefully I make KA coimcs with these Chicks characters, but if not... Then, here you go. I am pretty sure i'm not going to make comics.*/\nbackground(255, 186, 13);\n//Left wing\nfill(184, 131, 40);\narc(210,170,19,27,-103,12); \n//Body\nfill(184, 131, 40);\narc(183,293,113,317,180,360); \narc(136,293,19,27,0,177); \narc(156,293,19,27,0,177); \narc(176,293,19,27,0,182); \narc(230,293,19,27,0,182); \narc(214,293,19,27,0,182); \narc(196,293,19,27,0,182); \n//Right wing\narc(152,226,40,138,-179,-78);\narc(136,272,16,27,0,182);\narc(151,266,13,27,0,182);\narc(164,258,13,27,0,182);\narc(182,187,4,149,5,91);\n// Head\n\nfill(184, 131, 40);\nellipse(189,105,97,90);\nfill(230, 220, 28);\ntriangle(264,120,218,136,218,106);\nnoStroke();\ntriangle(220,136,220,106,195,119);\nstroke(0, 0, 0);\nrect(208,120,50,0);\nnoStroke();\nfill(204, 52, 14);\narc(203,79,33,59,-166,22);\narc(163,73,29,69,-192,-5);\narc(183,71,33,56,-166,13);\nstroke(255, 252, 252);\nfill(255, 255, 255);\nellipse(180,100,21,23); \nellipse(228,98,17,22);\nnoStroke();\nfill(0, 0, 0);\nellipse(185,100,11,11);\nellipse(232,98,11,11);\nfill(184, 131, 40);\nellipse(175,87,15,9);\n\n\n",
+    "configVersion": 4,
+    "created": "2021-04-19T18:32:36.455005Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5086090040918016"
+  },
+  "slug": "chicks-comics-pebble",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 3,
+  "title": "Chicks comics: Pebble",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Chicks comics: Pebble",
+  "upVoted": false,
+  "url": "/computer-programming/chicks-comics-pebble/6655987952533504",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

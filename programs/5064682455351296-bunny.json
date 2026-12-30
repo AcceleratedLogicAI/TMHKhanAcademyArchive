@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-30T19:12:27.023899Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1826046083730180486895887",
+    "kaid": "kaid_1826046083730180486895887",
+    "nickname": "Cookie #KeepKASocial",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/Cookie09/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5064682455351296",
+  "imagePath": "/computer-programming/bunny/5064682455351296/6207203751411712.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJu11Mn_CAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n My homework entry for Sparks tutoring page\n \n https://www.khanacademy.org/computer-programming/sparks-tutoring-page/5861093117706240\n**/\n\nvar colorP = color(250, 173, 227);\n\nvar colorW = color(255, 255, 255);\n\n//background\nfor (var i = 0; i < height; i++) {\n    noStroke(); \n    fill(lerpColor(colorW, colorP, i / height)); \n    rect(0, i, width, -45); \n}\n\n//ears\nstroke(110, 67, 6);\nstrokeWeight(3);\n//left\nfill(255, 255, 255);\n beginShape();\ncurveVertex(181, 291);\ncurveVertex(173, 146);\ncurveVertex(162, 70);\ncurveVertex(132, 81);\ncurveVertex(167, 161);\ncurveVertex(132, 200);\n endShape();\n //inside\n fill(250, 201, 168);\n noStroke();\n  beginShape();\ncurveVertex(181, 291);\ncurveVertex(170, 152);\ncurveVertex(157, 80);\ncurveVertex(140, 84);\ncurveVertex(170, 161);\ncurveVertex(132, 200);\n endShape();\n //right\nfill(255, 255, 255);\nstroke(110, 67, 6);\n  beginShape();\ncurveVertex(181, 291);\ncurveVertex(206, 146);\ncurveVertex(228, 70);\ncurveVertex(254, 81);\ncurveVertex(213, 161);\ncurveVertex(223, 89);\n endShape();\n//inside\n fill(250, 201, 168);\n noStroke();\n  beginShape();\ncurveVertex(181, 291);\ncurveVertex(218, 152);\ncurveVertex(245, 87);\ncurveVertex(228, 85);\ncurveVertex(202, 161);\ncurveVertex(132, 200);\n endShape();\n\n//body\nstroke(110, 67, 6);\nfill(255, 255, 255);\n beginShape();\ncurveVertex(167, 291);\ncurveVertex(225, 191);\ncurveVertex(237, 252);\ncurveVertex(156, 253);\ncurveVertex(172, 181);\ncurveVertex(288, 200);\n endShape();\n\n//head\nstroke(110, 67, 6);\nfill(255, 255, 255);\nellipse(194, 165, 100, 85);\n\n//eyes\n//left eye\nnoStroke();\nfill(110, 67, 6);\nellipse(170, 170, 16, 16);\n//left eye shine\nfill(255, 255, 255);\nellipse(168, 167, 3, 3);\nellipse(173, 168, 4, 4);\n//right eye\nfill(110, 67, 6);\nellipse(220, 170, 16, 16);\n//right eye shine \nfill(255, 255, 255);\nellipse(218, 167, 3, 3);\nellipse(223, 168, 4, 4);\n\n//mouth\nnoFill();\nstroke(110, 67, 6);\narc(191, 172, 10, 12, 40, 141);\narc(200, 172, 10, 12, 40, 141);\n\n//nose\nnoStroke();\nfill(242, 191, 167);\nellipse(195, 171, 11, 7);\n\n//carrot\nstroke(110, 67, 6);\nfill(255, 166, 0);\n beginShape();\ncurveVertex(367, 141);\ncurveVertex(207, 212);\ncurveVertex(164, 233);\ncurveVertex(161, 246);\ncurveVertex(232, 221);\ncurveVertex(132, 200);\n endShape();\narc(218, 221, 29, 25, -129, -4);\n//texture marks\nstroke(255, 110, 0);\nline(171, 237, 169, 233);\nline(188, 237, 184, 233);\nline(197, 219, 199, 224);\nline(220, 230, 215, 219);\n//green floof\nstroke(32, 158, 9);\nstrokeWeight(7);\nline(231, 197, 229, 207);\nline(244, 206, 232, 212);\nline(245, 218, 236, 217);\n\n//arms\n//left\nstrokeWeight(3);\nstroke(110, 67, 6);\nfill(255, 255, 255);\n beginShape();\ncurveVertex(80, 141);\ncurveVertex(161, 217);\ncurveVertex(187, 233);\ncurveVertex(192, 226);\ncurveVertex(172, 210);\ncurveVertex(132, 200);\n endShape();\n//right\n beginShape();\ncurveVertex(143, 122);\ncurveVertex(238, 231);\ncurveVertex(210, 236);\ncurveVertex(212, 225);\ncurveVertex(240, 225);\ncurveVertex(161, 200);\n endShape();\n\n//feet\n//right\nrotate(390);\nellipse(333, 87, 27, 50);\n//pads\nnoStroke();\nfill(250, 201, 168);\nellipse(338, 79, 5, 10);\nellipse(332, 73, 5, 10);\nellipse(326, 79, 5, 10);\nellipse(332, 94, -11, 20);\n//left\nstroke(110, 67, 6);\nfill(255, 255, 255);\nrotate(-420);\nellipse(9, 285, 27, 50); \n//pads\nnoStroke();\nfill(250, 201, 168);\nellipse(3, 276, 5, 10);\nellipse(8, 269, 5, 10);\nellipse(14, 275, 5, 10);\nellipse(9, 290, -11, 20);",
+    "configVersion": 0,
+    "created": "2024-07-31T00:05:22.010082Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "6207203751411712"
+  },
+  "slug": "bunny",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 16,
+  "title": "Bunny",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Bunny",
+  "upVoted": false,
+  "url": "/computer-programming/bunny/5064682455351296",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

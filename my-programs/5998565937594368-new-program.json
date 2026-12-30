@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-07-17T15:00:28.30758Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5998565937594368",
+  "imagePath": "/computer-programming/new-program/5998565937594368/5725736769896448.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2-n_XTCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// The Variables\nvar btnBy = 0;\nvar btnBx = 550;\nvar btnBW = 50;\nvar btnBH = 50;\nvar pR = 20;\nvar pG = 20;\nvar pB = 20;\nvar scene = \"CUSTOMIZE\";\n// The Draw Function\ndraw = function() {\n// The Background\nbackground(0, 0, 0);\n// Player\nvar player = function(x, y, r, g, b, s, r){\nif (r === true){\npushMatrix();\ntranslate(-161, -132);\ntranslate(x, y);\nscale(s);\n// Backpack\nstrokeWeight(5);\nfill(r, g, b);\nstroke(0, 0, 0);\nrect(107, 111, 40, 60, 20);\n// Body\nrect(122, 118, 72, 53, 20);\narc(164, 128, 80, 70, -175, 0);\n// Top Line Thing\nnoFill();\nstrokeWeight(6);\nstrokeWeight(4);\narc(161, 170, 21, 7, 81, 149);\n// The Light\nfill(r + 40, g + 40, b + 40);\nnoStroke();\nbeginShape();\nvertex(130, 114);\nvertex(193, 120);\nvertex(181, 159);\nvertex(149, 156);\nvertex(129, 125);\nendShape();\nquad(121, 125, 127, 110, 118, 114, 113, 123);\narc(164, 128, 80, 66, -175, 0);\n// Visor\nfill(0, 124, 207);\nstroke(0, 0, 0);\nrect(168, 102, 50, 30, 20);\nnoStroke();\nfill(112, 198, 255);\nrect(177, 105, 40, 20, 20);\nfill(255, 255, 255);\nrect(189, 109, 25, 7.5, 20);\n// Feet 2\nfill(r, g, b);\nnoStroke();\nrect(130, 160, 25, 50, 20);\nrect(170, 160, 25, 50, 20);\n// Top Line Thing\nnoFill();\nstroke(0, 0, 0);\nstrokeWeight(6);\nline(148, 174, 170, 174);\nstrokeWeight(4);\narc(151, 170, 21, 7, 81, 160);\npopMatrix();}\nelse {\npushMatrix();\ntranslate(-161, -132);\ntranslate(x, y);\nscale(s);\n// Backpack\nstrokeWeight(5);\nrect(172, 111, 40, 60, 20);\n// Body\nrect(122, 118, 72, 53, 20);\narc(164, 128, 80, 70, -175, 0);\n// Lines\nstroke(0, 0, 0);\nline(150, 199, 150, 177);\nline(170, 197, 170, 177);\n// Top Line Thing\nnoFill();\nstrokeWeight(6);\nline(148, 174, 170, 174);\nstrokeWeight(4);\narc(151, 170, 21, 7, 81, 160);\n// The Light\nnoStroke();\nbeginShape();\nvertex(130, 114);\nvertex(193, 120);\nvertex(181, 159);\nvertex(149, 156);\nvertex(129, 125);\nendShape();\nquad(121, 125, 127, 110, 118, 114, 113, 123);\narc(164, 128, 80, 66, -175, 0);\n// Visor\nfill(0, 124, 207);\nstroke(0, 0, 0);\nrect(99, 102, 50, 30, 20);\nnoStroke();\nfill(112, 198, 255);\nrect(102, 105, 40, 20, 20);\nfill(255, 255, 255);\nrect(103, 109, 25, 7.5, 20);\n// Feet 2\n\nnoStroke();\nrect(130, 160, 25, 50, 20);\nrect(170, 160, 25, 50, 20);\n// Top Line Thing\nnoFill();\nstroke(0, 0, 0);\nstrokeWeight(6);\nline(148, 174, 170, 174);\nstrokeWeight(4);\narc(151, 170, 21, 7, 81, 160);\npopMatrix();\n}\n};\nplayer(20, 43, pR, pG, pB, 2, true);\n// The Back Button Object\nfill(255, 255, 255);\nnoStroke();\nrect(btnBx, btnBy, btnBW, btnBH);\nstrokeWeight(4);\nstroke(255, 0, 0);\nline(550, 0, 600, 50);\nline(600, 0, 550, 50);\ntextSize(59);\n// The Back Button\n// Makes The Buttons Work\nif (mouseIsPressed && mouseX >= btnBx && mouseX <= btnBx + btnBW && mouseY <= btnBy + btnBH && mouseY >= btnBy){\nscene = \"main\";   \ncursor(\"pointer\");\n}\nif (keyIsPressed && keyCode === 49){\npR = 201;\npG = 0;\npB = 0;\n}\nif (keyIsPressed && keyCode === 50){\npR = 201;\npG = 66;\npB = 0;\n}\nif (keyIsPressed && keyCode === 51){\npR = 53;\npG = 232;\npB = 0;\n}\nif (keyIsPressed && keyCode === 52){\npR = 42;\npG = 0;\npB = 0;\n}\nif (keyIsPressed && keyCode === 53){\npR = 0;\npG = 105;\npB = 186;\n}\nif (keyIsPressed && keyCode === 54){\npR = 42;\npG = 215;\npB = 238;\n}\nif (keyIsPressed && keyCode === 55){\npR = 20;\npG = 20;\npB = 20;\n}\nif (keyIsPressed && keyCode === 56){\npR = 205;\npG = 205;\npB = 205;\n}\n\n// Red\nplayer(375, 150, 201, 0, 0, 1, true);\n// Orange\nplayer(500, 150, 201, 66, 0, 1, true);\n// Green\nplayer(375, 300, 53, 232, 0, 1, true);\n// Brown\nplayer(500, 300, 42, 0, 0, 1, true);\n// Blue\nplayer(375, 450, 0, 105, 186, 1, true);\n// Teal\nplayer(500, 450, 42, 215, 238, 1, true);\n// Black\nplayer(225, 450, 20, 20, 20, 1, true);\n// White\nplayer(100, 450, 205, 205, 205, 1, true);\n};\n",
+    "configVersion": 4,
+    "created": "2021-07-21T22:28:42.299342Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        15,
+        66
+      ]
+    ],
+    "id": "5725736769896448"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/5998565937594368",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

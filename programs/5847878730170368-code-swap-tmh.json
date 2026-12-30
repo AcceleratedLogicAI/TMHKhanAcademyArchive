@@ -1,0 +1,78 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-08T12:47:45.221645Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5847878730170368",
+  "imagePath": "/computer-programming/code-swap-tmh/5847878730170368/5667421426204672.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvz1dOxCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": true,
+    "translatedTitle": "Code Swap(DUKE'S)",
+    "url": "/computer-programming/code-swapdukes/4751692178833408"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**Overall Variables**/\nvar scene = 'home'; // Game, home, or die\n/** Helper things **/\nvar keys = [];\nkeyPressed = function(){\n    keys[keyCode] = true;\n};\nkeyReleased = function(){\n    keys[keyCode] = false;\n};\nvar clicked = true;\nvar pressed = true;\nmousePressed = function(){\n    clicked = true;\n    pressed = true;\n};\nmouseReleased = function(){\n    pressed = false;\n};\nvar rectCollide = function(rect1, rect2) {\n    return rect1.x + rect1.w > rect2.x                                     && rect1.x < rect2.x + rect2.w                                     && rect1.y + rect1.h > rect2.y                                     && rect1.y < rect2.y + rect2.h;\n};\n/** The tree image **/\nnoStroke();\nbackground(255, 255, 255, 0);\nfill(105, 77, 0);\nrect(300, 300, 30, 100);\n{\n    fill(0, 232, 43);\n    ellipse(300, 300, 40, 40);\n    fill(0, 196, 36);\n    ellipse(330, 300, 40, 40);\n    fill(76, 230, 104);\n    ellipse(307, 273, 40, 40);\n    fill(47, 196, 74);\n    ellipse(335, 273, 40, 40);\n    fill(114, 232, 135);\n    ellipse(289, 282, 40, 40);\n    fill(71, 222, 99);\n    ellipse(342, 289, 40, 40);\n    fill(0);\n    ellipse(297, 290, 10, 10);\n    ellipse(338, 290, 10, 10);\n}\nvar hqImg = get(269, 253, 93, 146);\n\n\n/** The HQ's class **/\nvar HQ = function(x, y, w, h){\n    this.x = x;\n    this.y = y;\n    this.w = w;\n    this.h = h;\n    this.health = 600;\n    this.update = function() {\n        image(hqImg, this.x, this.y, this.w, this.h);\n        println(this.health);\n        if(this.health <= 0) {\n            println(\"You LOSE\");\n        }\n    };\n};\nvar hq = new HQ(300, 300, 100, 161);\n\n/** lumberjacks class  **/\nvar lumberJacks = [];\nvar lumberjack = function(x, y){\n    this.x = x;\n    this.y = y;\n    this.w = 40;\n    this.h = 70;\n    this.xv = 0;\n    this.yv = 0;\n    this.state = 'move';\n    this.attackedObj = '';\n    this.runAwayTime = 0;\n    this.draw  = function() {\n        fill(200, 0, 0);\n        rect(this.x, this.y, this.w, this.h);\n    };\n    this.moveX = function(obj) {\n        if(this.x-2+this.w<obj.x) {\n            this.xv = 4;\n        }\n        if(this.x+2>obj.x+obj.w) {\n            this.xv = -4;\n        }\n    };\n    this.moveY = function(obj) {\n        if(this.y-2+this.h<obj.y) {\n            this.yv = 4;\n        }\n        if(this.y+2>obj.y+obj.h) {\n            this.yv = -4;\n        }\n    };\n    this.collideHQX = function(obj) {\n        if(rectCollide(this, obj)) {\n            this.state = 'attack';\n            this.attackedObj = 'HQ';\n        }\n    };\n    this.collideHQY = function(obj) {\n        if(rectCollide(this, obj)) {\n            this.state = 'attack';\n            this.attackedObj = hq;\n        }\n    };\n    this.attack = function(obj) {\n        obj.health-=0.2;\n        this.xv = 0;\n        this.yv = 0;\n    };\n    this.defend = function(obj) {\n        this.runAwayTime++;\n        if(obj.x+obj.w < this.x-20) {\n            this.xv = 3;\n        }\n        else if(obj.x > this.x+this.w+20) {\n            this.xv = -3;\n        }\n        this.collideHQX();\n        \n        if(obj.y+obj.h < this.y-2) {\n            this.yv = 3;\n        }\n        else if (obj.y > this.y+this.h+20) {\n            this.yv = -3;\n        }\n        this.collideHQY();\n        \n        if((obj.x+obj.w < this.x-20 || obj.x > this.x+this.w+20 || obj.y+obj.h < this.y-20 || obj.y > this.y+this.h+20) && (this.runAwayTime > 150)) {\n            this.state = 'move';\n            this.runAwayTime = 0;\n        }\n        else {\n            this.runAwayTime = 0;\n        }\n    };\n    this.update = function(obj) {\n        // the obj will be ^^^ player.\n        this.draw();\n        this.x+=this.xv;\n        this.y+=this.yv;\n        if(this.state === 'move') {\n            this.moveX(hq);\n            this.collideHQX(hq);\n            this.moveY(hq);\n            this.collideHQY(hq);\n        }\n        else if(this.state === 'attack') {\n            this.attack(this.attackedObj);\n        }\n        else {\n            this.defend(obj);\n        }\n        \n        // obj will be player\n        if(obj.x+obj.w > this.x-29 || obj.x < this.x+this.w+20 || obj.y+obj.h > this.y-20 || obj.y < this.y+this.h+20) {\n            this.state = 'defend';\n            println(\"d\");\n        }\n    };\n};\nvar testTest = new lumberjack(112, 10);\n\n/** Player class **/\nvar Player = function(x, y) {\n    this.x = x;\n    this.y = y;\n    this.w = 40;\n    this.h = 70;\n    \n    this.xv = 0;\n    this.yv = 0;\n    \n    this.draw = function() {\n        fill(0, 0, 200);\n        rect(this.x, this.y, this.w, this.h);\n    };\n    this.move = function() {\n    };\n    this.attacking = function() {};\n    this.build = function() {};\n};\nvar player = new Player();\n\ndraw = function() {\n    if (scene === 'game'){\n\n    background(125, 149, 255);\n    hq.update();\n    clicked = false;\n    testTest.update(player);\n        var testTest = new lumberjack(0, 10);\n    }\n    if (scene === 'home'){\n        background(255, 0, 0);\n    }\n};\n",
+    "configVersion": 0,
+    "created": "2024-08-13T13:10:39.769769Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        19,
+        21
+      ],
+      [
+        48,
+        61
+      ],
+      [
+        167,
+        184
+      ]
+    ],
+    "id": "5667421426204672"
+  },
+  "slug": "code-swap-tmh",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "Code Swap [TMH]",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Code Swap [TMH]",
+  "upVoted": false,
+  "url": "/computer-programming/code-swap-tmh/5847878730170368",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

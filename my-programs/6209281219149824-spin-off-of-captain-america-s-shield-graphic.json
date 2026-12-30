@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-12-16T13:11:14.739065Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6209281219149824",
+  "imagePath": "/computer-programming/spin-off-of-captain-americas-shield-graphic/6209281219149824/4801906335596544.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIOL7-mDCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Captain America's Shield [Graphic]",
+    "url": "/computer-programming/captain-americas-shield-graphic/5663446783705088"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**Subscribe\nhttps://www.khanacademy.org/computer-programming/subpage-for-the-multiverse-hero/4953095865843712**/\n// The Red Background\nfill(255, 0, 0);\nnoStroke();\nellipse(0, 0, 300, 300);\n// The Middle circle\nfill(255, 255, 255);\nellipse(0, 0, 100, 100);\n// The Outer Circle\nnoFill();\nstrokeWeight(20);\nstroke(255, 255, 255);\nellipse(0, 0, 200, 200);\n// The Center Blue\nfill(0, 43, 255);\nnoStroke();\nellipse(0, 0, 100, 100);\n// The Star\nfill(255, 255, 255);\nbeginShape();\nvertex(0, 0);\nvertex(10, 20);\nvertex(240, 20);\nvertex(210, 200);\nvertex(225, 230);\nvertex(200, 210);\nvertex(170, 230);\nvertex(190, 200);\nvertex(160, 180);\nvertex(190, 180);\nendShape(CLOSE);\n",
+    "configVersion": 4,
+    "created": "2021-12-16T13:11:14.752696Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "4801906335596544"
+  },
+  "slug": "spin-off-of-captain-americas-shield-graphic",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"Captain America's Shield [Graphic]\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"Captain America's Shield [Graphic]\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-captain-americas-shield-graphic/6209281219149824",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

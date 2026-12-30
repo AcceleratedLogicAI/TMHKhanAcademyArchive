@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-05T19:43:05.5416Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5703547213529088",
+  "imagePath": "/computer-programming/new-program/5703547213529088/5964305230938112.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2MieuQCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//makes the 3d graphics, the worse the graphics are, the faster it runs, the more you divide width and height, the worse the graphics get\nvar g = createGraphics(width, height, P3D);\nvar rot = 0;\n\n//adds shading, it's not necessary\ng.lights();\n\ndraw = function() {\n    //the background and camera is necessary to be able to see 3D objects. You can change the background, but if you change the numbers on the camera then it won't work\n    g.background(255, 0, 0);\n    g.camera(0, 0, 0, 0, 0, -1, 0, 1, 0);\n    \n    //g.translate is used to move things\n    //g.translate(x, y, z)\n    g.translate(0, 0, -80);\n    //g.rotateX, g.rotateY, and g.rotateZ rotate the objects\n    //rotate around the X axis\n    g.rotateX(-0.4);\n    //rotate around the Y axis\n    g.rotateY(rot/20);\n    //P3D has many built in functions like fill and stroke\n    g.fill(255, 0, 255);\n    g.stroke(0, 255, 191);\n    //g.beginShape() and g.endShape(CLOSE) are used to make custom shapes, g.beginShape() has different modes but if you leave it empty it works fine most of the time\n    g.beginShape();\n    //g.vertex is used to plot the points in the shape\n    g.vertex(0, -25, 0);\n    g.vertex(0, -20, 5);\n    g.vertex(5, -20, 0);\n    g.vertex(0, -25, 0);\n    g.vertex(0, -20, -5);\n    g.vertex(-5, -20, 0);\n    g.vertex(0, -25, 0);\n    g.vertex(0, -20, 5);\n    g.vertex(-5, -20, 0);\n    g.vertex(0, -25, 0);\n    g.vertex(0, -20, -5);\n    g.vertex(5, -20, 0);\n    g.endShape(CLOSE);\n    //g.box(width, height, depth)\n    g.fill(255);\n    g.box(10, 10, 10);\n    g.translate(10, 0, 10);\n    g.noStroke();\n    //g.sphere(radius)\n    g.sphere(5);\n    \n// Makes Image\n    imageMode(CENTER);\n    image(g, width/2, height/2, width, height);\n    \n    rot++;\n};\n",
+    "configVersion": 4,
+    "created": "2021-06-05T19:44:27.603118Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5964305230938112"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/5703547213529088",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

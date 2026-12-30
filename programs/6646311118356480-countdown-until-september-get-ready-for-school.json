@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-04T15:23:25.201478Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_553656479258879622339276",
+    "kaid": "kaid_553656479258879622339276",
+    "nickname": "LeaferStudios",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/LeaferStudios/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6646311118356480",
+  "imagePath": "/computer-programming/countdown-until-september-get-ready-for-school/6646311118356480/5148670660362240.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJuqjpnnCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "size(400,400,P2D);smooth();enableContextMenu();frameRate(10);\n/**\n * Countdown until September (School)\n * by LeaferStudios (https://www.khanacademy.org/profile/kaid_553656479258879622339276/projects)\n * \n * Maximize your summer break and wow your peers when you return.\n * \n * Tags: Productivity, Maximize, Motivation, GetReadyForSchool, Workout, Schedule, Plan\n * \n * Make a spin-off and edit the editableDays variable and put a 0-5 range on how well your day went based on factors up to you (e.g. study, productivity, workout, schedule, and success).\n**/\n\nvar editableDays = [\n    5, 5, 5, 5, 4, 5, 5,\n    5, \n    5, \n    1, // 7:30 PM - 8:10 PM, 9:40 PM - 10:30 PM\n    1, // 9:10 AM - 10:38 AM\n    5, \n    5, \n    0,\n    0, 0, 0, 0, 0, 0, 0,\n    0, 0, 0, 0, 0, 0, 0,\n    0, 0, 0, 0, 0, 0, 0,\n    0, 0, 0, 0, 0, 0, 0,\n    0, 0, 0, 0, 0, 0, 0,\n    0, 0, 0, 0, 0, 0, 0,\n    0, 0, 0\n]; // 59 days, add more as needed\n\n/**\n * Your days are...\n * 0 - Horrible\n * 1 - Bad\n * 2 - Okay\n * 3 - Good\n * 4 - Great\n * 5 - Amazing (followed everything maximally 100%)\n**/\n\nvar todayDate = day();\nvar todayMonth = month();\nvar todayYear = year();\n\nvar endMonth = 9; // September\nvar endDay = 1; // 1st day of September\nvar endYear = 2024;\n\n// Days in each month\nvar daysInMonth = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];\n\nfunction daysUntilFutureDate(currentDay, currentMonth, futureDay, futureMonth) {\n    var daysRemaining = 0;\n    if (currentMonth === futureMonth) {\n        daysRemaining = futureDay - currentDay;\n    } else {\n        daysRemaining += daysInMonth[currentMonth - 1] - currentDay;\n        for (var m = currentMonth; m < futureMonth - 1; m++) {\n            daysRemaining += daysInMonth[m];\n        }\n        daysRemaining += futureDay;\n    }\n    return daysRemaining;\n}\n\nvar totalDaysUntilSeptember = daysUntilFutureDate(todayDate, todayMonth, endDay, endMonth);\n\nvar daysUntilSeptember = [];\nfor (var i = 0; i < totalDaysUntilSeptember; i++) {\n    daysUntilSeptember.push(0); // Fill with default color (white)\n}\n\nvar streakUntilSeptember = 0;\nvar maxStreakUntilSeptember = 0;\n\nfor (var i = 0; i < daysUntilSeptember.length; i++) {\n    if (daysUntilSeptember[i] === 0) { \n        streakUntilSeptember++;\n        if (streakUntilSeptember > maxStreakUntilSeptember) {\n            maxStreakUntilSeptember = streakUntilSeptember;\n        }\n    } else {\n        streakUntilSeptember = 0;\n    }\n}\n\nfunction drawUntilSeptember() {\n    background(255);\n\n    var cellSize = 20;\n    var startX = 20;\n    var startY = 20;\n    \n    for (var i = 0; i < daysUntilSeptember.length; i++) {\n        var x = startX + (i % 7) * cellSize;\n        var y = startY + Math.floor(i / 7) * cellSize;\n\n        stroke(150);\n        strokeWeight(1);\n        fill(255); // White color for days until September 1st\n\n        rect(x, y, cellSize, cellSize);\n    }\n\n    fill(99, 99, 99);\n    textAlign(LEFT, LEFT);\n    textSize(12);textFont(createFont('Trebuchet MS'));\n\n    text(\"Days Until September 1st: \" + maxStreakUntilSeptember, 6, 220);\n}\n\nvar streakEditable = 0;\nvar maxStreakEditable = 0;\n\nfor (var i = 0; i < editableDays.length; i++) {\n    if (editableDays[i] !== 0) { // Count streaks for colored days\n        streakEditable++;\n        if (streakEditable > maxStreakEditable) {\n            maxStreakEditable = streakEditable;\n        }\n    } else {\n        streakEditable = 0;\n    }\n}\n\nfunction drawEditable() {\n    pushMatrix();\n    translate(205,0);\n    var cellSize = 20;\n    var startX = 20;\n    var startY = 20;\n    \n    // Draw calendar\n    for (var i = 0; i < editableDays.length; i++) {\n        var x = startX + (i % 7) * cellSize;\n        var y = startY + Math.floor(i / 7) * cellSize;\n\n        stroke(150);\n        strokeWeight(1);\n        if (editableDays[i] === 1) {\n            fill(7, 79, 0, 50); \n        } else if (editableDays[i] === 2) {\n            fill(7, 79, 0, 100); \n        } else if (editableDays[i] === 3) {\n            fill(7, 79, 0, 150); \n        } else if (editableDays[i] === 4) {\n            fill(7, 79, 0, 200); \n        } else if (editableDays[i] === 5) {\n            fill(7, 79, 0); \n        } else {\n            fill(255, 255, 255); \n        }\n\n        rect(x, y, cellSize, cellSize);\n    }\n\n    fill(99);\n    textAlign(LEFT, LEFT);\n    textSize(12);\n    text(\"Current Editable Streak: \" + streakEditable, -199, 239);\n    text(\"Longest Editable Streak: \" + maxStreakEditable, -199, 260);\n    popMatrix();\n}\n\nfunction draw() {\n    background(255);\n\n    // Display the calendar until September 1st, 2024\n    drawUntilSeptember();\n\n    // Display the editable calendar\n    drawEditable();\n    \n    textSize(30);\n    fill(163, 98, 0);\n    text(\"Countdown until SEPTEMBER\\nGet Ready for SCHOOL!\", 2, 349);\n\n}\n\n// Released 4 July 2024\n// All code by LeaferStudios (https://www.khanacademy.org/profile/kaid_553656479258879622339276/projects)\n\n",
+    "configVersion": 4,
+    "created": "2024-07-16T16:53:09.181911Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5148670660362240"
+  },
+  "slug": "countdown-until-september-get-ready-for-school",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 25,
+  "title": "Countdown until SEPTEMBER - Get ready for SCHOOL",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Countdown until SEPTEMBER - Get ready for SCHOOL",
+  "upVoted": false,
+  "url": "/computer-programming/countdown-until-september-get-ready-for-school/6646311118356480",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

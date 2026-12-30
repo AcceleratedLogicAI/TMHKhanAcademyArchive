@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-09-17T01:12:30.404166Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1951177718620902028150388",
+    "kaid": "kaid_1951177718620902028150388",
+    "nickname": "𝘼𝙈𝘼𝘿𝙀𝙊[ACTIVE!!!]",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/KaylebEgana/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5925819526987776",
+  "imagePath": "/computer-programming/dork-x-buy-now-for-all-your-dorky-needs/5925819526987776/4600336519577600.png",
+  "isOwner": false,
+  "isProjectOrFork": true,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKP_hbDDCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Project: Ad design",
+    "url": "/computing/computer-programming/programming/text-basics/pp/project-ad-design"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//my first ad made out of scratch!!!\n//hope you like it - And get DORKX!!!\n//don't watch all of it >:]\n//credit to TMH for more side effects muh ha ha!!!\n\n\nvar fad = 255;\nvar fade = 255;\nvar sundownup = 1;\nvar timer = 0;\nvar product = -8000;\nvar grow = 0;\nvar letsride = 200;\nvar utoh = 200;\nvar z = 1;\nvar particles = 1;\nvar particley = 1;\nvar goAwayNow = 200;\nvar side = 400;\nvar e = 0;\nnoStroke();\nvar particle = function () {\n    textSize(particles);\n    text(\"💥\",-10,390);\n};\ndraw = function() {\n    //the timer \n    rect(timer,0,0,0,0);//a little rect going across the scene \n    background(0,sundownup,255);\n    fill(0,155,0);\n    rect(-1,100,400,300);\n    textSize(300);\n    text(\"🌲\",1,50);\n    text(\"🌲\",-200,189);\n    textSize(50);\n    text(\"🧔\",100,200);\n    text(\"👕\",100,250);\n    text(\"👖\",100,300);\n    \n    text(\"👩\",200,200);\n    text(\"👚\",200,250);\n    text(\"👖\",200,300);\n    fill(255,fade);\n    rect(-1,-1,402,402);\n    \n    if (timer > 320) {\n        fill(255);\n        ellipse(200,120,150,100);\n        fill(0);\n        textSize(23);\n        text(\"W - WI - WILL\",130,120);\n        \n    }\n    if (timer > 500){\n        fill(255,150);\n        rect(-1,-1,400,400);\n        rotate(40);\n        textSize(30);\n        fill(255,0,255);\n        textFont(createFont(\" Bold\"));\n        text(\"DON'T TALK LIKE PORKY PIG\",20,20);\n        rotate(-40);\n    }\n    if (timer > 700){\n        background(50);\n        textFont(createFont(\"\"));\n        fill(255);\n        text(\"YOU NEED\",130,100);\n        if (product > 110){ product = 0 + 110;\n        ellipse(200,200,grow,grow);\n        grow = grow + z* 10;\n        fill(60);\n        textSize(100);\n        text(\"X\",200,90);\n        textSize(40);\n        text(\"DORK\",110,70);\n        }\n        textSize(150);\n         text(\"🍷\",product,290);//110\n        if (timer > 1000){\n         background(0,255,255);\n         textSize(450);\n         text(\"🌅\",-20,360);\n         stroke(71);\n         strokeWeight(20);\n         rect(-1,200,401,1);\n         noStroke();\n         fill(167, 171, 85);\n         ellipse(190,183,15,15);\n         ellipse(230,183,16,14);\n         fill(255);\n         textSize(18);\n         text(\"DORKX will help you purpose to your future wife!\",10,20);\n         \n        }\n    }\n    \n    if (timer > 1200){\n        background(0,255,255);\n        textSize(28);\n        fill(0);\n        text(\"DORKX will make you fearless!\",17,40);\n        fill(100);\n        rect(-1,150,401,400);\n        textSize(50);\n        \n    text(\"👩\",200,200);\n    text(\"👚\",200,250);\n    text(\"👖\",200,300);\n    textSize(100);\n        text(\"🛹\",letsride,utoh + 50);\n       text(\"🧍\",letsride,utoh);\n       letsride = letsride - z* 2;\n       utoh = utoh + z* 2/1;\n       if(utoh > 500){\n           particle();\n           particles = particles + z* 20;\n       }\n       if (timer > 1370){\n          background(71);\n          textSize(40);\n          fill(255);\n          text(\"AND BEST OF ALL...\",40,150);\n       }\n    }\n    if (timer > 1400){\n        background(0,100,0);\n        textSize(300);\n        text(\"🧔\",20,350);\n        if (timer > 1410){\n            fill(255);\n            rect(-1,-1,402,80);\n            fill(0);\n            textSize(20);\n            text(\"Will you mary me?\",100,20);\n        }\n        if(timer > 1415){\n            fill(225);\n            text(\"No stuttering!!!\",goAwayNow,350);\n            if (timer > 1420){\n                goAwayNow = goAwayNow - z* 20;\n            }\n        }\n        if (timer > 1460){\n            background(0);\n            fill(255);\n            text(\"SIDE EFFECTS\\n    includes\\n\\n\\nmore girls\\neww!!!\\ndeath\\n...\\npuking\\ngoing crazy\\nstuttering\\nnervousness\\ndoing weird dances\\nthinking mushroom clouds\\nare friends\\nand other stuff i\\ndon't wanna talk about...\",10,side);\n            side = side - z* 4;\n        }\n        if (timer > 1800){\n            fill(255);\n            ellipse(200,200,e,e);\n            textSize(100);\n            fill(0);\n            text(\"buy now \\n🍷\",20,200);\n            e = e + z* 15;\n        }\n    }\n    \n    \n    \n    \n    \n    //commands \n    fade = fade - z* 1;\n    sundownup = sundownup + z* 1;\n    timer = timer + z* 1;\n    product = product + z* 10;\n    \n    \n    \n    if (timer > 1850)\n    {background(0);\n       fill(255,0,0);\n       textSize(20);\n       text(\"This program was interrupted because\",5,200);\n       if (timer > 1890){\n           if (timer > 1905){\nbackground(0);}\ntext(\"NEVER GONNA GIVE YOU UP\\n NEVER gonnA let you dowN\\n NEVER GONNA RUN AROOOUND AND DESERT YOU!\\n  neveR gonna make you cry \\nneverR gonna say goodbye \\nnever gonna tell A little and hurt you\\n hahaha Got rickrolled!\\nmuh hahaha!!! >:D\",10,20);}\nfill(255,fad);\n    rect(-1,-1,402,402);\n    \nfad = fad - z* 5;\n           \n       }\n};\n\n",
+    "configVersion": 4,
+    "created": "2022-09-18T01:10:15.530359Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "4600336519577600"
+  },
+  "slug": "dork-x-buy-now-for-all-your-dorky-needs",
+  "spinoffCount": 2,
+  "sumVotesIncremented": 13,
+  "title": "DORK X - buy now for all your dorky needs!!!",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xb0180d93",
+    "kaLocale": "en",
+    "nodeSlug": "text-basics",
+    "relativeUrl": "/computing/computer-programming/programming/text-basics",
+    "slug": "text-basics",
+    "translatedTitle": "Text and strings"
+  },
+  "translatedTitle": "DORK X - buy now for all your dorky needs!!!",
+  "upVoted": false,
+  "url": "/computer-programming/dork-x-buy-now-for-all-your-dorky-needs/5925819526987776",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

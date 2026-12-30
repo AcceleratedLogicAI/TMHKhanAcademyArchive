@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-10-03T01:20:17.961277Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5330593952153600",
+  "imagePath": "/computer-programming/drop-off-plane-for-zr/5330593952153600/5818714888192000.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNf32YS8CQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// vars\nvar planeX = 200;\nvar planeY = 200;\nvar planeScale = 1.1;\n\n// plane\nvar drawPlaneGraphic = function(x, y, sc, rot) {\n    pushMatrix();\n    translate(x, y);\n    rotate(rot || 0);\n    scale(sc || 1);\n\n    stroke(25, 33, 48);\n    strokeWeight(3.5);\n    strokeJoin(ROUND);\n    strokeCap(ROUND);\n\n    // engines\n    fill(40, 52, 75);\n    rect(-2, -68, 12, 20, 4);\n    rect(-2, 48, 12, 20, 4);\n\n    // wings\n    fill(58, 88, 160);\n\n    // top wing\n    beginShape();\n    vertex(18, -15);\n    vertex(6, -92);\n    vertex(-18, -92);\n    vertex(-12, -15);\n    endShape(CLOSE);\n\n    // bottom wing\n    beginShape();\n    vertex(18, 15);\n    vertex(6, 92);\n    vertex(-18, 92);\n    vertex(-12, 15);\n    endShape(CLOSE);\n\n    // wing marks\n    fill(85, 115, 185);\n    noStroke();\n    textSize(18);\n    textAlign(CENTER, CENTER);\n\n    stroke(25, 33, 48);\n\n    // tail fins\n    fill(58, 88, 160);\n\n    // top fin\n    beginShape();\n    vertex(-45, -8);\n    vertex(-68, -42);\n    vertex(-52, -42);\n    vertex(-32, -8);\n    endShape(CLOSE);\n\n    // bottom fin\n    beginShape();\n    vertex(-45, 8);\n    vertex(-68, 42);\n    vertex(-52, 42);\n    vertex(-32, 8);\n    endShape(CLOSE);\n\n    // tail tip\n    beginShape();\n    vertex(-55, -4);\n    vertex(-90, 0);\n    vertex(-55, 4);\n    endShape(CLOSE);\n\n    // fuselage\n    fill(82, 135, 212);\n    beginShape();\n    vertex(-80, 0);\n    vertex(-45, -16);\n    vertex(15, -22);\n    vertex(55, -16);\n    vertex(72, 0);\n    vertex(55, 16);\n    vertex(15, 22);\n    vertex(-45, 16);\n    endShape(CLOSE);\n\n    // body shade\n    fill(68, 118, 190);\n    beginShape();\n    vertex(-80, 0);\n    vertex(-45, 0);\n    vertex(15, 0);\n    vertex(72, 0);\n    vertex(55, 16);\n    vertex(15, 22);\n    vertex(-45, 16);\n    endShape(CLOSE);\n\n    // body outline\n    noFill();\n    beginShape();\n    vertex(-80, 0);\n    vertex(-45, -16);\n    vertex(15, -22);\n    vertex(55, -16);\n    vertex(72, 0);\n    vertex(55, 16);\n    vertex(15, 22);\n    vertex(-45, 16);\n    endShape(CLOSE);\n\n    // cockpit\n    fill(150, 205, 235);\n    rect(36, -11, 22, 22, 7);\n\n    // cockpit shine\n    fill(215, 240, 255);\n    noStroke();\n    ellipse(42, -5, 5, 5);\n\n    popMatrix();\n};\n\n// render\ndraw = function() {\n    background(240, 243, 246);\n\n    // angle\n    var angle = 0;\n    drawPlaneGraphic(planeX, planeY, planeScale, angle);\n};",
+    "configVersion": 4,
+    "created": "2026-10-03T01:20:17.846466Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5818714888192000"
+  },
+  "slug": "drop-off-plane-for-zr",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "Drop-off Plane for ZR",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Drop-off Plane for ZR",
+  "upVoted": false,
+  "url": "/computer-programming/drop-off-plane-for-zr/5330593952153600",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

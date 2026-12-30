@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-09-04T02:00:49.564147Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1098496918505840334099742",
+    "kaid": "kaid_1098496918505840334099742",
+    "nickname": "inSYNC 🐀 #UnleashTheFleas",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/inSyncBruh/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6040488669396992",
+  "imagePath": "/computer-programming/khankan-newspaper/6040488669396992/5776898876030976.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKPrrbndCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var TopGuide = function(){\n    \n    noStroke();\n\nfill(219, 144, 4);\n\nrect(3, 3, 577, 100);\n\ntextSize(50);\n\nfill(3, 0, 0);\n\ntext(\"KhanKan!\", 175, 70);\n\n};\n\nvar Text = function(){\n    \n    stroke(255, 255, 255);\n    \n    strokeWeight(3);\n    \n    fill(3, 3, 3);\n\nrect(50, 175, 485, 305);\n\nfill(252, 252, 252);\n\ntextSize(30);\n\ntext(\"KhanKan! Is out!\", 170, 215);\n\ntextSize(25);\n\ntext(\"KhanKan! Is released we are the newest KA Newspaper! The site is completely made out of PJS and we are hiring! The sign-up is in the T&T (Tip & Thanks) we are hiring at all different postitions so sign-up!\", 75, 255, 450, 600);\n\n};\n\ndraw = function() {\n    \n    background(3, 3, 3);\n    \n    Text();\n    \n    TopGuide();\n    \n};\n",
+    "configVersion": 4,
+    "created": "2022-09-04T02:01:00.637825Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5776898876030976"
+  },
+  "slug": "khankan-newspaper",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 8,
+  "title": "KhanKan! NewsPaper",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "KhanKan! NewsPaper",
+  "upVoted": false,
+  "url": "/computer-programming/khankan-newspaper/6040488669396992",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

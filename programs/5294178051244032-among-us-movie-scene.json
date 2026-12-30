@@ -1,0 +1,77 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-20T16:32:27.093887Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_720231245930693650041325",
+    "kaid": "kaid_720231245930693650041325",
+    "nickname": "RandomKhan",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/kaid_720231245930693650041325/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5294178051244032",
+  "imagePath": "/computer-programming/among-us-movie-scene/5294178051244032/6080997806260224.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2Q7uCzCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//credit to @cake and cookies for the charactor?\n//and also timothy??\n\n//stop voting this up.it is only a scene for a random movie.\n//:O\n\nvar cafe = function(x, y){\npushMatrix();\ntranslate(x, y);\nnoStroke();\nbackground(66, 66, 66);\nfill(0, 34, 204);\nrect(239, 228, 120, 120, 50);\n\nrect(372, 242, 21, 104, 90);\n\nrect(214, 248, 21, 83, 90);\nrect(214, 310, 21, 25, 90);\nrect(245, 196, 109, 25, 90);\nrect(245, 360, 109, 25, 90);\nquad(252,360,233,327,214,328,250,384);\nquad(258,213,248,199,215,253,235,255);\nquad(340,213,350,197,393,249,373,255);\nquad(348,360,380,332,392,341,349,384);\nfill(255, 255, 255);\nrect(581, 254, 52, 55);\nrect(271, -31, 52, 55);\nrect(-35, 254, 52, 55);\nrect(294, 579, 52, 55);\npopMatrix();\n};\ncafe();\nvar dead = function(x, y){\npushMatrix();\ntranslate(x, y);\nnoStroke();\nfill(116, -41, 162);\nrect(191,252,27,28,21);\nrect(194, 277,9,15,10);\nrect(208, 277,9,15,10);\nfill(255, 255, 255);\nrect(200,241,9,12,10);\nellipse(200,242,6,6);\nellipse(209,242,6,6);\npopMatrix();\n};\ndead();\nvar character = function(x, y, l, r, g, b, s){\npushMatrix();\nscale(s / 400);\nstroke(0, 0, 0);\nstrokeWeight(10);\nfill(r - 67, g - 5, b - 25);\nrect(x+73,y+113,55,82,10);//leg\nrect(x+3,y+106,53,82,10);//leg\nif(l === false){\nrect(x + -38,y+35,53,90,33);//tank\n}\nelse{\nrect(x+112,y+35,53,90,33);//tank\n}\nrect(x, y, 129, 152, 50);//body shading/base\nfill(r, g, b);\narc(x+66,y+34,123,120,180,386);//head\nnoStroke();\nellipse(x+66,y+63,115,148); //body light\n\nstroke(0, 0, 0);\nstrokeWeight(10);\nfill(153, 203, 203);\nif(l === true){\nrect(x + -5, y + 24,89,49, 40);//window in suit\nnoStroke();\nfill(255, 255, 255);\nrect(x + 8, y + 36, 38, 10, 10);//light on window\nfill(r, g, b);\nrect(x + 135, y + 42,19,18,10);\n}\nelse{\nrect(x+49,y+24,89,49, 40);//window in suit\nnoStroke();\nfill(255, 255, 255);\nrect(x+80,y+36,38,10,10);//light on window\nfill(r, g, b);\nrect(x+-25,y+42,19,18,10);\n}\nfill(r - 67, g - 5, b - 25);\nrect(x + 77,y+135,47,57,10);//leg\nrect(x + 113,y+107,11,57,10);//leg\nrect(x+6,y+141,47,44,10);//leg\nrect(x+6,y+108,17,44,10);//leg\npopMatrix();\n};\ncharacter(256, 227, true, 222, 8, -56, 120);\nvar speechbubble = function() {\nnoStroke();\nfill(209, 209, 209);\nellipse(267,71,196,100);\ntriangle(195,100,170,70,119,78);\nfill(0, 0, 0);\ntext(\"Ha Ha Ha.now that\\nI am running away\\nfrom the body\\nno one will notice that I am an\\nimposter!!!\",204,51);\n};\nspeechbubble();\n",
+    "configVersion": 4,
+    "created": "2021-05-22T20:21:33.270304Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        6,
+        30
+      ],
+      [
+        32,
+        45
+      ],
+      [
+        47,
+        92
+      ],
+      [
+        94,
+        101
+      ]
+    ],
+    "id": "6080997806260224"
+  },
+  "slug": "among-us-movie-scene",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 91,
+  "title": "Among us movie scene",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Among us movie scene",
+  "upVoted": false,
+  "url": "/computer-programming/among-us-movie-scene/5294178051244032",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

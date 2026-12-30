@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-03-18T16:44:30.264997Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4605715443990528",
+  "imagePath": "/computer-programming/ai-generated-rick-astley/4605715443990528/5557016449368064.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOeH-5uXCAw",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n<html>\n<head>\n    <title>AI Generated Rick Astley?</title>\n    <style>\n        body {\n            display: flex;\n            flex-direction: column;\n            align-items: center;\n            justify-content: center;\n            height: 100vh;\n            margin: 0;\n            background-color: #1a1a1a;\n            color: #ffcc00;\n            font-family: 'Courier New', Courier, monospace;\n        }\n        canvas {\n            border: 4px solid #555;\n            background: #2c3e50;\n            box-shadow: 0 0 20px rgba(0,0,0,0.5);\n        }\n        h1 { margin-bottom: 10px; }\n    </style>\n</head>\n<body>\n\n    <h1>Rick Stickley</h1>\n    <canvas id=\"rickCanvas\" width=\"400\" height=\"400\"></canvas>\n    <p><i>\"Now this is just sad...\"</i></p>\n\n    <script>\n        // Using var and traditional functions for that authentic ES5 feel\n        var canvas = document.getElementById('rickCanvas');\n        var ctx = canvas.getContext('2d');\n        \n        var width = canvas.width;\n        var height = canvas.height;\n        var frame = 0;\n\n        function drawRick() {\n            // Clear canvas\n            ctx.clearRect(0, 0, width, height);\n            \n            // Calculate movement cycles using Math.sin\n            // This creates the \"bobbing\" and \"sliding\" effect\n            var danceCycle = Math.sin(frame * 0.1);\n            var armCycle = Math.cos(frame * 0.1);\n            var xOffset = danceCycle * 30; // Side to side slide\n            var yOffset = Math.abs(danceCycle) * 10; // Slight bounce\n            \n            var centerX = (width / 2) + xOffset;\n            var centerY = (height / 2) + yOffset;\n\n            ctx.strokeStyle = \"#ffffff\";\n            ctx.lineWidth = 5;\n            ctx.lineCap = \"round\";\n\n            // 1. Draw the \"Hair\" (Rick's iconic ginger quiff)\n            ctx.fillStyle = \"#d35400\";\n            ctx.beginPath();\n            ctx.arc(centerX, centerY - 85, 20, 0, Math.PI, true);\n            ctx.fill();\n\n            // 2. Draw the Head\n            ctx.beginPath();\n            ctx.arc(centerX, centerY - 70, 15, 0, Math.PI * 2);\n            ctx.stroke();\n\n            // 3. Draw the Trench Coat / Body\n            ctx.beginPath();\n            ctx.moveTo(centerX, centerY - 55);\n            ctx.lineTo(centerX, centerY + 20); // Spine\n            ctx.stroke();\n\n            // 4. The Iconic Arm Swing (Left)\n            ctx.beginPath();\n            ctx.moveTo(centerX, centerY - 40);\n            ctx.lineTo(centerX - 30, centerY - 20 + (armCycle * 20));\n            ctx.lineTo(centerX - 50, centerY + 10 + (armCycle * 10));\n            ctx.stroke();\n\n            // 5. The Iconic Arm Swing (Right)\n            ctx.beginPath();\n            ctx.moveTo(centerX, centerY - 40);\n            ctx.lineTo(centerX + 30, centerY - 20 - (armCycle * 20));\n            ctx.lineTo(centerX + 50, centerY + 10 - (armCycle * 10));\n            ctx.stroke();\n\n            // 6. The Legs (Doing the slide)\n            ctx.beginPath();\n            ctx.moveTo(centerX, centerY + 20);\n            ctx.lineTo(centerX - 20 - (danceCycle * 10), centerY + 70); // Left Leg\n            ctx.stroke();\n\n            ctx.beginPath();\n            ctx.moveTo(centerX, centerY + 20);\n            ctx.lineTo(centerX + 20 - (danceCycle * 10), centerY + 70); // Right Leg\n            ctx.stroke();\n\n            // 7. Ground Shadow\n            ctx.fillStyle = \"rgba(0,0,0,0.2)\";\n            ctx.beginPath();\n            ctx.ellipse(centerX, centerY + 80, 40, 10, 0, 0, Math.PI * 2);\n            ctx.fill();\n\n            frame++;\n            // Traditional requestAnimationFrame for the loop\n            window.requestAnimationFrame(drawRick);\n        }\n\n        // Initialize the animation\n        drawRick();\n    </script>\n</body>\n</html>",
+    "configVersion": 4,
+    "created": "2026-03-18T16:45:05.560991Z",
+    "editorType": "webpage",
+    "folds": [],
+    "id": "5557016449368064"
+  },
+  "slug": "ai-generated-rick-astley",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "AI Generated Rick Astley?",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "AI Generated Rick Astley?",
+  "upVoted": false,
+  "url": "/computer-programming/ai-generated-rick-astley/4605715443990528",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2017-07-17T17:40:00.25932Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5924101587533824",
+  "imagePath": "/computer-programming/141/5924101587533824/5707702298738688.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgPSVhv7CCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Spin-off of \"NINJAAA!!!!!!!\"",
+    "url": "/computer-programming/spin-off-of-ninjaaa/5609208141381632"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n// a draw function snow is falling\ndraw = function() {\n    // a nice blue background\n    background(0, 255, 170);\n    // ninja function\n    var Ninja = function(ninjaX, ninjaY, R, G, B){\n        // the mode of the rectangle\n        rectMode(CENTER);\n        // NO stroke\n        noStroke();\n        // RGB\n        fill(R, G, B);\n        // ninja body\n        rect(ninjaX, ninjaY, 50, 80);\n        // ninja skin\n        fill(255, 154, 107);\n        rect(ninjaX, ninjaY - 16, 45, 20);\n        // eyeSize\n        strokeWeight(12);\n        // eyes\n        stroke(0, 0, 0);\n        line(ninjaX - 8, ninjaY - 14, ninjaX - 8, ninjaY - 14);\n        line(ninjaX + 8, ninjaY - 14, ninjaX + 8, ninjaY - 14);\n        // angry eyebrows\n        strokeWeight(1.75);\n        line(ninjaX - 15, ninjaY - 24, ninjaX - 2, ninjaY - 20);\n        line(ninjaX + 15, ninjaY - 24, ninjaX + 2, ninjaY - 20);\n        // gold belt\n        fill(255, 183, 0);\n        noStroke();\n        rect(ninjaX, ninjaY + 14, 50, 10);\n        // arm \n        fill(R, G, B);\n        rect(ninjaX + 35, ninjaY + 1, 20, 15);\n        // sword\n        fill(97, 97, 97);\n        rect(ninjaX + 50, ninjaY - 44, 10, 130);\n        rect(ninjaX + 50, ninjaY + -13, 40, 10);\n    };\n    // calling the ninja function\n    Ninja(x, y, 0, 0, 0);\n    // making the ninja move\n    x += 3;\n    // making ninja teleport back when of screen\n    if(x > 500){\n        x = -100;\n    }\n    // ground\n    fill(0, 150, 0);\n    rect(200, 375, width, 50);\n    // fly button\n    strokeWeight(8);\n    stroke(0, 0, 0);\n    fill(255, 0, 0);\n    rect(200, 100, 120, 100);\n    textSize(71);\n    textAlign(CENTER, CENTER);\n    textFont(createFont(\"arial\"));\n    fill(0, 0, 0);\n    text(\"Fly\", 200, 100);\n};\n",
+    "configVersion": 4,
+    "created": "2017-07-17T17:40:13.1541Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5707702298738688"
+  },
+  "slug": "141",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "141",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "141",
+  "upVoted": false,
+  "url": "/computer-programming/141/5924101587533824",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

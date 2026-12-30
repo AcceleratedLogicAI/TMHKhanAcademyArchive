@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-15T15:27:08.26807Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_145655330786057731504264",
+    "kaid": "kaid_145655330786057731504264",
+    "nickname": "Green Ghost",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/GreenGhost1/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6266129422401536",
+  "imagePath": "/computer-programming/my-first-ka-program-ever/6266129422401536/4870894540144640.png",
+  "isOwner": false,
+  "isProjectOrFork": true,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNuSr-CQCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Project: What's for dinner?",
+    "url": "/computing/computer-programming/programming/coloring/pp/project-whats-for-dinner"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Created 08/17/2015 12:55 PM\n\n// Spin-off of \"Project: What's for Dinner?\"\n\n// For anyone feeling a lack of motivation or just getting started with coding, this may help reassure you that you will improve over time! xD\n\n// Honestly that little blue face ain't all that bad, he's kinda cute somehow.\n\n// Edit 11/16/2026: when and why did this get 78 votes T-T\n\nnoStroke();\nbackground(186, 145, 20); // wooden table\nellipse(200, 200, 350, 350); // plate\nfill(235, 235, 235);\nellipse(200, 200, 300, 300);\nfill(255, 0, 0);\nellipse(127,123,45,56);\nfill(140, 69, 69);\nellipse(125,134,35,46);\nfill(255, 221, 0);\nrect(176,200,36,141);\nfill(40, 117, 63);\nrect(123,150,25,150);\n ellipse(287,136,34,23);\nellipse(299,137,34,23);\nellipse(312,123,34,25);\nellipse(285,129,32,41);\nfill(82, 28, 199);\nellipse(263,250,71,100);\nfill(133, 72, 7);\nrect(257,190,10,10);\nfill(0, 166, 255);\nellipse(234,122,60,140);\nfill(0, 0, 0);\nellipse(221,120,19,23);\nellipse(249,120,19,23);\nstroke(0, 0, 0);\nnoFill();\narc(89,159,305,3,1,30);\n",
+    "configVersion": 0,
+    "created": "2026-11-16T21:59:22.373518Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "4870894540144640"
+  },
+  "slug": "my-first-ka-program-ever",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 80,
+  "title": "my first ka program ever",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "x2d4b3800",
+    "kaLocale": "en",
+    "nodeSlug": "coloring",
+    "relativeUrl": "/computing/computer-programming/programming/coloring",
+    "slug": "coloring",
+    "translatedTitle": "Coloring"
+  },
+  "translatedTitle": "my first ka program ever",
+  "upVoted": false,
+  "url": "/computer-programming/my-first-ka-program-ever/6266129422401536",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

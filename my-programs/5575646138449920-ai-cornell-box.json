@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-03-18T17:14:45.859285Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5575646138449920",
+  "imagePath": "/computer-programming/ai-cornell-box/5575646138449920/6142802903285760.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOe71ODzCQw",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n<html>\n<head>\n    <title>AI Cornell Box</title>\n    <style>\n        body { margin: 0; overflow: hidden; background: #000; }\n        canvas { display: block; }\n    </style>\n</head>\n<body>\n\n<script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"></script>\n\n<script>\n// --- 1. Scene Setup ---\nvar scene = new THREE.Scene();\nvar camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 1, 1000);\ncamera.position.set(0, 0, 400);\n\nvar renderer = new THREE.WebGLRenderer({ antialias: true });\nrenderer.setSize(window.innerWidth, window.innerHeight);\nrenderer.setPixelRatio(window.devicePixelRatio);\nrenderer.shadowMap.enabled = true;\nrenderer.shadowMap.type = THREE.PCFSoftShadowMap; // Soft shadows\ndocument.body.appendChild(renderer.domElement);\n\n// --- 2. Materials ---\nvar matWhite = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8 });\nvar matRed   = new THREE.MeshStandardMaterial({ color: 0xff0000, roughness: 0.8 });\nvar matGreen = new THREE.MeshStandardMaterial({ color: 0x00ff00, roughness: 0.8 });\n\n// --- 3. The Box (Walls) ---\nvar boxSize = 200;\nvar wallGeo = new THREE.BoxGeometry(boxSize, boxSize, 10);\n\n// Back Wall\nvar backWall = new THREE.Mesh(wallGeo, matWhite);\nbackWall.position.z = -boxSize / 2;\nbackWall.receiveShadow = true;\nscene.add(backWall);\n\n// Floor\nvar floor = new THREE.Mesh(wallGeo, matWhite);\nfloor.rotation.x = Math.PI / 2;\nfloor.position.y = -boxSize / 2;\nfloor.receiveShadow = true;\nscene.add(floor);\n\n// Ceiling\nvar ceiling = new THREE.Mesh(wallGeo, matWhite);\nceiling.rotation.x = -Math.PI / 2;\nceiling.position.y = boxSize / 2;\nceiling.receiveShadow = true;\nscene.add(ceiling);\n\n// Left Wall (Red)\nvar leftWall = new THREE.Mesh(wallGeo, matRed);\nleftWall.rotation.y = Math.PI / 2;\nleftWall.position.x = -boxSize / 2;\nleftWall.receiveShadow = true;\nscene.add(leftWall);\n\n// Right Wall (Green)\nvar rightWall = new THREE.Mesh(wallGeo, matGreen);\nrightWall.rotation.y = -Math.PI / 2;\nrightWall.position.x = boxSize / 2;\nrightWall.receiveShadow = true;\nscene.add(rightWall);\n\n// --- 4. Inner Blocks ---\nvar block1 = new THREE.Mesh(new THREE.BoxGeometry(50, 100, 50), matWhite);\nblock1.position.set(-30, -50, -20);\nblock1.rotation.y = Math.PI / 8;\nblock1.castShadow = true;\nblock1.receiveShadow = true;\nscene.add(block1);\n\nvar block2 = new THREE.Mesh(new THREE.BoxGeometry(50, 50, 50), matWhite);\nblock2.position.set(35, -75, 30);\nblock2.rotation.y = -Math.PI / 8;\nblock2.castShadow = true;\nblock2.receiveShadow = true;\nscene.add(block2);\n\n// --- 5. Lighting ---\n// Main overhead light\nvar light = new THREE.PointLight(0xffffff, 1.2, 600);\nlight.position.set(0, 90, 0);\nlight.castShadow = true;\n\n// Improve shadow quality\nlight.shadow.mapSize.width = 1024;\nlight.shadow.mapSize.height = 1024;\nscene.add(light);\n\n// Subtle ambient light to simulate bounced light\nvar ambient = new THREE.AmbientLight(0xffffff, 0.1);\nscene.add(ambient);\n\n// --- 6. Animation Loop ---\nfunction animate() {\n    requestAnimationFrame(animate);\n    \n    // Slight camera movement\n    var time = Date.now() * 0.0005;\n    camera.position.x = Math.sin(time) * 50;\n    camera.lookAt(scene.position);\n    \n    renderer.render(scene, camera);\n}\n\nwindow.addEventListener('resize', function() {\n    camera.aspect = window.innerWidth / window.innerHeight;\n    camera.updateProjectionMatrix();\n    renderer.setSize(window.innerWidth, window.innerHeight);\n});\n\nanimate();\n</script>\n</body>\n</html>",
+    "configVersion": 4,
+    "created": "2026-03-18T17:15:25.390931Z",
+    "editorType": "webpage",
+    "folds": [],
+    "id": "6142802903285760"
+  },
+  "slug": "ai-cornell-box",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "AI Cornell Box",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "AI Cornell Box",
+  "upVoted": false,
+  "url": "/computer-programming/ai-cornell-box/5575646138449920",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

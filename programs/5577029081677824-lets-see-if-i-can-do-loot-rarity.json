@@ -1,0 +1,69 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-02-22T15:45:22.434563Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_171325869999745991736082",
+    "kaid": "kaid_171325869999745991736082",
+    "nickname": ":/",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/TheMehDev/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5577029081677824",
+  "imagePath": "/computer-programming/lets-see-if-i-can-do-loot-rarity/5577029081677824/4680909858062336.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMOq9Ij0CQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n//gun rarity, represent number of times each can be added to the array of possibilities, lower is better\nvar common = [\"MP5\", \"M9\", \"MAC10\", \"M870\", \"M1100\", \"OT-38\", \"G18C\", \"M93R\", \"2x Scope\"];//1, always added. 5 is the loot weight each of these carry.\nvar uncommon = [\"M416\", \"AK47\", \"UMP-9\", \"MP220\", \"60 Yellow ammo\", \"60 Blue ammo\", \"60 Red ammo\", \"60 Green ammo\", \"5 Bandages\", \"1 Soda\", \"2 Grenades\", \"4x Scope\"];//3, \nvar rare = [\"FAMAS\", \"Groza\", \"SPAS-12\", \"1 Pill\", \"1 Medkit\", \"2 MIRV Grenades\"];//10\nvar epic = [\"MK12SPR\", \"Mosin-Nagant\", \"M39 EMR\", \"Sagia-12\", \"VSS\", \"DP-28\", \"8x Scope\"]; //25\nvar mythic = [\"Scout Elite\", \"Vector\", \"SV-98\", \"QBB-97\", \"SCAR-H\"]; //75\nvar legend = [\"M134\", \"PKP Penecheg\", \"M249\", \"15x Scope\"]; //250\n\n// after the array of possibilites is generated, it takes a random number and gets the array value at that number\nfunction getWorldLoot(){\n    var loot = [];\n    for(var i = 0; i < common.length; i ++){\n        loot.push(common[i]);\n    }\n    \n    for(var i = 0; i < uncommon.length; i ++){\n        if(round(random(5)) === 2){\n            loot.push(uncommon[i]);\n        }\n    }\n    \n    for(var i = 0; i < rare.length; i ++){\n        if(round(random(25)) === 4){\n            loot.push(rare[i]);\n        }\n    }\n    \n    \n    for(var i = 0; i < epic.length; i ++){\n        if(round(random(50)) === 9){\n            loot.push(epic[i]);\n        }\n    }\n    \n    for(var i = 0; i < mythic.length; i ++){\n        if(round(random(500)) === 19){\n            loot.push(mythic[i]);\n        }\n    }\n    \n    for(var i = 0; i < legend.length; i ++){\n        if(round(random(1000)) === 199){\n            loot.push(legend[i]);\n        }\n    }\n    \n    var outLoot = loot[floor(random(loot.length))];\n    \n    return outLoot;\n}\n\nvar loot = getWorldLoot();\n\n// formatting, making it display in text\ntextFont(createFont('Trebuchet MS'), 30);\ntextAlign(CENTER, CENTER);\nfill(0, 0, 0);\ntext(loot, 200, 200);\ntextSize(15);\ntext(\"Click or restart\\nto generate more\", 200, 300);\n\n// if you click, do it again\nfunction mouseReleased(){\n    textSize(30);\n    background(255, 255, 255);\n    loot = getWorldLoot();\n    text(loot, 200, 200);\n}\n\n//done!",
+    "configVersion": 4,
+    "created": "2022-02-24T04:41:05.048685Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        10,
+        50
+      ],
+      [
+        63,
+        68
+      ]
+    ],
+    "id": "4680909858062336"
+  },
+  "slug": "lets-see-if-i-can-do-loot-rarity",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "lets see if i can do loot rarity",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "lets see if i can do loot rarity",
+  "upVoted": false,
+  "url": "/computer-programming/lets-see-if-i-can-do-loot-rarity/5577029081677824",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

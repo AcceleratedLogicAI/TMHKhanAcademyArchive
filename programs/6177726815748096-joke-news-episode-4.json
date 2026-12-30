@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-16T14:24:33.321317Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_460330406411328152379375",
+    "kaid": "kaid_460330406411328152379375",
+    "nickname": "Captain Longtreader",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/ThornSeaclaw/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6177726815748096",
+  "imagePath": "/computer-programming/joke-news-episode-4/6177726815748096/5594579031080960.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3iwdP8Cgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var XX = -160;\nvar xxx= 0;\nvar rot = 0;\nvar X = 400;\nvar timer = 0;\nvar ss = -17;\nvar y = 500;\nvar shake = 0;\nvar enemy = function(x, y){\nthis.x = x;\nthis.y = y;\nthis.g = 0;\n};\nenemy.prototype.draw = function() {\n    noStroke();\n    fill(13, 89, 27);\n    ellipse(this.x, this.y, 70, 70);\n    ellipse(this.x, this.y-50, 50, 40);\n    fill(0);\n    ellipse(this.x-10, this.y-54, 10, 10);\n    ellipse(this.x+10, this.y-54, 10, 10);\n    fill(105, 27, 27);\n   arc(this.x, this.y-45, 20, 25, 5, 173);\n    stroke(12, 74, 23);\n    strokeWeight(18);\n    line(this.x, this.y+30, this.x+20, this.y+10);\n    line(this.x+20, this.y+10, this.x+25, this.y+35);\n    line(this.x, this.y+30, this.x-20, this.y+10);\n    line(this.x-20,this.y+10, this.x-25, this.y+35);\n    strokeWeight(12);\n    line(this.x-10, this.y-10, this.x-26, this.y-39);\n    line(this.x+10, this.y-10, this.x+26, this.y-39);\n};\nenemy.prototype.move = function(){\nif(this.y>321&&this.x>0){\n    this.g = -5;\n    \n    shake = 25;\n    \n}\nthis.y+=this.g;\nthis.g+=0.35;\nif(this.y>321){\n    this.g = 0;\n}\nif(timer>800){\n    this.x-=5;\n}\nshake = lerp(shake, 0, 0.08);\n};\nfunction graphics(){\n    pushMatrix();\n    translate(random(-shake, shake), random(-shake, shake));\n    \n     fill(255, 221, 0);\n    ellipse(357, 41, 80, 80);\n    strokeWeight(23);\n    noFill();\n    stroke(255, 89, 0, 100);\n    ellipse(357, 41, 83, 83);\n    fill(13, 110, 4);\n    noStroke();\n    rect(-10, 370, 450, 60000000000);\n    pushMatrix();\n    translate(xxx,0);\n    if(xxx<-1127){\n        xxx = 614;\n    }\n   \n    arc(300, 376, 60, 70, -177, 3);\n    arc(339, 376, 72, 76, -177, 3);\n    arc(535, 376, 72, 76, -177, 3);\n    \n      arc(571, 376, 60, 70, -177, 3);\n    arc(639, 376, 72, 76, -177, 3);\n    fill(250, 250, 250, 120);\n    ellipse(40, 20, 279, 60);\n    ellipse(137, 20, 202, 60);\n    ellipse(228, 21, 265, 59);\n    \n    ellipse(400, 20, 279, 60);\n    ellipse(537, 20, 202, 60);\n    ellipse(628, 21, 265, 59);\n    ellipse(500, 20, 279, 60);\n    ellipse(637, 20, 202, 60);\n    ellipse(728, 21, 265, 59);\n    ellipse(-80, 20, 279, 60);\n    ellipse(-53, 20, 202, 60);\n    ellipse(-38, 21, 265, 59);\n    stroke(92, 58, 7);\n    strokeWeight(6);\n    line(20, 389, 20, 330);\n    line(39, 389, 39, 350);\n   fill(5, 140, 8);\n   noStroke();\n   ellipse(20, 333, 38, 38);\n   ellipse(40, 347, 32, 32);\n   \n   popMatrix();\n   fill(99, 99, 99);\n   rect(-10, 379, 450, 400);\n   popMatrix();\n  if(timer<800){\n    strokeWeight(3);\n    \n    stroke(0);\n    fill(250, 245, 245);\n    line(156, 348, 178, 322);\n    text(\"HEEEELP!!!\", 168, 310);\n  noFill();\n  ellipse(209, 304, 98, 30);\n  }\n}\nvar e = new enemy(140, 300);\nvar setGradient = function(x, y, w, h, color1, color2) {\n    noFill();\n\n    for(var i = y; i <= y + h; i++) {\n      var inter = map(i, y, y + h, 0, 1);\n      var c = lerpColor(color1, color2, inter);\n      stroke(c);\n      line(x, i, x + w, i);\n    }\n};\n\nvar color1 = color(191, 195, 242);\nvar color2 = color(93, 77, 240);\ndraw  = function() {\n     setGradient(0, 0, width, 421, color2, color1);\n     graphics();\nnoStroke();\n\npushMatrix();\ntranslate(XX, 0);\n  fill(255, 0, 0);\n   rect(282, 368, 50, 20);\n   quad(283, 368, 292, 358, 312, 358, 332, 371);\n   fill(161, 158, 158);\n   ellipse(291, 386, 15, 15);\n    ellipse(324, 386, 15, 15);\n    \n   popMatrix();\n   e.draw();\n   e.move();\n   xxx-=29;\n   rot++;\n   noStroke();\n   fill(255, 0, 0);\n    rect(-1, -1, 43, 15);\n    fill(0);\n    text(\"LIVE\", 10, 11);\n    fill(255, 0, 0);\n    ellipse(50, 7, 7, 7);\n    if(timer<800){\n        fill(255, 0, 0);\n    rect(-1, 76, 405, 40);\n    fill(0);\n    text(\"Topeka Kansas: Giant toad jumps up and down on top of small car!\", X, 100);\n    X-=1;\n    }\n    if(X<-503){\n        X = 450;\n    }\n    timer++;\n    if(timer>900){\n        ss = 17;\n    }\n    if(timer>1300){\n        background(0);\n        fill(255);\n        textSize(31);\n        text(\"         Thanks for watching. \\n           Hope you enjoyed. \", -25, 50);\n        textSize(40);\n        text(\"NOW GO SUB \\n\\n   OR ELSE\\n       (Click)\", 76, y);\n        y-=10;\n        if(y<200){\n            y = 200;\n        }\n    }\n};\nmouseClicked = function(){\nif(timer>1300){\n    println(\"https://www.khanacademy.org/computer-programming/sub-to-sunflash-the-mace/5745065487974400\");\n}\n};",
+    "configVersion": 4,
+    "created": "2022-03-11T23:44:01.276778Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5594579031080960"
+  },
+  "slug": "joke-news-episode-4",
+  "spinoffCount": -1,
+  "sumVotesIncremented": 33,
+  "title": "JOKE NEWS Episode 4",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "JOKE NEWS Episode 4",
+  "upVoted": false,
+  "url": "/computer-programming/joke-news-episode-4/6177726815748096",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

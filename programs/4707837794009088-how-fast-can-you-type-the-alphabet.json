@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-27T09:25:32.267571Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1077688535181334340134886",
+    "kaid": "kaid_1077688535181334340134886",
+    "nickname": "Ace Flame",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/AceFlame343/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4707837794009088",
+  "imagePath": "/computer-programming/how-fast-can-you-type-the-alphabet/4707837794009088/5492775504003072.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP26jriuCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n    HOW TO PLAY:\n    - Click the screen before you type for the first time.\n    - Press the keys in the order of the alphabet.\n    - At the end of the game, press any key to retry.\n    \n    NOTE:\n    - Drag the println() box up to see more statistics.\n*/\n\n/** Code: */\nvar alphabet = [\"a\", \"b\", \"c\", \"d\", \"e\", \"f\", \"g\", \"h\", \"i\", \"j\", \"k\", \"l\", \"m\", \"n\", \"o\", \"p\", \"q\", \"r\", \"s\", \"t\", \"u\", \"v\", \"w\", \"x\", \"y\", \"z\"],\n    letter = 0,\n    fail = false,\n    win = false,\n    time = {\n            start: 0,\n            finish: 0,\n            final: 0\n        },\n    scores = {\n        fastest: null,\n        slowest: null,\n        allTimes: [],\n        wins: 0,\n        loses: 0\n    },\n    average = 0,\n    calculated = false;\nkeyPressed = function () {\n    if (fail || win) {\n        fail = false;\n        win = false;\n        time.start = 0;\n        time.finish = 0;\n        letter = 0;\n        return;\n    }\n    calculated = false;\n    if (time.start === 0) {\n        time.start = millis();\n    }\n    if (key.toString() === \"z\" && alphabet[letter] === \"z\") {\n        time.finish = millis();\n        time.final = (time.finish - time.start) / 1000;\n        if (time.final < scores.fastest || scores.fastest === null) {\n            scores.fastest = time.final;\n        }\n        if (time.final > scores.slowest || scores.slowest === null) {\n            scores.slowest = time.final;\n        }\n        scores.allTimes.push(time.final);\n        scores.wins++;\n        win = true;\n    } else if (key.toString() === alphabet[letter]) {\n        letter++;\n    } else {\n        time.finish = millis();\n        scores.loses++;\n        fail = true;\n    }\n};\ndraw = function() {\n    background(0);\n    if (fail) {\n        fill(255, 0, 0);\n        textAlign(CENTER, CENTER);\n        textSize(50);\n        text(alphabet[letter], 200, 120);\n        text(\"Game Over!\", 200, 50);\n        textSize(30);\n        text(\"Your Time:\\n\" + ((time.finish - time.start) / 1000) + \" sec\", 200, 200);\n        textSize(16);\n        text(\"Press any key to retry.\", 200, 265);\n        text(\"Expand this box to see statistics.\", 200, 320);\n        _clearLogs();\n        println(\"Fastest Time: \" + scores.fastest +\n                \"\\nSlowest Time: \" + scores.slowest +\n                \"\\nAverage Time: \" + (average / scores.allTimes.length).toFixed(3) +\n                \"\\nWins: \" + scores.wins + \n                \"\\nLoses: \" + scores.loses + \n                \"\\nWin/Loss Ratio: \" + (scores.wins / scores.loses));\n    } else if (win) {\n        fill(0, 255, 0);\n        textAlign(CENTER, CENTER);\n        textSize(50);\n        text(\"You Win!\", 200, 50);\n        textSize(30);\n        text(\"Your Time:\\n\" + ((time.finish - time.start) / 1000) + \" sec\", 200, 150);\n        textSize(16);\n        text(\"Press any key to retry.\", 200, 265);\n        text(\"Expand this box to see statistics.\", 200, 320);\n        if (!calculated) {\n            for (var i = 0; i < scores.allTimes.length; i++) {\n                average += scores.allTimes[i];\n            }\n            calculated = true;\n        }\n        _clearLogs();\n        println(\"Fastest Time: \" + scores.fastest +\n                \"\\nSlowest Time: \" + scores.slowest +\n                \"\\nAverage Time: \" + (average / scores.allTimes.length).toFixed(3) +\n                \"\\nWins: \" + scores.wins + \n                \"\\nLoses: \" + scores.loses + \n                \"\\nWin/Loss Ratio: \" + (scores.wins / scores.loses));\n    } else {\n        fill(0, 255, 0);\n        textAlign(CENTER, CENTER);\n        textSize(50);\n        text(alphabet[letter], 200, 200);\n    }\n};\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n// Hello!",
+    "configVersion": 4,
+    "created": "2021-08-07T19:27:59.82794Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        10,
+        134
+      ]
+    ],
+    "id": "5492775504003072"
+  },
+  "slug": "how-fast-can-you-type-the-alphabet",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 31,
+  "title": "How fast can you type the alphabet?",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "How fast can you type the alphabet?",
+  "upVoted": false,
+  "url": "/computer-programming/how-fast-can-you-type-the-alphabet/4707837794009088",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

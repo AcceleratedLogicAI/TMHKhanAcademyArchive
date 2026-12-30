@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-03-20T19:22:40.725469Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4951345239998464",
+  "imagePath": "/computer-programming/new-program/4951345239998464/5169774576320512.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMOxjuflCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**3/20/22**/\n\npushMatrix();\nscale(1);\ntranslate(300, 60);\n/*Base*/\n// Top Head\nfill(255, 0, 0);\nstrokeWeight(2);\narc(0, 0, 100, 100, -180, 0);\n// Bottom Head\nfill(255, 0, 0);\narc(0, 0, 100, -200, -180, 0);\n/*Eyes */\n// Left Eye\nstroke(0);\nstrokeWeight(6);\nfill(255);\nbeginShape();\nvertex(-40, -20);\nbezierVertex(-50, 20, -40, 50, 5, 0);\nendShape(CLOSE);\n// Right Eye, which is the one slightly smaller\npushMatrix();\nscale(-1, 1);\nstroke(0);\nstrokeWeight(6);\nfill(255);\nbeginShape();\nvertex(-40, -20);\nbezierVertex(-50, -5, -50, 60, -25, 0);\nendShape(CLOSE);\npopMatrix();\n/*Mask Lines*/\n// Circle in the Middle\nstrokeWeight(2);\nnoFill();\nellipse(15, 0, 12.5, 12.5);\n// Top Middle Line\nline(12.5, -7.5, 10, -47.5);\n// Top-Right Middle Line\nline(15.5, -8, 25, -42.5);\n// Top-Right-Right Middle Line\nline(15.5, -8, 25, -42.5);\n// Top-Left Middle Line\nline(10, -5, -25, -42.5);\n// Bottom Middle Line\nline(12.5, 7, 10, 95);\n// Bottom-Right Middle Line\nline(15.5, 7, 25, 85);\n// Bottom-Right-Right Middle Line\nline(20, 5, 30, 80);\n// Bottom-Left Middle Line\nline(10, 5, -25, 82.5);\n/**\n// Connectors, in order staring from the top the top of the left eye\n// Top\narc(-17.5, -19, 30, -20, 80, 180);\narc(5, -20, 15, -20, 20, 180);\narc(17.5, -20, 7.5, -20, 20, 180);\narc(30, -20, 15, -20, 20, 180);\n// Bottom\narc(35, 30, 17.5, 20, -20, 180);\narc(20, 30, 2.55, 10, -20, 180);\narc(15, 30, 2.5, 10, -20, 180);\narc(5, 30, 12.5, 10, -20, 180);\narc(-20, 30, 32.5, 10, -0, 180);**/\n/* The Hands*/\npopMatrix();\n",
+    "configVersion": 4,
+    "created": "2022-03-22T15:29:32.725107Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5169774576320512"
+  },
+  "slug": "new-program",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/4951345239998464",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

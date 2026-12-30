@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-03-03T18:28:01.328513Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5308461748371456",
+  "imagePath": "/computer-programming/font-wip/5308461748371456/6405699304734720.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMOGyYC3CQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// A\npushMatrix();\ntranslate(20, 20);\nstroke(0);\nstrokeWeight(5);\n// Right\nline(0, 0, 10, 50);\n// Left\nline(0, 0, -10, 50);\n// Straight\nline(-10, 30, 10, 30);\npopMatrix();\n// B\npushMatrix();\ntranslate(50, 20);\nstroke(0);\nstrokeWeight(5);\n// Line\nline(0, 0, 0, 50);\n// Arc On top\nnoFill();\narc(0, 10, 40, 25, -90, 90);\n// Arc On Bottom\narc(0, 35, 40, 25, -90, 90);\npopMatrix();\n// C\npushMatrix();\ntranslate(100, 20);\nstroke(0);\nstrokeWeight(5);\n// Arc \narc(0, 25, 40, 50, 90, 270);\npopMatrix();\n// D\npushMatrix();\ntranslate(120, 20);\nstroke(0);\nstrokeWeight(5);\n// Line\nline(0, 0, 0, 50);\n// Arc On Right\narc(0, 25, 40, 50, -90, 90);\npopMatrix();\n// E\npushMatrix();\ntranslate(150, 20);\nstroke(0);\nstrokeWeight(5);\n// Big Line\nline(0, 0, 0, 50);\n// Top Line\nline(0, 0, 20, 0);\n// Middle Line\nline(0, 25, 20, 25);\n// Bottom Line\nline(0, 50, 20, 50);\npopMatrix();\n// F\npushMatrix();\ntranslate(180, 20);\nstroke(0);\nstrokeWeight(5);\n// Big Line\nline(0, 0, 0, 50);\n// Top Line\nline(0, 0, 20, 0);\n// Middle Line\nline(0, 25, 20, 25);\npopMatrix();\n// G\npushMatrix();\ntranslate(200, 25);\nstroke(0);\nstrokeWeight(5);\n// Main Curve\narc(20, 20, 25, 50, 0, 315);\n// Line\nline(20, 20, 30, 20);\npopMatrix();\n// H\npushMatrix();\ntranslate(240, 20);\nstroke(0);\nstrokeWeight(5);\n// First Line\nline(0, 0, 0, 50);\n// Middle Line\nline(0, 25, 20, 25);\n// Final Line\nline(25, 0, 25, 50);\npopMatrix();\n// H\npushMatrix();\ntranslate(270, 20);\nstroke(0);\nstrokeWeight(5);\n// Top Line\nline(0, 0, 25, 0);\n// Middle Line\nline(12.5, 0, 12.5, 50);\n// Bottom Line\nline(0, 50, 25, 50);\npopMatrix();",
+    "configVersion": 4,
+    "created": "2022-10-10T11:12:39.640244Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "6405699304734720"
+  },
+  "slug": "font-wip",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Font WIP",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Font WIP",
+  "upVoted": false,
+  "url": "/computer-programming/font-wip/5308461748371456",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

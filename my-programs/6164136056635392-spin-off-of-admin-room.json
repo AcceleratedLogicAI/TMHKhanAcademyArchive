@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-09-19T18:17:01.099287Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6164136056635392",
+  "imagePath": "/computer-programming/spin-off-of-admin-room/6164136056635392/5601186103214080.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIOg_Mf5Cgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "background(255, 255, 255);\nvar admin = function(x,y){\nfill(128, 69, 82);\nnoStroke();\nrect(x,y+65,299,336);\nrect(x+298,y+118,105,302);\nfill(129,143,153);\nrect(x,y,402,65);\nfill(97, 107, 106);\nrect(x+298,y+65,104,54);\nfill(0, 0, 0);\ntriangle(x+326,y+402,x+407,y+336,x+401,y+400);\nfill(89, 84, 84);\nrect(x+49,y+12,56,35);\nrect(x+141,y+12,56,35);\nrect(x+240,y+12,56,35);\nfill(43, 255, 0);\nrect(x+58,y+18,37,22);\nrect(x+150,y+18,37,22);\nrect(x+251,y+18,37,22);\nfill(0, 0, 0);\nrect(x+8,y+22,34,23);\ntext(\"📩\",x+17,y+36); //Download Task\nfill(0, 0, 0);\ntextSize(16);\ntext(\"O\",x+333,y+22);\ntext(\"2\",x+350,y+31);\nfill(112, 111, 111);\nrect(x+331,y+37,22,22);\nfill(0, 0, 0);\nrect(x+336,y+42,5,5);\nrect(x+344,y+42,5,5);\nrect(x+335,y+50,5,5);\nrect(x+345,y+50,5,5);\nfill(0, 0, 0);\ntextSize(5);\ntext(\"Breaking News!\\nTimothy is back\\nAmongUs back\",x+59,y+23);\nfill(153, 6, 6);\nrect(x+60,y+37,28,33,15);\nrect(x+60,y+57,28,14);\nrect(x+149,y+37,19,33,15);\nrect(x+160,y+54,19,16,15);\nrect(x+256,y+37,28,33,15);\nrect(x+256,y+57,28,14);\nfill(0, 0, 0);\nrect(x+112,y+-1,22,66,15);\nrect(x+203,y+-1,22,66,15);\nfill(83,106,95);\nstroke(0, 0, 0);\nrect(x+124,y+212,169,73);\nrect(x+124,y+285,169,9);\nrect(x+174,y+295,71,9);\nnoStroke();\nfill(0, 255, 68);\nrect(x+144,y+226,132,44);\nfill(224, 224, 224);\nrect(x+125,y+223,15,22);\nfill(14, 150, 45);\nrect(x+125,y+245,15,22);\nfill(110, 108, 108);\nrect(x+277,y+223,27,22);\nrect(x+277,y+240,15,22);\nfill(156, 154, 154);\nrect(x+22,y+348,53,35,38);\nfill(0, 0, 0);\nrect(x+33,y+357,34,3);\nrect(x+33,y+363,34,3);\nrect(x+33,y+369,34,3);\nrect(x+33,y+375,34,3);\n};\n// Change these to postion the room\nadmin(0,0);\n",
+    "configVersion": 4,
+    "created": "2021-09-19T18:17:01.115952Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        1,
+        69
+      ]
+    ],
+    "id": "5601186103214080"
+  },
+  "slug": "spin-off-of-admin-room",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"Admin Room\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"Admin Room\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-admin-room/6164136056635392",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-11T18:28:39.929748Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_607336032916219492270964",
+    "kaid": "kaid_607336032916219492270964",
+    "nickname": "nobody R. takes",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/jD1R/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5441893305860096",
+  "imagePath": "/computer-programming/not-tryna-flex-i-promise/5441893305860096/5039713457455104.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJur-KvVCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//second on hotlist: My highest ever!\n\n//credit to kiaantolia for creating the decreasing text function on demand with 0 minutes notice!\n\n\n//created by kiaantolia @kiaantolia.ka\nfunction decreasingText(what, x, y){\n    for(var i = 0; i < what.length; i+=1){\n        textSize(i*4+20);\n        text(what[i], x+i*20 ,y+i*5);\n    }\n}\nellipse(207, 130, 605, 249);\nellipse(100, 100, 100, 100);\nfill(0, 0, 0);\ntextSize(30);\ntext(\"0 0\", 100, 100);\ntext(\"_ _\", 101, 77);\nnoFill();\nline(144, 118, 101, 119);\nline(103, 149, 101, 244);\ndecreasingText(\"Hey buddy!\", 200, 92);\nellipse(180, 80, 20, 20);\nfill(0, 0, 0);\nellipse(181, 82, 7, 7);\nellipse(176, 77, 2, 2);\nellipse(185, 77, 2, 2);\nline(180, 90, 181, 103);\nline(163, 90, 181, 103);\nline(199, 109, 181, 103);\nline(181, 123, 181, 103);\nline(164, 135, 183, 122);\nline(199, 149, 183, 122);\nfill(255, 255, 255);\nellipse(239, 309, 249, 249);\nnoFill();\nellipse(239, 309, 137, 137);\nellipse(222, 287, 10, 30);\nellipse(259, 287, 10, 30);\nellipse(259, 333, 73, 30);\nline(255, 363, 175, 456);\ntextSize(20);\nfill(74, 74, 74);\nimage(getImage(\"creatures/Winston\"), -9, 401); //why is winston a creature? so mean\nimage(getImage(\"creatures/Winston\"), 418, 294); \nimage(getImage(\"creatures/Winston\"), 444, 454);\n\n\ntext(\"Hold this gold medal I won as the youngest\\never 7 sport olympic champion at the age of\\n9 years old competing against the greatest \\nathletes of all time, and breaking multiple\\nworld records. So I can tie my shoes :)\", 40, 475);",
+    "configVersion": 0,
+    "created": "2024-08-12T01:27:21.275611Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5039713457455104"
+  },
+  "slug": "not-tryna-flex-i-promise",
+  "spinoffCount": 2,
+  "sumVotesIncremented": 23,
+  "title": "Not Tryna Flex I promise!",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Not Tryna Flex I promise!",
+  "upVoted": false,
+  "url": "/computer-programming/not-tryna-flex-i-promise/5441893305860096",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

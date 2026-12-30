@@ -1,0 +1,105 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-19T23:32:52.26049Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5147019150573568",
+  "imagePath": "/computer-programming/new-program/5147019150573568/6116014439743488.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3A_KWSCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\nStarted May 19, 2021**/\n// The Variables\nvar charX = 0;\nvar charY = 500;\nvar he = 100;\nvar she = 50;\nvar cup = false;\nvar guon = false;\nvar shon = false;\nvar ax = 413;\nvar ay = 388;\nvar acup = false;\nvar aiguon = false;\nvar aishon = false;\nvar aihe = 100;\nvar aishe = 50;\n// The Draw Function\ndraw = function() {\n// The Background\nbackground(66, 62, 62);\n// Keypressed statements\nif (keyIsPressed && keyCode === UP){\ncup = true;\ncharY = charY - 1;\n} else {\n    cup = false;\n}\nif (keyIsPressed && keyCode === LEFT){\ncharX = charX - 1;\n}\nif (keyIsPressed && keyCode === RIGHT){\ncharX = charX + 1;\n}\nif (keyIsPressed && keyCode === DOWN){\n    guon = true;\n    line(charX + 10, charY + 40, 600, charY + 40);\n}\nif (keyIsPressed){}\nif (keyIsPressed){}\n// The Player\nvar player = function(x, y, guon, shon){\nstrokeWeight(5);\nstroke(255, 0, 0);\nimage(getImage(\"creatures/Winston\"), x, y, 80, 80);\n};\nplayer(charX, charY);\n// The AI\nimage(getImage(\"avatars/purple-pi\"), ax, ay, 80, 80);\nif (guon === true && ay === charY){\n    aishon = true;\n}\n// Makes the Gravity\nif (cup === false){\ncharY = charY + 1;\n}\nif (acup === false){\nay = ay + 1;\n}\n// Makes it stop\nif (charY >= 520){\ncharY = charY - 1;\n}\nif (ay >= 520){\nay = ay - 1;\n}\n// Side Collisions\nif (charX <= 0){\ncharX = 0;\n}\nif (charX >= 600){\ncharX = 600;\n}\n};",
+    "configVersion": 4,
+    "created": "2021-05-20T13:37:40.149386Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        22,
+        24
+      ],
+      [
+        25,
+        27
+      ],
+      [
+        28,
+        30
+      ],
+      [
+        31,
+        33
+      ],
+      [
+        34,
+        37
+      ],
+      [
+        53,
+        55
+      ],
+      [
+        56,
+        58
+      ],
+      [
+        60,
+        62
+      ],
+      [
+        63,
+        65
+      ],
+      [
+        67,
+        69
+      ],
+      [
+        70,
+        72
+      ]
+    ],
+    "id": "6116014439743488"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/5147019150573568",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

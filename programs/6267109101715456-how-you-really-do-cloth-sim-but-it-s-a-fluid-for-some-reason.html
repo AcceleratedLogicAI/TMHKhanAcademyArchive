@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+
+<title>How you really do cloth sim but it's a fluid for some reason.  STARRING: Bob Lyon</title>
+
+<style>
+*{
+margin:0px;  
+overflow:hidden;
+}
+</style>
+<canvas id = "m" width = '600' height = '600'></canvas>
+<script src = "https://cdn.jsdelivr.net/npm/gpu.js@latest/dist/gpu-browser.min.js"></script>
+ <script src="https://cdn.jsdelivr.net/gh/josephg/noisejs/perlin.js"></script>
+ <img id="wonstin" src="https://cdn.kastatic.org/third_party/javascript-khansrc/live-editor/build/images/avatars/old-spice-man.png">
+        <script type="module">
+           var mouseX=0,pmouseX=0,mouseY=0,pmouseY=0,clicked=false,key={};
+           
+               window.addEventListener("mouseover", event => {
+                pmouseX = mouseX;
+    pmouseY= mouseY
+    mouseX = event.pageX;
+    mouseY = event.pageY;
+});
+window.addEventListener("mousemove", event => {
+    pmouseX = mouseX;
+    pmouseY= mouseY
+    mouseX = event.pageX;
+    mouseY = event.pageY;
+ 
+});
+ window.addEventListener('mousedown', event => {
+            clicked = true;
+         
+            //clicking?
+        });
+        window.addEventListener('mouseup', event => {
+            clicked = false;
+//not clicking so set clicked to false
+        });
+        for (let i = window.requestAnimationFrame(function() {}); i > 0; i--) {
+    window.cancelAnimationFrame(i);
+}
+ var c = document.getElementById("m")
+
+var ctx = c.getContext("2d");
+var data = ctx.getImageData(0, 0, 600, 600);
+
+function dist(x1,y1,x2,y2){
+   return Math.sqrt((x1-x2)*(x1-x2)+(y1-y2)*(y1-y2))
+}
+var anim=0;
+
+
+
+
+var x=0;
+var frameCount=0;
+
+class node{
+    constructor(x,y,f,i){
+        this.x=x;
+        this.y=y;
+       this.xvel=0;
+       this.yvel=0;
+       this.f=f;
+    this.index=i;
+    this.stretch=0;
+    this.count=0;
+    
+    }
+    update(){
+        this.count++;
+       if(!this.f){
+       
+       
+           this.x+=this.xvel;
+           this.y+=this.yvel;
+          
+         
+           if(this.yvel<10){
+           
+       
+           }
+       }
+    }
+  
+}
+class spring{
+    constructor(n1,n2){
+        this.x1=n1.x;
+        this.y1=n1.y;
+        this.x2=n2.x;
+        this.y2=n2.y;
+        this.n1=n1;
+        this.n2=n2;
+        
+        this.broken=false;
+            var relativex1=this.x1-this.x2;
+      
+        var relativey1=this.y1-this.y2;
+        var relativex2=this.x2-this.x1;
+        var relativey2=this.y2-this.y1;
+        this.springLengthog=Math.sqrt(relativex1*relativex1+relativey1*relativey1)/10.1
+      this.springLength=Math.sqrt(relativex1*relativex1+relativey1*relativey1)
+    
+    }
+    update(){
+      
+       this.x1=this.n1.x;
+        this.y1=this.n1.y;
+        this.x2=this.n2.x;
+        this.y2=this.n2.y;
+        var relativex1=this.x1-this.x2;
+      
+        var relativey1=this.y1-this.y2;
+        var relativex2=this.x2-this.x1;
+        var relativey2=this.y2-this.y1;
+        if(!nodes[this.n1.f]){
+      if(dist(mouseX,mouseY,this.x1,this.y1)<20&&this.springLength>0.1){
+         
+     
+            nodes[this.n1.index].xvel+=(mouseX-pmouseX)/1000;
+        nodes[this.n1.index].yvel+=(mouseY-pmouseY)/1000;
+          
+      }else{
+          this.springLength+=(this.springLengthog-this.springLength)/1000
+      }
+      if(clicked){
+          var di=dist(mouseX,mouseY,this.x1,this.y1);
+            nodes[this.n1.index].xvel+=((mouseY-this.y1)/(di*di))/10;
+        nodes[this.n1.index].yvel+=(-(mouseX-this.x1)/(di*di))/10;
+        
+              nodes[this.n1.index].xvel+=((mouseX-this.x1)/(di*di))/20;
+        nodes[this.n1.index].yvel+=((mouseY-this.y1)/(di*di))/20;
+        
+      }
+             var springlnormal={x:relativex1/Math.sqrt((relativex1*relativex1)+(relativey1*relativey1))*this.springLength,y:(relativey1/Math.sqrt(relativex1*relativex1+relativey1*relativey1))*this.springLength}
+        
+        
+       
+        nodes[this.n1.index].xvel-=(relativex1-springlnormal.x)/164;
+        nodes[this.n1.index].yvel-=(relativey1-springlnormal.y)/164;
+        nodes[this.n1.index].stretch=dist(nodes[this.n1.index].xvel,nodes[this.n1.index].yvel,0,0)*100;
+        nodes[this.n1.index].xvel/=1.001
+        nodes[this.n1.index].yvel/=1.001
+       
+        }
+         if(!nodes[this.n2.f]){
+            var springlnormal={x:relativex2/Math.sqrt((relativex2*relativex2)+(relativey2*relativey2))*this.springLength,y:(relativey2/Math.sqrt(relativex2*relativex2+relativey2*relativey2))*this.springLength}
+         
+        nodes[this.n2.index].xvel-=(relativex2-springlnormal.x)/164;
+        nodes[this.n2.index].yvel-=(relativey2-springlnormal.y)/164;
+        
+       nodes[this.n2.index].xvel/=1.001
+        nodes[this.n2.index].yvel/=1.001
+       
+        
+    }
+    }
+    
+}
+ document.getElementById("wonstin").crossOrigin = "Anonymous";
+ ctx.fillStyle="rgb(255,255,255)";
+ctx.fillRect(0,0,600,600);
+ctx.drawImage(document.getElementById("wonstin"), 0, 0, 40, 40);
+var w = ctx.getImageData(0, 0, 40, 40);
+ ctx.lineWidth=1;
+    var springs=[];
+    var nodes=[];
+    var width=100
+    for(var i =0;i<width*width;i++){
+       if(i%width==0||i%width==width-1||i<100||i>9900){
+        nodes.push(new node(0+(i*6)%(width*6),0+Math.floor((i*6)/width),true,i));
+      
+    }else{
+   
+        nodes.push(new node(0+(i*6)%(width*6),0+Math.floor((i*6)/width),false,i)); 
+     
+    }
+      
+   
+    }
+   
+   for(var i =0;i<nodes.length-1;i++){
+       if((i%width+1)!==(width)){
+ springs.push(new spring(nodes[i],nodes[i+1]))
+   
+       }
+ if(i<(width*width)-width){
+   springs.push(new spring(nodes[i],nodes[i+width]))
+ }
+    }
+   
+
+var drawl=function() {
+    ctx.fillStyle="rgb(205,205,205)"
+ctx.fillRect(0,0,600,600);
+ctx.drawImage(document.getElementById("wonstin"), 0, 0, 100, 100);
+var w = ctx.getImageData(0, 0, 100, 100);
+ctx.fillStyle="rgb(0,0,0)"
+ctx.fillRect(0,0,600,600);
+frameCount+=1;
+    
+  
+      ctx.fillStyle="rgb(0,0,0)"
+
+   for(var o=0;o<8;o++){
+        for(var i=0;i<springs.length;i++){
+     springs[i].update();
+       
+ 
+   }
+  for(var i=0;i<nodes.length;i++){
+     nodes[i].update();
+  }
+   }  
+    
+ for(var i=0;i<nodes.length;i++){
+     if(w.data[i*4]<1){
+     ctx.fillStyle="rgb("+0+","+0+","+0+",0.0)"
+    }else{
+     ctx.fillStyle="rgb("+(w.data[i*4]*1.5-100)+","+(w.data[i*4+1]*1.5-100)+","+(w.data[i*4+2]*1.5+100)+",0.4)"   
+    }
+  
+     ctx.fillRect(nodes[i].x-4,nodes[i].y-4,8,8);
+ }
+ ctx.fillStyle="rgb(0,0,0,0.5)"
+  
+ ctx.beginPath();
+ ctx.ellipse(mouseX,mouseY,20,20,0,0,Math.PI*2);
+ ctx.fill();
+ ctx.closePath();
+     ctx.fillStyle="rgb(255,255,255,0.2)"
+ 
+  window.requestAnimationFrame(drawl);
+}
+drawl();
+
+
+
+//<script>
+   
+
+</script> 
+</html>

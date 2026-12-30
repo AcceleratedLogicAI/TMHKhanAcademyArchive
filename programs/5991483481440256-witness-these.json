@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-03T22:05:59.49755Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_101904269317089495055459",
+    "kaid": "kaid_101904269317089495055459",
+    "nickname": "nl",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/tr4shc0der/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5991483481440256",
+  "imagePath": "/computer-programming/witness-these/5991483481440256/4938489958154240.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNukj6fSCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n * @Lazerwolf & @AGnawKneeMouse_Coder \n * 28 minutes and 58 seconds :)\n * i would attribute that to the less lines but i mean it works does it not :)\n**/\nbackground(0);\nstrokeWeight(2);\nfill(0);\nstroke(255, 255, 255);\nbezier(76,190,67,171,80,146,116,126);\nbezier(99,136,92,123,102,109,114,106);\nbezier(111,106,107,98,116,87,123,86);\nbezier(123,86,119,64,169,29,190,43);\nbezier(187,72,173,70,151,92,159,106);\nbezier(118,105,122,94,136,91,142,94);\nbezier(115,114,112,119,119,118,126,113);\nbezier(126,113,136,115,140,114,140,110);\nbezier(168,97,166,98,167,99,176,100);\nbezier(176,100,176,106,180,110,183,107);\nbezier(211,72,206,65,214,50,231,47);\nbezier(250,99,264,104,268,120,256,129);\nbezier(274,75,268,80,276,89,289,82);\nbezier(289,82,294,84,303,82,304,78);\nbezier(306,71,316,78,316,87,310,86);\nbezier(304,62,312,58,331,62,335,71);\nbezier(304,61,304,42,274,18,245,33);\nbezier(202,184,201,195,192,204,180,201);\nbezier(251,164,268,175,294,166,300,149);\nbezier(288,148,301,152,320,148,324,142);\nbezier(220,168,226,152,240,151,251,166);\nbezier(244,155,256,156,266,146,268,134);\nbezier(260,150,263,153,267,154,271,150);\nbezier(222,170,229,179,235,182,249,166);\nbezier(333,102,351,63,373,60,386,93);\nbezier(384,91,378,102,348,118,336,103);\nbezier(311,51,311,32,316,26,323,29);\nbezier(323,29,344,31,344,40,338,53);\nbezier(338,54,323,56,315,54,311,50);\nbezier(201,24,192,26,191,33,198,50);\nbezier(198,50,204,53,225,43,226,38);\nbezier(226,38,230,30,218,11,202,23);\nbezier(114,66,102,63,97,74,102,84);\nbezier(102,84,107,89,111,86,115,66);\nbezier(108,174,108,166,108,164,120,162);\nbezier(223,118,227,123,232,123,237,118);\nbezier(237,118,240,120,244,120,246,118);\nbezier(243,120,241,126,233,126,234,120);\nbezier(133,71,139,74,144,70,144,67);\nbezier(144,67,146,70,149,71,152,66);\nbezier(151,70,148,76,142,78,140,72);\nbezier(217,62,217,66,221,69,236,66);\nbezier(235,66,235,70,239,77,244,77);\nbezier(236,73,233,79,222,76,224,67);\nellipse(156,164,38,36);\npushMatrix();\ntranslate(100,160);\nrotate(48);\nellipse(0,0,26,38);\npopMatrix();\npushMatrix();\ntranslate(191,139);\nrotate(-20);\nellipse(0,0,29,22);\npopMatrix();\nstrokeWeight(3);\npoint(120,110);\npoint(134,107);\npoint(136,66);\npoint(150,63);\npoint(172,93);\npoint(181,99);\npoint(227,61);\npoint(243,70);\npoint(243,112);\npoint(229,113);\npoint(281,78);\npoint(295,77);\nstrokeWeight(4);\nbezier(114,126,107,129,109,135,111,139);\nbezier(111,139,122,135,138,134,146,141);\nbezier(145,141,151,139,160,132,176,135);\nbezier(207,138,212,140,220,140,225,134);\nnoStroke();\nfill(255, 255, 255);\nbezier(64,314,43,314,53,272,69,272);\nbeginShape();\nvertex(343,348);\nbezierVertex(343,348,366,369,358,373);\nbezierVertex(348,375,334,377,328,383);\nbezierVertex(324,389,304,391,244,389);\nbezierVertex(171,389,81,389,66,388);\nbezierVertex(61,390,58,383,66,379);\nbezierVertex(66,374,56,371,56,363);\nbezierVertex(56,360,64,356,62,351);\nbezierVertex(60,315,71,253,78,231);\nbezierVertex(80,225,71,210,69,197);\nbezierVertex(68,188,83,181,126,184);\nbezierVertex(146,186,170,193,184,198);\nbezierVertex(191,202,191,210,187,214);\nbezierVertex(183,217,175,224,182,223);\nbezierVertex(185,224,185,230,185,235);\nbezierVertex(188,239,224,277,264,314);\nbezierVertex(288,334,308,350,316,356);\nbezierVertex(326,346,326,346,336,354);\nbezierVertex(340,355,340,354,339,350);\nbezierVertex(337,346,341,344,346,350);\nendShape();\nellipse(153,161,26,26);\npushMatrix();\ntranslate(105,158);\nrotate(48);\nellipse(0,0,20,30);\npopMatrix();\nfill(0, 0, 0);\npushMatrix();\ntranslate(110,155);\nrotate(48);\nellipse(0,0,6,7);\npopMatrix();\npushMatrix();\ntranslate(157,159);\nrotate(48);\nellipse(0,0,7,8);\npopMatrix();\nnoFill();\nstrokeWeight(2);\nstroke(0, 0, 0);\nbezier(71,294,80,305,92,281,69,271);\nbezier(60,315,72,318,75,307,73,297);\nbezier(105,279,88,292,92,302,103,297);\nbezier(103,297,92,306,93,320,104,321);\nbezier(110,321,125,321,138,298,132,282);\nbezier(132,282,127,275,120,270,112,274);\nvar shp = get();\nbackground(0, 0, 0);\nvar txtr = get();\nif(txtr){\n    txtr.mask(shp);\n}\nbackground(0,0);\nimage(txtr,0,0);\nenableContextMenu();\n",
+    "configVersion": 0,
+    "created": "2024-12-09T21:06:02.885811Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "4938489958154240"
+  },
+  "slug": "witness-these",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 46,
+  "title": "witness these",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "witness these",
+  "upVoted": false,
+  "url": "/computer-programming/witness-these/5991483481440256",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

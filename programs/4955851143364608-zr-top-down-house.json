@@ -1,0 +1,69 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-09-30T18:35:06.373694Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4955851143364608",
+  "imagePath": "/computer-programming/zr-top-down-house/4955851143364608/6375300656381952.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNeXoOrmCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Hooray 2 in a row of not AI!!!\n\n\n// Grass\nvar drawGrassBackground = function() {\n    background(88, 148, 62);\n    \n    stroke(72, 128, 50);\n    strokeWeight(1.5);\n    \n    for (var x = 0; x <= width; x += 20) {\n        line(x, 0, x, height);\n    }\n    \n    for (var y = 0; y <= height; y += 20) {\n        line(0, y, width, y);\n    }\n};\n\n// Crates, but i won't show them.\nvar drawCrate = function(x, y, size) {\n    pushMatrix();\n    translate(x, y);\n    \n    // Outer crate box\n    stroke(35, 20, 15);\n    strokeWeight(2.5);\n    fill(215, 142, 80);\n    rect(0, 0, size, size, 4);\n    \n    // Inner square inset\n    fill(235, 175, 115);\n    rect(4, 4, size - 8, size - 8, 2);\n    \n    // Diagonal orange band across center\n    pushMatrix();\n    translate(size / 2, size / 2);\n    rotate(radians(-45));\n    fill(200, 125, 65);\n    stroke(35, 20, 15);\n    strokeWeight(2);\n    rect(-size * 0.35, -4, size * 0.7, 8, 2);\n    popMatrix();\n    \n    popMatrix();\n};\n\n// Stacked Wood Planks thingy but i wont show\nvar drawWoodStack = function(x, y, angle) {\n    pushMatrix();\n    translate(x, y);\n    rotate(radians(angle));\n    \n    stroke(35, 20, 15);\n    strokeWeight(2);\n    \n    // Planks stacked on top of each other\n    var offsetsX = [-2, 2, -1, 1];\n    var offsetsY = [-12, -4, 4, 12];\n    \n    for (var i = 0; i < 4; i++) {\n        fill(115, 52, 38);\n        rect(-18 + offsetsX[i], offsetsY[i], 36, 10, 2);\n        \n        // Wood grain lines\n        stroke(80, 32, 22);\n        strokeWeight(1.5);\n        line(-12 + offsetsX[i], offsetsY[i] + 5, 8 + offsetsX[i], offsetsY[i] + 5);\n        stroke(35, 20, 15);\n        strokeWeight(2);\n    }\n    \n    popMatrix();\n};\n\n// House Main\nvar drawHouse = function() {\n    var hx = 110;\n    var hy = 65;\n    var hw = 180;\n    var hh = 180;\n    \n    // Top  window\n    stroke(35, 20, 15);\n    strokeWeight(3);\n    fill(52, 128, 150);\n    rect(hx + 45, hy - 18, 90, 25, 10);\n    \n    // Bottom window\n    rect(hx + 45, hy + hh - 7, 90, 25, 10);\n    \n    // Right side door  base\n    fill(172, 78, 68);\n    rect(hx + hw - 5, hy + 50, 36, 80, 8);\n    \n    \n    \n    // Red arrow marker pointing right\n    fill(215, 85, 80);\n    strokeWeight(1.5);\n    triangle(hx + hw + 18, hy + 82, hx + hw + 27, hy + 90, hx + hw + 18, hy + 98);\n    \n    // Outer walls\n    stroke(35, 20, 15);\n    strokeWeight(3.5);\n    fill(112, 58, 36);\n    rect(hx, hy, hw, hh, 3);\n    \n    // Inner floor\n    fill(168, 108, 58);\n    rect(hx + 14, hy + 14, hw - 28, hh - 28);\n    \n    // Door\n    fill(232, 182, 118);\n    strokeWeight(2);\n    rect(hx + hw + -14, hy + 62, 14, 56, 3);\n    \n \n};\n\n// Draw it \ndraw = function() {\n    drawGrassBackground();\n    drawHouse();\n};",
+    "configVersion": 0,
+    "created": "2026-09-30T18:43:50.701823Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        20,
+        45
+      ],
+      [
+        48,
+        73
+      ]
+    ],
+    "id": "6375300656381952"
+  },
+  "slug": "zr-top-down-house",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 3,
+  "title": "ZR Top-Down House ",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "ZR Top-Down House ",
+  "upVoted": false,
+  "url": "/computer-programming/zr-top-down-house/4955851143364608",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

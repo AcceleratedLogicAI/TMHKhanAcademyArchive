@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-06-03T19:59:34.775312Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1029232876836541365226967",
+    "kaid": "kaid_1029232876836541365226967",
+    "nickname": "Peter_B. #MysteryMettle",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/PeterBranch/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4653300972175360",
+  "imagePath": "/computer-programming/chat-gpt-stuff/4653300972175360/5563877551423488.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOv78ISiCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Simple 2-Player Fighting Game\n\n// Player constructor function\nfunction Player(x, y, color) {\n    this.x = x;\n    this.y = y;\n    this.color = color;\n    this.size = 50;\n    this.health = 100;\n    this.speed = 5;\n}\n\nPlayer.prototype.display = function() {\n    fill(this.color);\n    rect(this.x, this.y, this.size, this.size);\n    fill(255, 0, 0);\n    rect(this.x, this.y - 10, this.size * (this.health / 100), 5);\n};\n\nPlayer.prototype.move = function(dirX, dirY) {\n    if (keyCode === LEFT) {\n        this.x -= this.speed;\n    } else if (keyCode === RIGHT) {\n        this.x += this.speed;\n    } else if (keyCode === UP) {\n        this.y -= this.speed;\n    } else if (keyCode === DOWN) {\n        this.y += this.speed;\n    }\n};\n\nPlayer.prototype.attack = function(opponent) {\n    if (dist(this.x, this.y, opponent.x, opponent.y) < this.size) {\n        opponent.health -= 1;\n    }\n};\n\nPlayer.prototype.handleBoundaries = function() {\n    if (this.x < 0) {\n        this.x = 0;\n    }\n    if (this.x > width - this.size) {\n        this.x = width - this.size;\n    }\n    if (this.y < 0) {\n        this.y = 0;\n    }\n    if (this.y > height - this.size) {\n        this.y = height - this.size;\n    }\n};\n\n// Create players\nvar player1 = new Player(50, height / 2, color(0, 0, 255));\nvar player2 = new Player(width - 100, height / 2, color(255, 0, 0));\n\n\nfunction draw() {\n    background(200);\n    \n    // Display players\n    player1.display();\n    player2.display();\n    \n    // Handle movement\n    player1.move();\n    player2.move();\n    \n    // Handle boundaries\n    player1.handleBoundaries();\n    player2.handleBoundaries();\n    \n    // Handle attacks\n    if (key === ' ') {\n        player1.attack(player2);\n    }\n    if (key === 'ENTER') {\n        player2.attack(player1);\n    }\n    \n    // Check for game over\n    if (player1.health <= 0 || player2.health <= 0) {\n        noLoop();\n        fill(0);\n        textSize(32);\n        textAlign(CENTER, CENTER);\n        var winner = player1.health > player2.health ? \"Player 1\" : \"Player 2\";\n        text(winner + \" wins!\", width / 2, height / 2);\n    }\n}\n",
+    "configVersion": 4,
+    "created": "2024-06-18T01:57:55.089399Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5563877551423488"
+  },
+  "slug": "chat-gpt-stuff",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 3,
+  "title": "chat GPT stuff",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "chat GPT stuff",
+  "upVoted": false,
+  "url": "/computer-programming/chat-gpt-stuff/4653300972175360",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

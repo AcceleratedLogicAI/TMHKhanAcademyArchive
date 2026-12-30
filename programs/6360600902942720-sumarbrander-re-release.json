@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-12-21T21:37:48.327784Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_870128532626617952019875",
+    "kaid": "kaid_870128532626617952019875",
+    "nickname": "Psychic 𝓕𝓞𝓧 Productions",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/Dallyn08/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6360600902942720",
+  "imagePath": "/computer-programming/sumarbrander-re-release/6360600902942720/4694661337759744.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIPr7J2mCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n/**\n    UPDATE LOG:\n    March 22 2021 - Created the blade template\n    March 23 2021 - Created runes and rune color vars\n    March 24 2021 - Finished the markings on the blade and added more detail to the hilt\n    March 26 2021 - Failed to make disco mode\n**/\n\n//Badge by @CedricMCA\n\n\nvar rune1start = color(79, 47, 0);\nvar rune2start = color(79, 47, 0);\nvar rune3start = color(79, 47, 0);\nvar rune4start = color(79, 47, 0);\nvar rune5start = color(79, 47, 0);\n\nvar rune1disco = color(252, 28, 192);\nvar rune2disco = color(0, 122, 252);\nvar rune3disco = color(21, 255, 0);\nvar rune4disco = color(255, 242, 0);\nvar rune5disco = color(255, 0, 0);\n\n\n\nbackground(10, 90, 170);\n\nvar badge_text_copper = \"Amazing\";\nvar badge_text_copper_size = 22;\n\nvar Badge_of_Copper = function(x,y,s){\npushMatrix();\nscale(s);\n\n//Copper badge\n{\nnoStroke();\nfill(105, 75, 30);\nellipse(x +145, y -10, 95, 95);\nfill(125, 90, 35);\nellipse(x +140, y -12, 95, 95);\nfill(105, 75, 30);\nquad(x +85, y -2.5, x +93, y -2.5, x +94.5, y +1, x +88, y +1);\nquad(x +190, y -2.5, x +195, y -2.5, x +198, y +1, x +190, y +1);\nfill(105, 75, 30);\nquad(x +195, y-32, x +198, y -25, x +198, y +1, x +195, y -2);\nfill(125, 90, 35);\nrect(x +85, y +-32, 110, 30);\n}\n//shading and lighting\n{\n//lighting\n{\nnoFill();\nstroke(255, 255, 255,30);\nstrokeWeight(7);\narc(x +140, y -12, 85, 85, 207, 279);\narc(x +140, y -12, 85, 85, 131, 164);\nline(x +97, y +-28, x+88, y+-28);\nline(x +88, y +-11, x+88, y+-21);\nline(x +190, y -27.6, x+182, y -27.8);\n}\n//shading\n{\nnoFill();\nstroke(0, 0, 0,30);\nstrokeWeight(7);\narc(x +140, y -12, 85, 85, 293, 333);\narc(x +140, y -12, 85, 85, 20, 117);\nline(x +190, y -5.3, x+182, y -5.0);\nline(x +191, y -12.0, x+191, y -22.0);\nline(x +87, y -6.4, x+97, y -6.4);\n}\n}\n//text\n{\nvar f = createFont(\"monospace Bold\");\ntextAlign(CENTER);\ntextFont(f,30);\nfill(50, 50, 50);\ntextFont(f,badge_text_copper_size);\nfill(50, 50, 50);\ntext(badge_text_copper, x +139, y -10);\ntextFont(f,15);\ntext(\"CedricMCA\", x +140, y +13);\ntextAlign(LEFT);\n}\n\n\npopMatrix();\n\n};\n\nvar jack = function(x, y, s) {\n    pushMatrix();\n    \n    translate(x, y);\n    scale(s);\n    noStroke();\n    \n    //white-ish part of blade\n    fill(252, 227, 189);\n    beginShape();\n    \n    vertex(143, 345);\n    vertex(218, 345);\n    vertex(218, -140);\n    vertex(182, -294);\n    vertex(143, -140);\n\n    endShape();\n    \n    //gold part of blade\n    fill(255, 218, 84);\n    noStroke();\n    beginShape();\n    \n    vertex(153, 345);\n    vertex(208, 345);\n    vertex(208, -130);\n    vertex(181, -275);\n    vertex(153, -130);\n\n    endShape();\n\n    \n    //hilt\n    fill(150, 122, 75);\n    quad(140, 365, 222, 365, 222, 500, 140, 500);\n    fill(191, 149, 105);\n    rect(120, 340, 120, 26, 25);\n    ellipse(180, 364, 111, 10);\n    fill(140, 125, 102);\n    rect(131, 500, 100, 35);\n    ellipse(181, 535, 100, 30);\n    fill(153, 118, 61);\n    triangle(135, 340, 225, 340, 180, 301);\n    fill(128, 116, 107);\n    ellipse(181, 538, 100, 27);\n    noFill();\n    stroke(99, 99, 99);\n    strokeWeight(2);\n    arc(180, 353, 120, 11, 0, 180);\n    \n    //markings\n    stroke(255, 239, 156);\n    strokeWeight(2);\n    noFill();\n    ellipse(180, -100, 30, 80);\n    ellipse(170, -75, 30, 50);\n    ellipse(191, -75, 30, 50);\n    ellipse(180, 139, 45, 300);\n    arc(233, -257, 104, 201, 132, 190);\n    arc(129, -257, 104, 201, 350, 410);\n    arc(233, -257, 104, 355, 119, 190);\n    arc(129, -257, 104, 355, 350, 422);\n    line(180, 280, 154, 300);\n    line(180, 280, 207, 300);\n    \n    //runes\n    stroke(125, 108, 73);\n    strokeWeight(2);\n    line(221, 390, 141, 375);\n    line(221, 410, 141, 385);    \n    line(221, 425, 141, 415);       \n    line(221, 433, 141, 439);\n    line(221, 489, 141, 475);\n    line(221, 465, 141, 460);\n    \n    stroke(rune1start);\n    strokeWeight(3);\n    line(175, 15, 175, 50);\n    line(175, 15, 190, 25);\n    line(175, 22, 187, 30);\n    \n    stroke(rune2start);\n    line(180, 70, 180, 105);\n    line(180, 70, 175, 75);\n    line(180, 70, 185, 75);\n    line(190, 70, 185, 75);\n    line(170, 70, 175, 75);\n    \n    stroke(rune3start);\n    line(170, 120, 170, 155);\n    line(170, 120, 180, 130);\n    line(190, 120, 180, 130);\n    line(190, 120, 190, 155);\n    \n    stroke(rune4start);\n    line(180, 170, 180, 210);\n    line(180, 170, 190, 180);\n    line(170, 200, 180, 210);\n    \n    stroke(rune5start);\n    line(175, 230, 175, 265);\n    line(190, 232, 175, 245);\n    line(188, 245, 175, 255);\n    \n    popMatrix();\n    \n};\n\njack(80, 210, 0.7);\nBadge_of_Copper(185,550,1.0);\nrotate(90);\nfill(255, 255, 255);\ntextSize(100);\ntextFont(createFont(\"\"));\ntext(\"JACK\", 120, -233);\n\nrotate(180);\ntextSize(17);\ntext(\"Yeah, that's right! I've got a talking disco sword and you don't! - Magnus\", -570, 79);\n",
+    "configVersion": 4,
+    "created": "2021-12-21T21:37:58.661426Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "4694661337759744"
+  },
+  "slug": "sumarbrander-re-release",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 17,
+  "title": "Sumarbrander | Re-release",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Sumarbrander | Re-release",
+  "upVoted": false,
+  "url": "/computer-programming/sumarbrander-re-release/6360600902942720",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

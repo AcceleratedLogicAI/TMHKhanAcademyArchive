@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Cornell Box</title>
+    <style>
+        body { margin: 0; overflow: hidden; background: #000; }
+        canvas { display: block; }
+    </style>
+</head>
+<body>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+// --- 1. Scene Setup ---
+var scene = new THREE.Scene();
+var camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 1, 1000);
+camera.position.set(0, 0, 400);
+
+var renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(window.devicePixelRatio);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap; // Soft shadows
+document.body.appendChild(renderer.domElement);
+
+// --- 2. Materials ---
+var matWhite = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8 });
+var matRed   = new THREE.MeshStandardMaterial({ color: 0xff0000, roughness: 0.8 });
+var matGreen = new THREE.MeshStandardMaterial({ color: 0x00ff00, roughness: 0.8 });
+
+// --- 3. The Box (Walls) ---
+var boxSize = 200;
+var wallGeo = new THREE.BoxGeometry(boxSize, boxSize, 10);
+
+// Back Wall
+var backWall = new THREE.Mesh(wallGeo, matWhite);
+backWall.position.z = -boxSize / 2;
+backWall.receiveShadow = true;
+scene.add(backWall);
+
+// Floor
+var floor = new THREE.Mesh(wallGeo, matWhite);
+floor.rotation.x = Math.PI / 2;
+floor.position.y = -boxSize / 2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+// Ceiling
+var ceiling = new THREE.Mesh(wallGeo, matWhite);
+ceiling.rotation.x = -Math.PI / 2;
+ceiling.position.y = boxSize / 2;
+ceiling.receiveShadow = true;
+scene.add(ceiling);
+
+// Left Wall (Red)
+var leftWall = new THREE.Mesh(wallGeo, matRed);
+leftWall.rotation.y = Math.PI / 2;
+leftWall.position.x = -boxSize / 2;
+leftWall.receiveShadow = true;
+scene.add(leftWall);
+
+// Right Wall (Green)
+var rightWall = new THREE.Mesh(wallGeo, matGreen);
+rightWall.rotation.y = -Math.PI / 2;
+rightWall.position.x = boxSize / 2;
+rightWall.receiveShadow = true;
+scene.add(rightWall);
+
+// --- 4. Inner Blocks ---
+var block1 = new THREE.Mesh(new THREE.BoxGeometry(50, 100, 50), matWhite);
+block1.position.set(-30, -50, -20);
+block1.rotation.y = Math.PI / 8;
+block1.castShadow = true;
+block1.receiveShadow = true;
+scene.add(block1);
+
+var block2 = new THREE.Mesh(new THREE.BoxGeometry(50, 50, 50), matWhite);
+block2.position.set(35, -75, 30);
+block2.rotation.y = -Math.PI / 8;
+block2.castShadow = true;
+block2.receiveShadow = true;
+scene.add(block2);
+
+// --- 5. Lighting ---
+// Main overhead light
+var light = new THREE.PointLight(0xffffff, 1.2, 600);
+light.position.set(0, 90, 0);
+light.castShadow = true;
+
+// Improve shadow quality
+light.shadow.mapSize.width = 1024;
+light.shadow.mapSize.height = 1024;
+scene.add(light);
+
+// Subtle ambient light to simulate bounced light
+var ambient = new THREE.AmbientLight(0xffffff, 0.1);
+scene.add(ambient);
+
+// --- 6. Animation Loop ---
+function animate() {
+    requestAnimationFrame(animate);
+    
+    // Slight camera movement
+    var time = Date.now() * 0.0005;
+    camera.position.x = Math.sin(time) * 50;
+    camera.lookAt(scene.position);
+    
+    renderer.render(scene, camera);
+}
+
+window.addEventListener('resize', function() {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+animate();
+</script>
+</body>
+</html>

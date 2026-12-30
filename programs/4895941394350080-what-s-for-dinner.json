@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-06T17:48:14.372459Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_417713482276215496335483",
+    "kaid": "kaid_417713482276215496335483",
+    "nickname": "Colton Wadsworth",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/kaid_417713482276215496335483/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4895941394350080",
+  "imagePath": "/computer-programming/whats-for-dinner/4895941394350080/5229662232297472.png",
+  "isOwner": false,
+  "isProjectOrFork": true,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJv90prZCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Project: What's for dinner?",
+    "url": "/computing/computer-programming/programming/coloring/pp/project-whats-for-dinner"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "noStroke();\nbackground(186, 145, 20); // wooden table\nfill(163, 191, 255);\nrect(25, 25, 350, 350); //tablecloth\nfill(255, 255, 255);\nellipse(200, 200, 350, 350); // plate\nfill(201, 201, 201);\nellipse(200, 200, 300, 300); \n//taco shadow\nfill(0, 0, 0, 50);\narc(177, 299, 200, 206, 180, 360);\nrect(92, 223, 171, 50);\nrotate(15);\nrect(156, 169, 171, 50);\nrotate(-15);\narc(177, 299, 200, 172, 180, 360);\n//taco\nfill(222, 187, 138);\narc(167, 289, 200, 206, 180, 360);\nfill(109, 222, 114);\nrect(82, 213, 171, 50);\nrotate(15);\nfill(78, 166, 46);\nrect(146, 159, 171, 50);\nrotate(-15);\nfill(230, 204, 168); \narc(167, 289, 200, 172, 180, 360);\n//burrito shadow\nfill(0, 0, 0, 50);\nrotate(15);\nrect(103, 16, 222, 100, 50);\n//burrito\nfill(191, 169, 133);\nrect(93, 6, 222, 100, 50);\n//pepper Shadow\nfill(0, 0, 0, 50);\nstroke(0, 0, 0, 50);\nstrokeWeight(26);\ntriangle(361, 181, 358, 125, 336, 133);\nnoStroke();\nrotate(-15);\nrect(272, 185, 69, 20, 15);\nellipse(296, 178, 68, 35);\nnoFill();\nstroke(0, 0, 0, 50);\nstrokeWeight(10);\narc(336, 182, 50, 50, 180, 270);\n//pepper\nrotate(15);\nfill(255, 0, 0);\nstroke(255, 0, 0);\nstrokeWeight(26);\ntriangle(351, 171, 348, 115, 326, 123);\nnoStroke();\nrotate(-15);\nfill(38, 255, 0);\nrect(262, 175, 69, 20, 15);\nellipse(296, 178, 68, 35);\nnoFill();\nstroke(38, 255, 0);\nstrokeWeight(10);\narc(326, 172, 50, 50, 180, 270);\n//fork\nstrokeWeight(15);\nstroke(135, 135, 135);\nline(50, 375, 50, 300);\nline(40, 300, 60, 300);\nstrokeWeight(6);\nline(35, 300, 35, 275);\nline(65, 300, 65, 275);\nline(50, 300, 50, 275);\n//spoon\nstrokeWeight(15);\nline(80, 375, 80, 300);\nellipse(81, 292, 20, 25);\n//knife\nline(350, 375, 350, 300);\nline(344, 350, 344, 300);\n//salt shaker\n\nfill(255, 255, 255);\nstroke(255, 255, 255);\nstrokeWeight(26);\ntriangle(350, 53, 357, 89, 342, 89);\nnoStroke();\nfill(150, 150, 150);\nstroke(150, 150, 150);\nrect(342, 41, 13, 4, 25);\n",
+    "configVersion": 0,
+    "created": "2024-08-06T21:37:16.16926Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5229662232297472"
+  },
+  "slug": "whats-for-dinner",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 3,
+  "title": "What's for Dinner?",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "x2d4b3800",
+    "kaLocale": "en",
+    "nodeSlug": "coloring",
+    "relativeUrl": "/computing/computer-programming/programming/coloring",
+    "slug": "coloring",
+    "translatedTitle": "Coloring"
+  },
+  "translatedTitle": "What's for Dinner?",
+  "upVoted": false,
+  "url": "/computer-programming/whats-for-dinner/4895941394350080",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

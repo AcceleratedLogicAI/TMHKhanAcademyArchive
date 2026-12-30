@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-11-01T21:04:21.771193Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_89762729095028357607883",
+    "kaid": "kaid_89762729095028357607883",
+    "nickname": "Timothy Kostenko Productions",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/TimothyKPro/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4829256106426368",
+  "imagePath": "/computer-programming/old-hurricane-times/4829256106426368/6729822571118592.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIP27IXKCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n\n  var currentScene;\nvar drawScene1 = function () {\n    currentScene = 1; background(255, 255, 255);\n    textFont(createFont(\"Blackadder ITC\"));\n  fill(0, 0, 0);\n  textSize(44);\n  text(\"Hurricane Times\",173,117);\n\n    textSize(13);\n      textFont(createFont(\"arial\"));\ntext(\"                      Presents of the following:\\n\\nTMH: A challenger that is competing Bennimus' Minecraft.\\n\\nTimothy Kostenko Productions: A Virus Worse Then Covid.\",148,200);\ntext(\"Click to Continue\",252,411);\n  rect(178,121,243,1);\n};\nvar drawScene2=function(){\n    background(255, 255, 255);\n        currentScene = 2;\n              textFont(createFont(\"Blackadder ITC\"));\n  fill(0, 0, 0);\n  textSize(44);\n  text(\"Hurricane Times\",173,50);\n  rect(178,56,243,1);\n      textSize(13);\n      textFont(createFont(\"arial\"));\n    text(\"                            Person:\\n                   Anonymous person\",383,44);\n    text(\" Writer:\\n TMH\",87,33);\n  rect(178,56,243,1);\n  textSize(20);\n  text(\"ANONYMOUS PERSON TAKES A CHALLENGE!\",100,82);\n  textSize(15);\ntext(\"                         Before we begin, let me tell you a few things:\\n\\nBennimus' Minecraft is the second most voted game on Khan Academy.\\n It is still considered one of the greatest games made by a Khan Academy member.\\n But now, it's days are limited.\\n\\nAn anonymous programmer is making a cool new version of minecraft.\\n He started a week ago, but he is now already made 50 lines of it.\\n It is set to release in late spring 2022, but at this pace, he can be finished by January.\\n He plans on having 2D graphics, slash commands, and a mystery function.\\n Also, if you have any additional questions ask me,\\n\\n TMH\\n\\n\\n\\n Click to continue.\",20,163);\n};\nvar drawScene3=function(){\n    currentScene = 3;\n    background(255, 255, 255);\n      textFont(createFont(\"Blackadder ITC\"));\n  fill(0, 0, 0);\n  textSize(44);\n  text(\"Hurricane Times\",173,50);\n    textSize(13);\n      textFont(createFont(\"arial\"));\n    text(\"                   JK Animations Clicker\",383,53);\n    text(\"                   Writer:\\n Timothy Kostenko Productions\",-1,33);\n  rect(178,56,243,1);\n  textSize(20);\n  text(\"A VIRUS WORSE THEN COVID!\",153,82);\n  textSize(18);\n  text(\"A lost family, a formula that looks\\nlike blood that duplicate themselves\\nevery 3.75 secconds... AND 80,000\\nDONUT'S were stolen, in the middle\\nof the night when Winston was asleep.\\nThis is a real mystery that Winston &\\nHopper are ready to investgate, but\\nwhat are the blue winstons about?\\nWho made them, and why? And\\nwhat is the formula for? Where is\\nWinstons Family? And Mostly\\nImportant, WHERE ARE THE\\n80,000 DONUTS that were under\\n50 character password? Find out at \\nlate November.\\n\\n\\n(Top Picture shows the formula being\\nexamined. bottom show the blue guy while\\nwinston is sleeping)\\n\\n Thank you for reading this\\n weeks newspaper,\\n and see you next week\",10,104); \nfill(255, 0, 0);\nrect(350,131,239,152);\nfill(255, 255, 255);\nrect(350,283,239,33);\nfill(102, 66, 0);\nrect(350,307,239,49);\nimage(getImage(\"creatures/Winston\"),386,284,44,44);\nimage(getImage(\"creatures/Hopper-Happy\"),520,283,44,44);\nfill(255, 0, 0);\ntextSize(10);\ntext(\"REC\",550,347);\n\nnoStroke();\nellipse(474,329,23,10);\nellipse(477,333,14,5);\nfill(176, 14, 14);\nrect(350,376,239,152);\nfill(209, 201, 209);\nrect(350,504,239,33);\nfill(74, 47, 1);\nrect(350,534,239,49);\nfill(217, 217, 4);\nellipse(408,514,43,44);\nfill(255, 255, 255);\nellipse(526,515,43,44);\nfill(0, 30, 255);\nellipse(524,514,43,44);\nfill(204, 204, 6);\nellipse(408,507,42,16);\nfill(255, 0, 0);\nellipse(415,520,15,18);\nellipse(519,520,15,18);\ntext(\"REC\",550,569);\nellipse(576,566,8,8);\nellipse(576,344,8,8);\nfill(0, 0, 0);\nrect(404,506,5,1);\nrect(418,506,5,1);\nellipse(528,506,7,7);\nellipse(511,506,7,7);\nfill(255, 0, 0);\nnoStroke();\nrect(392,536,35,10);\nfill(125, 70, 2);\nrect(369,541,60,12);\nrect(369,511,9,41);\nfill(230, 230, 230);\nrect(376,506,16,37,20);\n\n};\ndrawScene1();\nmouseClicked = function() {\n    if (currentScene === 1) {\n        drawScene2();\n    } else if (currentScene === 2) {\n        drawScene3();\n    } else if (currentScene === 3) {\n        drawScene1();\n    }\n};",
+    "configVersion": 4,
+    "created": "2021-11-07T02:51:35.389301Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "6729822571118592"
+  },
+  "slug": "old-hurricane-times",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 15,
+  "title": "{Old} Hurricane Times,",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "{Old} Hurricane Times,",
+  "upVoted": false,
+  "url": "/computer-programming/old-hurricane-times/4829256106426368",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

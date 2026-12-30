@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-18T21:46:12.182932Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5998803168477184",
+  "imagePath": "/computer-programming/new-program/5998803168477184/6621551753379840.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgL2fk_zTCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Put this in the top of the code\nvar elec = function(x, y, r, g, b){\n// \n// The Body\npushMatrix();\ntranslate(x, y);\nfill(r, g, b);\nrect(349, 282, 250, 100);\nrect(349, 223, 250, 59);\n// The Warning Sign\nfill(204, 255, 0);\npushMatrix();\ntranslate(492, 293);\nscale(1.4);\ntriangle(20, 12, 37, 40, 3, 40);\npopMatrix();\nfill(0, 0, 0);\ntextSize(20);\ntext(\"!\", 519, 342);\n// The Divider\nline(470, 282, 470, 382);\n\n/// Outlet\nfill(0, 0, 0);\nrect(368, 296, 20, 75, 20);\nrect(429, 296, 20, 75, 20);\npopMatrix();\n};\n// The Background\nbackground(124, 133, 75);\n// Wire\nstrokeWeight(3);\nnoFill();\nbeginShape();\nvertex(387, 236);\nbezierVertex(399, -82, 234, 462, 258, 97);\nendShape();\n// The Wires\nline(391, 222, 600, -4);\nline(391, 234, 600, 8);\nline(433, 302, 600, 58);\nline(459, 264, 600, 90);\nline(411, 361, 600, 12);\nline(454, 234, 600, 8);\nline(372, 264, 600, 20);\nline(376, 264, 600, 90);\nstroke(255, 0, 0);\nline(391, 303, 600, 3);\nline(391, 319, 600, 42);\nline(438, 222, 600, 80);\nline(391, 283, 600, 100);\nline(391, 359, 600, 86);\nline(493, 222, 600, 38);\nstroke(0, 0, 0);\n// Wire\nnoFill();\nbeginShape();\nvertex(384, 361);\nbezierVertex(399, 145, 286, 535, 179, 398);\nendShape();\n// The Electric things\nelec(0, 0, 177, 184, 201);\nelec(-181, -234, 212, 214, 210);\n// The Side\nnoStroke();\nfill(135, 139, 161);\nrect(-1, 533, 480, 72);\n// Triangle\ntriangle(0, 229, 0, 735, 384, 577);\n// Side 2\nrect(-2, 20, 72, 600);",
+    "configVersion": 4,
+    "created": "2021-05-19T22:00:20.395878Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        1,
+        27
+      ]
+    ],
+    "id": "6621551753379840"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 4,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/5998803168477184",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

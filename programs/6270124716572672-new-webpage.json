@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-12-19T03:53:55.09337Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_441689230806964707466345",
+    "kaid": "kaid_441689230806964707466345",
+    "nickname": "Annabanana07",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/Annabanana07/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6270124716572672",
+  "imagePath": "/computer-programming/new-webpage/6270124716572672/4661623057661952.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgLfj0tSRCww",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n\n<html>\n    <head>\n        <meta charset=\"utf-8\">\n        <title>\"New webpage\"</title>\n    </head>\n    <body>\n<style>\n    \n    body {\n        \n        background-image:url(https://upload.wikimedia.org/wikipedia/commons/f/fc/RaveOn.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original);\n        \n        background-size:cover;\n        background-attachment:fixed;\n        \n    }\n    \n    \n    \n    h1{\n        \n        color:white;\n        text-shadow: rgba(0,255,255,1) 0px 0px 28px;\n    }\n    \n    p{\n        \n        color:white;\n        text-shadow: rgba(0, 255, 221,1) 0px 0px 28px;\n    }\n    \n</style>\n\n<h1>So.</h1>\n\n<p> This sucks. Majorly. I don't think Khan Academy understands that they're taking something special away from a lot of people. \n\n<p> I will always remember my childhood and early teenhood spent here and all the really cool people I've known and talked to. Y'all were awesome.\n\n<p> Cheers to all you nerdy weirdos. We had a good run. \n\n\n\n    </body>\n</html>\n\n\n<!--\n\nPsst... If you want to find me elsewhere, check @kacc-preservation-project on Tumblr :)\n\n-->",
+    "configVersion": 4,
+    "created": "2026-12-19T03:54:13.701365Z",
+    "editorType": "webpage",
+    "folds": [
+      [
+        2,
+        46
+      ]
+    ],
+    "id": "4661623057661952"
+  },
+  "slug": "new-webpage",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 7,
+  "title": "\"New webpage\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "\"New webpage\"",
+  "upVoted": false,
+  "url": "/computer-programming/new-webpage/6270124716572672",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

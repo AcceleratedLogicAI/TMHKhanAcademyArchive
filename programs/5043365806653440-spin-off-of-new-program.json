@@ -1,0 +1,74 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-12-18T11:41:15.602782Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1078378520650574901650073",
+    "kaid": "kaid_1078378520650574901650073",
+    "nickname": "1001programmer1001",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/programmer1001/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5043365806653440",
+  "imagePath": "/computer-programming/spin-off-of-new-program/5043365806653440/6675854623031296.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIPbod36CAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "New program",
+    "url": "/computer-programming/new-program/6018327241605120"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Variables\nvar f = createFont(\"cursive\", 20);\nvar f2 = createFont(\"serif\", 20);\n\ntextFont(f, 130);\n\nvar quiver = []; // holds the arrows\nvar arrow = function(x, y, x2, y2, rot, v){\n    this.x = x;\n    this.y = y;\n    this.x2 = x2;\n    this.y2 = y2;\n    this.v = v;\n    this.rot = rot;\n    this.drawHead = true;\n    this.arrowSpeed = 20;\n    this.draw = function() {\n        // The \n        pushMatrix();\n        translate(this.x, this.y);\n        rotate(rot);\n        stroke(0, 0, 0);\n        strokeWeight(2);\n        // The Last One Is The POINT!!\n        fill(179, 179, 179);\n        if (this.drawHead) { // head of the arrow if not in the target\n            triangle(-20, 5, -20, -5, 0, 0);\n        }\n        \n        // Shaft\n        strokeWeight(5);\n        line(-22, 0, -100, 0);\n        \n        strokeWeight(2); // fletchings\n        stroke(154, 14, 156);\n        fill(154, 24, 168);\n        quad(-91, 0, -83, 0, -90, -6, -105, -9);\n        quad(-92, 0, -83, 0, -90, 6, -105, 9);\n        \n        \n        \n        // Lower Stuff // guide streak\n        stroke(178, 48, 207);\n        line(-86, -1, -99, -8);\n        line(-86, 1, -99, 8);\n        \n        // notch\n        noFill(); \n        stroke(0);\n        line(-110, 2, -102, 2);\n        line(-110, -2, -102, -2);\n        popMatrix();\n    };\n    \n    this.update = function() {\n        if (this.x < this.x2) {\n            this.x += this.v[0];\n        } else if (this.x > this.x2) {\n            this.x -= this.v[0];\n            if (this.x < this.x2) {\n                this.x = this.x2;\n                \n            }\n        }\n        \n        if (this.y < this.y2) {\n            this.y += this.v[1];\n        } else if (this.y > this.y2) {\n            this.y -= this.v[1];\n            if (this.y < this.y2) {\n                this.y = this.y2;\n                this.drawHead = false;\n            }\n        }\n        \n        \n        \n    };\n    this.run = function() {\n        this.draw();\n        for (var i = 0; i < this.arrowSpeed; i++) {\n            this.update();\n        }\n    };\n};\n\nquiver.push(new arrow(308, 600, 152, 149, -104, [0.379, 1.01]));\nquiver.push(new arrow(376, 1000, 376, 132, -93, [1, 1.01]));\nquiver.push(new arrow(519, 1400, 519, 132, -89, [1, 1.01]));\n// three arrows given a position to start and stop a rotation and a velocity\n\nvar fade = 400;\nvar skinColor = color(255, 195, 135);\nvar fadeInMask = function(x, y) {\n    if (fade > 0) {\n        fade--;\n    }\n    textFont(f2, 162);\n    strokeWeight(1);\n    noStroke();\n    pushMatrix();\n    translate(x, y);\n    fill(0, 0, 0);\n    ellipse(0, 0, 226, 130);\n    ellipse(0, 61, 262, 250);\n    fill(skinColor);\n    ellipse(0, 136, 209, 137);\n    \n    fill(150, 36, 150);\n    text(\"H\", -60, 52);\n    fill(112, 10, 112);\n    triangle(-35, 100, 145, -70, 145, 140);\n    triangle(35, 100, -145, -70, -145, 140);\n    \n    fill(skinColor);\n    ellipse(60, 85, 50, 50);\n    ellipse(-60, 85, 50, 50);\n    \n    fill(255, 255, 255);\n    ellipse(-60, 85, 30, 30);\n    fill(22, 222, 192);\n    ellipse(-60, 85, 20, 20);\n    fill(0, 0, 0);\n    ellipse(-60, 85, 8, 8);\n    \n    \n    fill(255, 255, 255);\n    ellipse(60, 85, 30, 30);\n    fill(22, 222, 192);\n    ellipse(60, 85, 20, 20);\n    fill(0, 0, 0);\n    ellipse(60, 85, 8, 8);\n    \n    // mouth\n    \n    fill(232, 135, 130);\n    arc(0, 157, 110, 58, 0, 180);\n    \n    fill(247, 151, 91);\n    arc(0, 160, 100, 46, 0, 180);\n    \n    fill(255, 255, 255);\n    arc(0, 163, 87, 24, 0, 181);\n    \n    \n    noFill();\n    stroke(176, 176, 176);\n    arc(0, 163, 87, 11, 0, 181);\n    noStroke();\n    \n    \n    \n    \n    \n    popMatrix();\n};\n\n\n\n\ndraw = function() {\n    background(54, 64, 201);\n    fadeInMask(300, 370); // runs the fade in mask\n    \n    fill(54, 64, 201, fade);\n    rect(0, 0, width, height); // fades out\n    \n    // Shadow Text behind\n    fill(0, 0, 0);\n    textSize(130);\n    textFont(f, 130);\n    \n    text(\"Hawkeye\", 20, 200);\n    // Text\n    fill(121, 21, 143);\n    text(\"Hawkeye\", 22, 203);\n\n    for (var i = 0; i < quiver.length; i++) {\n        quiver[i].run(); // run the arrows\n    }\n};\n\n\n\n\n\n\n\n",
+    "configVersion": 4,
+    "created": "2021-12-19T22:03:37.142017Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        7,
+        84
+      ],
+      [
+        160,
+        180
+      ]
+    ],
+    "id": "6675854623031296"
+  },
+  "slug": "spin-off-of-new-program",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 2,
+  "title": "Spin-off of \"New program\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"New program\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-new-program/5043365806653440",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

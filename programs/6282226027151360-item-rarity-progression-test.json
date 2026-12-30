@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-08-10T19:06:37.093783Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_591191977067394123422376",
+    "kaid": "kaid_591191977067394123422376",
+    "nickname": "Jarpletz",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/jarpletz/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6282226027151360",
+  "imagePath": "/computer-programming/item-rarity-progression-test/6282226027151360/4815270015090688.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3V67SUCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//a test in dynaimic frequencies of item rarities, for a game I'm developing in unity.\n\n//{\nvar start=false;\nframeRate(1);\nvar count=0;\nvar mouseClicked=function(){\n  start=true;  \n  \n};//}\n\nvar common=50;\nvar uncommon=25;\nvar rare=12.5;\nvar valuable=6.25;\nvar unique=3;\n\nvar ci=1;\nvar unci=1.14;\nvar ri=1.16;\nvar vi=1.19;\nvar ui=1.2;\n\n\n\n\n\ndraw= function() {\n    if(start){\n    common*=ci;\n    uncommon*=unci;\n    rare*=ri;\n    valuable*=vi;\n    unique*=ui;\n    \n    var total=common+uncommon+rare+valuable+unique;\n    common=common/total*400;\n    uncommon=uncommon/total*400;\n    rare=rare/total*400;\n    valuable=valuable/total*400;\n    unique=unique/total*400;\n    \n    if(common<100){\n        common=100;}\n    \n    count++;\n    }\n    \n    background(230, 230, 230);\n    fill(168, 168, 168);\n    rect(25,400,40,-common);\n     fill(38, 189, 98);\n    rect(75,400,40,-uncommon);\n     fill(61, 57, 184);\n    rect(125,400,40,-rare);\n     fill(163, 33, 163);\n    rect(175,400,40,-valuable);\n     fill(255, 221, 0);\n    rect(225,400,40,-unique);\n    fill(0);\n    text(count,10,20);\n};\n",
+    "configVersion": 4,
+    "created": "2021-08-10T19:14:54.813941Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        2,
+        9
+      ]
+    ],
+    "id": "4815270015090688"
+  },
+  "slug": "item-rarity-progression-test",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "Item rarity progression test",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Item rarity progression test",
+  "upVoted": false,
+  "url": "/computer-programming/item-rarity-progression-test/6282226027151360",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

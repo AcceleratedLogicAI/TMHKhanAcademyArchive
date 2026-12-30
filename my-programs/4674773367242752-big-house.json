@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-10-06T11:46:19.618521Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4674773367242752",
+  "imagePath": "/computer-programming/big-house/4674773367242752/4864355606052864.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNfv5_WmCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// grass\nvar drawGrassBackground = function() {\n    background(88, 148, 62);\n    stroke(72, 128, 50);\n    strokeWeight(1.5);\n    \n    for (var x = 0; x <= width; x += 20) {\n        line(x, 0, x, height);\n    }\n    \n    for (var y = 0; y <= height; y += 20) {\n        line(0, y, width, y);\n    }\n};\n\n// crate\nvar drawCrate = function(x, y, size) {\n    pushMatrix();\n    translate(x, y);\n    \n    stroke(35, 20, 15);\n    strokeWeight(2.5);\n    fill(215, 142, 80);\n    rect(0, 0, size, size, 4);\n    \n    fill(235, 175, 115);\n    rect(4, 4, size - 8, size - 8, 2);\n    \n    pushMatrix();\n    translate(size / 2, size / 2);\n    rotate(radians(-45));\n    fill(200, 125, 65);\n    stroke(35, 20, 15);\n    strokeWeight(2);\n    rect(-size * 0.35, -4, size * 0.7, 8, 2);\n    popMatrix();\n    \n    popMatrix();\n};\n\n// woodstack\nvar drawWoodStack = function(x, y, angle) {\n    pushMatrix();\n    translate(x, y);\n    rotate(radians(angle));\n    \n    stroke(35, 20, 15);\n    strokeWeight(2);\n    \n    var offsetsX = [-2, 2, -1, 1];\n    var offsetsY = [-12, -4, 4, 12];\n    \n    for (var i = 0; i < 4; i++) {\n        fill(115, 52, 38);\n        rect(-18 + offsetsX[i], offsetsY[i], 36, 10, 2);\n        \n        stroke(80, 32, 22);\n        strokeWeight(1.5);\n        line(-12 + offsetsX[i], offsetsY[i] + 5, 8 + offsetsX[i], offsetsY[i] + 5);\n        stroke(35, 20, 15);\n        strokeWeight(2);\n    }\n    \n    popMatrix();\n};\n\n// bighouse\nvar drawBigHouse = function(hx, hy) {\n    var hw = 300;\n    var hh = 260;\n    \n    // windows\n    stroke(35, 20, 15);\n    strokeWeight(3);\n    fill(52, 128, 150);\n    rect(hx + 30, hy - 14, 70, 20, 6);\n    rect(hx + 200, hy - 14, 70, 20, 6);\n    rect(hx + 30, hy + hh - 6, 70, 20, 6);\n    rect(hx + 200, hy + hh - 6, 70, 20, 6);\n    rect(hx - 14, hy + 40, 20, 50, 6);\n    rect(hx - 14, hy + 170, 20, 50, 6);\n\n    // outerwall\n    strokeWeight(4);\n    fill(95, 48, 30);\n    rect(hx, hy, hw, hh, 6);\n    \n    // innerfloor\n    fill(175, 115, 62);\n    rect(hx + 12, hy + 12, hw - 24, hh - 24);\n    \n\n    // maindoor\n    fill(232, 182, 118);\n    strokeWeight(2);\n    rect(hx + 138, hy + hh - 8, 36, 12, 2);\n    \n};\n\n// main\ndraw = function() {\n    drawGrassBackground();\n    drawBigHouse(50, 40);\n};",
+    "configVersion": 4,
+    "created": "2026-10-06T11:46:19.285395Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "4864355606052864"
+  },
+  "slug": "big-house",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "Big House",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Big House",
+  "upVoted": false,
+  "url": "/computer-programming/big-house/4674773367242752",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

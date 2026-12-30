@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-05-31T18:05:23.381445Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4671231069044736",
+  "imagePath": "/computer-programming/new-program/4671231069044736/6697892320952320.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKPk246mCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var Tent = function(x, y, col){\npushMatrix();\ntranslate(x, y);\n// Base\nnoStroke();\n// Top\nif (col === \"red\"){\nfill(255, 0, 0);}\nif (col === \"blue\"){\nfill(0, 0, 255);}\nif (col === \"green\"){\nfill(0, 255, 0);}\nif (col === \"teal\"){\nfill(0, 255, 255);}\nif (col === \"purple\"){\nfill(255, 0, 255);}\n\ntriangle(0, 0, 120, 0, 60, -62);\nrect(0, 0, 20, 100);\nrect(100, 0, 20, 100);\nrect(0, 0, 100, 20);\n\n// The Top of the Curtains\nfill(161, 161, 161);\narc(20, 20, 20, 50, 0, 90);\narc(100, 20, 20, 50, -270, -180);\n// Triangles\ntriangle(20, 100, 50, 100, 20, 40);\nstroke(0, 0, 0);\nstrokeWeight(2.5);\nline(20, 40, 30, 97.5);\nline(20, 40, 40, 97.5);\n\npushMatrix();\nscale(-1, 1);\ntranslate(-120, 0);\nnoStroke();\ntriangle(20, 100, 50, 100, 20, 40);\nstroke(0, 0, 0);\nstrokeWeight(2.5);\nline(20, 40, 30, 97.5);\nline(20, 40, 40, 97.5);\npopMatrix();\n\n// Beads?\nfill(255, 234, 117);\nellipse(22.5, 42.5, 5, 5);\nellipse(97.5, 42.5, 5, 5);\n\npopMatrix();\n};\nTent(20, 20, \"green\");",
+    "configVersion": 4,
+    "created": "2022-05-31T20:53:21.103639Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "6697892320952320"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/4671231069044736",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

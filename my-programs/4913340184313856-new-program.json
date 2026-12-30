@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-10-10T14:42:20.776398Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4913340184313856",
+  "imagePath": "/computer-programming/new-program/4913340184313856/5877789787471872.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOPCgpXdCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\nStarted**/\n// Variables\nvar scene = \"Game\";\nvar circleBtn = function(btnX, btnY, btnDiameter, r, g, b, sceneO){\n    noStroke();\n    // Dist Function\n    var distance = dist(mouseX, mouseY, btnX, btnY);\n    \n    // Ifs\n    if (distance <= btnDiameter/2 && mouseIsPressed){\n        fill(r, g, b);\n        scene = sceneO;\n        \n    } \n    \n    ellipse(btnX, btnY, btnDiameter, btnDiameter);};\nvar camX = 0;\nvar camY = 0;\nvar charW = 20;\nvar charH = 20;\nvar colX = 0;\nvar colY = 0;\nvar colW = 20;\nvar colH = 20;\n// Draw Function \ndraw = function() {\n    if (scene === \"Menu\"){\n    // Background\n    background(0, 12, 115);\n    circleBtn(300, 300, 150, 255, 255, 255, \"Game\");\n    circleBtn(100, 400, 100, 255, 255, 255, \"How\");\n    circleBtn(500, 400, 100, 255, 255, 255, \"Story\");\n    }\n    if (scene === \"Game\"){\n        background(0, 255, 26);\n        // Character\n        rect(width/2, height/2, charW, charH);\n        // Moving Around\n        if (keyIsPressed && keyCode === UP){\n            camY++;\n        }\n        if (keyIsPressed && keyCode === DOWN){\n            camY--;\n        }\n        if (keyIsPressed && keyCode === RIGHT){\n            camX--;\n        }\n        if (keyIsPressed && keyCode === LEFT){\n            camX++;\n        }\n        // Everything in the cam\n        rect(colX + camX, colY + camY, colW, colH);\n        // Collision\n        // UP\n        if (colX + camX >= 0){\n            // camY++;\n            text(\"collide\", 200, 20);\n        }\n        // Displays X and Y\n        fill(0, 0, 0);\n        text(camX + colX + \",\" + camY, 20, 20);\n    }\n    // How\n    if (scene === \"How\"){\n        // Background\n    background(0, 12, 115);\n    // Text\n    textSize(70);\n    fill(242, 255, 0);\n    text(\"Use the arrow keys\\nto move around \\nand mouse to \\nshoot\", 0, 60);\n    circleBtn(500, 500, 150, 255, 255, 255, \"Menu\");\n    }\n};\n",
+    "configVersion": 4,
+    "created": "2022-10-12T15:44:13.189352Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        4,
+        16
+      ]
+    ],
+    "id": "5877789787471872"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/4913340184313856",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

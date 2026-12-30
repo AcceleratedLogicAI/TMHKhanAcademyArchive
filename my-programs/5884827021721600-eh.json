@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2025-07-22T16:17:31.902532Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5884827021721600",
+  "imagePath": "/computer-programming/eh/5884827021721600/6737505463418880.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMeBgYe6Cgw",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"/>\n  <title>Eh</title>\n  <link href=\"https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap\" rel=\"stylesheet\">\n  <style>\n    body {\n      font-family: 'Roboto', sans-serif;\n      background: #f4f4f4;\n      color: #222;\n      line-height: 1.6;\n      margin: 0;\n      padding: 0;\n    }\n\n    header {\n      background: #1a1a1a;\n      color: white;\n      padding: 2rem;\n      text-align: center;\n    }\n\n    nav {\n      background: #333;\n      padding: 1rem;\n      text-align: center;\n    }\n\n    nav a {\n      color: #fff;\n      margin: 0 1rem;\n      text-decoration: none;\n      font-weight: bold;\n    }\n\n    nav a:hover {\n      text-decoration: underline;\n    }\n\n    .book {\n      padding: 3rem 2rem;\n      max-width: 800px;\n      margin: auto;\n      background: white;\n      margin-top: 2rem;\n      border-radius: 12px;\n      box-shadow: 0 4px 12px rgba(0,0,0,0.1);\n    }\n\n    h1, h2 {\n      text-align: center;\n      margin-bottom: 1rem;\n    }\n\n    h2 {\n      color: #444;\n    }\n\n    .chapter {\n      margin-top: 2rem;\n    }\n\n    .chapter-title {\n      font-weight: bold;\n      font-size: 1.1rem;\n      margin-bottom: 0.5rem;\n    }\n\n    footer {\n      text-align: center;\n      padding: 2rem;\n      background: #eee;\n      margin-top: 4rem;\n    }\n\n    @media (max-width: 600px) {\n      nav {\n        font-size: 0.9rem;\n      }\n    }\n  </style>\n</head>\n\n<body>\n\n  <header>\n    <h1>The Crescent Protocol Saga</h1>\n    <p>By TMH | Earth, Many Years from now — Five Books. One Truth.</p>\n  </header>\n\n  <nav>\n    <a href=\"#book1\">Book 1</a>\n    <a href=\"#book2\">Book 2</a>\n    <a href=\"#book3\">Book 3</a>\n    <a href=\"#book4\">Book 4</a>\n    <a href=\"#book5\">Book 5</a>\n  </nav>\n\n  <!-- Book 1 -->\n  <section id=\"book1\" class=\"book\">\n    <h2>📘 Book One: Shadows in the Megacity</h2>\n    <p><strong>Theme:</strong> Awakening in a Controlled Society</p>\n    <p><strong>Setting:</strong> New Manhattan Arcology, a vertical city-state of glass and silence.</p>\n\n    <div class=\"chapter\">\n      <div class=\"chapter-title\">Chapter 1: Noise in the Signal</div>\n      <p>Max discovers an archive of old-world footage while debugging a TMH system. It contains forbidden knowledge.</p>\n    </div>\n    <!-- Add more chapters here -->\n  </section>\n\n  <!-- Book 2 -->\n  <section id=\"book2\" class=\"book\">\n    <h2>📗 Book Two: Truth Beneath the Tower</h2>\n    <p><strong>Theme:</strong> Travel, Investigation, and Moral Conflict</p>\n    <p><strong>Setting:</strong> Cairo Underground, Sahel EcoZones, Istanbul Archives.</p>\n\n    <div class=\"chapter\">\n      <div class=\"chapter-title\">Chapter 1: Dispatch</div>\n      <p>Max is sent across the world, uncovering inconsistencies and half-truths spread by the regime.</p>\n    </div>\n    <!-- Add more chapters here -->\n  </section>\n\n  <!-- Book 3 -->\n  <section id=\"book3\" class=\"book\">\n    <h2>📙 Book Three: The Harmony Deception</h2>\n    <p><strong>Theme:</strong> Resistance and Revelation</p>\n    <p><strong>Setting:</strong> Atlas Mountains, Global Broadcast Zones.</p>\n\n    <div class=\"chapter\">\n      <div class=\"chapter-title\">Chapter 1: Atlas Base</div>\n      <p>Max joins a hidden movement of engineers, scholars, and believers working to restore truth and faith.</p>\n    </div>\n    <!-- Add more chapters here -->\n  </section>\n\n  <!-- Book 4 -->\n  <section id=\"book4\" class=\"book\">\n    <h2>📕 Book Four: Path of the Crescent</h2>\n    <p><strong>Theme:</strong> Faith, Growth, and Betrayal</p>\n    <p><strong>Setting:</strong> Reclaimed deserts, refugee sanctuaries, Crescent Strongholds.</p>\n\n    <div class=\"chapter\">\n      <div class=\"chapter-title\">Chapter 1: Masjids of Clay and Steel</div>\n      <p>The Crescent Network establishes free communities of worship and knowledge. Not everyone supports it.</p>\n    </div>\n    <!-- Add more chapters here -->\n  </section>\n\n  <!-- Book 5 -->\n  <section id=\"book5\" class=\"book\">\n    <h2>📒 Book Five: Jannah's Horizon</h2>\n    <p><strong>Theme:</strong> Sacrifice, Reward, and Eternal Peace</p>\n    <p><strong>Setting:</strong> Future Medina, Cairo, and the last sanctuary on Earth.</p>\n\n    <div class=\"chapter\">\n      <div class=\"chapter-title\">Chapter 1: Return to the Beginning</div>\n      <p>Max returns to the place of his awakening, only to find it under threat once more.</p>\n    </div>\n    <!-- Add more chapters here -->\n  </section>\n\n  <footer>\n    &copy; 2025 The Crescent Protocol | Written by [Your Name] | All Rights Reserved\n  </footer>\n\n</body>\n</html>\n",
+    "configVersion": 0,
+    "created": "2025-07-22T16:41:21.291587Z",
+    "editorType": "webpage",
+    "folds": [],
+    "id": "6737505463418880"
+  },
+  "slug": "eh",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "Eh",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Eh",
+  "upVoted": false,
+  "url": "/computer-programming/eh/5884827021721600",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

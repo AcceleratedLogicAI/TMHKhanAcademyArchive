@@ -1,0 +1,109 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-07-06T14:55:05.778573Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_185092050822085297348607",
+    "kaid": "kaid_185092050822085297348607",
+    "nickname": "HanzZaila",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/hanzzaila/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4723280481665024",
+  "imagePath": "/computer-programming/new-game/4723280481665024/5769862274662400.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKP6xvmxCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\nvar levelNumber = 0 ;\n\n//mouse\nvar xDis ;\nvar yDis ;\nvar magn ;\nvar xDir ;\nvar yDir ;\n\nvar playerArr = [] ;\nvar blockArr = [] ;\nvar objects = [ playerArr, blockArr ] ;\nobjects.remove = function () {\n    for ( var i = 0 ; i < this.length ; i ++ ) {\n        for ( var j = 0 ; j < this [i].length ; j ++ ) {\n            this[i].splice( j, this[i].length ) ;\n        }\n    }\n};\n\nvar keys = [] ;\nkeyPressed = function () {\n    keys [ keyCode ] = true ;\n} ;\nkeyReleased = function () {\n    keys [ keyCode ] = false ;\n} ;\n\nvar game = function () {\n    this.level = [\n        [\n                \"##########\",\n                \"#        #\",\n                \"# @      #\",\n                \"#        #\",\n                \"#        #\",\n                \"#        #\",\n                \"#        #\",\n                \"#        #\",\n                \"#        #\",\n                \"##########\",\n            ],\n        ] ;\n} ;\n\n//makes a new function\nvar g = new game () ;\nvar startgame = false ;\n\nvar player = function ( x, y ) {\n    this.x = x ;\n    this.y = y ;\n    this.xspeed = 0 ;\n    this.yspeed = 0 ;\n    this.holdmouse = 0 ;\n} ;\nplayer.prototype.draw = function() {\n    pushMatrix () ;\n        translate ( this.x, this.y ) ;\n        fill (255, 255, 255) ;\n        rect ( 0, 0, 16, 16 ) ;\n        \n        text ( this.xspeed, 0, -30 ) ;\n        \n        //mouse\n        xDis = ( -( width / 2 ) + mouseX ) ;\n        yDis = ( -( height / 2 ) + mouseY ) ;\n        magn = sqrt( xDis * xDis + yDis * yDis );\n        \n        if(this.holdmouse > 3 ) {\n            xDir = xDis / magn;\n            yDir = yDis / magn;\n        } else {\n            xDir = 0 ;\n            yDir = 0 ;\n        }\n        this.xspeed = xDir * 2.5 ;\n        this.yspeed = yDir * 2.5 ;\n        this.x += this.xspeed ;\n        this.y += this.yspeed ;\n        \n        if ( this.holdmouse < -2 ) {\n            this.holdmouse = -2 ;\n        } else {\n            this.holdmouse -- ;\n        }\n        \n        if (mouseIsPressed ) {\n            this.holdmouse = 5 ;\n        }\n    popMatrix () ;\n};\nplayerArr.add = function ( x, y ) {\n    this.push ( new player ( ( x * 16 ) , ( y * 16 ) ) ) ;\n} ;\nplayerArr.apply = function () {\n    for ( var i = 0 ; i < this.length ; i ++ ) {\n        this [i].draw () ;\n    }\n} ;\n\nvar block = function ( x, y, type ) {\n    this.x = x ;\n    this.y = y ;\n    this.type = type ;\n} ;\nblock.prototype.draw = function() {\n    pushMatrix () ;\n    translate ( this.x, this.y ) ;\n        fill (0, 0, 0) ;\n        rect ( 0, 0, 16, 16 ) ;\n    popMatrix () ;\n};\nblockArr.add = function ( x, y, type ) {\n    this.push ( new block ( ( x * 16 ) , ( y * 16 ), type ) ) ;\n} ;\nblockArr.apply = function () {\n    for ( var i = 0 ; i < this.length ; i ++ ) {\n        this [i].draw () ;\n    }\n} ;\n\ngame.prototype.loadmap = function () {//makes a grid and generates the map\n    for ( var i = 0 ; i < this.level [ levelNumber ].length ; i ++ ) {//y\n        for ( var j = 0 ; j < this.level [ levelNumber ][ i ].length ; j ++ ) {//x\n            switch ( this.level [ levelNumber ][ i ][ j ] ) {\n                case \"#\" :\n                    blockArr.add (  j, i, 1 ) ;//regular block\n                break ;\n                case \"@\" :\n                    playerArr.add ( j, i ) ;//regular block\n                break ;\n            }\n        }\n    }\n} ;\ngame.prototype.applylevels = function () {//applies the functions\n    background (99, 0, 99) ;\n    noStroke () ;\n    pushMatrix () ;\n    \n    for (var i = 0 ; i < playerArr.length ; i ++ ) {//puts player in middle\n    \n    translate ( -playerArr[ i ].x + width / 2 - 8 , -playerArr[ i ].y + height / 2 - 8 ) ;\n    \n    }\n    \n    for (var i = 0; i < objects.length; i++) {\n        objects[ i ].apply();\n    }\n    popMatrix () ;\n    \n    fill (255, 255, 255) ;\n    text ( \"mX:\" + mouseX, 30, 30 ) ;\n    text ( \"mY:\" + mouseY, 30, 48 ) ;\n    text ( \"xDis\" + xDis, 30, 66 ) ;\n    text ( \"yDis\" + yDis, 30, 84 ) ;\n} ;\n\ndraw = function() {//world function\n    \n    if ( !startgame ) {\n        g.loadmap () ;\n        startgame = true ;\n    }\n    g.applylevels () ;\n    \n};\n",
+    "configVersion": 4,
+    "created": "2022-07-06T15:54:33.072043Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        13,
+        19
+      ],
+      [
+        22,
+        24
+      ],
+      [
+        25,
+        27
+      ],
+      [
+        31,
+        42
+      ],
+      [
+        93,
+        95
+      ],
+      [
+        96,
+        100
+      ],
+      [
+        102,
+        106
+      ],
+      [
+        107,
+        113
+      ],
+      [
+        114,
+        116
+      ],
+      [
+        117,
+        121
+      ],
+      [
+        123,
+        136
+      ],
+      [
+        142,
+        146
+      ]
+    ],
+    "id": "5769862274662400"
+  },
+  "slug": "new-game",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New game",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New game",
+  "upVoted": false,
+  "url": "/computer-programming/new-game/4723280481665024",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

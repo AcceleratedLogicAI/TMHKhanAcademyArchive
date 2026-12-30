@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-25T20:06:01.946369Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5626403015835648",
+  "imagePath": "/computer-programming/new-program/5626403015835648/6252013387988992.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3I8KX_CQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//naigation\n    fill(161, 8, 8);\n    rect(750, 300, 20, 40);\n    rect(750, 339, 58, 18);\n    stroke(0, 0, 0);\n    strokeWeight(13);\n    rect(775, 363, 1, 12);\n    rect(759, 387, 31, 1);\n    noStroke();\n    fill(48, 150, 32);\n    rect(864, 267, 75, 75);\n    stroke(0, 0, 0);\n    strokeWeight(6);\n    line(817, 338, 813, 315);\n    line(816, 338, 825, 354);\n    line(825, 356, 827, 332);\n    line(820, 348, 820, 381);\n    noStroke();\n    fill(158, 6, 6);\n    ellipse(812, 309, 18, 18);\n    ellipse(825, 332, 18, 18);\n    fill(92, 82, 82);\n    rect(-35, -32, 306, 56);\n    rect(-35, -32, 56, 286);\n    rect(-35, 309, 56, 286);\n    rect(578, -32, 56, 286);\n    rect(580, 309, 56, 286);\n    rect(323, -32, 306, 56);\n    rect(-35, 578, 329, 56);\n    rect(347, 578, 290, 56);",
+    "configVersion": 4,
+    "created": "2021-05-25T20:06:14.538426Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "6252013387988992"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/5626403015835648",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

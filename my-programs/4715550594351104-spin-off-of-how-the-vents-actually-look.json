@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-09-22T13:26:03.248829Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4715550594351104",
+  "imagePath": "/computer-programming/spin-off-of-how-the-vents-actually-look/4715550594351104/5841450501193728.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOPwypiwCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "How the Vents Actually Look",
+    "url": "/computer-programming/how-the-vents-actually-look/6310939410251776"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// The Variable\nvar bean = function(r, g, b, x, y, ro){\npushMatrix();\ntranslate(x, y);\nrotate(ro);\n// Shadowing\nnoStroke();\nfill(140, 140, 140);\nellipse(163, 164, 50, 30);\n// The Backpack\nstroke(0, 0, 0);\nstrokeWeight(2);\nfill(r, g, b);\nrect(170, 116, 20, 40, 50);\n// The Legs\nrect(143, 137, 15, 33, 100);\nrect(166, 137, 15, 30, 100);\n// The Body\nrect(143, 110, 38, 45, 224);\n// The Legs 2\nnoStroke();\nfill(r, g, b);\nrect(145, 137, 13, 33, 100);\nrect(166, 137, 13, 30, 100);\n// The Light part\nfill(r + 40, g + 40, b + 40);\nrect(147, 113, 30, 36, 30);\n// Glass\nfill(0, 255, 255);\nbezier(148, 130, 142, 114, 174, 114, 172, 126);\nfill(255, 255, 255);\nrect(154, 119, 8, 4, 20);\npopMatrix();\n};\n// Background\nbackground(168, 168, 168);\n// The Background\nstroke(0, 0, 0);\nstrokeWeight(5);\nfor (var i = 0; i <= 400; i += 30){\n    fill(79, 79, 79);\n    rect(i, 0, 30, height);\n}\n// The Sign\nfill(255, 255, 255);\nrect(20, 20, 360, 100);\nfill(0, 0, 0);\ntextSize(30);\ntext(\"Welcome to the Vents\", 40, 50);\ntextSize(20);\ntext(\"Population: 1\", 40, 80);\n// Bean\nbean(20, 20, 20, 20, 20);\n",
+    "configVersion": 4,
+    "created": "2022-09-22T13:26:03.269184Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5841450501193728"
+  },
+  "slug": "spin-off-of-how-the-vents-actually-look",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"How the Vents Actually Look\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"How the Vents Actually Look\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-how-the-vents-actually-look/4715550594351104",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

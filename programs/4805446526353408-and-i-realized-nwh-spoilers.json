@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-03-29T05:04:24.232281Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_307253494732113319906984",
+    "kaid": "kaid_307253494732113319906984",
+    "nickname": "Zak ☆",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/shipplordd/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4805446526353408",
+  "imagePath": "/computer-programming/and-i-realized-nwh-spoilers/4805446526353408/6179474881167360.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMOp89DECAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//{\n/*\n    Made by - Addison\n    \n    I just watched Spiderman: No Way Home 2 days ago (Sunday) for the FIRST TIME and I LOVED     IT! IT WAS AMAZINGG! I'M STILL FREAKING OUT ABOUT IT!!\n    \n    I LOVED the Spidey trio with Tom, Andrew, Tobey's Peters, that was awesome and so           adorable!\n    \n    But WHYY did we have to make the whole world forget who Peter was?? I enjoying my           Spideychelle so much!!\n    \n    And Aunt May... (whimpers)\n    \n    Why does Marvel do this to our boy? He's so traumatized..\n    \n    But overall, I loved the movie!! I had to make a program, you know I had to.\n    \n    This program rings so much truth for me xD - Addison\n    \n    \"I keep yelling at you, Peter 2!\"\n    xD\n*/\n//}\n\n//{\nfill(0, 0, 0);\ntextSize(20);\ntextAlign(CENTER, CENTER);\ntextFont(createFont(\"Bahnschrift Bold\"));\n\nvar currentScene;\n\nvar drawScene1 =function(){    currentScene = 1;\n    background(255, 71, 71);\n    textSize(38);\n    fill(0, 0, 0);\n    text(\"When you thought\\nJohn F. Walker\\nwas the MCU \\ncharacter you\\nhated the most\",200,200);\n    fill(194, 0, 0);\n    text(\"When you thought\\nJohn F. Walker\\nwas the MCU \\ncharacter you\\nhated the most\",202,199);\n};\n\nvar drawScene2 =function() {\n    currentScene = 2;\n    background(247, 72, 72);\n    textSize(38);\n    fill(0, 0, 0);\n    text(\"Then you watch\\nNo Way Home..\",200,200);\n    fill(194, 0, 0);\n    text(\"Then you watch\\nNo Way Home..\",202,199);\n};\n\nvar drawScene3 =function() {\n    currentScene = 3;\n    background(255, 71, 71);\n    textSize(38);\n    fill(0, 0, 0);\n    text(\"And you realize..\",200,200);\n    fill(194, 0, 0);\n    text(\"And you realize..\",202,199);\n};\n\nvar drawScene4 =function() {\n    currentScene = 4;\n    background(247, 72, 72);\n    textSize(21);\n    fill(0, 0, 0);\n    text(\"That if Mysterio hadn't revealed Peter's\\nidentity, MIT would've accepted him, MJ\\nand Ned, Peter would never have gone to\\nStephen for the spell, they wouldn't have\\nmessed it up, Doc Ock, Green Goblin,\\nElectro, Lizard, Sandman would've\\nnever have come through, Aunt May\\nwouldn't have died, Peter wouldn't have\\nhad to make the entire world forget\\nhe exists and wouldn't have had to live\\nall alone with nobody to talk to about\\nANYTHING and EVERYTHING\",200,200);\n    fill(194, 0, 0);\n    text(\"That if Mysterio hadn't revealed Peter's\\nidentity, MIT would've accepted him, MJ\\nand Ned, Peter would never have gone to\\nStephen for the spell, they wouldn't have\\nmessed it up, Doc Ock, Green Goblin,\\nElectro, Lizard, Sandman would've\\nnever have come through, Aunt May\\nwouldn't have died, Peter wouldn't have\\nhad to make the entire world forget\\nhe exists and wouldn't have had to live\\nall alone with nobody to talk to about\\nANYTHING and EVERYTHING\",202,199);\n};\n\nvar drawScene5 =function(){\n    currentScene = 5;\n    background(255, 71, 71);\n    textSize(38);\n    fill(0, 0, 0);\n    text(\"2022 Update:\\nMysterio is now\\nthe most hated\\nMCU character\",200,200);\n    fill(194, 0, 0);\n    text(\"2022 Update:\\nMysterio is now\\nthe most hated\\nMCU character\",202,199);\n};\n\ndrawScene1();\n\nmouseClicked=function(){\n    if (currentScene === 1) {\n        drawScene2();\n    }\n    \n    else if(currentScene === 2) {\n        drawScene3();\n    }\n    \n    else if(currentScene === 3) {\n        drawScene4();\n    }\n    \n    else if(currentScene === 4) {\n        drawScene5();\n    }\n};\n//} CODE",
+    "configVersion": 4,
+    "created": "2022-03-29T05:11:08.590763Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        23,
+        99
+      ]
+    ],
+    "id": "6179474881167360"
+  },
+  "slug": "and-i-realized-nwh-spoilers",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 6,
+  "title": "And I Realized... (NWH SPOILERS)",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "And I Realized... (NWH SPOILERS)",
+  "upVoted": false,
+  "url": "/computer-programming/and-i-realized-nwh-spoilers/4805446526353408",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

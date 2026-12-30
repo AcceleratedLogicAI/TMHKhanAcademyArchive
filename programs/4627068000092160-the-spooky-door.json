@@ -1,0 +1,81 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-08-24T08:01:17.86875Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1078378520650574901650073",
+    "kaid": "kaid_1078378520650574901650073",
+    "nickname": "1001programmer1001",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/programmer1001/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4627068000092160",
+  "imagePath": "/computer-programming/the-spooky-door/4627068000092160/5541882721419264.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3Ds4mcCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\ntextAlign(CENTER, CENTER);\nrectMode(CENTER);\n\nvar upgrades = [];\nvar upgrade = function(i) {\n    this.i = i;\n    this.name = \"\";\n    this.cost = [[0, 0]];\n    this.unlocked = false;\n    \n    \n    \n    this.getI = function() {\n        \n    };this.getI();\n};\nfor (var i = 0; i < 30; i++) {\n    upgrades.push(new upgrade(i));\n}\n\nvar temp = [0, 0, 40];\nvar runT = function() {\n    temp[1]--;\n    if (temp[1] <= 0) {\n        temp[1] = temp[2];\n        temp[2] = floor(random(0, 4) * 3);\n        var r = floor(random(1));\n        if (r === 0) {\n            temp[0] = floor(random(0, 5)) * 15;\n        }\n    }\n};\nvar wallAxe = function() {\n    fill(61, 61, 61);\n    quad(315, 260, 339, 262, 337, 139, 314, 152);\n    fill(79, 46, 46);\n    quad(320, 255, 339, 255, 337, 139, 320, 152);\n    fill(120, 120, 120, temp[0] * 0.4);\n    quad(315, 260, 339, 262, 337, 139, 314, 152);\n    quad(320, 255, 339, 255, 337, 139, 320, 152);\n};\nvar lightFlicker = function() {\n    fill(180, 3, 3, temp[0]);\n    quad(152, 150, 248, 150, 270, 130, 130, 130);\n    \n    fill(56, 56, 56);\n    quad(191, 147, 203, 147, 206, 137, 189, 137);\n    fill(184, 184, 184, temp[0] * 2);\n    quad(195, 147, 199, 147, 202, 139, 192, 139);\n    stroke(41, 27, 2);\n    fill(66, 11, 11);\n    quad(113, 288, 122, 277, 117, 139, 107, 130);\n    noStroke();\n    fill(36, 36, 36);\n    ellipse(119, 217, 5, 10);\n    fill(80, 80, 80, temp[0] * 0.5);\n    quad(113, 288, 122, 277, 117, 139, 107, 130);\n    fill(120, 120, 120, temp[0] * 0.5);\n    ellipse(119, 217, 5, 10);\n    \n    wallAxe();\n    noStroke();\n};\nvar openDoor = [1.0, 0, 2000];\nvar d = 1.0;\nvar drawSpookyDoor = function() {\n    if (openDoor[1] < openDoor[2]) {\n        openDoor[1]++;\n    } else {\n        if (openDoor[0] > 0.1) {\n            openDoor[0]-= 0.005;\n        }\n        openDoor[1]++;\n        if (openDoor[1] > openDoor[2] + 500) {\n            d += d * 0.05;\n        }\n    }\n    pushMatrix();\n    translate(180, 227);\n    pushMatrix();\n    translate(19, -21);\n    scale(d);\n    fill(10 + temp[0] * 0.2);\n    ellipse(0, 0, 16, 15);\n    ellipse(0, 19, 14, 30);\n    fill(173, 16, 16);\n    ellipse(-3, -2, 2, 2);\n    ellipse(3, -2, 2, 2);\n    popMatrix();\n    popMatrix();\n    pushMatrix();\n    translate(187, 227);\n    scale(openDoor[0], 1);\n    fill(41, 29, 15);\n    quad(-5, -45, 22, -45, 23, 30, -3, 30);\n    if (frameCount % temp[2] < 8) {\n        fill(0, 0, 0);\n        ellipse(18, -7, 4, 4);\n    }\n    \n    fill(150, 50, 50, temp[0] * 0.7);\n    quad(-5, -45, 22, -45, 23, 30, -3, 30);\n    popMatrix();\n};\ndraw = function() {\n    runT();\n    background(153, 0, 0);\n    noStroke();\n    for (var i = 0; i < 100; i++) {\n        fill(0, 0, 0, 8 - i * 0.04);\n        rect(200, 200, i * 4, i * 4);\n    }\n    strokeWeight(2);\n    stroke(51, 0, 0, 150);\n    //stroke(255, 0, 0);\n    line(140, 140, 0, 0);\n    line(140, 260, 0, 400);\n    line(260, 140, 400, 0);\n    line(260, 260, 400, 400);\n    noStroke();\n    lightFlicker();\n    \n    \n    drawSpookyDoor();\n};\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+    "configVersion": 4,
+    "created": "2021-09-11T20:40:20.71906Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        5,
+        16
+      ],
+      [
+        22,
+        32
+      ],
+      [
+        33,
+        41
+      ],
+      [
+        42,
+        63
+      ],
+      [
+        105,
+        125
+      ]
+    ],
+    "id": "5541882721419264"
+  },
+  "slug": "the-spooky-door",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 29,
+  "title": "The Spooky Door",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "The Spooky Door",
+  "upVoted": false,
+  "url": "/computer-programming/the-spooky-door/4627068000092160",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

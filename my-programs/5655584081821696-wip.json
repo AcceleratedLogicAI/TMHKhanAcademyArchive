@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2025-07-22T16:53:29.524187Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5655584081821696",
+  "imagePath": "/computer-programming/wip/5655584081821696/5461613627949056.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMfBlPeFCgw",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"/>\n  <title>WIP</title>\n  <link href=\"https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap\" rel=\"stylesheet\">\n  <style>\n    body {\n      font-family: 'Roboto', sans-serif;\n      background: #f5f5f5;\n      color: #222;\n      margin: 0;\n      padding: 0;\n    }\n\n    header {\n      background-color: #1e1e1e;\n      color: white;\n      padding: 2rem 1rem;\n      text-align: center;\n    }\n\n    main {\n      max-width: 800px;\n      margin: 2rem auto;\n      padding: 2rem;\n      background: white;\n      border-radius: 12px;\n      box-shadow: 0 0 12px rgba(0,0,0,0.1);\n    }\n\n    h1 {\n      font-size: 2rem;\n      margin-bottom: 1rem;\n    }\n\n    p {\n      line-height: 1.8;\n      margin-bottom: 1.5rem;\n    }\n\n    img {\n      display: block;\n      max-width: 100%;\n      height: auto;\n      margin: 2rem auto;\n      border-radius: 8px;\n      box-shadow: 0 4px 12px rgba(0,0,0,0.15);\n    }\n\n    blockquote {\n      background: #f9f9f9;\n      border-left: 6px solid #ccc;\n      margin: 2rem 0;\n      padding: 1rem 1.5rem;\n      font-style: italic;\n    }\n\n    code {\n      background: #eee;\n      padding: 0.2rem 0.4rem;\n      border-radius: 4px;\n      font-family: monospace;\n    }\n\n    footer {\n      background: #e0e0e0;\n      text-align: center;\n      padding: 2rem;\n      font-size: 0.9rem;\n      color: #444;\n      margin-top: 3rem;\n    }\n    .indent {\n        text-indent: 2em;\n    }\n  </style>\n</head>\n\n<body>\n\n  <header>\n    <h1>The Crescent Code</h1>\n    <p>Chapter 1: The Awakening</p>\n  </header>\n\n  <main>\n    <p><p class=\"indent\">For so many years, I've waited to share this story. But I think now is the correct time. I've lived a life of secrecy, but today I have to tell my story.<br><p class=\"indent\">So it all started on a clear autumn day. I was riding home from school on a hoverbike through the neat streets of Conslathian. Life could never be better. In school, we were taught how our forefathers rid the world of something called \"culture\" and civilized the entire world. It was pretty inspiring, how \n    </p>\n\n    \n\n    <blockquote>\n      This can be a powerful quote, internal thought, or moral reflection from the protagonist.\n    </blockquote>\n\n    <p>You can also highlight <code>important details</code> with inline code styling or bold/italic formatting.</p>\n  </main>\n\n  <footer>\n    &copy; 2025 Your Name — Story Saga Project\n  </footer>\n\n</body>\n</html>\n",
+    "configVersion": 0,
+    "created": "2025-07-22T17:04:39.243367Z",
+    "editorType": "webpage",
+    "folds": [],
+    "id": "5461613627949056"
+  },
+  "slug": "wip",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "WIP",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "WIP",
+  "upVoted": false,
+  "url": "/computer-programming/wip/5655584081821696",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

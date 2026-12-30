@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-02-19T21:56:13.936665Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_900163032076602341489733",
+    "kaid": "kaid_900163032076602341489733",
+    "nickname": "ℂ𝕠𝕣𝕚𝕟 𝔽𝕚𝕤𝕥 ✝",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/corinfist/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5957612391677952",
+  "imagePath": "/computer-programming/lego-logo/5957612391677952/5728497361272832.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMPSq83KCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "function Lego_Logo_Outline(x,y,s){\n    pushMatrix();\n        translate(x,y);\n        scale(s);\n        translate(-200,-200);\n        stroke(0, 0, 0);\n        strokeWeight(1);\n        fill(255, 0, 0);\n        rectMode(CENTER);\n        rect(200,200,300,300);\n        noFill();\n        strokeWeight(2);\n        ellipse(334,137,15,15);\n        fill(0, 0, 0);\n        textAlign(CENTER,CENTER);\n        textFont(createFont(\"Arial Italic\"),11);\n        text(\"R\",334,137);\n        \n        noStroke();\n        fill(255, 208, 0);\n        //Yello\n        beginShape();\n            vertex(144, 143);\n            bezierVertex(144, 143, 122, 119, 93, 148);\n            bezierVertex(69, 189, 65, 214, 64, 231);\n            bezierVertex(62, 231, 66, 281, 124, 256);\n            bezierVertex(147, 269, 164, 262, 178, 255);\n            bezierVertex(210, 273, 234, 255, 241, 250);\n            bezierVertex(255, 264, 294, 277, 322, 231);\n            bezierVertex(339, 201, 338, 175, 339, 165);\n            bezierVertex(332, 141, 308, 120, 266, 144);\n            bezierVertex(245, 127, 221, 134, 203, 141);\n            bezierVertex(180, 125, 155, 136, 148, 140);\n        endShape(CLOSE);\n        //black\n        fill(0, 0, 0);\n        beginShape();\n            vertex(140, 157);\n            bezierVertex(140, 157, 142, 138, 116, 142);\n            bezierVertex(103, 144, 90, 159, 72, 218);\n            bezierVertex(68, 245, 75, 254, 98, 255);\n            bezierVertex(108, 256, 119, 252, 124, 246);\n            bezierVertex(137, 259, 152, 256, 162, 254);\n            bezierVertex(171, 250, 175, 249, 179, 245);\n            bezierVertex(196, 266, 230, 254, 242, 238);\n            bezierVertex(254, 265, 286, 256, 297, 250);\n            bezierVertex(317, 236, 322, 208, 323, 208);\n            bezierVertex(330, 194, 334, 170, 329, 158);\n            bezierVertex(321, 147, 314, 139, 293, 142);\n            bezierVertex(293, 142, 278, 141, 269, 152);\n            bezierVertex(264, 161, 263, 153, 255, 145);\n            bezierVertex(240, 141, 216, 137, 203, 152);\n            bezierVertex(194, 137, 160, 136, 143, 153);\n        endShape(CLOSE);\n        \n        //White text\n        fill(255, 255, 255);\n        beginShape();\n            vertex(123, 150);\n            bezierVertex(123, 150, 110, 146, 101, 167);\n            bezierVertex(86, 195, 82, 213, 79, 226);\n            bezierVertex(79, 226, 74, 251, 102, 247);\n            bezierVertex(119, 245, 131, 228, 118, 221);\n            bezierVertex(118, 221, 112, 219, 105, 221);\n            bezierVertex(115, 197, 126, 177, 129, 167);\n            bezierVertex(132, 155, 129, 153, 127, 151);\n        endShape(CLOSE);\n        \n        \n        beginShape();\n            vertex(173, 150);\n            bezierVertex(173, 150, 155, 148, 145, 165);\n            bezierVertex(137, 184, 128, 202, 126, 218);\n            bezierVertex(122, 246, 148, 254, 169, 242);\n            bezierVertex(185, 228, 176, 213, 149, 221);\n            bezierVertex(152, 216, 150, 213, 154, 207);\n            bezierVertex(167, 210, 181, 208, 181, 190);\n            bezierVertex(176, 182, 165, 185, 162, 186);\n            bezierVertex(162, 186, 164, 179, 166, 174);\n            bezierVertex(173, 174, 176, 174, 183, 174);\n            bezierVertex(197, 172, 205, 151, 180, 150);\n        endShape(CLOSE);\n        \n        \n        beginShape();\n            vertex(233, 170);\n            bezierVertex(233, 170, 229, 167, 222, 172);\n            bezierVertex(215, 184, 210, 197, 206, 211);\n            bezierVertex(201, 222, 208, 232, 218, 220);\n            bezierVertex(222, 217, 223, 213, 223, 210);\n            bezierVertex(219, 209, 210, 206, 219, 195);\n            bezierVertex(223, 188, 239, 187, 244, 193);\n            bezierVertex(250, 197, 246, 214, 241, 223);\n            bezierVertex(232, 239, 220, 252, 194, 246);\n            bezierVertex(176, 237, 180, 221, 184, 201);\n            bezierVertex(192, 182, 198, 167, 206, 160);\n            bezierVertex(205, 161, 213, 151, 224, 151);\n            bezierVertex(224, 151, 235, 148, 247, 152);\n            bezierVertex(247, 152, 259, 155, 257, 166);\n            bezierVertex(257, 174, 255, 180, 249, 184);\n            bezierVertex(245, 185, 239, 186, 235, 184);\n            bezierVertex(230, 182, 232, 176, 233, 173);\n        endShape(CLOSE);\n        \n        \n        beginShape();\n            vertex(295, 170);\n            bezierVertex(295, 170, 298, 159, 300, 150);\n            bezierVertex(315, 150, 325, 158, 322, 179);\n            bezierVertex(316, 206, 311, 220, 303, 230);\n            bezierVertex(291, 250, 274, 247, 265, 247);\n            bezierVertex(246, 240, 248, 224, 252, 207);\n            bezierVertex(259, 178, 267, 165, 275, 157);\n            bezierVertex(283, 152, 287, 151, 294, 150);\n            bezierVertex(297, 150, 298, 150, 299, 150);\n            bezierVertex(308, 156, 301, 164, 294, 171);\n            bezierVertex(293, 165, 285, 181, 282, 189);\n            bezierVertex(279, 199, 276, 206, 274, 214);\n            bezierVertex(272, 221, 273, 228, 280, 224);\n            bezierVertex(286, 221, 291, 205, 296, 191);\n            bezierVertex(300, 181, 302, 170, 297, 170);\n        endShape();\n    popMatrix();\n}\n\nLego_Logo_Outline(200,200,1);\n\n\n\n\n\n",
+    "configVersion": 4,
+    "created": "2022-02-19T22:19:39.319255Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        0,
+        123
+      ]
+    ],
+    "id": "5728497361272832"
+  },
+  "slug": "lego-logo",
+  "spinoffCount": 2,
+  "sumVotesIncremented": 54,
+  "title": "Lego Logo",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Lego Logo",
+  "upVoted": false,
+  "url": "/computer-programming/lego-logo/5957612391677952",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

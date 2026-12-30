@@ -1,0 +1,81 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-26T11:10:26.372695Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_394880261841472242894583",
+    "kaid": "kaid_394880261841472242894583",
+    "nickname": "RyanSivam1",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/ThisProfileIsMine/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6103667700613120",
+  "imagePath": "/computer-programming/a-message-to-all/6103667700613120/6244728049713152.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2IjujrCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/***\n\nHey guys\n\nA quickie here, around 20 mins\n\nStay safe :)\n\n-RyanSivam1\n(Pranav)\n\nSub:\nhttps://www.khanacademy.org/computer-programming/sub-page-ryansivam1/6626752582205440\n\nEdit:\nWow, 40 votes in the first day!\n141 votes o.O Highest voted program of mine till date\n\n***/\n\n/***Vars***/\n//Logo\nvar x1 = 600,x2 = -200;\nvar y1 = -400,y2 = 800;\nvar opa1 = 0,timer = 0;\nvar r1 = 0;\n\n//Text\nvar texts = [\n    \"Hi guys.\\n\\n\\n[Click to continue]\",\n    \"Okay, anyway, let's start.\",\n    \"So, I think this is to inform you of-\\n\\n1) I am coming back to Khan,\\nfor 6 days including today, and\\n2)I am going to redo my Christmas\\nplatformer which flopped\\n\\nBIG TIME\",\n    \"Before that, I would like to say-\",\n    \"Thank you\",\n    \"For in these less than cheerful times\\nespecially in India\\nyou have occupied my mind\\nwith less earth-shattering stuff\\nsuch as...\",\n    \"...\\nmost of you courting controversies\\n...\",\n    \"...\\nsome legends leaving\\n...\",\n    \"...\\nnew ones taking their place\\n...\",\n    \"... and so much more,\\nso thank you :)\",\n    \"Then, back to business...\",\n    \"I will be here for 6 days\\nand then most probably\\nleave coding in Khan for good.\",\n    \"So, let's make this\\nweek full of joy :)\",\n    \"I ask all YOU coders...\",\n    \"To make the cheeriest\\nprograms you can\",\n    \"No rewards...\",\n    \"No judges...\\n\\n(Myself included)\",\n    \"just you making the world\\njust a little bit happier \",\n    \"To help, keep lofi or\\nsomething, i dunno\",\n    \"😁😁\",\n    \"Yeah, that's made this cheerful :)\",\n    \"I will be releasing a remastered\\nversion of the christmas platformer\\non my side :)\",\n    \"So, I guess that's it\",\n    \"Stay safe\",\n    \"And don't let ANYTHING\\nkeep your chin down\\nTry and Strive\",\n    \"You can do Anything.\",\n    \"Pranav Out\",\n    \"Sidenote - That's my real name\",\n    \"Goodbye\",\n    \"[Starts from beginning\\nnext click]\",\n];\nvar speed = 0;\nvar txt = 0;\nvar thing = false;\nvar lne = \"\";\n\n//User interaction - mouse\nvar click = false;\n\n/*** Environment ***/\nsmooth();\nframeRate(60);\ntextFont(createFont(\"Verdana\"));\ntextAlign(CENTER,CENTER);\n\n/*** Logo Functions ***/\nvar hexagon = function(x,y,s,r,col1,col2,col3,strokeweight){\n    stroke(0);\n    strokeWeight(strokeweight);\n    pushMatrix();\n    translate(x,y);\n    scale(s);\n    rotate(r);\n    fill(col1);\n    quad(-30,-51,30,-51,60,0,0,0);\n    fill(col2);\n    quad(60,0,30,51,-30,51,0,0);\n    fill(col3);\n    quad(-30,51,-60,0,-30,-51,0,0);\n    popMatrix();\n};\nvar logo = function(){\n    background(255);\n    \n    //Big\n    hexagon(x2,200,2,r1,color(0,255,255),color(0,0,255),color(0,127.5,255),0.5);\n    //Small\n    hexagon(x1,200,1,r1 + 60,color(0,127.5,255),color(0,255,255),color(0,0,255),1);\n    \n    //Text\n    fill(0);\n    textAlign(CENTER,CENTER);\n    textFont(createFont(\"serif\"),35);\n    text(\"RyanSivam1\",100,y1);\n    text(\"Enterprises\",300,y2);\n    \n    //Fade\n    fill(0,opa1);\n    rect(-5,-5,405,405);\n    \n    fill(255,opa1);\n    textFont(createFont(\"trebuchet ms\"),35);\n    if(timer < 550){\n        text(\"Presents\",200,200);\n    }else if(timer >= 550 && timer < 570){\n        text(\"Presents.\",200,200);\n    }else if(timer >= 570 && timer < 590){\n        text(\"Presents..\",200,200);\n    }else if(timer >= 590){\n        text(\"Presents...\",200,200);\n    }\n    \n    //Animation part\n    if(x1 > 200){\n        x1 -= 5;\n        x2 += 5;\n    }else{\n        x1 -= 0;\n        x2 += 0;\n        r1 += 1;\n    }\n    \n    if(y1 < 350){\n        y1 += 3;\n        y2 -= 3;\n    }\n    \n    if(timer > 280 && timer < 550){\n        opa1 += 1;\n    }\n};\n\n\ndraw = function() {\n    \n    if(timer < 620){\n        background(255);\n        logo();\n    }else{\n        background(255);\n        \n        //Text cycle\n        pushStyle();\n        textAlign(CENTER,CENTER);\n        fill(0);\n        if(txt === 0){\n            textSize(25);\n        }else{\n            textSize(20);\n        }\n        text(texts[txt].substring(0,speed) + lne,200,200);\n        popStyle();\n        \n        //Animation\n        if(click && speed === texts[txt].length){\n            thing = true;\n        }\n        \n        if(!thing){\n            speed += 0.6;\n        }else{\n            speed -= 1;\n        } \n        \n        if(frameCount%80 < 40){\n            lne = \"|\";\n        }else{\n            lne = \"\";\n        }\n        \n        if(speed < 0){\n            speed = 0;\n            thing = false;\n            \n            if(txt === texts.length - 1){\n                txt = 0;\n            }else{\n                txt++;\n            }\n            \n        }\n        \n        //Constraining of speed\n        speed = constrain(speed,0,texts[txt].length);\n        \n    }\n    \n\tclick = false;\n\ttimer++;\n};\n\n/*** User Interaction ***/\nfunction mouseClicked(){\n    click = true;\n}\n",
+    "configVersion": 4,
+    "created": "2021-05-28T07:18:21.511616Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        28,
+        59
+      ],
+      [
+        75,
+        89
+      ],
+      [
+        90,
+        139
+      ],
+      [
+        142,
+        198
+      ],
+      [
+        201,
+        203
+      ]
+    ],
+    "id": "6244728049713152"
+  },
+  "slug": "a-message-to-all",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 129,
+  "title": "A message to all...",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "A message to all...",
+  "upVoted": false,
+  "url": "/computer-programming/a-message-to-all/6103667700613120",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

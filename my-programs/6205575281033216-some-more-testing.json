@@ -1,0 +1,102 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-10-20T12:46:50.460145Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6205575281033216",
+  "imagePath": "/computer-programming/some-more-testing/6205575281033216/4679635191250944.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIOygf6CCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "AI die,",
+    "url": "/computer-programming/ai-die/6145014191046656"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//AI Testing\n// Vars\nvar killCount = 0;\n\nfunction Bean (color) {\n    this.px = 200;\n    this.py = 200;\n    this.goto = floor(random(0, this.locations.length));\n    this.color = color;\n    this.direction = \"left\";\n    this.alive = true;\n}\n\nBean.prototype.image = (function() {\n    // var osb = createGraphics(0, 135, P2D);\n    \n    // osb.translate(5, 0);\n    background(0, 0);\n    fill(255, 0, 0);\n    pushMatrix();\n    translate(10, 10);\n    scale(83 / 400);\n    \n    stroke(0, 0, 0);\n    strokeWeight(10);\n    fill(128, 11, 41);\n    rect(73,113,55,82,10);//leg 128\n    rect(3,106,53,82,10);//leg 56\n    \n    \n    rect(112,35,53,90,33);//tank 165\n    \n    rect(0, 0,129,152,50);//body shading/base 129\n    fill(195, 16, 17);\n    arc(66,34,123,120,180,386);//head\n    noStroke();\n    ellipse(66,63,115,148); //body light\n    \n    stroke(0, 0, 0);\n    strokeWeight(10);\n    fill(153, 203, 203);\n    \n    rect(-5,24,89,49, 40);//window in suit\n    noStroke();\n    fill(255, 255, 255);\n    rect(8,36,38,10,10);//light on window\n    fill(195, 16, 17);\n    rect(135,42,19,18,10);\n    \n    fill(128, 11, 41);\n    rect(77,135,47,57,10);//leg\n    rect(113,107,11,57,10);//leg\n    rect(6,141,47,44,10);//leg\n    rect(6,108,17,44,10);//leg\n    popMatrix();\n    return get();\n})();\n\nBean.prototype.locations = [[100, 200],[100, 300],[200,200],[50,100],[350,300],[300,90],[100,281],[271,261],[126,182]];\n\nBean.prototype.move = function () {\n    if(this.px > this.locations[this.goto][0]){\n        this.px -= 3;\n    }\n    \n    if(this.px < this.locations[this.goto][0]){\n        this.px += 3;\n    }\n    \n    if(this.py > this.locations[this.goto][1]){\n        this.py -= 3;\n    }\n    \n    if(this.py < this.locations[this.goto][1]){\n        this.py += 3;\n    }\n    \n    if(dist(this.px, this.py, this.locations[this.goto][0], this.locations[this.goto][1]) <= 3){\n        this.goto = floor(random(0, this.locations.length));\n    }\n};\n\nBean.prototype.draw = function () {\n    if (this.alive) {\n        this.move();\n        if (this.px > this.locations[this.goto][0]) {\n            this.direction = \"right\";\n            image(this.image, this.px, this.py);\n        } else {\n            this.direction = \"left\";\n            pushMatrix();\n                translate(this.px + 48, this.py);\n                scale(-1, 1);\n                image(this.image, 0, 0);\n            popMatrix();\n        }\n        \n        fill(255, 0, 0);\n        ellipse(this.locations[this.goto][0], this.locations[this.goto][1], 5, 5);\n    } else {\n        fill(0);\n        text(\"Here lies bean\", this.px, this.py);\n    }\n};\n\nBean.prototype.checkDead = function (player) {\n    if (this.px >= player.px - 100 && this.px <= player.px + 100 && this.py >= player.py - 100 && this.py <= player.py + 100) {\n        this.alive = false;\n        killCount = killCount + 1;\n        \n    }\n};\n\nvar lobby = [];\nfor (var i = 0; i < 8; i++) {\n    lobby.push(new Bean(color(255)));\n}\n\nvar inputs = {};\n\nvar player = new Bean(color(105, 101, 224));\nplayer.coolDown = 300;\nplayer.draw = function () {\n    fill(0);\n    text(this.coolDown, 15, 40);\n    \n    this.coolDown--;\n    if (this.direction === \"left\") {\n        image(this.image, this.px, this.py);\n    } else {\n        pushMatrix();\n            translate(this.px + 48, this.py);\n            scale(-1, 1);\n            image(this.image, 0, 0);\n        popMatrix();\n    }\n    if  (this.coolDown <= 0){\n        this.coolDown = 0;\n    }\n    fill(9, 0, 255);\n    triangle(this.px + 10, this.py - 15, this.px + 40, this.py - 15, this.px + 25, this.py);\n};\n\nplayer.findClosestBean = function (arrayOfBeans) {\n    var closest = 0,\n        closestdist = Infinity,\n        bean,\n        iter;\n    \n    for (var i = 0; i < arrayOfBeans.length; i++) {\n        bean = arrayOfBeans[i];\n        iter = dist(bean.px , bean.py, this.px, this.py);\n        if (bean.alive && iter < closestdist) {\n            closest = i;\n            closestdist = iter;\n        }\n    }\n    \n    return arrayOfBeans[closest];\n};\n\n\n\nplayer.move = function () {\n    if (inputs.w || inputs[UP]) {\n        this.py -= 3;\n    }\n    \n    if (inputs.s || inputs[DOWN]) {\n        this.py += 3;\n    }\n    \n    if (inputs.a || inputs[LEFT]) {\n        this.direction = \"left\";\n        this.px -= 3;\n    }\n    \n    if (inputs.d || inputs[RIGHT]) {\n        this.direction = \"right\";\n        this.px += 3;\n    }\n    \n    if (inputs[\" \"] && this.coolDown <= 0) {\n        var closestBean = this.findClosestBean(lobby);\n        this.px = closestBean.px;\n        this.py = closestBean.py;\n        closestBean.checkDead(this);\n        this.coolDown = 300;\n    }\n};\n\nkeyPressed = function () {\n    inputs[key.toString().toLowerCase()] = inputs[keyCode] = true;\n};\n\nkeyReleased = function () {\n    inputs[key.toString().toLowerCase()] = inputs[keyCode] = false;\n};\n\ndraw = function () {\n    background(255);\n    // Kill Count\n    text(killCount, 20, 20);\n    if (killCount === 8){\n        killCount = \"yay\";\n    }\n    lobby.forEach(\n        function (e) {\n            e.draw();\n        }\n    );\n    \n    player.move();\n    player.draw();\n};\n\n",
+    "configVersion": 4,
+    "created": "2021-10-20T15:12:49.198163Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        4,
+        11
+      ],
+      [
+        13,
+        56
+      ],
+      [
+        60,
+        80
+      ],
+      [
+        82,
+        103
+      ],
+      [
+        105,
+        111
+      ],
+      [
+        114,
+        116
+      ],
+      [
+        122,
+        141
+      ],
+      [
+        143,
+        159
+      ],
+      [
+        163,
+        189
+      ]
+    ],
+    "id": "4679635191250944"
+  },
+  "slug": "some-more-testing",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Some more testing",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Some more testing",
+  "upVoted": false,
+  "url": "/computer-programming/some-more-testing/6205575281033216",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

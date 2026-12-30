@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-06T12:32:12.206424Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6066284817465344",
+  "imagePath": "/computer-programming/hes-saved/6066284817465344/6628307863257088.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJv9j6jjCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// tried a easier version of pixel art :o\n// gib me some ideas on what to make next cuz I'm bored\nvar a = 400;\nvar a1 = 1;\nvar t = 0;\ndraw = function() {\na -= a1;   \na1 += 0.1;\nt++;\nbackground(255, 255, 255);\nscale(width/400, height/a);\nvar Art = function (x, y){\n\nvar PxlArt=[\n\"-----------------\",\n\"-----------------\",\n\"-----------------\",\n\"-----------------\",\n\"------yyyyyy-----\",\n\"------yyyyyy-----\",\n\"------ybyyby-----\",\n\"------ybyyby-----\",\n\"------yyooyy-----\",\n\"------yyooyy-----\",\n\"------yyyyyy-----\"\n];\n\nfor (var i = 0; i < PxlArt.length; i++) {\nvar PxlColors = PxlArt[i];\n    for (var c = 0; c < PxlArt[i].length; c += 1){\n        \n        var PixelSize = 20;\n        noStroke();\n        var pixel = PxlColors[c];\n        switch(pixel) {\n            case \"-\":\n                fill(255, 255, 255); // background\n                break;\n                case \"o\":\n                fill(245, 87, 14); //orange\n                break;\n                case \"y\":\n                fill(250, 250, 8); //yellow\n                break;\n                case \"b\":\n                fill(5, 0, 0); //black\n        }\n                rect((c * PixelSize) + x, (i * PixelSize) + y, PixelSize+1, PixelSize+1);\n    }\n}\n};\nArt(20,20);\n\npopMatrix();\nif (t > 200){\n    \n    image(getImage(\"creatures/Winston\"), 100, 100, 150, 150);\n}\n};",
+    "configVersion": 0,
+    "created": "2024-08-06T12:37:41.305941Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "6628307863257088"
+  },
+  "slug": "hes-saved",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "He's Saved!",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "He's Saved!",
+  "upVoted": false,
+  "url": "/computer-programming/hes-saved/6066284817465344",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

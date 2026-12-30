@@ -1,0 +1,69 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-17T15:45:02.309699Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_3409445036296964226947053",
+    "kaid": "kaid_3409445036296964226947053",
+    "nickname": "Nightwaves [INACTIVE]",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/NightwaveStudios/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4887095978409984",
+  "imagePath": "/computer-programming/new-program/4887095978409984/5395325672407040.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJuem5nXCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "noStroke();\nscale(1.5);\n\n/** Player **/\nfunction player() {\n    \n//Head\nfill(255, 204, 84);\nellipse(50, 50, 30, 30);\n\n//Back Arm\npushMatrix();\nfill(255, 204, 84);\nrotate(50);\nrect(80, 20, 10, 20, 50);\nfill(130, 130, 130);\nrect(80, 35, 10, 10);\npopMatrix();\n\n//Legs\npushMatrix();\nrotate(5);\nfill(255, 204, 84);\nrect(45, 95, 10, 27.5, 50);\nfill(130, 130, 130);\nrect(45, 115, 10, 10);\npopMatrix();\n\npushMatrix();\nrotate(-10);\nfill(255, 204, 84);\nrect(35, 105, 10, 27.5, 50);\nfill(130, 130, 130);\nrect(35, 125, 10, 10);\npopMatrix();\n\n//Shirt\nfill(250, 84, 47);\nrect(35, 62.5, 30, 40, 10);\n\n//Front Arm\npushMatrix();\nfill(255, 204, 84);\nrotate(-50);\nrect(-30, 90, 10, 35, 50);\nfill(130, 130, 130);\nrect(-30, 115, 10, 10);\npopMatrix();\n\n}\nplayer();\n\n/** Plane **/\nfunction plane() {\npushMatrix();\nrotate(90);\ntranslate(-50, -150);\n//Body\nellipse(150, 150, 20, 110);\n\n//Wings\npushMatrix();\ntranslate(300, 280);\nrotate(180);\ntriangle(150, 150, 250, 130, 50, 130);\npopMatrix();\n\n//Propeller\nrect(125, 95, 50, 2);\n\n//Back\nrect(135, 200, 30, 10);\npopMatrix();\n}\nplane();\n\n/** Coin **/\nfunction coin() {\n    fill(255, 200, 3);\n    ellipse(200, 50, 15, 15);\n    fill(0, 0, 0);\n    textFont(\"\", 8);\n    text(\"$\", 198, 52.5);\n}\ncoin();",
+    "configVersion": 0,
+    "created": "2024-07-17T19:29:09.751179Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        4,
+        49
+      ],
+      [
+        77,
+        83
+      ]
+    ],
+    "id": "5395325672407040"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 3,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/4887095978409984",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

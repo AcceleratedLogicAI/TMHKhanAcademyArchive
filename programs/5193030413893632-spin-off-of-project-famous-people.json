@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-11-17T02:39:26.501818Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_481802608512872365097525",
+    "kaid": "kaid_481802608512872365097525",
+    "nickname": "pamela ❤",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/pamela/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/sql-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5193030413893632",
+  "imagePath": "/computer-programming/spin-off-of-project-famous-people/5193030413893632/4712682211033088.png",
+  "isOwner": false,
+  "isProjectOrFork": true,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIPpieGcCQw",
+  "newUrlPath": "/computer-programming/new/sql",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Project: Famous people",
+    "url": "/computing/computer-programming/sql/relational-queries-in-sql/pp/project-famous-people"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "CREATE TABLE artists (\n    id INTEGER PRIMARY KEY AUTOINCREMENT, \n    stage_name TEXT,\n    real_name TEXT\n); \n\nINSERT INTO artists (stage_name, real_name) VALUES (\"Lil Nas X\", \"Montero Lamar Hill\");\nINSERT INTO artists (stage_name, real_name) VALUES (\"Janelle Monáe\", \"Janelle Monáe Robinson\");\nINSERT INTO artists (stage_name, real_name) VALUES (\"Ben Platt\", \"Benjamin Schiff Platt\");\nINSERT INTO artists (stage_name, real_name) VALUES (\"Robyn\", \"Robin Miriam Carlsson\");\nINSERT INTO artists (stage_name, real_name) VALUES (\"Pink\", \"Alecia Beth Moore\");\n\nCREATE TABLE songs (\n    id INTEGER PRIMARY KEY AUTOINCREMENT, \n    artist_id INTEGER,\n    title TEXT,\n    release_year INTEGER,\n    views NUMERIC\n); \n\n\nINSERT INTO songs (artist_id, title, release_year, views) \n   VALUES (1, \"Old Town Road\", 2018, 851);\nINSERT INTO songs (artist_id, title, release_year, views) \n   VALUES (1, \"Panini\", 2019, 423);\nINSERT INTO songs (artist_id, title, release_year, views) \n   VALUES (1, \"Montero (Call Me By Your Name)\", 2021, 391);\nINSERT INTO songs (artist_id, title, release_year, views) \n   VALUES (1, \"Sun Goes Down\", 2021, 35);\nINSERT INTO songs (artist_id, title, release_year, views) \n   VALUES (1, \"Industry Baby\", 2021, 206);\nINSERT INTO songs (artist_id, title, release_year, views) \n   VALUES (1, \"That's What I Want\", 2021, 68);\nINSERT INTO songs (artist_id, title, release_year, views) \n   VALUES (2, \"Turntables\", 2021, 2);\nINSERT INTO songs (artist_id, title, release_year, views) \n   VALUES (2, \"Make Me Feel\", 2018, 31);\nINSERT INTO songs (artist_id, title, release_year, views) \n   VALUES (2, \"Tightrope\", 2010, 28);\nINSERT INTO songs (artist_id, title, release_year, views) \n   VALUES (2, \"Dirty Computer\", 2018, 3);\nINSERT INTO songs (artist_id, title, release_year, views) \n   VALUES (3, \"Grow as We Go\", 2019, 23);\nINSERT INTO songs (artist_id, title, release_year, views) \n   VALUES (3, \"Rain\", 2019, 4);\nINSERT INTO songs (artist_id, title, release_year, views) \n   VALUES (3, \"Older\", 2019, 6);\nINSERT INTO songs (artist_id, title, release_year, views) \n   VALUES (3, \"Imagine\", 2021, 2);\nINSERT INTO songs (artist_id, title, release_year, views) \n   VALUES (3, \"I Wanna Love You But I Don't\", 2021, 1);\n  \nSELECT * FROM artists;\n\nSELECT stage_name, title\n   FROM artists, songs\n   WHERE artists.id = songs.artist_id;\n   \n",
+    "configVersion": 4,
+    "created": "2021-11-17T04:31:04.260234Z",
+    "editorType": "ace_sql",
+    "folds": [],
+    "id": "4712682211033088"
+  },
+  "slug": "spin-off-of-project-famous-people",
+  "spinoffCount": 5,
+  "sumVotesIncremented": 88,
+  "title": "Spin-off of \"Project: Famous people\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "x09cfa153",
+    "kaLocale": "en",
+    "nodeSlug": "relational-queries-in-sql",
+    "relativeUrl": "/computing/computer-programming/sql/relational-queries-in-sql",
+    "slug": "relational-queries-in-sql",
+    "translatedTitle": "Relational queries in SQL"
+  },
+  "translatedTitle": "Spin-off of \"Project: Famous people\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-project-famous-people/5193030413893632",
+  "userAuthoredContentType": "SQL",
+  "width": 400
+}

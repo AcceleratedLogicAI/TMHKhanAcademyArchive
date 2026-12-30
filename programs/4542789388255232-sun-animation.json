@@ -1,0 +1,77 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-15T22:47:32.707895Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_9428127706426004539463954",
+    "kaid": "kaid_9428127706426004539463954",
+    "nickname": "Quantum Cat",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/JadePanther/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4542789388255232",
+  "imagePath": "/computer-programming/sun-animation/4542789388255232/5949925654708224.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJueyfSICAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n\nvar ROT_SPEED = 0.8; // Change to make the rays go faster or slower\nvar SCALE_SPEED = 2; // Change to make the sun shrink or grow faster or slower\n\nvar rays = [];\nvar rayRot = 0;\nvar sunScale = 1;\n\nvar Ray = function(x, y, rot) {\n    this.x = x;\n    this.y = y;\n    this.rot = rot;\n};\nRay.prototype.display = function() {\n    this.move = sin(frameCount*14)*4;\n    \n    pushMatrix();\n    translate(this.x, this.y);\n    \n    rotate(this.rot+rayRot);\n    fill(255, 136, 0);\n    beginShape();\n    curveVertex(-70,-20); \n    curveVertex(-51-this.move,-98); \n    curveVertex(-38+this.move*2,-141); \n    curveVertex(-26-this.move,-114); \n    curveVertex(-20+this.move,-91);\n    curveVertex(-23,-70);\n    curveVertex(-55,-54); \n    curveVertex(-57+this.move,-83); \n    curveVertex(-50-this.move,-100); \n    curveVertex(-41,-105); \n    endShape();\n    \n    \n    popMatrix();\n};\n\nvar glasses = function() {\n    fill(82, 82, 82);\n    stroke(0, 0, 0);\n    strokeWeight(3);\n    pushMatrix();\n    translate(200, 200);\n    beginShape();\n    vertex(8, -8);\n    vertex(-8, -8);\n    bezierVertex(-8, 4, -9, 12, -12, 15);\n    bezierVertex(-27, 26, -60, 26, -70, 15);\n    bezierVertex(-83, 1, -81, -29, -76, -28);\n    bezierVertex(-67, -36, -20, -35, -9, -29);\n    vertex(-8, -14);\n    vertex(9, -14);\n    vertex(10, -28);\n    bezierVertex(20, -35, 67, -36, 76, -28);\n    bezierVertex(81, -28, 85, 1, 71, 15);\n    bezierVertex(60, 26, 27, 26, 12, 15);\n    bezierVertex(9, 12, 7, 4, 8, -8);\n    endShape();\n    \n    fill(0, 0, 0);\n    quad(-72, -32, -90, -32, -90, -25, -80, -17);\n    quad(72, -32, 90, -32, 90, -25, 80, -17);\n    \n    popMatrix();\n    noStroke();\n    \n    fill(153, 153, 153);\n    quad(127, 205, 155, 168, 164, 168, 132, 214);\n    quad(143, 219, 177, 168, 190, 175, 157, 222);\n    quad(214, 216, 240, 168, 251, 168, 222, 218);\n    quad(239, 221, 265, 168, 276, 177, 256, 219);\n   \n};\n\nfor(var r = 0; r<10; r++) {\n    rays.push(new Ray(196, 204, r*200));\n}\n\nvar draw = function() {\n    background(201, 255, 255);\n    sunScale = 1+sin(frameCount*SCALE_SPEED)/8;\n    \n    pushMatrix();\n    translate(200-200*sunScale, 200-200*sunScale);\n    scale(sunScale);\n    noStroke();\n    for(var i = 0; i<10; i++) {\n        fill(255, 220, 107);\n        pushMatrix();\n        translate(200, 197);\n        rotate(i*36);\n        translate(9, -89);\n        beginShape();\n        vertex(0, -32);\n        bezierVertex(0, -48, 32, 14, 0, 13);\n        bezierVertex(-23, 9, 3, -18, 0, -35);\n        endShape();\n        popMatrix();\n    }\n    for(var r = 0; r<rays.length; r++) {\n        rays[r].display();   \n    }\n    \n    fill(255, 196, 0);\n    ellipse(width/2, height/2, 170, 170);\n    \n    for(var i = 0; i<36; i++) {\n        fill(255, 219, 89, 30);\n        ellipse(200, 200, i*4, i*4);\n    }\n    glasses();\n    \n    fill(227, 9, 9);\n    beginShape();\n    vertex(146, 239);\n    bezierVertex(180, 244, 220, 242, 258, 239);\n    vertex(258, 239);\n    bezierVertex(218, 268, 182, 268, 146, 239);\n    endShape();\n    \n    fill(255, 135, 135);\n    beginShape();\n    vertex(182, 258);\n    bezierVertex(190, 244, 219, 249, 222, 258);\n    vertex(200, 261);\n    endShape();\n    popMatrix();\n    \n    rayRot+=ROT_SPEED;\n    \n    \n    \n    \n    \n};",
+    "configVersion": 0,
+    "created": "2024-08-31T20:22:50.482791Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        9,
+        13
+      ],
+      [
+        14,
+        37
+      ],
+      [
+        76,
+        78
+      ],
+      [
+        80,
+        136
+      ]
+    ],
+    "id": "5949925654708224"
+  },
+  "slug": "sun-animation",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 20,
+  "title": "Sun 😎 [Animation]",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Sun 😎 [Animation]",
+  "upVoted": false,
+  "url": "/computer-programming/sun-animation/4542789388255232",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

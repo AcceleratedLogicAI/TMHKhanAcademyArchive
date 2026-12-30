@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-07T17:02:04.962969Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_7500540694222150489044752",
+    "kaid": "kaid_7500540694222150489044752",
+    "nickname": "⚽//I'M BOB (JESUS LOVES YOU)",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/yoboi1234/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6397546430119936",
+  "imagePath": "/computer-programming/the-choice-is-yours-funny-meme/6397546430119936/5915327701893120.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvTjdGuCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var wriz = 0;\ndraw = function() {\n    textSize(30);\n    background(255, 255,255);\n    fill(0, 0, 0);\n    line(200,0,200,400);\n    text(\"Insult a\\nMiddle\\nSchooler.\",235,166);\n     text(\"Be nice\\nto a\\nMiddle\\nSchooler.\",29,166);\n    if(mouseIsPressed&&mouseX>200){    \n    background(255, 255, 255);\n    fill(0, 0, 0);\n    text(\"What the\\nsigma.\",258,200);\n}\n    if(mouseIsPressed&&mouseX<200){    \n    background(255, 255, 255);\n    fill(0, 0, 0);\n    text(\"By the way\\nim a\\nsigma,\\ngyatt,\\nrizzler,\\n2000.\\n*does riz\",46,101);\n    \n    }\n    //Click this open for a joke\n    if(mouseIsPressed/*&& riz is done then... */){    \n    \n    wriz+=10;\n}\n};\n",
+    "configVersion": 4,
+    "created": "2024-08-07T17:02:04.759376Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        20,
+        23
+      ]
+    ],
+    "id": "5915327701893120"
+  },
+  "slug": "the-choice-is-yours-funny-meme",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 11,
+  "title": "The choice is yours (FUNNY MEME)",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "The choice is yours (FUNNY MEME)",
+  "upVoted": false,
+  "url": "/computer-programming/the-choice-is-yours-funny-meme/6397546430119936",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

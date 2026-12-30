@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-25T22:44:59.910384Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1826046083730180486895887",
+    "kaid": "kaid_1826046083730180486895887",
+    "nickname": "Cookie #KeepKASocial",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/Cookie09/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5386012245540864",
+  "imagePath": "/computer-programming/lovebird/5386012245540864/6727014390611968.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJuVy9HICQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//based off my two lovebirds, Peaches and Tweety.\nbackground(110, 212, 255);\ntranslate(32, 0);\nfill(240, 147, 229);\nstrokeWeight(4);\nellipse(160, 196, 256, 89);\n//body\nfill(150, 250, 125);\nbeginShape();\ncurveVertex(235,  238);\ncurveVertex(202,  106);\ncurveVertex(149,  78);\ncurveVertex(115,  101);\ncurveVertex(106, 146);\ncurveVertex(109, 197);\nendShape();\nquad(106, 144, 206, 174, 228, 214, 99, 215);\nnoStroke();\nrect(108, 136, 25, 17, 25);\n//peach face\nfill(252, 125, 114);\nbeginShape();\ncurveVertex(213,  170);\ncurveVertex(200,  106);\ncurveVertex(169,  83);\ncurveVertex(130,  99);\ncurveVertex(122, 146);\ncurveVertex(213, 124);\nendShape();\n\n beginShape();\ncurveVertex(165,  324);\ncurveVertex(197,  158);\ncurveVertex(203,  115);\ncurveVertex(161,  86);\ncurveVertex(130, 149);\ncurveVertex(286, 124);\n endShape();\n\nrotate(384);\nellipse(239, 66, 19, 14);\nellipse(223, 80, 69, 43);\nrotate(-384);\nrotate(400);\nellipse(208, 27, 59, 22);\nrotate(-400);\n//beak\nstroke(0);\nstrokeWeight(4);\nfill(253, 255, 156);\nbeginShape();\ncurveVertex(119,  107);\ncurveVertex(200,  104);\ncurveVertex(182,  118);\ncurveVertex(190,  138);\ncurveVertex(213, 128);\ncurveVertex(222, 11);\nendShape();\narc(198, 130, 37, 45, -86, 26);\narc(201, 122, 25, 27, 76, 174);\nnoFill();\narc(207, 216, 44, 161, -92, -73);\n//body shape\nnoFill();\n arc(229, 150, 61, 73, -218, -167);\n//eye\nnoStroke();\nfill(255, 255, 255);\nellipse(156, 114, 15, 19);\nfill(0);\nellipse(158, 114, 12, 16);\n//doughnut\nstroke(0, 0, 0);\nfill(252, 216, 119);\nbeginShape();\ncurveVertex(204,  349);\ncurveVertex(297,  226);\ncurveVertex(256,  297);\ncurveVertex(79,  295);\ncurveVertex(30, 216);\ncurveVertex(110, 205);\nendShape();\n\n//icing\nfill(240, 147, 229);\n\nbeginShape();\ncurveVertex(167,  334);\ncurveVertex(272,  187);\ncurveVertex(297,  243);\ncurveVertex(217,  243);\ncurveVertex(159, 202);\ncurveVertex(132, 200);\nendShape();\n\nbeginShape();\ncurveVertex(183,  246);\ncurveVertex(233,  203);\ncurveVertex(195,  260);\ncurveVertex(117,  246);\ncurveVertex(97, 194);\ncurveVertex(132, 200);\nendShape();\n\nbeginShape();\ncurveVertex(183,  246);\ncurveVertex(112,  203);\ncurveVertex(110,  242);\ncurveVertex(34,  233);\ncurveVertex(43, 181);\ncurveVertex(132, 200);\nendShape();\n\nnoStroke();\nrect(114, 196, 165, 45, 50);\nrect(36, 176, 48, 45, 50);\nrect(239, 179, 48, 45, 50);\nrect(75, 193, 48, 45, 50);\nrect(94, 196, 48, 45, 50);\n//hole\nstroke(0, 0, 0);\nnoFill();\narc(159, 189, 131, 16, -20, 197);\n//sprinkles\nstroke(38, 255, 0);//green\nline(81, 180, 65, 185);\nline(222, 202, 232, 210);\nstroke(255, 255, 0);//yellow\nline(233, 179, 247, 185);\nline(156, 226, 150, 234);\nstroke(157, 0, 255);//purple\nline(122, 214, 105, 207);\nline(43, 195, 49, 185);\nstroke(0, 179, 255);//blue\nline(195, 210, 186, 218);\nline(72, 223, 61, 209);\nstroke(255, 0, 0);//red\nline(274, 211, 262, 220);\nline(181, 241, 187, 237);",
+    "configVersion": 4,
+    "created": "2024-07-26T16:32:31.971583Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "6727014390611968"
+  },
+  "slug": "lovebird",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 18,
+  "title": "Lovebird",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Lovebird",
+  "upVoted": false,
+  "url": "/computer-programming/lovebird/5386012245540864",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

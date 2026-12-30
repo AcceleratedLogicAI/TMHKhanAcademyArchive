@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-02-08T02:47:32.932915Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6241225041559552",
+  "imagePath": "/computer-programming/spin-off-of-the-multiverse-programmers-homepage/6241225041559552/5946195903037440.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMOMx4uLCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "THE MULTIVERSE PROGRAMMERS HOMEPAGE",
+    "url": "/computer-programming/the-multiverse-programmers-homepage/4591320872042496"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Variables\nvar scene = 1;\nvar x = 0;\nvar rot = 0;\nvar not = 0;\nvar subX = 0;\nvar bR = 49;\nvar bG = 0;\nvar bB = 0;\nvar btn = function(btn1x, btn1y, btn1w, btn1h, sceno, texto, sizeText){\n    noStroke();\n    fill(0, 204, 255);\n    rect(btn1x, btn1y, btn1w, btn1h);\n    \n    if (mouseIsPressed && mouseX >= btn1x && mouseX <= btn1x + btn1w && mouseY <= btn1y + btn1h && mouseY >= btn1y){\nscene = sceno;   \n}\n// Text\ntextSize(sizeText);\nfill(0, 0, 0);\ntext(texto, btn1x, btn1y + 50);\n};\ndraw = function() {\n    // Background\n    background(bR, bG, bB);\n    for (var i = 0; i <= 400; i += 50){\n    fill(255, 255, 255);\n    ellipse(i, 1, 1, 1);\nfor (var x = 0; x <= 400; x += 50){\nellipse(i, x, 1, 1);\n}\n}\n    // Text\n    fill(255);\n    textSize(20);\n    text(\"Team ZombsRoyale.io\".substring(0, subX), 20, 20);\n    subX = subX + 0.1;\n/**Buttons**/\n// Join\nbtn(20, 50, 120, 70, 2, \"JOIN\", 50);\n// About\nbtn(160, 50, 180, 70, 3, \"ABOUT\", 50);\n// Programs\nbtn(350, 50, 180, 70, 4, \"PROGRAMS\", 30);\nif (scene === 2){\n    fill(bR, bG, bB);\n    rect(0, 110, width, height);\n    fill(255, 255, 255);\n    textSize(30);\n    text(\"Just answer the println questions and\\nsubmit them in the join thread\", 20, 150);\n    println(\"1.How long have you been programming?\\n2.Which programming languages do you know?\\n3.Which Job do you want?(Tester, Gameplay, Graphics)note:you can pick multiple\\n4.Optional: Give me the link to your best program [DONE]\");\n}\nif (scene === 3){\n    fill(bR, bG, bB);\n    rect(0, 110, width, height);\n    fill(255, 255, 255);\n    textSize(30);\n    text(\"          We are a team of programmers to \\nrecreate ZombsRoyale so everyone can \\nplay it without advertisements and toxic\\n players\", 20, 150);\n    \n}\nif (scene === 4){\n    fill(bR, bG, bB);\n    rect(0, 110, width, height);\n    fill(255, 255, 255);\n    textSize(30);\n    text(\"COMING SOON\", 20, 150);\n    \n}\n};",
+    "configVersion": 4,
+    "created": "2022-02-08T15:35:20.115397Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5946195903037440"
+  },
+  "slug": "spin-off-of-the-multiverse-programmers-homepage",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"THE MULTIVERSE PROGRAMMERS HOMEPAGE\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"THE MULTIVERSE PROGRAMMERS HOMEPAGE\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-the-multiverse-programmers-homepage/6241225041559552",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

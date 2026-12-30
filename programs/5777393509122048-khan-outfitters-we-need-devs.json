@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-25T14:37:24.331756Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_744028292194823636700570",
+    "kaid": "kaid_744028292194823636700570",
+    "nickname": "Vixz (Retired Permanently)",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/TheVixz/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5777393509122048",
+  "imagePath": "/computer-programming/khan-outfitters-we-need-devs/5777393509122048/5903716355325952.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNv-o9ChCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/** \n  \n  https://www.khanacademy.org/computer-programming/blackout-developments/5291311866757120\n  \n  \n  \n \n            Graphic Designer Spots are full as of 10:32AM CST | 9-26\n            UI Designer spots are full as of 10:32AM CST | 9-26\n\n        Context: Hello, Im Vixz im creating a game called Khan Outfitters, [May Change The Name] Im looking for developers to help with making it, the game is about a player in a cartoony looking city that has to make and sell clothes for money to upgrade and buy biggers stores and sooner or later own a whole chain of stores that brings in great income that lets them buy upgrades, and limited edition developer made items that gives them insane boost maybe even a special reward. \n        \n        Buy and sell clothes and work you way up from a clothes stand to a chain of stores and hire employees and gain attraction to bring in high buying customers.\n        But beware your store can be robbed for money and you must hire security gaurds for protection of your store when you upgrade.\n        \n        Work your way from level 1, to level 300. Become the best and be the best in Khan Outfitters!\n        \n        What is to expected to come? What could the game be like? WELL HOLD YOUR HORSES AND FIND OUT SOON!\n**/\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/**\nHello Snoopy Fellow! Dangit you found this message? That's cool comment VSG HURRY since you found this with your snoopy self, oh by the way, since your looking here, your not getting the money like others are when the grand opening happens. HMPH.... Your loss buckaroo. \n**/            \n\n \n draw = function() {\n      \n        background(0, 74, 62);\n      \n        var FS = createFont(\"Space Mono\");\n            textFont(FS, 30);\n             textSize(32);\n                colorMode(HSB);\n                fill(frameCount%255, 255, 255);\n                colorMode(RGB);\n                text(\"Khan Outfitters\", 100, 100);\n              \n              fill(84, 84, 84);\n              colorMode(HSB);\n              stroke(frameCount%255, 255, 255);\n              colorMode(RGB);\n              rect(80, 150, 250, 100, 10);  \n                colorMode(HSB);\n                fill(frameCount%255, 255, 255);\n                colorMode(RGB);\n                text(\"Coming Soon!\", 105, 210);\n                text(\"Needing Devs!\", 105, 300);\n                text(\"WE NEED DEVS!\", 80, 340);\n                text(\"9/15 Current Devs\", 80, 50);\n                \n                \n                \n                colorMode(HSB);\n                fill(frameCount%255, 255, 255);\n                colorMode(RGB);\n                text(\"_____________________\", 10, 10);\n                text(\"_____________________\", 10, 380);\n                \n                colorMode(HSB);\n                fill(frameCount%255, 255, 255);\n                colorMode(RGB);\n                line(10, 15, 10, 383);\n                line(387, 14, 387, 383);\n                \n                \n                \n                \n                \n                \n                \n                \n    };",
+    "configVersion": 0,
+    "created": "2024-09-27T18:35:28.910679Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5903716355325952"
+  },
+  "slug": "khan-outfitters-we-need-devs",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 18,
+  "title": "Khan Outfitters, We need Devs!",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Khan Outfitters, We need Devs!",
+  "upVoted": false,
+  "url": "/computer-programming/khan-outfitters-we-need-devs/5777393509122048",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

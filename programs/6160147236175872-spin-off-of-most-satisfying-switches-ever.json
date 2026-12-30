@@ -1,0 +1,90 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-17T17:39:33.465227Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_6337778158362361978377342",
+    "kaid": "kaid_6337778158362361978377342",
+    "nickname": "~The Wolf~",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/TheWolf8l/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6160147236175872",
+  "imagePath": "/computer-programming/spin-off-of-most-satisfying-switches-ever/6160147236175872/5995601066377216.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJve8NP4Cgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "MOST SATISFYING SWITCHES EVER!",
+    "url": "/computer-programming/most-satisfying-switches-ever/5514075042136064"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//Added more and doubled the speed\n\nrectMode(CENTER);\nellipseMode(CENTER);\n\nvar MC = false;\nvar collision = function(x,y,w,h,x2,y2){\n    if(x2 >= x - w/2 && x2 <= x + w/2 && y2 >= y - h/2 && y2 <= y + h/2){\n        //println(\"hit\");\n        return true;\n        \n    }\n};\nvar changeNumber = function(start, target, speed) {\n    return lerp(start, target, speed);\n};\n\nvar toggleSwitch = function(x, y, s) {\n    this.toggle = false;\n    this.x = x;\n    this.y = y;\n    this.s = s;\n    this.toggleX = x-s/4;\n    this.speed = 0.1;\n};\ntoggleSwitch.prototype.run = function() {\n    noStroke();\n    fill(201, 201, 201);\n    rect(this.x, this.y, this.s, this.s/2, 10);\n    fill(lerpColor(color(175, 50, 50), color(50, 175, 50), ((((this.toggleX-this.x)*2)+50))/100));\n    //println((((this.toggleX-this.x)*2)+50));\n    rect(this.x, this.y, this.s, this.s/2, 10);\n    fill(10, 10, 10);\n    rect(this.toggleX, this.y, this.s/3, this.s/3, 10);\n    \n    if(!this.toggle){\n        this.toggleX = changeNumber(this.toggleX, this.x-this.s/4, this.speed);\n    }else{\n        this.toggleX = changeNumber(this.toggleX, this.x+this.s/4, this.speed);\n    }\n    \n    if(collision(this.x, this.y, this.s, this.s/2, mouseX, mouseY) && MC){\n        if(this.toggle){\n            this.toggle = false;\n        }else{\n            this.toggle = true;\n        }\n    }\n};\n\nvar switches = [];\nfor(var i = 0; i < 5; i++){\n    switches.push(new toggleSwitch(200, i*75+45, 100));\n    switches.push(new toggleSwitch(325, i*75+45, 100));\n    switches.push(new toggleSwitch(75, i*75+45, 100));\n}\ndraw = function() {\n    background(255);\n    for(var i = 0; i < switches.length; i++){\n        switches[i].run();\n    }\n    \n    MC = false;\n    mouseClicked = function() {\n        MC = true;\n    };\n};",
+    "configVersion": 0,
+    "created": "2024-07-18T12:34:28.050449Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        6,
+        12
+      ],
+      [
+        13,
+        15
+      ],
+      [
+        17,
+        24
+      ],
+      [
+        25,
+        48
+      ],
+      [
+        51,
+        55
+      ],
+      [
+        56,
+        66
+      ]
+    ],
+    "id": "5995601066377216"
+  },
+  "slug": "spin-off-of-most-satisfying-switches-ever",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 13,
+  "title": "Spin-off of \"MOST SATISFYING SWITCHES EVER!\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"MOST SATISFYING SWITCHES EVER!\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-most-satisfying-switches-ever/6160147236175872",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

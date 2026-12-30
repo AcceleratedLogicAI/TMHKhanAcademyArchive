@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2023-10-12T04:55:35.985812Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_403147823135118197451793",
+    "kaid": "kaid_403147823135118197451793",
+    "nickname": "BubbleDragon64",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/BubbleDragon64/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6361396996259840",
+  "imagePath": "/computer-programming/happy-fall-festival-animation/6361396996259840/5490297477578752.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgPPBgrWmCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/** \n Just started doing this thing, and it actually worked out pretty well! Started getting back into the Undertale fandom again, lol. \n \n Anyway, Happy Fall Festival ya'll!\n**/\n\n\n\n\n\n\nvar currentScene = 3;\n\n\nframeRate(2);\n\nvar drawScene1 = function() {\n    currentScene = 1;\nbackground(0, 0, 0);\nfill(255, 255, 255);\nstroke(255, 255, 255);\nline(464, 90, 190, 419);\nline(348, 433, 215, -20);\nline(440, 248, -1, 360);\nline(326, 276, 322, 262);\nline(322, 263, 296, 255);\nline(297, 256, 275, 289);\nline(274, 290, 287, 302);\nline(286, 301, 311, 304);\nline(310, 304, 349, 271);\nline(348, 272, 340, 237);\nline(341, 238, 286, 223);\nline(287, 223, 237, 299);\nline(236, 299, 259, 335);\nline(259, 335, 323, 344);\nline(322, 344, 380, 264);\nline(381, 263, 373, 198);\nline(373, 198, 273, 175);\nline(272, 176, 202, 309);\nline(202, 308, 224, 378);\nline(224, 377, 333, 384);\nline(335, 385, 538, 172);\nline(428, 94, 174, -82);\nline(100, -67, 100, 126);\n\nvar x = 100;\nvar y = 100;\n\nellipse(x, y+29, 17, 13);\nline(x+14, y+17, x+4, y+25);\nline(x-14, y+17, x-5, y+25);\nline(x+14, y+17, x+20, y+25);\nline(x-14, y+17, x-21, y+25);\nline(x+13, y+27, x+4, y+33);\nline(x-13, y+27, x-4, y+33);\nline(x+13, y+27, x+16, y+38);\nline(x-13, y+27, x-17, y+37);\n};\n\nvar drawScene2 = function() {\n    currentScene = 2;\nbackground(0, 0, 0);\nfill(255, 255, 255);\nstroke(255, 255, 255);\nline(464, 90, 190, 419);\nline(348, 433, 215, -20);\nline(440, 248, -1, 360);\nline(326, 276, 322, 262);\nline(322, 263, 296, 255);\nline(297, 256, 275, 289);\nline(274, 290, 287, 302);\nline(286, 301, 311, 304);\nline(310, 304, 349, 271);\nline(348, 272, 340, 237);\nline(341, 238, 286, 223);\nline(287, 223, 237, 299);\nline(236, 299, 259, 335);\nline(259, 335, 323, 344);\nline(322, 344, 380, 264);\nline(381, 263, 373, 198);\nline(373, 198, 273, 175);\nline(272, 176, 202, 309);\nline(202, 308, 224, 378);\nline(224, 377, 333, 384);\nline(335, 385, 538, 172);\nline(428, 94, 174, -82);\nline(100, -53, 100, 90);\n\nvar x = 100;\nvar y = 59;\n\n\nellipse(x, y+29, 17, 13);\nline(x+14, y+17, x+4, y+25);\nline(x-14, y+17, x-5, y+25);\nline(x+14, y+17, x+20, y+25);\nline(x-14, y+17, x-21, y+25);\nline(x+13, y+27, x+4, y+33);\nline(x-13, y+27, x-4, y+33);\nline(x+13, y+27, x+16, y+38);\nline(x-13, y+27, x-17, y+37);\n};\n\nvar drawScene3 = function() {\n    currentScene = 3;\nbackground(0, 0, 0);\nfill(255, 255, 255);\nstroke(255, 255, 255);\nline(464, 90, 190, 419);\nline(348, 433, 215, -20);\nline(440, 248, -1, 360);\nline(326, 276, 322, 262);\nline(322, 263, 296, 255);\nline(297, 256, 275, 289);\nline(274, 290, 287, 302);\nline(286, 301, 311, 304);\nline(310, 304, 349, 271);\nline(348, 272, 340, 237);\nline(341, 238, 286, 223);\nline(287, 223, 237, 299);\nline(236, 299, 259, 335);\nline(259, 335, 323, 344);\nline(322, 344, 380, 264);\nline(381, 263, 373, 198);\nline(373, 198, 273, 175);\nline(272, 176, 202, 309);\nline(202, 308, 224, 378);\nline(224, 377, 333, 384);\nline(335, 385, 538, 172);\nline(428, 94, 174, -82);\nline(100, -67, 100, 188);\n\nvar x = 100;\nvar y = 164;\n\nellipse(x, y+29, 17, 13);\nline(x+14, y+17, x+4, y+25);\nline(x-14, y+17, x-5, y+25);\nline(x+14, y+17, x+20, y+25);\nline(x-14, y+17, x-21, y+25);\nline(x+13, y+27, x+4, y+33);\nline(x-13, y+27, x-4, y+33);\nline(x+13, y+27, x+16, y+38);\nline(x-13, y+27, x-17, y+37);\n};\n\ndraw = function() {\n    if (currentScene === 1) {\n        drawScene2();\n    }\n    \n    else if (currentScene === 2) {\n        drawScene3();\n    }\n    \n    else if (currentScene === 3) {\n        drawScene1();\n    }\n};\n",
+    "configVersion": 4,
+    "created": "2023-10-12T17:12:43.961315Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5490297477578752"
+  },
+  "slug": "happy-fall-festival-animation",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 3,
+  "title": "Happy Fall Festival! (ANIMATION)",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Happy Fall Festival! (ANIMATION)",
+  "upVoted": false,
+  "url": "/computer-programming/happy-fall-festival-animation/6361396996259840",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

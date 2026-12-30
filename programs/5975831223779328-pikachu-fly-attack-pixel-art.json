@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2023-04-11T19:59:10.164402Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_714780036830891967670231",
+    "kaid": "kaid_714780036830891967670231",
+    "nickname": "ASBackup #75thMostVotes #RIPKACP",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/ASBackup/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5975831223779328",
+  "imagePath": "/computer-programming/pikachu-fly-attack-pixel-art/5975831223779328/6171574408626176.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNOKyt_OCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "{ellipse(500,500,1,1);\nvar displayArt = function(bitmap, palette, pixelSize) {\n    var char = \"\";\n    var amt = 1;\n    var len = 0;\n    var x = 0;\n    noStroke();\n    for (var i = 0; i < bitmap.length; i++) {\n        x = 0;\n        for (var j = 0; j < bitmap[i].length; j++) {\n            amt = 1;\n            char = bitmap[i].charAt(j);\n            fill(palette[char]);\n            if (j === bitmap[i].length - 1 || !Number(bitmap[i].charAt(j + 1))) {\n                rect(j * pixelSize + x * pixelSize, i * pixelSize, pixelSize, pixelSize);\n            } else {\n                amt = \"\";\n                while (!!Number(bitmap[i].charAt(j + 1)) || bitmap[i].charAt(j + 1) === \"0\") {\n                    amt += bitmap[i].charAt(j + 1);\n                    j ++;\n                }\n                len = amt.length;\n                amt = Number(amt);\n                x += amt - len - 1;\n            }\n        } \n    }\n};\n{\n{\nvar SS = 18;\nvar pixelSize = 9.67;\nvar palette = {\n    \" \" : color(255, 255, 255),\n    \"a\" : color(255, 0, 0),\n    \"e\" : color(0, 0, 0),\n    \"i\" : color(255, 187, 0),\n    \"o\" : color(0, 0, 0),\n    \"u\" : color(204, 160, 0),\n    \"z\" : color(0, 0, 0),\n    \"x\" : color(255, 255, 255),\n    \"w\" : color(255, 217, 0),\n    \"q\" : color(255, 179, 0),\n    \"t\" : color(255, 208, 0),\n};\n} // Palette & Size\nvar bitmap = [\n    '                              qq',\n    '                              qwq',\n    '                              qqwq',\n    '                     qq        qqqq',\n    '                     qwqqq     qiiit',\n    '                     qqwwqqq   tuiit',\n    '      eo              qqwwiuii  tuiit',\n    '     eieo              qqqtiuueoooeiit',\n    '    eiieeo o            qqiuiiiiiiiioo',\n    '   eiieeeooeo tt         qiiiiiiiiiiiie',\n    '  eiieeeeeoeeouut         tiiiiiiiiiiiie',\n    ' eiieeeeeoeeeeutut  tttttteiiiiiiieeeiie',\n    'eiieeeeeo oeeutttutteeuueoeuqiiiiiiexiiee',\n    'oeeeeeeo   oet  uuteiiiuieiiuqiiiiieeiiie',\n    ' oeeeeo     o  teuuiiiiuieiiiiaaiiiiiiiie',\n    '  oeeo       eeoeioooiiiieiiiiaaiiiiiiie',\n    '   oo     teeeieioiiiiiiiieiiiiiiiiiiio',\n    '          teiiieoiiieiiiiiiiiiiiiiiiie',\n    '           toooeoiieteiiiiiiiiiiiiiio',\n    '               ooooteeiiiiiiiiiieooe',\n    '                oeeeiiiiiiiooo',\n    '                 oiiiiiiooo',\n    '                  oooooo'\n        ];\n{var num = SS;\ndraw = function() {\nbackground(255, 255, 255);\npushMatrix();\ntranslate(1, 63);\nif(num === 1){\ndisplayArt(bitmap, palette, pixelSize);\npopMatrix();\n}\nif(frameCount % 0 === 0){\n        num++;\n    }\nif(num > 1){\n        num = 1;\n    }\n};} // FPS\n} // Code\n}\n\n// Thx to Willi Boi and The Multiverse Hero [TMH] for their comments. Very motivating!",
+    "configVersion": 0,
+    "created": "2023-04-12T03:58:18.140283Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        0,
+        88
+      ]
+    ],
+    "id": "6171574408626176"
+  },
+  "slug": "pikachu-fly-attack-pixel-art",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 7,
+  "title": "Pikachu Fly Attack [Pixel Art]",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "x2d4b3800",
+    "kaLocale": "en",
+    "nodeSlug": "coloring",
+    "relativeUrl": "/computing/computer-programming/programming/coloring",
+    "slug": "coloring",
+    "translatedTitle": "Coloring"
+  },
+  "translatedTitle": "Pikachu Fly Attack [Pixel Art]",
+  "upVoted": false,
+  "url": "/computer-programming/pikachu-fly-attack-pixel-art/5975831223779328",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

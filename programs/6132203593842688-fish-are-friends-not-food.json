@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-16T10:28:06.974355Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_899640455334637560141701",
+    "kaid": "kaid_899640455334637560141701",
+    "nickname": "LizzieImagines",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/LizzieImagines/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6132203593842688",
+  "imagePath": "/computer-programming/fish-are-friends-not-food/6132203593842688/5834716106637312.png",
+  "isOwner": false,
+  "isProjectOrFork": true,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvHzqbyCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Project: Fish tank",
+    "url": "/computing/computer-programming/programming/functions/pp/project-fish-tank"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "background(89, 216, 255);\n\nvar centerX = 200;\nvar centerY = 100;\nvar bodyLength = 85;\nvar bodyHeight = 50;\nvar bodyColour = color(162, 0, 255);\n\ndraw = function() {\n    noStroke();\n    fill(bodyColour);\n    // body\n    ellipse(centerX, centerY, bodyLength, bodyHeight);\n    // tail\n    var tailWidth = bodyLength/4;\n    var tailHeight = bodyHeight/2;\n    triangle(centerX-bodyLength/2, centerY,\n             centerX-bodyLength/2-tailWidth, centerY-tailHeight,\n             centerX-bodyLength/2-tailWidth, centerY+tailHeight);\n    // eye\n    fill(0, 0, 0);\n    ellipse(centerX+bodyLength/4, centerY, bodyHeight/5, bodyHeight/5);\n};\n\nmouseClicked = function() {\n    noStroke();\n    var fishColour = color(random(0, 255), random(0, 255), random(0, 255));\n    fill(fishColour);\n    // body\n    ellipse(mouseX, mouseY, bodyLength, bodyHeight);\n    // tail\n    var tailWidth = bodyLength/4;\n    var tailHeight = bodyHeight/2;\n    triangle(mouseX-bodyLength/2, mouseY,\n             mouseX-bodyLength/2-tailWidth, mouseY-tailHeight,\n             mouseX-bodyLength/2-tailWidth, mouseY+tailHeight);\n    // eye\n    fill(0, 0, 0);\n    ellipse(mouseX+bodyLength/4, mouseY, bodyHeight/5, bodyHeight/5);\n};\n\nvar drawPebbles = function() {\nnoStroke();\nfill(122, 118, 98);\nellipse(368, 400, 407, 93);\nellipse(83, 393, 310, 41);\n};\n\nvar drawSeaweed = function() {\nnoFill();\nstroke(14, 97, 15);\nstrokeWeight(15);\nbezier(388, 407, 321, 316, 425, 347, 358, 258);\nbezier(333, 407, 283, 360, 371, 352, 316, 300);\nbezier(241, 407, 180, 323, 293, 365, 223, 286);\nbezier(202, 407, 164, 323, 228, 372, 187, 304);\nbezier(166, 407, 109, 301, 193, 347, 132, 237);\nbezier(75, 407, 35, 333, 108, 385, 59, 318);\nbezier(31, 407, 4, 318, 76, 366, 21, 289);\n};\n\ndrawPebbles();\ndrawSeaweed();\n\nfill(0, 0, 0);\ntextSize(25);\ntext(\"Click on the screen to spawn fish!\", 13, 14, 600, 59);",
+    "configVersion": 0,
+    "created": "2024-08-16T10:38:27.36179Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5834716106637312"
+  },
+  "slug": "fish-are-friends-not-food",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 4,
+  "title": "fish are friends, NOT food",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xc4ab8747",
+    "kaLocale": "en",
+    "nodeSlug": "functions",
+    "relativeUrl": "/computing/computer-programming/programming/functions",
+    "slug": "functions",
+    "translatedTitle": "Functions"
+  },
+  "translatedTitle": "fish are friends, NOT food",
+  "upVoted": false,
+  "url": "/computer-programming/fish-are-friends-not-food/6132203593842688",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

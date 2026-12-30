@@ -1,0 +1,114 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-25T12:22:27.61951Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6193446442680320",
+  "imagePath": "/computer-programming/laser-beam-animation/6193446442680320/6711875771744256.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJv5gZ2ACww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Spin-off of \"Aquadem [WIP]\"",
+    "url": "/computer-programming/spin-off-of-aquadem-wip/5316982969122816"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\nStarted 7/21/24\n**/\n// println(\"https://www.khanacademy.org/computer-programming/spin-off-of-aquadem-wip/5316982969122816?height=675&width=1200&editor=yes\");\n// Variables\nframeRate(60);\nvar health = 100; \nvar rightPressed = false;\nvar leftPressed = false;\nvar upPressed = false;\nvar downPressed = false;\nvar keys = [];\nvar charSpeed = 2;\nvar charX = 177;\nvar charY = 145;\nvar charW = 20;\nvar charH = 20;\nvar colW = 90;\nvar colH = 40;\nvar colX = 200;\nvar colY = 200;\nvar t = 0;\nvar g = 210;\nvar gPlus = 0;\nvar plus1 = 0;\nvar plus1a = 1;\nvar level = 0;\n// Draw\ndraw = function() {\nbackground(10, 10, g);\ng += 0.1;\n if (g >= 250){\ng = 210;\n}\n\nvar collision = function(colX, colY, colW, colH){\nthis.colX = colX;\nthis.colY = colY;\nthis.colW = colW;\nthis.colH = colH;\n\ncollision.prototype.draw = function() {\n    fill(38, 255, 0);\n    rect(this.colX, this.colY, this.colW, this.colH);\n};\ncollision.prototype.collide = function() {\n    // TOP\n    if (charY + charH >= this.colY &&  charY + charH <= this.colY + charSpeed &&  charX + charW >= colX && charX <= colX + this.colW){\n        charY = this.colY - charH;\n    } else {\n        charSpeed = 2;\n    }\n    // Bottom\n    if (charY >= this.colY + this.colH - charSpeed && charY <= this.colY + this.colH && charX + charW >= this.colX && charX <= this.colX + this.colW){\n        charY = this.colY + this.colH+charSpeed;\n    } else {\n        charSpeed = 2;\n    }\n    // Left\n    if (charX + charW >= this.colX &&  charX + charW <= this.colX + charSpeed &&  charY + charH >= this.colY && charY <= this.colY + this.colH){\n        charX = this.colX - charW;\n    } else {\n        charSpeed = 2;\n    }\n    // Right\n    if (charX >= this.colX + this.colW - charSpeed && charX <= this.colX + this.colW && charY + charH >= this.colY && charY <= this.colY + this.colH){\n        charX = this.colX + this.colW+charSpeed;\n    } else {\n        charSpeed = 2;\n    }\n};\ncollision.prototype.levelUp = function() {\n    // TOP\n    if (charY + charH >= this.colY &&  charY + charH <= this.colY + charSpeed &&  charX + charW >= colX && charX <= colX + this.colW){\n        charY = this.colY - charH;\n    } else {\n        charSpeed = 2;\n    }\n    // Bottom\n    if (charY >= this.colY + this.colH - charSpeed && charY <= this.colY + this.colH && charX + charW >= this.colX && charX <= this.colX + this.colW){\n        charY = this.colY + this.colH+charSpeed;\n    } else {\n        charSpeed = 2;\n    }\n    // Left\n    if (charX + charW >= this.colX &&  charX + charW <= this.colX + charSpeed &&  charY + charH >= this.colY && charY <= this.colY + this.colH){\n        charX = this.colX - charW;\n    } else {\n        charSpeed = 2;\n    }\n    // Right\n    if (charX >= this.colX + this.colW - charSpeed && charX <= this.colX + this.colW && charY + charH >= this.colY && charY <= this.colY + this.colH){\n        charX = this.colX + this.colW+charSpeed;\n    } else {\n        charSpeed = 2;\n    }\n};\n};\n\nvar collision1 = new collision(20, 0 + plus1, 20, 20, 10, 10);\n    collision1.draw();\n    collision1.collide();\n\n    keyPressed = function() {keys[keyCode] = true;};\n   keyReleased = function(){keys[keyCode] = false;};\n    for (var level1 = 0; level1 <= level; level1++){\n    var collision2 = new collision(0 + level1, 0 + level1, random(1, 20), random(1, 20));\n    collision2.draw();\n    collision2.collide();\n    } \n    noStroke();\n    if (plus1 <= 20){\n    plus1 += level;}\n    else{\n        plus1 = 0;\n    }\n    // Movement Ifs\n    \n    if (keys[UP] === true) {\n        upPressed = true;\n    } else {\n        upPressed = false;\n    }\n    \n    if (keys[DOWN] === true) {\n        downPressed = true;\n    } else {\n        downPressed = false;\n    }\n    \n    if (keys[LEFT] === true) {\n        leftPressed = true;\n    } else {\n        leftPressed = false;\n    }\n    \n    if (keys[RIGHT] === true) {\n        rightPressed = true;\n    } else {\n        rightPressed = false;\n    }\n    //Movement\n    if (upPressed === true){\n        charY -= charSpeed;\n    }\n    if (downPressed === true){\n        charY += charSpeed;\n    }\n    if (rightPressed === true){\n        charX += charSpeed;\n    }\n    if (leftPressed === true){\n        charX -= charSpeed;\n    }\n  \n   level++;\n    // Character\n    fill(0, 0, 0);\n    rect(charX, charY, charW, charH);\n\n\n};\n",
+    "configVersion": 0,
+    "created": "2024-07-25T12:24:37.009606Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        45,
+        70
+      ],
+      [
+        118,
+        119
+      ],
+      [
+        120,
+        122
+      ],
+      [
+        126,
+        128
+      ],
+      [
+        130,
+        131
+      ],
+      [
+        132,
+        134
+      ],
+      [
+        136,
+        137
+      ],
+      [
+        138,
+        140
+      ],
+      [
+        142,
+        144
+      ],
+      [
+        145,
+        147
+      ],
+      [
+        148,
+        150
+      ],
+      [
+        151,
+        153
+      ]
+    ],
+    "id": "6711875771744256"
+  },
+  "slug": "laser-beam-animation",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Laser Beam [ANIMATION]",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Laser Beam [ANIMATION]",
+  "upVoted": false,
+  "url": "/computer-programming/laser-beam-animation/6193446442680320",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-11T12:38:57.303026Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_438466413527508491816275",
+    "kaid": "kaid_438466413527508491816275",
+    "nickname": "Hokeycat",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/Hokeycat/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6431372938231808",
+  "imagePath": "/computer-programming/pokeball-image/6431372938231808/5513578591731712.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJuby6m2Cww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var pim = createGraphics(50, 50, P3D);\nvar p = createGraphics(200, 200, P3D);\n\nbackground(156, 156, 156);\npim.background(240, 240, 240, 0);\n\npim.pushMatrix();\npim.noStroke();\npim.translate(25, 25, 0);\npim.rotateX(-0.2);\npim.rotateY(-0.2);\npim.rotateZ(0);\n\npim.fill(255, 0, 0);\npim.sphere(20);\npim.translate(0, 1, 0);\npim.fill(255);\npim.sphere(20);\npim.translate(0, -0.5, 0);\npim.fill(0);\npim.sphere(20.1);\n\npim.translate(0, 0, 20);\npim.fill(176, 176, 176);\npim.sphere(4);\npim.popMatrix();\n\np.background(200);\np.pushMatrix();\n\np.translate(100, 0, 0);\np.rotateY(3.3);\np.translate(-80, 0, 0);\n\np.pushMatrix();\np.fill(155, 163, 95);\np.translate(30, 50, 0);\np.sphere(25);\np.translate(10, 20, 0);\np.sphere(19);\np.translate(13, 20, 0);\np.sphere(18);\np.translate(15, 20, 0);\np.sphere(17);\np.translate(19, 17, 0);\np.sphere(15);\np.translate(18, 10, 0);\np.sphere(14);\np.translate(18, 3, 0);\np.sphere(12);\np.translate(18, 0, 0);\np.sphere(12);\np.popMatrix();\np.pushMatrix();\np.fill(171, 125, 0);\np.translate(20, 60, 10);\np.translate(10, 20, 0);\np.sphere(5);\np.translate(13, 20, 0);\np.sphere(5);\np.translate(15, 20, 0);\np.sphere(5);\np.translate(19, 17, 0);\np.sphere(5);\np.translate(18, 10, 0);\np.sphere(5);\np.popMatrix();\np.pushMatrix();\np.fill(171, 125, 0);\np.translate(20, 60, -10);\np.translate(10, 20, 0);\np.sphere(5);\np.translate(13, 20, 0);\np.sphere(5);\np.translate(15, 20, 0);\np.sphere(5);\np.translate(19, 17, 0);\np.sphere(5);\np.translate(18, 10, 0);\np.sphere(5);\np.popMatrix();\np.popMatrix();\n\n\nimage(pim, 300, 200);\nimage(p, 100, 100);\n",
+    "configVersion": 0,
+    "created": "2024-08-11T16:03:44.322139Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5513578591731712"
+  },
+  "slug": "pokeball-image",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "pokeball image",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "pokeball image",
+  "upVoted": false,
+  "url": "/computer-programming/pokeball-image/6431372938231808",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-15T11:06:51.97952Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_8774283205023806167815699",
+    "kaid": "kaid_8774283205023806167815699",
+    "nickname": "J L",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/kaid_8774283205023806167815699/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5213769867640832",
+  "imagePath": "/computer-programming/login/5213769867640832/5850989368623104.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJun1ryhCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//Replace the question marks with the correct info\nvar loginUsername = \"?\";\nvar loginPassword = \"?\";\n\ndraw = function() {\n    var username = \"J\";\n    var password = \"password\";\n    if(loginUsername === username && loginPassword === password) {\n        textAlign(CENTER, CENTER);\n        background(255, 0, 0, 50);\n        fill(0, 0, 0);\n        textSize(45);\n        text(\"Attempt Succesful!\", 200, 150);\n        textSize(30);\n        fill(255, 0, 255);\n        text(\"Click to play a game\", 200, 250);\n        var x = 0;\n        var y = 160;\n        mousePressed = function (){\n            draw = function() {\n                textAlign(LEFT, BASELINE);\n                background(0, 123, 255);\n                fill(150, 250, 100);\n                noStroke();\n                rect(0, 300, 100, 100);\n                rect(260, 300, 200, 100);\n                image(getImage(\"avatars/aqualine-sapling\"), x, y, 150, 150);\n                x+=1;\n                //Jumping!\n                if(mouseIsPressed === false && x >= 50 && x <= 180) {\n                    y += 10;\n                }\n                if (y > 300) {\n                    textSize(50);\n                    text(\"You Lose\", 80, 100);\n                    textSize(20);\n                    fill(255, 255, 255);\n                    text(\"Press RESTART to try again.\", 60, 130);\n                    y += 30;\n                }\n                else if(mouseIsPressed && x >= 5) {\n                    y = 80;\n                }\n                else if(mouseIsPressed === false && x > 180) {\n                    y = 160;\n                } \n                //When finished\n                if (x >= 380 && y < 300) {\n                    textSize(50);\n                    text(\"YOU WIN!\", 80, 100);\n                    textSize(20);\n                    fill(255, 255, 255);\n                    text(\"Press RESTART to begin again.\", 60, 130);\n                }\n            };\n    };\n    }\n    else {\n        background(255, 0, 0, 50);\n        fill(0, 0, 0);\n        textSize(40);\n        textAlign(CENTER, CENTER);\n        text(\"Type the CORRECT username and password in the first two lines of code to login.\", 50, -60, 300, 500);\n        mousePressed = function() {\n            background(255, 0, 0, 50);\n            fill(0, 0, 0);\n            textSize(40);\n            textAlign(CENTER, CENTER);\n            text(\"Type the CORRECT username and password in the first two lines of code to login.\", 50, -20, 300, 400);\n        };\n    }\n};//Do NOT Open This Code!\n",
+    "configVersion": 0,
+    "created": "2024-08-20T15:36:12.752977Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        4,
+        71
+      ]
+    ],
+    "id": "5850989368623104"
+  },
+  "slug": "login",
+  "spinoffCount": 2,
+  "sumVotesIncremented": 13,
+  "title": "Login",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Login",
+  "upVoted": false,
+  "url": "/computer-programming/login/5213769867640832",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

@@ -1,0 +1,109 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-07-20T00:01:54.982778Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5270151972732928",
+  "imagePath": "/computer-programming/new-program/5270151972732928/6648731013169152.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2BzqWuCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\nStarted 7/20/2021\nFinished\nSubscribe?\nhttps://www.khanacademy.org/computer-programming/subpage-for-the-multiverse-hero/4953095865843712\nThe MULTIVERSE COMICS #1\nhttps://www.khanacademy.org/computer-programming/the-multiverse-comics-1-task-trouble/5817578348822528**/\n// The Variables and Setup\nvar mouthwidth = 0;\nvar scrollX = 0;\nvar time = 0;\nvar m = month();\nvar s = second();\nvar y = year();\nvar d = day();\nvar mi = minute();\nvar h = hour();\nframeRate(10);\nvar normScene = function(t){\n// Background\nbackground(0, 166, 255);\n// The Body\nnoStroke();\nfill(255, 0, 0);\nrect(178, 183, 30, 83);\n// Face\nfill(128, 78, 78);\nellipse(193, 175, 35, 50);\n// The Eyes\nfill(255, 255, 255);\nellipse(188, 163, 10, 6);\nellipse(200, 163, 10, 6);\nfill(0, 0, 0);\nellipse(188, 163, 5, 5);\nellipse(200, 163, 5, 5);\n// Hair\nbeginShape();\nvertex(208, 165);\nvertex(212, 141);\nvertex(192, 148);\nvertex(176, 151);\nvertex(176, 160);\nvertex(202, 158);\nendShape();\n// The Mouth\nnoStroke();\nfill(191, 19, 19);\narc(193, 184, 26, mouthwidth, 0, 180);\n// Makes it move\nmouthwidth = mouthwidth + 5;\n// Makes it stop moving\nif (mouthwidth >= 20){\n    mouthwidth = 1;\n}\n// Desk\nfill(0, 51, 255);\nrect(20, 213, 312, 127);\n// Back\nfill(0, 0, 0);\nrect(330, 335, 50, 50);\n// T\nstroke(0, 166, 255);\nstrokeWeight(2);\nline(337, 342, 337, 351);\nline(333, 342, 343, 342);\n// K\nline(365, 356, 365, 342);\nline(366, 349, 373, 342);\nline(366, 349, 373, 356);\n// A\nline(337, 375, 340, 362);\nline(343, 375, 340, 362);\nline(344, 371, 338, 371);\n// N\nline(357, 372, 357, 362);\nline(362, 372, 357, 362);\nline(362, 372, 363, 362);\n// The Text\nfill(0, 0, 0);\ntext(t, 20, 20);\n};\n// The Draw Function\ndraw = function() {\n// Time ticker\ntime++;\nif (time >= 0 && time <= 50){\n    normScene(\"Hello and welcome to THE KHAN ACADEMY NEWS\");}\nif (time >= 50 && time <= 100){\nnormScene(\"Have Fun Watching!\");\n}\nif (time >= 100 && time <= 120){\nnormScene(\"Have you ever seen a program with very little lines of code\\n on the hotlist?\");\n}\nif (time >= 120 && time <= 150){\nnormScene(\"The program is most likely a meme or a comic\");\n}\nif (time >= 150 && time <= 180){\nnormScene(\"One example is THE MULTIVERSE COMICS by The Multiverse Hero\\n which is me\");\n}\nif (time >= 180 && time <= 200){\nnormScene(\"It got almost 100 votes and it's highest spot on\\n the hotlist was 19th\");\n}\nif (time >= 180 && time <= 200){\nnormScene(\"It got almost 100 votes and it's highest spot on\\n the hotlist was 19th\");\n}\nif (time >= 200 && time <= 220){\nnormScene(\"Why do these memes get so many votes?\");\n}\nif (time >= 220 && time <= 280){\nnormScene(\"Maybe users like funny programs and \\n even if they are low-quality\\n they still vote them up\");\n}\nif (time >= 280 && time <= 320){\n    normScene(\"Say what you think in the tips and thanks.\");\n}\n};\n",
+    "configVersion": 4,
+    "created": "2021-07-21T19:24:25.562777Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        0,
+        6
+      ],
+      [
+        18,
+        80
+      ],
+      [
+        85,
+        86
+      ],
+      [
+        87,
+        89
+      ],
+      [
+        90,
+        92
+      ],
+      [
+        93,
+        95
+      ],
+      [
+        96,
+        98
+      ],
+      [
+        99,
+        101
+      ],
+      [
+        102,
+        104
+      ],
+      [
+        105,
+        107
+      ],
+      [
+        108,
+        110
+      ],
+      [
+        111,
+        113
+      ]
+    ],
+    "id": "6648731013169152"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/5270151972732928",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

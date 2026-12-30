@@ -1,0 +1,73 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2025-03-25T18:17:59.475372Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4556975908175872",
+  "imagePath": "/computer-programming/player/4556975908175872/6152649330245632.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIeSupGMCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// jshint esnext:true\n/**Man, it's been a while since I was on KA**/\ndraw = function() {\nlet hair = random(0, 2);\nlet hair1 = random(0, 2);\nbackground(255, 255, 255);\n// Normal No Gun\n/**{pushMatrix();\ntranslate(200, 200);\nstrokeWeight(4);\nstroke(0, 164, 209);\nfor (var i = 0; i <= 40; i+=10){\nline(-20 + cos(i*455), 20 - i, -40 - hair^hair1, 20- i);\n}\nfill(65, 212, 252);\n// Hands\nrect(10, 20, 20, 20, 20);\nrect(10, -40, 20, 20, 20);\n// Base\nellipse(0, 0, 60, 60);\n// Sunglasses 🕶\nnoStroke();\nfill(0, 0, 0);\nrect(0, -20, 10, 40, 20);\nrect(0, -20, 15, 20, 200);\nrect(0, 0, 15, 20, 200);\npopMatrix();}**/\n// With pistol\n/**{pushMatrix();\ntranslate(200, 200);\nstrokeWeight(4);\nstroke(0, 164, 209);\nfor (var i = 0; i <= 40; i+=10){\nline(-20 + cos(i*455), 20 - i, -40 - hair^hair1, 20- i);\n}\n// Pistol\nstroke(74, 74, 74);\nfill(125, 125, 125);\nrect(0, -5, 70, 10, 40);\n// Hands\nfill(65, 212, 252);\nstroke(0, 164, 209);\nrect(40, 0, 20, 20, 20);\nrect(20, -20, 20, 20, 20);\n// Base\nellipse(0, 0, 60, 60);\n// Sunglasses 🕶\nnoStroke();\nfill(0, 0, 0);\nrect(0, -20, 10, 40, 20);\nrect(0, -20, 15, 20, 200);\nrect(0, 0, 15, 20, 200);\npopMatrix();}**/\n// With Shotgun\n/**{pushMatrix();\ntranslate(200, 200);\nstrokeWeight(4);\nstroke(0, 164, 209);\nfor (var i = 0; i <= 40; i+=10){\nline(-20 + cos(i*455), 20 - i, -40 - hair^hair1, 20- i);\n}\n// Shotgun\nstroke(74, 74, 74);\nfill(143, 143, 143);\nrect(0, -5, 100, 10, 40);\nfill(255, 92, 92);\nrect(70, -5, 10, 10, 40);\n// Hands\nfill(65, 212, 252);\nstroke(0, 164, 209);\nrect(40, 0, 20, 20, 20);\nrect(20, -20, 20, 20, 20);\n// Base\nellipse(0, 0, 60, 60);\n// Sunglasses 🕶\nnoStroke();\nfill(0, 0, 0);\nrect(0, -20, 10, 40, 20);\nrect(0, -20, 15, 20, 200);\nrect(0, 0, 15, 20, 200);\npopMatrix();}**/\n// With Rocket Launcher\n{pushMatrix();\ntranslate(200, 200);\nstrokeWeight(4);\nstroke(0, 164, 209);\nfor (var i = 0; i <= 40; i+=10){\nline(-20 + cos(i*455), 20 - i, -40 - hair^hair1, 20- i);\n}\n// Shotgun\nstroke(74, 74, 74);\nfill(143, 143, 143);\nrect(0, -10, 100, 20, 40);\nfill(162, 0, 255);\nrect(80, -5, 20, 10, 40);\n// Hands\nfill(65, 212, 252);\nstroke(0, 164, 209);\nrect(40, 10, 20, 20, 20);\nrect(20, -30, 20, 20, 20);\n// Base\nellipse(0, 0, 60, 60);\n// Sunglasses 🕶\nnoStroke();\nfill(0, 0, 0);\nrect(0, -20, 10, 40, 20);\nrect(0, -20, 15, 20, 200);\nrect(0, 0, 15, 20, 200);\npopMatrix();}\n\n};\n",
+    "configVersion": 0,
+    "created": "2025-04-04T16:16:25.476999Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        7,
+        26
+      ],
+      [
+        28,
+        52
+      ],
+      [
+        54,
+        80
+      ]
+    ],
+    "id": "6152649330245632"
+  },
+  "slug": "player",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Player",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Player",
+  "upVoted": false,
+  "url": "/computer-programming/player/4556975908175872",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

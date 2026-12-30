@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-10-09T16:24:44.380901Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_847811097075795086460351",
+    "kaid": "kaid_847811097075795086460351",
+    "nickname": "I-S #KeepKhanSocial",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/MarshallFun7/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6358400446611456",
+  "imagePath": "/computer-programming/my-robot-entry-for-robot-contest/6358400446611456/5590081466122240.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNe_592lCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "background(0, 89, 67);\n\n\n// The robot\npushMatrix();\ntranslate(0, 0);\nscale(1, 1);\n\n// The body\nstrokeWeight(5);\nstroke(255, 255, 255, 100);\nfill(199, 199, 199);\nellipse(197, 188, 165, 165);\n\n// The eyes\nstrokeWeight(10);\nstroke(255, 0, 0, 100);\nfill(168, 0, 0);\nquad(148, 185, 181, 219, 155, 224, 129, 159); // Right eye\n\nquad(247, 185, 214, 219, 238, 224, 265, 159); // Left eye\n\n\n// The mouth\nbeginShape();\nvertex(216, 269);\nbezierVertex(194, 278, 193, 276, 172, 269);\nvertex(181, 249);\nvertex(207, 249);\nvertex(216, 269);\nendShape();\n\n\n// The desine on the top of the head\nbeginShape();\nvertex(236, 111);\nvertex(196, 171);\nvertex(156, 111);\nbezierVertex(173, 94, 208, 89, 236, 111);\nendShape();\n\n\n// Lines on face\nnoFill();\nstrokeWeight(5);\nstroke(255, 255, 255, 100);\nbeginShape();\nvertex(256, 135);\nvertex(196, 210);\nvertex(203, 224);\nvertex(248, 250);\nendShape();\n\nbeginShape();\nvertex(138, 135);\nvertex(196, 210);\nvertex(191, 224);\nvertex(148, 250);\nendShape();\n\nbeginShape();\nvertex(236, 243);\nvertex(275, 203);\nendShape();\n\nbeginShape();\nvertex(160, 243);\nvertex(119, 203);\nendShape();\npopMatrix();\n\n\n\n\n\n\n\n\n\n",
+    "configVersion": 4,
+    "created": "2026-10-09T16:24:44.254823Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5590081466122240"
+  },
+  "slug": "my-robot-entry-for-robot-contest",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 13,
+  "title": "My robot entry (for robot contest)",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "My robot entry (for robot contest)",
+  "upVoted": false,
+  "url": "/computer-programming/my-robot-entry-for-robot-contest/6358400446611456",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

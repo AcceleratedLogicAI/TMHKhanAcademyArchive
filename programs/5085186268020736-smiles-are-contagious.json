@@ -1,0 +1,85 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-25T12:28:07.305792Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_21815918665385404677508",
+    "kaid": "kaid_21815918665385404677508",
+    "nickname": "Ace",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/AceDev/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5085186268020736",
+  "imagePath": "/computer-programming/smiles-are-contagious/5085186268020736/6113131898028032.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2Is56ECQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n \nSmiles are contagious\nMay 2021\n\n- Something to keep y'all positive during corona :D\n\n- I'll be making more graphics from now on :)\n\n- Credit to Wawawiwa for his amazing work.\n    \n+ Like this? Subscribe here:\n+ https://www.khanacademy.org/cs/i/4646317380288512\n\n**/\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ntranslate(0, -17);\n\n//[\nbackground(130, 196, 240);\n//] Background\n\n//[\n\n    pushMatrix();\n    strokeCap(SQUARE);\n    stroke(89, 186, 107);\n    strokeWeight(14);\n    noFill();\n    arc(292, 263, 202, 89, 184, 283);\n    stroke(255, 239, 122);\n    arc(292, 277, 191, 89, 195, 283);\n    stroke(252, 143, 116);\n    arc(292, 290, 191, 89, 195, 282);\n    stroke(255, 66, 107);\n    arc(292, 303, 191, 89, 195, 281);\n    popMatrix();\n\n    pushMatrix();\n    translate(0, 180);\n    strokeCap(SQUARE);\n    stroke(89, 186, 107);\n    strokeWeight(14);\n    noFill();\n    arc(292, 263, 202, 89, 184, 365);\n    stroke(255, 239, 122);\n    arc(292, 277, 191, 89, 195, 342);\n    stroke(252, 143, 116);\n    arc(292, 290, 191, 89, 195, 328);\n    stroke(255, 66, 107);\n    arc(292, 303, 191, 89, 195, 318);\n    popMatrix();\n\n//] All rainbows\n\n//[\nvar c = function(cx, cy) {\n    \n    pushMatrix();\n    translate(cx, cy);\n    \n    fill(255);\n    noStroke();\n    ellipse(308, 334, 133, 84);\n    ellipse(308, 346, 125, 84);\n    ellipse(292, 314, 114, 52);\n    ellipse(305, 334, 133, 84);\n    strokeWeight(3);\n    stroke(0);\n    fill(255);\n    arc(327, 322, 69, 83, 234, 348);\n    arc(281, 319, 74, 78, 224, 314);\n    arc(346, 334, 65, 52, 297, 403);\n    arc(333, 354, 78, 60, 354, 442);\n    arc(311, 376, 56, 39, 379, 509);\n    arc(279, 361, 68, 58, 436, 543);\n    arc(244, 342, 32, 33, 436, 615);\n    arc(249, 311, 30, 35, 125, 282);\n    \n    popMatrix();\n    \n};\nvar dc = function(dx, dy) {\n    \n    pushMatrix();\n    translate(dx, dy);\n    \n    noStroke();\n    ellipse(308, 334, 133, 84);\n    ellipse(308, 346, 125, 84);\n    ellipse(292, 314, 114, 52);\n    ellipse(305, 334, 133, 84);\n    strokeWeight(3);\n    stroke(0);\n    fill(117);\n    arc(327, 317, 69, 68, 234, 348);\n    arc(281, 319, 74, 78, 224, 314);\n    arc(346, 334, 65, 52, 297, 403);\n    arc(333, 354, 78, 58, 354, 442);\n    arc(311, 376, 56, 32, 379, 509);\n    arc(279, 361, 68, 58, 426, 543);\n    arc(244, 342, 32, 34, 436, 615);\n    arc(249, 311, 29, 35, 118, 289);\n    \n    popMatrix();\n    \n};\n//] Functions\n\n//[\n    \n    // 1st Top one\n    c(-121, -227);\n    \n    pushMatrix();\n    translate(-120, -224);\n    // Eyes\n    strokeWeight(3);\n    fill(0);\n    ellipse(354, 337, 8, 8);\n    ellipse(303, 337, 8, 8);\n    \n    // Mouth\n    line(336, 340, 324, 340);\n    \n    // Cheeks\n    noStroke();\n    fill(255, 112, 153);\n    ellipse(354, 348, 14, 7);\n    ellipse(303, 348, 14, 7);\n    popMatrix();\n\n    \n    // 2nd Middle one\n    fill(255);\n    c(-121, -34);\n    \n    pushMatrix();\n    translate(-120, -31);\n    // Eyes\n    strokeWeight(3);\n    noFill();\n    arc(301, 341, 17, 14, 249, 350);\n    line(300, 341, 309, 340);\n    arc(357, 341, 19, 14, 197, 282);\n    line(348, 341, 358, 340);\n    \n    // Mouth\n    fill(0);\n    arc(329, 341, 14, 14, 3, 181);\n    line(322, 340, 336, 340);\n    \n    // Cheeks\n    noStroke();\n    fill(255, 112, 153);\n    ellipse(354, 348, 14, 7);\n    ellipse(303, 348, 14, 7);\n    popMatrix();\n\n    // 3rd Bottom one\n    fill(255);\n    c(-121, 151);\n\n    pushMatrix();\n    translate(-120, 152);\n    // Eyes\n    strokeWeight(3);\n    fill(0);\n    ellipse(354, 337, 8, 8);\n    ellipse(303, 337, 8, 8);\n    \n    // Mouth\n    noFill();\n    arc(330, 336, 17, 14, 387, 516);\n    \n    // Cheeks\n    noStroke();\n    fill(255, 112, 153);\n    ellipse(354, 348, 14, 7);\n    ellipse(303, 348, 14, 7);\n    popMatrix();\n\n\n//] All white clouds + eyes and stuff\n\n//[\n\n    // 1st Top one\n    fill(117);\n    dc(115, -227);\n    \n    pushMatrix();\n    translate(86, -224);\n    // Eyes\n    strokeWeight(3);\n    fill(0);\n    ellipse(354, 337, 8, 8);\n    ellipse(303, 337, 8, 8);\n    \n    // Frown\n    line(361, 328, 298, 328);\n    \n    // Mouth\n    line(336, 340, 324, 340);\n    \n    // Cheeks\n    noStroke();\n    fill(255, 112, 153);\n    ellipse(354, 348, 14, 7);\n    ellipse(303, 348, 14, 7);\n    popMatrix();\n    \n    // 2nd Middle one\n    fill(117);\n    dc(115, -32);\n    \n    pushMatrix();\n    translate(79, -33);\n    // Eyes\n    strokeWeight(3);\n    fill(0);\n    ellipse(354, 337, 8, 8);\n    ellipse(303, 337, 8, 8);\n    \n    // Mouth\n    line(335, 340, 324, 340);\n    \n    // Cheeks\n    noStroke();\n    fill(255, 112, 153);\n    ellipse(354, 348, 14, 7);\n    ellipse(303, 348, 14, 7);\n    popMatrix();\n    \n    // 3rd Last one\n    fill(255);\n    c(115, 153);\n    \n    pushMatrix();\n    translate(70, 151);\n    // Eyes\n    strokeWeight(3);\n    noFill();\n    arc(302, 341, 12, 12, 195, 349);\n    arc(354, 341, 12, 12, 195, 349);\n    \n    // Mouth\n    fill(0);\n    arc(329, 341, 14, 14, 3, 181);\n    line(335, 340, 322, 340);\n    \n    // Cheeks\n    noStroke();\n    fill(255, 112, 153);\n    ellipse(354, 348, 14, 7);\n    ellipse(303, 348, 14, 7);\n    popMatrix();\n\n//] All dark clouds + eyes and stuff\n\n//[\ntextSize(25);\nvar f = createFont(\"Trebuchet MS Bold\");\ntextFont(f);\nfill(0);\ntext(\"SMILES ARE CONTAGIOUS\", 161, 596);\n//] Text\n",
+    "configVersion": 4,
+    "created": "2021-08-04T12:50:32.162266Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        46,
+        48
+      ],
+      [
+        50,
+        81
+      ],
+      [
+        83,
+        135
+      ],
+      [
+        137,
+        211
+      ],
+      [
+        213,
+        286
+      ],
+      [
+        288,
+        294
+      ]
+    ],
+    "id": "6113131898028032"
+  },
+  "slug": "smiles-are-contagious",
+  "spinoffCount": 4,
+  "sumVotesIncremented": 161,
+  "title": "Smiles are Contagious",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Smiles are Contagious",
+  "upVoted": false,
+  "url": "/computer-programming/smiles-are-contagious/5085186268020736",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

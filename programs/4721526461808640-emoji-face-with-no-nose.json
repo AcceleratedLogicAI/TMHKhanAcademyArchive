@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-10-29T22:23:20.050082Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_847811097075795086460351",
+    "kaid": "kaid_847811097075795086460351",
+    "nickname": "I-S #KeepKhanSocial",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/MarshallFun7/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4721526461808640",
+  "imagePath": "/computer-programming/emoji-face-with-no-nose/4721526461808640/4727487339544576.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgLfcwMaxCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var TEXTWORDS = 850; // right text\nvar textwords = -550; // left text\nvar Outereye = 850; // right eye\nvar Innereye = 850; // right eye\nvar outereye = -250; // left eye\nvar innereye = -250; // left eye\nvar redmouth = 850; // right mouth\nvar bluemouth = -250; // left mouth\nvar redRect = -550; // left side\nvar blueRect = 850; // right side\ndraw = function() {\n    background(0, 0, 0); // background\n    \n    \n    // outer edge of the wanted poster\n    fill(171, 130, 101);\n    rect(156, 96, 300, 400);\n    \n    // inner edge of the wanted poster\n    fill(181, 115, 62);\n    rect(166, 104, 280, 380);\n    \n    // the wanted text\n    fill(0, 0, 0);\n    textSize(75);\n    text(\"Wanted\", 166, 166);\n    \n    // the picture outer edge\n    fill(171, 130, 101);\n    rect(208, 185, 200, 200);\n    \n    // the picture inner edge\n    fill(181, 115, 62);\n    rect(213, 190, 190, 190);\n    \n    // the reward text\n    fill(0, 0, 0);\n    textSize(25);\n    text(\"$50,000 reward\", 220, 410);\n    \n    // the name text\n    fill(0, 0, 0);\n    textSize(25);\n    text(\"thieves: ninja turtles\", 190, 440);\n    \n    // the pizza box\n    fill(171, 130, 101);\n    rect(235, 210, 150, 150);\n    \n    // the circle in the middle of the pizza box\n    fill(171, 130, 101);\n    strokeWeight(9);\n    stroke(181, 115, 62);\n    ellipse(311, 280, 100, 100);\n    \n    // the font for the text\n    pushMatrix();\n    var f = createFont(\"cursive\");\n    textFont(f);\n    fill(181, 115, 62);\n    textSize(22);\n    text(\"PIZZA\", 275, 289);\n    popMatrix();\n    \n    \n    \n    noStroke();\n    \n    \n    fill(255, 0, 0);\n    rect(redRect, 0, 300, 600);\n    \n    fill(13, 0, 255);\n    rect(blueRect, 0, 300, 600);\n    \n    fill(13, 0, 255);\n    textSize(50);\n    text(\"Pizza Pizza\", textwords, 50);\n    \n    \n    fill(255, 0, 0);\n    textSize(50);\n    text(\"Pizzzzaa!!!!!!!\", TEXTWORDS, 50);\n    \n    \n    fill(255, 0, 0);\n    stroke(13, 0, 255);\n    strokeWeight(5);\n    arc(bluemouth, 341, 217, 183, 91, 177);\n    \n    fill(13, 0, 255);\n    stroke(255, 0, 0);\n    strokeWeight(5);\n    arc(redmouth, 341, 217, 183, 3, 91);\n    \n    noStroke();\n    \n    fill(13, 0, 255);\n    ellipse(outereye, 242, 70, 70);\n    \n    fill(255, 0, 0);\n    ellipse(innereye, 242, 50, 50);\n    \n    fill(255, 0, 0);\n    ellipse(Outereye, 242, 70, 70);\n    \n    fill(13, 0, 255);\n    ellipse(Innereye, 242, 50, 50);\n    \n    \n         if (textwords < 10) {\n        textwords += 1;\n    } else if (textwords >= 10) {\n        textwords += 0;\n    }\n    \n    \n    \n        if (TEXTWORDS > 304) {\n        TEXTWORDS -= 1;\n    } else if (TEXTWORDS <= 304) {\n        TEXTWORDS += 0;\n    }\n    \n    \n    \n    \n                if (Outereye > 369) {\n        Outereye -= 1;\n    } else if (Outereye <= 369) {\n        Outereye += 0;\n    }\n    \n    \n    \n    \n    \n    \n    \n            if (Innereye > 380) {\n        Innereye -= 1;\n    } else if (Innereye <= 380) {\n        Innereye += 0;\n    }\n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n         if (outereye < 227) {\n        outereye += 1;\n    } else if (outereye >= 227) {\n        outereye += 0;\n    }\n    \n    \n    \n    \n    \n    \n    \n         if (innereye < 240) {\n        innereye += 1;\n    } else if (innereye >= 240) {\n        innereye += 0;\n    }\n    \n    \n    \n    \n    \n    \n    \n    \n    if (redmouth > 302) {\n        redmouth -= 1;\n    }\n    \n    \n    \n    \n    \n    if (bluemouth < 299) {\n        bluemouth += 1;\n    }\n    \n    if (redRect < 0) {\n        redRect += 1;\n    }\n    \n    if (blueRect > 300) {\n        blueRect -= 1;\n    }\n};",
+    "configVersion": 4,
+    "created": "2026-10-29T22:23:55.745387Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        10,
+        199
+      ]
+    ],
+    "id": "4727487339544576"
+  },
+  "slug": "emoji-face-with-no-nose",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 5,
+  "title": "Emoji face with no nose.",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Emoji face with no nose.",
+  "upVoted": false,
+  "url": "/computer-programming/emoji-face-with-no-nose/4721526461808640",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

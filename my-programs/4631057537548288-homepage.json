@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-09-28T13:58:38.936688Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4631057537548288",
+  "imagePath": "/computer-programming/homepage/4631057537548288/6461382949453824.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNfbwf2cCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// For once, its not AI\n// Makes the cards a little more efficient.\nvar drawCard = function(x, y, w, h, mainCol, darkCol) {\n    stroke(0, 0, 0);\n    strokeWeight(3);\n    \n    // Bottom 3D depth layer\n    fill(darkCol);\n    rect(x, y, w, h, 6);\n    \n    // Front face\n    fill(mainCol);\n    rect(x, y, w, h - 8, 6);\n};\n\n// Makes hexagons\nvar drawHexagon = function(cx, cy, r, outerCol, innerCol) {\n    // Outer hexagon border\n    stroke(0, 0, 0);\n    strokeWeight(3);\n    fill(outerCol);\n    beginShape();\n    for (var i = 0; i < 6; i++) {\n        var angle = i * 60 - 90;\n        vertex(cx + r * cos(angle), cy + r * sin(angle));\n    }\n    endShape(CLOSE);\n\n    // Inner hexagon fill\n    var rInner = r - 6;\n    noStroke();\n    fill(innerCol);\n    beginShape();\n    for (var i = 0; i < 6; i++) {\n        var angle = i * 60 - 90;\n        vertex(cx + rInner * cos(angle), cy + rInner * sin(angle));\n    }\n    endShape(CLOSE);\n\n\n    stroke(0, 0, 0, 80);\n    strokeWeight(2);\n    noFill();\n    beginShape();\n    for (var i = 0; i < 6; i++) {\n        var angle = i * 60 - 90;\n        vertex(cx + rInner * cos(angle), cy + rInner * sin(angle));\n    }\n    endShape(CLOSE);\n};\n\n// Sparkle thingy\nvar drawSparkle = function(x, y) {\n    noStroke();\n    fill(255, 255, 255);\n    beginShape();\n    vertex(x, y - 5);\n    vertex(x + 2, y - 1);\n    vertex(x + 6, y);\n    vertex(x + 2, y + 1);\n    vertex(x, y + 5);\n    vertex(x - 2, y + 1);\n    vertex(x - 6, y);\n    vertex(x - 2, y - 1);\n    endShape(CLOSE);\n};\n\n// Fact thingy\nvar drawHead = function(x, y, sz, hairStyle, skinType) {\n    pushMatrix();\n    translate(x, y);\n\n    var skinCol = color(255, 205, 170);\n    if (skinType === 1) {\n        skinCol = color(140, 85, 55);\n    }\n\n    // Head base\n    stroke(0, 0, 0);\n    strokeWeight(1.5);\n    fill(skinCol);\n    ellipse(0, 0, sz, sz);\n\n    // Eyes\n    fill(0, 0, 0);\n    ellipse(-sz * 0.2, -sz * 0.05, sz * 0.15, sz * 0.15);\n    ellipse(sz * 0.2, -sz * 0.05, sz * 0.15, sz * 0.15);\n\n    // Mouth\n    fill(255, 255, 255);\n    stroke(0, 0, 0);\n    strokeWeight(1);\n    arc(0, sz * 0.08, sz * 0.5, sz * 0.35, 0, 180);\n\n    // Hair styles\n    noStroke();\n    if (hairStyle === \"brown_boy\") {\n        fill(110, 45, 25);\n        arc(0, -sz * 0.05, sz * 1.05, sz * 0.9, 180, 360);\n        triangle(-sz * 0.5, -sz * 0.05, -sz * 0.1, 0, -sz * 0.2, -sz * 0.3);\n    } else if (hairStyle === \"blonde_girl\") {\n        // Nah, dont like blonde girl, now its bald guy lol\n    } else if (hairStyle === \"dark_boy\") {\n        fill(40, 30, 30);\n        arc(0, -sz * 0.05, sz * 1.05, sz * 0.85, 180, 360);\n    } else if (hairStyle === \"blonde_boy\") {\n        fill(245, 210, 80);\n        arc(0, -sz * 0.05, sz * 1.05, sz * 0.85, 180, 360);\n    }\n\n    popMatrix();\n};\n\n// Text thingy\nvar drawOutlinedText = function(txt, x, y, size) {\n    textSize(size);\n    textAlign(CENTER, CENTER);\n\n    fill(0, 0, 0);\n    for (var ox = -2; ox <= 2; ox++) {\n        for (var oy = -2; oy <= 2; oy++) {\n            if (ox !== 0 || oy !== 0) {\n                text(txt, x + ox, y + oy);\n            }\n        }\n    }\n\n    fill(255, 255, 255);\n    text(txt, x, y);\n};\n\n\nvar drawPlayButton = function(x, y) {\n    stroke(0, 0, 0);\n    strokeWeight(2);\n    fill(140, 140, 140);\n    beginShape();\n    vertex(x, y - 8);\n    vertex(x + 14, y);\n    vertex(x, y + 8);\n    endShape(CLOSE);\n\n    // White Arrow Face\n    fill(255, 255, 255);\n    beginShape();\n    vertex(x, y - 10);\n    vertex(x + 14, y - 2);\n    vertex(x, y + 6);\n    endShape(CLOSE);\n};\n\n\ndraw = function() {\n    background(24, 44, 34);\n\n    // Solo\n    drawCard(20, 100, 110, 160, color(247, 168, 22), color(170, 90, 10));\n    drawHexagon(75, 165, 32, color(0, 50, 180), color(0, 95, 225));\n    drawSparkle(62, 142);\n    drawHead(75, 168, 26, \"brown_boy\", 0);\n    drawOutlinedText(\"Solo\", 62, 238, 18);\n    drawPlayButton(90, 238);\n\n    // Duo\n    drawCard(145, 100, 110, 160, color(50, 130, 230), color(25, 75, 160));\n    drawHexagon(200, 165, 32, color(0, 90, 25), color(15, 145, 45));\n    drawSparkle(187, 142);\n    drawHead(192, 168, 22, \"blonde_girl\", 0);\n    drawHead(208, 168, 22, \"brown_boy\", 0);\n    drawOutlinedText(\"Duo\", 188, 238, 18);\n    drawPlayButton(216, 238);\n\n    // Squad.\n    drawCard(270, 100, 110, 160, color(205, 35, 35), color(130, 20, 20));\n    drawHexagon(325, 165, 32, color(210, 110, 0), color(240, 180, 20));\n    drawSparkle(312, 142);\n    drawHead(316, 158, 18, \"blonde_girl\", 0);\n    drawHead(325, 154, 18, \"dark_boy\", 1);\n    drawHead(334, 158, 18, \"blonde_boy\", 0);\n    drawHead(325, 172, 20, \"brown_boy\", 0);\n    drawOutlinedText(\"Squad\", 310, 238, 18);\n    drawPlayButton(348, 238);\n};",
+    "configVersion": 0,
+    "created": "2026-09-28T14:24:33.591026Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "6461382949453824"
+  },
+  "slug": "homepage",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 12,
+  "title": "Homepage?",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Homepage?",
+  "upVoted": false,
+  "url": "/computer-programming/homepage/4631057537548288",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

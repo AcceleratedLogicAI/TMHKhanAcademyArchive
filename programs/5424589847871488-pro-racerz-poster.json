@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-12T15:27:24.913761Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_160653079463992085090428",
+    "kaid": "kaid_160653079463992085090428",
+    "nickname": "Liam K.",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/liamk.ka/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5424589847871488",
+  "imagePath": "/computer-programming/pro-racerz-poster/5424589847871488/5736166169985024.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgL33q7TRCQw",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n<!--\nProbably coming sometime next week.\nMake sure to subscribe  - https://www.khanacademy.org/cs/i/6652809926492160\n\nSome portions are still under development.\nIm currently working on maps\n\nDisclaimer: Truly live multiplayer still does not exist\nAn explanation of how the Multiplayer works.\n    -When you race, you create a code based on keystrokes\n    -You post said code into the Tips and Thanks\n    -The program uses API to fetch the code, and a bot will recreate your moves for others to race against\n    \nLet me tell you, the P3D environment really does not like images or ellipses, or literally anything. 100% wouldnt recommend\n\nIm not really trying to hide the demo\nhttps://www.khanacademy.org/cs/i/5953325693353984\n\n\n\n-->\n<html> \n  <head>\n    <title>Pro Racerz [Poster]</title> \n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\">\n<link href=\"https://fonts.googleapis.com/css2?family=PT+Sans&family=Racing+Sans+One&display=swap\" rel=\"stylesheet\">\n\n    <style>\n            html, body {\n                overflow-x: hidden;\n                margin: 0px;\n           \n           }\n        </style>\n        \n  </head>\n  <body>\n\t<!--This draws the canvas on the webpage -->\n    <canvas id=\"mycanvas\"></canvas> \n  </body>\n \n  <script src=\"https://cdn.jsdelivr.net/processing.js/1.4.8/processing.min.js\"></script> \n  <script>\n  var programCode = function(processingInstance) {\n    with (processingInstance) {\n        size(600, 600); \n        frameRate(60);\n\n        \n        var click = false;\n        var printed = false;\n        \n        var textNum = 0;\n        var texts = [\n            '','Some things are just not possible.','Multiplayer is just a fantasy','Racing against friends will never happen.','Until now.','For the first time ever,','Race against your friends,','And see who has what it takes to win.','With 3 unique maps,','A custom shop,','And a 3D environment,','It will be the racing experience...','of a life time.','Subscribe to be notified']\n        textAlign(CENTER,CENTER);\n        \n        var loadNum = 0;\n        var img;\n        var load = function(){\n            if(loadNum === 1){\n                noStroke();\n                background(7, 92, 7);\n                strokeWeight(0.5);\n                for(var i = 0; i < 200; i ++){\n                    pushMatrix();\n                    var x = random(0,50);\n                    var y = random(0,50);\n                    translate(x,y+2);\n                    rotate(x*50);\n                    translate(-x,-y);\n                    stroke(0,120,0);\n                    line(x,y,x,y+4);\n                    popMatrix();\n                }\n                img = get(0,0,50,50);\n                for(var i = 0; i < 100;i++){\n                    for(var j =0; j < 200; j ++){\n                        image(img,i*50,j*50)\n                    }\n                }\n                img = get(0,0,600,600);\n                \n            }\n            else if(loadNum === 2){\n                rectMode(CORNER);\n                image(img,0,600)\n                noStroke();\n                for(var i = 0; i < 400; i +=10){\n                    fill(lerpColor(60,100,i/400));\n                    rect(0,i+100,600,10);\n                }\n                fill(180);\n                for(var i = 100; i < 400; i += 100){\n                    for(var j = 0; j < 600; j += 30){\n                        rect(j,i+100,15,4);\n                    }\n                }\n                fill(255)\n                text(texts[textNum],300,300)\n                textSize(20);\n                text('(Click to continue)',300,500)\n                img = get();\n            }\n            loadNum ++;\n        }\n        \n        var trans = {\n            running:false,\n            opacity:255,\n            speed:12,\n        }\n        trans.run = function(){\n            if(trans.running){\n                trans.opacity -= trans.speed;\n                if(trans.opacity < 0){\n                    trans.speed = -trans.speed;\n                    textNum ++;\n                    if(textNum >= texts.length){\n                        textNum = 0;\n                    }\n                }\n                if(trans.opacity > 255){\n                    trans.opacity = 255;\n                    trans.speed = -trans.speed;\n                    trans.running = false;\n                }\n            }\n            else if(click){\n                trans.running = true;\n            }\n        }\n        \n        draw = function(){\n            try{\n                load();\n                \n                if(loadNum >= 2){\n                    image(img,0,0) \n                if(textNum === 0){\n                    \n                    pushMatrix();\n                    translate(0,150);\n                    noStroke();\n                    fill(255,0,90,trans.opacity);\n                    quad(50,20,135,20,115,120,30,120);\n                    rect(100,220,445,5);\n                    triangle(50,20,30,20,50,40);\n                    fill(255,trans.opacity);\n                    textFont(createFont('Racing Sans One'),140);\n                    textLeading(100);\n                    text('Pro           \\n  Racerz',300,115);\n                    textFont(createFont('PT Sans Bold Italic'),40);\n                    text('Racing made live',300,250);\n                    \n                }\n                fill(255,trans.opacity)\n                textFont(createFont('PT Sans Bold'),40);\n                text(texts[textNum],100,100,400,400)\n                textSize(20);\n                text('(Click to continue)',300,500)\n                popMatrix();  \n                trans.run();\n                click = false;\n                }\n                if(textNum === texts.length-1&&!printed){\n                    println('https://www.khanacademy.org/cs/i/6652809926492160')\n                    printed = true;\n                }\n            }\n            catch(e){\n            }\n        }\n        mouseClicked = function(){\n            click = true;\n        }\n   \n    }};\n\n  // Get the canvas that ProcessingJS will use\n  var canvas = document.getElementById(\"mycanvas\"); \n  // Pass the function to ProcessingJS constructor\n  var processingInstance = new Processing(canvas, programCode);     \n  </script>\n</html>\n\n",
+    "configVersion": 4,
+    "created": "2021-05-12T15:28:00.0268Z",
+    "editorType": "ace_webpage",
+    "folds": [
+      [
+        22,
+        185
+      ]
+    ],
+    "id": "5736166169985024"
+  },
+  "slug": "pro-racerz-poster",
+  "spinoffCount": 6,
+  "sumVotesIncremented": 191,
+  "title": "Pro Racerz [Poster]",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Pro Racerz [Poster]",
+  "upVoted": false,
+  "url": "/computer-programming/pro-racerz-poster/5424589847871488",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2025-06-23T15:13:17.515128Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_73656865894951272751214",
+    "kaid": "kaid_73656865894951272751214",
+    "nickname": "Boazon",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/boazon/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 500,
+  "hideFromHotlist": false,
+  "id": "5601505647378432",
+  "imagePath": "/computer-programming/flashlight-program/5601505647378432/5085845901131776.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMfSotH5CQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n\n\n/*\nLoop Protector\nCredit to Daniel (@Dkareh)\n*/\n(function() {return this;})().LoopProtector.prototype.leave = function() {};\n\n/** CUSTOMIZABLES! **/\n\nvar cellSize = 10;// Size of light pixels (gets laggy below 5)\n\nvar lightColor = color(39, 104, 145); // Color of the light\n\nvar gridlines = !true; // If this is on and you change the cell size, restart for this to take effect.\n\nvar img = getImage(\"avatars/spunky-sam\"); // The image\nvar imgX = width / 1.5; // The image's X position\nvar imgY = height / 6; // The image's Y position\n\n/** END OF CUSTOMIZABLES! **/\n\n\n//{\n\n\nimageMode(CENTER);\n\nbackground(0, 0);\nfor (var i = 0;i <= max(width, height);i += cellSize) {\n    line(0, i, width, i);\n    line(i, 0, i, height);\n}\n\nvar bg = get();\n\nnoStroke();\n\nwhile (width % cellSize !== 0) {\n    cellSize ++;\n}\n\ndraw = function() {\n    background(red(lightColor), green(lightColor), blue(lightColor), 255);\n    \n    image(img, imgX, imgY);\n    \n    \n    for (var i = -width / cellSize;i < width / cellSize;i ++) {\n        if ((floor(mouseX / cellSize) - i) * cellSize >= width) {\n            continue;\n        }\n        else if ((floor(mouseX / cellSize) - i) * cellSize < 0) {\n            break;\n        }\n        for (var j = -height / cellSize;j < height / cellSize;j ++) {\n            if ((floor(mouseY / cellSize) - j) * cellSize >= height) {\n                continue;\n            }\n            else if ((floor(mouseY / cellSize) - j) * cellSize < 0) {\n                break;\n            }\n            fill(0, abs((255 / (width / cellSize) * (i))) + abs((255 / (height / cellSize) * (j))));\n            rect((floor(mouseX / cellSize) - i) * cellSize, (floor(mouseY / cellSize) - j) * cellSize, cellSize, cellSize);\n        }\n    }\n    if (gridlines) {\n        image(bg, 0, 0);\n    }\n};\n//}\n\n\n",
+    "configVersion": 4,
+    "created": "2025-06-24T07:37:19.306251Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        24,
+        71
+      ]
+    ],
+    "id": "5085845901131776"
+  },
+  "slug": "flashlight-program",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 27,
+  "title": "Flashlight program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Flashlight program",
+  "upVoted": false,
+  "url": "/computer-programming/flashlight-program/5601505647378432",
+  "userAuthoredContentType": "PJS",
+  "width": 500
+}

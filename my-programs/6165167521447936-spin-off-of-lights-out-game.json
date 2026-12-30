@@ -1,0 +1,82 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-09-20T12:32:36.93702Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6165167521447936",
+  "imagePath": "/computer-programming/spin-off-of-lights-out-game/6165167521447936/4812295909064704.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOPg_uX5Cgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "The Multiverse Comics #1: Task Trouble",
+    "url": "/computer-programming/the-multiverse-comics-1-task-trouble/5817578348822528"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\nNote: charY - colY = the top\ncharY = the bottom\n12/18/21\nAfter A month of hard work I made it!!!!!!!!!!!!\nUsing the arrow keys, navigate through the maze, and don't go into corners. you'll get stuck\nAlso, please subscribe for more programs\nhttps://www.khanacademy.org/computer-programming/subpage-for-the-multiverse-hero/4953095865843712**/\n// Vars\nvar scene = 2;\nvar charX = 40;\nvar charY = 40;\nvar money = 0;\nvar moneyPlus = 1;\nvar colX = 100;\nvar colW = 20;\nvar colH = 20;\nvar scroll = 0;\nvar level = \"nothing\";\n// Functions\n\nvar Sbtn = function(btn1x, btn1y, btn1w, btn1h, name, moneyNeeded, moneyPlus1){\n    noStroke();\n    fill(255, 255, 66);\n    rect(btn1x, btn1y, btn1w, btn1h);\n    fill(0, 0, 0);\n    textSize(30);\n    text(name, btn1x, btn1y + 50);\n    mouseReleased = function(){\n    if (mouseX >= btn1x && money >= moneyNeeded && mouseX <= btn1x + btn1w && mouseY <= btn1y + btn1h && mouseY >= btn1y){\n        money = money - moneyNeeded;\n    moneyPlus = moneyPlus1 + 1;\n        \n}\n};\n\n};\n\n\nvar Cbtn = function(btn1x, btn1y, btn1w, btn1h, r, g, b){\n    noStroke();\n    fill(r, g, b);\n    rect(btn1x, btn1y, btn1w, btn1h);\n    mouseReleased = function(){\n    if (mouseX >= btn1x && mouseX <= btn1x + btn1w && mouseY <= btn1y + btn1h && mouseY >= btn1y){\n        money = money + moneyPlus;\n        \n}\n};\n};\n\nvar Nbtn = function(btn1x, btn1y, btn1w, btn1h, sceno, texto, sizeText, r, g, b, tr, tg, tb){\n    noStroke();\n    fill(r, g, b);\n    rect(btn1x, btn1y, btn1w, btn1h);\n    \n    if (mouseIsPressed && mouseX >= btn1x && mouseX <= btn1x + btn1w && mouseY <= btn1y + btn1h && mouseY >= btn1y){\nscene = sceno;   \n}\n// Text\ntextSize(sizeText);\nfill(tr, tg, tb);\ntext(texto, btn1x + 20, btn1y + btn1h / 2);\n};\n// Draw Function\ndraw = function() {\nif (scene === 1){\n        // Background\n        background(0, 0, 0);\n        // Play Button\n        Nbtn(width/2 - 50, height/2, 100, 100, 2, \" Play\", 40, 200, 200, 0, 0, 0, 0);\n        \n\n// Text\nfill(255);\ntextSize(50);\ntext(\"THE CLICKER\", 100, 100);\n    }\nif (scene === 2){\n       background(255, 255, 255);\n       fill(20, 20, 20);\n       text(money + \"$\" + \" You get  \"  + moneyPlus, 20, 100);\n       Cbtn(225, 225, 150, 150, 255, 255, 255);\n      // Money Button\n      fill(242, 255, 0);\n      ellipse(300, 300, 150, 150);\n      noFill();\n      stroke(170, 179, 0);\n      strokeWeight(15);\n      arc(300, 315, 30, 50, -90, 120);\n      arc(300, 270, 30, 50, -270, -50);\n      strokeWeight(10);\n      Nbtn(0, 0, 100, 50, 3, \"SHOP\", 20, 20, 20, 20, 255, 255, 255);\n     \n   }\nif (scene === 3){\n       background(255, 255, 255);\n       fill(0, 0, 0);\n       Sbtn(0, 50 + scroll, width, 100,\"Money Swipe\", 255, 250, 20, 100, 10);\n       \n       // \n       if (keyIsPressed && keyCode === UP){\n           scroll--;\n       }\n       if (keyIsPressed && keyCode === DOWN){\n           scroll++;\n       }\n       fill(0, 0, 0);\n       textSize(25);\n       text(\"You have \" + money + \" Dollars\", 20, 20);\n       Nbtn(500, 0, 100, 50, 2, \"Back\", 20, 20, 20, 20, 255, 255, 255);\n   }\nif (scene === 4){\n        background(255);\n        textSize(100);\n        fill(0, 0, 0);\n        text(\"You Won!\", 20, 100);\n    }\n\n};",
+    "configVersion": 4,
+    "created": "2024-09-27T13:18:59.833608Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        0,
+        7
+      ],
+      [
+        39,
+        49
+      ],
+      [
+        51,
+        63
+      ],
+      [
+        66,
+        77
+      ]
+    ],
+    "id": "4812295909064704"
+  },
+  "slug": "spin-off-of-lights-out-game",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"Lights Out [GAME]\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"Lights Out [GAME]\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-lights-out-game/6165167521447936",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-02-09T16:20:13.124005Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4803723982323712",
+  "imagePath": "/computer-programming/new-program/4803723982323712/5369178941865984.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMOs4p7ECAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Variables\nvar kaX = 0;\nvar zoomKa = 1;\nvar fadeKa = 300;\n// Draw function\ndraw = function() {\n    // Background\n    background(0);\n    // Ka World\n    pushMatrix();\n    translate(width/2, height/2);\n    scale(zoomKa);\n    fill(79, 60, 252);\n    ellipse(0, 0, width, height);\n    fill(26, 194, 8);\n    noStroke();\n    // Land\n    ellipse(30, 30, 60, 30);\n       ellipse(0, 50, 20, 50);\n          ellipse(144, 30, 16, 103);\n       ellipse(-18, 1, 70, 100);\n        ellipse(209, -8, 40, 23);\n       ellipse(-67, 1, 80, 130);\n       // Desert\n       fill(204, 201, 8);\n       ellipse(20, 0, 40, 60);\n       ellipse(-54, -67, 154, 100);\n       // Clouds\n       fill(255);\n        ellipse(1, 100, 160, 100);\n       ellipse(-18, 130, 70, 100);\n       \n    popMatrix();\n    // Text\n    fill(255, 255, 255, fadeKa);\n    textSize(60);\ntext(\"The KA Movie\".substring(0, kaX), 20, 200);\nkaX += 0.1;\nif (kaX >= 5){\n    fadeKa--;\n    zoomKa += 0.01;\n}\n};",
+    "configVersion": 4,
+    "created": "2022-02-09T23:06:53.637571Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5369178941865984"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 3,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/4803723982323712",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

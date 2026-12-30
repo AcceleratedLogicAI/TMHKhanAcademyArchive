@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-21T01:20:02.552891Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_423049852746380987692804",
+    "kaid": "kaid_423049852746380987692804",
+    "nickname": "Firebrand's Forgotten Profile",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/RedSteveCoding/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5185931633410048",
+  "imagePath": "/computer-programming/a-step/5185931633410048/5409452737347584.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNvmvJKbCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n//I am currently working on the 1000 facts program.\n//This is a step.\n//As said in the program, you don't have to post.\n\nvar color1 = color(179, 140, 0);\n\nvar color2 = color(255, 254, 201);\n\nvar scene = 0;\n\nvar clicked = false;\n\nvar Background = function(){\n    \n    for (var i = 0; i < height; i++) {\n    noStroke(); \n    fill(lerpColor(color2, color1, i / height)); \n    rect(0, i, width, -82); \n}\n\n    fill(82, 14, 82);\n    \n};\n\n\nmouseClicked = function(){\n    clicked = true;\n};\n\n\ndraw = function() {\n    switch(scene){\n        \n        case 0:\n        Background();\n        textSize(104);\n        text(\"GUYS!\", 53, 233);\n        textSize(37);\n        text(\"Listen up\", 133, 307);\n        text(\"all coders!\", 131, 353);\n        text(\"(Click)\", 157, 43);\n        textSize(58);\n        break;\n        \n        case 1:\n        Background();\n        textAlign(CENTER);\n        text(\"I'm trying to get facts about 100 coders!\", 44, 68, 324, 327);\n        break;    \n        \n        case 2:\n        Background();\n        text(\"Random or popular, it doesn't matter!\", 57, 63, 324, 327);\n        break;\n        \n        case 3:\n        Background();\n        text(\"Honey Ghost? Green Ghost?\", 57, 63, 324, 327);\n        break;\n        \n        case 4:\n        Background();\n        text(\"It would be crazy to get Green Ghost.\", 57, 68, 324, 327);\n        break;\n        \n        case 5:\n        Background();\n        text(\"But still! Anyone who is reading this,\", 57, 76, 324, 327);\n        break;\n        \n        case 6:\n        Background();\n        text(\"Please tell us 1 - 10 facts about yourself!\", 57, 72, 324, 327);\n        break;\n        \n        case 7:\n        Background();\n        text(\"Why?\", 57, 181, 324, 327);\n        break;\n        \n        case 8:\n        Background();\n        text(\"I am making a program with 1000\", 57, 62, 324, 327);\n        break;\n        \n        case 9:\n        Background();\n        text(\"facts about me and other coders.\", 57, 79, 324, 327);\n        break;\n        \n        case 10:\n        Background();\n        text(\"It would be helpful if you lend a hand.\", 57, 80, 324, 327);\n        break;\n        \n        case 11:\n        Background();\n        text(\"Any person, any fact.\", 57, 101, 324, 327);\n        break;\n        \n        case 12:\n        Background();\n        text(\"You DO NOT have to, though.\", 57, 102, 324, 327);\n        break;\n        \n        case 13:\n        Background();\n        text(\"And no personal information.\", 57, 106, 324, 327);\n        break;\n        \n        case 14:\n        Background();\n        text(\"Age, name, school, etc, none of that.\", 57, 102, 324, 327);\n        break;\n        \n        case 15:\n        Background();\n        text(\"Do it if you like, after all,\", 57, 102, 324, 327);\n        break;\n        \n        case 16:\n        Background();\n        text(\"it's just a fun project I'm working on.\", 57, 58, 324, 327);\n        break;\n        \n        case 17:\n        Background();\n        text(\"Thank you for reading!\", 57, 125, 324, 327);\n        break;\n        \n        case 18:\n        Background();\n        text(\"\", 57, 125, 324, 327);\n        break;\n        \n        case 19:\n        Background();\n        text(\"\", 57, 125, 324, 327);\n        break;\n        \n        case 20:\n        Background();\n        text(\"\", 57, 125, 324, 327);\n        break;\n        \n        case 21:\n        Background();\n        text(\"\", 57, 125, 324, 327);\n        break;\n        \n        case 22:\n        Background();\n        text(\"Did you look at the code?\", 57, 101, 324, 327);\n        break;\n        \n        case 23:\n        Background();\n        text(\"Or did you keep clicking?\", 57, 101, 324, 327);\n        break;\n        \n        case 24:\n        Background();\n        text(\"Post @h if you found this.\", 57, 125, 324, 327);\n        break;\n        \n    }\n        if(clicked === true){\n            scene ++;\n            clicked = false;\n    }\n    \n};\n",
+    "configVersion": 4,
+    "created": "2024-09-21T01:20:08.971814Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5409452737347584"
+  },
+  "slug": "a-step",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 45,
+  "title": "A STEP.",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "A STEP.",
+  "upVoted": false,
+  "url": "/computer-programming/a-step/5185931633410048",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

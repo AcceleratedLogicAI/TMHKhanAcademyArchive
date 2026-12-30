@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-07-14T03:25:40.166683Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6323404883836928",
+  "imagePath": "/computer-programming/new-program/6323404883836928/4916030000283648.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3upuOdCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// The Variables and Setup\nframeRate(10);\nvar scene = 0;\nvar t = 0; \n// Draw Function\ndraw = function() {\n// Background\nbackground(255, 255, 255);\n// Makes the timer tick\nt++;\n// 1\nvar stickman = function(hbx, hby, llx, lly, rrx, rry, rbx, rby, lbx, lby, rhx, rhy, lhx, lhy, rhbx, rhby, lhbx, lhby, bdx, bdy, ex, ey){\n// Stickman Head\nstrokeWeight(3);\nstroke(0, 0, 0);\nellipse(hbx, hby, 40, 40);\n// Body\nline(hbx, hby + 20, bdx, bdy);\n// Right Leg\nline(rrx, rry, rbx, rby);\nline(rrx, rry, 220, 519);\n// Left Leg\nline(llx, lly, lbx, lby);\nline(llx, lly, 240, 521);\n// Right Hand\nline(rhx, rhy, rhbx, rhby - 23);\nline(rhx, rhy, 247, 457);\n// Left Hand\nline(lhx, lhy, rhbx, rhby);\nline(lhx, lhy, 211, 457);\n// The Eyes\npoint(ex, ey);};\nstickman(20, 122, 20, 200, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20);\n};",
+    "configVersion": 4,
+    "created": "2021-07-14T03:25:40.177148Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "4916030000283648"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/6323404883836928",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

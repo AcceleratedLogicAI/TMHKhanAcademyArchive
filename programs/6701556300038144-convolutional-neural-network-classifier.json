@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2023-05-11T03:05:11.414648Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_880114110043319534108429",
+    "kaid": "kaid_880114110043319534108429",
+    "nickname": "BoschCode",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/BoschCode/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6701556300038144",
+  "imagePath": "/computer-programming/convolutional-neural-network-classifier/6701556300038144/5366872932663296.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNPV-uDzCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// After creating a machine learning library in Go and training it on the MNIST dataset, I thought it might be fun to get to draw my own digits and see how the network classifies it.\n\nvar Matrix = function(r, c, vals) {\n    this.rows = r;\n    this.cols = c;\n    this.vals = vals;\n    \n    // Initialize if no values passed\n    if (!this.vals) {\n        this.vals = [];\n        for (var i = 0; i < r; i++) {\n            this.vals.push([]);\n            for (var j = 0; j < c; j++) {\n                this.vals[i].push(0);\n            }\n        }\n    }\n    \n    // Basic Utils\n    this.GetRow = function(r) {\n        return this.vals[r];\n    };\n    \n    this.GetCol = function(c) {\n        var col = [];\n        for (var i in this.vals) {\n            col.push(this.vals[i][c]);\n        }\n        return col;\n    };\n    \n    this.At = function(r, c) {\n        return this.vals[r][c];\n    };\n    \n    this.Set = function(r, c, v) {\n        this.vals[r][c] = v;\n    };\n    \n    this.Print = function(name) {\n        println(name + \" =\\n\");\n        for (var i in this.vals) {\n            print(\"[\");\n            print(this.vals[i]);\n            print(\"]\\n\");\n        }\n        println(\"\");\n    };\n};\n\nvar Dot = function(a, b) {\n    var sum = 0;\n    for (var i in a){\n        sum += a[i] * b[i];\n    }\n    return sum;\n};\n\nvar MultiplyMatrices = function(a, b) {\n    var output = new Matrix(a.rows, b.cols);\n    \n    var bcols = [];\n    for (var c = 0; c < b.cols; c++){\n        bcols.push(b.GetCol(c));\n    }\n    \n    for (var r = 0; r < a.rows; r++) {\n        for (var c = 0; c < b.cols; c++){\n            output.Set(r, c, Dot(a.GetRow(r), bcols[c]));\n        }\n    }\n    \n    return output;\n};\n\nvar ConvolveMatrices = function(d, ker) {\n    var output = new Matrix(d.rows - ker.rows + 1, d.cols - ker.cols + 1);\n    \n    for (var r = 0; r < output.rows; r++) {\n        for (var c = 0; c < output.cols; c++) {\n            for (var i = 0; i < ker.rows; i++) {\n                for (var j = 0; j < ker.cols; j++) {\n                    output.vals[r][c] += d.At(r+i,c+j) * ker.At(i, j);\n                }\n            }\n        }\n    }\n    \n    return output;\n};\n\nvar tanh = function(x) {\n    var e2x = exp(2*x);\n    return (1 - e2x)/(1 + e2x);\n};\n\n// Now this is where things get UGLY\n\n\n\nvar draw = function() {\n    \n};\n\n\n\n",
+    "configVersion": 0,
+    "created": "2023-05-11T04:38:15.035429Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5366872932663296"
+  },
+  "slug": "convolutional-neural-network-classifier",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 4,
+  "title": "Convolutional Neural Network Classifier",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Convolutional Neural Network Classifier",
+  "upVoted": false,
+  "url": "/computer-programming/convolutional-neural-network-classifier/6701556300038144",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

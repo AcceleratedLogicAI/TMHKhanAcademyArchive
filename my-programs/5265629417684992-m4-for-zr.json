@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-10-02T00:56:20.209273Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5265629417684992",
+  "imagePath": "/computer-programming/m4-for-zr/5265629417684992/6452010248683520.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNeX_qGtCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Pretty quick one, the reference is from ZR, so yeah.\n// vars\nvar gunX = 200;\nvar gunY = 220;\nvar gunScale = 1.1;\n\n// weapon\nvar drawRifleGraphic = function(x, y, sc, rot) {\n    pushMatrix();\n    translate(x, y);\n    rotate(rot || 0);\n    scale(sc || 1);\n\n    stroke(35, 40, 52);\n    strokeWeight(3.5);\n    strokeJoin(ROUND);\n    strokeCap(ROUND);\n\n    // stock\n    fill(45, 52, 75);\n    quad(-135, -10, -75, -12, -75, 18, -135, 58);\n    fill(32, 36, 50);\n    rect(-142, -10, 12, 65, 3);\n    \n    // stock slot\n    fill(32, 36, 50);\n    quad(-120, 20, -95, 10, -90, 22, -112, 38);\n\n    // buffer tube red accent\n    fill(225, 50, 80);\n    rect(-75, -10, 16, 20, 1);\n\n    // grip\n    fill(40, 46, 68);\n    beginShape();\n    vertex(-38, 10);\n    vertex(-20, 10);\n    vertex(-28, 56);\n    vertex(-48, 52);\n    vertex(-42, 32);\n    endShape(CLOSE);\n    \n    // grip detail\n    fill(32, 36, 50);\n    ellipse(-33, 30, 8, 18);\n\n    // trigger guard & trigger\n    fill(45, 52, 75);\n    rect(-20, 8, 22, 16, 3);\n    fill(240, 243, 246);\n    rect(-16, 12, 14, 8, 2);\n    fill(32, 36, 50);\n    strokeWeight(3);\n    line(-10, 12, -13, 18);\n    strokeWeight(3.5);\n\n    // magazine\n    fill(48, 56, 80);\n    quad(0, 12, 22, 12, 36, 65, 12, 65);\n    fill(32, 36, 50);\n    line(8, 25, 26, 25);\n    line(11, 38, 29, 38);\n    line(14, 51, 32, 51);\n\n    // receiver body\n    fill(52, 60, 85);\n    rect(-60, -22, 72, 34, 3);\n\n    // receiver red stripe\n    fill(225, 50, 80);\n    rect(-22, -22, 30, 14);\n\n    // receiver details\n    fill(32, 36, 50);\n    rect(-50, -12, 20, 8, 2);\n    ellipse(-12, -2, 7, 7);\n\n    // rear sight\n    fill(40, 46, 68);\n    rect(-52, -30, 10, 8, 2);\n\n    // top rail\n    fill(38, 44, 62);\n    for (var r = 0; r < 7; r++) {\n        rect(-40 + (r * 7), -26, 4, 4);\n    }\n\n    // handguard\n    fill(52, 60, 85);\n    rect(12, -20, 80, 28, 3);\n\n    // handguard ribs\n    fill(38, 44, 62);\n    for (var i = 0; i < 5; i++) {\n        rect(18 + (i * 14), -22, 8, 32, 2);\n    }\n\n    // barrel\n    fill(38, 44, 62);\n    rect(92, -10, 52, 10, 1);\n\n    // front sight\n    fill(45, 52, 75);\n    beginShape();\n    vertex(98, -10);\n    vertex(108, -32);\n    vertex(118, -32);\n    vertex(116, -10);\n    endShape(CLOSE);\n    fill(240, 243, 246);\n    ellipse(111, -21, 6, 8);\n\n    // suppressor tip\n    fill(32, 36, 50);\n    rect(144, -14, 32, 18, 3);\n    line(152, -14, 152, 4);\n    line(162, -14, 162, 4);\n\n    popMatrix();\n};\n\n// render\ndraw = function() {\n    background(240, 243, 246);\n\n    // fixed matching angle orientation (~43 degrees upward)\n    var angle = -0.75;\n    \n    drawRifleGraphic(gunX, gunY, gunScale, angle);\n};",
+    "configVersion": 0,
+    "created": "2026-10-02T00:57:31.050328Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "6452010248683520"
+  },
+  "slug": "m4-for-zr",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 6,
+  "title": "M4 For ZR",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "M4 For ZR",
+  "upVoted": false,
+  "url": "/computer-programming/m4-for-zr/5265629417684992",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

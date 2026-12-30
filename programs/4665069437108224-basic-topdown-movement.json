@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-31T16:27:42.770992Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_3409445036296964226947053",
+    "kaid": "kaid_3409445036296964226947053",
+    "nickname": "Nightwaves [INACTIVE]",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/NightwaveStudios/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4665069437108224",
+  "imagePath": "/computer-programming/basic-topdown-movement/4665069437108224/5066744224202752.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJv1sdukCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n\nAn Old Project I Fixed Up (Somewhat).\n\nSub? https://www.khanacademy.org/cs/-/4706293902163968\n\n**/\n\n/** Basic Variables **/\nvar arenaWidth = 2000;\nvar arenaHeight = 2000;\nvar scene = 0; \n\n/** Movement **/\nvar keys = [];\nkeyPressed = function() {\n    keys[keyCode] = true;\n};\nkeyReleased = function() {\n    keys[keyCode] = false;\n};\n\n/** Camera **/\nvar camSpeed = 0.05;\nvar Camera = function(speed) {\n    this.x = 0;\n    this.y = 0;\n    this.speed = speed;\n};\nCamera.prototype.applyTo = function(scene) {\n    pushMatrix();\n    translate(width/2 - this.x, height/2 - this.y);\n    scene();\n    popMatrix();\n};\nCamera.prototype.shiftMouse = function() {\n    return { x: mouseX + this.x, y: mouseY + this.y };\n};\nCamera.prototype.follow = function(x, y) {\n    this.x = lerp(this.x, x, this.speed);\n    this.y = lerp(this.y, y, this.speed);\n};\nvar cam = new Camera(camSpeed);\n\n/** Player  **/\nvar Player = function(spawnX, spawnY, speed) {\n    this.spawnX = spawnX;\n    this.spawnY = spawnY;\n    this.x = spawnX;\n    this.y = spawnY;\n    this.speed = speed;\n    this.targetX = null;\n    this.targetY = null;\n    this.facingX = 0;\n    this.facingY = 0;\n};\nPlayer.prototype.draw = function() {\n    noStroke();\npushMatrix();\ntranslate(this.x,this.y);\nrotate(atan2(mouseY-height/2, mouseX-width/2));\nnoStroke();\nfill(199, 164, 8);\nellipse(0, 0, 50, 50);\n\nellipse( 20 , -36, 15, 15);\nellipse( 40 , 8, 15, 15);\npopMatrix();\nfill(0);\ntext(this.name, this.x - 30, this.y + 40);\n};\nPlayer.prototype.move = function() {\n    // actual movement\n    if (keys[65]) {\n        this.x -= this.speed;\n    }\n    else if (keys[68]) {\n        this.x += this.speed;\n    }\n    if (keys[87]) {\n        this.y -= this.speed;\n    }\n    else if (keys[83]) {\n        this.y += this.speed;\n    }\n    \n    // stay in the arena\n    this.x = constrain(this.x, -arenaWidth/2, arenaWidth/2);\n    this.y = constrain(this.y, -arenaHeight/2, arenaHeight/2);\n};\nPlayer.prototype.display = function() {\n    this.draw();\n    this.move();\n};\nvar player = new Player(0, 400, 5);\n\n/** Objects **/\nvar Obj = function(x, y, w, h, type, color) {\n    this.x = x;\n    this.y = y;\n    this.width = w;\n    this.height = h;\n    this.type = type;\n    this.color = color;\n};\nObj.prototype.draw = function() {\n    noStroke();\n    fill(184, 184, 184);\n    rect(this.x, this.y, this.width, this.height);\n};\nvar spawnPad = new Obj(-50, 350, 100, 100, \"block\");\n\n/** Map **/\nvar mainMap = function() {\n    fill(45, 176, 16);\n    stroke(179, 179, 179);\n    strokeWeight(2);\n    \n    /** Draw Ground **/\n    rect(-arenaWidth/2, -arenaHeight/2, arenaWidth, arenaHeight);\n    \n    /** Draw Objects **/\n    spawnPad.draw();\n    \n    /** Draw Player **/\n    player.display();\n    \n    \n};\n\n/** Draw Loop **/\ndraw = function() {\n    background(179, 179, 179);\n    cam.follow(player.x, player.y);\n    cam.applyTo(mainMap);\n    text(\"X: \"+player.x+\" Y: \"+player.y, 50, 50);\n    fill(3, 3, 3, 100);\n    rect(0, 0, 600, 100);\n    rect(0, 500, 600, 100);\n    rect(0, 100, 100, 400);\n    rect(500, 100, 100, 400);\n    \n};\n",
+    "configVersion": 4,
+    "created": "2024-07-31T16:27:42.526813Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5066744224202752"
+  },
+  "slug": "basic-topdown-movement",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 4,
+  "title": "Basic Topdown Movement",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Basic Topdown Movement",
+  "upVoted": false,
+  "url": "/computer-programming/basic-topdown-movement/4665069437108224",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

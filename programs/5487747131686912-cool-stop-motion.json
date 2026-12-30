@@ -1,0 +1,93 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-13T20:02:51.894401Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1826046083730180486895887",
+    "kaid": "kaid_1826046083730180486895887",
+    "nickname": "Cookie #KeepKASocial",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/Cookie09/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5487747131686912",
+  "imagePath": "/computer-programming/cool-stop-motion/5487747131686912/4545460549632000.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJuTu-LfCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\nFor all you who are bad at tappy shots.\n\nIt's kinda like a flip book.\n \nYAY!!! This is my first time on #1!!!!!!!!!!\n */\nvar scene = 0;\nvar clicked = false;\nvar drawBackground = function(){\n    background(255, 255, 255);\n    stroke(0, 0, 0);\n    strokeWeight(3);\n    fill(0, 0, 0);\n    //button\n    textSize(26);\n    text(\"Click me quick\", 109, 87);\n    noFill();\n    rect(105, 50, 175, 50, 10);\n    //ground\n    line(0, 380, 400, 380);\n    //backboard\n    rect(395, 211, 9, 52);\n    line(393, 240, 388, 240);\n    //hoop\n    ellipse(371, 241, 32, 7);\n    line(357, 239, 372, 268);\n    line(369, 239, 358, 268);\n    line(371, 241, 379, 268);\n    line(383, 243, 365, 268);\n    line(356, 241, 357, 268);\n    line(386, 241, 382, 268);\n};\nvar ballX = 0;\nvar ballY = 0;\nvar ball1 = 0;\nvar eyeX = 0;\nvar eyeY = 0;\nvar ball2 = 0;\nvar drawEye = function(){\n    //eye\n    ellipse(eyeX + 56, eyeY + 275, 3, 3);\n};\nvar drawBall = function(){\n    //ball\n    ellipse(ballX + 89, ballY + 296, 27, 27);\n    line(ballX + 89, ballY + 306, ballX + 89, ballY + 284);\n    line(ballX + 76, ballY + 295, ballX + 101, ballY + 295);\n    arc(ballX + 90, ballY + 274, 32, 32, 60, 127);\n    arc(ballX + 89, ballY + 318, 32, 32, 233, 306);\n};\nvar drawBall2 = function(){\n    //ball\n    ellipse(ball1 + 89, ball2 + 296, 27, 27);\n    line(ball1 + 89, ball2 + 306, ball1 + 89, ball2 + 284);\n    line(ball1 + 77, ball2 + 296, ball1 + 101, ball2 + 296);\n    arc(ball1 + 111, ball2 + 296, 32, 32, 146, 213);\n    arc(ball1 + 68, ball2 + 298, 32, 32, 321, 394);\n};\nvar drawDude = function(){\n    //dude\n    //torso\n    line(50, 291, 50, 339);\n    //legs\n    line(61, 378, 51, 342);\n    line(41, 378, 51, 342);\n    //arms\n    line(85, 312, 51, 313);\n    line(79, 285, 51, 304);\n    //head\n    ellipse(50, 275, 30, 30);\n};\nvar drawDude2 = function(){\n    //dude\n    //torso\n    line(50, 291, 50, 339);\n    //legs\n    line(61, 378, 51, 342);\n    line(41, 378, 51, 342);\n    //arms\n    line(62, 335, 51, 302);\n    line(41, 335, 51, 302);\n    //head\n    ellipse(50, 275, 30, 30);\n};\nmouseClicked = function(){\n    clicked = true;\n};\ndraw = function() {\n    switch(scene){\n        case 0:\n        drawBackground();\n        drawDude();\n        drawBall();\n        drawEye(eyeX = -1, eyeY = -2);\n        break;\n        \n        case 1:\n        drawBackground();\n        //dude\n        //torso\n        line(50, 305, 50, 339);\n        //legs\n        line(64, 365, 51, 342);\n        line(41, 364, 51, 342);\n        line(64, 366, 60, 380);\n        line(41, 366, 44, 380);\n        //arms\n        line(82, 321, 51, 328);\n        line(73, 298, 51, 319);\n        //head\n        ellipse(50, 288, 30, 30);\n        drawBall(ballX = -2, ballY = 9);\n        drawEye(eyeX = -1, eyeY = 7);\n        break;\n        \n        case 2:\n        drawBackground();\n        //dude\n        //torso\n        line(50, 279, 50, 322);\n        //legs\n        line(61, 368, 51, 324);\n        line(41, 368, 51, 323);\n        //arms\n        line(85, 289, 53, 304);\n        line(79, 276, 51, 295);\n        //head\n        ellipse(50, 262, 30, 30);\n        drawBall2(ball1 = 48, ball2 = -48);\n        drawEye(eyeX = -1, eyeY = -16);\n        break;\n        \n        case 3:\n        drawBackground();\n        drawDude();\n        drawBall(ballX = 82, ballY = -80);\n        drawEye(eyeX = -1, eyeY = -4);\n        break;\n        \n        case 4:\n        drawBackground();\n        drawDude2();\n        drawBall2(ball1 = 114, ball2 = -118);\n        drawEye(eyeX = -1, eyeY = -5);\n        break;\n        \n        case 5:\n        drawBackground();\n        drawBall(ballX = 181, ballY = -146);\n        drawEye(eyeX = -1, eyeY = -4);\n        drawDude2();\n        break;\n        \n        case 6:\n        drawBackground();\n        drawBall2(ball1 = 224, ball2 = -123);\n        drawDude2();\n        drawEye(eyeX = -1, eyeY = -4);\n        break;\n        \n        case 7:\n        drawBackground();\n        drawBall(ballX = 274, ballY = -85);\n        drawEye(eyeX = -1, eyeY = -3);\n        drawDude2();\n        break;\n        \n        case 8:\n        drawBackground();\n        drawBall2(ball1 = 280, ball2 = -30);\n        drawEye(eyeX = -1, eyeY = -1);\n        drawDude2();\n        break;\n        \n        case 9:\n        drawBackground();\n        drawBall(ballX = 276, ballY = 4);\n        drawEye(eyeX = -1, eyeY = 2);\n        drawDude2();\n        break;\n        \n        case 10:\n        drawBackground();\n        drawBall2(ball1 = 238, ball2 = 69);\n        drawEye(eyeX = -1, eyeY = 3);\n        drawDude2();\n        break;\n        \n        case 11:\n        drawBackground();\n        drawBall(ballX = 195, ballY = 20);\n        drawEye(eyeX = -1, eyeY = 2);\n        drawDude2();\n        break;\n        \n        case 12:\n        drawBackground();\n        drawBall2(ball1 = 160, ball2 = -7);\n        drawEye(eyeX = -1, eyeY = 1);\n        drawDude2();\n        break;\n        \n        case 13:\n        drawBackground();\n        drawBall(ballX = 141, ballY = 27);\n        drawEye(eyeX = -1, eyeY = 2);\n        drawDude2();\n        break;\n        \n        case 14:\n        drawBackground();\n        drawBall2(ball1 = 95, ball2 = 68);\n        drawEye(eyeX = -1, eyeY = 4);\n        drawDude2();\n        break;\n        \n        case 15:\n        drawBackground();\n        drawBall(ballX = 35, ballY = 18);\n        drawEye(eyeX = -1, eyeY = 2);\n        drawDude();\n        break;\n        \n        case 16:\n        drawBackground();\n        drawBall(ballX = 0, ballY = 0);\n        drawEye(eyeX = -1, eyeY = -2);\n        drawDude();\n        break;\n        \n        case 17:\n        scene = 0;\n        break;\n    \n    }\n    \n    if(clicked === true && mouseX > 105 && mouseX < 280 && mouseY >  50 && mouseY < 100){\n        scene ++;\n        clicked = false;\n    }\n};\n",
+    "configVersion": 0,
+    "created": "2024-08-17T01:09:04.1931Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        9,
+        32
+      ],
+      [
+        39,
+        42
+      ],
+      [
+        43,
+        50
+      ],
+      [
+        51,
+        58
+      ],
+      [
+        59,
+        71
+      ],
+      [
+        72,
+        84
+      ],
+      [
+        85,
+        87
+      ],
+      [
+        88,
+        241
+      ]
+    ],
+    "id": "4545460549632000"
+  },
+  "slug": "cool-stop-motion",
+  "spinoffCount": 10,
+  "sumVotesIncremented": 108,
+  "title": "Cool stop motion",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Cool stop motion",
+  "upVoted": false,
+  "url": "/computer-programming/cool-stop-motion/5487747131686912",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

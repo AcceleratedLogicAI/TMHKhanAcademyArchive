@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-03T20:46:20.004239Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_6033197577608612748532",
+    "kaid": "kaid_6033197577608612748532",
+    "nickname": "Isabella Maciel-Surita",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/kaid_6033197577608612748532/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6723969954004992",
+  "imagePath": "/computer-programming/my-first-coding-animation/6723969954004992/5124539635122176.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNuEpO34Cww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Animation\nvar x=50; //variable\nnoStroke();\ndraw= function() //loop\n{\n    background(0, 5, 30); //refresh\n   fill(115, 115, 115);\n    rect(0,126,398,108);\n   fill(227, 204, 0);\n    rect(28,163,46,20);\n    rect(96,163,46,20);\n    rect(162,163,46,20);\n   fill(0, 0, 0);\n    ellipse(x, 151, 42, 39);\n    ellipse(x+70, 151, 42, 39);\n    fill(252, 244, 244);\n    ellipse(x, 151, 20, 20);\n    ellipse(x+70, 151, 20, 20);\n    fill(13, 13, 13);\n    rect(x-84,92,189,43,59); //bottom\n    rect(x-16,57,96,41,59); //top\n    fill(28, 28, 28);\n    rect(x-8,62,82,29,59);  //window\n    fill(20, 2, 2);\n    ellipse(x+50,80,22,27);\n  \n   \n x++; //increments\n    if (x>400) { x=0;} //condition\n};",
+    "configVersion": 4,
+    "created": "2024-09-03T20:46:19.66131Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5124539635122176"
+  },
+  "slug": "my-first-coding-animation",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 5,
+  "title": "my first coding animation",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "my first coding animation",
+  "upVoted": false,
+  "url": "/computer-programming/my-first-coding-animation/6723969954004992",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

@@ -1,0 +1,69 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-08-24T06:34:51.651323Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1078378520650574901650073",
+    "kaid": "kaid_1078378520650574901650073",
+    "nickname": "1001programmer1001",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/programmer1001/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4993317768380416",
+  "imagePath": "/computer-programming/acceleratedlogic-ai-logo-animated/4993317768380416/6117641153789952.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNee1qzvCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// original project https://www.khanacademy.org/computer-programming/acceleratedlogic-ai-logo/6737513768402944\n\n\n\nvar gearDepth = 22;\nvar speed = 0.40;\n\nvar orbiters = [];\n\nvar orbiter = function(array) {\n    this.p = [];\n    this.pLengthMax = 60;\n    \n    this.sizes = [array[1], array[2]];\n    this.radiusSize = array[0];\n    this.offSet = array[3];\n    this.colorBright = color(0, 150, 255);\n    this.colorDark = color(8, 8, 117);\n    \n    this.angle = 0;\n    this.speed = 0.45;\n    \n    this.draw = function() {\n        for (var i = 0; i < this.p.length; i++) {\n            \n            var colorAmount = i / (this.p.length - 1);\n            \n            var currentColor = lerpColor(\n                this.colorDark,\n                this.colorBright,\n                colorAmount\n            );\n            \n            fill(currentColor);\n            noStroke();\n            \n            \n            \n            ellipse(\n                this.p[i][0],\n                this.p[i][1],\n                this.sizes[1],\n                this.sizes[1]\n            );\n            \n            \n            \n        }\n        \n        if (this.p.length > 0) {\n            var t = this.p.length-1;\n            fill(0, 55, 255);\n            ellipse(this.p[t][0], this.p[t][1], this.sizes[0], this.sizes[0]);\n        }\n        \n    };\n    \n    this.update = function() {\n        \n        this.angle += this.speed;\n        \n        var x = cos(this.angle + this.offSet) * this.radiusSize;\n        var y = sin(this.angle + this.offSet) * this.radiusSize;\n        \n        this.p.push([x, y]);\n        \n        if (this.p.length > this.pLengthMax) {\n            this.p.shift();\n        }\n    };\n    \n    this.run = function() {\n        this.draw();\n        this.update();\n    };\n};\n\norbiters.push(new orbiter([160, 10, 8, 0]));\norbiters.push(new orbiter([140, 8, 6, -15]));\norbiters.push(new orbiter([180, 6, 4, -30]));\n\ndraw = function() {\n    background(0, 0, 0);\n\n    pushMatrix();\n    translate(200, 200);\n    rotate(frameCount * speed);\n    fill(9, 25, 161);\n    ellipse(0, 0, 210, 210);\n\n    noFill();\n    strokeWeight(2);\n    stroke(0, 128, 255);\n    ellipse(0, 0, 120, 120);\n\n    strokeWeight(8);\n    stroke(0, 128, 255);\n    ellipse(0, 0, 80, 80);\n    strokeWeight(5);\n\n    noFill();\n    stroke(0, 128, 255);\n\n    beginShape();\n\n    for (var i = 0; i < 14; i++) {\n        var angle = i * 360 / 14;\n        var nextAngle = angle + 360 / 14;\n\n        var toothWidth = 360 / 14 * 0.27;\n\n        vertex(\n            cos(angle - toothWidth) * 100,\n            sin(angle - toothWidth) * 100\n        );\n\n        vertex(\n            cos(angle - toothWidth) * (100 + gearDepth),\n            sin(angle - toothWidth) * (100 + gearDepth)\n        );\n\n        vertex(\n            cos(angle + toothWidth) * (100 + gearDepth),\n            sin(angle + toothWidth) * (100 + gearDepth)\n        );\n\n        vertex(\n            cos(angle + toothWidth) * 100,\n            sin(angle + toothWidth) * 100\n        );\n    }\n\n    endShape(CLOSE);\n    \n    \n    for (var i = 0; i < orbiters.length; i++) {\n        orbiters[i].run();\n    }\n    \n    \n    \n    noStroke();\n    fill(0, 0, 0);\n    ellipse(0, 0, 40, 40);\n\n    popMatrix();\n};\n\n\n\n",
+    "configVersion": 4,
+    "created": "2026-08-24T06:35:32.078478Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        9,
+        75
+      ],
+      [
+        81,
+        146
+      ]
+    ],
+    "id": "6117641153789952"
+  },
+  "slug": "acceleratedlogic-ai-logo-animated",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 5,
+  "title": "AcceleratedLogic AI Logo animated",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "AcceleratedLogic AI Logo animated",
+  "upVoted": false,
+  "url": "/computer-programming/acceleratedlogic-ai-logo-animated/4993317768380416",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

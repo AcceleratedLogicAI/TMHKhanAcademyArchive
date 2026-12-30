@@ -1,0 +1,81 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-26T17:57:52.970953Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1152620490185361154142770",
+    "kaid": "kaid_1152620490185361154142770",
+    "nickname": "Levi F. 🍍",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/LeviCoder/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4996839688814592",
+  "imagePath": "/computer-programming/singlehandedly-ruining-the-hl/4996839688814592/6617117913169920.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJu1lpPwCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/* \n    \n    If you get angry that a 'low quality' program\n    is passing yours, don't take it out on the\n    creator! Keep working on your projects, and\n    you'll soon be the reason people check the HL.\n    \n*/\n\n// meme {\n\n\n\n    // you got memed\n    \n    \n    \n// }\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              \n// Credit to Levi F.\n// if you borrow this format, spin-offs only, please :)\n\nvar seed = getImage(\"avatars/aqualine-seed\");\nvar brain = getImage(\"cute/GemBlue\");\n\n// lower image\nnoStroke();\nfill(0, 44, 110);\nrect(200, 200, 200, 200);\n\nimageMode(CENTER);\nimage(seed, 300, 300);\n\n// etherial glow\nfill(0, 238, 255, 12);\nfor(var i = 0; i < 1; i += 0.03+i*0.2) {\n    ellipse(298, 305, 65 + i*70, 65 + i*70);\n}\n\n// all-seeing bug eyes\nfunction eye(x, y, n) {\n    fill(55, 104, 161);\n    ellipse(x, y, 15 - n, 15 + n);\n    fill(255);\n    ellipse(x+2, y+-2, 5, 5);\n}\neye(305, 316, 0);\neye(283, 318, 0);\n\n// powerful brainwaves\nfill(0, 255, 255, 130);\nrandomSeed(5);\n(function(r, b, y, s) {\n    s = s > 2 ? s : 2;\n    translate(98, 95);\n    beginShape();\n    \n    for(var i = 0; i <= 360; i += random(s*0.3, s*1.7)) {\n        var rand = (y*0.4) - random(0, y*0.6);\n        vertex(width/2 + sin(i)*r, height/2 + cos(i)*r);\n        vertex(width/2 + sin(i + s*0.1)*((r - b) + rand), height/2 + cos(i + s*0.1)*((r - b) + rand));\n        vertex(width/2 + sin(i + s*0.2)*r, height/2 + cos(i + s*0.2)*r);\n    }\n    for(var i = 360; i >= 0; i -= 45) {\n        vertex(width/2 + sin(i)*r*1.2, height/2 + cos(i)*r*1.2);\n    }\n    endShape();\n    resetMatrix();\n})(149, 126, 103, 19);\n\n// enlightening brain thought-lumps\nellipse(238, 281, 15, 15);\nellipse(213, 355, 15, 15);\nellipse(300, 356, 15, 15);\nellipse(373, 325, 15, 15);\nellipse(388, 245, 15, 15);\nellipse(302, 233, 15, 15);\nellipse(241, 221, 15, 15);\nellipse(373, 381, 15, 15);\n\n// upper image\nfill(13, 31, 51);\nrect(200, 0, 200, 200);\nimage(seed, 300, 100, 141, 100);\n\n// cavity in the skull\nfill(5, 38, 59, 20);\nfor(var i = 0; i < 1; i += 0.03+i*0.2) {\n    ellipse(295, 97, 17 + i*20, 12 + i*20);\n}\n// smol brain\nimage(brain, 295, 95, 16, 13);\n\n\n// white side\nfill(255);\nrect(0, 0, 200, 400);\nfill(0);\nrect(0, 198, 400, 4);\n\n// stealing this code -> small brain\n// spinning-off and giving credit -> enlightenment\ntextAlign(CENTER, CENTER);\ntextFont(createFont(\"default BOLD\"), 25);\ntext(\"10k+ lines of\\ncomplex game\\ncoded over 3\\nmonths\", 100, 100);\ntext(\"low kwality\\nmeme\\n100 lines\", 100, 300);\n",
+    "configVersion": 4,
+    "created": "2024-07-26T17:57:52.599716Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        9,
+        17
+      ],
+      [
+        35,
+        37
+      ],
+      [
+        40,
+        45
+      ],
+      [
+        52,
+        68
+      ],
+      [
+        87,
+        89
+      ]
+    ],
+    "id": "6617117913169920"
+  },
+  "slug": "singlehandedly-ruining-the-hl",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 78,
+  "title": "singlehandedly ruining the HL...",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "singlehandedly ruining the HL...",
+  "upVoted": false,
+  "url": "/computer-programming/singlehandedly-ruining-the-hl/4996839688814592",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

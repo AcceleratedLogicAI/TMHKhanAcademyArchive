@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-05-31T21:27:32.723011Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_8462572804402048185407845",
+    "kaid": "kaid_8462572804402048185407845",
+    "nickname": "Reification",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/Reification/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6244553456140288",
+  "imagePath": "/computer-programming/cat-laser-pointer/6244553456140288/4626929537368064.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKO0tuyLCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var laserSize = 15;\nvar cat = {\n    x: width/2,\n    y: height/2,\n    size: 50,\n    speed: 0.05\n};\n\ndraw = function() {\n    background(102, 71, 17);\n    \n    //Body(?)\n    noStroke();\n    fill(255, 170, 0);\n    ellipse(cat.x, cat.y, cat.size, cat.size);\n    \n    //Nose\n    fill(240, 113, 200);\n    ellipse(cat.x, cat.y + cat.size/6, cat.size/5, cat.size/5);\n    \n    //Eyes\n    fill(38, 38, 38);\n    ellipse(cat.x - cat.size/5, cat.y - cat.size/25, cat.size/5, cat.size/5);\n    ellipse(cat.x + cat.size/5, cat.y - cat.size/25, cat.size/5, cat.size/5);\n    \n    //Ears\n    fill(255, 170, 0);\n    triangle(cat.x - cat.size * 0.6, cat.y - cat.size/2 , cat.x - cat.size/2, cat.y - cat.size/10, cat.x - cat.size * 3/10, cat.y - cat.size * 0.4);\n    triangle(cat.x + cat.size * 0.6, cat.y - cat.size/2 , cat.x + cat.size/2, cat.y - cat.size/10, cat.x + cat.size * 3/10, cat.y - cat.size * 0.4);\n    \n    //Movement\n    if (mouseIsPressed && mouseX > cat.x) {\n        cat.x += cat.speed * (mouseX - cat.x);\n    }\n    if (mouseIsPressed && mouseX < cat.x) {\n        cat.x -= cat.speed * (cat.x - mouseX);\n    }\n    if (mouseIsPressed && mouseY > cat.y) {\n        cat.y += cat.speed * (mouseY - cat.y);\n    }\n    if (mouseIsPressed && mouseY < cat.y) {\n        cat.y -= cat.speed * (cat.y - mouseY);\n    }\n    \n    //Laser pointer\n    if (mouseIsPressed) {\n        fill(255, 0, 0);\n        ellipse(mouseX, mouseY, laserSize, laserSize);\n    }\n};",
+    "configVersion": 0,
+    "created": "2026-03-19T14:56:00.685554Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "4626929537368064"
+  },
+  "slug": "cat-laser-pointer",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "Cat & Laser Pointer",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Cat & Laser Pointer",
+  "upVoted": false,
+  "url": "/computer-programming/cat-laser-pointer/6244553456140288",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

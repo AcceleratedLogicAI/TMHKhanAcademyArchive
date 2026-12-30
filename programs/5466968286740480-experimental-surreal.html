@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>experimental (surreal)</title>
+        <style>
+            
+            body{
+                
+                background-image:url(https://upload.wikimedia.org/wikipedia/commons/e/ea/Neon_Vintage_%28Unsplash%29.jpg);
+                background-size:603px;
+                background-repeat:no-repeat;
+                background-attachment:fixed;
+                overflow:hidden;
+                overflow-x:hidden;
+            }
+           
+           
+            
+            
+            
+
+            #linear{
+                
+                
+                text-align:center;
+                font-family:cursive;
+                background: linear-gradient(90deg, rgba(232,153,30,1) 6%, rgba(255,71,71,1) 50%, rgba(252,176,69,1) 100%);
+            }
+            
+            #openbutton{
+                
+                text-decoration:none;
+                border:solid;
+                font-size:52px;
+                text-align:center;
+                color:rgb(84, 24, 24);
+                padding:2px;
+                border-radius:67px;
+                font-style:italic;
+               -webkit-transform:rotate(9deg);
+               display:inline-block;
+                border-width: 0 0 3px 6px;
+                margin:188px;
+                
+                
+                
+            }
+            
+            @keyframes flicker {
+  0% {
+    color:rgb(84, 24, 24) ;
+    text-shadow:none;
+    
+  }
+  40% {
+      color:red;
+    text-shadow:none;
+    box-shadow:none;
+  }
+  50% {
+    color:rgb(84, 24, 24) ;
+    text-shadow:none;
+    box-shadow:none;
+    
+  }
+  70% {
+    color:rgb(84, 24, 24) ;
+    text-shadow:none;
+    
+  }
+  100% {
+    color: red;
+    text-shadow:none;
+    box-shadow:none;
+  }
+}
+            
+            #openbutton:hover{
+                color:rgb(255, 0, 0);
+                transition-duration:300ms;
+                  
+                   
+                   animation: flicker 1s infinite alternate; 
+                   
+                   
+    
+                
+
+
+                
+            }
+            
+            #page2{
+                
+                background-image:url(https://upload.wikimedia.org/wikipedia/commons/f/fb/Empty_aisles_in_San_Francisco_grocery_stores_after_coronavirus_shelter-in-place_policy.jpg) ;
+                
+                background-size:736px;
+                background-repeat:no-repeat;
+                padding:7px;
+                margin-top:-130px;
+                width:598px;
+                margin-left:-13px;
+            }
+            
+            .statement2{
+                color:rgb(255, 0, 0);
+                font-family:serif;
+                font-size:23px;
+                text-decoration:none;
+            }
+            
+            .statement3{
+                
+                color:rgb(0, 0, 0);
+                font-family:serif;
+                font-size:23px;
+                margin-left:196px;
+                text-decoration:none;
+                
+                
+            }
+            
+            #page3{
+                
+                background-image:url(https://upload.wikimedia.org/wikipedia/commons/7/7d/Empty_parking_sports.jpg) ;
+                
+                background-size:736px;
+                background-repeat:no-repeat;
+                padding:7px;
+                margin-top:-130px;
+                width:598px;
+                margin-left:-13px;
+                
+            }
+            
+            .statement4{
+                
+                color:rgb(41, 255, 80);
+                font-family:serif;
+                font-size:23px;
+                margin-left:196px;
+                text-decoration:none;
+                
+            }
+            
+            .statement5{
+                
+                color:rgb(181, 43, 255);
+                font-family:serif;
+                font-size:23px;
+                margin-left:196px;
+                text-decoration:none;
+                margin-top:-107px;
+            }
+            
+            .palm{
+                
+                margin-left:196px;
+            }
+            
+            .star{
+                
+                margin-left:327px;
+            }
+            
+            #wentoutside{
+                
+                background-image:url(https://upload.wikimedia.org/wikipedia/commons/c/c0/Edge_of_Forest%2C_Glen_Dye_-_geograph.org.uk_-_34238.jpg) ;
+                
+                background-size:736px;
+                background-repeat:no-repeat;
+                padding:7px;
+                margin-top:-130px;
+                width:598px;
+                margin-left:-13px;
+                
+            }
+            
+            
+        </style>
+    </head>
+    <body>
+    
+    <div id="page1">
+   <h1 id = "title">.</h1>
+  
+  <transform-function><a id="openbutton" onClick="return show('page2')" href="#">Open</a></transform-function>
+  
+  
+  
+  </div>
+  
+  <div id="page2" style="display:none">
+      
+      <br>
+      <br>
+      
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <a href="#" onClick="return show ('page3')"><h4 class="statement2">reject reality, have a substitute!!!</h4></a>
+      <br>
+      <br>
+      <a href="#" onClick="return show ('page1')"><h4 class="statement3">i'll keep this reality, thank you.</h4></a>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      
+      
+      
+  </div>
+  
+  <div id="page3" style="display:none">
+  
+  
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <a href="#" onClick="return show ('wentoutside')"><h4 class="statement4">outsideoutsideoutside!!!</h4></a>
+      <br>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/7/76/3D_rainbow_star_2.png" width="138" class="star">
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <a href="#"><h4 class="statement5">insideinsideinside!!!</h4></a>
+      <br>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Palm_tree_symbol.svg/300px-Palm_tree_symbol.svg.png" width="124px" class="palm">
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      
+      
+  </div>
+  
+  <div id="wentoutside" style="display:none">
+      
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      
+      
+  </div>
+  
+  <script>
+        // function for multiple pages in one HTML file
+        function show(shown) {
+            var allDivEls = document.getElementsByTagName("div");
+            for (var i = 0; i < allDivEls.length; i++) {
+                allDivEls[i].style = 'display:none';
+            }
+            document.getElementById(shown).style = 'display:block';
+            return false;
+        }
+    </script>
+
+
+    </body>
+</html>

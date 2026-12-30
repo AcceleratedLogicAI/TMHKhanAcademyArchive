@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2023-06-16T16:54:44.129012Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_991298191001554933180552",
+    "kaid": "kaid_991298191001554933180552",
+    "nickname": "𝗧𝗵𝗲 𝗟𝗶𝗰𝗵 𝗞𝗶𝗻𝗴",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/SirDestroyer/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5811461830787072",
+  "imagePath": "/computer-programming/2d-dungeon-crawler-demo/5811461830787072/5425231041445888.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgLOw5q-pCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "noStroke();\n\n\n//new keyword replacement thanks to 404 name not found for finding it and KWC for building it\nObject.constructor.prototype.new = function() {\n    var obj = Object.create(this.prototype);\n    this.apply(obj, arguments);\n    return obj;\n};\n\n//circle collision function\nfunction cc(thing1,thing2){\n    var dx = thing2.x-thing1.x;\n    var dy = thing2.y-thing1.y;\n    var d = sqrt(dx*dx+dy*dy);\n    dx /= d;\n    dy /= d;\n\n    var a = thing1.radi+thing2.radi;\n\n    if(d < a){\n        var ad = a-d;\n        thing1.x -= dx*ad;\n        thing1.y -= dy*ad;\n        return true;\n\n    }\n\n}\n\nvar keys = [];\nkeyPressed = function(){\n    keys[keyCode] = true;\n};\nkeyReleased = function(){\n    keys[keyCode] = false;\n};\nfunction square(x,y,w,h){\n    this.x = x;\n    this.y = y;\n    this.w = w;\n    this.h = h;\n    this.d = {\n        x: 0,\n        y: 0,\n        radi: 0\n    };\n}\n\nvar squares = [];\n\nvar rooms = [\n    function(){\n    background(0, 0, 0);\n    fill(212, 210, 212);\n    squares.push(square.new(0,0,20,150));\n    squares.push(square.new(0,0,150,20));\n    squares.push(square.new(380,0,20,150));\n    squares.push(square.new(250,0,150,20));\n    squares.push(square.new(0,250,20,150));\n    squares.push(square.new(0,380,150,20));\n    squares.push(square.new(380,250,20,150));\n    squares.push(square.new(250,380,150,20));\n    },\n    function(){\n\n    squares.push(square.new(212, 210, 212));\n    squares.push(square.new(0,0,150,150));\n    squares.push(square.new(0,250,400,150));\n    squares.push(square.new(250,0,150,400));\n    },\n    function(){\n\n    fill(212, 210, 212);\n    squares.push(square.new(250,0,150,150));\n    squares.push(square.new(0,250,400,150));\n    squares.push(square.new(0,0,150,400));\n    },\n    function(){\n\n    fill(212, 210, 212);\n    squares.push(square.new(250,250,150,150));\n    squares.push(square.new(0,0,400,150));\n    squares.push(square.new(0,0,150,400));\n    },\n    function(){\n    fill(212, 210, 212);\n    squares.push(square.new(0,250,150,150));\n    squares.push(square.new(0,0,400,150));\n    squares.push(square.new(250,0,150,400));\n    },\n    function(){\n\n    fill(212, 210, 212);\n    squares.push(square.new(250,0,150,150));\n    squares.push(square.new(0,0,150,150));\n    squares.push(square.new(0,250,400,150));\n\n    },\n    function(){\n\n    fill(212, 210, 212);\n    squares.push(square.new(250,250,150,150));\n    squares.push(square.new(0,250,150,150));\n    squares.push(square.new(0,0,400,150));\n    },\n    function(){\n\n    fill(212, 210, 212);\n    squares.push(square.new(0,0,150,150));\n    squares.push(square.new(0,250,150,150));\n    squares.push(square.new(250,0,150,400));\n    },\n    function(){\n\n    fill(212, 210, 212);\n    squares.push(square.new(250,0,150,150));\n    squares.push(square.new(250,250,150,150));\n    squares.push(square.new(0,0,150,400));\n    }, \n    function(){\n\n    fill(212, 210, 212);\n\n    squares.push(square.new(250,0,150,400));\n    squares.push(square.new(0,0,150,400));\n    }, \n    function(){\n    fill(212, 210, 212);\n\n    squares.push(square.new(0,0,400,150));\n    squares.push(square.new(0,250,400,150));\n    }, \n    function(){\n    fill(212, 210, 212);\n    //walls\n    squares.push(square.new(0,0,20,400));\n    squares.push(square.new(0,0,150,20));\n    squares.push(square.new(0,400,400,20));\n    squares.push(square.new(250,0,150,20));\n    squares.push(square.new(380,0,20,400));\n    //small obstacles\n    squares.push(square.new(50,100,40,10));\n    squares.push(square.new(150,125,40,10));\n    squares.push(square.new(250,75,40,10));\n    squares.push(square.new(335,150,40,10));\n    squares.push(square.new(175,200,40,10));\n    squares.push(square.new(25,225,40,10));\n    squares.push(square.new(125,275,40,10));\n    squares.push(square.new(300,250,40,10));\n    \n    },\n    ];\n/**0 starter, 1 elbowL, 2 elbowR, 3 downElbowR, 4 downElbowL, 5 upT, 6 downT, 7 leftT, 8 rightT 9 Vstraight, 10 Hstraight, 11 boss1*/\nvar MAP = [\n    [3,10,10,10,10,6,10,10,10,10,4],\n    [9,3,6,6,6,0,6,6,6,4,9],\n    [9,8,0,0,0,0,0,0,0,7,9],\n    [9,8,0,0,0,0,0,0,0,7,9],\n    [9,8,0,0,0,0,0,0,0,7,9],\n    [8,0,0,0,0,0,0,0,0,0,7],\n    [9,8,0,0,0,0,0,0,0,7,9],\n    [9,8,0,0,0,0,0,0,0,7,9],\n    [9,8,0,0,0,0,0,0,0,7,9],\n    [9,2,5,5,5,0,5,5,5,1,9],\n    [2,10,10,10,10,5,10,10,10,10,1],\n    ];\nvar room = [5,5];\nvar start = true;\n\n\n\nfunction player(x,y,weapon,health,speed){\n    this.x = x;\n    this.y = y;\n    this.w = weapon;\n    this.h = health;\n    this.s = speed;\n    this.radi = 10;\n    \n}\nvar player1 = player.new(200,200,1,1,1);\n\nplayer.prototype.draw = function() {\n    fill(0, 0, 0);\n    ellipse(this.x,this.y,20,20);\n};\nplayer.prototype.update = function(){\n    if(keys[87]){\n        this.y -= 5;\n    }\n    if(keys[83]){\n        this.y += 5;\n    }\n    if(keys[68]){\n        this.x += 5;\n    }\n    if(keys[65]){\n        this.x -= 5;\n    }\n        if(this.x < 0){\n        room[0] -= 1;\n        this.x = 380;\n        start = true;\n\n    }\n    else if(this.x > 400){\n        room[0] += 1;\n        this.x = 20;\n        start = true;\n\n    }\n    else if(this.y < 0){\n        room[1] -= 1;\n        this.y = 380;\n        start = true;\n\n    }\n    else if(this.y > 400){\n        room[1] += 1;\n        this.y = 20;\n        start = true;\n\n    }\n    \n};\n\n\nsquare.prototype.draw = function() {\n    fill(212,210,212);\n    rect(this.x,this.y,this.w,this.h);\n};\nsquare.prototype.update = function(){\n        //runs the collisions for player to rect\n        this.d.x = constrain(player1.x,this.x,this.x+this.w);\n        this.d.y = constrain(player1.y,this.y,this.y+this.h);\n        cc(player1,this.d);\n    \n    \n};\n\nvar curroom = 0;\n\ndraw = function() {\n    background(92, 0, 0);\n    player1.update();\n    if(start === true){\n        squares.splice(0,squares.length);\n        rooms[MAP[room[1]][room[0]]]();\n\n        start = false;\n        \n    }\n    \n\n\n\n    \n    for(var i = squares.length; i --;){\n        squares[i].draw();\n        squares[i].update();\n    }\n    player1.draw();\n    fill(255);\n    text(room[0]+\"  \"+ room[1],20,20);\n};\n",
+    "configVersion": 4,
+    "created": "2023-06-16T16:54:43.008952Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5425231041445888"
+  },
+  "slug": "2d-dungeon-crawler-demo",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 4,
+  "title": "2d dungeon crawler demo",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "2d dungeon crawler demo",
+  "upVoted": false,
+  "url": "/computer-programming/2d-dungeon-crawler-demo/5811461830787072",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

@@ -1,0 +1,77 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-25T11:12:03.396489Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_854950860494011506975597",
+    "kaid": "kaid_854950860494011506975597",
+    "nickname": "Joshua",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/Joshua9321/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5025084475883520",
+  "imagePath": "/computer-programming/slider/5025084475883520/4536562069454848.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJu5msn2CAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "colorMode(HSB);\n\nvar sliders = [{\n    x: 70,\n    y: 350,\n    length: 100,\n    thickness: 10,\n    color: color(150, 255, 255),\n    dot: {\n        x: 70,\n        y: 350,\n        size: 20,\n        moving: false,\n    },\n}];\n\nfunction addSlider(x, y, currentColor, length, thickness, dotSize) {\n    sliders.push({x: x, y: y, color: currentColor, length: length, thickness: thickness, dot: {x: x, y: y, size: dotSize, moving: false}});\n}\n\naddSlider(119, 350, color(255, 255, 255), 100, 10, 20);\naddSlider(119, 100, color(0, 255, 255), 100, 10, 20);\naddSlider(119, 130, color(70, 255, 255), 100, 10, 20);\naddSlider(119, 160, color(180, 255, 255), 100, 10, 20);\n\ndraw = function() {\n    background(255, 0, 255);\n    for(var i = 0; i < sliders.length; i ++) {\n        stroke(sliders[i].color);\n        strokeWeight(sliders[i].thickness);\n        line(sliders[i].x, sliders[i].y, sliders[i].x + sliders[i].length, sliders[i].y);\n        strokeWeight(1);\n        ellipse(sliders[i].dot.x, sliders[i].dot.y, sliders[i].dot.size, sliders[i].dot.size);\n    }\n};\n\nfunction mousePressed() {\n    for(var i = 0; i < sliders.length; i ++) {\n        if(dist(mouseX, mouseY, sliders[i].dot.x, sliders[i].dot.y) < sliders[i].dot.size / 2) {\n            sliders[i].dot.moving = true;\n        }\n    }\n}\n\nfunction mouseReleased() {\n    for(var i = 0; i < sliders.length; i ++) {\n        sliders[i].dot.moving = false;\n    }\n}\n\nfunction mouseDragged() {\n    for(var i = 0; i < sliders.length; i ++) {\n        if(sliders[i].dot.moving) {\n        sliders[i].dot.x = constrain(mouseX, sliders[i].x, sliders[i].x + sliders[i].length);\n        }\n    }\n}",
+    "configVersion": 0,
+    "created": "2024-07-26T00:57:59.139007Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        25,
+        34
+      ],
+      [
+        36,
+        42
+      ],
+      [
+        44,
+        48
+      ],
+      [
+        50,
+        56
+      ]
+    ],
+    "id": "4536562069454848"
+  },
+  "slug": "slider",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 2,
+  "title": "slider",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "slider",
+  "upVoted": false,
+  "url": "/computer-programming/slider/5025084475883520",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

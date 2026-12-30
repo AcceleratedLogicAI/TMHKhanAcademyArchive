@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-09-10T01:34:00.839844Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_706406430552760652245376",
+    "kaid": "kaid_706406430552760652245376",
+    "nickname": "𝕜𝕚𝕒𝕒𝕟𝕥𝕠𝕝𝕚𝕒",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/kiaantolia.ka/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6462208949665792",
+  "imagePath": "/computer-programming/spy-school-project-x/6462208949665792/4672703980683264.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKOnhKu9Cww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/*\nDescription:\n    This is for a school book project, decided to do this since it seemed fun\nQuestion:\n    WHO IS A SPY SCHOOL FAN OUT THERE?\nLog:\n    9/10: 4 votes, 1 comment #14 on HL\n    9/10: 5 votes, 1 comment #11 on HL\n    9/10: 8 votes, 1 comment #6 on HL\n    9/10 10 votes, 2 comments #6 on HL\n    9/11 12 votes, 2 comments #8 on HL\n    9/11 13 votes, 2 comments #8 on HL\n    9/11 15 votes, 3 comments #11 on HL\nto-do(for creator):{\n    finish creating spy school font\n    arrows\n}\nOther:\n    211 lines.\n*/\n//Change this to true if it is a spin-off, if you do not, you will be FLAGGED!!!\nvar spinoff = false;\n//Do not change this or you will be FLAGGED\nvar creator = \"kiaantolia\";\n//no code here{\n\n\n\n\n\n\n\n\n\n\n//nothing here...\n\n\n\n\n\n\n\n\n\n\n\n//ok you found it, good job. I guess.\nvar i = 0;\ndraw= function() {\n    i++;\n    //fix-code{\n    fill(0, 0, 0);\n    textSize(50);\n    text(\"Your program died\\nunexpectedly\", 10, 100);\n    textSize(20);\n    text(\"Report this in Tips & Thanks.\", 100, 300);\n    //}\n    //background{\n    strokeWeight(3);\n    background(255, 174, 0);\n    fill(5, 122, 255);\n    noStroke();\n    rect(0, 0, 4000, 100);\n    stroke(0, 0, 0);\n    ellipse(254, 218, 707, 680);\n    ellipse(254, 218, 603, 540);\n    fill(255, 0, 0);\n    ellipse(255, 208, 450, 450);\n    ellipse(255, 208, 315, 315);\n    fill(255, 225, 0);\n    ellipse(255, 208, 200, 200);\n    //}\n\n    //hat{\n    beginShape();\n    fill(0, 0, 0);\n    vertex(200, 136);\n    vertex(297, 136);\n    vertex(310, 203);\n    vertex(187, 203);\n    endShape();\n    rect(200, 128, 8, 25, 10);\n    rect(287, 128, 10, 25, 10);\n    rect(158, 202, 191, 10, 10);\n    //}\n    //head{\n    rect(192, 210, 115 ,26, 10);\n    //}\n    //tuxedo-t{\n    beginShape();\n    fill(0, 0, 0);\n    vertex(167, 230);\n    vertex(336, 230);\n    vertex(309, 289);\n    vertex(309, 289);\n    vertex(196, 289);\n    endShape();\n    //}\n    //arm-l{\n    beginShape();\n    vertex(369, 307);\n    vertex(311, 280);\n    vertex(313, 378);\n    vertex(371, 453);\n    endShape();\n    rect(311, 330, 55, 139);\n    ellipse(339, 473, 32, 56);\n    //}\n    //waist-d{\n    beginShape();\n    vertex(177, 370);\n    vertex(298, 372);\n    vertex(320, 571);\n    vertex(140, 571);\n    endShape();\n    //}\n    //waist-u{\n    rect(177, 289, 115, 129);\n    //}\n    //waist-u-preciser{\n    beginShape();\n    vertex(327, 290);\n    vertex(293, 290);  \n    vertex(293, 433);    \n    endShape();\n    rect(208, 281, 100, 100);\n    //}\n    //arm-r{\n    beginShape();\n    var x1 = 394-143;\n    vertex(x1, 222);\n    vertex(311-203, 322);\n    vertex(313-210, 456);\n    vertex(371-210, 403);\n    endShape();\n    rect(104, 410, 53, 54);\n    ellipse(130, 473, 32, 56);\n    //}\n    //pant-l{\n    rect(164, 533, 63, 86);\n    rect(237, 533, 63, 86);\n    //}\n    //text{\n    pushMatrix();\n    fill(255, 255, 255);\n    textFont(createFont(\"Arial\"));\n    textSize(15);\n    text(\"NEW YORK TIMES BEST SELLING AUTHOR\", 97, 42);\n    popMatrix();\n    pushMatrix();\n    fill(255, 255, 255);\n    textFont(createFont(\"Chalkboard\"));\n    textSize(40);\n    text(\"S T U A R T  G I B B S\"/*.allCaps.value=FOnt= BreakVAL*/, 31, 100);\n    popMatrix();\n    pushMatrix();\n    textFont(createFont(\"LatoLatin Bold\"));\n    textSize(80);\n    text(\"spy school\"/*.noneCaps.value=FOnt= BreakVAL*/, 51, 301);\n    noStroke();\n    rect(54, 301, 10, -16);\n    rect(83, 272, 10, -16);\n    rect(96, 311, 21, 10);\n    rect(94, 255, 18, 8);\n    rect(63+150, 301, 10, -16);\n    rect(93+150, 272, 10, -16);\n    rect(171, 255, 18, 8);\n    rect(142, 255, 18, 8);\n    rect(153, 309, 21, 10);\n    rect(290, 274, 10, -16);\n\n    popMatrix();\n    textFont(createFont(\"Chalkboard\"));\n    textSize(40);\n    fill(255, 0, 0);\n    text(\"PROJECT\"/*.noneCaps.value=FOnt_=_BreakVAL*/, 162, 378);\n    pushMatrix();\n    popMatrix();\n    pushMatrix();\n    textFont(createFont(\"Chalkduster\"));\n    textSize(70);\n    fill(255, 0, 0);\n    text(\"X\", 206, 457);\n    popMatrix();\n    if(i>60){\n        fill(255, 255, 255);\n        textSize(20);\n        textFont(createFont(\"Arial\"));\n        text(\"a spy school novel\", 152, 585);\n    }\n    fill(255, 255, 255);\n    textSize(20);\n    textFont(createFont(\"Arial\"));\n    text(\"Now out!\", i, 500);\n    //}\n    if(creator!==\"kiaantolia\"){\n    background(255, 0, 0);\n    fill(255, 255, 255);\n    text(\"RED ALERT! Check below, if it is not made by kiaantolia FLAG THIS PROGRAM and go to https://www.khanacademy.org/computer-programming/spy-school-project-x/6462208949665792\", 13, 79, 500, 500);\n}\n    if(spinoff===true){\n        textSize(10);\n        text(\"This is a spin-off of the original code https://www.khanacademy.org/computer-programming/spy-school-project-x/6462208949665792 by kiaantolia.\", 10,10, 500, 43);\n    }\n};\nif(width!==500&&height!==600||width!==500||height!==600)\n{\n    println(\"Oh noes! Add ?width=600&&height=600 to the end of your link!\");\n}\n\n//}this is not important\n",
+    "configVersion": 4,
+    "created": "2022-09-12T01:09:27.446214Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        24,
+        211
+      ]
+    ],
+    "id": "4672703980683264"
+  },
+  "slug": "spy-school-project-x",
+  "spinoffCount": 2,
+  "sumVotesIncremented": 36,
+  "title": "Spy School Project X",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spy School Project X",
+  "upVoted": false,
+  "url": "/computer-programming/spy-school-project-x/6462208949665792",
+  "userAuthoredContentType": "PJS",
+  "width": 500
+}

@@ -1,0 +1,70 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-14T22:36:30.121048Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5168676916871168",
+  "imagePath": "/computer-programming/spin-off-of-google-icons/5168676916871168/6539313417732096.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNv8pZyXCQw",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "google icons",
+    "url": "/computer-programming/google-icons/6058898391220224"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n<html>\n    <head>\n        <meta charset=\"utf-8\">\n        <title>Spin-off of \"google icons\"</title>\n        <link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&family=Mate\"/>\n        <style>\n            *{\n                padding: 0;\n                margin: 0;\n                font-family: \"Mate\";\n            }\n            body{\n                padding: 2px;\n                overflow-x: hidden;\n            }\n            #imgs{\n                display: flex;\n                flex-wrap: wrap;\n                justify-content: space-evenly;\n            }\n            .img{\n                background: rgb(230, 230, 230);\n                margin: 2px 2px 5px 2px;\n                width: 100px;\n                height: 130px;\n                padding: 5px;\n                color: rgb(100, 100, 100);\n                border: 2px solid rgb(100, 100, 100);\n                border-radius: 10px;\n            }\n            .material-symbols-outlined{\n                font-size: 40px;\n                width: 100px;\n                margin-top: 8px;\n                text-align: center;\n            }\n            .name{\n                text-align: center;\n                margin-top: 15px;\n            }\n            #full{\n                position: fixed;\n                top: -5px;\n                right: 5px;\n                font-size: 25px;\n                width: 50px;\n                height: 50px;\n                text-align: center;\n                background: rgba(0, 0, 0, 0.5);\n                border: none;\n                border-radius: 50%;\n                transition: 100ms;\n            }\n            #full:hover{\n                cursor: pointer;\n                transform: scale(0.9) rotate(180deg);\n            }\n        </style>\n    </head>\n    <body>\n<div id=\"imgs\"></div>\n<button class=\"material-symbols-outlined\" id=\"full\">fullscreen</button>\n<a href = \"https://zomsbroyale.io\">dsad</a>\n<script type>\n    document.getElementById(\"full\").addEventListener(\"click\", function(){\n        var Window = window.open();\n        document.getElementById(\"full\").remove();\n        Window.document.open();\n        Window.document.write(`<!DOCTYPE html>\n<html>`+\n$(\"html\").html()+\n`</html>\n`\n);\n    });\n</script>\n    </body>\n</html>\n",
+    "configVersion": 0,
+    "created": "2024-09-14T22:37:30.453282Z",
+    "editorType": "webpage",
+    "folds": [
+      [
+        6,
+        58
+      ]
+    ],
+    "id": "6539313417732096"
+  },
+  "slug": "spin-off-of-google-icons",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"google icons\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"google icons\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-google-icons/5168676916871168",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

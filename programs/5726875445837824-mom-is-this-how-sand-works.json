@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-02T23:46:00.349216Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_612170788949678741616671",
+    "kaid": "kaid_612170788949678741616671",
+    "nickname": "ThriftyPiano",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/Thriftypiano/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5726875445837824",
+  "imagePath": "/computer-programming/mom-is-this-how-sand-works/5726875445837824/5403789181796352.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3EgZKWCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//Move your mouse around a lot.\n//https://www.khanacademy.org/computer-programming/no-son-this-is-how-sand-wait-what/5352936735457280\n//PLEASE STOP VOTING UP. THIS DOES NOT DESERVE THIS MANY VOTES. THANK YOU.\nvar inc = 1;\nvar sz = 150;\nvar dots = [];\nsmooth();\nvar curtheme = [color(220, 192, 139), color(0, 0, 0)];\nvar dsr = function(x, y, s) {\n    image(getImage(\"creatures/OhNoes\"), x, y, s, s);\n};\nvar getpoints = function() {\n    dots = [];\n    background(255, 255, 255);\n    dsr(0, 0, sz);\n    for(var i = 0; i < sz; i += inc) {\n        for(var j = 0; j < sz; j += inc) {\n            var g = get(i, j);\n            if(g === color(255, 255, 255)) {\n                continue;\n            }\n            var r = random(0, 360);\n            var d = random(0, 200);\n            dots.push([i*400/sz, j*400/sz, g, 200+cos(r)*d, 200+sin(r)*d]);\n        }\n    }\n    background(255, 255, 255);\n};\ngetpoints();\ndraw = function() {\n    background(255, 255, 255);\n    noStroke();\n    for(var i = 0; i < dots.length; i++) {\n        fill(dots[i][2]);\n        rect(dots[i][3], dots[i][4], 400/sz, 400/sz);\n        if(dist(mouseX, mouseY, dots[i][3], dots[i][4]) <= 50) {\n            dots[i][3] += (dots[i][0]-dots[i][3])/10;\n            dots[i][4] += (dots[i][1]-dots[i][4])/10;\n        }\n    }\n};",
+    "configVersion": 4,
+    "created": "2021-06-04T14:16:04.943063Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5403789181796352"
+  },
+  "slug": "mom-is-this-how-sand-works",
+  "spinoffCount": 41,
+  "sumVotesIncremented": 371,
+  "title": "Mom, is this how sand works?",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Mom, is this how sand works?",
+  "upVoted": false,
+  "url": "/computer-programming/mom-is-this-how-sand-works/5726875445837824",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

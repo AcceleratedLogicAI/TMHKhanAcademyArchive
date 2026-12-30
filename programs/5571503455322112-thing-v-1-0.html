@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<script>
+//@INeedSleep: yes please :)
+
+//put your rubik's cube times( in seconds) here
+    var time = [
+36.05,
+47.17,
+37.27,
+36.72,
+48.63,
+35.70,
+58.27,
+37.25,
+49.70,
+38.41,
+40.90,
+31.47,
+37.62,
+37.87,
+38.26,
+42.98,
+51.73,
+40.99,
+40.13,
+36.26,
+35.43,
+40.18,
+38.35,
+26.36,
+38.54,
+37.97,
+36.73,
+34.80,
+41.79,
+];
+</script>
+<html>
+<script>
+
+
+</script>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>thing v 1.0</title>
+        <link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Noto+Sans&family=Material+Icons&display=swap'>
+        
+        <style>
+            *{
+                transition: 0.5s ease;
+            }
+            body{
+                margin:0px;
+                padding:0px;
+                overflow:hidden;
+            }
+            #logo{
+                position:fixed;
+                bottom:5px;
+                right:5px;
+                border-radius:51px;
+            }
+            #logo:hover{
+                border-radius:10px;
+                width:10%;
+            }
+        </style>
+
+        <style>
+        body {
+          overflow: hidden;
+          margin:0px;
+        background:linear-gradient(54deg,rgb(14, 245, 187), rgb(20, 150, 0), rgb(9, 24, 232));
+
+        }
+        
+            #yes{
+                position:fixed;
+                color:green;
+                font-size:200%;
+                right:10px;
+                bottom:0px;
+            }
+            #yes:hover{
+                font-size:220%;
+            }
+            #quistons h1{
+                font-size:600%;
+            }
+            #no{
+                color:red;
+                font-size:200%;
+                position:fixed;
+                left:10px;
+                bottom:0px;
+            }
+            #no:hover{
+                font-size:220%;
+            }
+            #quistons h1{
+                position:fixed;
+                left:0px;
+                top:0px;
+                font-family:"Noto Sans";
+                color:white;
+            }
+
+            #quistons{
+                background-position:fixed;
+                background-left:px;
+                color:white;
+                text-align:center;
+                background-size: 100%,100%;
+                background-repeat: no-repeat;                position:fixed;
+                background:black;
+                left:0px;
+                top:0px;
+                width:100%;
+                height:100%;
+            }
+        </style>
+        <style>
+        #times{
+            height:200px;
+            background:black;
+            padding:1px;
+            color:white;
+            font-family:"Noto Sans";
+		    /*justify-content: center;*/
+        }
+        #list{
+            margin-top:0px;
+            width:30%;
+            height:200px;
+            overflow:auto;
+        }
+        #best{
+            position:fixed;
+            top:0px;
+            left:39%;
+        }
+        #worst{
+            position:fixed;
+            top:45px;
+            left:39%;
+        }
+        #mean{
+            position:fixed;
+            top:87px;
+            left:39%;
+        }
+        #solves{
+            position:fixed;
+            top:131px;
+            left:39%;
+        }
+    </style>
+
+    </head>
+    <body>
+    <script src="https://cdn.jsdelivr.net/gh/NovaSagittarii/misc@1.0.2/p5.min.js"></script>
+         <script src="https://cdn.jsdelivr.net/gh/NS236/p5.js-ka@main/lib/p5.js"></script>
+   
+    <div id = "times">
+        <ul id = "list">
+            <h1>Times</h1>
+        </ul>
+        <h1 id = "best">Best:</h1>
+        <h1 id = "worst">Worst:</h1>
+        <h1 id = "mean">Mean:</h1>
+        <h1 id = "solves">Solves:</h1>
+    </div>
+    <div id="canvas-parent"> </div>
+    <a target="_blank" href="http://www.khanacademy.org/profile/Vicioustrex">
+    <img id="logo" src="https://www.khanacademy.org/computer-programming/new-program/6026284286918656/4854135780065280.png"width="50">
+    </a>
+   
+
+            <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
+    <script type>
+
+    function li(time){
+        var new_li = $("<li>");
+        new_li.text(time);
+        $("#list").append(new_li);
+    };
+
+
+    for(var i = 0;i<time.length;i++){
+        li(time[i]+"s");
+    }
+        
+        var time_sum = 0;
+        
+        for(var i = 0;i < time.length;i++){
+            time_sum += time[i]
+        }
+        
+        var best = 103.62;
+        var worst = 0;
+        
+        for(var i = 0;i < time.length;i++){
+            if(time[i] > worst){
+                worst = time[i]
+            }
+            if(time[i] < best){
+                best = time[i]
+            }
+        }
+        
+        
+        var meane = time_sum/(time.length);
+        
+        var meen = Math.round(meane*100)/100 
+        
+        document.getElementById("mean").innerHTML = "Mean: "+meen;
+        document.getElementById("worst").innerHTML = "Worst: "+worst;
+        document.getElementById("best").innerHTML = "Best: "+best;
+        var num = time.length + 1;
+        
+        document.getElementById("solves").innerHTML = "Solves: "+num;
+        
+
+    </script>
+
+<!--    <script src = "https://cdn.jsdelivr.net/gh/NS236/p5.js-ka@main/lib/p5.js"></script>-->
+<!--<script src = "https://cdn.jsdelivr.net/gh/NS236/p5.js-ka@main/lib/p5.min.js"></script>-->
+    <script  type="application/javascript">
+    //<script>
+        function setup(){
+            canvas = createCanvas(window.innerWidth, window.innerHeight-200, 'webgl');
+            angleMode('degrees');
+        }
+        
+        function draw(){
+            background(255);
+            noStroke();
+            ambientLight(255);
+            directionalLight(255, 255, -20);
+            specularMaterial(0,0,0)
+
+            push();
+            translate(-8, 1);
+            rotateY(frameCount);
+            rotateX(frameCount*1.8);
+            rotateZ(frameCount/0.5);
+            box(205);
+            for(var i = 0;i < 3;i++){
+            for(var j = 0;j < 3;j++){
+                push();
+                    translate(-70+i*70,-70+j*70,73)
+                    specularMaterial(255,0,0)
+                    box(60);
+                pop();
+            }
+            }
+            for(var i = 0;i < 3;i++){
+            for(var j = 0;j < 3;j++){
+                push();
+                    translate(-70+i*70,-70+j*70,-73)
+                    specularMaterial(255,100,0)
+                    box(60);
+                pop();
+            }
+            }
+            for(var i = 0;i < 3;i++){
+            for(var j = 0;j < 3;j++){
+                push();
+                    translate(-73,-70+j*70,-70+i*70)
+                    specularMaterial(0,255,0)
+                    box(60);
+                pop();
+            }
+            }
+            for(var i = 0;i < 3;i++){
+            for(var j = 0;j < 3;j++){
+                push();
+                    translate(73,-70+j*70,-70+i*70)
+                    specularMaterial(0,0,255)
+                    box(60);
+                pop();
+            }
+            }
+            for(var i = 0;i < 3;i++){
+            for(var j = 0;j < 3;j++){
+                push();
+                    translate(-70+j*70,73,-70+i*70)
+                    specularMaterial(255,255,255)
+                    box(60);
+                pop();
+            }
+            }
+            for(var i = 0;i < 3;i++){
+            for(var j = 0;j < 3;j++){
+                push();
+                    translate(-70+j*70,-73,-70+i*70)
+                    specularMaterial(255,255,0)
+                    box(60);
+                pop();
+            }
+            }
+            pop();
+            
+            
+            
+        }
+    
+    </script>
+
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
+
+    </body>
+</html>

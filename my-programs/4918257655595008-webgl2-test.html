@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>WebGL2 Test</title>
+</head>
+<body style='overflow:hidden;margin:0px;background-color:#111'>
+
+<canvas id='uiCanvas'></canvas>
+
+<script src='https://cdnjs.cloudflare.com/ajax/libs/gl-matrix/2.8.1/gl-matrix-min.js'></script>
+
+<script>
+(function() {
+    var Math = window.Math,
+        dpr = window.devicePixelRatio || 1,
+        width = window.innerWidth * dpr | 0,
+        height = window.innerHeight * dpr | 0,
+        uiCanvas = document.getElementById('uiCanvas'),
+        ctx = uiCanvas.getContext('2d'),
+        glCanvas = new OffscreenCanvas(width, height),
+        gl = glCanvas.getContext('webgl2', {antialias: true}),
+        then = performance.now(),
+        time = 0;
+
+    uiCanvas.width = width; uiCanvas.height = height;
+    uiCanvas.style.width = '100vw'; uiCanvas.style.height = '100vh';
+
+    gl.viewport(0, 0, width, height);
+    gl.enable(gl.DEPTH_TEST);
+
+    // --- SHADERS ---
+    var vs = "#version 300 es\n\
+        layout(location=0) in vec3 p; layout(location=1) in vec3 n;\n\
+        uniform mat4 pv, m; out vec3 vN; out vec3 vP;\n\
+        void main() { vN = n; vP = p; gl_Position = pv * m * vec4(p, 1.0); }";
+
+    var fs = "#version 300 es\n\
+        precision highp float; in vec3 vN; in vec3 vP; out vec4 fC;\n\
+        void main() {\n\
+            vec3 light = normalize(vec3(5, 10, 2));\n\
+            float d = max(dot(vN, light), 0.2);\n\
+            vec3 col = (vP.y < -0.4) ? vec3(0.1) : vec3(0.6, 0.67, 0.7);\n\
+            fC = vec4(col * d, 1.0);\n\
+        }";
+
+    function createShader(gl, str, type) {
+        var s = gl.createShader(type); gl.shaderSource(s, str); gl.compileShader(s); return s;
+    }
+    var prog = gl.createProgram();
+    gl.attachShader(prog, createShader(gl, vs, gl.VERTEX_SHADER));
+    gl.attachShader(prog, createShader(gl, fs, gl.FRAGMENT_SHADER));
+    gl.linkProgram(prog);
+    gl.useProgram(prog);
+
+    // --- GEOMETRY (The Car) ---
+    // Simple boxy wedge shape: [x,y,z, nx,ny,nz]
+    var carData = new Float32Array([
+        // Front Hood
+        -1,-.5, 2,  0,0,1,  1,-.5, 2,  0,0,1,  0, .1, 2,  0,0,1,
+        // Roof slope
+        -1, .1, 2,  0,1,-.5, 1, .1, 2,  0,1,-.5, 0, .8,-1, 0,1,-.5,
+        // Rear
+        -1,-.5,-2,  0,0,-1, 1,-.5,-2,  0,0,-1,  0, .8,-1, 0,0,-1,
+        // Sides (simplified)
+        -1,-.5, 2, -1,0,0, -1, .1, 2, -1,0,0, -1, .8,-1, -1,0,0, -1,-.5,-2, -1,0,0,
+         1,-.5, 2,  1,0,0,  1, .1, 2,  1,0,0,  1, .8,-1,  1,0,0,  1,-.5,-2,  1,0,0
+    ]);
+    
+    var carVao = gl.createVertexArray();
+    gl.bindVertexArray(carVao);
+    var vbo = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+    gl.bufferData(gl.ARRAY_BUFFER, carData, gl.STATIC_DRAW);
+    gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);
+    gl.enableVertexAttribArray(1);
+
+    // --- CAMERA & WORLD ---
+    var proj = mat4.create(), view = mat4.create(), pv = mat4.create(), model = mat4.create();
+    mat4.perspective(proj, 45 * Math.PI / 180, width / height, 0.1, 1000);
+
+    var carPos = [0, 0, 0], carRot = 0;
+
+    function render(now) {
+        var dt = (now - then) * 0.001; then = now; time += dt;
+
+        // Drive in a circle
+        carRot += dt * 0.8;
+        carPos[0] = Math.sin(carRot * 0.5) * 15;
+        carPos[2] = Math.cos(carRot * 0.5) * 15;
+
+        gl.clearColor(0.05, 0.05, 0.1, 1);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+        // Camera Update
+        mat4.lookAt(view, [30, 20, 40], [0, 0, 0], [0, 1, 0]);
+        mat4.multiply(pv, proj, view);
+
+        // Draw Car
+        gl.useProgram(prog);
+        mat4.identity(model);
+        mat4.translate(model, model, carPos);
+        mat4.rotateY(model, model, carRot * 0.5 + Math.PI);
+        
+        gl.uniformMatrix4fv(gl.getUniformLocation(prog, "pv"), false, pv);
+        gl.uniformMatrix4fv(gl.getUniformLocation(prog, "m"), false, model);
+
+        gl.bindVertexArray(carVao);
+        gl.drawArrays(gl.TRIANGLES, 0, 15);
+
+        // Output to UI
+        ctx.clearRect(0,0,width,height);
+        ctx.drawImage(glCanvas, 0, 0);
+        ctx.fillStyle = "white";
+        ctx.font = "16px monospace";
+        ctx.fillText("WEBGL2 CAR - SPEED: " + (0.8).toFixed(2), 20, 40);
+
+        requestAnimationFrame(render);
+    }
+    requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>

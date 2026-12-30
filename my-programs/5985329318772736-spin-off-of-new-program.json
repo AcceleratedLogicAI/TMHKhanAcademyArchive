@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-09-14T22:54:40.384313Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5985329318772736",
+  "imagePath": "/computer-programming/spin-off-of-new-program/5985329318772736/4636130038824960.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKOfgfTQCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "New program",
+    "url": "/computer-programming/new-program/5376428296060928"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "{// The Variables\nvar btn1x = 0;\nvar btn1y = 0;\nvar btn1w = 0;\nvar btn1h = 0;\nvar bulletX = 100;\nvar bulletY = 10;\nvar rise = 0;\nvar run = 0;\nvar thing = 1;\n// The Draw Function\ndraw = function() {\n// The Background\nbackground(86, 191, 186);\n// The Gun\npushMatrix();\ntranslate(width/2, height/2);\nvar a = atan2(mouseY-height/2, mouseX-width/2);\nfill(0, 44, 64);\ntranslate(0, 0);\nrotate(a);\nfill(145, 5, 5);\nrect(0, 0, 100, 1);\npopMatrix();\nellipse(bulletX, bulletY, 10, 10);\nif (a >= -90 && a <= -87.1875 && mouseIsPressed){\n    bulletX = 310;\n    bulletY = 200;\n    rise = -4;\n    run = 0.25;\n}\n\nif (a >= -90 && a <= -87.1875 && mouseIsPressed){\n    bulletX = 310;\n    bulletY = 200;\n    rise = -4;\n    run = 0.25;\n}\nif (a >= -87.1875 && a <= -84.375 && mouseIsPressed){\n    bulletX = 315;\n    bulletY = 205;\n    rise = -4;\n    run = 0.5;\n}\nif (a >= -84.375 && a <= -81.5625 && mouseIsPressed){\n    \n    bulletX = 320;\n    bulletY = 210;\n    rise = -4;\n    run = 0.75;\n} \n\n\nbulletX = bulletX + run;\nbulletY = bulletY + rise;\ntext(a, 20, 20);\ntext(mouseX + \",\" + mouseY, 20, 50);\n};\n}",
+    "configVersion": 4,
+    "created": "2022-09-19T13:22:57.920437Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "4636130038824960"
+  },
+  "slug": "spin-off-of-new-program",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"New program\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"New program\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-new-program/5985329318772736",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

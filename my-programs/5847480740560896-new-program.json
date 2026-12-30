@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-16T00:48:36.36695Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5847480740560896",
+  "imagePath": "/computer-programming/new-program/5847480740560896/6739541488517120.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2ii8ixCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n TimeLine for 1 \n Start Date 2/12/2021\nFinish Date 2/17/2021*\n TimeLine for 2\n Start Date 2/17/2021\nFinish Date 2/18/2021\nTimeline for 3\n  Start Date 6/15/2021*/\n// Some Setup\nframeRate(10);\n// The Variables\nvar charX = 300;\nvar charY = 300;\nvar charHealth = 10;\nvar scene = 1;\nvar charColor = [23, 24, 10];\nvar zomX = 76;\nvar zomY = 61;\nvar btn1y = 266;\nvar btn1x = 218;\nvar timer = 0;\nvar backone = 255;\nvar backtwo = 255;\n// The Background\nbackground(0, 255, 38);\n// The Draw Function\ndraw = function() {\n    // The Character\nvar player = function(){\nnoStroke();\n// The Player 1\nfill(255, 240, 181);\nstrokeWeight(3);\nstroke(0, 0, 0);\nellipse(charX, charY, 30, 30);\nellipse(charX - 8, charY + 24, 10, 10);\nellipse(charX + 8, charY + 24, 10, 10);};\n    if (scene === 2){\n    // The Timer\n    timer = timer + 0.1;\n    // Keycodes\n    if (keyIsPressed && keyCode === UP && scene === 2){\n        background(0, 255, 38);\n        charY = charY - 5;\nplayer = function(){\n// The Player 2 \nellipse(charX, charY, 30, 30);\nellipse(charX + 8, charY - 26, 10, 10);\nellipse(charX - 8, charY - 26, 10, 10);};\n    }\n    if (keyIsPressed && keyCode === DOWN && scene === 2){\n         background(0, 255, 38);\n        charY = charY + 5;\n    }\n    if (keyIsPressed && keyCode === LEFT && scene === 2){\n        background(0, 255, 38);\n        charX = charX - 5;\n    }\n    if (keyIsPressed && keyCode === RIGHT && scene === 2){\n         background(0, 255, 38);\n        charX = charX + 5;\n    }\n// Zombie AI\nif (zomX >= charX && scene === 2){\n    background(0, 255, 38);\n    zomX = zomX - 4;}\nif (zomX <= charX && scene === 2){\n    background(0, 255, 38);\n    zomX = zomX + 4;\n}\nif (zomX >= charY && scene === 2){\n    background(0, 255, 38);\n    zomY = zomY - 4;}\nif (zomY <= charY && scene === 2){\n    background(0, 255, 38);\n    zomY = zomY + 4;\n}\n\n// The Zombie\nfill(100, 255, 150);\nellipse(zomX, zomY, 20, 20);\n\nplayer();\n// Character Wall Collisons\nif (charX <= 0 && scene === 2){\n    charX = charX + 1;\n}\nif (charX >= 600 && scene === 2){\n    charX = charX - 1;\n}\nif (charY >= 600 && scene === 2){\n    charY = charY - 1;\n}\nif (charY <= 0 && scene === 2){\n    charY = charY + 1;\n}\n// Character Zombie Collison\nif (zomX >= charX - 20 && zomX <= charX + 20 && zomY <= charY + 20 && zomY >= charY - 20 && scene === 2){\n    charHealth = charHealth - 1;\n}\n// Red Plus \nfill(255, 0, 0);\nrect(37, 50, 20, 50, 5);\nfill(0, 0, 0);\ntextSize(19);\ntext(\"+\", 42, 82);\n// Red Minus\nfill(255, 0, 0);\nrect(37, 110, 20, 50, 5);\nfill(0, 0, 0);\ntextSize(19);\ntext(\"-\", 42, 138);\n// Makes The Button Work\nmouseClicked = function() {\n    if (mouseX >= 36 && mouseX <= 57 &&\n        mouseY >= 42 && mouseY <= 92 && scene === 2) {\n        charColor[0] = charColor[0] + 10;   \n    }\n    \n    if (mouseX >= 36 && mouseX <= 57 &&\n        mouseY >= 110 && mouseY <= 160 && scene === 2) {\n        charColor[0] = charColor[0] - 10;}\n\n        };}\nif (scene === 1){\n    // The Play Button\n    background(252, backone, backtwo);\n    noStroke();\n    fill(17, 255, 0);\n    rect(btn1x, btn1y, 200, 200);\n    fill(255, 0, 0);\n    textSize(75);\n    text(\"Play\", 256, 364);\n    // The Title\n    fill(0, 0, 0);\n    textSize(50);\n    text(\"The Zombie Survivor\\n                 3\", 30, 90);\n    // Color effect\n    backone = backone - 1;\n    backtwo = backtwo - 1;\n    \n    if (mouseIsPressed && mouseX >= btn1x && mouseX <= btn1x + 200 && mouseY >= btn1y && mouseY <= btn1y + 200){\n        scene = 2;\n    }\n}\n// Displays Character Health\nif (charHealth <= 0 && scene === 2)\n{   fill(255, 0, 0);\n    textSize(100);\n    text(\"You Lose \", 20, 288);\n    charX = false;\n    charY = false;\n    \n}\n// If You win\nif (timer >= 60 && charY === true){\n    zomX = false;\n    zomY = false;\n    background(0, 94, 255);\n    textSize(100);\n    text(\"You win\", 20, 66);\n}\n\n};\n\n",
+    "configVersion": 4,
+    "created": "2021-06-16T13:55:42.183216Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "6739541488517120"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/5847480740560896",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

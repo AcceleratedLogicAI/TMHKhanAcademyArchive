@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-09-04T15:40:52.324546Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5848511650775040",
+  "imagePath": "/computer-programming/new-program/5848511650775040/5501704676622336.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKPbi-axCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Vars and Setup\nvar fade = 0;\nvar turn = 468;\nframeRate(100);\nvar footY = 0;\nvar footYPlus = 1;\nvar time = 1000;\nvar fade1 = -100;\n// Draw =...\ndraw = function() {\n    // Time is ticking\n    time++;\n    if (time >= 0 && time <= 300){\n        background(0, 0, 0);\nnoFill();\nstrokeWeight(5);\nstroke(255, 0, 0);\narc(300, 300, width, height/5, turn, 223);\nturn = turn - 3;\n// The Text\nfill(0, 204, 255, fade);\ntextSize(height/20);\ntext(\"The Multiverse Hero\", width/2 - height/5, height/2);\nfill(0, 204, 255, fade - 300);\ntextSize(height/25);\ntext(\"Presents\", width/2 - 50, height/2 + 100);\nif (turn >= 100){\n    fade = fade + 4;\n}\n    }\n    if (time >= 300 && time <= 1000){\n        background(135, 122, 255);\n        // Floor \n        noStroke();\n        fill(255, 0, 119);\n        rect(0, 300, 600, 300);\n        // Leg\n        stroke(0, 0, 0);\n        strokeWeight(50);\n        line(472, -20, 244, 424);\n        line(132, 416 + footY, 244, 424);\n        footY = footY + 1;\n        if (footY >= 30){\n            footY = footY - 20;\n        }\n        // Title\n        fill(255, 255, 255, fade1);\n        textFont(createFont(\"Google Sans\"));\n        textSize(100);\n        text(\"Rick Roll\", 20, 243);\n        fade1++;\n    }\n    if (time >= 1000 && time <= 140000000){\n        // Background\n        background(135, 122, 255);\n        // Floor\n        noStroke();\n        fill(255, 0, 119);\n        rect(0, 300, 600, 300);\n        // strokeWeight\n        strokeWeight(5);\n        stroke(255, 0, 0);\n    }\n};\n",
+    "configVersion": 4,
+    "created": "2022-09-07T20:54:08.561165Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5501704676622336"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/5848511650775040",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

@@ -1,0 +1,109 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-10-15T13:03:02.508947Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5777311932006400",
+  "imagePath": "/computer-programming/game/5777311932006400/5083951604875264.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNuL9M2hCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Variables\n\nvar colX = 0;\nvar colY = 0;\nvar colW = 0;\nvar colH = 0;\n\n// Key Stuffs\nvar rightPressed = false;\nvar leftPressed = false;\nvar upPressed = false;\nvar downPressed = false;\nvar keys = [];\n\n/** Character Variables **/\n// Position\nvar charX = 100;\nvar charY = 100;\nvar charW = 20;\nvar charH = 20;\n\n// Movement\nvar charSpeed = 2;\n\n// General Functions\nvar collide = function(x, y, w, h, x1, y1, w1, h1){\n    if (x <= x1 + w1 && x + w > x1 && y <= y1 + h1 && y + h > y1){\n        println(\"dwasd\");\n        return true;\n    }\n};\n\n// Draw Function\ndraw = function() {\n    noStroke();\n    background(255, 255, 255);\n    /** Movement **/ {\n    // Important \n    keyPressed = function() {keys[keyCode] = true;};\n    keyReleased = function(){keys[keyCode] = false;};\n    \n    // If the Keys are True\n    \n    if (keys[UP] === true) {\n        upPressed = true;\n    } else {\n        upPressed = false;\n    }\n    \n    if (keys[DOWN] === true) {\n         downPressed = true;\n    } else {\n        downPressed = false;\n    }\n    \n    if (keys[LEFT] === true) {\n        leftPressed = true;\n    } else {\n        leftPressed = false;\n    }\n    \n    if (keys[RIGHT] === true) {\n        rightPressed = true;\n    } else {\n        rightPressed = false;\n    }\n    \n    // Movement\n\n    if (rightPressed === true){\n        charX += charSpeed;\n    }\n    if (leftPressed === true){\n        charX -= charSpeed;\n    }\n    if (upPressed === true){\n        charY -= charSpeed;\n    }\n    if (downPressed === true){\n        charY += charSpeed;\n    }\n    }\n    \n    // Char\n    fill(255, 0, 0);\n    rect(charX, charY, charW, charH);\n    \n    // Col\n    fill(0, 0, 0);\n    rect(20, 20, 20, 20);\n    \n      /** Collision **/\n    if (collide(charX, charY, charW, charH, 20, 20, 20, 20) === true) {\n    \n    // Left\n    if (charX > colX + colW){\n        charX = colX;\n    }\n    \n    // Right\n    if (charX <= colX + colW){\n        charX = colX + colW + 2;\n    }\n    \n    } \n};\n",
+    "configVersion": 0,
+    "created": "2024-10-15T14:42:11.89287Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        43,
+        44
+      ],
+      [
+        45,
+        47
+      ],
+      [
+        49,
+        50
+      ],
+      [
+        51,
+        53
+      ],
+      [
+        55,
+        56
+      ],
+      [
+        57,
+        59
+      ],
+      [
+        61,
+        62
+      ],
+      [
+        63,
+        65
+      ],
+      [
+        69,
+        71
+      ],
+      [
+        72,
+        74
+      ],
+      [
+        75,
+        77
+      ],
+      [
+        78,
+        80
+      ]
+    ],
+    "id": "5083951604875264"
+  },
+  "slug": "game",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Game",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Game",
+  "upVoted": false,
+  "url": "/computer-programming/game/5777311932006400",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

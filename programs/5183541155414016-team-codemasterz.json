@@ -1,0 +1,97 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-08-02T15:01:57.543087Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_3409445036296964226947053",
+    "kaid": "kaid_3409445036296964226947053",
+    "nickname": "Nightwaves [INACTIVE]",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/NightwaveStudios/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5183541155414016",
+  "imagePath": "/computer-programming/team-codemasterz/5183541155414016/4671618366881792.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3J88yaCQw",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n<html>\n\n    <head>\n        <meta charset=\"utf-8\">\n        <title>Team CodeMasterZ</title>\n  \n<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Montserrat|Righteous|Lato|Open+Sans\">  \n          \n          <style>*{overflow-x:hidden;}</style>\n          \n        <style>\n       \n            html, body {\n                font-family: \"Open Sans\", sans-serif;\n            }\n            h2, h1 {\n                text-decoration:underline;\n            }\n            div h1,h2,h3,h4,h5,h6 {\n                font-family: \"Lato\", sans-serif;\n            }\n            a {\n                text-decoration: none;\n                color: cornflowerblue;\n                cursor: pointer;\n            }\n            a:hover {\n                text-decoration: underline;\n            }\n            button {\n                background:dodgerblue;\n               border:none;\n                font-size: 17.5px;\n                font-family: \"Montserrat\", sans-serif;\n                color: white;\n                padding: 10px 20px 10px 20px;\n                border-radius: 5px;\n                width:200px;\n                cursor: pointer;\n                box-shadow: 0 5px 5px lightgray;\n                margin-left:170px;\n            }\n            \n            button:active {\n                transform: translateY(3px);\n                box-shadow: 0 2px 5px lightgrey;\n            }\n            \n        </style> <!-- Main Fonts & Styling -->\n  \n        <style>\n            header h1 {\n                float: left;\n                margin-right: 20px;\n                \n                margin-top: 5px;\n            }\n            header {\n               margin-left:-8px;\n                margin-top: -7px;\n                padding: 50px 10px;   \n            }\n            header img {\n               margin-top:-310px;\n               margin-left:-10px;\n             width:600px;\n\n                z-index:9;\n            }\n            #ImgHead {\n                 margin-top:-310px;\n               margin-left:-10px;\n             width:600px;\nheight:400px;\n                z-index:9;\n            }\n            #Title {\n                color:black;\n                font-family:roboto;\n                text-decoration:underline;\n                font-size:64px;\n                position:absolute;\n                text-shadow:white 2px 2px 9px;\n                z-index:10;\n            }\n                      div {\nbackground:white;\nmargin-top:35px;\nz-index:11;\n            }\n            summary {\n                font-size:30px;\n            }\n            #navTool {\n    text-align:right;\n                padding: 10px 100px;\n                margin-top:40px;\n                \n                background-color:lightgray;\n              \n            }\n#navTool a {\n                color:#444;\n                text-decoration: none;\n                padding: 5px 10px;\n                background:white;\n            }\n#navTool a:hover {\n                background-color:gray;\n            }\n        </style> <!-- Nav Styling -->\n        \n    </head> <!-- Title + Meta + Styling -->\n    \n    <body>\n    \n<header>\n   \n           <h1 id=\"Title\"><b>Team CodeMasterZ</b></h1> <img id=\"ImgHead\" src=\"https://cdn.kastatic.org/third_party/javascript-khansrc/live-editor/build/images/animals/retriever.png\"  style=\"position:absolute; z-index:9.9;\">\n           \n            <a href=\"javascript:changePage(6);\"><img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Windows_Settings_app_icon.png/64px-Windows_Settings_app_icon.png\" style=\"position:fixed; width:40px; top:310px; left:565px; z-index:15;\"></a>\n            \n              <div id = \"navTool\" style=\"margin-top:90px; width:380px;\">\n\n            <a href=\"javascript:changePage(1);\">Home</a>\n            <a href=\"javascript:changePage(2);\">About</a>\n            <a href=\"javascript:changePage(3);\">News</a>\n            <a href=\"javascript:changePage(4);\">Members</a>\n            <a href=\"javascript:changePage(5);\">Projects</a>\n        </div><!-- Nav -->\n        </header> <!-- Head -->\n\n<div class=\"page\">\n<h1>Home</h1>\n<p>Welcome to Team CodeMasterZ homepage! Please consider joining the team if you haven't allready! If you are a current member, make shure to check the 'Members' page! It will include the latest projects and TODO list, as well as Members News. Their is also a Visitor News section, along with a Team Blog!</p>\n<br>\n</div> <!-- Home -->\n<div class=\"page\">\n    <h1>About</h1>\n    <p>Team CodeMasterZ was founded in March of 2020. It started out with four members who 2 where eventually banned, and the others left KA. I re-created the team in late 2020, and have rebuilt it once due to member inactivity.</p>\n</div> <!-- About -->\n<div class=\"page\">\n    <h1>News</h1>\n    <p>As of December 30th, there is no current news. Thank You!</p>\n</div> <!-- News -->\n<div class=\"page\">\n    <h1>Members</h1>\n    <p>The Members page is still being worked on.</p>\n</div> <!-- Members Page -->\n<div class=\"page\">\n    <h1>Projects</h1>\n    <p>This page is still being worked on!</p>\n</div> <!-- Projects -->\n<div class=\"page\">\n    <h1>Settings</h1>\n    <p>The Dark Mode feature will change the webpage from lighter colors to darker colors. Reccomended at night!</p>\n    <button>Dark Mode</button>\n    <p>If you would like to change the language from English to Spanish do so here!</p>\n    <button>Language</button>\n</div> <!-- Settings -->\n        \n<script>\n          \n            var page = document.getElementsByClassName('page');\n            function changePage(index) {\n                for ( var i = 0; i < page.length; i++ ) {\n                    page[i].style.display = 'none';\n                }\n                \n                page[index-1].style.display = 'block';\n                window.scroll(0, 0);\n            }\n            \n            \n            changePage(1);\n        </script><!-- Javascript -->\n        \n    </body>\n    \n</html>",
+    "configVersion": 4,
+    "created": "2022-06-23T16:35:13.38807Z",
+    "editorType": "ace_webpage",
+    "folds": [
+      [
+        3,
+        113
+      ],
+      [
+        117,
+        131
+      ],
+      [
+        133,
+        137
+      ],
+      [
+        138,
+        141
+      ],
+      [
+        142,
+        145
+      ],
+      [
+        146,
+        149
+      ],
+      [
+        150,
+        153
+      ],
+      [
+        154,
+        160
+      ],
+      [
+        162,
+        176
+      ]
+    ],
+    "id": "4671618366881792"
+  },
+  "slug": "team-codemasterz",
+  "spinoffCount": 2,
+  "sumVotesIncremented": 31,
+  "title": "Team CodeMasterZ",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Team CodeMasterZ",
+  "upVoted": false,
+  "url": "/computer-programming/team-codemasterz/5183541155414016",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

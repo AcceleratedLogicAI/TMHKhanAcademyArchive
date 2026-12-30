@@ -1,0 +1,77 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2025-01-19T18:25:57.157045Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_68859322444115567573661",
+    "kaid": "kaid_68859322444115567573661",
+    "nickname": "RomanStarCoder ⭐",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/RomanNoodlez12/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4601688956518400",
+  "imagePath": "/computer-programming/ultra-bluey-concept/4601688956518400/6494220057493504.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgPuc46aWCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\nA new reveal for BTC2, something cool, epic, EXTREME..\n\nULTRA-BLUEY!\n\nHow he works{\n\nThis is a form of Bluey whenever he collects all 8 of those Rubies in BTC2, this form is invincible, (not to bottomless pits or crushing objects) can super jump, super-dash, (wipes enemies on screen) and sometimes fly! You also play the super-secret final boss with this form! You collect special orbs that replace all the coins once you transfer, the replenish your time by 5 seconds but running out un-transforms Bluey back to his normal self and you have to find a interdimensional-portal cube to transform again (where you find the special stages)\n\n}\n\nI was messing around with the polygon drawing tool and came up with this, think this is a cool concept..\n\n\n**/\nvar mcx = 37;\nvar mcy = 6;\nvar mcr = 0;\nbackground(0);\nstroke(255, 255, 0,random(0,355));\n\nfor (var i = 0; i < height; i += 1) {\n        strokeWeight(random(1,4));\n        point(random(0,600),random(0,600));\n    }\nvar spacebg = get();\nvar mainruby = function(x, y, s, clr1, clr2, clr3, clr4, clr5){\npushMatrix();\ntranslate(x, y);\nscale(s);\n\nvar hexagon = function(x, y, s, clr, sclr) {\n    pushMatrix();\n    translate(x, y);\n    noStroke();\n    fill(clr);\n    beginShape();\n    vertex(-s, -sqrt(3) * s);\n    vertex(s, -sqrt(3) * s);\n    vertex(s * 2, 0);\n    vertex(s, sqrt(3) * s);\n    vertex(-s, sqrt(3) * s);\n    vertex(-s * 2, 0);\n    endShape();\n    \n    strokeWeight(s);\n    stroke(clr);\n    line(-s, -sqrt(3) * s, s, -sqrt(3) * s);\n    line(s, -sqrt(3) * s, s * 2, 0);\n    line(s * 2, 0, s, sqrt(3) * s);\n    stroke(sclr ? sclr : clr);\n    line(s, sqrt(3) * s, -s, sqrt(3) * s);\n    line(-s, sqrt(3) * s, -s * 2, 0);\n    line(-s * 2, 0, -s, -sqrt(3) * s);\n    popMatrix();\n};\n\n\n\nhexagon(0, 0, 48, clr2, clr4);\n\nnoStroke();\nfill(clr2);\nquad(-60, -103, -53, -106, -30, -107, 0, 0);\nquad(60, 103, 67, 97, 81, 72, 0, 0);\n\nhexagon(0, 0, 44, clr1);\n\nnoStroke();\nfill(clr4);\nquad(-111, 5, -59, 95, -31, 48, -61, 2);\nfill(clr5);\nquad(-50, 98, 50, 98, 32, 53, -25, 53);\nfill(clr5);\nquad(-59, -95, -111, -5, -60, 4, -33, -49);\nfill(255, 170);\nquad(59, -95, 111, -5, 60, 4, 33, -49);\nfill(255, 50);\nquad(-50, -98, 50, -98, 32, -53, -25, -53);\nquad(111, 5, 59, 93, 31, 48, 61, 2);\n\nhexagon(0, 0, 32, clr2, clr4);\n\nstrokeWeight(10);\nstroke(clr2);\nline(0, 0, -53, -93);\nline(0, 0, 54, -93);\nline(0, 0, 108, 0);\nline(0, 0, 53, 93);\nstroke(clr4);\nline(0, 0, -53, 93);\nline(0, 0, -108, 0);\n\nnoStroke();\nfill(clr4);\nquad(-60, -93, -57, -98, -36, -60, -37, -55);\nquad(57, 98, 50, 98, 26, 60, 31, 55);\nfill(clr2);\nquad(-35, -71, 0, -71, 0, -62, -30, -62);\nquad(44, 67, 57, 43, 45, 32, 38, 58);\n\nhexagon(0, 0, 28, clr3);\n\nnoStroke();\nfill(0, 20);\nquad(-62.5, -107.5, -125, 0, -62.5, 107.5, 62.5, 107.5);\n\npopMatrix();\n}; // The Rubies\n\nvar UltraBluey = function(x, y, s, rot){\n\nthis.f = 0;\nthis.noiseV = random(12, 1);\n\npushMatrix();\ntranslate(x, y);\nscale(s);\nrotate(rot);\nnoStroke();\nfill(65, 10, 255, 30);\nfor (var i = 0; i <30; i+=1) {\n    ellipse(200,200, 200+i*9, 200+i*9);\n} // Aura thingy\n\nfill(0, 0, 100);\nellipse(130, 100, 150, 150);\nfill(0, 100, 255);\nellipse(270, 100, 150, 150);\nfill(0, 0, 255);\nellipse(130, 260, 150, 150);\nfill(80, 0, 255);\nellipse(270, 260, 150, 150);\n\nstrokeWeight(sin(frameCount*9)+6);\nstroke(1+noise((abs(sin(this.f))) + this.noiseV)*255, 255, 255);\nfill(1+noise((abs(sin(this.f))), this.noiseV)*120, 1+noise((abs(sin(this.f))), this.noiseV)*219, 255);\nbeginShape();\nvertex(220, 298);\nvertex(180, 298);\nvertex(144, 283);\nvertex(117, 256);\nvertex(102, 220);\nvertex(38, 158);\nvertex(117, 144);\nvertex(109, 81);\nvertex(180, 102);\nvertex(199, 9);\nvertex(256, 117);\nvertex(353, 102);\nvertex(298, 180);\nvertex(380, 186);\nvertex(283, 256);\nvertex(256, 283);\nendShape(CLOSE); // Spike-haired body (with colors)\nnoStroke();\n\n// Facial Features --- {\nfill(255);\nellipse(160, 210, 50, 50);\nellipse(240, 210, 50, 50);\nfill(0);\nellipse(160, 210, 30, 30);\nellipse(240, 210, 30, 30);\n\nstroke(1+noise((abs(sin(this.f))), this.noiseV)*120, 1+noise((abs(sin(this.f))), this.noiseV)*219, 255);\nfill(1+noise((abs(sin(this.f))), this.noiseV)*120, 1+noise((abs(sin(this.f))), this.noiseV)*219, 255);\narc(160, 210, 50, 50, 210, 380);\narc(240, 210, 50, 50, 160, 330);\n\nnoStroke();\n\nfill(0, 221, 255);\nellipse(200, 240, 20, 20);\n\nnoFill();\nstrokeWeight(3);\nstroke(0);\narc(230, 260, 40, 40, -10, 150);\n\n//}\n\nnoStroke();\n\n\n\npopMatrix();\n\n}; // Function for him\n\ndraw = function() {\nbackground(0);\nimage(spacebg, 0, 0);\n\n\nUltraBluey(100, 100, 1, 0);\n\npushMatrix();\nscale(6.5);\nmainruby(mcx+10, mcy, 0.09, color(255, 97, 97), color(245, 49, 49), color(255, 71, 71), color(222, 71, 71), color(227, 29, 29));\nmainruby(mcx+36, mcy+10, 0.09, color(99, 107, 255), color(56, 49, 245), color(71, 71, 255), color(71, 71, 222), color(29, 29, 227));\nmainruby(mcx-15, mcy+10, 0.09, color(99, 255, 151), color(49, 245, 91), color(71, 255, 138), color(71, 222, 104), color(29, 227, 72));\nmainruby(mcx-25, mcy+40, 0.09, color(250, 255, 99), color(245, 229, 49), color(234, 255, 71), color(209, 222, 71), color(227, 227, 29));\nmainruby(mcx+45, mcy+41, 0.09, color(255, 99, 229), color(238, 49, 245), color(252, 71, 255), color(219, 71, 222), color(224, 29, 227));\nmainruby(mcx-5, mcy+70, 0.09, color(99, 226, 255), color(49, 199, 245), color(71, 234, 255), color(71, 187, 222), color(29, 181, 227));\nmainruby(mcx+26, mcy+70, 0.09, color(255, 198, 99), color(245, 150, 49), color(255, 203, 71), color(222, 149, 71), color(227, 148, 29));\nmainruby(mcx+46, mcy+70, 0.06, color(245, 245, 245), color(191, 189, 187), color(227, 227, 227), color(199, 199, 199), color(209, 208, 207));\npopMatrix();\n\n};// draw him",
+    "configVersion": 4,
+    "created": "2025-01-19T23:17:29.665918Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        5,
+        9
+      ],
+      [
+        26,
+        108
+      ],
+      [
+        110,
+        188
+      ],
+      [
+        190,
+        209
+      ]
+    ],
+    "id": "6494220057493504"
+  },
+  "slug": "ultra-bluey-concept",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 14,
+  "title": "Ultra-Bluey [CONCEPT]",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Ultra-Bluey [CONCEPT]",
+  "upVoted": false,
+  "url": "/computer-programming/ultra-bluey-concept/4601688956518400",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

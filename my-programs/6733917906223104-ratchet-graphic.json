@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-08-07T18:52:52.428119Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6733917906223104",
+  "imagePath": "/computer-programming/ratchet-graphic/6733917906223104/6601947452751872.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2F5477Cww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\nStarted and Finished on 8/5/2021\nSubscribe?\nhttps://www.khanacademy.org/computer-programming/subpage-for-the-multiverse-hero/4953095865843712**/\n\n// Background\n    background(158, 146, 146);\npushMatrix();\n    translate(184, 52);\n// The Head\nfill(255, 255, 255);\nnoStroke();\n    rect(0, 0, 10, 60);\n    rect(0, 0, 50, 10);\n    rect(50, 0, 10, 60);\n// Ears\n    arc(5, 30, 20, 30, 90, 270);\n    arc(55, 30, 20, 30, -90, 90);\n// The Faceplate\nfill(163, 163, 163);\n    rect(10, 10, 40, 50);\n// Nose\nstroke(0, 0, 0);\n    rect(25, 30, 10, 12.5);\n    rect(25, 30, 10, 10);\n// Mouth\n    line(40, 50, 20, 50);\n// Eyes\nnoStroke();\nfill(0, 238, 255);\n    rect(15, 20, 10, 5, 20);\n    rect(35, 20, 10, 5, 20);\n// Black Thing\nfill(0, 0, 0);\n    triangle(-10, -20, 30, 25, 30, 10);\n    triangle(70, -20, 30, 25, 30, 10);\n// The Chest\n// The White Part\nfill(255, 255, 255);\n    rect(-35, 60, 140, 70);\n// Glass Part\nfill(0, 166, 255);\n    rect(-25, 65, 120, 60);\n// Left Foot\nfill(255, 255, 255);\n    rect(-30, 150, 40, 170);\n// Right Foot\nfill(255, 255, 255);\n    rect(60, 150, 40, 170);\n// Details on Left Foot\n    rect(-35, 240, 50, 30);\nstroke(0, 0, 0);\n    line(-30, 210, 10, 210);\n    line(-30, 280, 10, 280);\n    rect(-30, 310, 40, 10);\n// Details on Left Foot\nnoStroke();\n    rect(55, 240, 50, 30);\nstroke(0, 0, 0);\n    line(60, 210, 100, 210);\n    line(60, 280, 100, 280);\n    rect(60, 310, 40, 10);\n// Small Under Thing\nnoStroke();\nfill(255, 0, 0);\n    quad(-35, 130, 105, 130, 85, 200, -10, 200);\nstroke(0, 0, 0);\nfill(0, 0, 0, 0);\n    rect(15, 130, 40, 70);\n// Left Hand\n// The Back\nnoStroke();\nfill(255, 255, 255);\n    rect(-75, 60, 40, 120);\n// Medical Symbol\nfill(255, 0, 0);\n    rect(-60, 70, 10, 30);\n    rect(-70, 80, 30, 10);\nfill(179, 179, 179);\n    quad(-60, 250, -50, 250, -35, 180, -75, 180);\n// Right Hand\n// The Back\nnoStroke();\nfill(255, 255, 255);\n    rect(105, 60, 40, 120);\n// Medical Symbol\nfill(255, 0, 0);\n    rect(120, 70, 10, 30);\n    rect(110, 80, 30, 10);\n// Fingers\n    rect(135, 180, 10, 25);\n    rect(125, 195, 20, 10);\n    rect(105, 180, 10, 20);\npopMatrix();\n// The Autobot Sign\nvar sat = function(x, y, s){\npushMatrix();\ntranslate(x, y);\nscale(s);\n// The Top Right\nfill(255, 0, 0);\nnoStroke();\nbeginShape();\nvertex(538, 158);\nvertex(555, 155);\nvertex(562, 208);\nvertex(536, 263);\nvertex(502, 269);\nvertex(500, 228);\nvertex(522, 210);\nendShape(CLOSE);\n// The Right Side Mask\nbeginShape();\nvertex(559, 222);\nvertex(559, 325);\nvertex(512, 357);\nvertex(517, 297);\nvertex(545, 286);\nvertex(535, 269);\nendShape(CLOSE);\npopMatrix();\n};\nvar at = function(x, y, s){\npushMatrix();\ntranslate(x, y);\nscale(s);\n// The Top\nstrokeWeight(30);\nstroke(255, 0, 0);\nnoFill();\narc(450, 171, 103, -55, 1, 180);\nfill(255, 0, 0);\nline(501, 173, 454, 193);\nline(399, 171, 443, 193);\n// The Top Left\nfill(255, 0, 0);\nnoStroke();\nbeginShape();\nvertex(346, 149);\nvertex(375, 155);\nvertex(378, 191);\nvertex(420, 220);\nvertex(421, 267);\nvertex(385, 265);\nvertex(342, 204);\nendShape(CLOSE);\n\n// The Nose\nbeginShape();\nvertex(436, 261);\nvertex(471, 259);\nvertex(489, 203);\nvertex(451, 229);\nvertex(421, 203);\nendShape(CLOSE);\nrect(434, 240, 40, 50);\n// The Left Side Mask\nbeginShape();\nvertex(344, 222);\nvertex(380, 264);\nvertex(378, 284);\nvertex(413, 296);\nvertex(413, 357);\nvertex(378, 325);\nendShape(CLOSE);\n// The Top of the Mouth\nbeginShape();\nvertex(427, 276);\nvertex(416, 297);\nvertex(416, 344);\nvertex(425, 352);\nvertex(439, 325);\nvertex(470, 325);\nvertex(481, 353);\nvertex(495, 344);\nvertex(492, 299);\nvertex(480, 279);\nvertex(479, 297);\nvertex(428, 297);\nendShape();\n// The Bottom Mouth\nquad(441, 333, 467, 333, 479, 360, 426, 360);\npopMatrix();\n// Right Side\nsat(x - 15, y - 10, s + 0.03);\n};\nat(172, 129, 0.1);\n",
+    "configVersion": 4,
+    "created": "2021-08-09T02:42:18.325146Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        95,
+        121
+      ]
+    ],
+    "id": "6601947452751872"
+  },
+  "slug": "ratchet-graphic",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 3,
+  "title": "Ratchet [Graphic]",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Ratchet [Graphic]",
+  "upVoted": false,
+  "url": "/computer-programming/ratchet-graphic/6733917906223104",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

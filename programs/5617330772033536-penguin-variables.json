@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-10-21T12:06:31.992054Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_6274972287089481385230991",
+    "kaid": "kaid_6274972287089481385230991",
+    "nickname": "Cameron Hoskins",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/Cameronhoskins8/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5617330772033536",
+  "imagePath": "/computer-programming/penguin-variables/5617330772033536/6199111202160640.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIPq6539CQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "noStroke();\n\n\n\n\n\n\n    \n\n//body\nvar x = mouseX;\nvar y = mouseY;\nvar moony = 170;\ndraw = function() {\n    //background\nbackground(0, 0, 0);\nfill(229, 237, 228);\nellipse(200,200,400,400); //layer 1\nfill(116,116,176);\nellipse(200,200,370,370); //layer 2\nfill(255, 255, 255);\nellipse(110,191,190,215);//igloo\nfill(255, 239, 176);\nellipse(291,170,moony,moony);//moon\nfill(255, 255, 255);\narc(200,200,370,370,1,180);//snow\nfill(116,116,176);\narc(98,200,75,80,180,360);//entrance\n\n moony -=0.05;\n    //body\nfill(83, 69, 122);\nellipse(mouseX,mouseY,150,175);//shade\n\nfill(104, 104, 199);\nellipse(mouseX,mouseY,125,175);//blue\n\nfill(104, 104, 199);\nellipse(mouseX,mouseY-78,90,90);//head\n\nfill(255, 255, 255);\nellipse(mouseX,mouseY+6,100,165);//front\n\nfill(255, 255, 255);\nellipse(mouseX-16,mouseY-80,40,40);//left\n\nfill(255, 255, 255);\nellipse(mouseX+16,mouseY-80,40,40);//right\n\nfill(0, 0, 0);\nellipse(mouseX+16,mouseY-80,10,10);//right eye\nellipse(mouseX-16,mouseY-80,10,10);//left eye\n\nfill(255, 140, 0);\ntriangle(mouseX-19,mouseY-67,mouseX+20,mouseY-67,mouseX,mouseY-51);//nose\n\ntriangle(mouseX-45,mouseY+98,mouseX-11,mouseY+93,mouseX-21,mouseY+77);//left foot\ntriangle(mouseX+47,mouseY+98,mouseX+15,mouseY+93,mouseX+21,mouseY+77);//right foot+\n\nvar f = createFont(\"monospace\");\ntextFont(f);\nfill(104, 104, 199);\ntextSize(15);\ntext(\"Penguin\", mouseX-30, mouseY-10);\n    \n\n\n};\n\n",
+    "configVersion": 4,
+    "created": "2021-11-15T12:46:59.42985Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "6199111202160640"
+  },
+  "slug": "penguin-variables",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "penguin variables",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "penguin variables",
+  "upVoted": false,
+  "url": "/computer-programming/penguin-variables/5617330772033536",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

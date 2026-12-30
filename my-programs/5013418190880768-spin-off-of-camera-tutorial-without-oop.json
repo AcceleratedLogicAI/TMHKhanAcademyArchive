@@ -1,0 +1,70 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-12-11T19:15:04.097482Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5013418190880768",
+  "imagePath": "/computer-programming/spin-off-of-camera-tutorial-without-oop/5013418190880768/6641509027856384.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIOT1vXzCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Camera Tutorial without OOP",
+    "url": "/computer-programming/camera-tutorial-without-oop/4844230123929600"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/** Subscribe?\n * https://www.khanacademy.org/computer-programming/subpage-for-the-multiverse-hero/4953095865843712 **/\n// The Variables\nvar camX = 0;\nvar camY = 0;\nvar scene = 2;\nvar zomX = 0;\nvar zomY = -10;\nvar charHealth = 3;\n// Draw Function\ndraw = function() {\n    if (scene === 2){\n// Background\nbackground(0, 255, 9);\n// The Things\npushMatrix();\ntranslate(camX, camY);\nfill(133, 133, 133);\nrect(-320, -310, -40, 660); \nrect(-320, -310, 640, -80); \nrect(-315, 315, 635, 40); \nrect(320, 315, 80, -630); \n// zombie\nellipse(zomX, zomY, 20, 20);\npopMatrix();\n// Player Function\nvar player = function(x, y, s){\n    pushMatrix();\n    translate(x, y);\nstrokeWeight(5);\nstroke(0, 0, 0);\nfill(246, 255, 122);\nellipse(0, 0, 40, 40);\npopMatrix();\n};\nplayer(300, 300);\n// Keycodes\n    if (keyIsPressed && keyCode === UP){\n\n        camY = camY + 5;\n    }\n    if (keyIsPressed && keyCode === DOWN){\n\n        camY = camY - 5;\n    }\n    if (keyIsPressed && keyCode === LEFT){\n\n        camX = camX + 5;\n    }\n    if (keyIsPressed && keyCode === RIGHT){\n\n        camX = camX - 5;\n    }\n    // Character Wall Collisons\nif (camX <= 0){\n    camX = 0;\n}\nif (camX >= 600){\n    camX = 600;\n}\nif (camY >= 900){\n    camY = 900;\n}\nif (camY <= 0){\n    camY = 0;\n}\n// Zombie AI\nif (zomX >= camX){\n    zomX = zomX - 1;}\nif (zomX <= camX){\n    zomX = zomX + 1;\n}\nif (zomX >= camY){\n    \n    zomY = zomY - 1;}\nif (zomY <= camY){\n\n    zomY = zomY + 1;\n}\n// Zombie wall Collisions\nif (zomX <= 0){\n    zomX = 0;\n}\nif (zomX >= 600){\n    zomX = 600;\n}\nif (zomY >= 600){\n    zomY = 600;\n}\nif (zomY <= 0){\n    zomY = 0;\n}\nif (camY <= 0){\n    camY = 0;\n}\n// Character Zombie Collison\nif (zomX >= camX - 20 && zomX <= camX + 20 && zomY <= camY + 20 && zomY >= camY - 20 && scene === 2){\n    charHealth = charHealth - 1;\n}\n}\n};\n",
+    "configVersion": 4,
+    "created": "2021-12-13T13:18:12.277884Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        26,
+        34
+      ]
+    ],
+    "id": "6641509027856384"
+  },
+  "slug": "spin-off-of-camera-tutorial-without-oop",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"Camera Tutorial without OOP\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"Camera Tutorial without OOP\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-camera-tutorial-without-oop/5013418190880768",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

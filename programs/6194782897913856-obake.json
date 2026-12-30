@@ -1,0 +1,113 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-01-18T04:56:56.606488Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_491714214227624749415236",
+    "kaid": "kaid_491714214227624749415236",
+    "nickname": "Pagasaur",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/N0N0S3/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6194782897913856",
+  "imagePath": "/computer-programming/obake/6194782897913856/5417007337390080.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgN3Q9MOACww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "background(6, 21, 20);\n\npushMatrix();\ntranslate(-154, -46);\nscale(1.76, 1.56);\n\n//The Neck{\nstroke(0);\nfill(255, 176, 130);\nrect(197, 146, 68, 141);\nnoStroke();\nfill(49, 54, 48, 120);\nstroke(0);\nrect(197, 146, 68, 141);\n//}\n\n//The Backhair{\nfill(50);\npushMatrix();\ntranslate(176, 50);\nrotate(-10);\nrect(0, 0, 59, 102);\npopMatrix();\n//}\n\n//The Face Outline{\nfill(255, 176, 130);\nbeginShape();\n    vertex(330, 180);\n    vertex(313, 195);\n    vertex(273, 281);\n    vertex(249, 278);\n    vertex(205, 206);\n    vertex(200, 149);\n    vertex(181, 165);\n    vertex(165, 144);\n    vertex(164, 121);\n    vertex(185, 95);\n    vertex(197, 117);\n    vertex(197, 94);\n    vertex(222, 77);\n    vertex(228, 42);\n    vertex(261, 41);\n    vertex(290, 74);\n    vertex(352, 37);\nendShape(CLOSE);\n//}\n\n//The Face Shadow{\nnoStroke();\nfill(49, 54, 48, 120);\nbeginShape();\n    vertex(249, 278);\n    vertex(205, 206);\n    vertex(200, 149);\n    vertex(181, 165);\n    vertex(165, 144);\n    vertex(164, 121);\n    vertex(185, 95);\n    vertex(197, 117);\n    vertex(197, 94);\n    vertex(222, 77);\n    vertex(212, 94);\n    vertex(215, 109);\n    vertex(226, 125);\n    vertex(221, 148);\n    vertex(229, 170);\n    vertex(230, 201);\n    vertex(222, 212);\nendShape(CLOSE);\n//}\n\n//The Ear Lines{\nstroke(0);\npushMatrix();\ntranslate(0, -4);\nline(164, 142, 183, 120);\nline(192, 132, 183, 120);\nline(192, 132, 183, 144);\nline(192, 151, 183, 144);\npopMatrix();\n//}\n\n//The Scar{\nnoFill();\npushMatrix();\ntranslate(0, 12);\ntriangle(215, 140, 228, 160, 227, 160);\ntriangle(234, 182, 227, 160, 228, 160);\npopMatrix();\n//}\n\n//The Mouth{\npushMatrix();\ntranslate(-18, -8);\nscale(1.1, 1.1);\nline(227, 197, 234, 207);\nline(269, 218, 234, 207);\nline(269, 218, 274, 214);\npopMatrix();\n//}\n\n//The Nose{\npushMatrix();\nscale(1, 1.1);\ntranslate(0, -2);\nline(270, 195, 284, 121);\nline(270, 195, 248, 181);\nline(259, 167, 248, 181);\npopMatrix();\n//}\n\n//The Front Hair{\nfill(16);\nbeginShape();\n    vertex(188, 42);\n    vertex(188, 49);\n    vertex(261, 51);\n    vertex(289, 76);\n    vertex(352, 39);\n    vertex(352, 28);\n    vertex(180, 32);\n    vertex(177, 28);\nendShape(CLOSE);\n\nstroke(97, 93, 93);\nnoFill();\ncurve(273, 26, 280, 70, 271, 31, 223, 61);\ncurve(314, 26, 295, 73, 325, 31, 411, 61);\n//}\n\n//The Left Eye{\npushMatrix();\ntranslate(44, -61);\nrotate(15);\nfill(255);\nnoStroke();\nbeginShape();\nvertex(264, 126);\nvertex(254, 135);\nvertex(246, 134);\nvertex(232, 125);\nvertex(243, 122);\nendShape();\n\nfill(87, 188, 255);\nellipse(241, 128, 13, 12);\nfill(4, 5, 5);\nellipse(241, 128, 6, 6);\n\nfill(0);\nstroke(0);\nbeginShape();\nvertex(222, 122);\nvertex(244, 138);\nvertex(254, 137);\nvertex(260, 130);\nvertex(253, 135);\nvertex(246, 135);\nvertex(232, 125);\nvertex(262, 124);\nvertex(243, 121);\nendShape();\npopMatrix();\n//}\n\n//Eye function(only for the right eye.{\nvar eye = function(x, y, s, s2, r){\npushMatrix();\ntranslate(x, y);\nscale(s/50, s2);\nrotate(r);\nscale(1.0, 1.0);\nfill(255);\nnoStroke();\nbeginShape();\nvertex(264, 126);\nvertex(254, 135);\nvertex(246, 134);\nvertex(232, 125);\nvertex(243, 122);\nendShape();\n\nfill(87, 188, 255);\nellipse(253, 128, 13, 12);\nfill(4, 5, 5);\nellipse(253, 128, 6, 6);\n\nfill(0);\nstroke(0);\nbeginShape();\nvertex(222, 122);\nvertex(244, 138);\nvertex(254, 137);\nvertex(260, 130);\nvertex(253, 135);\nvertex(246, 135);\nvertex(232, 125);\nvertex(262, 124);\nvertex(243, 121);\nendShape();\npopMatrix();};\n//}\n\n//The Right Eye{\neye(554, 36, -48, 1, -6);\n//}\n\n//The eybrows{\nvar eybrows = function(s, x, y, r){\nfill(0);\nnoStroke();\npushMatrix();\ntranslate(204 + x, 97 + y);\nrotate(r);\nscale(1.0/s, 1.0);\nbeginShape();\n    vertex(22, -3);\n    vertex(43, -8);\n    vertex(69, 10);\n    vertex(74, 10);\n    vertex(67, 14);\n    vertex(39, -2);\nendShape();\npopMatrix();\n};\n\neybrows(0, 0, 0, 9);\n\neybrows(-1, 152, 34, 18);\n\n//}\npopMatrix();\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+    "configVersion": 4,
+    "created": "2021-01-19T10:58:31.794749Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        6,
+        14
+      ],
+      [
+        16,
+        23
+      ],
+      [
+        25,
+        46
+      ],
+      [
+        48,
+        70
+      ],
+      [
+        72,
+        81
+      ],
+      [
+        83,
+        90
+      ],
+      [
+        92,
+        100
+      ],
+      [
+        102,
+        110
+      ],
+      [
+        112,
+        129
+      ],
+      [
+        131,
+        164
+      ],
+      [
+        166,
+        202
+      ],
+      [
+        204,
+        206
+      ],
+      [
+        208,
+        231
+      ]
+    ],
+    "id": "5417007337390080"
+  },
+  "slug": "obake",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 9,
+  "title": "Obake",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Obake",
+  "upVoted": false,
+  "url": "/computer-programming/obake/6194782897913856",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

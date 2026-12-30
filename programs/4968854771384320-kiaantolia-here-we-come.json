@@ -1,0 +1,73 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-08T15:15:49.280858Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1116211384842396834715509",
+    "kaid": "kaid_1116211384842396834715509",
+    "nickname": "apex",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/apex.ka/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4968854771384320",
+  "imagePath": "/computer-programming/kiaantolia-here-we-come/4968854771384320/5789732488790016.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNu82uTpCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// stole gradient here:\n//https://www.khanacademy.org/computer-programming/sunset-gradient/5480971883249664\n\n// really easy but was rushed\n\n\nsize(600, 500, 1);\nbackground(0, 0);\n// {\n\nbackground(0);\nresetMatrix();\nbackground(0, 0);\nfill(255, 255, 255);\nnoStroke();\nellipseMode(CORNER);\nellipse(40, 40, 100, 100);\nfilter(BLUR, 15);\nellipseMode(CENTER);\nstroke(255, 0, 0);\nnoFill();\n//rect(0, 0, 130, 130);\nvar litt = get(0, 0, 130, 130);\n\n\n// CHANGE COLORS AS FIT\n\nvar sky = color(0, 8, 77);\nvar ground = color(217, 141, 0);\nvar seats = color(66, 66, 66);\n\nbackground(sky);\n\nvar sky1 = color(0, 22, 84);\nvar sky2 = color(28, 84, 112);\nfor (var y = 0 ; y < 200 ; y+=4) {\n    noStroke();\n    fill(lerpColor(sky1,sky2,y/200));\n    rect(0,y,width,4);\n}\n\n\n\n\n\n\n\n\n\n\nrectMode(CORNER);\nnoStroke();\n\n// floodlights\n\nfunction floodlight(x, y, s, ang) {\n    pushMatrix();\n        translate(x, y);\n        scale(s);\n        \n        fill(54, 54, 54);\n        rect(11, 59, 28, 83);\n        rect(2, 26, 49, 55);\n        \n        image(litt, -39, -11);\n        translate(24, 34);\n        rotate(ang);\n        for(var i = 0; i < 62; i += 5) {\n            fill(255, 10);\n            scale(1.015);\n            \n            \n            triangle(0, 0, 70 + i, 400, -70 - i, 400);\n            \n        }\n        \n        \n    popMatrix();\n    \n    \n    \n}\n\ntranslate(0, 7);\n\nfor(var i = 0; i < 100; i++) {\n    var x = random(width);\n    var y = random(0, 200);\n    var s = random(3, 6);\n    noStroke();\n    fill(255, 150);\n    ellipse(x, y, s, s);\n    fill(255);\n    ellipse(x, y, s/2, s/2);\n}\n\n// seats\nfill(26, 26, 26);\nrect(0, 166, width, 52);\nfill(seats);\nrect(0, 186, width, 137);\nstroke(120, 120, 120);\nvar x = -161;\nvar y = 1;\nfor(var i = 0; i < 182; i += 18) {\n    for(var j = 173; j < 292; j += 8) {\n        fill(0 - ((j/3)+x));\n        rect(i + y, j, 17, 9, 2);\n        rect(i + y + 210, j, 17, 9, 2);\n        rect(i + y + (210*2), j, 17, 9, 2);\n    }\n}\n\n\n\nnoStroke();\n// floor\nfill(ground);\nrect(0, 298, width, 200);\nvar a = 8;\n\nfor(var i = 0; i < 500; i++) {\n    var x = random(width);\n    var y = random(300, 400);\n    stroke(0, a);\n    //line(x, y, x + 23, y);\n    fill(0, a);\n    noStroke();\n    ellipse(x, y, 43, 2);\n}\n\n\n\n\n\nfill(255);\nnoStroke();\nrectMode(CENTER);\n\nrect(width/2, 350, 5, 105);\nstroke(255);\nnoFill();\nstrokeWeight(5);\n\nellipse(width/2, 345, 90, 60);\n\nfill(163, 95, 0);\nnoStroke();\nrect(27, 345, 118, 58);\nrect(width -24, 345, 118, 58);\n\nstroke(255);\nnoFill();\nstrokeWeight(5);\n\nvar aa = 218;\nellipse(width/2 - aa, 345, 66, 52);\nellipse(width/2 + aa, 345, 66, 52);\n\n\n\nellipse(0, 346, 234, 90);\nellipse(width, 346, 234, 90);\n\n\n\n\n\n\nnoStroke();\n\n\n\n\n\n\n\nrectMode(CORNER);\n\n\n\n\n\n\n\n\n\n\n\n\n// dark filter\nfill(0, 80);\nrect(0, 169, width, height);\n\n// light beams\nfloodlight(30, 25, 1, -15);\nfloodlight(138, 53, 0.8, -12);\nfloodlight(515, 30, 1, 15);\nfloodlight(515 -97, 53, 0.8, 12);\n\n// stroke(255, 0, 0);\n// line(300, 0, 300, 400);\n// line(0, 200, width, 200);\n\n// }\nvar backdrop = get(0, 0, width, height);\nresetMatrix();\n",
+    "configVersion": 0,
+    "created": "2024-09-11T12:45:26.710282Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        35,
+        39
+      ],
+      [
+        104,
+        111
+      ],
+      [
+        121,
+        129
+      ]
+    ],
+    "id": "5789732488790016"
+  },
+  "slug": "kiaantolia-here-we-come",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 26,
+  "title": "kiaantolia here we come",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "kiaantolia here we come",
+  "upVoted": false,
+  "url": "/computer-programming/kiaantolia-here-we-come/4968854771384320",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

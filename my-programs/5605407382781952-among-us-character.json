@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-07-17T01:58:38.034944Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5605407382781952",
+  "imagePath": "/computer-programming/among-us-character/5605407382781952/4862172083470336.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3e6cL6CQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Backpack\nstrokeWeight(5);\nfill(0, 78, 173);\nrect(107, 111, 40, 60, 20);\n// Body\nrect(122, 118, 72, 53, 20);\narc(164, 128, 80, 70, -175, 0);\n// Lines\nstroke(0, 0, 0);\nline(150, 199, 150, 177);\nline(170, 197, 170, 177);\n// Top Line Thing\nnoFill();\nstrokeWeight(6);\nline(148, 174, 170, 174);\nstrokeWeight(4);\narc(151, 170, 21, 7, 81, 160);\n// The Light\nfill(0, 119, 255);\nnoStroke();\nbeginShape();\nvertex(130, 114);\nvertex(193, 120);\nvertex(181, 159);\nvertex(149, 156);\nvertex(129, 125);\nendShape();\nquad(121, 125, 127, 110, 118, 114, 113, 123);\narc(164, 128, 80, 66, -175, 0);\n// Visor\nfill(0, 124, 207);\nstroke(0, 0, 0);\nrect(168, 102, 50, 30, 20);\nnoStroke();\nfill(112, 198, 255);\nrect(177, 105, 40, 20, 20);\nfill(255, 255, 255);\nrect(189, 109, 25, 7.5, 20);\n// Feet 2\nfill(0, 78, 173);\nnoStroke();\nrect(130, 160, 25, 50, 20);\nrect(170, 160, 25, 50, 20);\n// Top Line Thing\nnoFill();\nstroke(0, 0, 0);\nstrokeWeight(6);\nline(148, 174, 170, 174);\nstrokeWeight(4);\narc(151, 170, 21, 7, 81, 160);\n// Backpack\nstrokeWeight(5);\nfill(0, 78, 173);\nrect(172, 111, 40, 60, 20);\n// Body\nrect(122, 118, 72, 53, 20);\narc(164, 128, 58, 70, -175, 0);\n// Lines\nstroke(0, 0, 0);\nline(150, 199, 150, 177);\nline(170, 197, 170, 177);\n// Top Line Thing\nnoFill();\nstrokeWeight(6);\nline(148, 174, 170, 174);\nstrokeWeight(4);\narc(151, 170, 21, 7, 81, 160);\n// The Light\nfill(0, 119, 255);\nnoStroke();\nbeginShape();\nvertex(130, 114);\nvertex(193, 120);\nvertex(181, 159);\nvertex(149, 156);\nvertex(129, 125);\nendShape();\nquad(121, 125, 127, 110, 118, 114, 113, 123);\narc(164, 128, 80, 66, -175, 0);\n// Visor\nfill(0, 124, 207);\nstroke(0, 0, 0);\nrect(99, 102, 50, 30, 20);\nnoStroke();\nfill(112, 198, 255);\nrect(102, 105, 40, 20, 20);\nfill(255, 255, 255);\nrect(103, 109, 25, 7.5, 20);\n// Feet 2\nfill(0, 78, 173);\nnoStroke();\nrect(130, 160, 25, 50, 20);\nrect(170, 160, 25, 50, 20);\n// Top Line Thing\nnoFill();\nstroke(0, 0, 0);\nstrokeWeight(6);\nline(148, 174, 170, 174);\nstrokeWeight(4);\narc(151, 170, 21, 4, 81, 160);",
+    "configVersion": 4,
+    "created": "2021-07-19T15:13:21.133361Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "4862172083470336"
+  },
+  "slug": "among-us-character",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Among Us Character",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Among Us Character",
+  "upVoted": false,
+  "url": "/computer-programming/among-us-character/5605407382781952",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

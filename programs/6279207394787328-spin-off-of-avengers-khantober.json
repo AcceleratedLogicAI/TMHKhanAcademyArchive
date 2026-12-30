@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2023-10-16T19:22:51.748523Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1078378520650574901650073",
+    "kaid": "kaid_1078378520650574901650073",
+    "nickname": "1001programmer1001",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/programmer1001/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6279207394787328",
+  "imagePath": "/computer-programming/spin-off-of-avengers-khantober/6279207394787328/6539495213940736.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgPOx_tyTCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Avengers [KHANTOBER]",
+    "url": "/computer-programming/avengers-khantober/6137352728395776"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**Sub a dub dub\nhttps://www.khanacademy.org/computer-programming/subpage-for-the-multiverse-hero/4953095865843712**/\n\nvar oddIdea = function(vertexArray) {\n    this.lines = [];\n    for (var i = 0; i < vertexArray.length-1; i++) {\n        this.lines.push([vertexArray[i][0], vertexArray[i][1], \n        vertexArray[i + 1][0], vertexArray[i + 1][1], 0]);\n    }\n    \n    this.lowValueArr = [0];\n    this.fade = 0;\n    this.overWrite = function() {\n        for (var i = 0; i < this.lines.length; i++) {\n            this.lines[i][4] = 1;\n        }\n        this.lowValueArr[0] = 13;\n    };//this.overWrite();\n    \n    \n    this.draw = function() {\n        \n        for (var i = 0; i < this.lines.length; i++) {\n            \n            var t = this.lines[i];\n            var s = t[4];\n            var is = 1 - s;\n            if (i === this.lowValueArr[0]) {\n                if (s < 1) {\n                    t[4] += 0.1;\n                    if (t[4] >= 1) {\n                        this.lowValueArr[0]++;\n                        t[4] = 1;\n                    }\n                }\n            }\n            if (t[4] > 0) {\n                line(t[0], t[1], \n                t[0] * is + t[2] * s, t[1] * is + t[3] * s);\n            }\n        }\n        \n        if (this.lowValueArr[0] >= 13) {\n            line(100, 0, 130, 0);\n            line(130, 0, 130, -70);\n            noStroke();\n            fill(255, 0, 0, 80 * this.fade);\n            quad(30, 0, 0, 0, 100, -200, 101, -150);\n            quad(130, -89, 101, -114, 100, -200, 130, -200);\n            quad(130, 0, 100, 0, 100, -39, 130, -71);\n            quad(64, -71, 72, -91, 100, -90, 100, -71);\n            quad(100, -46, 100, 0, 100, -109, 129, -78);\n            if (this.fade < 1) {\n                this.fade += 0.01;\n                if (this.fade >= 1) {\n                    this.fade = 1;\n                }\n            }\n        }\n    };\n    this.run = function() {\n        this.draw();\n    };\n};\n\nvar test = new oddIdea([[130, -90], [130, -200], [100, -200], [0, 0], [30, 0], [60, -70], [100, -70], [100, -45], [130, -80], [100, -110], [100, -90], [70, -90], [100, -150], [100, -115]]);\n\n\n\n\n\nvar logo = function() {\n    pushMatrix();\n    \n    translate(100, 300);\n    scale(1, 1);\n    // A\n    stroke(0, 0, 0);\n    strokeWeight(2);\n    noFill();\n    \n    test.run();\n    \n    \n\n\n    // Pop Culture\n    popMatrix();\n};\n\ndraw = function() {\n    background(255, 255, 255);\n    logo();\n};\n",
+    "configVersion": 0,
+    "created": "2023-10-17T19:51:01.841658Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "6539495213940736"
+  },
+  "slug": "spin-off-of-avengers-khantober",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "Spin-off of \"Avengers [KHANTOBER]\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"Avengers [KHANTOBER]\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-avengers-khantober/6279207394787328",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

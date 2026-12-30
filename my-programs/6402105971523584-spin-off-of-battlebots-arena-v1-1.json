@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-07-26T15:25:11.270312Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6402105971523584",
+  "imagePath": "/computer-programming/spin-off-of-battlebots-arena-v11/6402105971523584/4993566044536832.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2h59WvCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\nStart Date 1/25/2021\nFinish Date 1/28/2021\nVersion 1.1 Date 3/8/2021\nAdded a homescreen\nLeft And Right Keys To Move\nDown to attack\nMy First Game\nI added lots of comments to explain the code, but if you need any justification just ask in the tips and thanks\nAt first I didn't really know what should this game do, but I figured it out after a while\nI tried making it two player but it didn't work so I made it one player\nThis isn't the best game but I tried my best\nThe code is self-explanatory\nCode Log\nDay 1\nI Added the character and the background\nTook a break for three days\nDay 2\nAdded the rest\nDay 3 \nFuture additions:\nShop\nMultiple levels\nVotes Log\nDay 1\n2 votes\nDay 2\nNow 7 votes\nDay 3\n10 votes and going down on the HL\nDay 4\nTop 150 in the HL\nNow without further ado I present to you: Battlebots Arena\n**/\n// Variables\nvar scene = \"title\";\nvar btn1y = 198;\nvar btn1x = 155;\nvar btn2x = 155;\nvar btn2y = 315;\nvar charX = 540;\nvar charHealth = 5;\nvar charState = \"\";\nvar titleHeight = 174;\nvar badguyX = 600;\nvar badguyHealth = 10;\n// The draw function\ndraw = function() {\nif (scene === \"title\"){\n// The Title Screen\nbackground(0, 0, 0);\n// The Title\nfill(255, 255, 255);\ntextSize(60);\ntextFont((createFont(\"Comic Sans\")));\ntext(\"Battlebots Arena\", 51, 111);\n// The Play Button Object\nfill(0, 98, 255);\nnoStroke();\nrect(btn1x, btn1y, 200, 100);\ntextSize(59);\nfill(255, 0, 0);\ntext(\"PLAY\", btn1x + 20, btn1y + 50);\n// The How Button object\nfill(0, 21, 255);\nrect(btn2x, btn2y, 201, 106);\nfill(0, 0, 0);\ntext(\"How\", 172, 382);\n// Makes The Buttons Work\nif (mouseIsPressed && mouseX >= btn1x && mouseX <= btn1x + 200 && mouseY <= btn1y + 100 && mouseY >= btn1y){\nscene = \"game\";   \ncursor(\"pointer\");\n}\nif (mouseX >= btn1x && mouseX <= btn1x + 200 && mouseY <= btn1y + 100 && mouseY >= btn1y){\ncursor(\"pointer\");\n} else{\n    cursor();\n}\nif (mouseX >= btn2x && mouseX <= btn2x + 200 && mouseY <= btn2y + 100 && mouseY >= btn2y){\n    background(255, 255, 255);\n    fill(0, 0, 0);\n    textSize(40);\n    background(235, 124, 124);\n    text(\"Use The Arrow Keys. \\nDown to attack\", 64, 224);\n}}\nif (scene === \"game\"){\n// Key Pressed if statements\n    if (keyIsPressed && keyCode === RIGHT){\nbackground(0, 0, 0);\ncharX = charX + 5;\n        \n}\n    if (keyIsPressed && keyCode === LEFT){\nbackground(0, 0, 0);\ncharX = charX - 5;}\n        \n    if (keyIsPressed && keyCode === UP){\n\nbackground(0, 0, 0);\nnoStroke();\nfill(0, 238, 255);\nrect(charX,550, 20, 50);\n}\n    if (keyIsPressed && keyCode === DOWN && charX >= badguyX - 100 && charX <= badguyX + 100){\n     background(0, 0, 0);\n     badguyHealth = badguyHealth - 0.1;   \n    \n    }\n    if (keyIsPressed && keyCode === DOWN){\n        charState = \"attacking\";\n    }\n// Displays Character Stats\nfill(255, 0, 0);\ntextSize(20);\ntext(\"Your health is \" + charHealth, 23, 48);\ntext(\"You are \" + charState, 20, 20);\n// Displays Enemy Stats\ntext(\"Enemy Health is \" + badguyHealth * 100, 400, 48);\n// If statement that will stop character from moving off screen\nif (charX === 600){\n    charX = 10;\n}\nif (charX === 0){\n    \n    charX = 600;\n}\n// The bad guy\nfill(255, 0, 0);\nrect(badguyX, 565,20,20);\nbadguyX = badguyX + 1;\nif (badguyX >= 600){\n    background(0, 0, 0);\n    badguyX = 10;\n}\nif (badguyHealth <= 0){\n    println(\"You win\");\n    badguyX = false;\n    \n}\n// The ifs that can kill you\nif (badguyX === charX){\n    charHealth = charHealth - 1;\n}\nif (charHealth <= 0){\n    println(\"game over\");\n    charX = false;\n    charHealth = false;\n    badguyX = false;\n}\n// The Character\nnoStroke();\nfill(0, 238, 255);\nrect(charX, 550, 26, 50);\nfill(255, 0, 0);\nrect(charX + 20,561,6,-26);\nrect(charX + -2,561,6,-26);\nfill(38, 0, 255);\nellipse(charX + 17, 561, 7, 7);\nellipse(charX + 6, 561, 7, 7);\n\n}\n};\n// End of Code You found the easter egg",
+    "configVersion": 4,
+    "created": "2021-07-26T15:25:24.904727Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "4993566044536832"
+  },
+  "slug": "spin-off-of-battlebots-arena-v11",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"Battlebots Arena V1.1\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"Battlebots Arena V1.1\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-battlebots-arena-v11/6402105971523584",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

@@ -1,0 +1,77 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-27T11:28:19.799934Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_9032986298497221170369627",
+    "kaid": "kaid_9032986298497221170369627",
+    "nickname": "Ⓐvenger [Gone]",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/SavedChild/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4531575034658816",
+  "imagePath": "/computer-programming/underground/4531575034658816/6747134484725760.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNvBmK6GCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//Why are people voting this up? XD\n//I think im going to scrap it =(\nvar scene = \"game\";\nvar click = true;\nvar cirbutton = function(x, y, w, h, action, other) {\n\tfill(59, 59, 59);\n\tstroke(31, 31, 31);\n\tstrokeWeight(1);\n\tellipse(x, y, w, h);\n\tif (dist(mouseX, mouseY, x, y) <= w / 2&&mouseIsPressed&&other) {\n\t\taction();\n\t}\n\tif (dist(mouseX, mouseY, x, y) <= w / 2) {\n\t\tfill(0,0,0,100);\n\t\tnoStroke();\n\t    ellipse(x, y, w, h);\n\t}\n\tstroke(0, 0, 0);\n};//circle buttons\n//{\nvar leftpic;\nvar leftpicX = 0;\n\nvar rightpic;\nvar rightpicX = 70;\n//}game vars\nmouseClicked = function(){\n    click = true;\n};\ndraw= function() {\n    switch(scene){\n        case \"home\":\n        \n        break;\n        \n        case \"how\":\n        \n        break;\n        \n        case \"game\":\n            background(255, 0, 0);\n            image(getImage(\"cute/GrassBlock\"), 0, -200, 1600, 614); \n            triangle(0,100,0,300,600,200);\n            var x = 0;\n            fill(255, 0, 0);\n            while(x<1000){\n                text(x, x, 10);\n                line(x,0,x,height);\n                x+=50;\n            }\n            image(getImage(\"avatars/aqualine-seed\"),200,100,100,100);\n            image(getImage(\"avatars/aqualine-seed\"),300,100,100,100);\n            leftpic = get(leftpicX,0,300,400);\n            rightpic = get(rightpicX,0,300,400);\n            //background(255, 255, 255);\n            image(leftpic,190,0,300,height);\n            image(rightpic,510,0,300,height);\n            \n            //{\n            fill(31, 31, 31);\n            beginShape();\n            vertex(452,400);\n            vertex(481,314);\n            vertex(482,203);\n            vertex(471,152);\n            vertex(456,78);\n            vertex(406,0);\n            vertex(557,1);\n            vertex(541,32);\n            vertex(527,63);\n            vertex(530,89);\n            vertex(531,116);\n            vertex(526,163);\n            vertex(522,199);\n            vertex(531,241);\n            vertex(535,269);\n            vertex(545,304);\n            vertex(567,364);\n            vertex(587,400);\n            endShape();\n            //}middle pillar\n            \n            stroke(255, 0, 0);\n            line(width/2,0,width/2,400);\n            //{\n            fill(33, 33, 33);\n            beginShape();\n                vertex(810,0);\n                vertex(815,100);\n                vertex(805,200);\n                vertex(805,250);\n                vertex(815,300);\n                vertex(810,320);\n                vertex(815,400);\n                vertex(1000,400);\n                vertex(1000,0);\n            endShape();\n            cirbutton(970,370,40,40, function(){\n                rightpicX += 2;\n            },rightpicX<300);//go right\n            cirbutton(920,370,40,40, function(){\n                rightpicX -= 2;\n            },rightpicX>-10);//go left\n            //}right side buttons and whatnot\n            //{\n            fill(33, 33, 33);\n            beginShape();\n                vertex(190,0);\n                vertex(195,50);\n                vertex(190,150);\n                vertex(195,250);\n                vertex(195,300);\n                vertex(190,320);\n                vertex(190,400);\n                vertex(0,400);\n                vertex(0,0);\n            endShape();\n            cirbutton(80,370,40,40, function(){\n                leftpicX += 2;\n            },leftpicX<310);//go right\n            cirbutton(30,370,40,40, function(){\n                leftpicX -= 2;\n            },leftpicX>0);//go left\n            \n            //}left side buttons and whatnot\n        break;\n        \n    }\n    //println(mouseX);\n    click = false;\n};\n",
+    "configVersion": 0,
+    "created": "2024-09-28T06:40:17.229982Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        4,
+        18
+      ],
+      [
+        19,
+        25
+      ],
+      [
+        26,
+        28
+      ],
+      [
+        29,
+        130
+      ]
+    ],
+    "id": "6747134484725760"
+  },
+  "slug": "underground",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 4,
+  "title": "Underground",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Underground",
+  "upVoted": false,
+  "url": "/computer-programming/underground/4531575034658816",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

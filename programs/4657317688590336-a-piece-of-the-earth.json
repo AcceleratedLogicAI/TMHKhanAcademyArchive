@@ -1,0 +1,85 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-04T01:17:13.154198Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1128557626705704656855875",
+    "kaid": "kaid_1128557626705704656855875",
+    "nickname": "𝕽𝖆𝖎𝖓𝖇𝖔𝖜 𝕷𝖆𝖛𝖆",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/Rainbowlava/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4657317688590336",
+  "imagePath": "/computer-programming/a-piece-of-the-earth/4657317688590336/6393721937510400.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgL2z5PmiCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n    Once upon a time, in the village of Ptari, on a corner of the Earth, something was about to happen that had never happened before. The villagers were peacefully going on with their lives, nothing was different, at least for now. The guards, protecting as always. Suddenly, though, a rumble shook the ground. The villagers thought it was an earthquake and rushed to the safety of their homes. The ground kept rumbling, but instead of stopping, an ear-splitting sound roared through the land. The villagers risked peaks out of their windows, and they saw a piece of there planet start to float away. Awestruck, they scanned their memories for people living in that part of the land, but found no-one. Now they open the doors of their homes, watching as the dot in the sky got farther and farther away, until even the sharpest couldn't see it anymore.\n    \n    Another rumble shook the ground. The villagers ran back to their houses, but one brave child named Ady stayed out. He was curious about what was happening, and instead of running with fright, he approached the noise. He walked and walked, day and night, for 3 days, eating shrubs and building fires as louder rumbles awakened his senses. On the third day, Ady reached where the bit of forest that had broken. He realized that it wasn't very big. Only 30 trees must've been there. He looked up, then he looked down. A pit of dirt and rock sat, shaking. Ady sat down so that he wasn't thrust into the hole. A voice emerged.\n\"Thank you, small boy. Nobody has ever come here for me before,\" the ground said. \n    Any ordinary child would have ran away with fright, but Ady just sat there. \n\"A chunk of land has never floated off before,\" he said after a long pause. \n    It seemed as if the two were friends. They each talked about there homes. Ady's village, the ground's expance. Finally, Ady asked the only question that had been on his mind since they started talking.\n\"Who are you?\" he asked.\n\"I am The Ground and the water, the trees and the gravel, the gold and the lead, the pencils in your desk, your home, the village, and I am even you.\"\n    The boy nodded. He understood. This must be the Guardian Of Everything. The Guardian Of Everything was just a rumor, but, suffice to say, it controlled everything. Nothing went on without it's overlooking. But the boy now had another question.\n\"Why did you send that piece of land off?\" the boy asked.\n\"It was naughty,\" said the Guardian.\n    The boy didn't understand, but he didn't question the Guardian, as not to show disrespect. \"I apologize, but I must leave now. The villagers will begin to be worried, and even if it does sound childish, I do miss my parents.\"\n\"Of course. But before you go, I must ask your name,\" the Guardian said.\n\"Ady,\" Ady said.\n\"Okay, Ady, you must now be on your way. Please come back,\" the Guardian said.\n    Ady waved, then without a look back, started back to the village.\n    \n */\nenableContextMenu();\n//{\nbackground(201, 236, 255);\npushMatrix();\nnoStroke();\nfill(117, 181, 255, 50);\nbezier(0, 50, 100, 100, 20, 50, 400, 0);\nbezier(0, 250, 200, 200, 120, 150, 400, 200);\npopMatrix();\n//} background\n//{\nvar color1 = color(156, 86, 0);\nvar color2 = color(143, 79, 0);\nvar color3 = color(3, 130, 11);\nvar color4 = color(3, 130, 11);\n//} vars\n//{\nfill(212, 126, 7);\nbeginShape();\nstrokeWeight(2);\nstroke(212, 126, 7);\nvertex(75, 180);\nvertex(115, 250);\nvertex(130, 230);\nvertex(160, 290);\nvertex(175, 270);\nvertex(205, 330);\nvertex(225, 270);\nvertex(240, 288);\nvertex(260, 220);\nvertex(280, 250);\nvertex(300, 170);\nendShape();\npushMatrix();\nrotate(50);\nrect(400, -50, 10, 5);\nrect(300, 75, 10, 5);\npopMatrix();\n    beginShape();\n    vertex(60, 250);\n    vertex(70, 260);\n    vertex(80, 255);\nendShape();\n    beginShape();\n    vertex(170, 350);\n    vertex(190, 360);\n    vertex(190, 350);\nendShape();\n    beginShape();\n    vertex(30, 360);\n    vertex(40, 350);\n    vertex(50, 365);\n    vertex(45, 370);\nendShape();\n    beginShape();\n    vertex(345, 350);\n    vertex(335, 330);\n    vertex(347, 340);\nendShape();\n//} the chunk of earth and pieces of earth\nvar pine = function(x, y, color1, color2, height_tri) {\npushMatrix();\nrotate(-1);\n//{\nnoStroke();\nfill(color1);\nrect(x, y, 20, 50);\nfill(0, 153, 18);\ntriangle(x-20, y+30, x + 40, y + 30, x + 10, y);\ntriangle(x-10, y+10, x + 30, y+10, x + 10, y - 10);\ntriangle(x-5, y-3, x + 25, y - 3, x + 10, height_tri);\npopMatrix();\n};\n//} the first tree\nvar maple = function(x, y, width, height) {\n    pushMatrix();\n    noStroke();\n    rotate(-1);\n    fill(150, 118, 99);\n    rect(x, y, 20, 40);\n    fill(4, 255, 0);\n    ellipse(x - 10, y, 30, 30);\n    ellipse(x, y-20, width, height);\n    ellipse(x + 20, y-20, width, height);\n    ellipse(x + 30, y, 30, 30);\n    ellipse(x + 10, y + 10, 30, 30);\n    ellipse(x + 3, y, 30, 30);\n    popMatrix();\n};\n//{\npine(275, 130, color2, color3);\nmaple(70, 142, 40, 40);\npine(175, 130, color2, color2);\nmaple(190, 140, 30, 30);\nmaple(250, 140, 50, 50);\nmaple(125, 140, 30, 40);\npine(150, 130, color1, color4, 100);\npine(100, 130, color1, color4, 105);\npine(220, 130, color2, color2, 110);\n//} trees",
+    "configVersion": 4,
+    "created": "2022-01-03T00:40:58.502025Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        21,
+        29
+      ],
+      [
+        30,
+        35
+      ],
+      [
+        36,
+        79
+      ],
+      [
+        80,
+        92
+      ],
+      [
+        94,
+        108
+      ],
+      [
+        109,
+        119
+      ]
+    ],
+    "id": "6393721937510400"
+  },
+  "slug": "a-piece-of-the-earth",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 9,
+  "title": "A Piece Of The Earth",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "A Piece Of The Earth",
+  "upVoted": false,
+  "url": "/computer-programming/a-piece-of-the-earth/4657317688590336",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

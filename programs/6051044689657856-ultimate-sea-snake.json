@@ -1,0 +1,110 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-07-28T16:04:10.917501Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_688179227367021187520684",
+    "kaid": "kaid_688179227367021187520684",
+    "nickname": "GrahamCrackerB",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/GrahamCrackerB/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6051044689657856",
+  "imagePath": "/computer-programming/ultimate-sea-snake/6051044689657856/5488094736236544.png",
+  "isOwner": false,
+  "isProjectOrFork": true,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2JyuzfCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Project: Creature Colonies",
+    "url": "/computing/computer-programming/programming-natural-simulations/programming-particle-systems/pp/project-creature-colonies"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Creature Constructor\nvar Creature = function() {\n    this.position = new PVector(random(400, 410), random(300, height));\n    this.velocity = new PVector(0, 0);\n    this.acceleration = new PVector(0, 0);\n    this.lifetime = 100;\n};\n\n// Creature Updater\nCreature.prototype.update = function() {\n//Chase    \n    var mouse = new PVector(mouseX, mouseY);\n    var dir = PVector.sub(mouse, this.position);\n    var maxDir = new PVector(width, height);\n    var maxMag = maxDir.mag();\n    var closeness = (maxMag - dir.mag())/maxMag;\n    dir.normalize();\n    dir.mult(closeness);\n    \n    this.acceleration = dir;\n    this.velocity.add(this.acceleration);\n    this.velocity.limit(6);\n    this.position.add(this.velocity);\n    this.lifetime -= 2;\n};\n\n// Creature Displayer \nCreature.prototype.display = function() {\n  noStroke();\n  strokeWeight(2);\n  fill(151 - this.lifetime*2, -114 + this.lifetime*2, -96 + this.lifetime*2);\n  ellipse(this.position.x, this.position.y, 72, 48);\n  triangle(this.position.x + 68, this.position.y - 20, this.position.x    + 68, this.position.y + 20, this.position.x + 23, this.position.y);\n  fill(255, 0, 0);\n  ellipse(this.position.x - 22, this.position.y, 7, 4);\n  fill(0, 0, 0);\n  triangle(this.position.x - 20, this.position.y + 10, this.position.x - 37, this.position.y + -2,this.position.x - 32, this.position.y + 12);\n};\n\n// Age Checker\nCreature.prototype.isHead = function() {\n    if (this.lifetime >= 0 && this.lifetime < 3) {\n        return true;\n    } else {\n        return false;\n    }\n};\n\n// Head Constructor\nvar Head = function(position) {\n    Creature.call(this);\n    this.lifetime = 20;\n    this.position = position;\n};\n\n// Head Inheritor \nHead.prototype = Object.create(Creature.prototype);\n\n// Spine Method\nHead.prototype.spine = function(p) {\n        stroke(151 - this.lifetime*2, -114 + this.lifetime*2, -96 + this.lifetime*2);\n        beginShape();\n        curveVertex(this.position.x + 47, this.position.y + 81 + p);\n        curveVertex(this.position.x - 72, this.position.y - 19 + p);\n        curveVertex(this.position.x + 50, this.position.y - 91 + p);\n        curveVertex(this.position.x + 58, this.position.y - 93 + p);\n        endShape();\n\n        beginShape();\n        curveVertex(this.position.x + 23, this.position.y - 184 - p);\n        curveVertex(this.position.x + 104, this.position.y - 28 - p);\n        curveVertex(this.position.x - 6, this.position.y + 21 - p);\n        curveVertex(this.position.x - 104, this.position.y + 57 - p);\n        endShape();\n};\n\n// Head Displayer\nHead.prototype.display = function() {\n    fill(151 - this.lifetime*3, -114 + this.lifetime*2, -96 + this.lifetime*2);\n    noStroke();\n    ellipse(this.position.x, this.position.y, 144, 96);\n    fill(255, 0, 0);\n    ellipse(this.position.x - 22, this.position.y, 14, 8);\n  \n    noFill();\n    for (var p = 0; p < 12; p++) {\n        this.spine(p);\n    }\n};\n\n// Creature System Constructor\nvar CreatureSystem = function(position) {\n    this.creatures = [];\n};\n\n// Creature Adder\nCreatureSystem.prototype.addParticle = function() {\n    this.creatures.push(new Creature());\n};\n\n// Creature System Runner\nCreatureSystem.prototype.run = function() {\n    for (var i = this.creatures.length - 1; i >= 0; i--) {\n        var c = this.creatures[i];\n        c.display();\n        c.update();\n        if (c.isHead()) {\n            this.creatures.splice(i, 1);\n            var head = new Head(new PVector(c.position.x, c.position.y));\n            for (var m = 0; m < 100; m++) {    \n                head.display();\n            }    \n            head.update();\n        }\n    }\n}; \n\n// Makes System\nvar creaturesystem = new CreatureSystem(new PVector(width/2, height/2));\n\nangleMode = \"radians\";\n\nvar angle = 0;//          \\___tail wag variables\nvar aVelocity = 0.3;//    /\n\ndraw = function() {\n// Draws    \n    background(36, 99, 224);\n    creaturesystem.addParticle();\n    creaturesystem.run();\n\n// Running Away\n    noStroke();\n    var amplitude = 5;                  //T\n    var x = amplitude * sin(angle);     // -        Tail Wagging \n    angle += aVelocity;                 //J\n    strokeWeight(2);\n    fill(122, 230, 151);\n    ellipse(mouseX, mouseY, 72/2, 48/2);\n    triangle(mouseX + 46 + x, mouseY - 9, mouseX + 46 + x, mouseY + 9, mouseX + 7, mouseY);\n    fill(0, 0, 0);\n    ellipse(mouseX - 11, mouseY - 3, 13/2, 1);\n    ellipse(mouseX - 14, mouseY + 3, 8/2, 1/2);\n};\n",
+    "configVersion": 4,
+    "created": "2021-07-28T16:04:10.932507Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        1,
+        6
+      ],
+      [
+        9,
+        24
+      ],
+      [
+        27,
+        37
+      ],
+      [
+        40,
+        46
+      ],
+      [
+        49,
+        53
+      ],
+      [
+        59,
+        74
+      ],
+      [
+        77,
+        88
+      ],
+      [
+        91,
+        93
+      ],
+      [
+        96,
+        98
+      ],
+      [
+        101,
+        115
+      ],
+      [
+        125,
+        143
+      ]
+    ],
+    "id": "5488094736236544"
+  },
+  "slug": "ultimate-sea-snake",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 7,
+  "title": "Ultimate Sea Snake",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xee1dab0c",
+    "kaLocale": "en",
+    "nodeSlug": "programming-particle-systems",
+    "relativeUrl": "/computing/computer-programming/programming-natural-simulations/programming-particle-systems",
+    "slug": "programming-particle-systems",
+    "translatedTitle": "Particle Systems"
+  },
+  "translatedTitle": "Ultimate Sea Snake",
+  "upVoted": false,
+  "url": "/computer-programming/ultimate-sea-snake/6051044689657856",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

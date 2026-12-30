@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-14T15:22:56.226695Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_34846505685550713464615",
+    "kaid": "kaid_34846505685550713464615",
+    "nickname": "Urymaster08",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/Urymaster08/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6291287437656064",
+  "imagePath": "/computer-programming/deedpool/6291287437656064/5243737532186624.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJuHyLyWCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var x=0;\nvar y=0;\n\n\n\nscale(1.0,1.0);\n\n\ntranslate(x,y);\nvar draw = function() {\nif(keyPressed){\n      if(key ==='a' || key ==='A'){\n           (x=x-50);\n         }\n      }\n\n//swords\npushMatrix();\ntranslate(x+64,y+-62);\nrotate(45);\nfill(0);  \nfill(140, 125, 125);\nrect(196,127,142,15,1);\n\n\npopMatrix();\n\n\n\npushMatrix();\ntranslate(x+-92,y+240);\nrotate(-45);\nfill(140, 125, 125);\nrect(210,214,110,15,1);\n\n\npopMatrix();\n\n//Swords\nfill(150, 150, 150);\n//Body\nfill(156, 0, 0);\narc(   x+201, y+248, 133, 85, 232, 309);\nrect(   x+155,y+211,90,75,15);\nfill(0, 0, 0);\nrect(x+155,y+213,16,72,126);\nrect(x+228,y+212,16,73,20);\nrect(x+220,y+232,19,25,4);\nrect(x+161,y+231,19,25,4);\n\n\n//head\n//legs\nfill(156, 0, 0);\nrect(x+155,y+289,42,88,34);\nrect(x+200,y+289,42,88,34);\nrect(x+155,y+274,87,42,35);\nfill(156,0,0);\narc(x+192,y+322,218,49,88,109);\narc(x+192,y+320,218,49,88,109);\narc(x+192,y+319,218,49,88,109);\narc(x+192,y+318,218,49,88,109);\narc(x+192,y+317,218,49,88,109);\nfill(0, 0, 0);\nellipse(x+174,y+368,48,20);\nellipse(x+225,y+368,48,20);\n\n\nstrokeWeight (0);\nfill(156, 0, 0);\nellipse(x+202,y+111,177,196);\n//eyes\nfill(0, 0, 0);\narc(x+161,y+108,59,59,59,59);\nellipse(x+161,y+108,74,84);\nellipse(x+245,y+108,74,84);\nfill(245, 240, 245);\narc(x+161,y+108,52,45,-201,30);\narc(x+248,y+108,52,45,-201,30);\n\nfill(156, 0, 0);\nstrokeWeight(0);\narc(x+220, y+28, 83, 36, 230, 337);\narc(x+228, y+32, 42, 36, 641, 699);\narc(x+160, y+51, 21, 56, 499, 594);\narc(x+242, y+45, 16, 56, 315, 415);\n//belt\nfill(176, 84, 58);\nrect(x+156,y+274,86,15,409);\nrect(x+187,y+268,26,26,409);\nfill(156, 0, 0);\nellipse(x+200,y+282,30,30);\nfill(0, 0, 0);\nellipse(x+200,y+282,22,22);\nfill(156, 0, 0);\nrect(x+198,y+271,5,21);\nfill(255, 255, 255);\nellipse(x+194,y+282,5,8);\nellipse(x+206,y+282,5,8);\n\n\n//arms\npushMatrix();\ntranslate(x+360,y+-96);\nrotate(67);\nfill(0);  \nfill(156, 0, 0);\nrect(237,214,77,29,35);\nfill(0, 0, 0);\nrect(237,214,22,29,35);\npopMatrix();\n\npushMatrix();\ntranslate(x+414,y+13);\nrotate(99);\nfill(0);  \nfill(156, 0, 0);\nrect(237,214,77,29,35);\nfill(0, 0, 0);\nrect(237,214,25,28,35);\n//strap\npopMatrix();\n\npushMatrix();\ntranslate(x+-139,y+206);\nrotate(-45);\nfill(176, 84, 58);\nrect(156,261,106,11,420);\n\n\npopMatrix();\n};\n",
+    "configVersion": 4,
+    "created": "2024-08-14T15:23:13.144903Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5243737532186624"
+  },
+  "slug": "deedpool",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 10,
+  "title": "deedpool",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "deedpool",
+  "upVoted": false,
+  "url": "/computer-programming/deedpool/6291287437656064",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

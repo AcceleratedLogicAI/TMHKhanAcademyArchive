@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-02-18T14:24:12.916168Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_18529771668022853937763",
+    "kaid": "kaid_18529771668022853937763",
+    "nickname": "TNT Guy [bio]",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/purpleMushroom/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6324690577997824",
+  "imagePath": "/computer-programming/i-need-some-people-that-are-good-at-graphics/6324690577997824/4958874257801216.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgN253IieCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//graphics I need (all 600X600):\n\n//I need a graphic of the sky in the day, POV is your standing on the earth and a massive spaceship is in the sky, the spaceship should be ring shaped\n\n//then a graphic still from POV your on earth but the giant ring is closer and starts shooting you\n\n//a graphic from POV that your on top of a high mountain, and look down on the field where there is the ring spaceship shooting \nbackground(38, 176, 0);\ntextFont(createFont(\"Trebuchet MS Bold\"),20);\nfill(150, 255, 155);\ntext(\"Hello!\\nI need some graphic artists for my big\\nmovie project\\nIf you want to help, leave a comment in\\nTips and Thanks\\nRequirements:\\nmust know Intro to JS\\nmust finish the graphic if they begun\\nworking on it\\n\\nIf you are not sure you have enough\\ntime and effort you probably won't be\\naccepted\\nask me a question for more information\",10,30);\n//I heard that green is pleasing to look at. Do you agree?\n",
+    "configVersion": 4,
+    "created": "2021-06-03T08:17:56.097151Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "4958874257801216"
+  },
+  "slug": "i-need-some-people-that-are-good-at-graphics",
+  "spinoffCount": 2,
+  "sumVotesIncremented": 19,
+  "title": "I need some people that are good at graphics",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "I need some people that are good at graphics",
+  "upVoted": false,
+  "url": "/computer-programming/i-need-some-people-that-are-good-at-graphics/6324690577997824",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

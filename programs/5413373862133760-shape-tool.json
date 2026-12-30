@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-28T12:56:13.734009Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5413373862133760",
+  "imagePath": "/computer-programming/shape-tool/5413373862133760/4517423828353024.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNuQ9e3OCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Shape Tool?????????????  click to usehttps://www.khanacademy.org/computer-programming/subpage-for-the-multiverse-hero/4953095865843712\nvar points = [];\nmousePressed = function(){\npoints.push(mouseX, mouseY);\npoints.push(mouseX, mouseY);\n};\nkeyPressed = function (){\n// Giving The Code\n    println(\"beginShape();\");\n    for (var i1 = 0; i1 <= points.length - 4; i1 += 4){ \n    println(\"vertex(\" + points[0+i1] + \",\" + points[1+i1] + \",\" + points[2+i1] + \",\" + points[3+i1] + \");\");} \n    println(\"endShape();\");\n};\ndraw = function() {\n    stroke(0, 0, 0); // Color of Line\n    background(255, 255, 255);\n    strokeWeight(5);\n    beginShape();\n    for (var i = 0; i <= points.length; i+=4){ \n        vertex(points[0+i],points[1+i],points[2+i],points[3+i]);\n    }\n    endShape();\n};\n",
+    "configVersion": 0,
+    "created": "2024-09-05T13:18:39.459908Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "4517423828353024"
+  },
+  "slug": "shape-tool",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 8,
+  "title": "Shape Tool",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Shape Tool",
+  "upVoted": false,
+  "url": "/computer-programming/shape-tool/5413373862133760",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

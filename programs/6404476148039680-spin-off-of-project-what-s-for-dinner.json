@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-18T23:26:37.722391Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_4121909709595510642653793",
+    "kaid": "kaid_4121909709595510642653793",
+    "nickname": "Zeel Pancholi",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/panchz/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": true,
+  "id": "6404476148039680",
+  "imagePath": "/computer-programming/spin-off-of-project-whats-for-dinner/6404476148039680/6202457770606592.png",
+  "isOwner": false,
+  "isProjectOrFork": true,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvu5JqwCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Project: What's for dinner?",
+    "url": "/computing/computer-programming/programming/coloring/pp/project-whats-for-dinner"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//credits go to JoeTran for burger and plate and Jessica H for juice.\n\n\n    //wood table\n    background(112, 93, 36);\n    \n    //wood details\n    strokeWeight(3);\n    stroke(71, 39, 29);\n    line(0, 47, 172, 0);\n    line(0, 121, 276, 0);\n    line(0, 211, 344, 0);\n    line(0, 334, 410, 0);\n    line(0, 523, 456, 0);\n    line(0, 808, 491, 0);\n    \n    //wood highlights\n    strokeWeight(5);\n    stroke(145, 119, 68);\n    line(0, 52, 188, 0);\n\n    line(0, 126, 286, 0);\n    line(0, 216, 351, 0);\n    line(0, 339, 416, 0);\n    line(0, 528, 462, 0);\n    line(0, 813, 497, 0);\n    \n    noStroke();\n    \n    //orange juice\n    stroke(250, 250, 250);\n    fill(133, 119, 69);\n    strokeWeight(2);\n    ellipse(322, 220, 74, 36);\n    \n    strokeWeight(2);\n    stroke(250, 250, 250);\n    fill(133, 119, 69);\n    quad(371, 64, 261, 64, 288, 209, 358, 222);\n    \n    fill(133, 119, 69);\n    ellipse(316, 65, 110, 43);\n    \n    strokeWeight(1);\n    fill(255, 186, 82);\n    quad(366, 118, 271, 118, 285, 221, 358, 221);\n    noStroke();\n    ellipse(322, 214, 71, 39);\n    stroke(255, 221, 135);\n    ellipse(318.5, 119, 93.5, 32);\n    fill(255, 255, 255);\n    quad(275, 127, 283, 135, 294, 207, 291, 219);\n    \n    //plate\n    noStroke();\n    fill(254, 255, 235);\n    ellipse(200, 271, 298, 84);\n    fill(0, 0, 0, 10);\n    ellipse(200, 264, 224, 73);\n    ellipse(200, 263, 255, 79);\n    ellipse(200, 264, 207, 72);\n    \n    //burger\n    //bottom bun\n    fill(224, 158, 36);\n    ellipse(200, 275, 170, 38);\n    rect(113, 246, 173, 38, 100); //main base of burger\n    fill(130, 100, 15, 20);//darker shade\n    ellipse(200, 279, 167, 27);\n    fill(224, 158, 36);\n    ellipse(200, 274, 169, 22);//coverup\n    ellipse(200, 251, 160, 23);// cover top\n    fill(250, 255, 99, 50);//lighter shade\n    ellipse(200, 251, 160, 23);\n    \n    //sauce\n    fill(255, 244, 189);\n    ellipse(200, 246, 151, 18);\n    stroke(255, 244, 189);\n    strokeWeight(10);\n    line(138, 246, 135, 261);\n    line(261, 245, 267, 256);\n    line(222, 246, 227, 270);\n    line(159, 242, 167, 261);\n    line(188, 248, 193, 276);\n    strokeWeight(5);\n    line(198, 244, 192, 270);\n    line(171, 246, 168, 259);\n    line(191, 264, 179, 248);\n    line(226, 265, 213, 243);\n    line(137, 258, 149, 243);\n    line(265, 255, 251, 245);\n    line(229, 256, 232, 248);\n    \n    //vegetables\n    noStroke();\n    fill(68, 140, 64);\n    ellipse(141, 242, 38, 5);\n    fill(57, 156, 50);\n    ellipse(258, 244, 38, 5);\n    fill(57, 156, 50);\n    ellipse(162, 244, 38, 9);\n    fill(51, 138, 44);\n    ellipse(179, 238, 41, 8);\n    fill(51, 138, 44);\n    ellipse(231, 247, 41, 8);\n    fill(52, 173, 41);\n    ellipse(187, 246, 48, 11);\n    fill(48, 163, 38);\n    ellipse(217, 239, 51, 5);\n    fill(44, 153, 34);\n    ellipse(233, 237, 51, 8);\n    fill(47, 173, 33);\n    ellipse(157, 237, 51, 5);\n    fill(41, 148, 30);\n    ellipse(219, 244, 51, 5);\n    fill(30, 128, 19);\n    ellipse(235, 240, 51, 7);\n    \n    //patty\n    fill(128, 53, 18);\n    rect(120, 213, 161, 19, 10);\n    fill(117, 61, 19);\n    ellipse(200, 230, 155, 16);\n    fill(128, 53, 18);\n    ellipse(200, 221, 154, 19);\n    fill(143, 64, 27);\n    ellipse(200, 214, 151, 9);\n    \n    //cheese\n    fill(255, 208, 0);\n    quad(128, 210, 292, 211, 234, 226, 108, 213);\n    \n    //tomato slices\n    fill(194, 29, 29);\n    ellipse(165, 210, 76, 11);\n    rect(127, 202, 76, 7);\n    fill(204, 129, 129);\n    ellipse(165, 202, 78, 5);\n    \n    fill(199, 32, 32);\n    ellipse(237, 211, 76, 11);\n    rect(199, 203, 76, 7);\n    fill(201, 127, 127);\n    ellipse(236, 203, 78, 5);\n    \n    fill(207, 30, 30);\n    ellipse(206, 212, 74, 11);\n    rect(168, 204, 76, 7);\n    fill(204, 130, 130);\n    ellipse(206, 205, 78, 5);\n    \n    //ketchup\n    fill(235, 40, 40);\n    ellipse(200, 198, 141, 11);\n    \n    stroke(235, 40, 40);\n    strokeWeight(10);\n    line(131, 206, 133, 197);\n    line(268, 195, 270, 218);\n    line(269, 206, 258, 203);\n    line(160, 203, 163, 194);\n    line(216, 203, 214, 208);\n    strokeWeight(5);\n    line(160, 203, 184, 200);\n    line(218, 206, 258, 191);\n    line(256, 206, 236, 191);\n    line(211, 203, 202, 199);\n    strokeWeight(6);\n    line(268, 215, 272, 218);\n    line(274, 215, 267, 208);\n    noStroke();\n    \n    //top bun\n    fill(224, 158, 36);\n    ellipse(200, 192, 155, 10);\n    rect(114, 161, 170, 31, 25);\n    ellipse(200, 167, 166, 58);\n    fill(255, 234, 0, 25);\n    ellipse(200, 151, 136, 22);\n    ellipse(200, 145, 94, 13);\n    fill(130, 100, 15, 15);\n    ellipse(200, 190, 157, 14);\n    fill(224, 158, 36);\n    ellipse(200, 182, 159, 20);\n    \n    //sesame seeds\n    stroke(230, 208, 67);\n    strokeWeight(4);\n    point(146, 146);\n    point(251, 159);\n    point(208, 142);\n    point(183, 154);\n    point(215, 167);\n    point(157, 167);\n    point(270, 167);\n    point(126, 160);",
+    "configVersion": 0,
+    "created": "2024-07-18T23:31:56.919678Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "6202457770606592"
+  },
+  "slug": "spin-off-of-project-whats-for-dinner",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 6,
+  "title": "Spin-off of \"Project: What's for dinner?\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "x2d4b3800",
+    "kaLocale": "en",
+    "nodeSlug": "coloring",
+    "relativeUrl": "/computing/computer-programming/programming/coloring",
+    "slug": "coloring",
+    "translatedTitle": "Coloring"
+  },
+  "translatedTitle": "Spin-off of \"Project: What's for dinner?\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-project-whats-for-dinner/6404476148039680",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

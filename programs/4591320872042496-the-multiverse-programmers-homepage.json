@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-12-01T13:13:22.478998Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4591320872042496",
+  "imagePath": "/computer-programming/the-multiverse-programmers-homepage/4591320872042496/5950213242011648.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIONg_mTCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Variables\nvar scene = 1;\nvar x = 0;\nvar rot = 0;\nvar not = 0;\nvar subX = 0;\nvar theColorOfTheText = 0;\nvar swordX = 0;\nvar btn = function(btn1x, btn1y, btn1w, btn1h, sceno, texto, sizeText){\n    noStroke();\n    fill(0, 204, 255);\n    rect(btn1x, btn1y, btn1w, btn1h);\n    \n    if (mouseIsPressed && mouseX >= btn1x && mouseX <= btn1x + btn1w && mouseY <= btn1y + btn1h && mouseY >= btn1y){\nscene = sceno;   \n}\n// Text\ntextSize(sizeText);\nfill(0, 0, 0);\ntext(texto, btn1x, btn1y + 50);\n};\ndraw = function() {\n    // Background\n    background(0, 0, 0);\n    for (var i = 0; i <= 400; i += 50){\n    fill(255, 255, 255);\n    ellipse(i, 1, 1, 1);\nfor (var x = 0; x <= 400; x += 50){\nellipse(i, x, 1, 1);\n}\n}\npushMatrix();\ntranslate(not, 10);\nrotate(rot);\n// The Head\nfill(0, 136, 255);\nnoStroke();\nellipse(0, 0, 50, 50);\nrect(-25, 0, 50, 50);\n// Legs\nrect(-25, 30, 20, 45, 20);\nrect(5, 30, 20, 45, 20);\n// Visor\nfill(0, 217, 255);\nrect(-20, 0, 40, 15, 20);\ntextSize(15);\nfill(255, 255, 255);\npopMatrix();\nrot++;\nnot++;\n\n    // Color ifs\n    if (not >= 400){\n        theColorOfTheText = 255;\n    }\n    // Restart ifs\n    if (not >= 600){\n        pushMatrix();\nscale(2, 2);\ntranslate(-196, -203);\n// The Hilt\nfill(128, 0, 0);\nnoStroke();\nrect(190, 190, 15, 30);\nrect(170, 197.5, 20, 15);\n// The Sword\nfill(161, 161, 161);\nbeginShape();\nvertex(205, 200);\nvertex(205, 215);\nvertex(300, 215);\nvertex(310, 210);\nvertex(300, 200);\nendShape();\n// The Hilt\nfill(128, 0, 0);\npushMatrix();\ntranslate(swordX, 0);\nbeginShape();\nvertex(205, 200);\nvertex(205, 215);\nvertex(300, 215);\nvertex(310, 210);\nvertex(300, 200);\nendShape();\npopMatrix();\nswordX++;\npopMatrix();\n    }\n    // Text\n    fill(theColorOfTheText);\n    textSize(20);\n    text(\"THE MULTIVERSE PROGRAMMERS\".substring(0, subX), 20, 20);\n    subX = subX + 0.1;\n/**Buttons**/\n// Join\nbtn(20, 50, 120, 70, 2, \"JOIN\", 50);\n// About\nbtn(160, 50, 180, 70, 3, \"ABOUT\", 50);\n// Programs\nbtn(350, 50, 180, 70, 4, \"PROGRAMS\", 30);\nif (scene === 2){\n    fill(0, 0, 0);\n    rect(0, 110, width, height);\n    fill(255, 255, 255);\n    textSize(30);\n    text(\"Just answer the println questions and\\nsubmit them in the join thread\", 20, 150);\n    println(\"1.How long have you been programming?\\n2.Which programming languages do you know?\\n3.Which Job do you want?(Tester, Gameplay, Graphics)note:you can pick multiple\\n4.Optional: Give me the link to your best program [DONE]\");\n}\nif (scene === 3){\n    fill(0, 0, 0);\n    rect(0, 110, width, height);\n    fill(255, 255, 255);\n    textSize(30);\n    text(\"  The Multiverse Programmers were a huge\\nteam including 1001programmer1001, \\nCoyote Programming, Winter, and more.\\nSadly, a month after it was created, most\\nmembers left or went inactive. Only a few\\nare left. This is my attempt to recreate it.\", 20, 150);\n    \n}\nif (scene === 4){\n    fill(0, 0, 0);\n    rect(0, 110, width, height);\n    fill(255, 255, 255);\n    textSize(30);\n    text(\"COMING SOON\", 20, 150);\n    \n}\n};",
+    "configVersion": 4,
+    "created": "2021-12-01T23:26:51.881135Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5950213242011648"
+  },
+  "slug": "the-multiverse-programmers-homepage",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 16,
+  "title": "THE MULTIVERSE PROGRAMMERS HOMEPAGE",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "THE MULTIVERSE PROGRAMMERS HOMEPAGE",
+  "upVoted": false,
+  "url": "/computer-programming/the-multiverse-programmers-homepage/4591320872042496",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

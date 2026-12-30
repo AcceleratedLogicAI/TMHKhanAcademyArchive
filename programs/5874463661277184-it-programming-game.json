@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-18T15:48:49.340913Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_8953169167833672789067676",
+    "kaid": "kaid_8953169167833672789067676",
+    "nickname": "joshua van wyk",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/kaid_8953169167833672789067676/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5874463661277184",
+  "imagePath": "/computer-programming/it-programming-game/5874463661277184/5369343125143552.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJu-stm3Cgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var playerX = 50;\nvar playerY = 350;\nvar ballX = 50;\nvar ballY = 340;\nvar ballSize = 10;\nvar holeX, holeY, holeSize = 15;\nvar shotPower = 0;\nvar shotAngle = 0;\nvar isMoving = false;\nvar shots = 0;\nvar level = 1;\nvar obstacles = [];\nvar maxLevels = 3;\nvar gameWon = false;\nvar levelTransition = false;\nvar scores = [];\n\nvar resetBall = function() {\n    ballX = playerX;\n    ballY = playerY - 10;\n    isMoving = false;\n    shotPower = 0;\n};\n\nvar generateHole = function() {\n    holeX = random(100, 350);\n    holeY = random(50, 300);\n};\n\nvar generateObstacles = function() {\n    obstacles = [];\n    for (var i = 0; i < level + 1; i++) {\n        obstacles.push({\n            x: random(50, 350),\n            y: random(50, 350),\n            size: random(20, 50),\n            speed: random(1, 3),\n            direction: random(1, 4) // 1: left, 2: right, 3: up, 4: down\n        });\n    }\n};\n\nvar drawPlayer = function() {\n    fill(255, 0, 0);\n    ellipse(playerX, playerY, 20, 20);\n};\n\nvar drawBall = function() {\n    fill(255, 255, 255);\n    ellipse(ballX, ballY, ballSize, ballSize);\n};\n\nvar drawHole = function() {\n    fill(0, 0, 0);\n    ellipse(holeX, holeY, holeSize, holeSize);\n};\n\nvar moveObstacles = function() {\n    for (var i = 0; i < obstacles.length; i++) {\n        var obstacle = obstacles[i];\n        switch(obstacle.direction) {\n            case 1: // left\n                obstacle.x -= obstacle.speed;\n                \n                break;\n            case 2: // right\n                obstacle.x += obstacle.speed;\n               \n                break;\n            case 3: // up\n                obstacle.y -= obstacle.speed;\n                \n                break;\n            case 4: // down\n                obstacle.y += obstacle.speed;\n                \n                break;\n        }\n    }\n};\n\nvar drawObstacles = function() {\n    fill(184, 149, 123);\n    for (var i = 0; i < obstacles.length; i++) {\n        var obstacle = obstacles[i];\n        ellipse(obstacle.x, obstacle.y, obstacle.size+10, obstacle.size);\n    }\n};\n\nvar moveBall = function() {\n    ballX += shotPower * cos(shotAngle);\n    ballY += shotPower * sin(shotAngle);\n    shotPower *= 0.95; // Friction\n    \n    for (var i = 0; i < obstacles.length; i++) {\n        var obstacle = obstacles[i];\n        if (ballX > obstacle.x && ballX < obstacle.x + obstacle.size &&\n            ballY > obstacle.y && ballY < obstacle.y + obstacle.size) {\n            shotPower = 0;\n            isMoving = false;\n        }\n    }\n    \n    if (shotPower < 0.1) {\n        isMoving = false;\n    }\n};\n\nvar checkCollision = function() {\n    if (dist(ballX, ballY, holeX, holeY) < (ballSize + holeSize) / 2) {\n        scores.push(shots);\n        level++;\n        if (level > maxLevels) {\n            gameWon = true;\n            noLoop();\n        } else {\n            levelTransition = true;\n            resetBall();\n            {\n                generateHole();\n                generateObstacles();\n                shots = 0;\n                levelTransition = false;\n            } \n        }\n    }\n};\n\nvar drawPowerMeter = function() {\n    fill(255, 0, 0);\n    rect(10, 10, shotPower * 10, 20);\n    noFill();\n    rect(10, 10, 100, 20);\n};\n\nvar drawScores = function() {\n    fill(0);\n    textSize(12);\n    text(\"Shots: \" + shots, 10, 390);\n    text(\"Level: \" + level, 10, 370);\n    for (var i = 0; i < scores.length; i++) {\n        text(\"Level \" + (i + 1) + \": \" + scores[i] + \" shots\", 300, 20 + i * 20);\n    }\n};\n\ngenerateHole();\ngenerateObstacles();\n\ndraw = function() {\n    background(0, 200, 0);\n    drawPlayer();\n    drawBall();\n    drawHole();\n    drawObstacles();\n    moveObstacles();\n    \n    if (isMoving) {\n        moveBall();\n    }\n    \n    if (!levelTransition) {\n        checkCollision();\n    }\n    \n    drawPowerMeter();\n    drawScores();\n    \n    if (gameWon) {\n        textSize(32);\n        fill(0, 255, 0);\n        text(\"You Win!\", 150, 200);\n    }\n};\n\nmousePressed = function() {\n    if (!isMoving && !levelTransition && level <= maxLevels) {\n        shotAngle = atan2(mouseY - ballY, mouseX - ballX);\n        shotPower = constrain(dist(mouseX, mouseY, ballX, ballY) / 10, 0, 10);\n        isMoving = true;\n        shots++;\n    }\n};",
+    "configVersion": 4,
+    "created": "2024-08-01T08:27:43.466352Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5369343125143552"
+  },
+  "slug": "it-programming-game",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 4,
+  "title": "IT programming game",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "IT programming game",
+  "upVoted": false,
+  "url": "/computer-programming/it-programming-game/5874463661277184",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

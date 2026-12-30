@@ -1,0 +1,73 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2025-01-10T17:40:17.671683Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1078378520650574901650073",
+    "kaid": "kaid_1078378520650574901650073",
+    "nickname": "1001programmer1001",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/programmer1001/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4690027869028352",
+  "imagePath": "/computer-programming/dont-worry-chickenfarmer-we-got-a-plan/4690027869028352/4542310622609408.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgPuo47GqCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\nvar pops = function(x) {\n    this.dead = false;\n    this.p = [x, 180];\n    this.v = [random(-2, 2), random(-5, -2)];\n    this.s = 2;\n    this.gravity = 0.02;\n    this.draw = function() {\n        noStroke();\n        fill(199, 199, 8);\n        ellipse(this.p[0], this.p[1], this.s, this.s);\n    };\n    this.update = function() {\n        if (this.s < 15) {\n            this.s += 0.3;\n        }\n        this.p[0] += this.v[0];\n        this.p[1] += this.v[1];\n        this.v[1] += this.gravity;\n        if (this.v[1] > 6) {\n            this.v[1] = 6;\n        }\n        if (this.p[1] > 450) {this.dead = true;}\n    };\n    this.run = function() {\n        this.draw();\n        this.update();\n    };\n};\n\nvar tornado = function() {\n    this.charging = [0, 200];\n    this.p = [130, 200];\n    this.onFire = false;\n    this.line = [];\n    this.offSets = [];\n    this.c1s = [];\n    this.c2s = [];\n    this.popCorns = [];\n    \n    this.addLine = function(arr) {\n        var colors = [color(150 + floor(random(0, 30)), 0, 0), color(255 - floor(random(0, 30)), 255 - floor(random(0, 100)), 0)];\n        var colors2 = [color(155 + floor(random(0, 40))), color(170 + floor(random(70, 140)))];\n        \n        this.c1s.push(colors[floor(random(colors.length))]);\n        this.c2s.push(colors2[0]);\n        this.line.push(arr);\n        this.offSets.push([random(-2, 2), random(-2, 2), random(0.9, 1.3), random(0.9, 1.3), 3]);\n        \n    };\n    this.addLines = function() {\n        for (var i = 0; i < 30; i++) {\n            this.addLine([70 - i * 5, 1 + i * 1.0]);\n        }\n    };\n    this.addLines();\n    this.reset = function() {\n        this.onFire = false;\n        this.p[0] = 130;\n        this.charging[0] = 0;\n    };\n    this.drawPops = function() {\n        for (var i = this.popCorns.length-1; i >= 0; i--) {\n            this.popCorns[i].run();\n            if (this.popCorns[i].dead) {\n                this.popCorns.splice(i, 1);\n            }\n        }\n    };\n    this.draw = function() {\n        pushMatrix();\n        translate(this.p[0], this.p[1]);\n        strokeWeight(3);\n        \n        \n        if (this.onFire) {\n            for (var i = 0; i < this.line.length; i++) {\n                var t = this.line[i];\n                var t2 = this.offSets[i];\n                stroke(this.c1s[i]);\n                line(-t[1] + t2[0], t[0] + t2[1], t[1] + t2[0], t[0] + t2[1]);\n            }\n        } else if (!this.onFire) {\n            \n            for (var i = 0; i < this.line.length; i++) {\n                var t = this.line[i];\n                var t2 = this.offSets[i];\n                \n                stroke(this.c2s[i]);\n                line(-t[1] + t2[0], t[0] + t2[1], t[1] + t2[0], t[0] + t2[1]);\n            }\n        }\n        popMatrix();\n        this.drawPops();\n    };\n    this.update = function() {\n        for (var i = 0; i < this.offSets.length; i++) {\n            var t2 = this.offSets[i];\n            t2[0] += t2[2];\n            if (t2[0] > t2[4] || t2[0] < -t2[4]) {\n                t2[2] *= -1;\n            }\n            t2[1] += t2[3];\n            if (t2[1] > t2[4] || t2[1] < -t2[4]) {\n                t2[3] *= -1;\n            }\n        }\n        if (!this.onFire) {\n            this.charging[0]++;\n            if (this.charging[0] >= this.charging[1]) {\n                this.onFire = true;\n            }\n        } else {\n            if (this.p[0] > 200) {\n                if (frameCount % 10 === 0) {\n                    this.popCorns.push(new pops(this.p[0]));\n                }\n            }\n            this.p[0]++;\n            if (this.p[0] > 450) {\n                this.reset();\n            }\n        }\n    };\n    this.run = function() {\n        this.draw();\n        this.update();\n        this.drawPops();\n    };\n};\n\nvar horribleDisasters = [];\n\nhorribleDisasters.push(new tornado());\n\ndraw = function() {\n    noStroke();\n    background(0, 0, 0);\n    fill(255, 0, 0);\n    quad(0, 0, 138, 0, 100, 400, 0, 400);\n    fill(0, 0, 0);\n    text(\"West on Fire\", 18, 200);\n    \n    fill(13, 143, 43);\n    quad(138, 0, 269, 0, 306, 400, 100, 400);\n    fill(0, 0, 0);\n    text(\"Middle America Tornados\\n+ corn in many states\", 133, 200);\n    \n    fill(20, 198, 204);\n    quad(269, 0, 400, 0, 400, 400, 304, 400);\n    fill(0, 0, 0);\n    text(\"Frozen Ice Tundra\\nin the East\", 298, 200);\n    \n    \n    for (var i in horribleDisasters) {\n        horribleDisasters[i].run();\n    }\n};\n\n",
+    "configVersion": 0,
+    "created": "2025-01-10T18:16:06.303799Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        1,
+        28
+      ],
+      [
+        30,
+        129
+      ],
+      [
+        135,
+        157
+      ]
+    ],
+    "id": "4542310622609408"
+  },
+  "slug": "dont-worry-chickenfarmer-we-got-a-plan",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 3,
+  "title": "Don't worry ChickenFarmer, We got a plan!",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Don't worry ChickenFarmer, We got a plan!",
+  "upVoted": false,
+  "url": "/computer-programming/dont-worry-chickenfarmer-we-got-a-plan/4690027869028352",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

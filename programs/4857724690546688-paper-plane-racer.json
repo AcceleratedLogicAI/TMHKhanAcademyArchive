@@ -1,0 +1,73 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-09-30T22:44:05.255639Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1125105452766549952442967",
+    "kaid": "kaid_1125105452766549952442967",
+    "nickname": "Samuel L.",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/delta02/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4857724690546688",
+  "imagePath": "/computer-programming/paper-plane-racer/4857724690546688/5482163190939648.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOPUssLQCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//restart the program if the plane doesn't show up at first\n\ncolorMode(HSB);\nvar h, s, b;\nnoFill();\n\n//Calculate how many rows and columns of terain there should be\nvar scl = width/60;\nvar rows = height/scl;\nvar cols = width/scl+1;\nvar yOffset = 15;\n\nvar angle = 60;         //Angle of the terrain\n\nvar terrain = [];       //Stores the elevation at every point\nvar elevation = 100;    //Max/min elevation\n\nvar noiseScale = 0.1;\n\nvar fly = 0;            //Offset to make it look like it's flying\n\n//The points and edges that make up the paper plane model\nvar nodes = [[0,15,-60],[-5,0,-60],[-30,0,-65],[0,0,0],[30,0,-65],[5,0,-60]];\nvar edges = [[0,1],[0,3],[0,5],[1,2],[1,3],[2,3],[3,4],[3,5],[4,5]];\n\nvar posX, exPosX = 300; //Starting x position of the plane\nvar posY = 200;         //Starting y position of the plane\nvar xBoundary = 565;    //Left/right boundary for plane's position\n\n//Angle stuff for rotating the plane\nvar yAngle = 0;\nvar pYAngle = 0;\nvar maxYAngle = 20;\nvar zAngle = 0;\nvar pZAngle = 0;\nvar maxZAngle = 10;\n\n//The three functions that rotate the plane to a certain angle\nvar rotateX3D = function(theta) {\n    for (var i = 0; i < nodes.length; i++) {\n        var y = nodes[i][1];\n        var z = nodes[i][2];\n        nodes[i][1] = y*cos(theta) - z*sin(theta);\n        nodes[i][2] = z*cos(theta) + y*sin(theta);\n    }\n};\n\nvar rotateY3D = function(theta) {\n    for (var i = 0; i < nodes.length; i++) {\n        var x = nodes[i][0];\n        var z = nodes[i][2];\n        nodes[i][0] = x*cos(theta) - z*sin(theta);\n        nodes[i][2] = z*cos(theta) + x*sin(theta);\n    }\n};\n\nvar rotateZ3D = function(theta) {\n    for (var i = 0; i < nodes.length; i++) {\n        var x = nodes[i][0];\n        var y = nodes[i][1];\n        nodes[i][0] = x*cos(theta) - y*sin(theta);\n        nodes[i][1] = y*cos(theta) + x*sin(theta); \n    }\n};\n\n//Draw the plane using the nodes and edges above\nvar drawPlane = function(x, y, s) {\n    stroke(0,0,255);\n    strokeWeight(3);\n    for (var i = 0; i < edges.length; i++) {\n        line(nodes[edges[i][0]][0]*s+x,nodes[edges[i][0]][1]*s+y,\n        nodes[edges[i][1]][0]*s+x,nodes[edges[i][1]][1]*s+y);\n    }\n};\n\n//Make the terrrain array 2D\nfor (var x = 0; x < cols; x++) {\n    terrain.push([]);\n    for (var y = 0; y < rows+1; y++) {\n        terrain[x].push([]);\n    }\n}\n\nrotateX3D(25);  //Starting rotation of the plane\n\nvar draw = function() {\n    fly += 0.5; //Fly forward\n    background(0, 0, 0);\n    \n    //Update elevation values in terrain[] using Perlin noise\n    for (var x = 0; x < cols; x++) {\n        for (var y = 0; y < rows+1; y++) {\n            terrain[x][y]=map(noise(x*noiseScale,\n            (y+fly)*noiseScale), 0, 1, -elevation, elevation);\n        }\n    }\n    \n    //Draw the terrain\n    for (var y = 0; y < rows; y++) {\n        //Depending on distance change hue, saturation, brightness\n        h = map(y, 0, rows, 120, 0);\n        s = map(y, 0, rows, 255, 255);\n        b = map(y, 0, rows, 200, 175);\n        stroke(h, s, b);\n        strokeWeight(1);\n        //Draw each row of triangle strips\n        beginShape(TRIANGLE_STRIP);\n        for (var x = 0; x < cols; x++) {\n            vertex(x*scl, height+yOffset-((y*scl)*\n            cos(angle)-terrain[x][y]*sin(angle)));\n            vertex(x*scl, height+yOffset-(((y+1)*\n            scl)*cos(angle)-terrain[x][y+1]*sin(angle)));\n        }\n        endShape();\n    }\n    \n    //Constrains the plane's rotation based on mouse movement\n    if (mouseX < xBoundary && mouseX > width-xBoundary) {\n        posX = mouseX;\n    }\n    yAngle += posX-exPosX;\n    zAngle += posX-exPosX;\n    if(yAngle > maxYAngle) {\n        yAngle = maxYAngle;\n    }\n    if(yAngle < -maxZAngle) {\n        yAngle = -maxZAngle;\n    }\n    if(zAngle > maxZAngle) {\n        zAngle = maxZAngle;\n    }\n    if(zAngle < -maxZAngle) {\n        zAngle = -maxZAngle;\n    }\n    \n    //Actually rotate the plane\n    rotateY3D(yAngle-pYAngle);\n    rotateZ3D(zAngle-pZAngle);\n    \n    //Draw the plane\n    drawPlane(posX,posY,1.5);\n    \n    exPosX = posX;\n    pYAngle = yAngle;\n    pZAngle = zAngle;\n};\nframeRate(24);",
+    "configVersion": 4,
+    "created": "2022-10-04T17:04:13.306398Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        38,
+        45
+      ],
+      [
+        47,
+        54
+      ],
+      [
+        56,
+        63
+      ]
+    ],
+    "id": "5482163190939648"
+  },
+  "slug": "paper-plane-racer",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 15,
+  "title": "Paper Plane Racer",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Paper Plane Racer",
+  "upVoted": false,
+  "url": "/computer-programming/paper-plane-racer/4857724690546688",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

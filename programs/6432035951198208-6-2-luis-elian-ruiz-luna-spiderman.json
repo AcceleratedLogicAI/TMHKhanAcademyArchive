@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-10-12T14:21:12.933855Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_287315623008486722795882",
+    "kaid": "kaid_287315623008486722795882",
+    "nickname": "Ruiz Elian",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/R202121047/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6432035951198208",
+  "imagePath": "/computer-programming/62-luis-elian-ruiz-luna_spiderman/6432035951198208/4997767962148864.png",
+  "isOwner": false,
+  "isProjectOrFork": true,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgLeQ8by2Cww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Project: Animal attack",
+    "url": "/computing/computer-programming/programming/resizing-with-variables/pp/project-animal-attack"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var ojos =179;\nvar piernas =150;\nvar botas = 120;\nbackground(180, 220, 255);\n\n\n// Piernas\nfill(20, 50, 180);\nrect(piernas + 5, 260, 35, 110);\nrect(piernas + 60, 260, 35, 110);\n\n// Botas\n\nfill(200, 20, 30);\nrect(botas + 30, 350, 45, 25);\nrect(205, 350, 45, 25);\n\n// Cuerpo\nfill(200, 20, 30);\nrect(botas + 30, 150, 100, 120);\n\n\n// Brazos\nfill(200, 20, 30);\nrect(115, 165, 35, 90);\nrect(250, 165, 35, 90);\nfill(20, 50, 180);\nquad(175, 211, 183, 257, 152, 257, 151, 149);\nquad(249, 147, 249, 259, 217, 259, 228, 206);\n\n\n// Cabeza\nfill(200, 20, 30);\nellipse(200, 105, 100, 115);\n\n\n// Telaraña\nstroke(20);\nstrokeWeight(2);\nline(200, 50, 200, 155);\nline(160, 75, 240, 75);\nline(155, 100, 245, 100);\nline(165, 130, 235, 130);\nline(ojos + 9, 60, 200, 100);\nline(230, 60, 200, 100);\nline(230, 60, 200, 100);\nfill(0, 0, 0);\nellipse(200, 202, 25, 25);\nline(209, 193, 218, 193);\nline(211, 202, 220, 202);\nline(219, 212, 215, 212);\n\nline(ojos, 193, 218, 193);\nline(ojos, 202, 220, 202);\nline(ojos, 212, 215, 212);\n\n\n\n// Ojos\nfill(255);\ntriangle(160, 90, 190, 100, 180, 120);\ntriangle(240, 90, 210, 100, 220, 120);\n\n",
+    "configVersion": 0,
+    "created": "2026-10-12T14:46:19.649729Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "4997767962148864"
+  },
+  "slug": "62-luis-elian-ruiz-luna_spiderman",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 5,
+  "title": "6.2 Luis Elian Ruiz Luna_Spiderman",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "x42259a14",
+    "kaLocale": "en",
+    "nodeSlug": "resizing-with-variables",
+    "relativeUrl": "/computing/computer-programming/programming/resizing-with-variables",
+    "slug": "resizing-with-variables",
+    "translatedTitle": "Bonus: Resizing with variables"
+  },
+  "translatedTitle": "6.2 Luis Elian Ruiz Luna_Spiderman",
+  "upVoted": false,
+  "url": "/computer-programming/62-luis-elian-ruiz-luna_spiderman/6432035951198208",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

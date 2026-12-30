@@ -1,0 +1,85 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-22T11:51:16.633871Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_835615171775992738086949",
+    "kaid": "kaid_835615171775992738086949",
+    "nickname": "ONi",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/ONigfx/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6375402794041344",
+  "imagePath": "/computer-programming/this-is-oni-a-subpage/6375402794041344/6662614396551168.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNuW0sypCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//{\ntextAlign(CENTER,CENTER);\ntextFont(createFont(\"Arial Black\"));\nbackground(0);\nfill(255);\nnoStroke();\nrect(50,50,300,5);\nrect(50,345,300,5);\nrect(50,50,100,300);\nrect(300,50,50,50);\nrect(300,150,50,200);\ntriangle(250,350,200,350,200,200);\ntriangle(250,50,200,50,250,200);\ntextSize(37);\ntext(\"A SUBPAGE\",200,370);\ntext(\"THIS IS\",200,30);\nfill(0);\nrect(90,75,20,250);\nvar Logo_Shape = get(0,0,400,400);\nbackground(255, 255, 255);\nfor(var i = 0; i < 700; i ++){\nstroke(255, 0, 123,255-i/3);\n    line(i,0,0,i);\n}\nfor(var i = 0; i < 700; i ++){\nstroke(0, 225, 255,255-i/2);\n    line(400-i,0,400,i);\n}\nfor(var i = 0; i < 720; i += 10){\nstroke(0);\nstrokeWeight(2);\n    line(i,0,0,i);\n}\nvar Logo_Draw = get(0, 0, 400, 400);\nif(Logo_Draw){\n    Logo_Draw.mask(Logo_Shape);\n}\n//}Logo[s]\n//{\nbackground(0, 0, 0);\nfill(255);\nrect(50,50,300,300);\nvar About_Shape = get(0,0,400,400);\nbackground(255, 255, 255);\nfor(var i = 0; i < 720; i ++){\n    stroke(255, 0, 123,255-i/3);\n    line(i,0,0,i);\n}\nfor(var i = 0; i < 720; i ++){\n    stroke(0, 225, 255,255-i/2);\n    line(400-i,0,400,i);\n}\nfor(var i = 0; i < 740; i += 10){\n    stroke(0);\n    strokeWeight(2);\n    line(i,0,0,i);\n}\ntextSize(20);\nfill(255, 255, 255);\ntext(\"Hey I'm ONi!\\nI'm a guy(the color scheme is my girlfriends favorite colors)\\nI do graphics here on KA! Mostly car graphics but I plan on branching out to other things eventually!\",50,50,300,300);\nvar About = get(0, 0, 400, 400);\nif(About){\n    About.mask(About_Shape);\n}\n//}About\n//{\nbackground(0, 0, 0);\nfill(255);\nrect(50,50,300,300);\nvar Next_Shape = get(0,0,400,400);\nbackground(255, 255, 255);\nfor(var i = 0; i < 720; i ++){\n    stroke(255, 0, 123,255-i/3);\n    line(i,0,0,i);\n}\nfor(var i = 0; i < 720; i ++){\n    stroke(0, 225, 255,255-i/2);\n    line(400-i,0,400,i);\n}\nfor(var i = 0; i < 740; i += 10){\n    stroke(0);\n    strokeWeight(2);\n    line(i,0,0,i);\n}\ntextSize(20);\nfill(255, 255, 255);\ntext(\"Comment a \\\".\\\" in the Tips & Thanks thread that says Sub Thread to be notified when I release projects!\",50,50,300,300);\nvar Next = get(0, 0, 400, 400);\nif(Next){\n    Next.mask(Next_Shape);\n}\n//}>\n//{\nvar Scene = \"Home\";\nvar Scene_To = \"Home\";\nvar Timer = 0;\nvar Logo_Rotate = 0;\nvar ONi = 2;\nvar Transition = false;\nimageMode(CENTER);\n//}Transition variables\n//{\nvar Clicked;\n\nfunction Dif(a,b){\n    return(abs(a - b));\n}\n\nfunction Button(x,y,w,h,txt,txtsz,sc){\n    var a;\n    a = 0;\n    if(Dif(mouseX,x) < w/2 && Dif(mouseY,y) < h/2){\n        a = 5;\n        if(Clicked){\n            Transition = true;\n            Scene_To = sc;\n        }\n    }\n    textSize(txtsz + a);\n    text(txt,x,y);\n}\n//}Buttons\n//{\nfunction draw(){\nbackground(0);\nswitch(Scene){\n    case \"Home\":\n        pushMatrix();\n        translate(200,200);\n        rotate(Logo_Rotate);\n        image(Logo_Draw, 0, 0);\n        popMatrix();\n        fill(255, 107, 179);\n        Button(25,200,30,50,\"?\",60,'About');\n        fill(173, 255, 255);\n        Button(375,200,30,50,\">\",60,'Next');\n    break;\n    case \"About\":\n        pushMatrix();\n        translate(200,200);\n        rotate(Logo_Rotate);\n        image(About, 0, 0);\n        popMatrix();\n        fill(255, 0, 123);\n        Button(25,200,30,50,\"<\",60,'Home');\n    break;\n    case \"Next\":\n        pushMatrix();\n        translate(200,200);\n        rotate(Logo_Rotate);\n        image(Next, 0, 0);\n        popMatrix();\n        fill(255, 0, 123);\n        Button(25,200,30,50,\"<\",60,'Home');\n    break;\n}\nfor(var i = 0; i < 794; i += 10){\nif(ONi > 2){\n    stroke(0);\n}else{\n    noStroke();\n}\nstrokeWeight(ONi);\n    line(i,0,0,i);\n}\nif(Transition){\n    Timer ++;\n    if(Timer < 50){\n        Logo_Rotate = lerp(Logo_Rotate,360,0.2);\n    }\n    if(Timer > 50 && Timer < 80){\n        ONi = lerp(ONi,10,0.1);\n    }\n    if(round(ONi) === 10){\n        Scene = Scene_To;\n    }\n    if(Timer > 80 && Timer < 110){\n        ONi = lerp(ONi,1,0.1);\n    }\n    if(Timer > 110){\n        Transition = false;\n        Timer = 0;\n        Logo_Rotate = 0;\n    }\n}\nClicked = false;\n}\n\nfunction mouseClicked(){\n    Clicked = true;\n}\nrandom();\n//}Draw Function\n",
+    "configVersion": 0,
+    "created": "2025-05-05T14:03:31.831022Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        0,
+        37
+      ],
+      [
+        38,
+        64
+      ],
+      [
+        65,
+        91
+      ],
+      [
+        92,
+        100
+      ],
+      [
+        101,
+        121
+      ],
+      [
+        122,
+        192
+      ]
+    ],
+    "id": "6662614396551168"
+  },
+  "slug": "this-is-oni-a-subpage",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 41,
+  "title": "This is ONi a Subpage!",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "This is ONi a Subpage!",
+  "upVoted": false,
+  "url": "/computer-programming/this-is-oni-a-subpage/6375402794041344",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

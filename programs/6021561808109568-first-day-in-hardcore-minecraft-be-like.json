@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-02-03T21:06:20.347431Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_900163032076602341489733",
+    "kaid": "kaid_900163032076602341489733",
+    "nickname": "ℂ𝕠𝕣𝕚𝕟 𝔽𝕚𝕤𝕥 ✝",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/corinfist/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6021561808109568",
+  "imagePath": "/computer-programming/first-day-in-hardcore-minecraft-be-like/6021561808109568/6427138421997568.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMPkwZLZCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "background(0,0,0);\n\n\nfunction Rectangle(x,y,w,h,r,scales){\n    pushMatrix();\n        translate(x,y);\n        rotate(r);\n        scale(scales);\n        rect(0,0,w,h);\n    popMatrix();\n}\n\nfunction arrow(x,y,r,scales){\n    pushMatrix();\n        translate(x,y);\n        rotate(r);\n        scale(scales);\n        rect(0,-1,100,3);\n        quad(0,0,5,7,-20,0,5,-7);\n        quad(94,0,104,6,133,5,122,-2);\n        quad(94,0,104,-6,133,-5,122,2);\n    popMatrix();\n}\n\n  \n\nfill(255, 255, 255);\nnoStroke();\n\n\n\n//Ground\nrect(0,450,600,5);\nfor(var i = 0;i<600;i++){\n    var grass = random(-1,3);\n    rect(i*5,450,5,5+grass*5);    \n}\n\nrect(0,100,100,5);\nfor(var i = 0;i<20;i++){\n    var grass = random(-1,3);\n    rect(i*5,100,5,5+grass*5);    \n}\n\n\n//player\nRectangle(100,251,60,60,0,1);\nRectangle(109,315,40,86,-11,1);\nRectangle(134,367,29,86,66,1);\nRectangle(134,389,30,86,-41,1);\nRectangle(59,355,21,86,-97,1);\nRectangle(132,353,30,-86,-85,1);\n\n//Chicken\npushMatrix();\n    translate(104,74);\n    rotate(26);\n    scale(-1,1);\n    Rectangle(0,0,50,20,0,1);    \n    Rectangle(-21,-22,30,30,0,1);   \n    Rectangle(-31,-12,30,12,0,1);  \n    rotate(24);\n    translate(0,-14);\n    Rectangle(15,18,4,26,0,1);   \n    Rectangle(28,18,4,26,0,1);   \npopMatrix();\n\n\npushMatrix();\n    translate(315,297);\n    Rectangle(-17,-69,70,70,-4,1);  \n    Rectangle(0,0,50,120,0,1);  \n    Rectangle(-31,98,40,50,34,1);  \n    Rectangle(-25,88,40,50,49,1);  \n\n    Rectangle(47,119,40,50,-34,1);  \n    Rectangle(49,119,40,50,-49,1);  \npopMatrix();\n\n\n\npushMatrix();\n    translate(522,302);\n    Rectangle(-41,-66,70,70,-4,1);  \n    Rectangle(-8,0,50,100,8,1);  \n    Rectangle(-14,70,33,77,44,1);  \n    Rectangle(0,102,33,77,-44,1);  \n    Rectangle(-59,7,69,21,7,1);  \n    Rectangle(-56,18,69,21,-2,1);  \npopMatrix();\n\n\narrow(200,200,-18,0.6);\narrow(364,115,-41,0.6);\narrow(232,447,-66,0.6);\narrow(405,227,-29,0.6);\narrow(261,109,-29,0.6);\narrow(26,443,-61,0.6);\narrow(130,259,-61,0.6);\narrow(153,328,-9,0.6);",
+    "configVersion": 4,
+    "created": "2022-02-03T21:06:38.063126Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "6427138421997568"
+  },
+  "slug": "first-day-in-hardcore-minecraft-be-like",
+  "spinoffCount": 5,
+  "sumVotesIncremented": 107,
+  "title": "First Day in hardcore Minecraft be like:",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "First Day in hardcore Minecraft be like:",
+  "upVoted": false,
+  "url": "/computer-programming/first-day-in-hardcore-minecraft-be-like/6021561808109568",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

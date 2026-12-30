@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-02-07T21:51:57.662694Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_147080920894647815154369",
+    "kaid": "kaid_147080920894647815154369",
+    "nickname": "obsta07",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/SupaMonkey9/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4977260944736256",
+  "imagePath": "/computer-programming/an-update-about-the-ka-movie-breaking-news/4977260944736256/6090275768352768.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMP0rdnrCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Oh Noes brought you here? Good. This is an update on The KA Movie. We have still been hard at work, but the actors have been panicking about the fans for a while and we can't figure out what to do! \n\n// We are still hiring help and you can let me know if you want to help in the Tips & Thanks! Maybe you guys can help talk some sense into these people!\n\n// At this rate, the movie will be finished by this summer, so hold on!\n\n// Oh, and one last thing. If you'd like to help, please have a personal reference ready and tell us what you're good at! Thank you!\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nbackground(160, 184, 222);\nvar Err = getImage(\"creatures/OhNoes\");\nvar Leaf = getImage(\"avatars/leafers-ultimate\");\nvar Winston = getImage(\"creatures/Winston\");\nvar Dusk = getImage(\"avatars/duskpin-ultimate\");\n\n// Floor\nfill(120, 89, 89);\nnoStroke();\nrect(0,150,400,500);\n\n// Conversation\nimage(Winston,250,90,80,80);\nimage(Dusk,325,90,80,80);\nstroke(230, 255, 0);\nstrokeWeight(5);\nline(300,40,290,80);\ntextSize(20);\nfill(230, 255, 0);\ntext(\"Blah Blah!\",250,30);\nstroke(208, 0, 255);\nstrokeWeight(5);\nline(360,60,365,90);\ntextSize(15);\nfill(208, 0, 255);\ntext(\"Blah Blah?\",320,50);\n\n// Oh Noes\nstrokeWeight(1);\nimage(Err,135,200);\nstroke(255, 255, 255);\nfill(255, 255, 255);\ntriangle(210,180,190,180,200,200);\nrect(125,80,150,100,10);\nfill(0, 0, 0);\ntextAlign(CENTER,CENTER);\ntextSize(9);\ntext(\"OH NOES! \\n \\nPardon me folks, but \\n we are having serious \\n technical difficulties! \\n Please read the code \\n until we can sort out this \\nmess! Thank you!\", 200,130);\ntextAlign(LEFT);\n\n// Studio\nfill(235, 218, 218);\nellipse(200,0,80,80);\nfill(251, 255, 0);\nellipse(200,2,60,50);\nstrokeWeight(5);\nstroke(255, 106, 0);\nfill(255, 5, 5);\nrect(0,325,400,75);\nfill(0, 179, 255);\nnoStroke();\nellipse(365,365,50,50);\nfill(5, 120, 112);\nellipse(365,365,40,40);\nfill(255, 208, 0);\ntextSize(40);\ntext(\"5\",355,380);\nfill(128, 255, 0);\ntextSize(30);\ntext(\"BREAKING NEWS!\",5,355);\ntextSize(13);\nfill(221, 255, 0);\ntext(\"Chaos everywhere in filming studio for The KA Movie!\",5,375);\n\n// Leafers\npushMatrix();\nscale(-1,1);\ntranslate(-120,80);\nimage(Leaf,20,3,80,80);\npopMatrix();\nstroke(4, 224, 8);\nline(80,80,100,50);\nfill(4, 224, 8);\ntextSize(20);\ntext(\"PANIC!\",80,45);\n\n// More Text\nfill(255, 0, 0);\ntextSize(20);\nstroke(255, 0, 0);\nline(-20,200,50,220);\ntext(\"AHHHH!\",55,230);\nfill(255, 255, 255);\ntextSize(30);\ntext(\"CRASH!\",275,250);\n\n\n\n// You found me... congratulations... the next teaser you get won't be so kind in terms of hints... so listen carefully... ticks... change... code... 927348... backwards... 4 step equation...\n",
+    "configVersion": 0,
+    "created": "2025-04-08T07:17:31.381672Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "6090275768352768"
+  },
+  "slug": "an-update-about-the-ka-movie-breaking-news",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 22,
+  "title": "An update about The KA Movie: BREAKING NEWS! ",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "An update about The KA Movie: BREAKING NEWS! ",
+  "upVoted": false,
+  "url": "/computer-programming/an-update-about-the-ka-movie-breaking-news/4977260944736256",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

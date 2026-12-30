@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-04T00:52:24.319614Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5542340330471424",
+  "imagePath": "/computer-programming/new-program/5542340330471424/4999854755364864.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3UqpfsCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/** Thanks to THe Paradox For the buttons\n * https://www.khanacademy.org/profile/kaid_1118387647375615687087981/\n**/\nvar click = false;\nvar Button = (function(){\n    var button = function(x, y, w, h, txt){\n        this.x = x;\n        this.y = y;\n        \n        this.w = w;\n        this.h = h;\n        \n        this.txt = txt;\n    };\n    button.prototype.mouseIn = function(){\n        return mouseX > this.x && mouseX < this.x + this.w &&\n               mouseY > this.y && mouseY < this.y + this.h;\n    };\n    button.prototype.draw = function(){\n        stroke(0);\n        strokeWeight(1);\n        noStroke();\n        fill(this.mouseIn() ? color(190) : color(200));\n        rect(this.x, this.y, this.w, this.h);\n        \n        fill(0);\n        textAlign(CENTER, CENTER);\n        text(this.txt, this.x + this.w/2, this.y + this.h/2);\n    };\n    \n    return button;\n})();\n\n/*\n\n Create a button by typing\n \n var myButtonName = new Button(0, 0, 50, 50, \"Your text goes here\");\n \n the numbers at the beginning of the button are the x, y, width, and height of the button.\n \n Next, in your draw loop, type\n \n myButtonName.draw();\n \n To check if the button has been clicked, type\n \n if(myButton.mouseIn() && click){\n     println(\"I've been clicked!\");\n }\n\n */\n\nvar button1 = new Button(0, 0, 50, 50, \"Hello\");\n\ndraw = function() {\n// The Background\nbackground(0, 238, 255);\n// The Head Piece\nfill(68, 0, 255);\nnoStroke();\nbeginShape();\nvertex(236, 109);\nvertex(262, 50);\nvertex(240, 89);\nvertex(226, 89);\nvertex(184, 44);\nendShape();\n// The Head\nrect(172, 115, 118, 20);\ntriangle(247, 116, 171, 116, 216, 83);\ntriangle(291, 116, 211, 150, 246, 83);\n// The Anntennae\ntriangle(184, 98, 175, 63, 166, 89);\ntriangle(284, 98, 291, 63, 298, 89);\n    // The Eyes\n    fill(255, 0, 0, 200);\n    noStroke();\n    triangle(210, 121, 227, 104, 177, 105);\n    triangle(263, 121, 278, 104, 243, 105);\n    // The Mask\n    fill(214, 214, 214);\n    strokeWeight(1);\n    stroke(0, 0, 0);\n    quad(239, 165, 239, 122, 183, 135, 183, 154);\n    quad(239, 165, 239, 122, 280, 135, 280, 154);\n    // The Side Things\nrect(172, 134, 10, 20);\nrect(279, 134, 10, 20);\n// The Neck\n    button1.draw();\n    \n    if(button1.mouseIn() && click){\n       \n    }\n    \n    click = false;\n};\n\nmouseClicked = function() {\n    click = true;\n};",
+    "configVersion": 4,
+    "created": "2021-06-04T17:21:39.367669Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "4999854755364864"
+  },
+  "slug": "new-program",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/5542340330471424",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

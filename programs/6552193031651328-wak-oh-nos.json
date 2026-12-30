@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-18T12:39:58.456068Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_894156605561458237238214",
+    "kaid": "kaid_894156605561458237238214",
+    "nickname": "ZergLightyear",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/ZergLightyear/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6552193031651328",
+  "imagePath": "/computer-programming/wak-oh-nos/6552193031651328/4639150100103168.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJuR9eXRCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Challenge: Sunny snowy day",
+    "url": "/computing/computer-programming/programming/coloring/pc/challenge-sunny-snowy-day"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var face = function(x, y, faceSize) {\nvar eyeSize = 1/10*faceSize;\nvar mouthSize = 7/30*faceSize;\nvar a = 1/6*faceSize;\n\n\nfill(255, 255, 0);\nellipse(x, y, faceSize, faceSize);// face\nfill(17, 0, 255);\nellipse(x + a, y - a, eyeSize, eyeSize);// left eye\nellipse(x - a, y - a, eyeSize, eyeSize);// right eye\nfill(252, 0, 0);\nellipse(x, y + a, mouthSize, mouthSize);// mouth\n\n};\nvar x = 50;\nvar y = 200; \nvar score = 0;\nvar Time = 500;\nvar w = getSound(\"rpg/hit-whack\");\nvar ohnos = getImage(\"creatures/OhNoes\");\nvar ti = random(1, 10);\nvar t = floor(ti);\ndraw = function() {\nvar ri = random(1, 10);\nvar r = floor(ri);\nstroke(0, 21, 255);\n\n\nbackground(0, 0, 0);\nfill(122, 106, 34);\nrect(50, 50, 300, 300, 40);\n\nfill(92, 74, 13);\nellipse(100, 100, 50, 25);\nellipse(200, 100, 50, 25);\nellipse(300, 100, 50, 25);\nellipse(100, 200, 50, 25);\nellipse(200, 200, 50, 25);\nellipse(300, 200, 50, 25);\nellipse(100, 300, 50, 25);\nellipse(200, 300, 50, 25);\nellipse(300, 300, 50, 25);\n\nif (t === 1){\nimage(ohnos, 75, 60, 50, 50);\n}\n\nif (t === 2){\nimage(ohnos, 175, 60, 50, 50);\n}\n\nif (t === 3){\nimage(ohnos, 275, 60, 50, 50);\n}\n\nif (t === 4){\nimage(ohnos, 75, 160, 50, 50);\n}\n\nif (t === 5){\nimage(ohnos, 175, 160, 50, 50);\n}\n\nif (t === 6){\nimage(ohnos, 275, 160, 50, 50);\n}\n\nif (t === 7){\nimage(ohnos, 75, 260, 50, 50);\n}\n\nif (t === 8){\nimage(ohnos, 175, 260, 50, 50);\n}\n\nif (t === 9){\nimage(ohnos, 275, 260, 50, 50);\n}\n\nif (mouseIsPressed && mouseX < 125 && mouseX > 75 && mouseY < 113 && mouseY > 60 && t === 1){\nt = r;\nscore = score + 1;\nplaySound(w);\n}\n\nif (mouseIsPressed && mouseX < 225 && mouseX > 175 && mouseY < 113 && mouseY > 60 && t === 2){\nt = r;\nscore = score + 1;\nplaySound(w);\n}\n\nif (mouseIsPressed && mouseX < 325 && mouseX > 275 && mouseY < 113 && mouseY > 60 && t === 3){\nt = r;\nscore = score + 1;\nplaySound(w);\n}\n\nif (mouseIsPressed && mouseX < 125 && mouseX > 75 && mouseY < 213 && mouseY > 160 && t === 4){\nt = r;\nscore = score + 1;\nplaySound(w);\n}\n\nif (mouseIsPressed && mouseX < 225 && mouseX > 175 && mouseY < 213 && mouseY > 160 && t === 5){\nt = r;\nscore = score + 1;\nplaySound(w);\n}\n\nif (mouseIsPressed && mouseX < 325 && mouseX > 275 && mouseY < 213 && mouseY > 160 && t === 6){\nt = r;\nscore = score + 1;\nplaySound(w);\n}\n\nif (mouseIsPressed && mouseX < 125 && mouseX > 75 && mouseY < 313 && mouseY > 260 && t === 7){\nt = r;\nscore = score + 1;\nplaySound(w);\n}\n\nif (mouseIsPressed && mouseX < 225 && mouseX > 175 && mouseY < 313 && mouseY > 260 && t === 8){\nt = r;\nscore = score + 1;\nplaySound(w);\n}\n\nif (mouseIsPressed && mouseX < 325 && mouseX > 275 && mouseY < 313 && mouseY > 260 && t === 9){\nt = r;\nscore = score + 1;\nplaySound(w);\n}\nfill(255, 255, 255);\ntext(\"score:\" + score, 50, 50);\ntext(\"doble wake to get 2 points\", 125, 50);\n\nTime = Time - 1;\n\nif (Time === 0 || Time < 0){\nbackground(255, 255, 255);\nfill(255, 0, 0);\ntextSize(30);\ntext(\"times up you got \" + score + \" points\", 29, 200);\n\nif (mouseIsPressed && mouseX < 125 && mouseX > 75 && mouseY < 113 && mouseY > 60 && t === 1){\nt = r;\nscore = score - 1;\n}\n\nif (mouseIsPressed && mouseX < 225 && mouseX > 175 && mouseY < 113 && mouseY > 60 && t === 2){\nt = r;\nscore = score - 1;\n}\n\nif (mouseIsPressed && mouseX < 325 && mouseX > 275 && mouseY < 113 && mouseY > 60 && t === 3){\nt = r;\nscore = score - 1;\n}\n\nif (mouseIsPressed && mouseX < 125 && mouseX > 75 && mouseY < 213 && mouseY > 160 && t === 4){\nt = r;\nscore = score - 1;\n}\n\nif (mouseIsPressed && mouseX < 225 && mouseX > 175 && mouseY < 213 && mouseY > 160 && t === 5){\nt = r;\nscore = score - 1;\n}\n\nif (mouseIsPressed && mouseX < 325 && mouseX > 275 && mouseY < 213 && mouseY > 160 && t === 6){\nt = r;\nscore = score - 1;\n}\n\nif (mouseIsPressed && mouseX < 125 && mouseX > 75 && mouseY < 313 && mouseY > 260 && t === 7){\nt = r;\nscore = score - 1;\n}\n\nif (mouseIsPressed && mouseX < 225 && mouseX > 175 && mouseY < 313 && mouseY > 260 && t === 8){\nt = r;\nscore = score - 1;\n}\n}\n}; \n\n",
+    "configVersion": 0,
+    "created": "2024-07-18T12:40:33.645471Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "4639150100103168"
+  },
+  "slug": "wak-oh-nos",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "wak oh nos ",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "x2d4b3800",
+    "kaLocale": "en",
+    "nodeSlug": "coloring",
+    "relativeUrl": "/computing/computer-programming/programming/coloring",
+    "slug": "coloring",
+    "translatedTitle": "Coloring"
+  },
+  "translatedTitle": "wak oh nos ",
+  "upVoted": false,
+  "url": "/computer-programming/wak-oh-nos/6552193031651328",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

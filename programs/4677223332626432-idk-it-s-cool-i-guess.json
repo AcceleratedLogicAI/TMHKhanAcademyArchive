@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-05T18:42:38.097889Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_689041202483677885792121",
+    "kaid": "kaid_689041202483677885792121",
+    "nickname": "😆BugWarrior😆",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/BugWarrior/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4677223332626432",
+  "imagePath": "/computer-programming/idk-its-cool-i-guess/4677223332626432/4908906105978880.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvajr2nCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\nvar points = [];\nvar distances = [];\nvar pointSizes = [];\nvar sizes = [10, 8, 6, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; // For each number in this array, another node is added to the tale. The number represents the size of the node\n\nfor (var i = 0; i < sizes.length; i++) {\n    points.push(new PVector(mouseX, mouseY));\n    distances.push(sizes[i]);\n    pointSizes.push(5);\n}\n\nvar headVel = new PVector(0, 0);\nvar speed = 0;\nvar maxSpeed = 4;\ndraw = function() {\n    background(220, 220, 220);\n    \n    var mouse = new PVector(mouseX, mouseY);\n    var direction = PVector.sub(mouse, points[0]);\n    direction.normalize();\n    direction.mult(1 + speed/maxSpeed);\n    \n    if (dist(points[0].x, points[0].y, mouseX, mouseY) > maxSpeed * 10) {\n        headVel.add(direction);\n        headVel.limit(speed);\n        speed += 0.05;\n        speed = constrain(speed, 0, maxSpeed);\n    } else {\n        headVel.mult(0.9);\n        speed *= 0.9;\n        if (headVel.mag() < 0.25) {\n            headVel.set(0, 0);\n        }\n        if (speed < 0.25) {\n            speed = 0;\n        }\n    }\n    points[0].add(headVel);\n    \n    for (var i = 1; i < points.length; i++) {\n        var target = points[i - 1];\n        var current = points[i];\n        var d = dist(current.x, current.y, target.x, target.y);\n        var angle = atan2(target.y - current.y, target.x - current.x);\n        \n        if (d !== distances[i]) {\n            var biggestDist = distances[i-1] + distances[i];\n            var dx = cos(angle) * (d - biggestDist);\n            var dy = sin(angle) * (d - biggestDist);\n            current.x += dx;\n            current.y += dy;\n        }\n    }\n    \n    noStroke();\n    fill(50);\n    for (var i = 0; i < points.length; i++) {\n        ellipse(points[i].x, points[i].y, pointSizes[i], pointSizes[i]);\n    }\n    noFill();\n    strokeWeight(1);\n    stroke(0, 50);\n    for (var i = 0; i < points.length; i++) {\n        ellipse(points[i].x, points[i].y, distances[i]*2, distances[i]*2);\n    }\n};\n",
+    "configVersion": 0,
+    "created": "2024-12-04T00:52:42.307096Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        6,
+        10
+      ]
+    ],
+    "id": "4908906105978880"
+  },
+  "slug": "idk-its-cool-i-guess",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "Idk, it's cool I guess",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Idk, it's cool I guess",
+  "upVoted": false,
+  "url": "/computer-programming/idk-its-cool-i-guess/4677223332626432",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

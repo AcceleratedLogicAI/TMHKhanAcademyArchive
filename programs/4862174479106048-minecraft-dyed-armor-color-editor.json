@@ -1,0 +1,93 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2025-11-06T16:39:08.792169Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1188776231699286995947997",
+    "kaid": "kaid_1188776231699286995947997",
+    "nickname": "Electric Dolphin ⚡️🐬",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/Dolphin0002/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4862174479106048",
+  "imagePath": "/computer-programming/minecraft-dyed-armor-color-editor/4862174479106048/5985271986896896.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKe188PRCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n * I was trying to find a way to get an image for dyed leather armor in Minecraft, but I couldn't find one anywhere that allowed colors that you can't get in survival. So, I made my own.\n * To use this, adjust the values below. You can then right click the item to copy or save it! The println also gives you the number to use for the dyed_color component, so using commands you can bring the color into the game.\n**/\n\n\nvar item = \"helmet\"; // helmet, chestplate, leggings, boots, or horse\nvar dyeColor = color(160, 101, 64);\n\n\nsize(160, 160, P2D);\nnoStroke();\n\nvar imgBitmaps = {\n    helmet: [\n        \"\",\n        \"\",\n        \"\",\n        \"     aa  aa\",\n        \"    ad    fb\",\n        \"   aec    efb\",\n        \"   adc    eeb\",\n        \"   adda  bfeb\",\n        \"   ada    beb\",\n        \"   ada    bfb\",\n        \"   aeb    bfb\",\n        \"    ab    bb\"\n    ],\n    \n    chestplate: [\n        \"\",\n        \"\",\n        \" aaaaa    aaaaa\",\n        \" accda    accda\",\n        \" acddea  aecdda\",\n        \" adddceaaedddda\",\n        \" afedccecdddefa\",\n        \" bbfccceddddfbb\",\n        \"   bccdfedddb\",\n        \"   bdcdedddeb\",\n        \"   bdddfeddeb\",\n        \"   beddeddeeb\",\n        \"   bfeefeeefb\",\n        \"    bfefeefb\",\n        \"     bbbbbb\"\n    ],\n    \n    leggings: [\n        \"\",\n        \"\",\n        \"    aaaaaaab\",\n        \"   acccccddfb\",\n        \"   accdddddeb\",\n        \"   acddeeddeb\",\n        \"   acdebbfcdb\",\n        \"   a  b  b  b\",\n        \"\",\n        \"\",\n        \"   a  b  b  b\",\n        \"   aefb  befb\",\n        \"   bffb  bffb\",\n        \"   bbbb  bbbb\"\n    ],\n    \n    boots: [\n        \"\",\n        \"\",\n        \"\",\n        \"    aaa  aaa\",\n        \"   accb  accb\",\n        \"   accb  acdb\",\n        \"   acdb  addb\",\n        \"   addb  addb\",\n        \"   adeb  addb\",\n        \"   dd      de\"\n    ],\n    \n    horse: [\n        \"\",\n        \"\",\n        \"\",\n        \"           A\",\n        \"           AAB\",\n        \"          AC AB\",\n        \"         ACCACB\",\n        \"         AABZZZ\",\n        \"  DDAYXXYABZ\",\n        \" DEEBYWXVZZZ\",\n        \" AEBZVXWYZEAE\",\n        \" EBZZVXXUZBEB\",\n        \" BBBBUTTUZBBE\",\n        \" ZZZZZZZZZZZZ\"\n    ]\n};\nvar overlayBitmaps = {\n    helmet: [\n        \"\",\n        \"\",\n        \"\",\n        \"       aa\",\n        \"      acca\",\n        \"      acda\",\n        \"      adea\",\n        \"       aa\",\n        \"      0000\",\n        \"      0000\",\n        \"      0000\"\n    ],\n    \n    chestplate: [],\n    \n    leggings: [\n        \"\",\n        \"\",\n        \"\",\n        \"\",\n        \"\",\n        \"\",\n        \"\",\n        \"    aa    aa\",\n        \"   acdb  acdb\",\n        \"   addb  addb\",\n        \"    aa    aa\"\n    ],\n    \n    boots: [\n        \"\",\n        \"\",\n        \"\",\n        \"\",\n        \"\",\n        \"\",\n        \"\",\n        \"\",\n        \"\",\n        \"  a  db  ad  b\",\n        \" accdeb  aedcdb\",\n        \" addebb  bbddeb\",\n        \" abbb      bbbb\"\n    ],\n    \n    horse: []\n};\nvar palette = {\n    a: color(83),\n    b: color(53),\n    c: color(207),\n    d: color(179),\n    e: color(150),\n    f: color(115),\n    \n    A: color(206),\n    B: color(154),\n    C: color(233),\n    D: color(217),\n    E: color(197),\n    \n    T: color(64, 24, 0),\n    U: color(115, 66, 19),\n    V: color(128, 74, 21),\n    W: color(112, 41, 0),\n    X: color(128, 49, 0),\n    Y: color(149, 101, 43),\n    Z: color(52, 34, 22)\n};\nvar overlayPalette = {\n    a: color(52, 33, 21),\n    b: color(33, 21, 13),\n    c: color(149, 94, 59),\n    d: color(114, 72, 46),\n    e: color(85, 53, 33),\n    0: color(7, 4, 3)\n};\n\nbackground(0, 0);\nvar arr = imgBitmaps[item];\nvar overlayArr = overlayBitmaps[item];\nfor (var i = 0; i < arr.length; i ++) {\n    for (var j = 0; j < arr[i].length; j ++) {\n        if (palette[arr[i][j]]) {\n            fill(blendColor(palette[arr[i][j]], dyeColor, MULTIPLY));\n            // fill(palette[arr[i][j]]);\n            rect(j*10, i*10, 10, 10);\n        }\n    }\n}\nfor (var i = 0; i < overlayArr.length; i ++) {\n    for (var j = 0; j < overlayArr[i].length; j ++) {\n        if (overlayPalette[overlayArr[i][j]]) {\n            fill(overlayPalette[overlayArr[i][j]]);\n            // fill(blendColor(palette[overlayArr[i][j]], dyeColor, MULTIPLY));\n            rect(j*10, i*10, 10, 10);\n        }\n    }\n}\n\nenableContextMenu();\n\nfunction padZero(val, minLength) {\n    if (val.toString().length < minLength) {\n        var newStr = \"\";\n        for (var i = val.toString().length; i < minLength; i ++) {\n            newStr += \"0\";\n        }\n        newStr += val;\n        return newStr;\n    }\n    return val;\n}\n\nvar colorHex = \"#\" + padZero(red(dyeColor).toString(16), 2).toUpperCase() + padZero(green(dyeColor).toString(16), 2).toUpperCase() + padZero(blue(dyeColor).toString(16), 2).toUpperCase();\nvar colorNum = red(dyeColor) * 256 * 256 + green(dyeColor) * 256 + blue(dyeColor);\nprintln(\"RGB: (\" + red(dyeColor) + \", \" + green(dyeColor) + \", \" + blue(dyeColor) + \")\");\nprintln(\"HEX: \" + colorHex);\nprintln(\"dyed_color component: \" + colorNum);\n",
+    "configVersion": 4,
+    "created": "2025-11-06T16:39:08.537698Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        14,
+        27
+      ],
+      [
+        29,
+        45
+      ],
+      [
+        47,
+        62
+      ],
+      [
+        64,
+        75
+      ],
+      [
+        77,
+        92
+      ],
+      [
+        95,
+        107
+      ],
+      [
+        111,
+        123
+      ],
+      [
+        125,
+        139
+      ]
+    ],
+    "id": "5985271986896896"
+  },
+  "slug": "minecraft-dyed-armor-color-editor",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 16,
+  "title": "Minecraft dyed armor color editor",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Minecraft dyed armor color editor",
+  "upVoted": false,
+  "url": "/computer-programming/minecraft-dyed-armor-color-editor/4862174479106048",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-08-05T21:20:34.319279Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_596027547310293525018296",
+    "kaid": "kaid_596027547310293525018296",
+    "nickname": "ƒi-ęrℏ𝑦d§ / Tℏ∈S∈rp∈nτ3",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/SleepyFemboy/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5115926458351616",
+  "imagePath": "/computer-programming/a-game/5115926458351616/5612470019670016.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2Zh52LCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\nvar ClickToBegin;\n\nframeRate(30);\nnoStroke();\n\nvar player = function() {\n    this.x = 200;\n    this.y = 200;\n    this.r = 15;\n    this.speed = 15;\n    this.shield = [0]*360;\n};\nplayer.prototype.draw = function() {\n    fill(255, 0, 0);\n    ellipse(this.x, 400-this.y, this.r*2, this.r*2);\n};\nplayer.prototype.move = function(mX, mY) {\n    var a = atan2(mY-this.y, mX-this.x);\n    var move = min(this.speed, 0.2*sqrt(pow(mY-this.y,2)+pow(mX-this.x,2)));\n    this.x += move * cos(a);\n    this.y += move * sin(a);\n};\nplayer.prototype.check = function(part) {\n    return sqrt(pow(part.x-this.x,2)+pow(part.y-this.y,2)) <= this.r + part.r;\n};\nvar p = new player();\n\nvar particle = function(x, y, a) {\n    this.x = x;\n    this.y = y;\n    this.r = 2;\n    this.angle = a;\n    this.speed = 8;\n};\nvar particles = [];\nparticle.prototype.draw = function() {\n    fill(0);\n    ellipse(this.x, 400-this.y, this.r*2, this.r*2);\n};\nparticle.prototype.move = function() {\n    var move_again = false;\n    if (this.x < this.r || this.y < this.r || this.x > 400-this.r || this.y > 400-this.r) {\n        move_again = true;\n    }\n    this.x += this.speed * cos(this.angle);\n    this.y += this.speed * sin(this.angle);\n    if (move_again) {\n        //this.move();\n    }\n};\nvar bounces = 0;\nparticle.prototype.collision = function() {\n    var split = bounces % 8 === 0;\n    if (this.x < this.r) {\n        if (split) {particles.push(new particle(this.x, this.y, random(0,45)));}\n        this.angle = random(-45,0);\n    } else if (this.x > 400-this.r) {\n        if (split) {particles.push(new particle(this.x, this.y, random(135,180)));}\n        this.angle = random(180,225);\n    } else if (this.y < this.r) {\n        if (split) {particles.push(new particle(this.x, this.y, random(45,90)));}\n        this.angle = random(90,135);\n    } else if (this.y > 400-this.r) {\n        if (split) {particles.push(new particle(this.x, this.y, random(225,270)));}\n        this.angle = random(270,315);\n    } else {\n        return;\n    }\n    bounces++;\n};\nparticles.push(new particle(300,200,0));\nparticles.push(new particle(200,300,90));\nparticles.push(new particle(100,200,180));\nparticles.push(new particle(200,100,270));\n\ntextAlign(CENTER, CENTER);\ntextFont(createFont(\"Trebuchet MS\"));\ntextSize(30);\n\nvar draw = function() {\n    background(255);\n    \n    if (frameCount > 90) {\n        p.move(mouseX, 400-mouseY);\n        p.draw();\n        \n        var l = particles.length;\n        for (var i = l-1; i >= 0; i--) {\n            if (p.check(particles[i])) {\n                particles.splice(i,1);\n                p.r = 0;\n                continue;\n            }\n            \n            particles[i].draw();\n            particles[i].move();\n            if (p.r > 0) {particles[i].collision();}\n        }\n    } else {\n        p.draw();\n        for (var i = 0; i < particles.leng; i--) {\n            particles[i].draw();\n        }\n        text(floor(frameCount/30)+1, 200, 200);\n    }\n    \n    if (p.r <= 0) {\n        text(\"G A M E   O V E R\", 200, 200);\n    }\n};\n",
+    "configVersion": 4,
+    "created": "2026-08-19T02:40:20.687433Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5612470019670016"
+  },
+  "slug": "a-game",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 10,
+  "title": "A Game",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "A Game",
+  "upVoted": false,
+  "url": "/computer-programming/a-game/5115926458351616",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

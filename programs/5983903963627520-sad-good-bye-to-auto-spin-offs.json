@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-24T18:43:52.863739Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_6137073592662588829612688",
+    "kaid": "kaid_6137073592662588829612688",
+    "nickname": "🐔ƬHƎ CHICKƎӤ LOƦD🐔",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/kayla5507/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5983903963627520",
+  "imagePath": "/computer-programming/sad-good-bye-to-auto-spin-offs/5983903963627520/6566333120462848.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2ww8rQCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n * \n * Say good-bye to auto spin-offs from when you first go into a new project.\n * Now... now you have to click the spin-off button... *sniff*\n * The new Khan students won't have the experience anymore.... *sniff* *sniff*\n * The world is ending.\n * \n * First the evaluators, then kelvin and the other badges, then the backgrounds.\n * Now this.\n * \n * I am not actually sad or angry, I just like typing. :)\n * \n * If you like me. Be FOREVER on my chicken page unless you don't waaaanannnaanaa\n * \n * https://www.khanacademy.org/computer-programming/chickens/5144637580197888\n *\n**/\n\nvar x = 0;\nvar y = 15;\nvar g = createFont(\"Arial\");\n\nnoStroke();\ntextFont(g,40);\nfill(24, 101, 242);\nrect(100+x, 140+y, 200,100,20);\nfill(255, 255, 255);\ntext(\"Spin-off\", x+130,y+200);\nfill(0, 0, 0);\ntext(\"Good-Bye Auto\\nProject Spin-off\", 65, 70);\ntextSize(20);\ntext(\"From now on, we have to click\\nthe SPIN-OFF button. sayonara\", 65, 300);\n",
+    "configVersion": 4,
+    "created": "2021-05-25T19:40:52.128731Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "6566333120462848"
+  },
+  "slug": "sad-good-bye-to-auto-spin-offs",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 23,
+  "title": "Sad Good-bye to Auto Spin-offs",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Sad Good-bye to Auto Spin-offs",
+  "upVoted": false,
+  "url": "/computer-programming/sad-good-bye-to-auto-spin-offs/5983903963627520",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

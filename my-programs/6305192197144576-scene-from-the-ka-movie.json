@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-22T10:35:05.546442Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6305192197144576",
+  "imagePath": "/computer-programming/scene-from-the-ka-movie/6305192197144576/5212121560694784.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJupn9GZCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Created 7/22/24\n// Sub to my YouTube channel caleld Multzinity pls\n// sub to me:https://www.khanacademy.org/computer-programming/subpage-for-the-multiverse-hero/4953095865843712\n// Variables\n// Setup\nbackground(255, 0, 0);\n    background(0, 200, 255);\n    fill(0, 115, 0);\nrect(0,250,400,150);\n// \nvar deadAmeliaBot = function(x,y,s){\n    pushMatrix();\n    translate(x,y);\n    rotate(s);\n    noStroke();\npushStyle();\nimage(getImage(\"avatars/robot_female_1\"), 0, 229);\nfill(43, 43, 43, 100);\nrect(30, 234, 66, 121);\npopStyle();\nstroke(255, 0, 0);\nstrokeWeight(5);\nline(47, 260, 57, 272);\nline(59, 260, 44, 272);\nline(81, 260, 71, 272);\nline(71, 260, 82, 272);\nnoStroke();\npopMatrix();\n};\ndeadAmeliaBot(352, 114, 60);\ndeadAmeliaBot(91, 114, -391);\ndeadAmeliaBot(387, -8, -318);\n\ndeadAmeliaBot(-85, -22, -379);\nfill(255, 247, 0);\nfill(0, 0, 0);\ntextSize(20);\ntext(\"🎵All the Ameliabots have faded away🎵\",21,25);",
+    "configVersion": 0,
+    "created": "2024-07-22T22:31:53.011898Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5212121560694784"
+  },
+  "slug": "scene-from-the-ka-movie",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 7,
+  "title": "SCENE FROM THE KA MOVIE",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "SCENE FROM THE KA MOVIE",
+  "upVoted": false,
+  "url": "/computer-programming/scene-from-the-ka-movie/6305192197144576",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

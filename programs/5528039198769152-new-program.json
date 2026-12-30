@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-08-09T21:02:23.220125Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_6124248961738102959071776",
+    "kaid": "kaid_6124248961738102959071776",
+    "nickname": "𝓒𝕙𝕣𝕚𝕤 𝘚ŧudîos‬",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/ChrisCodingStudios12/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5528039198769152",
+  "imagePath": "/computer-programming/new-program/5528039198769152/5922633816162304.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3ljvfoCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n\nsmooth();\nvar a = 0;\nvar up=0;\nvar speed=5;\nvar Size=10;\nvar up2=0;\nvar t = 0;\nvar p = 0;\nvar di1=0;\nvar di2=0;\nvar program = function(){\n    background(153, 153, 153);\n    text(\"Program Here\",111,181);\n    noStroke();\n    rect(0-di2/2,0-di2/2,400+di2,400+di2);\n    di2=lerp(di2,-400,0.08);\n\n};\nvar logo = function(){\n    background(0, 0, 0);\n    fill(255, 255, 255);\n    textSize(50);\n    text(\"ℂ𝕙𝕣𝕚𝕤 𝘚tudios\",54,215+up2);\n\n    \n    var g = get();\n    background(255, 255, 255);\n    a+=speed;\n    for(var i = 0; i < Size-t; i++){\n    if(a<90){\n    fill(74+i*2-Size/2+a, 74+i*2-Size/3+a, 74+i*2-Size/3+a*2);\n    } else {\n        fill(168, 168, 168);\n    }\n    noStroke();\n    rect(a+i,90,i,136);}\n    if(a>350){\n        speed=-5;\n    }\n    if(a<-1){\n        Size+=50;\n    }\n    var g2=get();\n    if(g2){\n        g2.mask(g);\n    }\n    if(Size>1000){\n        t=600;\n        \n    }\n    if(Size > 3000){\n        up-=10;\n    }\n    if(Size > 4500){\n        Size+=-50;\n    }\n    if(up<-213){\n        up=-213;\n        up2=lerp(up2,-15,0.08);\n    }\n    if(up2<-13){\n        p+=20;\n\n    }\n    if(p>800){\n        di1+=20;\n    }\n    background(255, 255, 255);\n    stroke(0, 0, 0);\n    line(0,200,p,200);\n    fill(0, 0, 0);\n    textSize(30);\n    text(\"Presents...\",141,449+up-up2);\n    image(g2,0,0);\n    fill(0, 0, 0);\n    ellipse(200,200,di1,di1);\n};\ndraw = function() {\n    if(di1<800){\n   logo();\n     }else {program();}\n};",
+    "configVersion": 4,
+    "created": "2021-08-10T06:55:25.490983Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5922633816162304"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 3,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/5528039198769152",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

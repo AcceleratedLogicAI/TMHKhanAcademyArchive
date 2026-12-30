@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-12-19T15:42:02.816188Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_553656479258879622339276",
+    "kaid": "kaid_553656479258879622339276",
+    "nickname": "LeaferStudios",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/LeaferStudios/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4924266766188544",
+  "imagePath": "/computer-programming/countdown/4924266766188544/4514654694981632.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIObg9PfCAw",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n<!-- \nNew Year Countdown by @LeaferStudios \n\nEDIT: \nfixed the text overflow, thanks Fer Fer@D7D7D7D7\n-->\n<html>\n<head>\n    <meta charset=\"utf-8\">\n    <title>Countdown</title>\n    <link href=\"https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&family=Fira+Sans:wght@500&&family=Material+Icons&display=swap\" rel=\"stylesheet\">\n    <style>\n        html,\n        body {\n            background-color: #FFF;\n            font-family: \"Roboto\", arial;\n            margin: 0;\n            user-select: none;\n            animation: 1.5s forwards os;\n        }\n\n        @keyframes os {\n            0% {\n                opacity: 0;\n            }\n\n            50% {\n                opacity: 0;\n            }\n\n            100% {\n                opacity: 1;\n            }\n        }\n\n        h1 {\n            font-family: \"Fira Sans\", arial;\n            font-weight: 400;\n            font-size: 63px;\n        }\n\n        #ed {\n            display: block;\n        }\n\n        #ed.on {\n            display: none;\n        }\n\n        #txt {\n            position: fixed;\n            bottom: 0;\n            left: 0;\n            padding-left: 25px;\n            color: rgb(89, 89, 89);\n        }\n\n        :focus {\n            outline: none;\n        }\n\n        input {\n            height: 36px;\n            font-family: \"Roboto\", arial;\n            padding: 0 16px;\n            border: 2px solid gainsboro;\n            width: 200px;\n            transition: all 0.1s;\n            margin-right: 5px;\n        }\n\n        button {\n            background-color: rgb(109, 186, 78);\n            color: #FFF;\n            font-family: \"Roboto\", arial;\n            padding: 0 15px;\n            height: 38px;\n            border: 2px solid rgb(109, 186, 78);\n            cursor: pointer;\n            transition: all 0.1s;\n        }\n\n        button:hover {\n            background-color: rgb(74, 163, 36);\n            border: 2px solid rgb(74, 163, 36);\n        }\n\n        #de {\n            display: none;\n        }\n\n        input[data-state=\"invalid\"] {\n            border-color: rgb(237, 55, 0);\n        }\n\n        input[data-state=\"valid\"] {\n            border-color: rgb(3, 219, 89);\n        }\n\n        #ct {\n            width: 250px;\n        }\n\n        a {\n            color: rgb(21, 184, 9);\n            text-decoration: underline;\n        }\n\n        a:hover {\n            color: rgb(18, 140, 7);\n            cursor: pointer;\n        }\n\n        #iz {\n            position: absolute;\n            top: 110px;\n            right: 40px;\n            width: 190px;\n            z-index: 0;\n        }\n    </style>\n</head>\n\n<body>\n    <div id=\"de\" style=\"overflow:hidden; padding: 50px;\">\n        <h1 id=\"ct\">Loading...</h1>\n\n        <p id=\"txt\"></p>\n\n        <img src=\"https://upload.wikimedia.org/wikipedia/commons/3/37/Clock.gif\" id=\"iz\">\n    </div>\n    <div id=\"ed\" style=\"text-align: center;overflow: hidden;padding: 96px 0;\">\n        <h1 style=\"margin-bottom: 16px;\" onclick=\"save();\">Countdown</h1>\n        <input id=\"yearInput\" placeholder=\"Enter countdown year here...\" />\n        <button onclick=\"submit();\">Submit</button>\n    </div>\n    <script type=\"application/javascript\">\n        function runDate(year) {\n            var countDownDate = new Date(`Jan 1, ${year} 00:00:00`).getTime();\n            var x = setInterval(function() {\n                var now = new Date().getTime(),\n                    distance = countDownDate - now,\n                    days = Math.floor(distance / (1000 * 60 * 60 * 24)),\n                    hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),\n                    minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)),\n                    seconds = Math.floor((distance % (1000 * 60)) / 1000);\n\n                document.getElementById(\"ct\").innerHTML = `D<span style=\"color:rgb(69, 156, 31);\">${days}</span> H<span style=\"color:rgb(23, 186, 42);\">${hours}</span><br/>M<span style=\"color:rgb(56, 189, 70);\">${minutes}</span> S<span style=\"color:rgb(26, 212, 35);\">${seconds}</span>`;\n\n\n                if (distance < 0) {\n                    clearInterval(x);\n                    document.getElementById(\"ct\").innerHTML = `Time's up!`;\n                }\n            }, 1000);\n            document.getElementById(\"txt\").innerHTML = `Countdown <span onclick=\"save();\">to</span> ${year} by <a href=\"https://www.khanacademy.org/profile/kaid_553656479258879622339276/projects\" target=\"_blank\">LeaferStudios</a>`;\n        }\n\n        var input = document.querySelector('input')\n\n        input.addEventListener('input', function(evt) {\n            var value = input.value;\n            if (!value) {\n                input.dataset.state = '';\n                return;\n            }\n\n            var trimmed = value.trim();\n\n            if (!isNaN(trimmed) && trimmed) {\n                input.dataset.state = 'valid';\n            } else if (isNaN(trimmed)) {\n                input.dataset.state = 'invalid';\n            } else {\n                input.dataset.state = 'invalid;'\n            }\n        });\n\n        function submit() {\n            if (input.dataset.state === \"valid\") {\n                document.getElementById(\"de\").style.display = \"block\";\n                document.getElementById(\"ed\").classList.toggle(\"on\");\n                runDate(document.getElementById(\"yearInput\").value);\n            } else {\n                alert(\"Please submit a number.\");\n            }\n        }\n    </script>\n    <script>\n        /**(^^)**/\n    </script>\n    <script src=\"https://cdnjs.cloudflare.com/ajax/libs/html2canvas/0.4.1/html2canvas.js\"></script>\n    <script type>\n        /** \n         *   Save function by Bluebird@Birdwatcher03 \n         **/\n        //{\n    var save = function(){\n        html2canvas(document.body,{\n            onrendered: function(canvas) {\n                b64Img = canvas.toDataURL();\n                window.top.postMessage(b64Img, \"https://www.khanacademy.org/\");\n            },\n            allowTaint : false,\n            useCORS: true,\n            width:450,\n            height:450,\n        });\n    };\n    \n        //}\n    </script>\n</body>\n\n</html>\n",
+    "configVersion": 4,
+    "created": "2021-12-20T15:26:29.976511Z",
+    "editorType": "ace_webpage",
+    "folds": [],
+    "id": "4514654694981632"
+  },
+  "slug": "countdown",
+  "spinoffCount": 3,
+  "sumVotesIncremented": 62,
+  "title": "Countdown",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Countdown",
+  "upVoted": false,
+  "url": "/computer-programming/countdown/4924266766188544",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

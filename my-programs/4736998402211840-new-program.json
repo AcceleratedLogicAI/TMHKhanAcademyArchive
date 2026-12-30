@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-01-25T15:12:04.856656Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4736998402211840",
+  "imagePath": "/computer-programming/new-program/4736998402211840/4776041181659136.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMOY5oi1CAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/** Variables **/\n// Setup\nframeRate(100);\n// Time\nvar time = 0;\nvar speed = 1;\nvar maxTime = 10000;\n// Video\nvar scene = 1;\n// Logo\nvar fade = 0;\nvar turn = 468;\n/** Draw Function **/\ndraw = function() {\n    // Time Setup\n    time = time + speed;\n    // Keeps Scenes Going\n    if (time >= 0 && time <= 300){\n        scene = 1;\n    }\n    if (time >= 300 && time <= 600){\n        scene = 2;\n    }\n    // Scenes\n    if (scene === 1){\n    //\nbackground(0, 0, 0);\nnoFill();\nstrokeWeight(5);\nstroke(255, 0, 0);\narc(300, 300, width, height/5, turn, 223);\nturn = turn - 3;\n// The Text\nfill(0, 204, 255, fade);\ntextSize(height/20);\ntext(\"The Multiverse Hero\", width/2 - height/5, height/2);\nfill(0, 204, 255, fade - 300);\ntextSize(height/25);\ntext(\"Presents\", width/2 - 50, height/2 + 100);\nif (turn >= 100){\n    fade = fade + 3;\n}\n\n\n    //\n    }\n    if (scene === 2){\n        background(0, 0, 0);\n    }\n    // Line with Time\n    strokeWeight(5);\n    stroke(255, 255, 255);\n    for (var i = 0; i <= 600; i = i + width/time){\n        point(i, 500);\n    }\n    fill(255, 255, 255);\n    textSize(20);\n    text(time + \"/\" + maxTime, 20, 520);\n    \n};",
+    "configVersion": 4,
+    "created": "2022-01-25T15:38:20.439954Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        24,
+        45
+      ]
+    ],
+    "id": "4776041181659136"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/4736998402211840",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

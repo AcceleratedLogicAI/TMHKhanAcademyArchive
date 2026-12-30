@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-18T13:33:21.43947Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5019307124113408",
+  "imagePath": "/computer-programming/can-720p-work-on-ka/5019307124113408/5220483107045376.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJuRiKH1CAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "println(\"https://www.khanacademy.org/computer-programming/can-720p-work-on-ka/5019307124113408?width=1280&height=720&editor=no\")\n;\nprintln(\"W\" + width);\nprintln(\"H\" + height);\nbackground(255, 255, 255);\n\n/**\nStarted 7/8/24\n**/\n// Variables\nframeRate(60);\nvar rightPressed = false;\nvar leftPressed = false;\nvar upPressed = false;\nvar downPressed = false;\nvar keys = [];\nvar charSpeed = 2;\nvar charX = 177;\nvar charY = 145;\nvar charW = 20;\nvar charH = 20;\nvar colW = 90;\nvar colH = 40;\nvar colX = 200;\nvar colY = 200;\n\n// Draw\ndraw = function() {\n    var collision = function(colX, colY, colW, colH){\nthis.colX = colX;\nthis.colY = colY;\nthis.colW = colW;\nthis.colH = colH;\ncollision.prototype.draw = function() {\n    rect(this.colX, this.colY, this.colW, this.colH);\n};\ncollision.prototype.collide = function() {\n    // TOP\n    if (charY + charH >= this.colY &&  charY + charH <= this.colY + charSpeed &&  charX + charW >= colX && charX <= colX + this.colW){\n        charY = this.colY - charH;\n    } else {\n        charSpeed = 2;\n    }\n    // Bottom\n    if (charY >= this.colY + this.colH && charY <= this.colY + this.colH && charX + charW >= this.colX && charX <= this.colX + this.colW){\n        charY = this.colY + this.colH+charSpeed;\n    } else {\n        charSpeed = 2;\n    }\n    // Left\n    if (charX + charW >= this.colX &&  charX + charW <= this.colX + charSpeed &&  charY + charH >= this.colY && charY <= this.colY + this.colH){\n        charX = this.colX - charW;\n    } else {\n        charSpeed = 2;\n    }\n    // Right\n    if (charX >= this.colX + this.colW && charX <= this.colX + this.colW && charY + charH >= this.colY && charY <= this.colY + this.colH){\n        charX = this.colX + this.colW+charSpeed;\n    } else {\n        charSpeed = 2;\n    }\n};\n};\nvar collision1 = new collision(20, 20, 20, 20);\n    keyPressed = function() {keys[keyCode] = true;};\n   keyReleased = function(){keys[keyCode] = false;};\n    background(255, 0, 0);\n    noStroke();\n    // Movement Ifs\n    fill(255, 0, 0);\nrect(charX, charY, 1920, 1080);\n    if (keys[UP] === true) {\n        upPressed = true;\n    } else {\n        upPressed = false;\n    }\n    \n    if (keys[DOWN] === true) {\n        downPressed = true;\n    } else {\n        downPressed = false;\n    }\n    \n    if (keys[LEFT] === true) {\n        leftPressed = true;\n    } else {\n        leftPressed = false;\n    }\n    \n    if (keys[RIGHT] === true) {\n        rightPressed = true;\n    } else {\n        rightPressed = false;\n    }\n    //Movement\n    if (upPressed === true){\n        charY -= charSpeed;\n    }\n    if (downPressed === true){\n        charY += charSpeed;\n    }\n    if (rightPressed === true){\n        charX += charSpeed;\n    }\n    if (leftPressed === true){\n        charX -= charSpeed;\n    }\n  \n   \n    // Character\n    fill(0, 0, 0);\n    rect(charX, charY, charW, charH);\n    fill(255, 255, 255);\n    \n    collision1.draw();\n    collision1.collide();\n\n};\n",
+    "configVersion": 0,
+    "created": "2024-07-21T19:33:57.766982Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5220483107045376"
+  },
+  "slug": "can-720p-work-on-ka",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Can 720p work on KA????",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Can 720p work on KA????",
+  "upVoted": false,
+  "url": "/computer-programming/can-720p-work-on-ka/5019307124113408",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

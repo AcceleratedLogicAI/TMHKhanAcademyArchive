@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-11-09T15:45:47.454448Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_565064446382644511974643",
+    "kaid": "kaid_565064446382644511974643",
+    "nickname": "Dandelion Fire Coding",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/Nar07/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-science/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5870654836490240",
+  "imagePath": "/computer-programming/newtons-method/5870654836490240/5307704883068928.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIPBxeq2Cgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n    An assignment in my calculus textbook to make a program that finds the zeroes of a function using Newton's method. The textbook wanted me to do it on my calculator, but coding on a TI-84 is _so_ time-consuming. Javascript FTW.\n    \n    Currently, I have f(x) = sec(x) - 1.1, and the derivative as sec(x)tan(x). \n    \n    IF YOU CHANGE THE FUNCTION, YOU MUST INPUT THE CORRECT DERIVATIVE OR YOUR ANSWER WILL BE INCORRECT. If I feel like it, I may make a function that estimates the derivative so that you don't have to calculate it.\n    \n    Wikipedia on the method: \n    https://en.wikipedia.org/wiki/Newton%27s_method\n**/\nvar newX = 1;// Set this to a value of x you believe is close to the zero you want to find.\n\nprintln(\"Press any key or click the canvas to generate a value of x closer to a zero.\");\nrandom();\n\n// Define your function\nfunction f (x){\n    return (1/Math.cos(x)) - 1.1;\n}\n\n// Define the derivative of your function\nfunction fPrime (x){\n    return (1/Math.cos(x))*Math.tan(x);\n}\n\n// Newton's method. Poor Newton, he had to do this by hand, no easy Javascript\nfunction newtonMethod (func, deriv, x0){\n    var xn = x0,// x sub n\n        yn = func(xn),// y sub n\n        m = deriv(xn);// Slope of tangent line at x sub n.\n    xn = xn - (yn/m);// This value of x will be between the zero and the former value of x.\n\n    return xn;// Return the final value of x sub n.\n}\n\n// UI\nfunction keyPressed (){\n    newX = newtonMethod(f, fPrime, newX);\n    println(newX);\n}\n\nfunction mouseClicked (){\n    newX = newtonMethod(f, fPrime, newX);\n    println(newX);\n}\n\nfill(0);\ntextSize(35);\ntextAlign(CENTER);\ntext(\"Newton's Method\", width/2, 50);\ntextSize(25);\ntext(\"Calculate Zeroes of a Function\", width/2, 80);\n\n",
+    "configVersion": 4,
+    "created": "2021-11-09T15:45:47.466524Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5307704883068928"
+  },
+  "slug": "newtons-method",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "Newton's Method",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "x301707a0",
+    "kaLocale": "en",
+    "nodeSlug": "computer-science",
+    "relativeUrl": "/computing/computer-science",
+    "slug": "computer-science",
+    "translatedTitle": "Computer science theory"
+  },
+  "translatedTitle": "Newton's Method",
+  "upVoted": false,
+  "url": "/computer-programming/newtons-method/5870654836490240",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

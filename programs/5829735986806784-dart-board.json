@@ -1,0 +1,69 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-12-01T13:18:31.594093Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_6274972287089481385230991",
+    "kaid": "kaid_6274972287089481385230991",
+    "nickname": "Cameron Hoskins",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/Cameronhoskins8/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5829735986806784",
+  "imagePath": "/computer-programming/dart-board/5829735986806784/6438573723140096.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIP10sOtCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//background//\nbackground(140, 94, 53);\nvar board =function(){\n//outer edge//\n\nfill(0, 0, 0);\nellipse(200,200,290,290);\n\n//inner edge//\n\nfill(47, 97, 0);\narc(200,200,230,230,0,18);\nfill(194, 2, 2);\narc(200,200,230,230,18,36);\nfill(47, 97, 0);\narc(200,200,230,230,36,54);\nfill(194, 2, 2);\narc(200,200,230,230,54,72);\nfill(47, 97, 0);\narc(200,200,230,230,72,90);\nfill(194, 2, 2);\narc(200,200,230,230,90,108);\nfill(47, 97, 0);\narc(200,200,230,230,108,126);\nfill(194, 2, 2);\narc(200,200,230,230,126,144);\nfill(47, 97, 0);\narc(200,200,230,230,144,162);\nfill(194, 2, 2);\narc(200,200,230,230,162,180);\nfill(47, 97, 0);\narc(200,200,230,230,180,198);\nfill(194, 2, 2);\narc(200,200,230,230,198,216);\nfill(47, 97, 0);\narc(200,200,230,230,216,234);\nfill(194, 2, 2);\narc(200,200,230,230,234,252);\nfill(47, 97, 0);\narc(200,200,230,230,252,270);\nfill(194, 2, 2);\narc(200,200,230,230,270,288);\nfill(47, 97, 0);\narc(200,200,230,230,288,306);\nfill(194, 2, 2);\narc(200,200,230,230,306,324);\nfill(47, 97, 0);\narc(200,200,230,230,324,342);\nfill(194, 2, 2);\narc(200,200,230,230,342,360);\n\n//base//\n\nfill(255, 255, 255);\narc(200,200,200,200,0,18);\nfill(0, 0, 0);\narc(200,200,200,200,18,36);\nfill(255, 255, 255);\narc(200,200,200,200,36,54);\nfill(0, 0, 0);\narc(200,200,200,200,54,72);\nfill(255, 255, 255);\narc(200,200,200,200,72,90);\nfill(0, 0, 0);\narc(200,200,200,200,90,108);\nfill(255, 255, 255);\narc(200,200,200,200,108,126);\nfill(0, 0, 0);\narc(200,200,200,200,126,144);\nfill(255, 255, 255);\narc(200,200,200,200,144,162);\nfill(0, 0, 0);\narc(200,200,200,200,162,180);\nfill(255, 255, 255);\narc(200,200,200,200,180,198);\nfill(0, 0, 0);\narc(200,200,200,200,198,216);\nfill(255, 255, 255);\narc(200,200,200,200,216,234);\nfill(0, 0, 0);\narc(200,200,200,200,234,252);\nfill(255, 255, 255);\narc(200,200,200,200,252,270);\nfill(0, 0, 0);\narc(200,200,200,200,270,288);\nfill(255, 255, 255);\narc(200,200,200,200,288,306);\nfill(0, 0, 0);\narc(200,200,200,200,306,324);\nfill(255, 255, 255);\narc(200,200,200,200,324,342);\nfill(0, 0, 0);\narc(200,200,200,200,342,360);\n\n\n\n//base//\n\nfill(255, 255, 255);\narc(200,200,200,200,0,18);\nfill(0, 0, 0);\narc(200,200,200,200,18,36);\nfill(255, 255, 255);\narc(200,200,200,200,36,54);\nfill(0, 0, 0);\narc(200,200,200,200,54,72);\nfill(255, 255, 255);\narc(200,200,200,200,72,90);\nfill(0, 0, 0);\narc(200,200,200,200,90,108);\nfill(255, 255, 255);\narc(200,200,200,200,108,126);\nfill(0, 0, 0);\narc(200,200,200,200,126,144);\nfill(255, 255, 255);\narc(200,200,200,200,144,162);\nfill(0, 0, 0);\narc(200,200,200,200,162,180);\nfill(255, 255, 255);\narc(200,200,200,200,180,198);\nfill(0, 0, 0);\narc(200,200,200,200,198,216);\nfill(255, 255, 255);\narc(200,200,200,200,216,234);\nfill(0, 0, 0);\narc(200,200,200,200,234,252);\nfill(255, 255, 255);\narc(200,200,200,200,252,270);\nfill(0, 0, 0);\narc(200,200,200,200,270,288);\nfill(255, 255, 255);\narc(200,200,200,200,288,306);\nfill(0, 0, 0);\narc(200,200,200,200,306,324);\nfill(255, 255, 255);\narc(200,200,200,200,324,342);\nfill(0, 0, 0);\narc(200,200,200,200,342,360);\n\n// inner inner edge\n\nfill(47, 97, 0);\narc(200,200,130,130,0,18);\nfill(194, 2, 2);\narc(200,200,130,130,18,36);\nfill(47, 97, 0);\narc(200,200,130,130,36,54);\nfill(194, 2, 2);\narc(200,200,130,130,54,72);\nfill(47, 97, 0);\narc(200,200,130,130,72,90);\nfill(194, 2, 2);\narc(200,200,130,130,90,108);\nfill(47, 97, 0);\narc(200,200,130,130,108,126);\nfill(194, 2, 2);\narc(200,200,130,130,126,144);\nfill(47, 97, 0);\narc(200,200,130,130,144,162);\nfill(194, 2, 2);\narc(200,200,130,130,162,180);\nfill(47, 97, 0);\narc(200,200,130,130,180,198);\nfill(194, 2, 2);\narc(200,200,130,130,198,216);\nfill(47, 97, 0);\narc(200,200,130,130,216,234);\nfill(194, 2, 2);\narc(200,200,130,130,234,252);\nfill(47, 97, 0);\narc(200,200,130,130,252,270);\nfill(194, 2, 2);\narc(200,200,130,130,270,288);\nfill(47, 97, 0);\narc(200,200,130,130,288,306);\nfill(194, 2, 2);\narc(200,200,130,130,306,324);\nfill(47, 97, 0);\narc(200,200,130,130,324,342);\nfill(194, 2, 2);\narc(200,200,130,130,342,360);\n\n//inner base\n\nfill(255, 255, 255);\narc(200,200,110,110,0,18);\nfill(0, 0, 0);\narc(200,200,110,110,18,36);\nfill(255, 255, 255);\narc(200,200,110,110,36,54);\nfill(0, 0, 0);\narc(200,200,110,110,54,72);\nfill(255, 255, 255);\narc(200,200,110,110,72,90);\nfill(0, 0, 0);\narc(200,200,110,110,90,108);\nfill(255, 255, 255);\narc(200,200,110,110,108,126);\nfill(0, 0, 0);\narc(200,200,110,110,126,144);\nfill(255, 255, 255);\narc(200,200,110,110,144,162);\nfill(0, 0, 0);\narc(200,200,110,110,162,180);\nfill(255, 255, 255);\narc(200,200,110,110,180,198);\nfill(0, 0, 0);\narc(200,200,110,110,198,216);\nfill(255, 255, 255);\narc(200,200,110,110,216,234);\nfill(0, 0, 0);\narc(200,200,110,110,234,252);\nfill(255, 255, 255);\narc(200,200,110,110,252,270);\nfill(0, 0, 0);\narc(200,200,110,110,270,288);\nfill(255, 255, 255);\narc(200,200,110,110,288,306);\nfill(0, 0, 0);\narc(200,200,110,110,306,324);\nfill(255, 255, 255);\narc(200,200,110,110,324,342);\nfill(0, 0, 0);\narc(200,200,110,110,342,360);\n\n//center//\n\nnoStroke();\nfill(47, 97, 0);\nellipse(200,200,25,25);\nfill(194, 2, 2);\nellipse(200,200,10,10);\n\n//text//\nfill(255, 255, 255);\ntextSize(18);\ntext(\"20\",170,80);\ntext(\"1\",210,80);\ntext(\"18\",240,90);\ntext(\"4\",280,110);\ntext(\"13\",300,145);\ntext(\"6\",320,185);\ntext(\"10\",315,225);\ntext(\"15\",305,260);\ntext(\"2\",287,295);\ntext(\"17\",250,320);\ntext(\"3\",217,330);\ntext(\"19\",173,333);\ntext(\"7\",140,325);\ntext(\"16\",100,300);\ntext(\"8\",85,265);\ntext(\"11\",67,230);\ntext(\"14\",63,190);\ntext(\"9\",80,153);\ntext(\"12\",95,115);\ntext(\"5\",135,90);\n\n};\nvar dart = function(){  var t = random(0, 300);\n var u = random(0, 300);\n var v = random(0, 300);\nif ( t , u === 200){ text(\"Bullseye!\", 200,200);}\n noStroke();\n fill(194, 194, 194); rect(t,u,35,2);\nfill(t, u, v);\nrect(t+35,u-5,80,12);\n};\n\nboard();\ndart();\ndart();\ndart();\n",
+    "configVersion": 4,
+    "created": "2021-12-06T12:36:39.167093Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        2,
+        257
+      ],
+      [
+        258,
+        266
+      ]
+    ],
+    "id": "6438573723140096"
+  },
+  "slug": "dart-board",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 8,
+  "title": "dart board",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "dart board",
+  "upVoted": false,
+  "url": "/computer-programming/dart-board/5829735986806784",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

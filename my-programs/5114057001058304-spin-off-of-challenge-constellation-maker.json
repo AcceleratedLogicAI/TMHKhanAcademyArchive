@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-09-12T14:03:03.761143Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5114057001058304",
+  "imagePath": "/computer-programming/spin-off-of-challenge-constellation-maker/5114057001058304/5319487300091904.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKP30uaKCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Challenge: Constellation Maker",
+    "url": "/computing/computer-programming/programming/arrays/pc/challenge-constellation-maker"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var xPositions = [];\nvar yPositions = [];\n\nbackground(9, 5, 59);\nvar drawStars = function() {\n    \n    \n    imageMode(CENTER);\n    for (var i = 0; i < yPositions.length; i++) {\n        noStroke();\n        ellipse(xPositions[i], yPositions[i], 1, 1);\n    }\n};\n\ndraw = function() {\n\nmouseDragged = function(){\n        xPositions.push(mouseX);\n        yPositions.push(mouseY);\n        drawStars();};\n        \n    \n};\nmouseDragged = function(){\nprintln(xPositions);};",
+    "configVersion": 4,
+    "created": "2022-09-12T14:40:51.688075Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5319487300091904"
+  },
+  "slug": "spin-off-of-challenge-constellation-maker",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"Challenge: Constellation Maker\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "x54f8c602",
+    "kaLocale": "en",
+    "nodeSlug": "arrays",
+    "relativeUrl": "/computing/computer-programming/programming/arrays",
+    "slug": "arrays",
+    "translatedTitle": "Arrays"
+  },
+  "translatedTitle": "Spin-off of \"Challenge: Constellation Maker\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-challenge-constellation-maker/5114057001058304",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

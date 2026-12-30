@@ -1,0 +1,73 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-10T14:44:56.848198Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5198393460604928",
+  "imagePath": "/computer-programming/spin-off-of-graphic/5198393460604928/6541395374325760.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3clP2dCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//based off of movie Raya and the Last Dragon\n\nbackground(0, 255, 255);\n//ground{\nfill(7, 168, 7);\nnoStroke();\nrect(0, 157, width, 250);\n//}\n//The Sun{\nfill(255, 255, 0);\nellipse(20, 20, 70, 70);\n//}\n//The Clouds{\nfill(255, 255, 255);\nellipse(220, 20, 70, 20);\nellipse(130, 64, 100, 20);\n//}\n//blade{\nfill(156, 156, 156);\n\n//}\n//Shadow{\nfill(0, 0, 0);\nquad(145, 273, 274, 273, 384, 172, 321, 158);\n//}\n//clothes{\n\nfill(180,0,0);\nquad(240, 140, 160, 140, 140, 275, 275, 275);\n//}\n\n//hair{\nnoStroke();\nfill(0);\ntriangle(160, 140, 200, 82, 240, 140);\n//}\n\n//head{\nnoStroke();\nfill(190, 115, 30);\nellipse(200, 115, 35, 35);\nrect(192, 125, 15, 15);\n//}\n\n//hat{\nnoStroke();\nfill(204, 150, 0);\nellipse(200, 100, 100, 25);\ntriangle(190, 100, 200, 80, 210, 100);\n//}\n\n",
+    "configVersion": 4,
+    "created": "2021-06-10T14:57:33.806412Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        3,
+        7
+      ],
+      [
+        17,
+        20
+      ],
+      [
+        21,
+        24
+      ]
+    ],
+    "id": "6541395374325760"
+  },
+  "slug": "spin-off-of-graphic",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"Graphic\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"Graphic\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-graphic/5198393460604928",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-06T13:29:06.257938Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_868862302296985534725580",
+    "kaid": "kaid_868862302296985534725580",
+    "nickname": "Mr. JPrograms",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/jprograms/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5941171781550080",
+  "imagePath": "/computer-programming/galaxies/5941171781550080/4662365412507648.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNvM7e7GCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var numStars = 2000;\nvar numGalaxies = 3;\ncolorMode(HSB);\n\nvar galaxies = new Array(numGalaxies);\nfor(var i = 0; i < galaxies.length; i++){\n    galaxies[i] = [random(width), random(height), random(-1, 1), random(-1, 1)];\n}\nvar stars = new Array(numStars);\nvar arms = 5;\nfor(var i = 0; i < stars.length; i++){\n    var j = i%numGalaxies;\n    var gx = galaxies[j][0];\n    var gy = galaxies[j][1];\n    var f = i/numGalaxies;\n    var d = 2+f/10;\n    var a = (f%arms)*360/arms+f/10+random(2, d);\n    var a2 = a-80;\n    stars[i] = [gx+cos(a)*d, gy+sin(a)*d, cos(a2)+galaxies[j][2], sin(a2)+galaxies[j][3]];\n}\n\nbackground(0);\nstroke(255);\nstrokeWeight(2);\nvar draw = function() {\n    fill(0, 0, 0, 10);\n    rect(0, 0, width, height);\n    for(var i = 0; i < stars.length; i++){\n        stroke((i%numGalaxies)*255/numGalaxies, 100, 255);\n        var x = stars[i][0];\n        var y = stars[i][1];\n        var vx = stars[i][2];\n        var vy = stars[i][3];\n        point(x, y);\n        for(var j = 0; j < galaxies.length; j++){\n            var gx = galaxies[j][0];\n            var gy = galaxies[j][1];\n            var d = dist(x, y, gx, gy);\n            d*=d;\n            stars[i][2]+=(gx-x)/d;\n            stars[i][3]+=(gy-y)/d;\n        }\n        stars[i][0]+=stars[i][2];\n        stars[i][1]+=stars[i][3];\n    }\n    \n    for(var i = 0; i < galaxies.length; i++){\n        stroke((i%numGalaxies)*255/numGalaxies, 255, 255);\n        var x = galaxies[i][0];\n        var y = galaxies[i][1];\n        ellipse(x, y, 5, 5);\n        for(var j = 0; j < galaxies.length; j++){\n            var gx = galaxies[j][0];\n            var gy = galaxies[j][1];\n            var d = 0.1+dist(x, y, gx, gy);\n            d*=d;\n            galaxies[i][2]+=(gx-x)/d;\n            galaxies[i][3]+=(gy-y)/d;\n        }\n        galaxies[i][0]+=galaxies[i][2];\n        galaxies[i][1]+=galaxies[i][3];\n    }\n};",
+    "configVersion": 0,
+    "created": "2026-02-15T02:25:44.37015Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        10,
+        19
+      ]
+    ],
+    "id": "4662365412507648"
+  },
+  "slug": "galaxies",
+  "spinoffCount": 3,
+  "sumVotesIncremented": 27,
+  "title": "Galaxies",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Galaxies",
+  "upVoted": false,
+  "url": "/computer-programming/galaxies/5941171781550080",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

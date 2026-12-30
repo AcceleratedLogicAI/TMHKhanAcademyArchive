@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-03T19:40:14.37731Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1145736347967321566976221",
+    "kaid": "kaid_1145736347967321566976221",
+    "nickname": "Phi",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/programming3d/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": true,
+  "id": "5216542968987648",
+  "imagePath": "/computer-programming/live-vote-counter/5216542968987648/4544520844689408.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP30sI2iCQw",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n<!--\nthis has cool animation so it's not too bad...\n-->\n<html>\n    <head>\n        <meta charset=\"utf-8\">\n        <title>Live vote counter</title>\n        <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\">\n        <link href=\"https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@500&display=swap\" rel=\"stylesheet\">\n        <style>\n            body {\n                display: flex;\n                justify-content: center;\n                align-items: center;\n                width: 100vw;\n                height: 100vh;\n                background: black;\n                overflow: hidden;\n            }\n            \n            .counter {\n                font-family: 'Roboto Mono', monospace;\n                font-size: 200px;\n                color: white;\n            }\n        </style>\n    </head>\n    <body>\n        <div class=\"counter\"></div>\n    </body>\n    <script type>\n        var id = \"5216542968987648\";\n        var url = \"https://www.khanacademy.org/api/internal/scratchpads/\" + id + \"?projection={\\\"sumVotesIncremented\\\":1}\";\n        \n        function getJSON(url, callback) {\n            if (!getJSON.index) getJSON.index = 0;\n            getJSON.index++;\n            const script = document.createElement(\"script\");\n            function realCallback() {\n                callback(...arguments);\n                script.remove();\n            }\n            getJSON[\"c\" + getJSON.index] = realCallback;\n            script.src = url + (url.match(/\\?/) ? \"&\" : \"?\") + \"callback=getJSON.c\" + getJSON.index;\n            document.body.appendChild(script);\n        }\n        \n        var counter = document.querySelectorAll(\".counter\")[0];\n        \n        var updateAnimation = [\n            { fontSize: '200px' },\n            { fontSize: '250px', offset: 0.5 },\n            { fontSize: '200px' },\n        ];\n        \n        var updateAnimationTiming = {\n            duration: 700,\n            easing: 'ease',\n        };\n        \n        getJSON(url, function(data) {\n            counter.textContent = data.sumVotesIncremented - 1;\n        });\n        \n        var interval = setInterval(getJSON, 4000, url, (data) => {\n            if (counter.textContent == data.sumVotesIncremented) return;\n            counter.textContent = data.sumVotesIncremented;\n            counter.animate(\n                updateAnimation,\n                updateAnimationTiming,\n            );\n        });\n        \n        // <script> restart button\n    </script>\n</html>\n",
+    "configVersion": 4,
+    "created": "2021-06-04T13:10:48.052788Z",
+    "editorType": "ace_webpage",
+    "folds": [],
+    "id": "4544520844689408"
+  },
+  "slug": "live-vote-counter",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 216,
+  "title": "Live vote counter",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Live vote counter",
+  "upVoted": false,
+  "url": "/computer-programming/live-vote-counter/5216542968987648",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

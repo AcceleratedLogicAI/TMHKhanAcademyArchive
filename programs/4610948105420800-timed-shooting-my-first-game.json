@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-21T18:37:08.897048Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_7500540694222150489044752",
+    "kaid": "kaid_7500540694222150489044752",
+    "nickname": "⚽//I'M BOB (JESUS LOVES YOU)",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/yoboi1234/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4610948105420800",
+  "imagePath": "/computer-programming/timed-shooting-my-first-game/4610948105420800/5877801107767296.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJufoLSYCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/******************************************************************************************\nRANKS :) \n1st try \nGold 3\n2-3try \nGold 2\n4th try (Avg)\nGold 1\n5th try\nSilver 3\n6-8th try\nSilver 2\n9th try\nSilver 1\n10+ tries  \nBronze\n\n\n(The Winner List)\n(Will be updated every Won Wed Fri)\nI'm Bob ;)\nBearkirb314-2nd try \nKatherine-idk try\nBoazon#Insane (offline) 3rd try \nDuck(Duke) idk try \n*******************************************************************************************/\n/**The Code**/\nvar size1 = 50;\nvar size2 = 50;\nvar same = 150;\n\ndraw = function() {\n    background(156, 156, 156);\n    //person/rect \n    fill(168, 10, 10);\n    rect(mouseX-25,100,size1 ,size1);\n    if (mouseIsPressed){\n    ellipse (mouseX,same,10,10);\n    same+=7;\n    } \n    //target\n    ellipse(200,390,10,10);\n    if (same<400&&same>390&&mouseX<205&&mouseX>195){\n        background(255, 255, 255);\n        textSize(30);\n        text(\"YOU TIMED IT!!!\",100,111);\n        textSize(20);\n        text(\"Make a spin-off to be added\\nto the winners list\",20,300);\n        text(\"move ur mouse\\ndown to exit \",20,200);\n        text(\"click here to restart\\n      ⬇\",112,361);\n    }\n    if (same>407){\n        background(0, 0, 0);\n        textSize(40);\n        text(\"You went to far\",75,185);\n        textSize(20);\n        text(\"Click here to try again\\n          ⬇\",94,352);\n    }\n};\n",
+    "configVersion": 0,
+    "created": "2024-09-03T14:02:55.270046Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        31,
+        58
+      ]
+    ],
+    "id": "5877801107767296"
+  },
+  "slug": "timed-shooting-my-first-game",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 11,
+  "title": "Timed Shooting (My first game)",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Timed Shooting (My first game)",
+  "upVoted": false,
+  "url": "/computer-programming/timed-shooting-my-first-game/4610948105420800",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

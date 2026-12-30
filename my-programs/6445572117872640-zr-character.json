@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-09-21T13:01:33.727443Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6445572117872640",
+  "imagePath": "/computer-programming/zr-character/6445572117872640/4925583963570176.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNej68a5Cww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// --- Player State & Settings ---\nvar px = 200;\nvar py = 200;\nvar playerSpeed = 3.5;\nvar bodySize = 65;\nvar handSize = 24;\n\n// Input Tracking\nvar keys = [];\n\n// Punching State\nvar isPunching = false;\nvar punchProgress = 0;\nvar activeHand = 0; // Alternates between 0 (left) and 1 (right)\n\n// --- Event Handlers ---\nkeyPressed = function() {\n    keys[keyCode] = true;\n};\n\nkeyReleased = function() {\n    keys[keyCode] = false;\n};\n\n// --- Main Loop ---\ndraw = function() {\n    // Canvas Background\n    background(112, 158, 68);\n\n    // Movement (WASD: W=87/119, A=65/97, S=83/115, D=68/100, plus Arrow keys)\n    if (keys[87] || keys[119] || keys[UP]) {\n        py -= playerSpeed;\n    }\n    if (keys[83] || keys[115] || keys[DOWN]) {\n        py += playerSpeed;\n    }\n    if (keys[65] || keys[97] || keys[LEFT]) {\n        px -= playerSpeed;\n    }\n    if (keys[68] || keys[100] || keys[RIGHT]) {\n        px += playerSpeed;\n    }\n\n    // Keep player within canvas bounds\n    px = constrain(px, bodySize / 2, width - bodySize / 2);\n    py = constrain(py, bodySize / 2, height - bodySize / 2);\n\n    // Punch Trigger (Spacebar = 32)\n    if (keys[32] && !isPunching) {\n        isPunching = true;\n        punchProgress = 0;\n        if (activeHand === 0) {\n            activeHand = 1;\n        } else {\n            activeHand = 0;\n        }\n    }\n\n    // Animate Punch\n    var leftOffset = 0;\n    var rightOffset = 0;\n\n    if (isPunching) {\n        punchProgress += 0.15;\n        var punchExtension = sin(punchProgress * 180) * 25;\n\n        if (activeHand === 0) {\n            leftOffset = punchExtension;\n        } else {\n            rightOffset = punchExtension;\n        }\n\n        if (punchProgress >= 1) {\n            isPunching = false;\n            punchProgress = 0;\n        }\n    }\n\n    // Aim toward mouse location\n    var angle = atan2(mouseY - py, mouseX - px);\n\n    // Render Character\n    pushMatrix();\n    translate(px, py);\n    rotate(angle);\n\n    // Style configuration matching character image\n    stroke(55, 50, 45);\n    strokeWeight(4);\n    fill(248, 203, 128);\n\n    // Hands\n    ellipse(22 + leftOffset, -22, handSize, handSize);\n    ellipse(22 + rightOffset, 22, handSize, handSize);\n\n    // Main Body\n    ellipse(0, 0, bodySize, bodySize);\n\n    popMatrix();\n};",
+    "configVersion": 4,
+    "created": "2026-09-21T13:03:52.236889Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "4925583963570176"
+  },
+  "slug": "zr-character",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "ZR Character",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "ZR Character",
+  "upVoted": false,
+  "url": "/computer-programming/zr-character/6445572117872640",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

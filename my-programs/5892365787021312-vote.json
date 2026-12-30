@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-07T00:02:13.01455Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5892365787021312",
+  "imagePath": "/computer-programming/vote/5892365787021312/5595533282328576.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2MteK7Cgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\nWant to make a Transformers Show?\nhttps://www.khanacademy.org/computer-programming/transformers-the-series-poster/5379286057828352**/\n// The Text\nfill(0, 0, 0);\ntextSize(50);\ntext(\"Vote For Your Favorite\\n Transformers Character\", 20, 40);\n// The Autobot Sign\nvar sat = function(x, y, s){\npushMatrix();\ntranslate(x, y);\nscale(s);\n// The Top Right\nfill(255, 0, 0);\nnoStroke();\nbeginShape();\nvertex(538, 158);\nvertex(555, 155);\nvertex(562, 208);\nvertex(536, 263);\nvertex(502, 269);\nvertex(500, 228);\nvertex(522, 210);\nendShape(CLOSE);\n// The Right Side Mask\nbeginShape();\nvertex(559, 222);\nvertex(559, 325);\nvertex(512, 357);\nvertex(517, 297);\nvertex(545, 286);\nvertex(535, 269);\nendShape(CLOSE);\npopMatrix();\n};\nvar at = function(x, y, s){\npushMatrix();\ntranslate(x, y);\nscale(s);\n// The Top\nstrokeWeight(30);\nstroke(255, 0, 0);\nnoFill();\narc(450, 171, 103, -55, 1, 180);\nfill(255, 0, 0);\nline(501, 173, 454, 193);\nline(399, 171, 443, 193);\n// The Top Left\nfill(255, 0, 0);\nnoStroke();\nbeginShape();\nvertex(346, 149);\nvertex(375, 155);\nvertex(378, 191);\nvertex(420, 220);\nvertex(421, 267);\nvertex(385, 265);\nvertex(342, 204);\nendShape(CLOSE);\n\n// The Nose\nbeginShape();\nvertex(436, 261);\nvertex(471, 259);\nvertex(489, 203);\nvertex(451, 229);\nvertex(421, 203);\nendShape(CLOSE);\nrect(434, 240, 40, 50);\n// The Left Side Mask\nbeginShape();\nvertex(344, 222);\nvertex(380, 264);\nvertex(378, 284);\nvertex(413, 296);\nvertex(413, 357);\nvertex(378, 325);\nendShape(CLOSE);\n// The Top of the Mouth\nbeginShape();\nvertex(427, 276);\nvertex(416, 297);\nvertex(416, 344);\nvertex(425, 352);\nvertex(439, 325);\nvertex(470, 325);\nvertex(481, 353);\nvertex(495, 344);\nvertex(492, 299);\nvertex(480, 279);\nvertex(479, 297);\nvertex(428, 297);\nendShape();\n// The Bottom Mouth\nquad(441, 333, 467, 333, 479, 360, 426, 360);\npopMatrix();\n// Right Side\nsat(x - 15, y, 1);\n};\nat(20, 20, 1);\n// The Decepticon Sign\nvar dn = function(x, y, s){\npushMatrix();\ntranslate(x, y);\nscale(s);\n// The Left Mask Part\nfill(106, 45, 163);\nnoStroke();\ntriangle(196, 296, 122, 188, 126, 254);\n// The Right Mask Part\ntriangle(213, 296, 268, 188, 265, 254);\n// The Main Thing\nbeginShape();\nvertex(284, 154);\nvertex(204, 300);\nvertex(77, 107);\nvertex(70, 45);\nvertex(86, 93);\nvertex(143, 100);\nvertex(168, 153);\nvertex(196, 183);\nvertex(216, 157);\nvertex(236, 103);\nvertex(277, 95);\nvertex(295, 42);\nendShape();\n// The Head Piece\nbeginShape();\nvertex(168, 139);\nvertex(144, 35);\nvertex(181, 95);\nvertex(212, 94);\nvertex(248, 30);\nvertex(216, 132);\nvertex(196, 171);\nendShape();\n// The Eyes\nfill(255, 0, 247);\ntriangle(265, 166, 226, 221, 218, 182);\ntriangle(128, 164, 177, 221, 175, 182);\n// The Four Rectangles\npushMatrix();\nrotate(10);\nfill(255, 255, 255);\nrect(132, 103, 50, 5);\nrect(142, 116, 50, 5);\nrotate(-20);\nrect(187, 182, 50, 5);\nrect(194, 170, 50, 5);\npopMatrix();\n// Head thing\ntriangle(194, 137, 200, 110, 184, 109);\n};\ndn(20, 116, 1);\n",
+    "configVersion": 4,
+    "created": "2021-06-07T00:13:36.817289Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5595533282328576"
+  },
+  "slug": "vote",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "Vote!",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Vote!",
+  "upVoted": false,
+  "url": "/computer-programming/vote/5892365787021312",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

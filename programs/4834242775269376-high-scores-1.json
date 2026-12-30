@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-12-19T01:15:09.180239Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_639291037700385781852565",
+    "kaid": "kaid_639291037700385781852565",
+    "nickname": "Gray Wolf 🐺",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/grantjenkins/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4834242775269376",
+  "imagePath": "/computer-programming/high-scores-1/4834242775269376/4799404684918784.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIPb_ZbLCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n\nHigh Scores Example # 1\nGray Wolf, December 2021\n\n@Summary\nThis example shows how to setup a highscores screen with the high scores sorted by highest to lowest.\n\nTry changing soem of the scores to see the sorting in action.\n\n@Game_Examples\nThis makes up part of my game examples. I'm hoping to make a bunch of small programs that focus on just one or two items that form some part of a game.\n\nAll of my game examples can be found in my subpage under the Tutorials section (see subscribe link at the bottom of the comments).\n\n@Subscribe\nWant to be notified when I create a new program? Sub here:\nhttps://www.khanacademy.org/cs/gray-wolf/4876588413698048\n\n**/\n\n//list of all the high scores (in any order)\nvar highscores = [\n    {\n        name: \"Daredevil\",\n        score: 88\n    },\n    {\n        name: \"Wolverine\",\n        score: 36\n    },\n    {\n        name: \"Black Panther\",\n        score: 27\n    },\n    {\n        name: \"Storm\",\n        score: 22\n    },\n    {\n        name: \"Elektra\",\n        score: 18\n    },\n    {\n        name: \"Deadpool\",\n        score: 170\n    },\n    {\n        name: \"Doctor Strange\",\n        score: 31\n    },\n    {\n        name: \"Star Lord\",\n        score: 27\n    },\n    {\n        name: \"Ant-Man\",\n        score: 26\n    },\n    {\n        name: \"Wasp\",\n        score: 386\n    }\n];\n\n//sorts the high scores by highest score\nhighscores.sort(function(a, b) {\n    return b.score - a.score;\n});\n\n//displays the scoreboard\nvar scoreboard = function() {\n    //I put everything within pushStyle/popStyle so that it\n    //doesn't change any of the styling (textAlign for example)\n    //in the rest of the program\n    pushStyle();\n    \n        //heading\n        textAlign(CENTER, TOP);\n        textSize(40);\n        fill(20);\n        text(\"High Scores\", 300, 40);\n\n        //names and scores\n        textAlign(RIGHT);\n        textSize(20);\n        fill(20);\n\n        //loop through each of the high scores\n        //note that the y value is increased by i * 35\n        //this will move each score down 35 pixels\n        for(var i = 0; i < highscores.length; i++) {\n            text(highscores[i].name, 335, 125 + i * 35);\n            text(highscores[i].score, 395, 125 + i * 35);\n        }\n    \n    popStyle();\n};\n\n//run the scoreboard\nscoreboard();\n\n",
+    "configVersion": 4,
+    "created": "2021-12-19T01:19:24.890387Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "4799404684918784"
+  },
+  "slug": "high-scores-1",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 30,
+  "title": "High Scores # 1",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "High Scores # 1",
+  "upVoted": false,
+  "url": "/computer-programming/high-scores-1/4834242775269376",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

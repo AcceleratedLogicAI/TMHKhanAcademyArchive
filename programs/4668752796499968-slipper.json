@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-06-10T13:27:16.833663Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_118200642580684707997327",
+    "kaid": "kaid_118200642580684707997327",
+    "nickname": "Eisa S.‭‮",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/EisaS.KA/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4668752796499968",
+  "imagePath": "/computer-programming/slipper/4668752796499968/6352888795938816.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOu_y8alCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "pushMatrix();\n\ntranslate(0,-90);\n\nbackground(217, 217, 217);\n\n\nfill(110, 110, 110);\nstroke(54, 54, 54);\nrect(161, 194, 100, 201, 40);\nellipse(221, 238, 10, 10);\n\nnoFill();\nstrokeWeight(2);\nrect(98, 137, 403, 312, 10);\n\nstroke(64, 62, 64);\nstrokeWeight(18);\nline( 171, 290, 224, 238);\nline( 248, 290, 224, 238);\npopMatrix();\n\npushMatrix();\n\ntranslate(589, -90);\nscale(-1.0, 1.0);\n\nfill(110, 110, 110);\nstroke(54, 54, 54);\nstrokeWeight(1);\nrect(161, 194, 100, 201, 40);\nellipse(221, 238, 10, 10);\n\nstroke(64, 62, 64);\nstrokeWeight(18);\nline( 171, 290, 224, 238);\nline( 248, 290, 224, 238);\n\n\npopMatrix();\n\n\nfill(61, 61, 61);\n\n\ntext(\"ADDA\", 195, 279);\ntext(\"ADDA\", 360, 279);\n\ntextSize(20);\ntext(\"A\", 206, 255);\ntext(\"A\", 371, 255);\n\n\ntextSize(50);\ntext(\"SLIPPER\", 192, 418);\ntextSize(15);\ntext(\"FLIP-FLOP EDITION\", 230, 448);\n\ntext(\"MAGAZINE SIZE\", 52, 520);\ntext(\"RANGE\", 52, 552);\ntext(\"DAMAGE\", 52, 585);\n\ntext(\"2\", 238, 518);\ntext(\"10 M\", 348, 552);\ntext(\"85%\", 465, 585);\n\nfill(0, 224, 30);\nrect(185, 504, 43, 20);\nrect(185, 536, 159, 20);\nrect(185, 568, 274, 20);\n\n\nstroke(20, 20, 20);\nnoFill();\nrect(185, 504, 320, 20);\nrect(185, 536, 320, 20);\nrect(185, 568, 320, 20);\n\n//Type of Damage caused: EMOTIONAL DAMAGE",
+    "configVersion": 4,
+    "created": "2024-06-10T17:53:31.478585Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "6352888795938816"
+  },
+  "slug": "slipper",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 14,
+  "title": "Slipper",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Slipper",
+  "upVoted": false,
+  "url": "/computer-programming/slipper/4668752796499968",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

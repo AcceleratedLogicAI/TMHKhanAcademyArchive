@@ -1,0 +1,82 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-20T00:13:39.500431Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5698314469556224",
+  "imagePath": "/computer-programming/why-i-did-this/5698314469556224/6410484687749120.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvO49KPCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "WIP - SS",
+    "url": "/computer-programming/wip-ss/5646701350535168"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Sub for free FPS \n// https://www.khanacademy.org/computer-programming/subpage-for-the-multiverse-hero/4953095865843712\n// Sub to my Youtube Channel called Multzinity for a free RTX 4090.\n// jshint ignore:start\n// Variables\nvar rtD = 1; // Change the density of light\n\nvar t = 0;\nvar f = this.__frameRate;\nvar bolt = function(x, y, x1, y1, s, c1, c2, c3, s){\nthis.x = x1  + random(0, 600);\nthis.y = y1  + random(0, 600);\nthis.x1 = x1;\nthis.y1 = y1;\nthis.s = s;\nthis.c1 = c1;\nthis.c2 = c2;\nthis.c3 = c3;\nthis.s = s;\n};\nbolt.prototype.rand = function(){};\nbolt.prototype.draw = function() {\n    fill(0, 255, 4);\n    strokeWeight(this.s);\n    stroke(this.c1, this.c2, this.c3);\n    line(this.x, this.y, this.x1, this.y1);\n    line(this.x, this.y, this.x1 + random(this.x1, 0), this.y1);\n    \n};\ndraw = function() { \n    {var rArray = [\"never\"];}\n    background(0, 0, 0);\nfor (var i = 0; i <= rtD; i++){\n    var bolt1 = new bolt(0, 0, 0, 0, 255, random(0,255), random(255, 0),random(255, 0), random(1,50));\n    bolt1.draw();}\n    rtD += 5;\n        fill(255, 255, 255);\n        textSize(20);\n        text(this.__frameRate +\"FPS\", 20, 20);\n        \n        if (this.__frameRate <= 30){\n            background(255, 0, 0);\n        bolt.prototype.draw = function() {\n            i = 10;\n            fill(this.c1, this.c2, this.c3);\n    text(rArray, this.x, this.y);\n    \n};\nfor (var i = 0; i <= 20; i++){\n    var bolt1 = new bolt(0, 0, 0, 0, 255, random(0,255), random(255, 0),random(255, 0), random(1,50));\n    bolt1.draw();}\n    fill(255, 255, 255);\n        text(\"Sigma\" +\"FPS\", 20, 20);\n\n      }\n};\n",
+    "configVersion": 0,
+    "created": "2024-07-30T16:33:53.234283Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        9,
+        19
+      ],
+      [
+        21,
+        28
+      ],
+      [
+        32,
+        34
+      ],
+      [
+        42,
+        47
+      ]
+    ],
+    "id": "6410484687749120"
+  },
+  "slug": "why-i-did-this",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 4,
+  "title": "Why I did this...",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Why I did this...",
+  "upVoted": false,
+  "url": "/computer-programming/why-i-did-this/5698314469556224",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

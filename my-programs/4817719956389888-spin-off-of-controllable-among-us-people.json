@@ -1,0 +1,82 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-12-01T23:30:05.414807Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4817719956389888",
+  "imagePath": "/computer-programming/spin-off-of-controllable-among-us-people/4817719956389888/5798794488758272.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIO1jbbHCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Spin-off of \"Controllable Among us people.\"",
+    "url": "/computer-programming/spin-off-of-controllable-among-us-people/5569269361229824"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\nStarted 5/10/2021\nLog\nDay 1 5/10/2021\nDidn't do much\nDay 2 5/11/2021\nCafeteria and Title Screenalmost finished and Khan Assassain and Doctor Zeus joined \nDay 3 5/12/2021\nAdmin Done\n**/\nvar pressed = []; keyPressed = function() { pressed[keyCode] = pressed[key.toString().toLowerCase()] = true; }; keyReleased = function() { pressed[keyCode] = pressed[key.toString().toLowerCase()] = false; };\nnoStroke();\n// The Chracter Variables\nvar x = 68;\nvar y = 136;\nvar colX = 143;\nvar colY = 200;\nvar colW = 454;\nvar colH = 391;\n\nvar direction = \"l\";\n// Game Vars\nvar scene = \"cafe\";\n// The Functions\nvar dead = function(){\nfill(255,0,0);\nrect(191,252,27,28,21);\nrect(194,277,9,15,10);\nrect(208,277,9,15,10);\nfill(255, 255, 255);\nrect(200,241,9,12,10);\nellipse(201,242,6,6);\nellipse(209,242,6,6);\n};\nvar player = function(){\n// The Body\nfill(255, 0, 0);\nrect(x, y, 27, 41, 21);\n// The Feet\nrect(x + 3, y + 37, 9, 15, 10);\nrect(x + 16, y + 37, 9, 15, 10);\n// The Backpack\nrect(x - 8, y + 7, 11, 22, 10);\n// The Glass\nfill(0, 255, 255);\nrect(x + 16, y + 11, 14, 8);\n};\nvar table = function(cx, cy){\n// The Tabletop\nstroke(0, 0, 0);\nstrokeWeight(5);\nfill(255, 255, 255);\nrect(cx + 294, cy + 225, 150, 150, 20);\n// The Plates\nellipse(cx + 405, cy + 340, 60, 60);\nellipse(cx + 405, cy + 340, 40, 40);\nellipse(cx + 331, cy + 340, 60, 60);\nellipse(cx + 331, cy + 340, 40, 40);\n// Big One\nellipse(cx + 366, cy + 272, 90, 90);\nellipse(cx + 366, cy + 272, 70, 70);\n// Chicken\nfill(255, 255, 255);\nrect(cx + 367, cy + 263, 20, 10, 20);\nfill(122, 23, 23);\nellipse(cx + 348, cy + 271, 50, 30);\nnoStroke();\n};\nvar comp = function(x, y){\nfill(92, 92, 92);\nrect(x + 140, y + 20, 70, 90);\nfill(19, 176, 10);\nstroke(0, 0, 0);\nstrokeWeight(5);\nrect(x + 150, y + 20, 50, 50, 20);\nfill(209, 198, 198);\nrect(x + 155, y + 76, 40, 15);\nnoStroke();\n\n};\ndraw = function() {\n// The Background\nbackground(115, 16, 10);\n// Key Statements\nif(pressed[LEFT]||pressed[65]){\ndirection = \"l\";\nx--;\n}\nif (pressed[DOWN]||pressed[83]) {\n    y++;\n}  \nif (pressed[UP] || pressed[87]) { \n    y--; \n    \n} \n \nif (pressed[RIGHT]||pressed[68]) { \ndirection = \"r\";\nx++; \n}  \n// This changes its direction\nif (direction === \"r\"){\nplayer = function(){\n// The Body\nfill(255, 0, 0);\nrect(x, y, 27, 41, 21);\n// \nrect(x + 3, y + 37, 9, 15, 10);\nrect(x + 16,y+37,9,15,10);\nrect(x-8,y+7,11,22,10);\n// The Glass\nfill(0, 255, 255);\nrect(x + 16, y + 11,14,8);\n};\n}\nif (direction === \"l\"){\nplayer = function(){\n// The Body\nfill(255, 0, 0);\nrect(x, y, 27, 41, 21);\n// The Feet\nrect(x + 3, y + 37, 9, 15, 10);\nrect(x + 16, y + 37, 9, 15, 10);\n// The Backpack\nrect(x + 25, y + 7, 11, 22, 10);\n// The Glass\nfill(0, 255, 255);\nrect(x + -4, y + 11,14,8);\n};\n}\nif (scene === \"cafe\"){\n// Character Wall Collisons\nif (x <= 0){\n    x = x + 1;\n}\nif (x >= 600){\n    x = x - 1;\n}\nif (y >= 600){\n    y = y - 1;\n}\nif (y <= 48){\nscene = \"com\";\n}\n// Collisons\nif (y >= colY && y <= colY + 1 && x >= colX && x <= colX + colW){\n    y = colY;\n}\nif (x >= colX  && x <= colX + 1 && y >= colY && y <= 391){\nx = colX;\n}\nif (x >= 453 && y <= 391 && y >= 229 && x <= 454){\nx = 454;\n}\nif (x <= 454 && x >= 143 && y <= 391 && y >= 390){\ny = 391;\n}\n\n// The Player\nplayer();\n// The Table\nnoStroke();\nfill(87, 85, 85);\nrect(158, 397, 309, -154);\nfill(19, 176, 10);\nstroke(0, 0, 0);\nstrokeWeight(5);\nrect(168, 258, 290, 119);\nnoStroke();\n// The X and Y\ntext(x, 20, 20);\ntext(y, 44, 20);\n// The Computers\ncomp(20, 20);\ncomp(90, 20);\ncomp(155, 20);\n}\n// Comm room\nif (scene === \"com\"){\n//\nbackground(255, 0, 0);\n}\n};\n",
+    "configVersion": 4,
+    "created": "2021-12-02T16:27:44.340601Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        24,
+        33
+      ],
+      [
+        34,
+        46
+      ],
+      [
+        47,
+        67
+      ],
+      [
+        68,
+        79
+      ]
+    ],
+    "id": "5798794488758272"
+  },
+  "slug": "spin-off-of-controllable-among-us-people",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"Controllable Among us people.\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"Controllable Among us people.\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-controllable-among-us-people/4817719956389888",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

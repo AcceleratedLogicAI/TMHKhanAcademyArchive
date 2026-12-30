@@ -1,0 +1,73 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-04T17:02:03.255072Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1826046083730180486895887",
+    "kaid": "kaid_1826046083730180486895887",
+    "nickname": "Cookie #KeepKASocial",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/Cookie09/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6399124046266368",
+  "imagePath": "/computer-programming/psyduck/6399124046266368/6550927933095936.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvdgv-uCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/** \n For Jonathan's Pokemon event\n**/\n   \n   \n   var x=128,y=138,pixelSize=5;\n  \n   var Pokemon=[\n    \n    \"              b  b                 \",\n    \"              b bb bb              \",\n    \"          bbb  bb bb               \",\n    \"         baaabbbbb                 \",\n    \"        baabbaaaabb                \",\n    \"       bccbaaaaaaaab               \",\n    \"       bccdaaaaccaaab              \",\n    \"       bcdbaaacddcabab             \",\n    \"        bcdbbadbddbacab            \",\n    \"        bcbeebbddcbaaab            \",\n    \"        bbeefeebcccaaaab           \",\n    \"       bfeeeeeffbcbaaaab           \",\n    \"       beeeeffbbbbccaab            \",\n    \"        bffffbcccccccb             \",\n    \"         bbbbaaacccccbbbb          \",\n    \"        bbcaaaaaaccccbccb          \",\n    \"       beebcaaaaccccbccb           \",\n    \"        beebbcccccbbbbb            \", \n    \"         bbccbbbbbfcb              \",\n    \"           bb bccccb               \",\n    \"               bbbb                \"\n\n   \n   //quackboom\n   \n   \n   \n   \n   \n   ];\n   var colors = {\n  \n    \"a\": color(255, 208, 0),//yellow\n    \"b\": color(0, 0, 0),//black\n    \"c\": color(207, 177, 4),//darker yellow \n    \"d\": color(255, 255, 255),//white \n    \"e\": color(207, 186, 93),//light brown\n    \"f\": color(148, 129, 52)//darker brown\n\n    \n    \n}; \nfor(var ro = 0; ro < Pokemon.length; ro++) {\n        \n        for(var col = 0; col < Pokemon[ro].length; col++) {\n            var character = Pokemon[ro][col];\n            \n            fill(colors[character]);\n            stroke(colors[character]);\n            if(character !== \"#\") {\n            \n            //noStroke();\n            rect(x + col * pixelSize, y + ro * pixelSize, pixelSize, pixelSize);\n            \n            }\n        }\n    }",
+    "configVersion": 4,
+    "created": "2024-08-05T23:51:14.975057Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        7,
+        38
+      ],
+      [
+        39,
+        50
+      ],
+      [
+        51,
+        65
+      ]
+    ],
+    "id": "6550927933095936"
+  },
+  "slug": "psyduck",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 13,
+  "title": "Psyduck",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Psyduck",
+  "upVoted": false,
+  "url": "/computer-programming/psyduck/6399124046266368",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

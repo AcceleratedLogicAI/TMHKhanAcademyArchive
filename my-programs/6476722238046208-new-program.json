@@ -1,0 +1,85 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-11-14T16:27:18.162972Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6476722238046208",
+  "imagePath": "/computer-programming/new-program/6476722238046208/5754434803908608.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgLvCttHACww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "strokeWeight(2);\n// Base Player\n{\npushMatrix();\ntranslate(100, 100);\nscale(2);\nfill(58, 125, 0);\n// Backpack\nrect(-10.75, -15, 20, 10, 20);\n// Ellipse\nellipse(0, 0, 20, 20);\n// Gloves\nellipse(10, 15, 5, 5);\nellipse(-10, 15, 5, 5);\npopMatrix();\n}\n// Right Punch Player\n{\npushMatrix();\n\ntranslate(200, 100);\nscale(2);\nfill(58, 125, 0);\n// Backpack\nrect(-10.75, -15, 20, 10, 20);\n// Ellipse\nellipse(0, 0, 20, 20);\n// Gloves\nellipse(10, 15, 5, 5);\nellipse(-10, 25, 5, 5);\npopMatrix();\n}\n// Left Punch Player\n{\npushMatrix();\n\ntranslate(300, 100);\nscale(2);\nfill(58, 125, 0);\n// Backpack\nrect(-10.75, -15, 20, 10, 20);\n// Ellipse\nellipse(0, 0, 20, 20);\n// Gloves\nellipse(10, 25, 5, 5);\nellipse(-10, 15, 5, 5);\npopMatrix();\n}\n\n// Base Player\n{\npushMatrix();\ntranslate(100, 200);\nscale(2);\nfill(0, 115, 255);\n// Backpack\nrect(-10.75, -15, 20, 10, 20);\n// Ellipse\nellipse(0, 0, 20, 20);\n// Gloves\nellipse(10, 15, 5, 5);\nellipse(-10, 15, 5, 5);\npopMatrix();\n}\n// Right Punch Player\n{\npushMatrix();\n\ntranslate(200, 200);\nscale(2);\nfill(0, 115, 255);\n// Backpack\nrect(-10.75, -15, 20, 10, 20);\n// Ellipse\nellipse(0, 0, 20, 20);\n// Gloves\nellipse(10, 15, 5, 5);\nellipse(-10, 25, 5, 5);\npopMatrix();\n}\n// Left Punch Player\n{\npushMatrix();\n\ntranslate(300, 200);\nscale(2);\nfill(0, 115, 255);\n// Backpack\nrect(-10.75, -15, 20, 10, 20);\n// Ellipse\nellipse(0, 0, 20, 20);\n// Gloves\nellipse(10, 25, 5, 5);\nellipse(-10, 15, 5, 5);\npopMatrix();\n}\n\n// Base Player\n{\npushMatrix();\ntranslate(100, 300);\nscale(2);\nfill(255, 0, 0);\n// Backpack\nrect(-10.75, -15, 20, 10, 20);\n// Ellipse\nellipse(0, 0, 20, 20);\n// Gloves\nellipse(10, 15, 5, 5);\nellipse(-10, 15, 5, 5);\npopMatrix();\n}\n// Right Punch Player\n{\npushMatrix();\n\ntranslate(200, 300);\nscale(2);\nfill(255, 0, 0);\n// Backpack\nrect(-10.75, -15, 20, 10, 20);\n// Ellipse\nellipse(0, 0, 20, 20);\n// Gloves\nellipse(10, 15, 5, 5);\nellipse(-10, 25, 5, 5);\npopMatrix();\n}\n// Left Punch Player\n{\npushMatrix();\n\ntranslate(300, 300);\nscale(2);\nfill(255, 0, 0);\n// Backpack\nrect(-10.75, -15, 20, 10, 20);\n// Ellipse\nellipse(0, 0, 20, 20);\n// Gloves\nellipse(10, 25, 5, 5);\nellipse(-10, 15, 5, 5);\npopMatrix();\n}",
+    "configVersion": 0,
+    "created": "2025-01-21T16:01:49.280179Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        17,
+        31
+      ],
+      [
+        33,
+        47
+      ],
+      [
+        50,
+        63
+      ],
+      [
+        65,
+        79
+      ],
+      [
+        81,
+        95
+      ],
+      [
+        98,
+        111
+      ]
+    ],
+    "id": "5754434803908608"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/6476722238046208",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

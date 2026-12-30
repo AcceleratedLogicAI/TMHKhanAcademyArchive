@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2018-07-26T01:36:12.880141Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1088685075013843225245914",
+    "kaid": "kaid_1088685075013843225245914",
+    "nickname": "Ӿɛהּσהּ",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/xenon27/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6011707178909696",
+  "imagePath": "/computer-programming/will-there-be-new-avatars/6011707178909696/5673385510043648.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJK32vPWCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//having these as avatars would actually be really cool. =)\nvar kaLogo = function(x,y,s,col){\n    pushMatrix();\n    translate(x,y);\n    scale(s/100);\n    noStroke();\n    fill(col);\n    beginShape();\n    vertex(0,50);\n    vertex(45,25);\n    vertex(45,-25);\n    vertex(0,-50);\n    vertex(-45,-25);\n    vertex(-45,25);\n    endShape();\n    fill(255, 255, 255);\n    ellipse(0,-15,25,25);\n    bezier(0,25,-2,0,-22,0,-35,0);\n    bezier(0,25,-17,29,-22,20,-35,0);\n    scale(-1,1);\n    bezier(0,25,-2,0,-22,0,-35,0);\n    bezier(0,25,-17,29,-22,20,-35,0);\n    popMatrix();\n};\ndraw = function() {\n    background(255, 255, 255);\n    fill(247, 247, 247);\n    noStroke();\n    rect(0,0,400,165);\n    rect(0,235,400,165);\n    fill(255, 255, 255);\n    rect(0,0,400,5);\n    rect(0,155,400,5);\n    rect(0,240,400,5);\n    rect(0,395,400,5);\n    rectMode(CENTER);\n    rect(50,200,10,100-sin(frameCount*5)*40);\n    rect(110,200,10,100-sin((frameCount+20)*5)*40);\n    rect(170,200,10,100-sin((frameCount+40)*5)*40);\n    rect(230,200,10,100-sin((frameCount+60)*5)*40);\n    rect(290,200,10,100-sin((frameCount+80)*5)*40);\n    rect(350,200,10,100-sin((frameCount+100)*5)*40);\n    rectMode(CORNER);\n    kaLogo(50,200+sin(frameCount*5)*2,50,color(65, 201, 167));\n    kaLogo(110,200+sin((frameCount+20)*5)*2,50,color(77, 186, 50));\n    kaLogo(170,200+sin((frameCount+40)*5)*2,50,color(135, 135, 135));\n    kaLogo(230,200+sin((frameCount+60)*5)*2,50,color(217, 66, 46));\n    kaLogo(290,200+sin((frameCount+80)*5)*2,50,color(230, 208, 62));\n    kaLogo(350,200+sin((frameCount+100)*5)*2,50,color(235, 112, 30));\n};\n",
+    "configVersion": 4,
+    "created": "2018-07-26T01:56:14.134241Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        1,
+        23
+      ]
+    ],
+    "id": "5673385510043648"
+  },
+  "slug": "will-there-be-new-avatars",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 53,
+  "title": "will there be new avatars...? ",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "will there be new avatars...? ",
+  "upVoted": false,
+  "url": "/computer-programming/will-there-be-new-avatars/6011707178909696",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

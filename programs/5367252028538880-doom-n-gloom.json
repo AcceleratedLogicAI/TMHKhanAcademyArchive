@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2023-04-02T23:11:30.628251Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1122358641061010013832844",
+    "kaid": "kaid_1122358641061010013832844",
+    "nickname": "No Name",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/Logan4ever/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5367252028538880",
+  "imagePath": "/computer-programming/doom-n-gloom/5367252028538880/4702995540656128.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNP0y6_ECQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\nI mean no offense with the translation :P\nMiss you guys =)\nmade this in about an hour \n*/\n\nnoStroke();\n\nvar xOff = 0;\n\nvar bgFunction = function(c) {\n    background(0, 0);\n    for(var i = 0; i <= 200; i += 2) {\n        var yOff = 0;\n        for(var j = 0; j <= 400; j += 2) {\n            var bright = map(noise(xOff, yOff), 0, 1, -100, 400);\n            stroke(c, bright);\n            strokeWeight(2);\n            point(i, j);\n            yOff += 0.06;\n        }\n        xOff += 0.04;\n    }\n};\n\nbgFunction(color(0, 97, 31));\nvar backGround = get(0, 0, 120, 200);\n\nbackground(255, 255, 255);\nnoStroke();\n\nvar fill1=color(0, 0, 0);\nvar fill2=color(31, 21, 33);\nfor(var i =0; i < height; i++){\n    fill(lerpColor(fill1, fill2, i/560));\n    rect(0, i, width, 1);\n}\n\nimage(backGround, 0, 0, 600, 600);\nfilter(BLUR,2);\n\nfor(var i = -29; i < 594; i += 8){\n    fill(16, 122, 110, 10);\n    ellipse(279, 435, i, i/ -0.5);\n}\n\nfill(0, 0, 0);\nbeginShape();\nvertex(44, 600);\nbezierVertex(19, 84, 408, -423, 533, 600);\nendShape();\n\nfor(var i = -29; i < 360; i += 8){\n    fill(168, 9, 9, 10);\n    ellipse(279, 435, i, i/ -0.5);\n}\n\nfill(255, 255, 255);\nbeginShape();\nvertex(138, 600);\nbezierVertex(88, 84, 420, -168, 427, 600);\nendShape();\n\nfill(15, 15, 15);\nellipse(309, 619, 707, 130);\n\n// goo\nfill(0, 0, 0);\nellipse(276, 571, 215, 9);\nellipse(276, 576, 289, 9);\nellipse(276, 587, 119, 5);\nellipse(292, 581, 189, 10);\nellipse(371, 581, 189, 10);\nellipse(137, 581, 33, 3);\n\n// portal\nfill(255, 163, 255, 10);\nfor(var i = -29; i < 360; i += 40){\n    for(var j = -29; j < 74; j += 7){\n        pushMatrix();\n            translate(273, 311);\n            rotate(i);\n            textSize(j);\n            text(\"死神\", 47, 0);\n        popMatrix();\n    }\n}\n\nfill(173, 0, 173, 10);\ntextSize(44);\n\nfor(var i = -29; i < 360; i += 40){\n    pushMatrix();\n    translate(273, 311);\n    rotate(i);\n    text(\"死神\", 60, 0);\n    popMatrix();\n}\n\n// arm\nfill(26, 26, 26);\n\nbeginShape();\nvertex(222, 257);\nbezierVertex(206, 264, 206, 339, 172, 347);\nbezierVertex(153, 355, 168, 380, 180, 390);\nbezierVertex(204, 355, 208, 336, 222, 286);\nendShape();\n\nfill(28, 28, 28);\nellipse(168, 376, 29, 51);\n\nfill(19);\nellipse(166, 376, 25, 38);\n\nfill(0, 0, 0);\nellipse(166, 369, 25, 38);\n\n\n// body\nfill(0, 0, 0);\nbeginShape();\nvertex(217, 534);\nbezierVertex(208, 545, 212, 532, 193, 578);\nbezierVertex(302, 565, 248, 591, 374, 574);\nbezierVertex(335, 504, 382, 529, 332, 408);\nendShape(CLOSE);\n\n// body\nfill(36, 36, 36);\nbeginShape();\nvertex(227, 454);\nbezierVertex(209, 494, 225, 493, 217, 534);\nbezierVertex(255, 550, 260, 513, 328, 534);\nbezierVertex(311, 470, 376, 492, 335, 388);\nendShape();\n\n// body\nfill(28, 28, 28);\nbeginShape();\nvertex(227, 305);\nbezierVertex(209, 367, 250, 386, 219, 463);\nbezierVertex(296, 470, 259, 494, 315, 517);\nbezierVertex(338, 470, 316, 447, 315, 403);\nendShape();\n\n// body\nfill(18, 18, 18);\nbeginShape();\nvertex(248, 257);\nbezierVertex(242, 251, 206, 251, 219, 277);\nbezierVertex(243, 345, 208, 395, 324, 472);\nbezierVertex(354, 453, 326, 414, 355, 371);\nbezierVertex(313, 342, 358, 235, 294, 253);\nendShape();\n\n// red body\nfill(77, 0, 0);\nbeginShape();\nvertex(248, 257);\nbezierVertex(276, 251, 214, 251, 239, 277);\nbezierVertex(340, 345, 208, 377, 364, 435);\nbezierVertex(389, 374, 326, 388, 393, 328);\nbezierVertex(313, 342, 358, 235, 251, 253);\nendShape();\n\n// hood\nfill(4);\nbeginShape();\nvertex(252, 185);\nbezierVertex(210, 181, 230, 224, 218, 238);\nbezierVertex(217, 254, 250, 223, 237, 214);\nendShape();\n\n// hood\nfill(4);\nbeginShape();\nvertex(252, 185);\nbezierVertex(233, 201, 219, 254, 270, 264);\nbezierVertex(347, 264, 278, 188, 252, 185);\nendShape();\n\n// face\nfill(0, 0, 0);\nbeginShape();\nvertex(268, 214);\nbezierVertex(255, 230, 219, 257, 266, 264);\nbezierVertex(319, 261, 287, 228, 268, 214);\nendShape();\n\nfill(0, 0, 0);\nellipse(273, 250, 57, 38);\n\nfill(0, 0, 0);\nellipse(273, 254, 41, 48);\n\nfill(0, 0, 0);\nellipse(273, 250, 37, 38);\n\n// eyes\nfill(41, 0, 0);\nellipse(288, 251, 4, 4);\nellipse(261, 249, 4, 4);\n\n// teeeth\nfill(33, 33, 33);\nrect(266, 257, 1, 9);\nrect(269, 261, 1, 4);\nrect(272, 261, 1, 7);\nrect(275, 261, 1, 7);\nrect(278, 261, 1, 4);\nrect(281, 257, 1, 9);\n\n// Scyth blade\nfill(168, 168, 168);\nbeginShape();\nvertex(116, 94);\nbezierVertex(229, 56, 393, -16, 541, 186);\nbezierVertex(529, 181, 314, -16, 164, 171);\nendShape();\n\nfill(87, 87, 87);\nbeginShape();\nvertex(148, 146);\nbezierVertex(229, 56, 393, 35, 541, 186);\nbezierVertex(529, 187, 314, -16, 164, 171);\nendShape();\n\n// hand\nfill(255);\nellipse(165, 370, 12, 26);\n\n// Scyth handle\nfill(54, 40, 40);\nbeginShape();\nvertex(105, 94);\nbezierVertex(228, 235, 120, 257, 173, 549);\nvertex(184, 549);\nbezierVertex(127, 250, 235, 238, 115, 94);\nendShape(CLOSE);\n\n// hand\nfill(255, 255, 255);\nrect(156, 366, 9, 2, 9);\nrect(156, 370, 10, 2, 9);\nrect(156, 375, 8, 2, 9);\nrect(156, 379, 4, 2, 9);\n\nfor(var i = -29; i < height; i += random(40, -18)){\n    for(var j = -65; j < width; j += random(31, 80)){\n        noStroke();\n        fill(217, 217, 217, 3);\n        rect(i, j, random(-122, 148), random(9, 139));\n    }    \n}\n\n// logo{\ntextSize(15);\nfill(168, 233, 255);\ntext(\"N\",581,597);\nfill(87, 255, 168);\ntext(\"N\",585,597);\n// }\n\npushMatrix();\ntranslate(-9, 15);\nfill(20);\nellipse(409, 495, 69, 69);\nfill(247, 156, 200, 90);\nellipse(426, 495, 9, 9);\nellipse(440, 495, 9, 9);\nellipse(435, 510, 6, 6);\nstroke(20, 20, 20);\nstrokeWeight(30);\nline(408, 522, 420, 550);\nstrokeWeight(20);\nline(423, 555, 440, 541);\nline(455, 558, 440, 541);\nline(400, 555, 404, 532);\npopMatrix();\n\ntext(\"♫\",440, 509 );\ntext(\"♫\",451, 491 );\n\ntextSize(123);\nfill(255, 255, 255, 90);\ntext(\"你\\n很\\n胖\",9, 136);\ntranslate(584, 136);\nscale(-1, 1);\ntext(\"你\\n很\\n胖\",0, 0);\n\n",
+    "configVersion": 0,
+    "created": "2023-04-03T03:08:27.366587Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "4702995540656128"
+  },
+  "slug": "doom-n-gloom",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 73,
+  "title": "Doom N Gloom",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Doom N Gloom",
+  "upVoted": false,
+  "url": "/computer-programming/doom-n-gloom/5367252028538880",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

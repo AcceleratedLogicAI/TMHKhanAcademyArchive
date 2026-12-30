@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-21T03:10:03.041011Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_130613868215152376302148",
+    "kaid": "kaid_130613868215152376302148",
+    "nickname": "Firebrand's Forgotten Profile",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/redsteve23/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4621597358342144",
+  "imagePath": "/computer-programming/week-in-life-of-programmer/4621597358342144/5155045886050304.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNvml-qaCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n//Why did I make this?\n//I dunno.\n\n\nvar color1 = color(240, 160, 0);\n\nvar color2 = color(174, 0, 255);\n\nvar scene = 0;\n\nvar clicked = false;\n\n\nvar Background = function(){\n    for (var i = 0; i < height; i++) {\n    noStroke(); \n    fill(lerpColor(color2, color1, i / height)); \n    rect(0, i, width, -82); \n}\n\n    fill(55, 0, 143);\n    \n};\n\n\nmouseClicked = function(){\n    clicked = true;\n};\n\n\ndraw = function() {\n    switch(scene){\n        case 0:\n        Background();\n        textSize(58);\n        text(\"A Week\", 117, 103);\n        text(\"in the\", 137, 174);\n        text(\"Life of a\", 113, 247);\n        text(\"Programmer\", 59, 328);\n        textSize(31);\n        break;\n        \n        case 1:\n        Background();\n        textAlign(CENTER);\n        text(\"Monday: Debugging Day\", 44, 162, 324, 327);\n        break;    \n        \n        case 2:\n        Background();\n        text(\"Morning: Wakes up with a pounding headache. Realizes it's because he left his debugger running all night.\", 57, 85, 324, 327);\n        break;\n        \n        case 3:\n        Background();\n        text(\"Afternoon: Spends hours staring at a blank screen, convinced the bug is hiding in plain sight.\", 51, 105, 324, 408);\n        break;\n        \n        case 4: \n        Background();\n        textSize(31);\n        text(\"Evening: Accidentally deletes the entire project. Cries.\", 41, 154, 324, 372);\n        break;\n        \n        case 5:\n        Background();   \n        text(\"Tuesday: Feature Friday on a Tuesday\", 19, 177, 361, 293);\n        break;\n        \n        case 6:\n        Background();\n        text(\"Morning: Boss announces a new feature that requires rewriting the entire codebase.\", 53, 95, 324, 327);\n        break;\n        \n        case 7:\n        Background();\n        text(\"Afternoon: Attempts to explain the absurdity of the request to the boss. Fails miserably.\", 45, 133, 324, 327);\n        break;\n        \n        case 8:\n        Background();\n        text(\"Evening: Starts rewriting the codebase. Cries again.\", 45, 140, 324, 327);\n        break;\n        \n        case 9:\n        Background();\n        text(\"Wednesday: Code Review Chaos\", 48, 170, 324, 327);\n        break;\n        \n        case 10:\n        Background();\n        text(\"Morning: Submits code for review. Gets a comment saying, 'This code is so bad, it's beautiful.'\", 46, 114, 324, 327);\n        break;\n        \n        case 11:\n        Background();\n        text(\"Afternoon: Argues with the reviewer about the merits of their code.\", 47, 158, 324, 327);\n        break;\n        \n        case 12:\n        Background();\n        textSize(31);\n        text(\"Evening: Realizes the reviewer is right. Cries again.\", 58, 138, 324, 327);\n        break;\n        \n        case 13:\n        Background();\n        text(\"Thursday: Tech Talk Thursday\", 51, 132, 324, 327);\n        break;\n        \n        case 14:\n        Background();\n        text(\"Morning: Gives a tech talk on the history of programming languages. Audience falls asleep halfway through.\", 45, 70, 324, 327);\n        break;\n        \n        case 15:\n        Background();\n        text(\"Afternoon: Attends a tech talk on the latest JavaScript framework. Doesn't understand a word.\", 47, 107, 324, 327        );\n        break; \n        \n        case 16:\n        Background();\n        text(\"Evening: Spends the rest of the day trying to figure out why he chose a career in tech.\", 57, 118, 324, 327);\n        break;  \n        \n        case 17:\n        Background();\n        text(\"Friday: Casual Friday\", 57, 192, 324, 327);\n        break;\n        \n        case 18:\n        Background();\n        text(\"Morning: Comes to work wearing a ninja costume. Gets fired.\", 42, 132, 324, 327);\n        break;\n        \n        case 19:\n        Background();\n        text(\"Afternoon: Sits at home, unemployed. Cries again.\", 57, 132, 324, 327);\n        break;\n        \n        case 20:\n        Background();\n        text(\"Evening: Starts planning a career change. Considers becoming a ninja.\", 40, 133, 324, 327);\n        break;\n        \n        case 21:\n        Background();\n        text(\"Saturday: Hackathon\", 47, 195, 324, 327);\n        break;\n        \n        case 22:\n        Background();\n        text(\"Morning: Attends a hackathon. Teams up with a group of people who can't code.\", 41, 124, 324, 327);\n        break;\n        \n        case 23:\n        Background();\n        text(\"Afternoon: Spends the entire day trying to explain basic programming concepts.\", 51, 135, 324, 327);\n        break;\n        \n        case 24:\n        Background();\n        text(\"Evening: Gives up and goes home to watch Netflix.\", 51, 150, 324, 327);\n        break;\n        \n        case 25:\n        Background();\n        text(\"Sunday: Relax and Recharge\", 46, 170, 324, 327);\n        break;\n        \n        case 26:\n        Background();\n        textSize(28);\n        textAlign(CENTER);\n        text(\"Morning: Sleeps in until noon.\", 203, 232);\n        break;\n        \n        case 27:\n        Background();\n        textSize(36);\n        text(\"Afternoon: Figures out ninjas get pretty high pay.\", 44, 126, 324, 327);\n        break;\n        \n        case 28:\n        Background();\n        text(\"Evening: Starts planning his escape from the tech industry.\", 57, 121, 324, 327);\n        break;\n        \n        case 29:\n        Background();\n        text(\"Thank you for reading!\", 51, 157, 324, 408);     \n        break;\n        \n        case 30:\n        Background();\n        text(\"Post 'BadWeek' if you read the whole thing!\", 51, 147, 324, 408);\n        break;\n        \n    }\n        if(clicked === true){\n            scene ++;\n            clicked = false;\n    }\n    \n};\n",
+    "configVersion": 4,
+    "created": "2024-09-21T03:10:07.521401Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5155045886050304"
+  },
+  "slug": "week-in-life-of-programmer",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 9,
+  "title": "Week in Life of Programmer",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Week in Life of Programmer",
+  "upVoted": false,
+  "url": "/computer-programming/week-in-life-of-programmer/4621597358342144",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

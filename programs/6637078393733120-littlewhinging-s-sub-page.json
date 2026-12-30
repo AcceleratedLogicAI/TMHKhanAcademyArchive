@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2020-05-21T18:24:14.024363Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_61746486790130432968281",
+    "kaid": "kaid_61746486790130432968281",
+    "nickname": "littlewhinging (LW)",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/lilwhinging/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": true,
+  "id": "6637078393733120",
+  "imagePath": "/computer-programming/littlewhingings-sub-page/6637078393733120/5099468640698368.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIXgs4zlCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\nIf you'd like to be notified whenever I make something new, comment nothing more than three charaters in the top comment in the Tips & Thanks. Don't post 'subbed' or anything more than three characters.\n\nNew releases every Wednesday (hopefully)!!!\n*/\nvar scene = \"logo\";\n\nvar logo = (function(){\n    var lwPos = -100;\n    var finalePos = -600;\n    var lwPos2 = 500;\n    var transparencies1 = 0;\n    function s (start, dest, amt){\n        return start + ((dest-start)/amt);\n    }\n    return function(){\n    //its a me mario{\n        textAlign(CENTER, CENTER);\n        pushMatrix();\n        scale(1.5);\n        background(0, 163, 0);\n        fill(255, 255, 255);\n        textFont(createFont(\"Trebuchet MS\"), 50);\n        pushMatrix();\n        translate(200, lwPos);\n        rotate((lwPos-200)*2);\n        scale((lwPos/400+0.4));\n        text('littlewhinging', 0, 0);\n        popMatrix();\n        textSize(20);\n        text('studios', 200, lwPos2-30);\n        lwPos = s(lwPos, 200, 8);\n        stroke(255, 255, 255);\n        strokeWeight(3);\n        if (lwPos2 !== 500){\n            line(200-(lwPos2-500)/1.4, 170, 200+(lwPos2-500)/1.4, 170);\n            line(200-(lwPos2-500)/1.4, 235, 200+(lwPos2-500)/1.4, 235);\n        }\n        if (lwPos > 199.9){\n            lwPos2 = s(lwPos2, 300, 10);\n        }\n        if (lwPos2 < 300.01){\n            transparencies1 = lerp(transparencies1, 255, 0.1);\n        }\n        if (transparencies1 > 254){\n            scene = \"menu\";\n        }\n        \n        popMatrix();\n        \n    };\n})();\ndraw = function() {\n    logo();\n};",
+    "configVersion": 4,
+    "created": "2021-06-28T23:30:31.233073Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        7,
+        51
+      ]
+    ],
+    "id": "5099468640698368"
+  },
+  "slug": "littlewhingings-sub-page",
+  "spinoffCount": 2,
+  "sumVotesIncremented": 158,
+  "title": "littlewhinging's sub page",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "littlewhinging's sub page",
+  "upVoted": false,
+  "url": "/computer-programming/littlewhingings-sub-page/6637078393733120",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

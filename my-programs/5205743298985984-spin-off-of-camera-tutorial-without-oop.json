@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-11-04T21:48:00.948037Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5205743298985984",
+  "imagePath": "/computer-programming/spin-off-of-camera-tutorial-without-oop/5205743298985984/5051771690991616.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIOBidOfCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Camera Tutorial without OOP",
+    "url": "/computer-programming/camera-tutorial-without-oop/4844230123929600"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/** Subscribe?\n * https://www.khanacademy.org/computer-programming/subpage-for-the-multiverse-hero/4953095865843712 **/\n// The Variables\nvar camX = 0;\nvar camY = 0;\n// Draw Function\ndraw = function() {\n// Background\nbackground(0, 255, 9);\n// The Things\npushMatrix();\ntranslate(camX, camY);\nfill(133, 133, 133);\nrect(-320, -310, -40, 660); \nrect(-320, -310, 640, -80); \nrect(-315, 315, 635, 40); \nrect(320, 315, 80, -630); \n// Colission\nvar colX = 100;\nvar colY = 100;\nvar colH = 100;\nvar colW = 100;\nrect(colX, colY, colW, colH);\nif (camX >= colX && camX <= camX + colW && camX >= colX - colX){\n    camY = colX;\n}\npopMatrix();\n// Player Function\nvar player = function(x, y, s){\n    pushMatrix();\n    translate(x, y);\nstrokeWeight(5);\nstroke(0, 0, 0);\nfill(246, 255, 122);\nellipse(0, 0, 40, 40);\npopMatrix();\n};\nplayer(300, 300);\n// Keycodes\n    if (keyIsPressed && keyCode === UP){\n\n        camY = camY + 5;\n    }\n    if (keyIsPressed && keyCode === DOWN){\n\n        camY = camY - 5;\n    }\n    if (keyIsPressed && keyCode === LEFT){\n\n        camX = camX + 5;\n    }\n    if (keyIsPressed && keyCode === RIGHT){\n\n        camX = camX - 5;\n    }\n    // Character Wall Collisons\nif (camX <= 0){\n    camX = 0;\n}\nif (camX >= 600){\n    camX = 600;\n}\nif (camY >= 600){\n    camY = 600;\n}\nif (camY <= 0){\n    camY = 0;\n}\n\n\n};\n",
+    "configVersion": 4,
+    "created": "2021-11-17T16:14:57.670509Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5051771690991616"
+  },
+  "slug": "spin-off-of-camera-tutorial-without-oop",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"Camera Tutorial without OOP\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"Camera Tutorial without OOP\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-camera-tutorial-without-oop/5205743298985984",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

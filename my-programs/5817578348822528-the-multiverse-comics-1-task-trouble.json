@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-11T13:29:15.639073Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": true,
+  "id": "5817578348822528",
+  "imagePath": "/computer-programming/the-multiverse-comics-1-task-trouble/5817578348822528/5975579329937408.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgL2X6OGqCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n * Started 5/10/2021\n * Finished 5/11/2021\nThanks to Timothy Kostenko Productions for most of the graphics\nHere's his account:\nhttps://www.khanacademy.org/profile/kaid_89762729095028357607883/\nSub?\nhttps://www.khanacademy.org/computer-programming/the-multiverse-heros-subpage/5155294108663808\nVotes Log\nJust released and 2 votes!\nNow 3!\n1 spin-off by a child account\n5 votes and bottom of the second row of the Hotlist\n17 votes and on the first page of the hot list \n5/12/2021\n44 votes! 1:12\nGoing down the Hotlist Highest place: 19\nWhy is this so overvoted?!\n6/16/2021\n69 votes, also 616 is the marvel comic universe\n11/26/2021\n77 votes? How did this happen?\n12/15/21\n80 Votes!!!\n10/21/22\n83 votes\n11/15/22\n84 COME ON!\n4/6/23\n88 votes, now this is just crazy\n8/17/23\n91 votes, how is this STILL going up?\n7/3/24\n95 votes, if I reposted this on the HL right now, It would literally be twice as high as the top.\n7/10/24\nI released My Life Story, and the votes have gone up to 98 on this. ALmost to 100!\n7/12/24\n99 votes.\n7/21/24\n101 VOTES\n9/26/24\n106 votes, man this is crazy.\n10/6/25\n89 votes?? What happened??\n**/\n\n// The Code\n{\n// The Variable\nvar cx = 0;\n// The Boxes\nfill(102, 102, 102);\nstrokeWeight(10);\nrect(20, 20, 243, 250, 20);\nrect(326, 20, 243, 250, 20);\nrect(20, 330, 243, 250, 20);\nrect(326, 330, 243, 250, 20);\n// The Function\nvar gus = function(r, g, b, x, y){\n// The Body\nnoStroke();\nfill(r, g, b);\nrect(x + 116, y + 311, 38, 57, 20);\n// The Feet\nrect(x + 120, y + 359, 15, 30, 20);\nrect(x + 137, y + 359, 15, 30, 20);\n// The glass thing\nfill(0, 255, 255);\nrect(x + 127, y + 324, 20, 10);\n};\n/** The Among us people **/\n// First Frame\ngus(0, 0, 0, -27, -121);\ngus(255, 255, 255, 92, -119);\n// The Text\ntext(\"Our tasks are close together...\", 82, 157);\nstrokeWeight(10);\nstroke(255, 0, 0);\nline(147, 166, 117, 186);\n// Second Frame\ngus(-1, 0, 20, 228, -121);\ngus(255, 255, 255, 277, -119);\n// The Text\ntext(\"Well, I'm not an impostor\", 339, 144);\nstrokeWeight(10);\nstroke(255, 0, 0);\nline(410, 190, 383, 151);\n// Third Frame\ngus(0, 0, 0, -23, 189);\ngus(255, 255, 255, 82, 189);\n// The Text\ntext(\"Psych\", 220, 428);\nstrokeWeight(10);\nstroke(255, 0, 0);\nline(216, 496, 227, 447);\n// Fourth Frame\n// The Text\ntext(\"I hope no one saw that\", 436, 474);\n// The Dead Body\npushMatrix();\ntranslate(231, 275);\nnoStroke();\nfill(0, 0, 0);\nrect(191, 252, 27, 28, 21);\nrect(194, 277, 9, 15, 10);\nrect(208, 277, 9, 15, 10);\nfill(255, 255, 255);\nrect(200, 241, 9, 12, 10);\nellipse( 201, 242, 6, 6);\nellipse(209, 242, 6, 6);\npopMatrix();\n// The Title Text\ntextSize(40);\ntext(\"Task Trouble\", 175, 316);\nfill(0, 0, 0);\n// The Impostor\ngus(255, 255, 255, cx + 376, 189);\n}\n",
+    "configVersion": 0,
+    "created": "2025-10-06T23:19:19.228509Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5975579329937408"
+  },
+  "slug": "the-multiverse-comics-1-task-trouble",
+  "spinoffCount": 8,
+  "sumVotesIncremented": 95,
+  "title": "The Multiverse Comics #1: Task Trouble",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "The Multiverse Comics #1: Task Trouble",
+  "upVoted": false,
+  "url": "/computer-programming/the-multiverse-comics-1-task-trouble/5817578348822528",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

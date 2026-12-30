@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-31T18:49:48.677516Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_6137073592662588829612688",
+    "kaid": "kaid_6137073592662588829612688",
+    "nickname": "🐔ƬHƎ CHICKƎӤ LOƦD🐔",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/kayla5507/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6622997932621824",
+  "imagePath": "/computer-programming/yes-day-suggestions/6622997932621824/5264135025541120.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP34zfLhCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n  Credit:\n  ★彡 ✦StarLight✦ 彡★ For the medicore masking tutorial that helped.\n  Myself.\n  \n  I AM A SHE!\n  \n  Here is my subpage if you want more content.\n  https://www.khanacademy.org/computer-programming/chickens/5144637580197888\n  \n  Here is the Wings Of Fire Request Thread\n  https://www.khanacademy.org/computer-programming/wart/5513201201397760\n \n\n**/\n\ndraw = function() {\n\nvar SYD = function () {\n    var g = createFont(\"candara light\");\n    pushMatrix();\n    textFont(g,48);\n    fill(255, 255, 255);\n    text(\"ITS SAY YES DAY\", 35, 100);\n    textFont(g,54);\n    text(\"DEAD\", 125, 155);\n    popMatrix();\n     ///////////\n     pushMatrix();\n     translate(5, 0);\n    textFont(g,48);\n  \n    text(\"ITS SAY YES DAY\", 34, 100);\n    textFont(g,54);\n    text(\"DEAD\", 125, 155);\n    popMatrix();\n     //////////// \n    pushMatrix();\n     translate(5, 0);\n    textFont(g,20);\n  \n    text(\"GIVE ME SUGGESTIONS ON WHAT I CAN \\n     TELL MY PARENTS TO DO PLEASE\", 25, 200);\n    text(\"BEFORE THE END OF TODAY\", 78, 300);\n    popMatrix();\n};\nvar SYDmask = function () {\n    var lerping = [];\n    lerping[0] = color(255, 120, 120);\n    lerping[400] = color(4, 0, 255);\n    for(var i = 1; i <= 400; i ++){\n        lerping[i] = lerpColor(lerping[0], lerping[400], i/400);\n    }\n    for(var d = 0; d <= 400; d++){\n        stroke(lerping[d]);\n        line(0, d, 600, d);\n    }\n};\n\n    SYDmask();\n    var fillmask = get(0, 0, 600, 600);\n    background(0, 0, 0);\n    SYD();\n    var masking = get(0, 0, 600, 600);\n    fillmask.mask(masking);\n\nvar finishmask = function (x, y, w, h) {\n    background(143, 160, 255);\n  var somthing = function() {  \n    var \n    c1 = color(255, 255, 255), \n    c2 = color(255, 0, 213), \n    long = 400;\n    \n    for (var y = 0 ; y < long ; y+=3.86) { \n     noStroke(); \n    fill(lerpColor(c1,c2,y /long), 80); \n    rect(0,y,400,4);\n    rect(y,0,4,400); \n    }\n    \n  };\n  somthing();\n    image(fillmask, x, y, w, h);\n};\nfinishmask(0, 0, 600, 600);\n};",
+    "configVersion": 4,
+    "created": "2021-07-26T22:50:40.525851Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5264135025541120"
+  },
+  "slug": "yes-day-suggestions",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 33,
+  "title": "Yes Day Suggestions",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Yes Day Suggestions",
+  "upVoted": false,
+  "url": "/computer-programming/yes-day-suggestions/6622997932621824",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

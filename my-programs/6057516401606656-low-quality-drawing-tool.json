@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-13T14:31:50.590326Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6057516401606656",
+  "imagePath": "/computer-programming/low-quality-drawing-tool/6057516401606656/6100481459273728.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNuK96jhCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Low-Quality Vertex Tool <20 Lines",
+    "url": "/computer-programming/low-quality-vertex-tool-20-lines/4973059787636736"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Vertex Tool??? I found a weid glitch in KA that makes your program's name into a spin-offf version, but doesn't make an actual spin-off...https://www.khanacademy.org/computer-programming/subpage-for-the-multiverse-hero/4953095865843712\nvar points = [];\nmousePressed = function(){\npoints.push(mouseX, mouseY);\n};\nkeyPressed = function (){\n// Giving The Code\n    for (var i1 = 0; i1 <= points.length; i1 += 4){ \n    println(\"line(\" + points[0+i1] + \",\" + points[1+i1] + \",\" + points[2+i1] + \",\" + points[3+i1] + \");\");} \n};\ndraw = function() {\n    stroke(0, 0, 0); // Color of Line\n    background(255, 255, 255);\n    strokeWeight(5);\n    for (var i = 0; i <= points.length; i+=4){ \n        point(points[0+i],points[1+i]);\n        line(points[0+i],points[1+i],points[2+i],points[3+i]);\n    }\n};\n",
+    "configVersion": 0,
+    "created": "2024-09-13T14:31:50.041463Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "6100481459273728"
+  },
+  "slug": "low-quality-drawing-tool",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Low-Quality Drawing Tool",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Low-Quality Drawing Tool",
+  "upVoted": false,
+  "url": "/computer-programming/low-quality-drawing-tool/6057516401606656",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

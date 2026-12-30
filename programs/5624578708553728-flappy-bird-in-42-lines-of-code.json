@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-17T19:29:32.961408Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1166193792198469906754627",
+    "kaid": "kaid_1166193792198469906754627",
+    "nickname": "Doctor137",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/Doctor137/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5624578708553728",
+  "imagePath": "/computer-programming/flappy-bird-in-42-lines-of-code/5624578708553728/4969017452216320.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgL2_5PD-CQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var y = 200, velY = 0, gravity = 0.2, score = 0, dead = false, rumble = 10;\nvar blocks = [[450, random(40, 360) | 0], [600, random(40, 360) | 0], [750, random(40, 360) | 0]];// We only ever use 3 block sets, so I'll go ahead and put them in, instead of `push`ing them later.\n\ntextAlign(CENTER, CENTER);\nnoStroke();\nfill(0, 0, 0);\n\ndraw = function() {\n    pushMatrix();\n    void(dead && rumble-- > 0 && translate(random(-5, 5), random(-5, 5)));// Void, I think it's basically a simple `if` statement, if this, do this small thing. In this case, if we just died, shake the screen.\n    \n    background(224);\n    \n    rect(20, y, 20, 20);\n    \n    for(var i = 0; i < blocks.length; i += 1){\n        rect(blocks[i][0], blocks[i][1] - 50, 20, -350);\n        rect(blocks[i][0], blocks[i][1] + 50, 20, 350);\n        \n        blocks[i][0] -= 2;// I could acctually remove this line, and replace `blocks[i][0]` with `blocks[i][0]--` in the rect just above, and `--blocks[i][0]` in the `if` just below.\n        \n        if(blocks[i][0] + 20 > 20 && blocks[i][0] < 40 && (blocks[i][1] - 50 > y || blocks[i][1] + 50 < y + 20)){\n            dead = true;\n        }\n        \n        if(blocks[i][0] < -20 && !dead){\n            blocks[i][0] = 430;\n            blocks[i][1] = random(40, 360) | 0;\n            \n            score += 1;\n        }\n    }\n    \n    textSize(15);\n    text(\"Score: \" + score, 40, 20);\n    \n    popMatrix();\n    \n    \n    if(y < -20 || y > 400){\n        dead = true;\n    }\n    \n    if(dead && y > 400){\n        fill(224, 150);\n        rect(0, 0, 400, 400);\n        \n        textSize(40);\n        fill(0, 0, 0);\n        text(\"You Died\\nWith A Score Of: \" + score, 200, 200);\n        noLoop();\n    }\n    \n    \n    y += velY += gravity;// Somehow this works.\n};\n\nmouseClicked = function(){\n    void(dead ? (y > 400 && Program.restart()) : velY = -5);// In short, this is an `if/else` statement, its saying `if(dead === true){ if(y > 400){ Program.restart(); } else{ velY = -5; }`\n};// 60 lines of code, with spacing (42 without spacing), rumble effect, lose scene, etc.\n",
+    "configVersion": 4,
+    "created": "2021-05-18T00:32:21.398793Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "4969017452216320"
+  },
+  "slug": "flappy-bird-in-42-lines-of-code",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 15,
+  "title": "Flappy Bird, in 42 lines of code.",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Flappy Bird, in 42 lines of code.",
+  "upVoted": false,
+  "url": "/computer-programming/flappy-bird-in-42-lines-of-code/5624578708553728",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

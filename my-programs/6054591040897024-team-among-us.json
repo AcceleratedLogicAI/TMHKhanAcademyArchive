@@ -1,0 +1,70 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-10-13T11:57:08.884914Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6054591040897024",
+  "imagePath": "/computer-programming/team-among-us/6054591040897024/4764334295138304.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIOi5dPgCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Avatar Sniper Sh📀t",
+    "url": "/computer-programming/avatar-sniper-sht/4637435243741184"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\nStart Date 3/29/2021**/\n// The Variables\nvar scene = \"title\";\nvar btn1y = 198;\nvar btn1x = 155;\nvar btn2x = 155;\nvar btn2y = 315;\nvar bat1x = -50;\nvar bat2x = 650;\nvar fade = 0;\nvar x = 0;\nvar vent = function(x, y){\n// The Back\npushMatrix();\nstroke(255, 0, 0);\nstrokeWeight(1);\ntranslate(x, y);\nfill(0, 0, 0);\nquad(0, 0, 50, 0, 60, -20, 10, -20);\n// Top\nquad(0, -40, 50, -40, 60, -20, 10, -20);\n// Little Guy\nfill(255, 0, 0);\nbezier(10, 0, 30, -30, 30, -30, 45, 0);\n// Little Guy's Glasses\nfill(0, 179, 255);\nnoStroke();\nrect(20, -15, 15, 10, 20);\n// Text\nfill(255, 0, 0);\ntextSize(20);\ntext(\"VENT\", 0, 10);\npopMatrix();\n};\n// The Draw Function\ndraw = function() {\nif (scene === \"title\"){\n// The Title Screen\nbackground(0, 0, 0);\n// The Title\nfill(255, 255, 255);\ntextSize(60);\ntextFont((createFont(\"Comic Sans\")));\ntext(\"Team\", bat1x, 111);\ntext(\"Among Us\", bat2x, 165);\n// Vent\nvent(469, 510);\n// Makes the Battlebots go right\nbat1x = bat1x + 5;\nif (bat1x >= 150){\n    bat1x = 150;\n}\n// Makes the Sniper Sh t go left\nbat2x = bat2x - 5;\nif (bat2x <= 140){\n    bat2x = 140;\n\n}\n\n\n// The Play Button Object\nfill(153, 224, 255);\nnoStroke();\nrect(btn1x, btn1y, 200, 100);\ntextSize(40);\nfill(0, 0, 0);\ntext(\"About\", 160, 260);\n// The How Button object\nfill(153, 224, 255);\nrect(btn2x, btn2y, 201, 106);\nfill(0, 0, 0);\ntext(\"Join Now!\", 160, 382);\n\n// Makes The Buttons Work\nif (mouseIsPressed && mouseX >= btn1x && mouseX <= btn1x + 200 && mouseY <= btn1y + 100 && mouseY >= btn1y){\n    // The Variables\nvar x = 0;\nvar y = 0;\nvar s = 0;\nvar btnX = 100;\nvar btnY = 100;\nvar btnWidth = 100;\nvar btnHeight = 100;\nvar stellyH = 5;\nvar scene = 1;\n// Cursor Setup\ncursor(\"crosshairs\");\n\nvar btnX = 100;\nvar btnY = 100;\n\n\n// The draw function\ndraw = function() {\nif (scene === 1){\n// Background\nbackground(0, 0, 0);\n// Text\nfill(255, 255, 255);\ntext(\"Our goal is to create a version of\\n Among Us that doesn't take long\\n and is easy to play, and with \\ndifferent modes. Restart and \\nclick on the join button to help\\n us with this goal.😀\".substring(0, x), 20, 40);\n// Text Thing\nx = x + 0.3;\n}\n\n};\n\n\n}\nif (mouseIsPressed && mouseX >= btn2x && mouseX <= btn2x + 200 && mouseY <= btn2y + 100 && mouseY >= btn2y){\n    background(255, 255, 255);\n    fill(0, 0, 0);\n    textSize(40);\n    println(\"Joining is easy! Just fill out this form:\\nHow long have you been programming?\\nHave you ever played Among Us?\\nWhat job do you want to do? Graphics, Gameplay, AI, Tester (Note:  You can do as many jobs as you like.\\n How active are you?\\n And that's it\");\n}}\n};\n",
+    "configVersion": 4,
+    "created": "2021-10-20T14:29:00.8948Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        12,
+        34
+      ]
+    ],
+    "id": "4764334295138304"
+  },
+  "slug": "team-among-us",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Team Among Us",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Team Among Us",
+  "upVoted": false,
+  "url": "/computer-programming/team-among-us/6054591040897024",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-05T18:42:38.852829Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1152620490185361154142770",
+    "kaid": "kaid_1152620490185361154142770",
+    "nickname": "Levi F. 🍍",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/LeviCoder/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6723477151596544",
+  "imagePath": "/computer-programming/camera/6723477151596544/5834317276561408.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJua-N74Cww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/*\n\ncreating a 3D game from scratch.\n\nArrows/WASD to move, mouse to look around\n\nFor the purposes of this 3D engine, x and y are the ground plane. Z is the vertical axis, with negative z-coords being at higher altitudes than positive. Points exist at objectively defined locations in this space. New subjective coordinates with an origin at a stationary camera are calculated on a frame-by-frame basis. The camera is fixed and the points translate and rotate around it.\n\ntodo:\n    √ add z dimension to rendering\n    √ pitch/yaw rotations\n    roll rotation\n    \n    triangles\n        construct from clockwise points\n        whether or not to draw the triangle (clipping, facing)\n        calc surface normal\n        calc lighting based on light direction\n        calc fog\n        sort triangles based on depth\n        \n    ground path\n        single path\n        branching paths\n        islands\n        \n    mesh\n        basic vertical walls based on 2D ground path\n        turn walls into steep canyon\n            trianglize wall\n            deform wall\n        island meshes\n        tunnel meshes\n        transition from cliff to tunnel\n        \n        \n*/\n\nvar mouse = {\n    x: 0,\n    y: 0,\n};\n\nvar keys = {};\nfunction keyPressed() {\n    keys[keyCode] = true;\n    keys[key] = true;\n}\nfunction keyReleased() {\n    delete keys[keyCode];\n    delete keys[key];\n}\n\nfunction Camera(x, y, z, rot, alt) {\n    this.x = x;\n    this.y = y;\n    this.z = z;\n    \n    this.rot = rot || 0;\n    this.alt = alt || 0;\n    \n    this.fov = width/2;\n    this.planeDist = width*0.5;\n    \n    this.sinRot = sin(rot);\n    this.cosRot = cos(rot);\n    \n    this.sinAlt = sin(alt);\n    this.cosAlt = cos(alt);\n    \n    this.speed = 3;\n}\nCamera.prototype.update = function() {\n    \n    this.rot = mouse.x;\n    this.sinRot = sin(this.rot);\n    this.cosRot = cos(this.rot);\n    \n    mouse.y = constrain(mouse.y, -90, 90);\n    this.alt = mouse.y;\n    this.sinAlt = sin(this.alt);\n    this.cosAlt = cos(this.alt);\n    \n};\nCamera.prototype.move = function() {\n    var fwd = 0, strafe = 0;\n    if(keys.w || keys[UP]) {\n        fwd -= this.speed;\n    }\n    if(keys.s || keys[DOWN]) {\n        fwd += this.speed;\n    }\n    \n    if(keys.a || keys[LEFT]) {\n        strafe -= this.speed;\n    }\n    if(keys.d || keys[RIGHT]) {\n        strafe += this.speed;\n    }\n    \n    this.x += fwd*this.sinRot - strafe*this.cosRot;\n    this.y += fwd*this.cosRot + strafe*this.sinRot;\n    \n    if(keys[32]) {\n        this.z += this.speed;\n    }\n    if(keys[16]) {\n        this.z -= this.speed;\n    }\n};\nvar cam = new Camera(200, 200, 200, 0);\n\nfunction Point(x, y, z) {\n    this.trueX = x;\n    this.trueY = y;\n    this.trueZ = z;\n    \n    this.x = x;\n    this.y = y;\n    this.z = z;\n}\nPoint.prototype.calcPos = function() {\n    var x = this.trueX - cam.x;\n    var y = this.trueY - cam.y;\n    var z = this.trueZ - cam.z;\n    \n    // this transforms a point in a similar way to a turret gun.\n    // first rotate around the vertical axis. This is the compass direction the gun faces\n    this.x = x*cam.cosRot - y*cam.sinRot;\n    this.y = y*cam.cosRot + x*cam.sinRot;\n    \n    // next, rotate up and down for elevation like the barrel of the gun.\n    this.z = z*cam.cosAlt - this.y*cam.sinAlt;\n    this.y = this.y*cam.cosAlt + z*cam.sinAlt;\n    \n};\nPoint.prototype.render = function() {\n        \n    if(this.y < -40) {\n        point(200*this.x/this.y + 200, 200 + 200*this.z/this.y);\n    }\n};\n\n\nvar points = [];\nfor(var x = 0; x <= 400; x += 40) {\n    for(var y = 0; y <= 400; y += 40) {\n        for(var z = 0; z <= 400; z += 40) {\n            points.push(new Point(x, y, z));\n        }\n    }\n}\n\n\n// pointer lock code by SupremeChicken (more info inside) [\n// (@SupremeChicken1235 - kaid_1105778867105888964182564)\n// https://www.khanacademy.org/computer-programming/i/5006027257626624\nvar scopeOut = function(p) {\n    return function(){return this;}()[p];\n};\nvar handleMove = function(e) {\n    if(!scopeOut('document').pointerLockElement) {return;}\n    mouse.x += e.movementX;\n    mouse.y += e.movementY;\n};\nvar mousePressed = function() {\n    scopeOut('document').getElementById('output-canvas').requestPointerLock();\n    scopeOut('document').getElementById('output-canvas').onmousemove = handleMove;\n};\n// ]\n\ndraw = function() {\n    background(255);\n    \n    cam.update();\n    cam.move();\n    \n    strokeWeight(3);\n    for(var i = 0; i < points.length; i++) {\n        points[i].calcPos();\n        points[i].render();\n    }\n    \n    \n    fill(255, 0, 0);\n    text(cam.rot + \"\\n\" + cam.alt, 10, 20);\n};\n\n",
+    "configVersion": 0,
+    "created": "2024-07-06T21:04:32.283653Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        154,
+        169
+      ]
+    ],
+    "id": "5834317276561408"
+  },
+  "slug": "camera",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 4,
+  "title": "camera",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "camera",
+  "upVoted": false,
+  "url": "/computer-programming/camera/6723477151596544",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-10-15T11:57:25.631958Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6580107084349440",
+  "imagePath": "/computer-programming/new-program/6580107084349440/4750519735730176.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOOKqZLYCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Variables\nvar ohNoesX1 = -100;\nvar ohNoesX1Plus = 1;\nvar time = 0;\nvar curtainMove = 0;\nvar curtainMovePlus = 1;\n// Draw Function\ndraw = function() {\n    \n    // Background\n    background(255, 0, 0);\n    \n    // Timer \n    time++;\n    // Oh-Noes\n    image(getImage(\"creatures/OhNoes-Happy\"), ohNoesX1, 300);\n    // Ifs\n    if (ohNoesX1 >= 100){\n        ohNoesX1Plus = 0;\n        stroke(255, 255, 255);\n        strokeWeight(15);\n        line(200, 300, 220, 250);\n        textSize(20);\n        text(\"Welcome to the KA Movie\", 100, 230); // Put the text here\n        \n    }\n    // Ohnoes goes\n    ohNoesX1 += ohNoesX1Plus;\n    // Scene end\n    if (time >= 400){\n        stroke(0, 0, 0);\n        pushMatrix();\n        translate(curtainMove - 400, 0);\n        fill(255, 0, 0);\n        rect(0, 0, 400, 400);\n    for (var i = 0; i < 400; i += 40){\n    line(i, 0, i, 400);}\n    popMatrix();\n    curtainMove += curtainMovePlus;\n    if (curtainMove >= 400){\n        curtainMovePlus = 0;\n    }\n    }\n};",
+    "configVersion": 4,
+    "created": "2022-10-15T11:57:25.646191Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "4750519735730176"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/6580107084349440",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

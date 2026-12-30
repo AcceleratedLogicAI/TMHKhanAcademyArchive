@@ -1,0 +1,85 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-08-13T21:44:36.274999Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_901380113796617843784450",
+    "kaid": "kaid_901380113796617843784450",
+    "nickname": "Thomas Li",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/NoviceProgramming/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6163204126851072",
+  "imagePath": "/computer-programming/webrtc-test/6163204126851072/5881013836759040.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKPF7Kz5Cgw",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n<!-- I HAVE FOUND POWER TOOLS TO DESTROY CSP WITH !!! well its not just csp, its actually through firewalls but its so cool you can just tunnel through csp with webrtc <3 -->\n\n<!-- CONNECTION PROTOCOL\nThere are two tabs to connect: T1 and T2, <> are buttons to click, () are directions to follow\n#1  T1 <generate> (copy offer result)\n#2  T2 (paste offer result into offer) <answer>\n#3  T2 (copy answer result)\n#4  T1 (paste answer result into answer) <answer-parse>\n#5  T2 (copy ice result)    (note: you can do it from either end)\n#6  T1 (paste ice result into read ice) <readIce-parse>\n#7  if done correctly, send should be re-enabled and you can do <send> now\n-->\n\n<html>\n    <head>\n        <meta charset=\"utf-8\">\n        <title>WebRTC test</title>\n        <style>\n            tr > td > textarea {\n                font-size: 6px;\n                width: 40em;\n                height: 8em;\n                padding: 0;\n                resize: none;\n            }\n        </style>\n    </head>\n    <body>\n        <table>\n            <tr>\n                <td>offer</td>\n                <td><textarea id=\"offer\"></textarea></td>\n                <td>\n                    <button id=\"_g\" onclick=\"createOffer()\">generate</button>\n                    <button id=\"_a\" onclick=\"answerOffer()\">answer</button>\n                </td>\n            </tr>\n            <tr>\n                <td>ice</td>\n                <td><textarea id=\"ice\"></textarea></td>\n            </tr>\n            <tr>\n                <td>answer</td>\n                <td><textarea id=\"answer\"></textarea></td>\n                <td><button id=\"_p\" onclick=\"parseAnswer()\">parse</button></td>\n            </tr>\n            <tr>\n                <td>read ice</td>\n                <td><textarea id=\"ice2\"></textarea></td>\n                <td><button id=\"_i\" onclick=\"parseIce()\">parse</button></td>\n            </tr>\n            <tr>\n                <td>send</td>\n                <td><textarea id=\"send\"></textarea></td>\n                <td><button id=\"_s\" onclick=\"sendMessage()\">send</button></td>\n            </tr>\n        </table>\n        \n        <script defer>\n            var output = document.createElement(\"textarea\");\n            output.placeholder = \"output\"\n            document.body.append(output);\n            \n            var $GEN = document.getElementById(\"_g\");\n            var $ANS = document.getElementById(\"_a\");\n            var $PRA = document.getElementById(\"_p\");\n            var $PRI = document.getElementById(\"_i\");\n            var $SEN = document.getElementById(\"_s\");\n            \n            $PRA.disabled = $PRI.disabled = $SEN.disabled = true;\n            \n            var $ICE = document.getElementById(\"ice\");\n            var $ICE2 = document.getElementById(\"ice2\");\n            var $OFFER = document.getElementById(\"offer\");\n            var $ANSWER = document.getElementById(\"answer\");\n            var $SEND = document.getElementById(\"send\");\n            \n            var pc, ch;\n            function startRtcPeerConnection(){\n                $GEN.disabled = $ANS.disabled = true;\n                \n                if(pc) return output.value = \"RTCPeerConnection Exists\";\n                pc = new RTCPeerConnection();\n                pc.onconnectionstatechange = function(){\n                    output.value = pc.connectionState;\n                };\n                pc.onicecandidate = function(e){\n                    const message = {\n                        type: 'candidate',\n                        candidate: null,\n                    };\n                    if (e.candidate) {\n                        message.candidate = e.candidate.candidate;\n                        message.sdpMid = e.candidate.sdpMid;\n                        message.sdpMLineIndex = e.candidate.sdpMLineIndex;\n                        $ICE.value = JSON.stringify(message);\n                    }\n                    console.log(\"ICE\", JSON.stringify(message));\n                };\n                ch = pc.createDataChannel(\"tunnel\", {negotiated: true, id:727});\n                $SEND.disabled = true;\n                ch.onopen = function(){\n                    // ch.send(\"HI\");\n                    $SEND.disabled = $SEN.disabled = false;\n                };\n                ch.onmessage = function(e){\n                    // console.log(e);\n                    output.value = \"[Received] \" + e.data;\n                };\n            }\n            function createOffer(){\n                $PRA.disabled = false;\n                startRtcPeerConnection();\n            \n                pc.createOffer().then(function(offer){\n                    console.log(\"OFFER\", JSON.stringify(offer));\n                    $OFFER.value = JSON.stringify(offer);\n                    pc.setLocalDescription(offer);\n                });\n            }\n            function answerOffer(){\n                startRtcPeerConnection();\n                \n                pc.setRemoteDescription(JSON.parse($OFFER.value)).then(function(){\n                    pc.createAnswer().then(function(answer){\n                        $ANSWER.value = JSON.stringify(answer);\n                        pc.setLocalDescription(answer);\n                    });\n                });\n            }\n            function parseAnswer(){\n                $PRA.disabled = true;\n                $PRI.disabled = false;\n                pc.setRemoteDescription(JSON.parse($ANSWER.value));\n            }\n            function parseIce(){\n                $PRI.disabled = true;\n                if (!pc){\n                    console.error('no peerconnection');\n                    return;\n                }\n                let candidate = JSON.parse($ICE2.value)\n                pc.addIceCandidate(candidate.candidate ? candidate : null).then(function(){\n                    $ICE2.disabled = true;\n                });\n            }\n            function sendMessage(){\n                console.log($SEND.value);\n                ch.send($SEND.value);\n                $SEND.value = \"\";\n            }\n        </script>\n    </body>\n</html>",
+    "configVersion": 4,
+    "created": "2022-08-13T22:19:00.531911Z",
+    "editorType": "ace_webpage",
+    "folds": [
+      [
+        79,
+        110
+      ],
+      [
+        111,
+        120
+      ],
+      [
+        121,
+        130
+      ],
+      [
+        131,
+        135
+      ],
+      [
+        136,
+        146
+      ],
+      [
+        147,
+        151
+      ]
+    ],
+    "id": "5881013836759040"
+  },
+  "slug": "webrtc-test",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "WebRTC test",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "WebRTC test",
+  "upVoted": false,
+  "url": "/computer-programming/webrtc-test/6163204126851072",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

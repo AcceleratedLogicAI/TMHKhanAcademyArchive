@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-12T23:17:08.008892Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_285993730553313731359416",
+    "kaid": "kaid_285993730553313731359416",
+    "nickname": "𝐒ilent",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/ShadowPanada100/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5937722734067712",
+  "imagePath": "/computer-programming/why-oh-noses-is-the-best-animal-contrary-to-cat-lovers/5937722734067712/4579923382943744.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNvyvIrGCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Facts (by boazondacat)",
+    "url": "/computer-programming/facts-by-boazondacat/6384305346887680"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//Reason for making this project can be found here: https://www.khanacademy.org/computer-programming/facts-by-boazondacat/6384305346887680?qa_expand_key=ag5zfmtoYW4tYWNhZGVteXJBCxIIVXNlckRhdGEiHmthaWRfMTE0NDYyODIyMzQ2OTA2ODY3ODczNzMzNgwLEghGZWVkYmFjaxiAgNuyitPbCgw&qa_expand_type=reply (Look at the Top Comment's comment thread) \n\n\nvar frames = [\"Why Oh-Noses is the best animal.\", \"Has semi-colon on his forhead. What other animal has that??? (Thanks JL for bringing that to my attention-)\", \"Isn't a rutabaga.\", \"Smartest animal ever.\", \"Better then me at code\", \"Acctaully HELPS me with code-\", \"Is just better like that\", \"Smiles\", \"Wait is Oh-Noses even a anima-\", \"Oh well whatever.\", \"Is green.\", \"CAN CHANGE THE SYMBOL ON HIS FORHEAD TO A '?' AT WILL\", \"I think I'm done ranting now.\", \"Accutally, no I'm not.\", \"Oh-Noses exists outside of KA. Trust. Just don't ask questions.\" ];\nvar frame = 0;\n\nvar bgCol = bgCol || get(20, 20);\nfilter(INVERT);\n\nvar txtCol = txtCol || get(20, 20);\n\ntextFont(createFont('monospace'), 25);\ntextAlign(CENTER, CENTER);\n\nfunction catLogo(x, y, s, f, r) {image(getImage(\"creatures/OhNoes-Happy\"), 7, 344, 52,50);}\n\n\ndraw = function() {\n    background(180, 217, 198);\n    fill(3, 0, 3);\n    text(frames[frame] || \"👍👍👍\", 0, 0, 400, 400);\n    catLogo(350, 360, 0.5, frameCount * 3);\n    if (dist(mouseX, mouseY, 355, 360 - 20) < 75 / 2) {\n        cursor('pointer');\n    }\n    else {\n        cursor('default');\n    }\n};\n\nmouseClicked = function() {\n    if (dist(mouseX, mouseY, 355, 360 - 20) < 75 / 2) {\n        println(\"Sub to me?\\nhttps://www.khanacademy.org/computer-programming/boazons-subpage/5046304728596480\");\n    }\n    else {\n        frame ++;\n    }\n};\n\n",
+    "configVersion": 0,
+    "created": "2024-09-12T23:36:38.936975Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "4579923382943744"
+  },
+  "slug": "why-oh-noses-is-the-best-animal-contrary-to-cat-lovers",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 5,
+  "title": "Why Oh-Noses is the best animal, contrary to cat-lovers. ",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Why Oh-Noses is the best animal, contrary to cat-lovers. ",
+  "upVoted": false,
+  "url": "/computer-programming/why-oh-noses-is-the-best-animal-contrary-to-cat-lovers/5937722734067712",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

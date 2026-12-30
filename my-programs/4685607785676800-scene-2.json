@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-07T03:37:57.66749Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4685607785676800",
+  "imagePath": "/computer-programming/scene-2/4685607785676800/5307671741677568.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2ckbGpCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Variables\nvar cX = 10;\nvar cY = 300;\nvar hash = function(x, y, s){\npushMatrix();\ntranslate(x, y);\nscale(s);\nstroke(0, 0, 0);\nline(10, 0, 10, 23);\nline(20, 0, 19, 28);\nline(1, 15, 25, 15);\nline(5, 8, 30, 5);\npopMatrix();\nnoStroke();\n};\n// Draw Function\ndraw = function() {\n// Background\nbackground(140, 232, 255);\n// Ground\nfill(125, 125, 125);\nnoStroke();\nrect(0, height/2, width, height/2);\n// Smoke\nfill(156, 156, 156, cY);\nstrokeWeight(2);\nellipse(width/2, height/2, cX, cX);\ncX++;\ncY = cY - 0.6;\n// The Chest\nnoStroke();\nfill(255, 255, 0);\nrect(61, 132, 120, 157);\n// Legs\nrect(61, 288, 40, 90);\nrect(140.5, 288, 40, 90);\n// Things on legs\nstroke(0, 0, 0);\narc(81, 379, 40, 28, -180, 0);\narc(161, 379, 40, 28, -180, 0);\n// The Grill\nstroke(0, 0, 0);\nfill(166, 166, 166);\nbeginShape();\n// The Right Side Top\nvertex(175, 150);\n// The Right Side Bottom \nvertex(175, 170);\n// The Right Middle Bottom\nvertex(165, 180);\n// The Left Middle Bottom\nvertex(80, 180);\n// The Left Side Bottom\nvertex(70, 170);\n// The Left Side Top\nvertex(70, 150);\n// The Left Middle Top\nvertex(80, 140);\nvertex(165, 140);\nendShape(CLOSE);\nline(170, 150, 80, 150);\nline(170, 160, 80, 160);\nline(170, 170, 80, 170);\n// The Head\n// The Antennae\npushMatrix();\nfill(255, 255, 0);\nstroke(0, 0, 0);\nrotate(20);\ntranslate(105, 20);\nrect(0, 0, 20, 20);\nrotate(-35);\ntranslate(37, 16);\nrect(0, 0, 20, 20);\npopMatrix();\n// The Head\npushMatrix();\nnoStroke();\nfill(255, 255, 0);\nellipse(121, 93, 68, -115);\npopMatrix();\n// The Eyes\npushMatrix();\nfill(0, 0, 0);\nrotate(20);\nellipse(163, 39, 20, 30);\nrotate(-40);\nellipse(65, 123, 20, 30);\npopMatrix();\n// Hands\nfill(255, 255, 0);\nnoStroke();\nquad(61, 133, 61, 171, -18, 213, 11, 173);\nnoStroke();\nquad(181, 133, 181, 171, 259, 190, 257, 178);\n// The Hashes\nhash(72, 346, 0.45);\nhash(128, 109, 0.7);\nhash(210, 162, 0.6);\nhash(91, 268, 0.3);\n// Scratch\nfill(0, 0, 0);\nbeginShape();\nvertex(78, 163);\nvertex(85, 167);\nvertex(121, 164);\nvertex(101, 164);\nvertex(154, 169);\nvertex(148, 164);\nvertex(86, 154);\nendShape();\n// Holes\nstroke(0, 0, 0);\nstrokeWeight(4);\npoint(172, 215);\npoint(84, 145);\npoint(57, 168);\n// Jagged\nfill(140, 232, 255);\nnoStroke( );\ntriangle(57, 223, 65, 211, 50, 197);\ntriangle(181, 268, 169, 264, 181, 257);\n};\n",
+    "configVersion": 4,
+    "created": "2021-08-04T16:39:32.441602Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5307671741677568"
+  },
+  "slug": "scene-2",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 1,
+  "title": "scene 2",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "scene 2",
+  "upVoted": false,
+  "url": "/computer-programming/scene-2/4685607785676800",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

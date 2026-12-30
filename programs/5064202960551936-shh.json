@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-05-31T23:10:55.510391Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_174620599098233073374167",
+    "kaid": "kaid_174620599098233073374167",
+    "nickname": "ÐoɠIovɛɼ",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/that1doglover/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5064202960551936",
+  "imagePath": "/computer-programming/shh/5064202960551936/4817156877893632.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKOU2rv_CAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "What happend when I try to do a graphic?",
+    "url": "/computer-programming/what-happend-when-i-try-to-do-a-graphic/5027911594196992"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//poggers dolphin, nate :)\n\n//dont vote this it aint kwality\n\nvar dolphin = function(x, y, size, rotation) {\n    noStroke();\n    \n    pushMatrix();\n    rotate(rotation || 0);\n    translate(x, y);\n    scale(size);\n    \n    // body\n    fill(0, 157, 255);\n    beginShape();\n    vertex(192,63);\n    bezierVertex(165,99,148,154,150,197);\n    bezierVertex(96,130,116,32,192,63);\n    endShape();\n    \n    // mouth\n    beginShape();\n    vertex(210,58);\n    bezierVertex(172,80,170,110,167,97);\n    bezierVertex(155,89,186,38,212,55);\n    endShape();\n    \n    // spoiler\n    beginShape();\n    vertex(143,117);\n    bezierVertex(124,120,134,104,88,121);\n    bezierVertex(81,85,198,50,143,117);\n    endShape();\n    \n    // flipper\n    beginShape();\n    vertex(104,230);\n    bezierVertex(137,207,125,166,128,167);\n    bezierVertex(128,188,163,218,156,244);\n    bezierVertex(139,216,122,229,100,230);\n    endShape();\n    \n    popMatrix();\n};\n\ndraw = function() {\n    background(255, 255, 255);\n    dolphin(10, 10, 1.0);\n};",
+    "configVersion": 4,
+    "created": "2022-06-01T17:32:01.780783Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "4817156877893632"
+  },
+  "slug": "shh",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 3,
+  "title": "shh",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "shh",
+  "upVoted": false,
+  "url": "/computer-programming/shh/5064202960551936",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-06-13T19:42:57.46276Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1032245658252166961795925",
+    "kaid": "kaid_1032245658252166961795925",
+    "nickname": "BirdySparrowCatcher",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/BirdySparrowCatcher/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4731952492298240",
+  "imagePath": "/computer-programming/all-the-best-birdy/4731952492298240/4644399986622464.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJfb-PWzCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "fill(0, 0, 0, 200);\nvar f = createFont(\"monospace\");\ntextFont(f);\ntextSize(13);\ntext(\"hello khan academy\\ni moved on a while ago, but i happened upon\\nyou again today by accident. i've never\\nreally believed in goodbyes, so this isn't\\none.\\nthis is a thank you. during covid, you gave\\na place where being a learner was being\\nloved. i'm no pro coder, all i did was make\\nsome art. but this community told me that\\nwas enough, this community made my art\\nfeel loved.\\ni've done a lot in the time that i've been\\ninactive, and khan academy isn't a place\\nthat i'll be spending time on anymore. as\\nlife progresses we find new places to be\\nand new purposes in life. but i'm not\\nembarassed to look back and reminisce a\\nlittle. to new users, use this space to\\nyour advantage. to old ones preparing to\\nleave, perhaps we will meet in the world\\none day, and never know we began from the\\nsame, beautiful place.\\n\\nsee you KA,\\nBirdySparrowCatcher\", 10, 20);\n\n//6/13/26\n",
+    "configVersion": 4,
+    "created": "2026-06-13T19:45:07.289122Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "4644399986622464"
+  },
+  "slug": "all-the-best-birdy",
+  "spinoffCount": 2,
+  "sumVotesIncremented": 57,
+  "title": "all the best, birdy",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "all the best, birdy",
+  "upVoted": false,
+  "url": "/computer-programming/all-the-best-birdy/4731952492298240",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

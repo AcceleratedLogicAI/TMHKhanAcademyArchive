@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-08-04T17:31:28.837792Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5350045620584448",
+  "imagePath": "/computer-programming/new-program/5350045620584448/5094073798967296.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2F6brACQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// The Variables\nvar cam = false;\nvar microphone = false;\nvar btn1y = 500;\nvar btn1x = 0;\nvar btn1W = 50;\nvar btn1H = 100;\nvar btn2y = 500;\nvar btn2x = 50;\nvar btn2W = 50;\nvar btn2H = 100;\ndraw = function() {\nif (cam === false && microphone === false){\n// Background\nbackground(255, 255, 255);\n// The Backboard\nnoStroke();\nfill(0, 0, 0);\nrect(0, 500, width, 100);\n// Mute\nnoFill();\nstroke(255, 255, 255);\nstrokeWeight(2);\nline(btn1x + btn1W, 500, btn1x + btn1W, height);\nrect(15, 520, 20, 30, 100);\narc(25, 545, 25, 25, 0, 180);\nline(25, 557, 25, 566);\nline(20, 567, 30, 567);\n// Makes The Buttons Work\nif (mouseIsPressed && mouseX >= btn1x && mouseX <= btn1x + btn1W && mouseY <= btn1y + btn1H && mouseY >= btn1y && microphone === false){\nmicrophone = true;\n// Line\nstrokeWeight(2);\nstroke(0, 0, 0);\nline(15, 558, 42, 520);\nstrokeWeight(1);\nstroke(255, 0, 0);\nline(15, 558, 42, 520);\n}\nif (mouseIsPressed && mouseX >= btn1x && mouseX <= btn1x + btn1W && mouseY <= btn1y + btn1H && mouseY >= btn1y && microphone === true){\nmicrophone = false;\n// Mute\nnoFill();\nstroke(255, 255, 255);\nstrokeWeight(2);\nline(btn1x + btn1W, 500, btn1x + btn1W, height);\nrect(15, 520, 20, 30, 100);\narc(25, 545, 25, 25, 0, 180);\nline(25, 557, 25, 566);\nline(20, 567, 30, 567);\n}\nif (mouseX >= btn1x && mouseX <= btn1x + btn1W && mouseY <= btn1y + btn1H && mouseY >= btn1y){\ncursor(\"pointer\");\n} else{\n    cursor();\n}\n// Makes The Buttons Work\nif (mouseIsPressed && mouseX >= btn2x && mouseX <= btn2x + btn2W && mouseY <= btn2y + btn2H && mouseY >= btn2y){\ncursor(\"pointer\");\n}\nif (mouseX >= btn2x && mouseX <= btn2x + btn2W && mouseY <= btn2y + btn2H && mouseY >= btn2y){\ncursor(\"pointer\");\n} else{\n    cursor();\n}\n}\n\n\n};\n",
+    "configVersion": 4,
+    "created": "2021-08-05T16:05:20.451102Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5094073798967296"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/5350045620584448",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

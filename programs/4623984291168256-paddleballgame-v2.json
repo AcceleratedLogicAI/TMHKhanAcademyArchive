@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-29T13:51:42.233672Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_469968810783111292286764",
+    "kaid": "kaid_469968810783111292286764",
+    "nickname": "Sanjith Kalpat",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/skalpat2026/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4623984291168256",
+  "imagePath": "/computer-programming/paddleballgame-v2/4623984291168256/5749884198010880.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3o06-bCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var x = [], y = [], colors = [];\n//add xspeed and yspeed arrays\nvar xspeed = [], yspeed = [];\nvar n = 2;\n\nvar addBall = function(xx, yy)\n{\n    x.push(xx);\n    y.push(yy);\n    //push to xspeed and yspeed arrays too.\n    xspeed.push(random(2,7));\n    yspeed.push(random(2,7));\n    colors.push(color(random(255), random(255), random(255)));\n};\n\n//start off with fixed # of balls.\nfor(var i=0; i<n; i++) \n{\n    addBall(100, 100);\n}\n\ntextSize(32);\nvar score = 0, lives = 5;\nrectMode(CENTER);\nimageMode(CENTER);\n\n\n\n\ndraw = function() {\n    background(255);\n    fill(0);\n    text(\"Score: \" + score, 10, 30);\n    for(var i=0; i<lives; i++) \n    {\n        image(getImage(\"cute/Heart\"), 375 - 35 * i, 20, 30, 50);\n    }\n    \n    //paddle placement\n    fill(133, 46, 46);\n    rect(mouseX, 390, 150, 20);\n    \n    \n    // balls placement\n    for(var i=0; i<x.length; i++) \n    {\n        fill(colors[i]);\n        ellipse(x[i], y[i], 25, 25);\n        \n        //bouncing ball logic\n        //x speed\n        x[i] += xspeed[i];\n        \n        //check for right edge\n        if (x[i] >= 375) \n        {\n            xspeed[i] = -random(2,7);\n        }\n        //check for left edge\n        if (x[i] <= 25) \n        {\n            xspeed[i] = random(2,7);\n        }\n        //y speed\n        y[i] += yspeed[i];\n        \n        //check for top edge\n        if (y[i] <= 12) {\n            yspeed[i] = random(2,7);\n        }\n        \n        //check for bottom edge\n        if (y[i] >= 375) \n        {\n            // if (mouseX-75 < x[i] && x[i] < mouseX+75) \n            if (abs(x[i]-mouseX) < 75)\n            {\n                yspeed[i] = -random(2,7);\n                score++;\n            }\n            \n        }\n        if (y[i] > 380) {\n            lives--;\n            y[i] = 100;\n            if (lives === 0) {\n                noLoop();\n                fill(17, 0, 255);\n                text(\"YOU LOST!\", 136, 200);\n            }\n        }\n    }\n    \n};",
+    "configVersion": 4,
+    "created": "2021-05-29T13:51:42.246239Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5749884198010880"
+  },
+  "slug": "paddleballgame-v2",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 3,
+  "title": "PaddleBallGame V2",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "PaddleBallGame V2",
+  "upVoted": false,
+  "url": "/computer-programming/paddleballgame-v2/4623984291168256",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

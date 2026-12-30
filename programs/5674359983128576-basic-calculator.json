@@ -1,0 +1,77 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-31T21:02:26.541669Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_335279540512177885166674",
+    "kaid": "kaid_335279540512177885166674",
+    "nickname": "hza",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/yk.hza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5674359983128576",
+  "imagePath": "/computer-programming/basic-calculator/5674359983128576/5195354561527808.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2YzpmKCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/*jshint ignore:start*/\n\n//My last project until September. Bye Khan Academy\n\nvar clicked = false;\n\nvar output = \"\", mathSigns = [\"0\", \"1\", \"2\", \"3\", \"4\", \"5\", \"6\", \"7\", \"8\", \"9\", \"/\", \"*\", \"-\", \"+\", \"=\", \"CE\"];\n\nvar numbtn = function(x, y, w, h, mathSign, mathSignSize){\n    fill(100, 100, 100);\n    if(mouseX >= x && mouseX <= x + w && mouseY >= y && mouseY <= y + h){\n        fill(150, 150, 150);\n        cursor(\"pointer\");\n    }\n    rect(x, y, w, h);\n    fill(0, 0, 0);\n    textAlign(CENTER, CENTER);\n    textSize(mathSignSize);\n    text(mathSign, x+w/2, y+h/2);\n    if(clicked && mouseX >= x && mouseX <= x + w && mouseY >= y && mouseY <= y + h){\n        for(var i = 0; i < mathSigns.length; i++){\n            if(mathSign === mathSign[i]){\n                output+=mathSign[i];\n            }\n        }\n    }\n};\n\nvar outputBox = function(x, y, w, h, txt, txtSize){\n    fill(200, 200, 200);\n    rect(x, y, w, h);\n    fill(0, 0, 0);\n    textAlign(CENTER, CENTER);\n    textSize(txtSize);\n    text(txt, x+w/2, y+h/2);\n};\n\ndraw = function(){\n    cursor(\"default\");\n    background(0, 0, 0);\n    textAlign(CENTER, CENTER);\n    textSize(65);\n    fill(255);\n    text(\"CALCULATOR\", 250, 65);\n    outputBox(100, 130, 310, 50, output, 20);\n    numbtn(100, 200, 90, 50, mathSigns[0], 20);\n    numbtn(210, 200, 90, 50, mathSigns[1], 20);\n    numbtn(320, 200, 90, 50, mathSigns[2], 20);\n    numbtn(100, 270, 90, 50, mathSigns[3], 20);\n    numbtn(210, 270, 90, 50, mathSigns[4], 20);\n    numbtn(320, 270, 90, 50, mathSigns[5], 20);\n    numbtn(100, 340, 90, 50, mathSigns[6], 20);\n    numbtn(210, 340, 90, 50, mathSigns[7], 20);\n    numbtn(320, 340, 90, 50, mathSigns[8], 20);\n    numbtn(100, 410, 90, 50, mathSigns[9], 20);\n    numbtn(210, 410, 90, 50, mathSigns[10], 20);\n    numbtn(320, 410, 90, 50, mathSigns[11], 20);\n    numbtn(100, 480, 90, 50, mathSigns[12], 20);\n    numbtn(210, 480, 90, 50, mathSigns[13], 20);\n    fill(100, 100, 100);\n    rect(320,480,90,50);\n    rect(100, 540, 310, 50);\n    fill(0);\n    text(\"=\",320+45,480+25);\n    text(\"CE\", 100+155, 540+25);\n    if(mouseX>320&&mouseX<320+90&&mouseY > 480&&mouseY<480+50){\n        cursor(HAND);\n        if(clicked){\n            output=eval(output)\n        }\n    }\n    if(mouseX>100&&mouseX<100+310&&mouseY > 540&&mouseY<540+50){\n        cursor(HAND);\n        if(clicked){\n            output = \"\";\n        }\n    }\n    clicked = false;\n};\n\nmouseClicked = function() {\n    clicked = true;\n};\n",
+    "configVersion": 4,
+    "created": "2021-06-02T14:28:12.285655Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        8,
+        26
+      ],
+      [
+        28,
+        35
+      ],
+      [
+        37,
+        78
+      ],
+      [
+        80,
+        82
+      ]
+    ],
+    "id": "5195354561527808"
+  },
+  "slug": "basic-calculator",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 18,
+  "title": "Basic Calculator",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Basic Calculator",
+  "upVoted": false,
+  "url": "/computer-programming/basic-calculator/5674359983128576",
+  "userAuthoredContentType": "PJS",
+  "width": 500
+}

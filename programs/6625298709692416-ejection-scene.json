@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-19T22:56:44.1608Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_720231245930693650041325",
+    "kaid": "kaid_720231245930693650041325",
+    "nickname": "RandomKhan",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/kaid_720231245930693650041325/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6625298709692416",
+  "imagePath": "/computer-programming/ejection-scene/6625298709692416/5252106195779584.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2AybXiCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "background(0, 0, 0);\nfor (var x = 1; x < 41; x++) {\n    for (var i = 0; i < 600; i += random(5, 53)) {\n        fill(181,0,0);\n        stroke(255,255,255);\n        strokeWeight(4);//change for the thickness of the stars\n        point(i, x * 15);\n    }\n}\nvar character = function(x, y, l, r, g, b, s){\npushMatrix();\nscale(s / 400);\nstroke(0, 0, 0);\nstrokeWeight(10);\nfill(r - 67, g - 5, b - 25);\nrect(x+73,y+113,55,82,10);//leg\nrect(x+3,y+106,53,82,10);//leg\nif(l === false){\nrect(x + -38,y+35,53,90,33);//tank\n}\nelse{\nrect(x+112,y+35,53,90,33);//tank\n}\nrect(x, y, 129, 152, 50);//body shading/base\nfill(r, g, b);\narc(x+66,y+34,123,120,180,386);//head\nnoStroke();\nellipse(x+66,y+63,115,148); //body light\n\nstroke(0, 0, 0);\nstrokeWeight(10);\nfill(153, 203, 203);\nif(l === true){\nrect(x + -5, y + 24,89,49, 40);//window in suit\nnoStroke();\nfill(255, 255, 255);\nrect(x + 8, y + 36, 38, 10, 10);//light on window\nfill(r, g, b);\nrect(x + 135, y + 42,19,18,10);\n}\nelse{\nrect(x+49,y+24,89,49, 40);//window in suit\nnoStroke();\nfill(255, 255, 255);\nrect(x+80,y+36,38,10,10);//light on window\nfill(r, g, b);\nrect(x+-25,y+42,19,18,10);\n}\nfill(r - 67, g - 5, b - 25);\nrect(x + 77,y+135,47,57,10);//leg\nrect(x + 113,y+107,11,57,10);//leg\nrect(x+6,y+141,47,44,10);//leg\nrect(x+6,y+108,17,44,10);//leg\npopMatrix();\n};\ncharacter(223, 269, false, 235, 51, 8, 277);\nfill(255, 0, 0);\nrect(53,21,226,55,5);\nfill(255, 255, 255);\ntextSize(20);\ntext(\"Red was a Imposter two\\n 2 imposters remain\",58,40);\n",
+    "configVersion": 4,
+    "created": "2021-05-19T23:29:49.01125Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5252106195779584"
+  },
+  "slug": "ejection-scene",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 3,
+  "title": "Ejection scene",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Ejection scene",
+  "upVoted": false,
+  "url": "/computer-programming/ejection-scene/6625298709692416",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

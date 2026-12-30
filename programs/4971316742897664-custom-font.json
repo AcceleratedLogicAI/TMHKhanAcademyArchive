@@ -1,0 +1,78 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-06-21T00:47:31.397002Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_271442154897019790150825",
+    "kaid": "kaid_271442154897019790150825",
+    "nickname": "Larry Serflaten",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/LarrySerflaten/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4971316742897664",
+  "imagePath": "/computer-programming/custom-font/4971316742897664/5443481757990912.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJuErqzqCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "(spin-off) Slightly better",
+    "url": "/computer-programming/spin-off-slightly-better/5275731785859072"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n// A custom font based on artwork by Lindsey Vansant (spin off)\n\n\n// FONT CODE\n\nvar glyphs = {\n    a:0x0C98DF31,\n    b:0x192F463E,\n    c:0x0C98422E,\n    d:0x1928C65C,\n    e:0x1F0E423F,\n    f:0x1F1E4210,\n    g:0x0C984E2E,\n    h:0x031BE631,\n    i:0x1E42109F,\n    j:0x0EA10A4C,\n    k:0x236E4A31,\n    l:0x1108420F,\n    m:0x0CDAD6B1,\n    n:0x239AD671,\n    o:0x0C98C62E,\n    p:0x1D1CDA10,\n    q:0x0C98D64D,\n    r:0x1D1CDA31,\n    s:0x1D160A2E,\n    t:0x1F421084,\n    u:0x0318C62E,\n    v:0x0318C944,\n    w:0x031AD6EC,\n    x:0x2316DA31,\n    y:0x2314984C,\n    z:0x1E13221F,\n    '0':0x1D18C62E,\n    '1':0x0CA1084F,\n    '2':0x1920BA0F,\n    '3':0x1D13062E,\n    '4':0x0CA97C42,\n    '5':0x3D0F062E,\n    '6':0x19287A2E,\n    '7':0x1F110884,\n    '8':0x1D1B262E,\n    '9':0x1D19B426,\n    ',':0x00001088,\n    '.':0x00000008,\n    \"'\":0x08400000,\n    '\"':0x14A00000,\n    ':':0x00401000,\n    '*':0x00A22800,\n    '!':0x08421004,\n    '?':0x0C919004,\n    '-':0x00070000,\n    '+':0x00471000,\n    '=':0x00F07800,\n    '/':0x04221108,\n    '(':0x04421082,\n    ')':0x10421088,\n};\n    \nfunction drawLetter(ltr, x, y, z){\n    // assumes lower case!\n    z = z || 2;\n    var gl = glyphs[ltr] || 0;\n    if (gl>0){\n        for (var yy=6; yy--;){\n        for (var xx=5; xx--;){\n            if (gl & 1){\n                rect(x+xx*z, y+yy*z, z, z);\n            }\n            gl /= 2;\n        }\n        }\n    }\n}\n\nfunction drawText(txt, x, y, z){\n    txt = txt.toString().toLowerCase();\n    for (var i=0; i<txt.length; i++){\n        drawLetter(txt[i], x, y, z);\n        x += z*6; \n    }\n}\n\n\n\n\n// DEMO CODE\n\nstroke(0, 90, 255);\nfill(0, 90, 255);\ndrawText(\"a custom font\", 40, 50, 4);\n\nnoStroke();\nfill(110);\ndrawText(\"based on artwork by lindsey vansant\", 26, 90, 1.6);\n\nfill(15);\ndrawText(\"abcdefghij\", 20, 140, 6);\ndrawText(\"klmnopqrst\", 20, 190, 6);\ndrawText(\"wxyz 01234\", 20, 240, 6);\ndrawText(\"!,.? 56789\", 20, 290, 6);\ndrawText('\"' + \"':+-*/=()\", 20, 340, 6);\n",
+    "configVersion": 0,
+    "created": "2024-06-21T16:08:36.727061Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        6,
+        57
+      ],
+      [
+        59,
+        73
+      ],
+      [
+        75,
+        81
+      ]
+    ],
+    "id": "5443481757990912"
+  },
+  "slug": "custom-font",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 6,
+  "title": "Custom Font",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Custom Font",
+  "upVoted": false,
+  "url": "/computer-programming/custom-font/4971316742897664",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

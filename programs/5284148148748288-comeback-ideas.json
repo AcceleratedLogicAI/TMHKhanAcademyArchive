@@ -1,0 +1,73 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-10-21T23:08:54.423907Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_551455300628809763478731",
+    "kaid": "kaid_551455300628809763478731",
+    "nickname": "ApolloDragon",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/ArrowheadStudios/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 500,
+  "hideFromHotlist": false,
+  "id": "5284148148748288",
+  "imagePath": "/computer-programming/comeback-ideas/5284148148748288/5626996712062976.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOPq-byxCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/*\nBy ApolloDragon\nOcotber 2022\n\nComeback Ideas (to teachers, friends, and bullies)\n\n- NOTE THAT I GOT SOME OF THESE OFF TIKTOK AND INSTAGRAM\n\nSub for a McRib\nhttps://www.khanacademy.org/computer-programming/apollodragon/4701178029359104\n*/\n\n//setup\nsmooth();\nnoStroke();\nvar sceneNumber = 1;\n\n//timeout function credit goes to Green Ghost and KWC =)\nvar setTimeout = function(time) {\n    this[[\"KAInfiniteLoopCount\"]] = time;\n};\nsetTimeout(-Infinity);\ntextAlign(CENTER, CENTER);\n\n//scenes +)\n//{\n    var scene1 = function() {\n        background(255, 255, 255);\n        for(var i = 0; i < 326; i++) {\n            noStroke();\n            fill(lerpColor(\n                color(255, 175, 84), \n                color(104, 38, 235), i / 500));\n            rect(0, i, 500, 259);\n        }\n        noStroke();\n        fill(30, 133, 140);\n        rect(0, 17, width, 162);\n        textFont(createFont('TREBUCHET MS'), 63);\n        textAlign(CENTER);\n        fill(255, 255, 255);\n        text(\"COMEBACK IDEAS\", 250, 121);\n        textFont(createFont('ROCKWELL'));\n        textSize(18);\n        fill(255, 255, 255);\n        text(\"Disclaimer: these are mostly just supposed\\nto be for laughs, but some of these can get\\nyou into trouble. Please use at your own risk.\", 289, 237);\n        text(\"By ApolloDragon\", 250, 159);\n        pushStyle();\n            fill(255, 255, 255);\n            stroke(0);\n            strokeWeight(4);\n            ellipse(154, 375, 130, 130);\n            line(121,433, 41, 607);\n            line(191,507, 112, 454);\n            line(10,499, 111, 453);\n            stroke(255, 255, 255);\n            line(349,316, 271, 376);\n            noStroke();\n            fill(0, 0, 0);\n            ellipse(156,377, 13, 75);\n            ellipse(177,377, 13, 75);\n        popStyle();\n    };\n    var scene2 = function() {\n        background(199, 91, 199);\n        text(\"Teacher: you shouldve gone to the bathroom before\\nclass.\\n\\nYou: Are you trying to say I can control my bladder?\\nI didn't need to go then, but I need to go now.\", 250, 209);\n    };\n    var scene3 = function() {\n        background(199, 91, 199);\n        text(\"Other kid: I didn't ask for your opinion.\\n\\nYou: then why are you listening?\", 250, 209);\n    };\n    var scene4 = function() {\n        background(199, 91, 199);\n        text(\"Teacher: you can't fall asleep in my class.\\n\\nYou: maybe if you were a little quieter, I could.\", 250, 209);\n    };\n    var scene5 = function() {\n        background(199, 91, 199);\n        text(\"Teacher: You're now in trouble cuz you didn't do your\\nhomework.\\n\\nYou: why am I getting in trouble for something I didn't\\ndo?\", 250, 209);\n    };\n    var scene6 = function() {\n        background(199, 91, 199);\n        text(\"Teacher: The bell doesn't dismiss you.\\n\\nYou: then why is it here in the first place?\", 250, 209);\n    };\n    var scene7 = function() {\n        background(199, 108, 199);\n        text(\"Teacher: School is not the place to sleep.\\n\\nYou: then home isn't the place for\\nstudying.\", 250, 209);\n    };\n    var scene8 = function() {\n       background(199, 108, 199);\n        text(\"Teacher: You think this is funny?!\\n\\nYou: yes that's why I laughed.\", 250, 209);\n    };\n    var scene9 = function() {\n       background(199, 108, 199);\n       text(\"Other kid: you never smile.\\n\\nYou: around you? you're right, I don't\", 250, 209);\n    };\n    var scene10 = function() {\n       background(199, 108, 199);\n       text(\"Other kid: you're such a nerd.\\n\\nYou: gee thanks for calling me smart.\", 250, 209);\n    };\n    var scene11 = function() {\n       background(199, 108, 199);\n       text(\"Other kid: You're trash.\\n\\nYou: Trash day's tomorrow. Looks like you're\\ngetting a free ride to the dump.\", 250, 209);\n    };\n    var scene12 = function() {\n       background(199, 108, 199);\n       text(\"Parent: Clean your room\\n\\nYou: But ain't this YOUR house?\", 250, 209);\n    };\n    var scene13 = function() {\n       background(199, 108, 199);\n       text(\"Other kid: You're ugly.\\n\\nYou: Sorry I ain't yo mirror\", 250, 209);\n    };\n    var scene14 = function() {\n       background(199, 108, 199);\n       text(\"Teacher: would you like to repeat that to the rest\\nof the class?\\n\\nYou: no that's why I whispered it.\", 250, 209);\n    };\n//}\n\n//playing all scenes\ndraw = function() {\n    background(255, 255, 255);\n    cursor('cell');\n    \n    if(sceneNumber === 1) {\n        scene1();\n    }else if(sceneNumber === 2) {\n        scene2();\n    }else if(sceneNumber === 3) {\n        scene3();\n    }else if(sceneNumber === 4) {\n        scene4();\n    }else if(sceneNumber === 5) {\n        scene5();\n    }else if(sceneNumber === 6) {\n        scene6();\n    }else if(sceneNumber === 7) {\n        scene7();\n    }else if(sceneNumber === 8) {\n        scene8();\n    }else if(sceneNumber === 9) {\n        scene9();\n    }else if(sceneNumber === 10) {\n        scene10();\n    }else if(sceneNumber === 11) {\n        scene11();\n    }else if(sceneNumber === 12) {\n        scene12();\n    }else if(sceneNumber === 13) {\n        scene13();\n    }else if(sceneNumber === 14) {\n        scene14();\n    }\n};\n\n//mouseClicked function\nmouseClicked = function () {\n    sceneNumber++;\n};\n",
+    "configVersion": 4,
+    "created": "2023-08-01T22:58:27.78694Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        25,
+        115
+      ],
+      [
+        118,
+        151
+      ],
+      [
+        154,
+        156
+      ]
+    ],
+    "id": "5626996712062976"
+  },
+  "slug": "comeback-ideas",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 32,
+  "title": "Comeback Ideas",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Comeback Ideas",
+  "upVoted": false,
+  "url": "/computer-programming/comeback-ideas/5284148148748288",
+  "userAuthoredContentType": "PJS",
+  "width": 500
+}

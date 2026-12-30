@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2025-08-29T14:08:58.898978Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_113178874869439562657376",
+    "kaid": "kaid_113178874869439562657376",
+    "nickname": "D. T. 🛻⚾",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/USACountrygirl/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": true,
+  "id": "5685571723837440",
+  "imagePath": "/computer-programming/the-star-spangled-banner/5685571723837440/5031149448052736.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMeX9d-MCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n\n// In honor of all those who have served for our nation, including ancestors and relatives who served in the Revolution, Civil War,  WWI, WWII, and the Korean. //\n\n\n\n/**\n\"O! thus be it ever when free men shall stand\nBetween their loved home and the war's desolation,\nBlest with vict'ry and peace, may the Heav'n rescued land\nPraise the Pow'r that hath made and preserved us a nation!\nThen conquer we must, when our cause it is just ;\nAnd this be our motto, \"In God is our trust!\"\nAnd the start-spangled banner in triumph shall wave\nO're the land of the free and the home of the brave!\n*/\n\n//(Above: the last verse of our national anthem) \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nfill (67, 23, 138);\nstroke(67, 23, 138);\nrect (-1, -5, 252, 189);\nfill (255, 0, 0);//red\nstroke(255, 0, 0);\nrect (252, -6, 361, 44);\nfill (255, 255, 255);//white\nstroke(255, 255, 255);\nrect (252, 22, 352, 25);\nfill (255, 0, 0);//red\nstroke(255, 0, 0);\nrect (252, 74, 352, -27);\nfill (255, 255, 255);//white\nstroke(255, 255, 255);\nrect (252, 74, 352, 25);\nfill (255, 0, 0);//red\nstroke(255, 0, 0);\nrect (252, 99, 362, 29);\nfill (255, 255, 255);//white\nstroke(255, 255, 255);\nrect (252, 127, 364, 29);\nfill (255, 0, 0);//red\nstroke(255, 0, 0);\nrect (252, 155, 390, 29);\nfill (255, 255, 255);//white\nstroke(255, 255, 255);\nrect (-1, 184, 627, 29);\nfill (255, 0, 0);\nrect (-1, 213, 623, 29);\nfill (255, 255, 255);\nrect (-1, 242, 603, 47);\nfill (255, 0, 0);\nrect (-1, 271, 606, 47);\nfill (255, 255, 255);\nrect (-1, 302, 603, 47);\nfill (255, 0, 0);\nrect (-1, 330, 605, 47);\nfill (255, 255, 255);\nfill (255, 255, 255);\nrect (-1, 358, 633, 47);\ntext (\"Tis the star-spangled banner!\",55,34);\ntext (\"Oh long may it wave\", 63,69);\ntext (\"O're the land of the free\",63,107);\ntext (\"And the home of the brave!\", 55,134,151,217);\nfill(0, 0, 0);\nstroke(0, 0, 0);\narc(298,392,910,84,181,364);\nellipse(410,179,34,10);\nellipse(537,159,13,19);\nrect(398,168,102,122,38);//chest, body\nrect(404,252,40,100);//leg\nrect(453,253,40,100);//leg\nellipse(449,112,90,90);//head\nrect(435,100,30,100);//neck\nrect(397,65,97,35,46);//hat\nrect(384,176,26,101,100);//straight arm\nrotate(40);\nrect(495,-224,26,64,100);//bottom of folded arm\nrotate(-255);\nrect(-363,-444,26,75,100);//top of folded arm\n",
+    "configVersion": 0,
+    "created": "2025-11-11T17:07:40.648985Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5031149448052736"
+  },
+  "slug": "the-star-spangled-banner",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 20,
+  "title": "The Star-Spangled Banner ",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "The Star-Spangled Banner ",
+  "upVoted": false,
+  "url": "/computer-programming/the-star-spangled-banner/5685571723837440",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-15T05:58:45.845197Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_73656865894951272751214",
+    "kaid": "kaid_73656865894951272751214",
+    "nickname": "Boazon",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/boazon/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5007438236794880",
+  "imagePath": "/computer-programming/reading-speed-tester/5007438236794880/6333893319245824.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNuK0cfyCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n\nvar readingSpeed = 3;\n// 1 - impossible, 2 - very hard, 3 - kinda hard, 4 - medium, 5 - easy, 6+ - very easy\n\n\n\n\n// {\nvar message;\n\nmessage = \"p Sixty degrees that come in threes, watches from within birch trees. Saw his own dimension burn, misses home and can't return. Says he's happy, He's a liar. Blame the arson for the fire. God of mischief, God of thrills. God we're all so sick of Bill!\".split(\" \");\n\nmessage.push('Did you catch everything?\\nIf not, worry not! You can make the reading speed variable in the code higher to give you more time.');\n\nmessage[0] = \"Ready? This will test your reading speed! Good Luck!\";\n\n\n\nvar word = 0;\nvar letter = 0;\nfill(0, 0, 0);\ntextFont(createFont('monospace'), 30);\ntextAlign(CENTER, CENTER);\n\ndraw = function() {\n    background(255, 255, 255);\n    letter ++;\n    \n    if (letter > message[word].length * readingSpeed) {\n        letter = 0;\n        word ++;\n    }\n    \n    text(message[word], 0, 0, 400, 400);\n};\n// }\n\n",
+    "configVersion": 0,
+    "created": "2024-09-15T06:11:01.816669Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        8,
+        36
+      ]
+    ],
+    "id": "6333893319245824"
+  },
+  "slug": "reading-speed-tester",
+  "spinoffCount": 5,
+  "sumVotesIncremented": 61,
+  "title": "Reading speed tester",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Reading speed tester",
+  "upVoted": false,
+  "url": "/computer-programming/reading-speed-tester/5007438236794880",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

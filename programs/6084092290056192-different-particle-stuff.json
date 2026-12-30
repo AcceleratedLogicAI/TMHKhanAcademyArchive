@@ -1,0 +1,70 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-05-28T02:14:45.756923Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_107451569190120182456300",
+    "kaid": "kaid_107451569190120182456300",
+    "nickname": "𝙎𝙪𝙥𝙚𝙧𝙉𝙤𝙫𝙖",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/TheSupern0va/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6084092290056192",
+  "imagePath": "/computer-programming/different-particle-stuff/6084092290056192/6008298410786816.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOv9sa7nCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "particle stuff",
+    "url": "/computer-programming/particle-stuff/6503647300730880"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// a thing\n\n// global variables {\nvar randomGen = new Random(1);\n// }\n\n// useful functions {\n\n// parameters:\n// - center: number that is center of random distribution\n// - range: total deviation from center in both directions\n// returns: random value in uniform distribution\n// effects: none\nfunction random_centered(center, range) {\n    return random(-1, 1) * range + center;\n}\n\n// parameters:\n// - center: number that is center of random distribution\n// - range: total deviation from center in both directions\n// returns: random value in triangular distribution\n// effects: none\nfunction triangular(center, range) {\n    return (random_centered(center, range) + random_centered(center, range)) / 2;\n}\n\n// parameters:\n// - center: number that is center of random distribution\n// - range: total deviation from center in both directions\n// returns: random value in normal/gaussian distribution\n// effects: none\nfunction gaussian(center, range) {\n    return randomGen.nextGaussian() * range + center; \n}\n\n// parameters:\n// - c: base color\n// - r: red variation\n// - g: green variation\n// - b: blue variation\n// - a: transparency variation\n// - distribution: random distribution to use\n// returns: color with variation\n// effects: none\nfunction vary_color(c, r, g, b, a, distribution) {\n    var result;\n    if (distribution === \"uniform\") {\n        result = color(random_centered(red(c), r), random_centered(green(c), g), random_centered(blue(c), b), random_centered(alpha(c), a));\n    }\n    else if (distribution === \"triangle\") {\n        result = color(triangular(red(c), r), triangular(green(c), g), triangular(blue(c), b), triangular(alpha(c), a));\n    }\n    else if (distribution === \"normal\") {\n        result = color(gaussian(red(c), r), gaussian(green(c), g), gaussian(blue(c), b), gaussian(alpha(c), a));\n    }\n    \n    result = color(constrain(red(result), 0, 255), constrain(green(result), 0, 255), constrain(blue(result), 0, 255), constrain(alpha(result), 0, 255));\n    \n    return result;\n}\n\nfunction fade_color(c, a) {\n    return color(red(c), green(c), blue(c), a);\n}\n// }\n\n// particle class {\n\nfunction Particle(x, y, w, h, xv, yv, xa, ya, shape, color, fadeSpeed, fadeAccel, hollow) {\n    this.x = x; // number | pixels (position)\n    this.y = y; // number | pixels (position)\n    this.w = w; // number | pixels (size)\n    this.h = h; // number | pixels (size)\n    this.xv = xv; // number | pixels (velocity)\n    this.yv = yv; // number | pixels (velocity)\n    this.xa = xa; // number | pixels (acceleration)\n    this.ya = ya; // number | pixels (acceleration)\n    this.shape = shape; // string | \"rect\" or \"ellipse\"\n    this.color = color; // custom | color()\n    this.opacity = 255;\n    this.fadeSpeed = fadeSpeed; // number | color opacity (speed)\n    this.fadeAccel = fadeAccel; // number | color opacity (acceleration)\n    this.hollow = hollow; // boolean\n}\n\n// parameters: none\n// returns: none\n// effects: particle is drawn and moved\nParticle.prototype.display = function() {\n    if (this.hollow) {\n        noFill();\n        stroke(fade_color(this.color, this.opacity));\n    }\n    else {\n        noStroke();\n        fill(fade_color(this.color, this.opacity));\n    }\n    \n    if (this.shape === \"rect\") {\n        rect(this.x - this.w / 2, this.y - this.h / 2, this.w, this.w);\n    }\n    else if (this.shape === \"ellipse\") {\n        ellipse(this.x, this.y, this.w, this.h);\n    }\n    \n    this.xv += this.xa;\n    this.yv += this.ya;\n    this.x += this.xv;\n    this.y += this.yv;\n    this.opacity -= this.fadeSpeed;\n    this.fadeSpeed += this.fadeAccel;\n};\n\nParticle.prototype.is_gone = function(xmin, xmax, ymin, ymax, buffer) {\n    return (this.x < (xmin - buffer) ||\n        this.x > (xmax + buffer) ||\n        this.y < (ymin - buffer) ||\n        this.y > (ymax + buffer) ||\n        this.opacity <= 0);\n};\n\n// }\n\n// particle manager class {\n\nfunction ParticleManager() {\n    this.particles = [];\n}\nParticleManager.prototype.burst = function(x, y, size, color_, maxVel, rgbVary, fadeSpeed, numParticles) {\n    for (var i = 0; i < numParticles; i++) {\n        this.particles.push(new Particle(x, y, size, size, triangular(0, maxVel), triangular(0, maxVel), 0, 0, \"rect\", vary_color(color_, rgbVary, rgbVary, rgbVary, 0, \"normal\"), fadeSpeed, 0, false));\n    }\n};\nParticleManager.prototype.run = function() {\n    pushStyle();\n    for (var i = 0; i < this.particles.length; i++) {\n        this.particles[i].display();\n        if (this.particles[i].is_gone(0, width, 0, height, 10)) {\n            this.particles.splice(i, 1);\n            i--;\n        }\n    }\n    popStyle();\n};\n\nvar pm = new ParticleManager();\n// }\n\n// main {\ndraw = function() {\n    background(255);\n    pm.run();\n    if (frameCount % 40 === 0) {\n        pm.burst(random(width), random(height), 10, color(random(0), random(255), random(0)), 3, 40, 3, 10);\n    }\n};\n// }\n\n\n\n\n\n\n\n",
+    "configVersion": 0,
+    "created": "2024-05-28T03:03:06.514348Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        13,
+        15
+      ]
+    ],
+    "id": "6008298410786816"
+  },
+  "slug": "different-particle-stuff",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 5,
+  "title": "different particle stuff",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "different particle stuff",
+  "upVoted": false,
+  "url": "/computer-programming/different-particle-stuff/6084092290056192",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

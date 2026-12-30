@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2025-07-21T16:58:24.321546Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_73656865894951272751214",
+    "kaid": "kaid_73656865894951272751214",
+    "nickname": "Boazon",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/boazon/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6373149563273216",
+  "imagePath": "/computer-programming/writing-contest/6373149563273216/5287171041902592.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMeeiIupCww",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n<html>\n    <head>\n        <meta charset=\"utf-8\">\n        <title>Writing contest</title>\n        <link href=\"https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap\" rel=\"stylesheet\">\n        <link href=\"https://fonts.googleapis.com/css2?\" rel=\"stylesheet\">\n        <link rel='preconnect' href='https://fonts.googleapis.com'>\n        <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>\n        <style>\n            body {\n                background-color: rgb(247, 236, 163);\n                text-align: center;\n                margin-bottom: 50px;\n            }\n            \n            h1, strong {\n                font-family: Open Sans;\n            }\n            \n            div {\n                border: rgb(255, 182, 46) 3px solid;\n                border-radius: 5px;\n                width: 40%;\n                background-color: rgb(222, 204, 100);\n                margin-left: calc(30% - 2.5px);\n                font-family: Roboto;\n                box-shadow: 0px 0px 15px yellow;\n                padding: 15px 5px;\n                margin-bottom: 20px;\n                transition: 0.5s;\n                font-size: 1.2em;\n            }\n            div:hover {\n                width: 50%;\n                margin-left: calc(25% - 2.5px);\n                font-size: 1.5em;\n                box-shadow: 0px 0px 25px yellow;\n            }\n        </style>\n    </head>\n    <body>\n    <h1>Boazon's Writing Contest</h1>\n    \n    <div>\n        <strong>What is this?</strong><br>\n        This contest is a writing contest, meaning all I'm judging is your writing, not the way you present it.\n    </div>\n    \n    <div>\n        <strong>Why are you doing this?</strong><br>\n        I'm in the process of creating a game, and in it, a library. I want to have the user be able to find books and read them - these books are the stories that you will write.\n    </div>\n    \n    <div>\n        <strong>How do I join?</strong><br>\n        There's no need to join! Just write a something, place it in a webpage, and link it in the entry thread in the T&T.\n    </div>\n    \n    <div>\n        <strong>What's the deadline?</strong><br>\n        The deadline's August 1st.\n    </div>\n    \n    <div>\n        <strong>What kind of thing should I write?</strong><br>\n        Write anything, as long as it's appropriate and follows the KA guidelines. It can be an essay, a short story, a poem, etc.\n    </div>\n    \n    <div>\n        <strong>What's the prize?</strong><br>\n        1st place: A program drawing an object of your choice. (E.g. A trophy, a coin, a dinosaur, etc.)\n        <br>2nd place: A trophy with your name on it.<br>\n        3rd place: Absolutely nothing.<br>\n    Note that ALL entries will be featured in my program, unless they're against the rules.\n    </div>\n    \n    </body>\n</html>",
+    "configVersion": 4,
+    "created": "2025-07-21T16:58:23.966005Z",
+    "editorType": "webpage",
+    "folds": [],
+    "id": "5287171041902592"
+  },
+  "slug": "writing-contest",
+  "spinoffCount": 2,
+  "sumVotesIncremented": 13,
+  "title": "Writing contest",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Writing contest",
+  "upVoted": false,
+  "url": "/computer-programming/writing-contest/6373149563273216",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

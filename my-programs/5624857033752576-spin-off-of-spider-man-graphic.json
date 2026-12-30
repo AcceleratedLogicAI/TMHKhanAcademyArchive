@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-09-04T14:42:19.665825Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5624857033752576",
+  "imagePath": "/computer-programming/spin-off-of-spider-man-graphic/5624857033752576/4561635971088384.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKOr8fj-CQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Spider-Man [Graphic]",
+    "url": "/computer-programming/spider-man-graphic/6171780216045568"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var t = year();\nvar t1 = hour();\nvar t2 = minute();\nvar t3 = minute() + 1;\n// Background\nbackground(255, 255, 255);\n// Divider Lines\nstrokeWeight(10);\nline(0, 300, 600, 300);\nline(300, 0, 300, 600);\n/**1**/\n// Chalkboard\nfill(0, 143, 2);\nnoStroke();\nrect(0, 0, 295, 295);\nfill(255, 255, 255);\ntextFont(createFont(\"Google Sans\"));\ntext(\"Oct 1, \" + t + \"\\n\" + t1 + \":\" + t2, 20, 196);\n// Shirt\nstrokeWeight(2);\nstroke(0, 0, 0);\nfill(0, 0, 0);\nrect(100, 100, 100, 200, 20);\nrect(0, 100, 300, 50, 20);\n\ntextSize(17.5);\nfill(255, 255, 255);\ntext(\"   Keep \\n   Calm\\n    and\\nRead On\", 110, 165);\n// Face\nimage(getImage(\"creatures/OhNoes\"), 80, 40);\n// Words\ntextSize(10);\ntext(\"Teacher: Please finish your book by the end of the month\\nand take the test, I don't expect any of you to do so\", 20, 20); \n/**2**/\nfill(0, 143, 2);\nrect(304, 0, 295, 295);\nfill(255, 255, 255);\ntext(\"Oct 1, \" + t + \"\\n\" + t1 + \":\" + t3, 333, 196);\npushMatrix();\ntranslate(306, 0);\n// Shirt\nstrokeWeight(2);\nstroke(0, 0, 0);\nfill(0, 0, 0);\nrect(100, 100, 100, 200, 20);\nrect(0, 100, 300, 50, 20);\nimage(getImage(\"creatures/OhNoes\"), 80, 40);\npopMatrix();",
+    "configVersion": 4,
+    "created": "2024-08-05T11:34:24.909106Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "4561635971088384"
+  },
+  "slug": "spin-off-of-spider-man-graphic",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"Spider-Man [Graphic]\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"Spider-Man [Graphic]\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-spider-man-graphic/5624857033752576",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

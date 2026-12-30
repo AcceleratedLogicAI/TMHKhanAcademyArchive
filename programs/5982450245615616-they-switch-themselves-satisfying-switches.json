@@ -1,0 +1,94 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-18T21:26:42.271828Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_987747824768899590269539",
+    "kaid": "kaid_987747824768899590269539",
+    "nickname": "CodingChamp01 (Away)",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/codingchamp01/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5982450245615616",
+  "imagePath": "/computer-programming/they-switch-themselves-satisfying-switches/5982450245615616/6230667015143424.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvum6DQCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "MOST SATISFYING SWITCHES EVER!",
+    "url": "/computer-programming/most-satisfying-switches-ever/5514075042136064"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n Update 19/7\n Added click mode and auto play switches\n Adjusted switch logic to allow elongated switches\n*/\n\n// speed of switch (restart to see changes)\nvar switchSpeed = 10;\n// speed of moving along switches\nvar speed = 6;\n// how long between each cycle\nvar waitBetween = 0;\n\n\nvar _switch = function(x, y, w, h, colH){\n    this.x = x;\n    this.y = y;\n    this.w = w;\n    this.h = h;\n    this.colH = colH;\n    this.toggled = false;\n    this.canToggle = false;\n    this.off = 0;\n    this.t = 0;\n    this.m = 1;\n    this.speed = speed;\n    this.swSpeed = switchSpeed;\n};\n_switch.prototype.over = function(){\n    return mouseX>this.x-this.w/2&&mouseX<this.x+this.w/2&&mouseY>this.y-this.h/2&&mouseY<this.y+this.h/2;\n};\n_switch.prototype.toggle = function(){\n    this.toggled = !this.toggled;\n    this.m = 0;\n};\n_switch.prototype.reset = function(){\n    this.canToggle = true;\n    this.t = this.off+5;\n};\n_switch.prototype.draw = function() {\n    noStroke();\n    fill(80, 80, 100);\n    rect(this.x-this.w/2, this.y-this.h/2, this.w, this.h, 50);\n    strokeWeight(this.h-6);\n    colorMode(HSB);\n    if(this.toggled){\n        stroke(lerp((this.colH+127.5)%255, this.colH, this.m), 255, 240);\n        point(lerp(this.x-this.w/2+this.h/2, this.x+this.w/2-this.h/2, this.m), this.y);\n    }else {\n        stroke(lerp(this.colH, (this.colH+127.5)%255, this.m), 220, 255);\n        point(lerp(this.x+this.w/2-this.h/2, this.x-this.w/2+this.h/2, this.m), this.y);\n    }\n    colorMode(RGB);\n    this.m += switchSpeed/200;\n    this.m *= 1+switchSpeed/100;\n    if(this.m > 1){\n        this.m = 1;\n    }\n    this.t -= this.speed/10;\n    if(this.t < 0 && this.canToggle){\n        this.canToggle = false;\n        this.toggle();\n    }\n};\n\nvar switches = [];\nvar posRect = {x:50,y:80,w:500,h:500};\nvar spacing = {x:49,y:29, xs:10, ys:8};\nvar setup = function(){\n    smooth();\n    frameRate(60);\n    textAlign(CENTER, CENTER);\n    textFont(createFont(\"Arial Bold\"));\n    \n    for(var i=posRect.x;i<posRect.x+posRect.w;i+=spacing.x){\n        for(var o=posRect.y;o<posRect.y+posRect.h;o+=spacing.y){\n            var h = map(i+o, posRect.x+posRect.y, posRect.x+posRect.y+posRect.h+posRect.w, 0, 255);\n            var cur = new _switch(i, o, spacing.x-spacing.xs, spacing.y-spacing.ys, h);\n            cur.off = cur.t = h/5;\n            switches.push(cur);\n        }\n    }\n};\nsetup();\n\nvar w = waitBetween;\nvar canClick = true;\nvar clickMode = false;\nvar autoPlay = false;\nvar ccs = new _switch(81,38,60,20,124);\nvar aps = new _switch(512,38,60,20,45);\ndraw = function() {\n    background(255);\n    for(var i=0;i<switches.length;i++){\n        switches[i].draw();\n    }  \n    if(switches[switches.length-1].canToggle === false){\n        w --;\n        if(w < 0){\n            if(autoPlay){\n                for(var i=0;i<switches.length;i++){\n                    switches[i].reset();\n                }\n                w = waitBetween;\n            }else {\n                canClick = true;\n            }\n        }\n    }\n    ccs.draw();\n    aps.draw();\n    fill(50,50,100);\n    textSize(12);\n    text(\"Individual click mode\",79,16);\n    text(\"Toggle auto play\",510,16);\n    textSize(24);\n    text(\"Satisfying switches\\nThey switch themselves\", 300, 29);\n};\n\nmouseClicked = function(){\n    if(canClick && !autoPlay && !clickMode && mouseY > 60){\n        for(var i=0;i<switches.length;i++){\n            switches[i].reset();\n        }\n        w = waitBetween;\n        canClick = false;\n    }\n    if(ccs.over()){\n        ccs.toggle();\n        clickMode = ccs.toggled;\n    }\n    if(aps.over()){\n        aps.toggle();\n        autoPlay = aps.toggled;\n    }\n    if(clickMode){\n        for(var i=0;i<switches.length;i++){\n            if(switches[i].over()){\n                switches[i].toggle();\n            }\n        }\n    }\n};\n",
+    "configVersion": 0,
+    "created": "2024-07-21T08:48:43.395909Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        14,
+        27
+      ],
+      [
+        28,
+        30
+      ],
+      [
+        31,
+        34
+      ],
+      [
+        35,
+        38
+      ],
+      [
+        39,
+        63
+      ],
+      [
+        91,
+        117
+      ],
+      [
+        119,
+        142
+      ]
+    ],
+    "id": "6230667015143424"
+  },
+  "slug": "they-switch-themselves-satisfying-switches",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 77,
+  "title": "They switch themselves! (SATISFYING SWITCHES)",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "They switch themselves! (SATISFYING SWITCHES)",
+  "upVoted": false,
+  "url": "/computer-programming/they-switch-themselves-satisfying-switches/5982450245615616",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

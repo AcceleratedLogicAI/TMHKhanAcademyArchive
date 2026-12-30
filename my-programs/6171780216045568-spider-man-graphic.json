@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-09-04T00:33:24.28734Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6171780216045568",
+  "imagePath": "/computer-programming/spider-man-graphic/6171780216045568/5822870226255872.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKP7uKb7Cgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Background\nbackground(54, 54, 54);\n// Portal\npushMatrix();\nscale(2);\ntranslate(100, 70);\n/*Base*/\n// Top Head\nfill(255, 0, 0);\nstrokeWeight(2);\narc(0, 0, 100, 100, -180, 0);\n// Bottom Head\nfill(255, 0, 0);\narc(0, 0, 100, -200, -180, 0);\n/*Eyes */\n// Left Eye\nstroke(0);\nstrokeWeight(6);\nfill(255);\nbeginShape();\nvertex(-40, -20);\nbezierVertex(-50, 20, -40, 50, 5, 0);\nendShape(CLOSE);\n// Right Eye, which is the one slightly smaller\npushMatrix();\nscale(-1, 1);\nstroke(0);\nstrokeWeight(6);\nfill(255);\nbeginShape();\nvertex(-40, -20);\nbezierVertex(-50, -5, -50, 60, -25, 0);\nendShape(CLOSE);\n// Gray Part\n// Right-Hand\nstroke(153, 153, 153);\nstrokeWeight(1);\nbeginShape();\nvertex(-40, -20);\nbezierVertex(-50, -5, -50, 60, -25, 0);\nendShape(CLOSE);\npopMatrix();\n// Left-Hand\nstroke(153, 153, 153);\nstrokeWeight(1);\nfill(255);\nbeginShape();\nvertex(-40, -20);\nbezierVertex(-50, 20, -40, 50, 5, 0);\nendShape(CLOSE);\nstroke(0, 0, 0);\n/*Mask Lines*/\n// Circle in the Middle\nstrokeWeight(2);\nnoFill();\nellipse(15, 0, 12.5, 12.5);\n// Top Middle Line\nline(12.5, -7.5, 10, -47.5);\n// Top-Right Middle Line\nline(15.5, -8, 25, -42.5);\n// Top-Right-Right Middle Line\nline(15.5, -8, 25, -42.5);\n// Top-Left Middle Line\nline(10, -5, -25, -42.5);\n// Bottom Middle Line\nline(12.5, 7, 10, 95);\n// Bottom-Right Middle Line\nline(15.5, 7, 25, 85);\n// Bottom-Right-Right Middle Line\nline(20, 5, 30, 80);\n// Bottom-Left Middle Line\nline(10, 5, -25, 82.5);\n/**1**/\n// Top Connectors, starting from left-hand\nline(-19, -13, -3, -19);\nline(12, -19, -3, -19);\nline(17, -16, 12, -19);\nline(17, -16, 27, -9);\n// Bottom Connectors, starting from left-hand\nline(-13, 19, 0, 28);\nline(12, 31, 0, 28);\nline(12, 31, 18, 29);\nline(22, 24, 18, 29);\nline(22, 24, 29, 15);\n/**2**/\n// Good connecters starting from top-left\nline(-14, -28, -29, -17);\nline(-14, -28, 11, -31);\nline(21, -28, 11, -31);\nline(21, -28, 32, -13);\n//Bottom starting from right\nline(25, 35, 32, 21);\nline(20, 41, 25, 35);\nline(20, 41, 13, 45);\nline(-6, 41, 13, 45);\nline(-6, 41, -21, 26);\n/**3**/\n// Top connectors, starting from left-hand\nline(-32, -20, -20, -35);\nline(9, -36, -20, -35);\nline(9, -36, 22, -32);\nline(37, -20, 22, -32);\n// Bottom, Starting from right-hand\nline(40, 28, 26, 51);\nline(22, 53, 26, 51);\nline(22, 53, 13, 57);\nline(-11, 53, 13, 57);\nline(-11, 53, -28, 28);\n/**4**/\n// Top connectors, starting from left-hand\nline(-40, -23, -22, -38);\nline(9, -42, -22, -38);\nline(9, -42, 23, -38);\nline(41, -22, 23, -38);\n// Bottom Connectors, starting from left-hand\nline(-40, 25, -19, 68);\nline(9, 74, -19, 68);\nline(9, 74, 22, 68);\nline(28, 64, 22, 68);\nline(28, 64, 44, 43);\n// Bad Connectors, in order staring from the top the top of the left eye\n/**\n// Top\narc(-17.5, -19, 30, -20, 80, 180);\narc(5, -20, 15, -20, 20, 180);\narc(17.5, -20, 7.5, -20, 20, 180);\narc(30, -20, 15, -20, 20, 180);\n// Bottom\narc(35, 30, 17.5, 20, -20, 180);\narc(20, 30, 2.55, 10, -20, 180);\narc(15, 30, 2.5, 10, -20, 180);\narc(5, 30, 13.6, 10, -20, 180);\narc(-17, 30, 32.5, 10, -0, 180);**/\n\npopMatrix();",
+    "configVersion": 4,
+    "created": "2022-09-04T00:33:39.862149Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5822870226255872"
+  },
+  "slug": "spider-man-graphic",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 4,
+  "title": "Spider-Man [Graphic]",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spider-Man [Graphic]",
+  "upVoted": false,
+  "url": "/computer-programming/spider-man-graphic/6171780216045568",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

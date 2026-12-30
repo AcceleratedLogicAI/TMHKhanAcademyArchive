@@ -1,0 +1,70 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-05-22T11:45:50.110799Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5506083162996736",
+  "imagePath": "/computer-programming/spin-off-of-tmhs-evades2-01/5506083162996736/5228381449273344.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKOYjvjjCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "TMH's Evades2 0.1",
+    "url": "/computer-programming/tmhs-evades2-01/6507088742760448"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\nNote: charY - colY = the top\ncharY = the bottom\n12/18/21\nAfter A month of hard work I made it!!!!!!!!!!!!\nUsing the arrow keys, navigate through the maze, and don't go into corners. you'll get stuck\nAlso, please subscribe for more programs\nhttps://www.khanacademy.org/computer-programming/subpage-for-the-multiverse-hero/4953095865843712**/\n{// Vars\nvar scene = 1;\nvar charX = 40;\nvar charY = 40;\nvar health = 10;\nvar ableUp = true;\nvar colX = 100;\nvar colY = 100;\nvar colW = 20;\nvar colH = 20;\nvar blonk = 100;\nvar tonk = 0;\nvar conk = 0;\nvar lx = 0;\nvar shake = 2;\nvar bean = function(x, y, flip, r, g, b){\n// The Body\npushMatrix();\ntranslate(x, y);\nscale(flip, 1);\n// Body\nfill(r, g, b); // put in the vars here\nstroke(0, 0, 0);\nstrokeWeight(5);\nrect(0, 0, 40, 60, 20);\n// Feet\nfill(r - 30, g - 30, b - 30); // Put in 30 Darker var\nrect(0, 40, 15, 40, 20);\nrect(25, 40, 15, 40, 20);\n/**The Over**/\n// Body\nnoStroke();\nfill(r, g, b); // put in the vars here\nrect(0, 0, 40, 60, 20);\n// Feet\nfill(r - 30, g - 30, b -30); // Put in 30 Darker var\nrect(0, 40, 15, 40, 20);\nrect(25, 40, 15, 40, 20);\n// Shading\nrect(10, 5, 30, 55, 20);\n// Glass\nstroke(0, 0, 0);\nfill(0, 113, 148);\nrect(10, 10, 40, 20, 20);\nfill(115, 222, 255);\nnoStroke();\nrect(20, 12.5, 30, 10, 20);\nfill(255, 255, 255);\nrect(30, 12.5, 15, 5, 20);\npopMatrix();};\nvar portal = function(colX, colY, seeo){\n    fill(255, 0, 255);\n        rect(colX, colY, colW, colH);\n    // Top\n    if (charY >= colY - colH && charY <= colY - colH + 1 && charX >= colX - colW && charX <= colX  + colW){\n        scene = seeo;\n    }\n    // Bottom\n    if (charY <= colY + colH && charY >= colY + colH - 1 && charX >= colX - colW && charX <= colX  + colW){\n        scene = seeo;\n    }\n    // Left\n    if (charX >= colX - colW && charX <= colX - colW + 1 && charY >= colY - colH && charY <= colY + colH){\n        scene = seeo;\n    }\n    // Right\n    if (charX <= colX + colW && charX >= colX + colW - 1 && charY >= colY - colH && charY <= colY + colH){\n        scene = seeo;\n    }\n    };\nvar col = function(colX, colY){\n    fill(0, 0, 0);\n        rect(colX, colY, colW, colH);\n    // Top\n    if (charY >= colY - colH && charY <= colY - colH + 1 && charX >= colX - colW && charX <= colX  + colW){\n        charY = colY - colH;\n    }\n    // Bottom\n    if (charY <= colY + colH && charY >= colY + colH - 1 && charX >= colX - colW && charX <= colX  + colW){\n        charY = colY + colH;\n    }\n    // Left\n    if (charX >= colX - colW && charX <= colX - colW + 1 && charY >= colY - colH && charY <= colY + colH){\n        charX = colX - colW;\n    }\n    // Right\n    if (charX <= colX + colW && charX >= colX + colW - 1 && charY >= colY - colH && charY <= colY + colH){\n        charX = colX + colW;\n    }\n    };\nvar Nbtn = function(btn1x, btn1y, btn1w, btn1h, sceno, texto, sizeText, r, g, b, tr, tg, tb){\n    noStroke();\n    fill(r, g, b);\n    rect(btn1x, btn1y, btn1w, btn1h);\n    \n    if (mouseIsPressed && mouseX >= btn1x && mouseX <= btn1x + btn1w && mouseY <= btn1y + btn1h && mouseY >= btn1y){\nscene = sceno;   \n}\n// Text\ntextSize(sizeText);\nfill(tr, tg, tb);\ntext(texto, btn1x, btn1y + 50);\n};\n// Draw Function\ndraw = function() {\n    if (scene === 1){\n        // Background\n        background(0, 63, 150);\n        // Play Button\n        Nbtn(width/2 - 50, height/2, 100, 66, 2, \" Play\", 40, 177, 177, 177, 0, 0, 0);\n  // How and Shop\n  Nbtn(width/2 - 200, 400, 100, 66, 2, \" How\", 40, 177, 177, 177, 0, 0, 0);\n  Nbtn(width/2 - 31, 400, 100, 66, 2, \"Shop\", 40, 177, 177, 177, 0, 0, 0);\n// Text\nfill(255);\ntextSize(50);\ntext(\"TMH's Evades2\", 200, 100);\n    }\n   if (scene === 2){\n    background(158, 158, 158);\nvar time = 0;\ntime++;\nif (time >= 50 && time <= 70){\n        playSound(getSound(\"rpg/hit-whack\"));\n        time = 0;\n}\n\nfor (var i = 0; i <= 600; i = i + 75){\nbean(i, 200, 1, 255, 20, 20);}\n// Stickman\nnoFill();\nstroke(0, 0, 0);\nstrokeWeight(5);\nellipse(width/2, height/2 + 100, 50, 50);\n// Body\nline(300, 425, 300, 475);\n// Feet\nline(300, 475, 290, 500);\nline(300, 475, 310, 500);\n// Hand\nline(300, 430, 310, 480);\nline(300, 430, 290, 480);\n\n    textSize(130);\n    shake = random(-10, 10);\n    text(\"GET\\nLulla-ed\", 0, 300+lx);\n    lx = lx + shake;\n   }\n};}",
+    "configVersion": 4,
+    "created": "2022-05-24T16:07:50.854487Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        8,
+        156
+      ]
+    ],
+    "id": "5228381449273344"
+  },
+  "slug": "spin-off-of-tmhs-evades2-01",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"TMH's Evades2 0.1\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"TMH's Evades2 0.1\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-tmhs-evades2-01/5506083162996736",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

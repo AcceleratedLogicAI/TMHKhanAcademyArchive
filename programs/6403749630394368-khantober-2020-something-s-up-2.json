@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2020-10-15T13:29:32.842898Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_441689230806964707466345",
+    "kaid": "kaid_441689230806964707466345",
+    "nickname": "Annabanana07",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/Annabanana07/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6403749630394368",
+  "imagePath": "/computer-programming/khantober-2020-somethings-up2/6403749630394368/6462870219603968.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgM2v0oWwCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//Hey guys! Even if you're not a TFP fan, I hope you'll still enjoy it :) I know the wings are a bit flat-looking, but I think this is pretty high-quality for me, and I'll try to make more programs like these.(Like, not just putting a couple circles on a canvas and saying it's \"aesthetic\".) Have a great day/night, my lovely fruit baskets!\n\n//ATTENTION FLAGGERS. THE PURPLE STUFF IS NOT BLOOD. IF YOU WANT PROOF, LOOK AT THE CODE.\n\nbackground(76, 52, 94);\n//Floor\nstroke(61, 42, 74);\nstrokeWeight(2);\nline(-6,258,223,176);\n\n\n//Broken wall light fixture\nfill(255, 255, 255,180);\nnoStroke();\npushMatrix();\nrotate(-16);\nfill(101, 83, 120);\nrect(106,178,71,8,11);\nrect(108,201,69,8,11);\npopMatrix();\n\n\n//Lighting\nfill(242, 217, 255,100);\npushMatrix();\nrotate(-21);\nrect(-20,175,61,32,11);\nrect(-20,201,62,30,11);\npopMatrix();\n\n\n//Working wall light fixture\npushMatrix();\nfill(226, 203, 250);\nrotate(-21);\nrect(-21,185,52,8,11);\nrect(-18,212,52,8,11);\npopMatrix();\n\n\n//Front wall\nstrokeWeight(1);\nstroke(61, 42, 74);\nfill(107, 71, 135);\nrect(224,0,176,403);\n\n\n\n//Dark energon on the floor\nfill(234, 41, 255,100);\nnoStroke();\nellipse(187,244,60,22);\nrect(151,274,65,10,11);\nrect(169,294,28,-10,11);\nrect(163,294,58,10,11);\nellipse(207,207,32,7);\nellipse(146,221,6,5);\n\n\n//Back wall's ridges\nstroke(61,42,74);\nstrokeWeight(2);\nline(166,202,125,116);\nline(123,-1,125,115);\nline(95,119,90,2);\nline(139,208,95,119);\nline(129,116,175,201);\nline(129,116,127,0);\nline(28,2,29,135);\nline(72,238,29,135);\nline(22,134,23,1);\nline(64,241,22,135);\nline(13,251,-3,215);\nline(15,250,74,239);\nline(138,208,176,202);\n\n\n\n//Some shapes to cover the mistakes in the wall ridges lol\nfill(76, 52, 94);\nnoStroke();\nrect(164,190,7,8,4);\nellipse(150,199,25,13);\nellipse(142,203,8,8);\nellipse(65,232,6,10);\nellipse(40,236,43,9);\nellipse(35,239,24,13);\nellipse(24,243,26,9);\n\n//More weird angles on da back wall\nstroke(61, 42, 74);\nline(95,120,31,134);\nline(224,100,131,116);\n\n\n//Shading, I guess\nfill(48, 40, 48,100);\nnoStroke();\nrect(124,1,6,116);\nrect(22,0,7,138);\nrect(212,1,13,180);\ntriangle(64,129,92,0,30,-4);\ntriangle(182,107,216,0,131,-4);\ntriangle(224,-2,405,1,307,404);\n\n\n//Suspicious scrapes on the broken light\nstroke(54, 48, 48);\nstrokeWeight(1);\nline(197,164,157,146);\nline(214,159,167,139);\nline(214,145,174,129);\n\n\n//Some dark energon dripping from the wall\nnoStroke();\nfill(187, 58, 201);\nrect(185,134,2,45,11);\nrect(197,152,2,16,11);\nellipse(170,175,3,3);\nellipse(197,140,3,3);\n\n\n//Starscream's wings silhouete(he's hiding from terrorcons)\n//Left back wing\nfill(0, 0, 0);\npushMatrix();\nrotate(-12);\nrect(345,181,23,85);\npopMatrix();\ntriangle(375,107,445,122,485,62);\n//Left front wing\nfill(33, 30, 33);\npushMatrix();\nrotate(-19);\nrect(206,183,111,275);\npopMatrix();\ntriangle(361,72,253,107,396,25);\n\n",
+    "configVersion": 4,
+    "created": "2020-10-28T17:22:56.207288Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "6462870219603968"
+  },
+  "slug": "khantober-2020-somethings-up2",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 33,
+  "title": "Khantober 2020: Something's Up(2)",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Khantober 2020: Something's Up(2)",
+  "upVoted": false,
+  "url": "/computer-programming/khantober-2020-somethings-up2/6403749630394368",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

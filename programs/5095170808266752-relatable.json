@@ -1,0 +1,81 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-09-20T23:52:47.782211Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_869628041827255691328966",
+    "kaid": "kaid_869628041827255691328966",
+    "nickname": "Com",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/elliotchanbinkim/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5095170808266752",
+  "imagePath": "/computer-programming/relatable/5095170808266752/6221070715109376.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOOw_sCGCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "{\n\nstrokeWeight(3);\nline(400, 200, 0, 200);\n\nfill(161, 144, 127);\nrect(-2, -2, 403, 202);\n\nnoStroke();\n\nfill(163, 115, 80);\n\n}\n\nfunction deadLeaf (x, y, r) {\n\ntranslate(x, y);\nrotate(r);\n\nbeginShape();\n    vertex(107, 131);\n    vertex(121, 143);\n    vertex(140, 145);\n    vertex(148, 143);\n    vertex(157, 132);\n    vertex(147, 121);\n    vertex(135, 122);\n    vertex(117, 113);\n    vertex(106, 115);\n    vertex(107, 128);\n    vertex(112, 136);\nendShape();\n\nstroke(140, 96, 35);\nline(155, 131, 165, 129);\n\nstroke(163, 123, 75);\nline(109, 117, 130, 133);\nline(154, 130, 130, 133);\nline(108, 126, 118, 124);\nline(124, 118, 118, 124);\nline(131, 121, 128, 128);\nline(112, 134, 128, 128);\nline(122, 140, 135, 133);\nline(138, 124, 135, 133);\nline(147, 124, 147, 130);\nline(140, 143, 147, 130);\n\n\n}\n\ndeadLeaf(0, 0, 0);\n\ndeadLeaf(183, -48, -14);\n\ndeadLeaf(-286, -70, -8);\n\ndeadLeaf(210, 215, 0);\n\nresetMatrix();\n\nnoStroke();\n\nfunction shoe (x, y, r) {\n\ntranslate(x, y);\nrotate(r);\n\nfill(99, 71, 33);\n\nbeginShape();\n    curveVertex(687, 140);\n    curveVertex(174, 121);\n    curveVertex(166, 147);\n    curveVertex(183, 135);\n    vertex(170,81);\nendShape();\n\n}\n\nfunction pants (x, y, r) {\n\ntranslate(x, y);\nrotate(r);\n   \nfill(31, 78, 143);\n   \n    beginShape();\n        vertex(74, 112);\n        vertex(93, 99);\n        vertex(132, 29);\n        vertex(181, -32);\n        vertex(114, -1);\n        vertex(71, 62);\n        vertex(62, 83);\n        vertex(75, 98);\n        vertex(76, 104);\n    endShape();\n   \n}\n\n{\npushMatrix();\n\nshoe(0, 0, 0);\nshoe(66, 74, -26);\n\npopMatrix();\n\npants(66, 74, -26);\npants(66, 74, -26);\n\nresetMatrix();\n\n\n\nstrokeWeight(5);\nstroke(0);\n\ntextSize(15);\nfill(59, 51, 51);\ntextAlign(CENTER, CENTER);\ntext(\"When you purposely step on a dead leaf \\nand it doesn't make a crunch sound\", 200, 175);\n\n\n//////////////\n\n\nfill(166, 94, 171);\nrect(-3, 202, 407, 200);\n\nnoStroke();\n\nfill(237, 210, 161);\n\nbeginShape();\n    vertex(376, 350);\n    vertex(387, 352);\n    vertex(389, 333);\n    vertex(383, 325);\n    vertex(299, 378);\n    vertex(293, 380);\nendShape();\n\nbeginShape();\n    vertex(257, 347);\n    vertex(241, 346);\n    vertex(237, 333);\n    vertex(244, 325);\n    vertex(299, 378);\n    vertex(293, 380);\nendShape();\n\n\nfill(94, 112, 41);\n\nbeginShape();\n    vertex(288, 399);\n    vertex(318, 407);\n    vertex(354, 401);\n    vertex(337, 376);\n    vertex(299, 378);\n    vertex(293, 380);\nendShape();\n\nfill(247, 218, 163);\n\nbeginShape();\n    vertex(325, 389);\n    vertex(358, 381);\n    vertex(376, 355);\n    vertex(375, 293);\n    vertex(338, 245);\n    vertex(273, 245);\n    vertex(245, 293);\n    vertex(252, 339);\n    vertex(269, 365);\n    vertex(279, 383);\n    vertex(303, 392);\nendShape();\n\nfill(212, 183, 130);\n\npushMatrix();\n\ntranslate(-12,0);\n\nbeginShape();\n    vertex(311, 363);\n    vertex(328, 361);\n    vertex(328, 335);\n    vertex(325, 328);\n    vertex(314, 339);\n    vertex(309, 360);\nendShape();\n\npopMatrix();\n\nstroke(0);\nstrokeWeight(4);\nline(259, 335, 259, 287);\nline(271, 338, 271, 287);\nline(283, 342, 284, 287);\nline(296, 346, 295, 287);\nline(308, 352, 307, 287);\nline(321, 351, 321, 287);\nline(332, 350, 332, 287);\nline(344, 347, 343, 287);\nline(355, 338, 355, 287);\nline(366, 332, 365, 287);\nnoStroke();\n\nfill(99, 65, 54);\n\nbeginShape();\n    vertex(354, 314);\n    vertex(358, 290);\n    vertex(376, 355);\n    vertex(375, 293);\n    vertex(338, 245);\n    vertex(271, 244);\n    vertex(243, 296);\n    vertex(251, 338);\n    vertex(261, 320);\n    vertex(260, 322);\n    vertex(269, 289);\n    vertex(278, 328);\n    vertex(289, 298);\n    vertex(296, 330);\n    vertex(305, 293);\n    vertex(316, 333);\n    vertex(328, 301);\n    vertex(337, 321);\n    vertex(344, 296);\nendShape();\n\nfill(214, 156, 156);\n\nbeginShape();\n    vertex(304, 386);\n    vertex(318, 386);\n    vertex(334, 381);\n    vertex(325, 376);\n    vertex(314, 378);\n    vertex(309, 380);\nendShape();\n\nfill(138, 78, 132);\n\nvar font = createFont(\"impact\");\ntextFont(font);\n\ntextSize(27);\ntext(\"Why am I still here...\\njust to suffer.\", 128, 305);\n\n\n\n\n\n}",
+    "configVersion": 4,
+    "created": "2022-09-20T23:52:47.796665Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        0,
+        12
+      ],
+      [
+        14,
+        49
+      ],
+      [
+        63,
+        78
+      ],
+      [
+        80,
+        99
+      ],
+      [
+        101,
+        259
+      ]
+    ],
+    "id": "6221070715109376"
+  },
+  "slug": "relatable",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 29,
+  "title": "Relatable??",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Relatable??",
+  "upVoted": false,
+  "url": "/computer-programming/relatable/5095170808266752",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

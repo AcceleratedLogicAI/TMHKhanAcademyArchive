@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-06T15:32:43.606135Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/intro-to-python-fundamentals/python-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6622024487583744",
+  "imagePath": "/computer-programming/the-story-of-e-game/6622024487583744/5334560158433280.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvKo9bhCww",
+  "newUrlPath": "/computer-programming/new/python",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "{\"files\":[{\"code\":\"# I literally just had a program in C++ lying around, \\n# I just converted it to python. Hope you enjoy!\\n# Subscribe? My YouTube is called Multzinity\\n# https:#www.khanacademy.org/computer-programming/subpage-for-the-multiverse-hero/4953095865843712\\n''' OG CODE in C++\\n#include <iostream>\\n\\n# Variables\\nint choice1, choice2, choice3, choice4, choice5, choice6, choice7\\nint i\\n# Setup\\nusing namespace std\\nint main()\\n{\\n    # Instructions\\n    print(\\\"Here's how this'll go.\\\"\\n    print(\\\"Press one or two to decide what you want to do.\\\"\\n    # Game\\n    print(\\\"You hear someone knocking your door at 2AM, what do you do? \\\\n 1. Open it or 2. Go back to sleep\\\"\\n    input( choice1\\n    # Choice 1\\n    if  choice1 == 1:\\n        # Choice2\\n        print(\\\"You open the door, and a man saids to come with him. 1. Attack him, 2. Slam the door and call the police, 3. Go with him\\\"\\n        input( choice2\\n        if  choice2 == 1:\\n            print(\\\"You try to attack him, but he resists. After a little tussle, he manages to get the upper hand.\\\\n He says, \\\\\\\"You are the chosen one!\\\\\\\" as a light flashes across the sky.\\\\nYou are disintegrated instantly. \\\"\\n        }\\n        else if  choice2 == 2:\\n            print(\\\"You close the door in the man's face and run to the phone. Before you can even dial 911, you disintegrate.\\\"\\n        }\\n        else if  choice2 == 3:\\n            print(\\\"You get in the man's car. As he speeds away, you can see an explosion in the distance. You realize that the explosion was where our house was.\\\\n \\\\\\\"Who are you?\\\\\\\" you ask to the man. He simply replies \\\\\\\"Your savior\\\\\\\" \\\"\\n            print(\\\"You finally reach the place that the man was going to,\\\\n you get out of the car asee  that there is an abandoned shack in the middle of the road. A man comes out and ggreets you.\\\\n He says that you are the chosen one and that you need to go to Ohio to save the world. Press 1 to agree and 2 to disagree.\\\"\\n            input( choice3\\n            if  choice3 == 1:\\nprint(\\\"The man laughs at you and says welcome to the new show about playing jokes.\\\"\\n            if  choice3 == 2:\\nprint(\\\"Wow, you are good at finding when someone is playing a joke on you, here's 2 million dollars.\\\"\\n            }\\n            else {\\nprint(\\\"WHY DIDnT YOU FOLLOW THE DIRECTIONS!!!\\\"\\n            }\\n        }\\n    } else if  choice1 == 2){\\n        print(\\\"You go back to sleep, but you never wake up\\\"\\n    }\\n    else if  choice1 != 1 && choice1 != 2:\\n        print(\\\"You didn't follow the directions\\\"\\n    }\\n}\\n\\n\\n\\n\\n\\n\\n'''\\n\\n\\n\\nprint(\\\"Here's how this'll go.\\\")\\nprint(\\\"Press one or two to decide what you want to do.\\\")\\n\\nprint(\\\"You hear someone knocking your door at 2AM, what do you do? \\\\n 1. Open it or 2. Go back to sleep\\\")\\nchoice1 = input()\\n\\nprint(choice1)\\n    # Choice 1\\nif  choice1 == 1:\\n        # Choice2\\n        print(\\\"You open the door, and a man saids to come with him. 1. Attack him, 2. Slam the door and call the police, 3. Go with him\\\")\\n        choice2 = input()\\n        print(choice2)\\nif  choice2 == 1:\\n            print(\\\"You try to attack him, but he resists. After a little tussle, he manages to get the upper hand.\\\\n He says, \\\\\\\"You are the chosen one!\\\\\\\" as a light flashes across the sky.\\\\nYou are disintegrated instantly. \\\")\\nelif  choice2 == 2:\\n            print(\\\"You close the door in the man's face and run to the phone. Before you can even dial 911, you disintegrate.\\\")\\n        \\nelif  choice2 == 3:\\n            print(\\\"You get in the man's car. As he speeds away, you can see an explosion in the distance. You realize that the explosion was where our house was.\\\\n \\\\\\\"Who are you?\\\\\\\" you ask to the man. He simply replies \\\\\\\"Your savior\\\\\\\" \\\")\\n            print(\\\"You finally reach the place that the man was going to,\\\\n you get out of the car asee  that there is an abandoned shack in the middle of the road. A man comes out and ggreets you.\\\\n He says that you are the chosen one and that you need to go to Ohio to save the world. Press 1 to agree and 2 to disagree.\\\")\\n            choice3 = input()\\n            print(choice3)\\nif  choice3 == 1:\\n    print(\\\"The man laughs at you and says welcome to the new show about playing jokes.\\\")\\nif  choice3 == 2:\\n    print(\\\"Wow, you are good at finding when someone is playing a joke on you, here's 2 million dollars.\\\")\\n            \\nelse:\\n    print(\\\"WHY DIDn'T YOU FOLLOW THE DIRECTIONS!!!\\\")\\n            \\n        \\nif choice1 == 2:\\n        print(\\\"You go back to sleep, but you never wake up\\\")\\n    \\nif choice1 != 1 and choice1 != 2:\\n        print(\\\"You didn't follow the directions\\\")\\n    \\n\\n\",\"filename\":\"main.py\",\"language\":\"python\"}]}",
+    "configVersion": 0,
+    "created": "2024-07-06T16:18:41.405611Z",
+    "editorType": "python",
+    "folds": [],
+    "id": "5334560158433280"
+  },
+  "slug": "the-story-of-e-game",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "The Story of E [GAME]",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "x5279a44ae0ab15d6",
+    "kaLocale": "en",
+    "nodeSlug": "intro-to-python-fundamentals",
+    "relativeUrl": "/computing/intro-to-python-fundamentals",
+    "slug": "intro-to-python-fundamentals",
+    "translatedTitle": "Intro to computer science - Python"
+  },
+  "translatedTitle": "The Story of E [GAME]",
+  "upVoted": false,
+  "url": "/python-program/the-story-of-e-game/6622024487583744",
+  "userAuthoredContentType": "PYTHON",
+  "width": 400
+}

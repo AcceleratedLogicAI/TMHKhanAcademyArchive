@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-04-02T17:10:06.415658Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_601674336850790775699252",
+    "kaid": "kaid_601674336850790775699252",
+    "nickname": "phil",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/phfraf/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4957699260235776",
+  "imagePath": "/computer-programming/bb-49/4957699260235776/6196615415021568.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgL36hKDnCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// based on a beesandbombs tweet\n\nvar x=[90,-90];     // circle centers\nvar y=[30,-30];\nvar c=[360,0];      // count\nvar a=[0,-540];     // angle\nvar x3=[[],[],[],[],[],[]]; // shape points\nvar y3=[[],[],[],[],[],[]];\nvar x2,y2;\nvar c2=0;\nvar f=false;        // splice flag\nvar gf=true;        \nnoFill();\nstrokeWeight(2);\ncolorMode(HSB);\ndraw = function() {\n    background(0, 255, 0);\n    translate(200,200);\n    rotate(c2);\n    for (var k=0; k<6; k++) {\n        beginShape();\n        stroke(k*42.5,255,255);\n        for (var j=0; j<x3[k].length; j++) {\n            vertex(x3[k][j],y3[k][j]);\n        }\n        endShape();\n    }\n    for (var i=0; i<x.length; i++) {\n        stroke(255,0,255);\n        ellipse(x[i],y[i],60,60);\n        for (var k=0; k<6; k++) {\n            x2=x[i]+cos(a[i]+k*60)*30;\n            y2=y[i]+sin(a[i]+k*60)*30;\n            fill(k*42.5,255,255);\n            noStroke();\n            ellipse(x2,y2,6,6);\n            noFill();\n        }\n        if (gf) {\n            if (i===0) {\n                for (var k=0; k<6; k++) {\n                    x2=x[i]+cos(a[i]+k*60)*30;\n                    y2=y[i]+sin(a[i]+k*60)*30;\n                    x3[k].push(x2); \n                    y3[k].push(y2);\n                    if (f) {x3[k].splice(0,1); y3[k].splice(0,1);}\n                }\n            }\n            if (c[i]<180) {x[i]+=1;}\n            if (c[i]>=180 && c[i]<360) {\n                x[i] = 90+cos(c[i]-270)*30;\n                y[i] = sin(c[i]-270)*30;\n                c[i]+=1;\n            }\n            if (c[i]>=360 && c[i]<540) {x[i]-=1;}\n            if (c[i]>=540 && c[i]<720) {\n                x[i] = -90+cos(c[i]-450)*30;\n                y[i] = sin(c[i]-450)*30;\n                c[i]+=1;\n            }\n            c[i]+=1;\n            a[i]+=2;\n            if (c[i]>=720) {c[i]=0; f=true;}\n        }\n    }\n    stroke(255,0,255);\n    line(-90,0,90,0);\n    if (gf) {c2-=0.5;}\n    resetMatrix();\n};\nmouseClicked = function() {gf=!gf;};\n\n/*************************************************\ncolorMode(HSB);\nvar a=[];\nfor (var i=5; i<180; i+=10) {a.push(i);}\nvar r=120;\nstrokeWeight(5);\ndraw = function() {\n    background(255, 0, 0);\n    for (var i=0; i<a.length; i++) {\n        stroke(i*10, 255, 255);\n        line(200+cos(a[i])*r,200+sin(a[i])*r,200+cos(-5-i*10)*r,200+sin(-5-i*10)*r);\n        a[i]-=1;\n    }\n};\n*/\n\n/****************************************************\nvar r=[], a=[], s=[], l=[];\nvar t=150;\nvar c=1;\nif (random(2)<1) {c=-c;}\nfor (var i=0; i<360; i+=1) {\n    r.push(0);                  // radius\n    a.push(i);                  // angle\n    s.push(1);                  // speed\n    l.push(t);                  // limit\n    if (i%45===0) {c=-c;}\n    t+=c;\n}\nnoStroke();\nfill(250, 218, 250);\n\ndraw = function() {\n    background(0, 0, 0);\n    beginShape();\n    for (var i=0; i<r.length; i++) {\n        vertex(200+cos(a[i])*r[i],200+sin(a[i])*r[i]);\n        if (c<1195) {r[i]+=s[i];}\n        if (abs(r[i])>l[i]) {s[i]=-s[i];}\n    }\n    endShape();\n    c++;\n};\n*/\n\n\n/**********************************************\nvar a=[0,225,244,270,296,315,334,0,26,45,64,90,116,135,154,180,206,225,270,315,0,45,90,135,180];\nvar r=[0,12,9,9,9,12,9,9,9,12,9,9,9,12,9,9,9,5,4,5,4,5,4,5,4];   \nvar s=[0,0.58,0.46,0.41,0.46,0.58,0.46,0.41,0.46,0.58,0.46,0.41,0.46,0.58,0.46,0.41,0.46,0.29,0.205,0.29,0.205,0.29,0.205,0.29,0.205];\n//for (var i=0; i<s.length; i++) {s[i] = s[i]/2;}\nvar c=0;\nvar gf=false;\nrectMode(CENTER);\nframeRate(60);\ndraw = function() {\n    background(255, 255, 255);\n    translate(200,200);\n    stroke(0, 0, 0);\n    noFill();\n    rect(0,0,125,125);\n    //rect(0,0,25,25);    \n    noStroke();\n    \n    for (var i=0; i<a.length; i++) {\n        if (i%2===0) {fill(0, 0, 255);} else {fill(255, 0, 0);}\n        rect(cos(a[i])*r[i],sin(a[i])*r[i],5+c/5,5+c/5); //5?\n        if (gf) {r[i]+=s[i];}\n    }\n    \n    if (gf) {\n        if (c<100) {c++;} else {\n            c=0;\n            r=[0,12,9,9,9,12,9,9,9,12,9,9,9,12,9,9,9,5,4,5,4,5,4,5,4];\n        }\n    }\n    if (gf && c===100) {gf=false;}\n    resetMatrix();\n    fill(0, 0, 0);\n    text(mouseX,10,10);\n    text(mouseY,10,30);\n};\nmouseClicked = function() {gf=!gf;};\n*/",
+    "configVersion": 4,
+    "created": "2021-06-03T23:17:13.526271Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "6196615415021568"
+  },
+  "slug": "bb-49",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 5,
+  "title": "b&b 49",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "b&b 49",
+  "upVoted": false,
+  "url": "/computer-programming/bb-49/4957699260235776",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

@@ -1,0 +1,69 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-05-01T20:15:13.279241Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_763794492794627725967022",
+    "kaid": "kaid_763794492794627725967022",
+    "nickname": "Worldsmith S.G.",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/Roqion/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4643652319100928",
+  "imagePath": "/computer-programming/transformations-using-homogenous-coordinates/4643652319100928/5043439283519488.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMP3iOyfCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n/**\n * Multiplies two matrices together\n */\nvar multiplyMatrices = function(matrix1, matrix2) {\n    if (matrix1[0].length !== matrix2.length) {\n        throw \"incompatible matrices\";\n    }\n    var solution = [];\n    for (var i = 0; i < matrix1.length; i++) {\n        var temp = [];\n        for (var j = 0; j < matrix2[0].length; j++) {\n            \n            var entry = 0;\n            for (var m1 = 0; m1 < matrix1[0].length; m1++) {\n                entry = entry + matrix1[i][m1] * matrix2[m1][j];\n            }\n            temp[j] = entry;\n            \n        }\n        solution[i] = temp;\n    }\n    return solution;\n};\n\n/**\n * Prints out a matrix according to the parameters given\n */\nvar displayMatrix = function(matrix, x, y, w, h, color) {\n    \n    stroke(color);\n    strokeWeight(h / 50);\n    line(x, y, x, y + h);\n    line(x, y, x + h * 0.10, y);\n    line(x, y + h, x + h * 0.10, y + h);\n    \n    line(x + w, y, x + w, y + h);\n    line(x + w, y, x + w - h * 0.10, y);\n    line(x + w, y + h, x + w - h * 0.10, y + h);\n\n    \n    fill(color);\n    textAlign(LEFT, TOP);\n    textFont(createFont(\"monospace\"));\n    textSize(h * 0.3);\n    for (var i = 0; i < matrix.length; i++) {\n        for (var j = 0; j < matrix[0].length; j++) {\n            text(matrix[i][j], x + j * w * 0.35 + 30 * h * 0.005, y + i * h * 0.32);\n        }\n    }\n    \n};\n\nvar a = 0;\nvar h = 0;\nvar k = 0;\nvar s = 1.0;\nvar t = 1.0;\n\nvar translator = [\n    [1, 0, h],\n    [0, 1, k],\n    [0, 0, 1],\n];\n\nvar rotator = [\n    [cos(a), -sin(a), 0],\n    [sin(a), cos(a), 0],\n    [0, 0, 1]\n];\n\nvar scaler = [\n    [s, 0, 0],\n    [0, t, 0],\n    [0, 0, 1],\n];\n\nvar x = [\n    [0],\n    [0],\n    [1]\n];\n\n\nfor (var i = 0; i < 12; i++) {\n    for (var j = 0; j < 12; j++) {\n        stroke(230, 230, 230);\n        strokeWeight(1);\n        line(0, j * 50, width, j * 50);\n        line(j * 50, 0, j * 50, height);\n    }\n}\nstroke(0, 0, 0);\nline(300, 0, 300, height);\nline(0, 300, width, 300);\n\nfill(0, 0, 0);\ntextSize(20);\ntext(\"x = \", 370, 62);\ntext(\"=>\", 462, 62);\ndisplayMatrix(x, 410, 30, 40, 50, color(0, 0, 0));\n\n\nx = multiplyMatrices(translator, x);\nx = multiplyMatrices(scaler, x);\nx = multiplyMatrices(rotator, x);\n\n\n\ndisplayMatrix(translator, 30, 30, 100, 50, color(255, 0, 0));\ndisplayMatrix(rotator, 30, 90, 140, 50, color(242, 222, 0));\ndisplayMatrix(scaler, 30, 150, 140, 50, color(0, 217, 4));\n\n\ndisplayMatrix(x, 500, 30, 75, 51, color(0, 0, 0));\n\ntranslate(300, 300);\n\nnoStroke();\nellipse(x[0], x[1], 20, 20);\n\n",
+    "configVersion": 4,
+    "created": "2022-05-01T21:49:54.799017Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        4,
+        23
+      ],
+      [
+        28,
+        51
+      ]
+    ],
+    "id": "5043439283519488"
+  },
+  "slug": "transformations-using-homogenous-coordinates",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 5,
+  "title": "Transformations using Homogenous Coordinates",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Transformations using Homogenous Coordinates",
+  "upVoted": false,
+  "url": "/computer-programming/transformations-using-homogenous-coordinates/4643652319100928",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

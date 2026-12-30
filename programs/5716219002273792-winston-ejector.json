@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-03T12:10:09.126492Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_73656865894951272751214",
+    "kaid": "kaid_73656865894951272751214",
+    "nickname": "Boazon",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/boazon/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5716219002273792",
+  "imagePath": "/computer-programming/winston-ejector/5716219002273792/4875441799610368.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNuY79uTCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "background(0, 0);\n//var winston = getImage(\"avatars/mr-pink\");\nvar winston = getImage(\"creatures/Winston\");\nscale(-1, 1);\n\nimage(winston, 0, 0, -400, 400);\nwinston = get();\nresetMatrix();\nnoStroke();\n\nbackground(255, 255, 255);\nfill(255, 0, 0);\narc(200, 200, 170, 170, 180, 360);\nrect(200 - 170 / 2, 200, 170, 150);\nrect(90, 210, 50, 150, 10);\nrect(150, 340, 45, 60, 10); \nrect(210, 340, 45, 60, 10);\nfill(0, 139, 194);\nrect(223, 193, 40, 30);\nfill(0, 0, 0);\ntextSize(75);\ntext(\"WANTED\", 55, 68);\nvar poster = get();\nbackground(255, 255, 255);\n\nvar startY = 100;\nvar imgS = 80;\nvar count = 0;\n\nvar x = 0;\nvar y = startY;\n\n\n\nvar xSpeed = 2;\nvar ySpeedMult = 0.5;\n\nvar rot = 0;\nvar slopeY = startY + imgS - /* 15 because of stuff like whitespace */15;\n\n\n\ndraw = function() {\n    background(214, 214, 214);\n    image(poster, 174, 72, 75, 75);\n    pushMatrix();\n    translate(x, y);\n    image(winston, 0, 0, imgS, imgS);    \n    popMatrix();\n    fill(153, 153, 153);\n    quad(0, slopeY, 400, slopeY + 400 * ySpeedMult, 400, 400, 0, 400);\n    \n    rect(312, 200, 50, 29, 5);\n    fill(0, 0, 0);\n    textSize(15);\n    text(\"EJECT\", 315, 218);\n    \n    rot ++;\n    x += xSpeed;\n    y += xSpeed * ySpeedMult;\n    if (x > 400 + imgS) {\n        x = -imgS;\n        y = startY - imgS * ySpeedMult;\n        count ++;\n        _clearLogs();\n        if (random(0, 1) > 0.07) {\n            println(\"Winston \" + count + \" was not the imposter\");    \n        }\n        else {\n            println(\"Winston \" + count + \" was an imposter!!!!!!!!!!\");\n        }\n    }\n    if (x > 60) {\n        _clearLogs();\n    }\n};\n\n\n",
+    "configVersion": 4,
+    "created": "2024-09-03T12:10:08.798533Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        42,
+        75
+      ]
+    ],
+    "id": "4875441799610368"
+  },
+  "slug": "winston-ejector",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 16,
+  "title": "Winston Ejector",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Winston Ejector",
+  "upVoted": false,
+  "url": "/computer-programming/winston-ejector/5716219002273792",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

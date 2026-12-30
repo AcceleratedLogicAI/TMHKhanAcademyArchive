@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-06-26T15:42:13.407584Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_226616569303588979232618",
+    "kaid": "kaid_226616569303588979232618",
+    "nickname": "Johnathan Wintres",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/jp007est.1776/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5029223320698880",
+  "imagePath": "/computer-programming/little-boy-blue/5029223320698880/6030653733126144.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvs1MH3CAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "translate(200, 200);\n\npushMatrix();\ntranslate(-200, -225);\n\nnoStroke();\n\n\n\n\nfill(232, 198, 144);\nellipse(200, 180, 260, 300);\nquad(70, 200, 330, 200, 300, 300, 100, 300);\n\nquad(100, 300, 300, 300, 270, 360, 130, 360);\n\nrectMode(CENTER);\n\npushMatrix();\ntranslate(63, 195);\nrotate(4);\nscale(0.7, 0.3);\nfill(255);\nquad(110, 250, 290, 250, 260, 320, 140, 320);\nstroke(0, 50);\nline(130, 290, 270, 290);\npopMatrix();\n\nvar eye = function(x,y,w,h) {\n    pushMatrix();\n    translate(x,y);\n    scale(1+w/10, 1+h/10);\n    noStroke();\n    fill(255);\n    ellipse(0, 0, 50, 30);\n    stroke(10, 176, 99, 90);\n    strokeWeight(3);\n    fill(0);\n    ellipse(0, 0, 15, 15);\n    \n    popMatrix();\n};\n\neye(155, 150, -1, -2);\neye(245, 150, -1, -2);\npushMatrix();\ntranslate(375, 0);\nscale(-0.9, 1);\nstroke(0, 90);\nnoFill();\narc(182, 212, 10, 10, 100, 280);\n\nline(200, 166, 183, 207);\npopMatrix();\nstroke(0);\nstrokeWeight(4);\n\nline(193, 220, 150, 240);\nline(200, 220, 248, 240);\n\nstrokeWeight(5);\nline(216, 142, 272, 129);\n\nline(126, 133, 180, 138);\n\nnoStroke();\nfill(0);\n//triangle(180, 350, 220, 350, 200, 400);\n\narc(200, 352, 50, 128, 0, 180);\n\nellipse(200, 76, 250, 100);\nrect(93, 116, 40, 82, 5);\nrect(306, 116, 40, 82, 5);\n\nstroke(0);\nline(66, 70, 103, 91);\nline(76, 60, 103, 91);\nline(74, 68, 103, 91);\nline(81, 48, 103, 91);\n\npopMatrix();\n",
+    "configVersion": 4,
+    "created": "2024-06-26T15:44:13.02206Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "6030653733126144"
+  },
+  "slug": "little-boy-blue",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 4,
+  "title": "Little Boy Blue?",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Little Boy Blue?",
+  "upVoted": false,
+  "url": "/computer-programming/little-boy-blue/5029223320698880",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

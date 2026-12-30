@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-03-18T15:26:09.503382Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5887008462389248",
+  "imagePath": "/computer-programming/new-program/5887008462389248/4980453911085056.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMPBv8a6Cgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Variables\nvar x = 1;\nvar stickMan = function(x, y, scene, color, r, g, b, t){ \n// Stick Man\nnoFill();\n// Coloring\nswitch (color){\n    case \"black\":\n    stroke(0);\n    break;\n    case \"white\":\n    stroke(255, 255, 255);\n    break;\n    case \"red\":\n    stroke(255, 0, 0);\n    break;\n    case \"blue\":\n    stroke(0, 0, 255);\n    break;\n    case \"green\":\n    stroke(0, 255, 0);\n    break;\n    case \"blue-green\":\n    stroke(0, 255, 255);\n    break;\n    case \"custom\":\n    stroke(r, g, b, t);\n    break;\n}\n\nstrokeWeight(5);\npushMatrix();\ntranslate(x, y);\nswitch (scene){\n    case 1:{\n// Head\nellipse(0, 0, 30, 30);\n// Back, Which is 50 pixels down\nline(0, 15, 0, 50);\n// Right-hand Leg 30 pixels down, 20 pixels right\nline(20, 80, 0, 50);\n// Left-hand Leg 30 pixels down, 20 pixels left\nline(-20, 80, 0, 50);\n// Right-hand Hand 20 pixels down, 30 right\nline(30, 40, 0, 20);\n// Left-hand Hand 20 pixels down, 30 left\nline(-30, 40, 0, 20);\npopMatrix();}\nbreak;\n    case 2:\n// Head\nellipse(0, 0, 30, 30);\n// Back, Which is 50 pixels down\nline(0, 15, 0, 50);\n// Right-hand Leg 30 pixels down, 20 pixels right\nline(20, 80, 0, 50);\n// Left-hand Leg 30 pixels down, 20 pixels left\nline(-20, 80, 0, 50);\n// Right-Hand Hand 0 pixels down, 30 right\nline(30, 20, 0, 20);\n// Left-hand Hand 20 pixels down, 30 left\nline(-30, 40, 0, 20);\npopMatrix();\nbreak;\ncase 3:\n// Head\nellipse(0, 0, 30, 30);\n// Back, Which is 50 pixels down\nline(0, 15, 0, 50);\n// Right-hand Leg 30 pixels down, 20 pixels right\nline(20, 80, 0, 50);\n// Left-hand Leg 30 pixels down, 20 pixels left\nline(-20, 80, 0, 50);\n// Right-Hand Hand 20 pixels down, 30 right\nline(30, 40, 0, 20);\n// Left-hand Hand 0 pixels down, 30 left\nline(-30, 20, 0, 20);\npopMatrix();\nbreak;\n}\n};\ndraw = function() {\n    stickMan(20, 20, 1, \"black);\n};",
+    "configVersion": 4,
+    "created": "2022-03-18T15:26:13.827215Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "4980453911085056"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/5887008462389248",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

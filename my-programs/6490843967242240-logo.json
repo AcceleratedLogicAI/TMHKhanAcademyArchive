@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-09-28T11:55:05.591032Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6490843967242240",
+  "imagePath": "/computer-programming/logo/6490843967242240/6646436380131328.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNeHtuzDCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Just a part of a larger game later on\ndraw = function() {\n    background(20, 24, 30);\n    \n    pushMatrix();\n    translate(200, 195);\n    scale(0.92);\n    \n    pushMatrix();\n    translate(112, -88);\n    rotate(33);\n    stroke(0, 0, 0);\n    strokeWeight(10);\n    strokeJoin(ROUND);\n    fill(225, 105, 0);\n    rect(-18, -20, 36, 50, 8);\n    arc(0, -20, 36, 60, 180, 360);\n    noStroke();\n    fill(255, 185, 10);\n    rect(-14, -20, 28, 46, 6);\n    arc(0, -20, 28, 52, 180, 360);\n    fill(255, 235, 90);\n    rect(-10, -20, 12, 42, 4);\n    arc(-4, -20, 12, 45, 180, 360);\n    fill(255, 255, 255);\n    ellipse(0, -15, 14, 14);\n    triangle(-8, -15, 8, -15, 0, -23);\n    triangle(-8, -15, 8, -15, 0, -7);\n    popMatrix();\n\n    pushMatrix();\n    translate(45, -115);\n    rotate(25);\n    stroke(0, 0, 0);\n    strokeWeight(12);\n    strokeJoin(ROUND);\n    fill(225, 105, 0);\n    rect(-24, -25, 48, 65, 10);\n    arc(0, -25, 48, 80, 180, 360);\n    noStroke();\n    fill(255, 185, 10);\n    rect(-19, -25, 38, 60, 8);\n    arc(0, -25, 38, 72, 180, 360);\n    fill(255, 235, 90);\n    rect(-13, -25, 16, 54, 5);\n    arc(-5, -25, 16, 60, 180, 360);\n    fill(255, 255, 255);\n    ellipse(0, -20, 18, 18);\n    triangle(-10, -20, 10, -20, 0, -30);\n    triangle(-10, -20, 10, -20, 0, -10);\n    popMatrix();\n\n    stroke(0, 0, 0);\n    strokeWeight(24);\n    strokeJoin(ROUND);\n    fill(0, 0, 0);\n    beginShape();\n    vertex(-185, -30);\n    vertex(-170, -75);\n    vertex(-80, -60);\n    vertex(0, -65);\n    vertex(90, -75);\n    vertex(180, -60);\n    vertex(175, 30);\n    vertex(120, 50);\n    vertex(-120, 50);\n    vertex(-180, 20);\n    endShape(CLOSE);\n\n    beginShape();\n    vertex(-130, 25);\n    vertex(130, 25);\n    vertex(115, 110);\n    vertex(75, 125);\n    vertex(-75, 125);\n    vertex(-115, 110);\n    endShape(CLOSE);\n\n    pushMatrix();\n    translate(-142, -22);\n    rotate(-7);\n    stroke(0, 0, 0);\n    strokeWeight(10);\n    strokeJoin(ROUND);\n    fill(35, 165, 45);\n    beginShape();\n    vertex(-32, -22);\n    vertex(-22, -36);\n    vertex(26, -36);\n    vertex(28, -18);\n    vertex(-2, 10);\n    vertex(28, 10);\n    vertex(24, 34);\n    vertex(18, 38);\n    vertex(-28, 38);\n    vertex(-30, 18);\n    vertex(0, -10);\n    vertex(-28, -10);\n    endShape(CLOSE);\n    \n    noStroke();\n    fill(100, 230, 70);\n    beginShape();\n    vertex(-30, -20);\n    vertex(-20, -33);\n    vertex(24, -33);\n    vertex(25, -18);\n    vertex(-2, 8);\n    vertex(-26, 8);\n    vertex(-26, -8);\n    endShape(CLOSE);\n    popMatrix();\n\n    pushMatrix();\n    translate(-80, -10);\n    rotate(-4);\n    stroke(0, 0, 0);\n    strokeWeight(9);\n    fill(245, 150, 30);\n    ellipse(0, 0, 68, 62);\n    rect(-18, 15, 36, 18, 4);\n    noStroke();\n    fill(255, 195, 45);\n    ellipse(0, -3, 60, 52);\n    rect(-15, 12, 30, 18, 3);\n    fill(18, 18, 22);\n    ellipse(-14, -3, 18, 22);\n    ellipse(14, -3, 18, 22);\n    triangle(0, 10, -5, 18, 5, 18);\n    stroke(0, 0, 0);\n    strokeWeight(3);\n    line(-7, 20, -7, 28);\n    line(0, 20, 0, 28);\n    line(7, 20, 7, 28);\n    noStroke();\n    fill(255, 255, 255);\n    ellipse(-18, -18, 14, 14);\n    triangle(-24, -18, -12, -18, -18, -26);\n    triangle(-24, -18, -12, -18, -18, -10);\n    popMatrix();\n\n    pushMatrix();\n    translate(-18, -25);\n    stroke(0, 0, 0);\n    strokeWeight(9);\n    strokeJoin(ROUND);\n    fill(35, 165, 45);\n    beginShape();\n    vertex(-28, 32);\n    vertex(-28, -35);\n    vertex(-8, -35);\n    vertex(0, -10);\n    vertex(8, -35);\n    vertex(28, -35);\n    vertex(28, 32);\n    vertex(12, 32);\n    vertex(12, -10);\n    vertex(0, 15);\n    vertex(-12, -10);\n    vertex(-12, 32);\n    endShape(CLOSE);\n    noStroke();\n    fill(100, 230, 70);\n    beginShape();\n    vertex(-25, -32);\n    vertex(-10, -32);\n    vertex(0, -12);\n    vertex(10, -32);\n    vertex(25, -32);\n    vertex(25, -10);\n    vertex(-25, -10);\n    endShape(CLOSE);\n    popMatrix();\n\n    pushMatrix();\n    translate(42, -23);\n    rotate(3);\n    stroke(0, 0, 0);\n    strokeWeight(9);\n    strokeJoin(ROUND);\n    fill(35, 165, 45);\n    beginShape();\n    vertex(-25, -35);\n    vertex(15, -35);\n    vertex(25, -22);\n    vertex(15, -5);\n    vertex(26, 10);\n    vertex(16, 32);\n    vertex(-25, 32);\n    endShape(CLOSE);\n    fill(18, 18, 22);\n    rect(-10, -27, 14, 14, 3);\n    rect(-10, 2, 16, 16, 3);\n    noStroke();\n    fill(100, 230, 70);\n    rect(-22, -32, 32, 12, 2);\n    popMatrix();\n\n    pushMatrix();\n    translate(108, -18);\n    rotate(7);\n    stroke(0, 0, 0);\n    strokeWeight(10);\n    strokeJoin(ROUND);\n    fill(35, 165, 45);\n    beginShape();\n    vertex(25, -22);\n    vertex(18, -35);\n    vertex(-12, -35);\n    vertex(-28, -20);\n    vertex(-28, -5);\n    vertex(-12, 8);\n    vertex(12, 14);\n    vertex(16, 24);\n    vertex(-5, 32);\n    vertex(-22, 25);\n    vertex(-22, 12);\n    vertex(-34, 12);\n    vertex(-34, 32);\n    vertex(-10, 40);\n    vertex(22, 38);\n    vertex(30, 22);\n    vertex(30, 5);\n    vertex(16, -6);\n    vertex(-12, -14);\n    vertex(-12, -22);\n    vertex(8, -23);\n    vertex(22, -12);\n    endShape(CLOSE);\n    \n    noStroke();\n    fill(100, 230, 70);\n    beginShape();\n    vertex(22, -20);\n    vertex(15, -32);\n    vertex(-10, -32);\n    vertex(-24, -18);\n    vertex(-24, -5);\n    vertex(-10, 6);\n    vertex(8, 12);\n    vertex(12, 20);\n    vertex(-10, 20);\n    vertex(-20, -5);\n    vertex(8, -12);\n    endShape(CLOSE);\n    popMatrix();\n\n    pushMatrix();\n    translate(0, 52);\n    stroke(0, 0, 0);\n    strokeWeight(8);\n    strokeJoin(ROUND);\n    fill(245, 245, 250);\n    beginShape();\n    vertex(-110, -18);\n    vertex(110, -18);\n    vertex(100, 35);\n    vertex(60, 48);\n    vertex(-60, 48);\n    vertex(-100, 35);\n    endShape(CLOSE);\n    noStroke();\n    fill(205, 210, 220);\n    beginShape();\n    vertex(-108, 10);\n    vertex(108, 10);\n    vertex(100, 35);\n    vertex(60, 48);\n    vertex(-60, 48);\n    vertex(-100, 35);\n    endShape(CLOSE);\n    fill(20, 22, 28);\n    textAlign(CENTER, CENTER);\n    textSize(42);\n    text(\"ROYALE\", 2, 12);\n    fill(255, 255, 255);\n    text(\"ROYALE\", 0, 8);\n    popMatrix();\n\n    popMatrix();\n};",
+    "configVersion": 4,
+    "created": "2026-09-28T11:55:23.881446Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "6646436380131328"
+  },
+  "slug": "logo",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Logo",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Logo",
+  "upVoted": false,
+  "url": "/computer-programming/logo/6490843967242240",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

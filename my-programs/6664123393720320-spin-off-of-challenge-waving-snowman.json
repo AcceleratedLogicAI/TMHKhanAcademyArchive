@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-10T21:19:15.242028Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6664123393720320",
+  "imagePath": "/computer-programming/spin-off-of-challenge-waving-snowman/6664123393720320/5085713584308224.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2cwp_rCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Challenge: Waving snowman",
+    "url": "/computing/computer-programming/programming/drawing-basics/pc/challenge-waving-snowman"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// The Variables and Setup\nvar handHeight = 20;\nvar plus = 1;\ndraw = function() {\n// The Background\nnoStroke();\nbackground(0, 123, 255);\n// The Extra Snow\nfill(255, 255, 255);\nrect(0, 350, 400, 50);\n// The Bottom Circle\nnoStroke();\nellipse(200, 300, 150, 150);\n// The Middle Circle\nellipse(200, 200, 100, 100);\n// The Top Circle\nellipse(200, 120, 75, 75);\n// The Eyes\nfill(0, 0, 0);\nellipse(197, 112, 15, 15);\nellipse(222, 112, 15, 15);\n// The Hat\nrect(160, 76, 77, 20);\nrect(189, 20, 30, 60);\n// The Hands\nstroke(133, 0, 0);\nstrokeWeight(3);\nline(160, 200, 95, 161);\nline(240, 200, 313, handHeight + 161);\n\n};",
+    "configVersion": 4,
+    "created": "2021-06-10T21:21:01.380123Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5085713584308224"
+  },
+  "slug": "spin-off-of-challenge-waving-snowman",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"Challenge: Waving snowman\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xf53d7aa7",
+    "kaLocale": "en",
+    "nodeSlug": "drawing-basics",
+    "relativeUrl": "/computing/computer-programming/programming/drawing-basics",
+    "slug": "drawing-basics",
+    "translatedTitle": "Drawing basics"
+  },
+  "translatedTitle": "Spin-off of \"Challenge: Waving snowman\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-challenge-waving-snowman/6664123393720320",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

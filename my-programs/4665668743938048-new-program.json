@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-20T17:13:03.424244Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4665668743938048",
+  "imagePath": "/computer-programming/new-program/4665668743938048/5153858286206976.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3A6uykCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var character = function(x, y, l, r, g, b, s){\npushMatrix();\nscale(s / 400);\nstroke(0, 0, 0);\nstrokeWeight(10);\nfill(r - 67, g - 5, b - 25);\nrect(x+73,y+113,55,82,10);//leg\nrect(x+3,y+106,53,82,10);//leg\nif(l === false){\nrect(x + -38,y+35,53,90,33);//tank\n}\nelse{\nrect(x+112,y+35,53,90,33);//tank\n}\nrect(x, y, 129, 152, 50);//body shading/base\nfill(r, g, b);\narc(x+66,y+34,123,120,180,386);//head\nnoStroke();\nellipse(x+66,y+63,115,148); //body light\n\nstroke(0, 0, 0);\nstrokeWeight(10);\nfill(153, 203, 203);\nif(l === true){\nrect(x + -5, y + 24,89,49, 40);//window in suit\nnoStroke();\nfill(255, 255, 255);\nrect(x + 8, y + 36, 38, 10, 10);//light on window\nfill(r, g, b);\nrect(x + 135, y + 42,19,18,10);\n}\nelse{\nrect(x+49,y+24,89,49, 40);//window in suit\nnoStroke();\nfill(255, 255, 255);\nrect(x+80,y+36,38,10,10);//light on window\nfill(r, g, b);\nrect(x+-25,y+42,19,18,10);\n}\nfill(r - 67, g - 5, b - 25);\nrect(x + 77,y+135,47,57,10);//leg\nrect(x + 113,y+107,11,57,10);//leg\nrect(x+6,y+141,47,44,10);//leg\nrect(x+6,y+108,17,44,10);//leg\npopMatrix();\n};\nvar tebox = function(y, te, r, g, b, y2){\n// The Back\nfill(126, 252, 252);\nnoStroke();\nrect(20, y, 500, 100, 20);\n// Text\nfill(0, 0, 0);\ntextSize(20);\ntext(te, 76, y + 36);\ncharacter(95, y2 + 152, false, r, g, b, 100);\n};\n",
+    "configVersion": 4,
+    "created": "2021-06-14T17:52:43.037694Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5153858286206976"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/4665668743938048",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

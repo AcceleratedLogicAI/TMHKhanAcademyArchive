@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2018-10-18T19:53:40.101604Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_759174139680971487623476",
+    "kaid": "kaid_759174139680971487623476",
+    "nickname": "Mokha",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/Frigid/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6515709497737216",
+  "imagePath": "/computer-programming/angle-between-two-vectors-calculator/6515709497737216/5741031244955648.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMqwjcDJCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var i;\nvar j;\nvar k;\n\nvar i2;\nvar j2;\nvar k2;\n\nvar i_f;\nvar j_f;\nvar k_f;\n\nvar magA;\nvar magB;\n\nvar comA;\nvar comB;\n\nvar dot;\n\nvar theta;\nvar theta2;\n\nvar draw = function() {\n    background(255, 255, 255);\n    fill(0, 0, 0);\n    \n    textAlign(LEFT,LEFT);\n    \n    i = 2;\n    j = -2;\n    k = 5;\n    \n    i2 = -6;\n    j2 = 7;\n    k2 = -2;\n    \n    i_f = i * i2;\n    j_f = j * j2;\n    k_f = k * k2;\n    \n    magA = sqrt(pow(i,2) + pow(j,2) + pow(k,2));\n    magB = sqrt(pow(i2,2) + pow(j2,2) + pow(k2,2));\n    \n    dot = i_f + j_f + k_f;\n    \n    angleMode = \"degrees\";\n    theta = acos(dot/(magA*magB));\n    angleMode = \"radians\";\n    theta2 = acos(dot/(magA*magB));\n    \n    text(\"i: \"+i, 10,10);\n    text(\"j: \"+j, 10,30);\n    text(\"k: \"+k, 10,50);\n    \n    text(\"i2: \"+i2, 60,10);\n    text(\"j2: \"+j2, 60,30);\n    text(\"k2: \"+k2, 60,50);\n    \n    text(\"magA: \"+magA, 10,100);\n    text(\"magB: \"+magB, 10,120);\n    \n    textAlign(CENTER,CENTER);\n    \n    text(\"< \"+i+\", \"+j+\", \"+k+\" > ᛫ < \"+i2+\", \"+j2+\", \"+k2+\" >\",100,150);\n    line(10,160,190,160);\n    text(\"√( \"+i+\"², \"+j+\"², \"+k+\"² ) * √( \"+i2+\"², \"+j2+\"², \"+k2+\"² )\",100,170);\n    text(\"=\",200,160);\n    text(dot,250,150);\n    line(210,160,290,160);\n    text(\"√(\"+((pow(i,2) + pow(j,2) + pow(k,2))*(pow(i2,2) + pow(j2,2) + pow(k2,2)))+\")\",250,170);\n    text(\"=\",300,160);\n    text(\"cosθ \",350,160);\n    \n    textAlign(LEFT,CENTER);\n    text(\"θ \",10,230);\n    text(\"=\",20,230);\n    text(\"acos(\"+(dot/(magA*magB))+\")\",30,230);\n    \n    text(\"θ = \" + theta + \"°\", 10,270);\n    text(\"θ = \" + theta2 + \" radians\", 10,290);\n};\n",
+    "configVersion": 4,
+    "created": "2018-10-30T19:13:37.645723Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5741031244955648"
+  },
+  "slug": "angle-between-two-vectors-calculator",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Angle Between Two-Vectors Calculator",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Angle Between Two-Vectors Calculator",
+  "upVoted": false,
+  "url": "/computer-programming/angle-between-two-vectors-calculator/6515709497737216",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-24T16:40:22.190596Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1111444645373975142506044",
+    "kaid": "kaid_1111444645373975142506044",
+    "nickname": "JentGent",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/JentacularGent/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6180701127229440",
+  "imagePath": "/computer-programming/ans/6180701127229440/5342705360486400.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJv5iar9Cgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n * Jentacular Gent\n * ANS\n**/\n\n// jshint ignore:start\n\nfunction ANS(freqs, startingCode) {\n    startingCode = startingCode || BigInt(1);\n    this.freqs = freqs;\n    \n    this.count = BigInt(0);\n    for(let i = 0; i < this.freqs.length; i += 1) {\n        this.freqs[i] = BigInt(this.freqs[i]);\n        this.count += this.freqs[i];\n    }\n    this.startingCode = startingCode;\n    this.code = startingCode;\n}\nANS.prototype.encode = function(symbolIndex, start) {\n    if(symbolIndex >= freqs.length) {\n        throw new Error(\"`symbolIndex`\");\n    }\n    if(start) {\n        println(this.startingCode + \", \" + this.count + \", \" + symbolIndex);\n        this.code = this.startingCode * this.count;\n        for(let i = 0; i < symbolIndex; i += 1) {\n            this.code += this.freqs[i];\n        }\n    }\n    else {\n        const z = this.code % this.freqs[symbolIndex];\n        this.code /= this.freqs[symbolIndex];\n        this.code *= this.count;\n        this.code += z;\n        for(let i = 0; i < symbolIndex; i += 1) {\n            this.code += this.freqs[i];\n        }\n        // this.code = this.code * this.count + z;\n    }\n};\nANS.prototype.decode = function() {\n    let z = this.code % this.count;\n    this.code /= this.count;\n    let symbolIndex = 0;\n    for(let i = 0; i < this.freqs.length; i += 1) {\n        if(this.freqs[i] > z) {\n            symbolIndex = i;\n            break;\n        }\n        z -= this.freqs[i];\n    }\n    const newCode = this.code * this.freqs[symbolIndex] + z;\n    if(newCode >= this.startingCode * this.count) {\n        this.code = newCode;\n    }\n    return symbolIndex;\n};\n\nconst freqs = [2, 1, 1, 1, 1, 1, 1, 1, 1, 1];\nconst ans = new ANS(freqs);\nfor(let i = Number(freqs.reduce(function(a, b) { return a + b; })); i < 500; i += 1) {\n    ans.code = BigInt(i);\n    let decoded = \"\";\n    while(ans.code > ans.startingCode) {\n        decoded += ans.decode();\n    }\n    println(i + \": \" + decoded);\n}\n\n// const message = \"13523131642414614635768341462465722460\".split(\"\").map(function(x) { return +x; });\n// const freqs = Array(Math.max.apply(null, message) + 1).fill(0);\n// for(let i = 0; i < message.length; i += 1) {\n//     freqs[message[i]] += 1;\n// }\n// println(freqs);\n\n// const forwardCodes = [];\n// let maxLength = 0;\n// for(let i = message.length - 1; i >= 0; i -= 1) {\n//     forwardCodes.push(ans.code);\n//     const l = ans.code.toString().length;\n//     if(l > maxLength) {\n//         maxLength = l;\n//     }\n//     ans.encode(message[i], i === message.length - 1);\n// }\n\n// println(ans.code);\n\n// let decoded = \"\";\n// let i = 0;\n// while(ans.code > ans.startingCode || i < message.length) {\n//     decoded += ans.decode();\n//     i += 1;\n//     const forwardCode = forwardCodes[message.length - i] || \"\";\n//     println(forwardCode + Array(l + 1 - forwardCode.toString().length).fill(\" \").join(\"\") + ans.code);\n// }\n\n// println(message.join(\"\"));\n// println(decoded);\n\n",
+    "configVersion": 4,
+    "created": "2024-07-24T16:40:21.469694Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5342705360486400"
+  },
+  "slug": "ans",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 11,
+  "title": "ANS",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "ANS",
+  "upVoted": false,
+  "url": "/computer-programming/ans/6180701127229440",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

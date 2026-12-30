@@ -1,0 +1,69 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-03T02:31:24.037457Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_5524059094687645477471179",
+    "kaid": "kaid_5524059094687645477471179",
+    "nickname": "Kalebutter",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/qewrhqewiurhoqewiuryoiueryeuwiuyryuiewre/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5234765273153536",
+  "imagePath": "/computer-programming/ive-got-your-back/5234765273153536/6450645785034752.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNuk3J-mCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/*\nIve got your back. :)\nMilestone: Checked on it and WOW 17 votes overnight thanks a ton!\nNow it is my 2nd most voted project! (Thanks skye.)\n\nI think every day i'll post a new stickman comic (starting tommorow) so stay updated!\n*/\n\n\n\nvar f = createFont(\"fantasy\");\n\nvar smileyWidth = 7;\nvar smileyHeight = 7;\nvar smileySpeed1 = 0.2;\nvar smileySpeed2 = 0.2;\n\nvar armX = 140;\nvar armY = 235;\nvar armSpeed = -0.7;\n\ndraw = function() {\n    \n     background(255, 255, 255);\n\n    {\n        fill(255, 255, 255);\n        ellipse(100, 200, 50, 50);\n        fill(0, 0, 0);\n        ellipse(105, 200, 7, 9);\n        ellipse(115, 200, 7,9);\n        arc(110, 210, smileyWidth, smileyHeight, -13, 171);\n        line(100, 225, 100, 280);\n        line(100, 240, 70, 265);\n        line(100, 240, armX, armY);\n        ellipse(armX, armY, 5, 5);\n        line(armX - 5, armY + 30, armX + 5, armY - 35);\n        line(100, 280, 85, 320);\n        line(101, 280, 115, 320);\n        \n        {\n            line(80, 170, 70, 145);\n            textSize(15);\n            textFont(f);\n            text(\"I've got your back!\", 22, 140);\n        }//Speech bubble\n        \n        \n        armY += armSpeed;\n        smileyWidth += smileySpeed1;\n        smileyHeight += smileySpeed2;\n        \n        {\n            \n            {\n                if(armY <= 225) {\n                    armSpeed = 0.5;\n            }\n                if(armY >= 240) {\n                    armSpeed = -0.7;\n            }\n            }//Arm moving\n            \n            {\n                if(smileyWidth >= 9) {\n                    smileySpeed1 = -0.2;\n            }\n                if(smileyWidth <= 6) {\n                    smileySpeed1 = 0.2;\n            }\n                if(smileyHeight >= 9) {\n                    smileySpeed2 = -0.2;\n            }\n                if(smileyHeight <= 6) {\n                    smileySpeed2 = 0.2;\n            }\n            }//Mouth moving\n        }//If statements for the mouth and arm moving\n    }//Stick person 1\n    \n    {\n        fill(255, 255, 255);\n        ellipse(275, 200, 50, 50);\n        fill(0, 0, 0);\n        ellipse(280, 210, 5, 9);\n        ellipse(270, 210, 5, 9);\n        ellipse(275, 220, 5, 5);\n        line(275, 225, 240, 245);\n        line(240, 245, 275, 260);\n        line(275, 225, 305, 245);\n        line(305, 245, 275, 245);\n        line(275, 290, 265, 320);\n        line(275, 290, 290, 320);\n    }//Stick person 2\n};\n",
+    "configVersion": 4,
+    "created": "2024-09-04T18:28:34.765643Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        25,
+        78
+      ],
+      [
+        80,
+        93
+      ]
+    ],
+    "id": "6450645785034752"
+  },
+  "slug": "ive-got-your-back",
+  "spinoffCount": 2,
+  "sumVotesIncremented": 33,
+  "title": "I've got your back! ",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "I've got your back! ",
+  "upVoted": false,
+  "url": "/computer-programming/ive-got-your-back/5234765273153536",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

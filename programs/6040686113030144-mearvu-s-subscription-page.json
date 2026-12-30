@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2019-11-09T17:25:22.03632Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_403745346995141846794076",
+    "kaid": "kaid_403745346995141846794076",
+    "nickname": "MearvuRae343",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/fantasticgeek28/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": true,
+  "id": "6040686113030144",
+  "imagePath": "/computer-programming/mearvus-subscription-page/6040686113030144/4868198168576000.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgN6vjb_dCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//Yay new subpage!\n\n//Also, credit to SP for the gradient function.\n\n\n\n\n\n\n\n \n//code 👇\n\n\n\n\n\n//variable\nvar currentscene;\n\n//scenes\nvar drawScene1 = function() {\n    currentscene = 1;\n    //background\n    background(random(255), random(255), random(255));\n    noStroke();\n    for (var i = 0; i < 400; i += 10) {\n        fill(0, 4);\n        rect(0, 0, width, i);\n}\nfill(255, 255, 255);\ntextAlign(CENTER, CENTER);\ntextSize(50);\ntextFont(createFont(\"Cursive\"));\ntext(\"MearvuRae343's\\nSubpage!\", 200, 80);\ntextSize(25);\ntext(\"Click to continue\", 200, 350);\n};\nvar drawScene2 = function() {\n    currentscene = 2;\n    //background\n    background(random(255), random(255), random(255));\n    noStroke();\n    for (var i = 0; i < 400; i += 10) {\n        fill(0, 4);\n        rect(0, 0, width, i);\n}\nfill(255, 255, 255);\ntextSize(50);\ntextFont(createFont(\"Monospace\"));\ntext(\"About Me\", 200, 80);\ntextSize(15);\ntext(\" I am a programmer of a certain gender\\nthat is a certain age old. I live somewhere\\nin the Solar System either on Mars or on\\nPluto. (Or I might live on Jupiter. We'll\\nnever know.) I am somewhere between\\nbeginner and intermediate. I like to make\\nclickthroughs as well as graphics\\nand pixel art.\", 200, 250);\n};\nvar drawScene3 = function() {\n    currentscene = 3;\n    //background\n    background(random(255), random(255), random(255));\n    noStroke();\n    for (var i = 0; i < 400; i += 10) {\n        fill(0, 4);\n        rect(0, 0, width, i);\n}\nfill(255, 255, 255);\ntextSize(50);\ntextFont(createFont(\"Monospace\"));\ntext(\"How to sub\", 200, 80);\ntextSize(15);\ntext(\" To sub to me (•Ravenclaw💙•) all you\\nneed to do is post anything under three\\ncharacters in the sub thread in the T&T.\\nMost people type a simple period.\", 200, 250);\n};\nvar drawScene4 = function() {\n    currentscene = 4;\n    //background\n    background(random(255), random(255), random(255));\n    noStroke();\n    for (var i = 0; i < 400; i += 10) {\n        fill(0, 4);\n        rect(0, 0, width, i);\n}\nfill(255, 255, 255);\ntextSize(50);\ntextFont(createFont(\"Monospace\"));\ntext(\"Why to sub\", 200, 80);\ntextSize(15);\ntext(\" Subbing allows you to recive my\\nprograms before others do. Obviously you\\ndon't need to sub. But if you have any\\nintention of view one of my programs again\\n I suggest you do so. :)\", 200, 250);\n};\nvar drawScene5 = function() {\n    currentscene = 5;\n    //background\n    background(random(255), random(255), random(255));\n    noStroke();\n    for (var i = 0; i < 400; i += 10) {\n        fill(0, 4);\n        rect(0, 0, width, i);\n}\nfill(255, 255, 255);\ntextSize(50);\ntextFont(createFont(\"Monospace\"));\ntext(\"Other stuff\", 200, 80);\ntextSize(15);\ntext(\" - If you have any ideas for programs\\nyou can post them in the T&T. I am running\\nout of ideas...\", 200, 250);\n};\n\n//draws the first scene\ndrawScene1();\n\n//changes the scene\nmouseClicked = function() {\n    if (currentscene === 1) {\n        drawScene2();\n    }\n    else if (currentscene === 2) {\n        drawScene3();\n    }\n    else if (currentscene === 3) {\n        drawScene4();\n    }\n    else if (currentscene === 4) {\n        drawScene5();\n    }\n    else if (currentscene === 5) {\n        drawScene1();\n    }\n};\n\n\n\n\n//hi, you've reached the bottom!\n",
+    "configVersion": 4,
+    "created": "2022-06-06T00:48:28.976443Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "4868198168576000"
+  },
+  "slug": "mearvus-subscription-page",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 7,
+  "title": "Mearvu's Subscription Page!",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Mearvu's Subscription Page!",
+  "upVoted": false,
+  "url": "/computer-programming/mearvus-subscription-page/6040686113030144",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

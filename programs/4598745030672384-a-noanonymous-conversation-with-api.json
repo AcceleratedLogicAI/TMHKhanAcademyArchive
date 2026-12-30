@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-03-08T22:47:43.854833Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_931352858014271734232290",
+    "kaid": "kaid_931352858014271734232290",
+    "nickname": "Spy Potato",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/Potaytos/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4598745030672384",
+  "imagePath": "/computer-programming/a-noanonymous-conversation-with-api/4598745030672384/4543290092240896.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgN2fjNGVCAw",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n<!-- Chat in the chat thread! -->\n<html>\n    <head>\n        <meta charset=\"utf-8\">\n        <title>a noanonymous conversation with API</title>\n        <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\">\n<link href=\"https://fonts.googleapis.com/css2?family=Akaya+Telivigala&display=swap\" rel=\"stylesheet\">\n        <style>\n            body {\n                font-family: 'Akaya Telivigala', cursive;\n            }\n        </style>\n    </head>\n    <body>\n        <div id = \"text\"></div>\n        <script src = \"https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js\"></script>\n        \n        <script>\n            var text = document.getElementById('text');\n            $.getJSON('https://www.khanacademy.org/api/internal/discussions/ag5zfmtoYW4tYWNhZGVteXJACxIIVXNlckRhdGEiHWthaWRfOTMxMzUyODU4MDE0MjcxNzM0MjMyMjkwDAsSCEZlZWRiYWNrGICA3f_Qzd4KDA/replies?format=pretty&callback=?', function(data) {\n                for (var i = 0; i < data.length; i++) {\n                    text.innerHTML += 'On <strong>'+data[i].date.substring(0, 10) + \", at \"+data[i].date.substring(11, 16)+\"</strong>, \"+data[i].authorNickname+\" Posted<br>\"\n                    text.innerHTML += \"<em>\"+data[i].content+\"</em><br><br>\";\n                }\n            });\n        </script>\n\n    </body>\n</html>\n",
+    "configVersion": 4,
+    "created": "2021-03-11T14:33:48.756318Z",
+    "editorType": "ace_webpage",
+    "folds": [],
+    "id": "4543290092240896"
+  },
+  "slug": "a-noanonymous-conversation-with-api",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 19,
+  "title": "a noanonymous conversation with API",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "a noanonymous conversation with API",
+  "upVoted": false,
+  "url": "/computer-programming/a-noanonymous-conversation-with-api/4598745030672384",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

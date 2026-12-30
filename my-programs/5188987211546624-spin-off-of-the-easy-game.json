@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2017-07-24T21:28:47.37486Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5188987211546624",
+  "imagePath": "/computer-programming/spin-off-of-the-easy-game/5188987211546624/5707702298738688.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgPTbs-ubCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n* Please subscribe here to see more:\n* https://www.khanacademy.org/computer-programming/subscribe-to-jausher/5031918582956032\n* \n* \n* @CREDITS\n* Thank you so much gamechief for teaching me how to make games! :)\n* Also thank you so much An03m0us for inserting the logo! :)\n* Thank you Tegoon for making the portal work\n* Logo made by Chester Banks\n\n**/\n\n\ntextAlign(CENTER, CENTER);\ntextFont(createFont('Avenir Bold'));\n\nvar scene = 'Logo';\n\n\nvar winstate=false;\nvar level=0;\nvar sx=0;\n\n\n\nvar logo;\nvar Logo = function(){\nthis.DARK = true;\nthis.timer = 90;\nthis.y1 = 400;\nthis.y2 = 400;\nthis.y3 = 400;\nthis.trans = 255;\n\nthis.Leak = function(){\nthis.angle = random(360);\nthis.out = 0;\nthis.a = random(200);\nthis.hue = random(255);\nthis.sz = random(20);\n};\nthis.Leak.prototype.draw = function() {\npushStyle();\npushMatrix();\ntranslate(200, 200);\ncolorMode(HSB);\nnoStroke();\nif(logo.DARK){\nfill(255, 0, 255, 10);\n} else {\nfill(0, 0, 0, 10);\n}\nellipse(sin(this.a+frameCount*this.sz)*5 + sin(this.angle) * this.out, sin(this.a+frameCount*this.sz)*5 + cos(this.angle) * this.out, this.sz * 2, this.sz * 2);\nfill(this.hue, 255, 150);\nellipse(sin(this.a+frameCount*this.sz)*5 + sin(this.angle) * this.out, sin(this.a+frameCount*this.sz)*5 + cos(this.angle) * this.out, this.sz, this.sz);\npopMatrix();\npopStyle();\n\nthis.out += this.sz / 5;\n};\nthis.Leaks = [];\n\nbackground(0);\n};\nLogo.prototype.draw = function() {\ncolorMode(RGB);\n\nnoStroke();\nif(this.DARK){\nfill(0, 0, 0, frameCount < 10 ? 255 : 10);\n} else {\nfill(255, 255, 255, frameCount < 10 ? 255 : 10);\n}\nrect(0, 0, width, height);\n\nthis.Leaks.push(new this.Leak());\n\nfor(var i in this.Leaks){\nthis.Leaks[i].draw();\nif(this.Leaks[i].out > 350){\nthis.Leaks.splice(i, 1);\ni --;\n}\n}\n\nfill(255, 255, 255);\nrect(72, 178 - this.y1, 250, 50, 5);\nfill(25);\ntextSize(50);\ntext('JAUSHER', 200, 200 - this.y2);\nfill(255);\ntextSize(36);\ntext('p r e s e n t s', 200, 236 - this.y3);\n\nnoStroke();\nfill(255, 255, 255, 255 - this.trans);\nrect(0, 0, width, height);\n\nthis.timer --;\nif(this.timer < 0){\nthis.y1 /= 1.1;\n}\nif(this.y1 < 50){\nthis.y2 /= 1.1;\n}\nif(this.y2 < 50){\nthis.y3 /= 1.1;\n}\nif(this.y3 < 0.0001){\nthis.trans /= 1.1;\n}\nif(this.trans < 1){\nscene = 'Game';\n}\n};\nlogo = new Logo();\n\ndraw = function() {\nif(scene === 'Logo'){\nlogo.draw();\n}\nif(scene === 'Game'){\nvar spx=20;\nvar spy=360;\nvar px = spx;\nvar py = spy;\nvar gravity = 0;\nvar canJump = false;\nvar input = [];\nkeyPressed = function(){input[keyCode] = true;};\nkeyReleased = function(){input[keyCode] = false;};\nvar block = function(x, y){\nfill(100);\nrect(x, y, 20, 20);\nif(px+20>x&&px+20<x+5&&py+19>y&&py<y+19){px = x-20;}\nif(px>x+15&&px<x+20&&py+19>y&&py<y+19){px = x+20;}\nif(py+20>y&&py+20<y+5&&px+20>x&&px<x+20){py = y-20; canJump = true; gravity = 0;}\nif(py<y+20&&py>y+15&&px+20>x&&px<x+20){py = y+20; gravity = 1;}\n};\nvar lava = function(x, y){\nfill(255, 0, 0);\nrect(x, y, 20, 20);\nif(px+20>x&&px<x+20&&py+20>y&&py<y+20){px = spx; py = spy;}\n};\n\nvar portal = function(x, y){\nfill(0, 255, 247);\nrect(x, y, 20, 20);//the basic block\nif(px+20>x && px<x+20 && py+20>y && py+20<y+3){\nwinstate = true;\n}if(px+20>x && px<x+20 && py<y+20 && py>y+17){\nwinstate = true;\n}if(px+20>x && px+20<x+3 && py+20>y && py<y+20){\nwinstate = true;\n}if(px<x+20 && px>x+17 && py+20>y && py<y+20){\nwinstate = true;\n}\nif (winstate){\nwinstate=false;\nlevel++;\npx=spx;\npy=spy;\n}\n};\n\nvar trampoline = function(x,y){\nfill(100, 0, 255);\nrect(x, y, 20, 20);\nif(px+20>x&&px+20<x+5&&py+19>y&&py<y+19){px = x-20;}\nif(px>x+15&&px<x+20&&py+19>y&&py<y+19){px = x+20;}\nif(py+20>y&&py+20<y+5&&px+20>x&&px<x+20){py = y-20; gravity = -6;}\nif(py<y+20&&py>y+15&&px+20>x&&px<x+20){py = y+20; gravity = 1;}\n};\ndraw = function() {\n\nbackground(0);\nfill(24, 115, 184);\nrect(px, py, 20, 20);\nif(input[UP]&&canJump){gravity = -4;}\ncanJump = false;\nif(input[LEFT]){px -= 2;}\nif(input[RIGHT]){px += 2;}\nswitch (level) {\ncase 0: \nblock(147, 339);\nblock(190, 300);\nblock(240, 256);\nblock(300, 200);\nportal(341, 149);\nfor(var i = 0; i < 64; i +=20){block(i, 380);\n}\n\nfor(var i = 147; i < 391; i +=17){lava(i, 376);\n}\n\n\nlava(80, 378);\nlava(100, 378);\nbreak;\ncase 1:\nfor(var i = 0; i < 50; i +=20){block(i, 380);\n}\nfor(var i = 0; i < 64; i +=20){block(300+i, 280);\n}\n\nblock(225,268);\nlava(225,255);\nblock(70,357);\nlava(70,344);\nblock(101,315);\nblock(145,291);\nlava(145,277);\nblock(181,244);\nblock(206,161);\nlava(206,153);\nblock(258,211);\nblock(158,134);\nlava(110,110);\nblock(65,77);\nportal(30,30);\n\n\n\nfor(var i = 0; i < 322; i +=20){lava(60+i, 380);\n}\nbreak;\ncase 2:\n\nblock(20,384);\nfor(var i = 0; i < 349; i +=20){lava(40+i, 384);\n}\nlava(0,384);\nblock(-8,322);\ntrampoline(77,160);\nblock(-4,240);\nblock(193,159);\n\n\n\n\nportal(351,130);\nbreak;\ncase 3:\npx=900;\npy=900;\nfill(255);\ntext(\"Congratulations!\\nYou won the game!\",200,200);\n\n}\n\n\n\n\npy += gravity;\ngravity += 0.1;\ngravity = constrain(gravity, -Infinity, 6);\n};\n}\n};\n\n",
+    "configVersion": 4,
+    "created": "2017-07-24T21:30:02.83747Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5707702298738688"
+  },
+  "slug": "spin-off-of-the-easy-game",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"The -EASY- Game\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"The -EASY- Game\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-the-easy-game/5188987211546624",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

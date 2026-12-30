@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-03-12T14:12:27.710179Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4697516704120832",
+  "imagePath": "/computer-programming/ai-generated-version-of-my-shape-tool/4697516704120832/5410034464440320.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOez3YusCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "{\n    var shapes = [];\n    var currentPoints = [];\n    var mode = \"SHAPE\"; // \"SHAPE\" or \"LINE\"\n    var currentColor = color(255, 0, 0);\n    var previewColor = [255, 0, 0];\n\n    var mousePressed = function() {\n        // If clicking in the top UI area, don't add a point\n        if (mouseY < 60) { return; }\n        \n        currentPoints.push({x: floor(mouseX), y: floor(mouseY)});\n    };\n\n    var keyPressed = function() {\n        // Press ENTER to \"Finish\" the current shape/line and start a new one\n        if (keyCode === ENTER && currentPoints.length > 0) {\n            shapes.push({\n                type: mode,\n                points: currentPoints,\n                col: currentColor\n            });\n            currentPoints = []; // Reset for the next object\n            println(\"Object Saved! Total objects: \" + shapes.length);\n        }\n\n        // Press 'S' for Shape, 'L' for Line\n        if (keyCode === 83) { mode = \"SHAPE\"; }\n        if (keyCode === 76) { mode = \"LINE\"; }\n        \n        // Press 'C' to cycle through some preset colors\n        if (keyCode === 67) {\n            previewColor = [random(255), random(255), random(255)];\n            currentColor = color(previewColor[0], previewColor[1], previewColor[2]);\n        }\n\n        // Press 'P' to Print all code to console\n        if (keyCode === 80) {\n            println(\"--- GENERATED CODE ---\");\n            for (var i = 0; i < shapes.length; i++) {\n                var s = shapes[i];\n                println(\"fill(\" + red(s.col) + \",\" + green(s.col) + \",\" + blue(s.col) + \");\");\n                if (s.type === \"SHAPE\") {\n                    println(\"beginShape();\");\n                    for (var j = 0; j < s.points.length; j++) {\n                        println(\"  vertex(\" + s.points[j].x + \",\" + s.points[j].y + \");\");\n                    }\n                    println(\"endShape(CLOSE);\");\n                } else {\n                    for (var j = 0; j < s.points.length - 1; j++) {\n                        println(\"  line(\" + s.points[j].x + \",\" + s.points[j].y + \",\" + s.points[j+1].x + \",\" + s.points[j+1].y + \");\");\n                    }\n                }\n            }\n        }\n    };\n\n    var draw = function() {\n        background(240, 240, 240);\n        \n        // --- DRAW SAVED SHAPES ---\n        for (var i = 0; i < shapes.length; i++) {\n            var s = shapes[i];\n            stroke(0);\n            fill(s.col);\n            if (s.type === \"SHAPE\") {\n                beginShape();\n                for (var j = 0; j < s.points.length; j++) {\n                    vertex(s.points[j].x, s.points[j].y);\n                }\n                endShape(CLOSE);\n            } else {\n                for (var j = 0; j < s.points.length - 1; j++) {\n                    line(s.points[j].x, s.points[j].y, s.points[j+1].x, s.points[j+1].y);\n                }\n            }\n        }\n\n        // --- DRAW ACTIVE PREVIEW ---\n        stroke(150);\n        fill(currentColor);\n        if (mode === \"SHAPE\") {\n            beginShape();\n            for (var i = 0; i < currentPoints.length; i++) {\n                vertex(currentPoints[i].x, currentPoints[i].y);\n                ellipse(currentPoints[i].x, currentPoints[i].y, 4, 4);\n            }\n            endShape();\n        } else {\n            for (var i = 0; i < currentPoints.length; i++) {\n                ellipse(currentPoints[i].x, currentPoints[i].y, 4, 4);\n                if (i > 0) {\n                    line(currentPoints[i-1].x, currentPoints[i-1].y, currentPoints[i].x, currentPoints[i].y);\n                }\n            }\n        }\n\n        // --- UI OVERLAY ---\n        noStroke();\n        fill(255, 255, 255, 200);\n        rect(0, 0, width, 70);\n        fill(0);\n        textSize(12);\n        text(\"MODE: \" + mode + \" (Press 'S' or 'L')\", 10, 20);\n        text(\"COLOR: (Press 'C' to random)\", 10, 35);\n        text(\"FINISH OBJECT: Press ENTER\", 10, 50);\n        text(\"EXPORT CODE: Press 'P'\", 200, 20);\n        \n        // Color indicator\n        fill(currentColor);\n        rect(170, 25, 15, 15);\n        stroke(0);\n        noFill();\n        rect(170, 25, 15, 15);\n    };\n}",
+    "configVersion": 4,
+    "created": "2026-03-12T14:12:26.919201Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5410034464440320"
+  },
+  "slug": "ai-generated-version-of-my-shape-tool",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "AI Generated Version of my Shape Tool :(",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "AI Generated Version of my Shape Tool :(",
+  "upVoted": false,
+  "url": "/computer-programming/ai-generated-version-of-my-shape-tool/4697516704120832",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

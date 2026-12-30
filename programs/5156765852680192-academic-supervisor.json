@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-21T15:42:01.10546Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5156765852680192",
+  "imagePath": "/computer-programming/academic-supervisor/5156765852680192/6056194036121600.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNvm0cGUCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// General Variables\nvar scene = 1;\n// Interest Variables\nvar listOfInterests = [\"Math\", \"Science\", \"Social Studies\", \"Computer Science\"];\nvar Btn = function(x, y, w, h, r, g, b, textR, textG, textB, textS, t, subject){\n    \nthis.x = x;\nthis.y = y;\nthis.w = w;\nthis.h = h;\nthis.r = r;\nthis.g = g;\nthis.b = b;\nthis.t = t;\nthis.subject = subject;\n\n\nBtn.prototype.click = function() {\n    if (mouseIsPressed && mouseX >= this.x && mouseX <= this.x + this.w && mouseY <= this.y + this.h && mouseY >= this.y){\n   scene = this.goToScene;\n}\n};\n\nBtn.prototype.draw = function() {\n    textMode(CENTER);\n    noStroke();\n    fill(r, g, b);\n    rect(this.x, this.y, this.w, this.h);\n};\n\n\n\n};\nvar playButton = function(x, y, w, h){\n    fill(0, 0, 0);\n    rect(x, y, w, h);\n    if (mouseIsPressed && mouseX >= x && mouseX <= x + w && mouseY <= y + h && mouseY >= y){\n\n   scene = \"quiz\";\n    }\n    \n};\nvar Btn1 = Btn(20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 200, 20);\ndraw = function() {\n    if (scene === 1){\n        background(219, 219, 219);\nplayButton(200, 200, 200, 20);}\n    if (scene === \"quiz\"){\n        background(0, 0, 0);\n    }\n};\n",
+    "configVersion": 4,
+    "created": "2024-10-02T01:23:04.962942Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        4,
+        32
+      ]
+    ],
+    "id": "6056194036121600"
+  },
+  "slug": "academic-supervisor",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Academic Supervisor",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Academic Supervisor",
+  "upVoted": false,
+  "url": "/computer-programming/academic-supervisor/5156765852680192",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

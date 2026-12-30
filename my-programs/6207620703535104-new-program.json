@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-12T01:24:42.494749Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6207620703535104",
+  "imagePath": "/computer-programming/new-program/6207620703535104/4717513542680576.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgL2XxbmDCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// The Variables\nvar placex = random(20, 300);\nvar placey = random(20, 300);\nvar x = random(100, 300);\nvar c = [0, 100, 0, 200, 0, 300, 0, 400];\nvar f = 1;\nvar y = 0;\nvar mx = 1;\nvar my = 1;\nvar part1 = 0;\nvar part2 = 0;\ndraw = function() {\n// The Background\nbackground(255, 255, 255);\n// the AI object\nvar ai = function(x, y, tx, ty){\n this.x = 0;\n this.y = 0;\n this.mx = random(0, 600);\n this.my = random(0, 600);\n};\nvar ai = new ai(20, 20, 20, 40);\nai.prototype.fun = function() {\n// The Body\nnoStroke();\nfill(255, 0, 0);\nrect(this.x, this.y, 27, 41, 21);\n// The Feet\nrect(this.x + 3, this.y + 37, 9, 15, 10);\nrect(this.x + 16, this.y + 37, 9, 15, 10);\n// The Backpack\nrect(this.x - 8, this.y + 7, 11, 22, 10);\n// The Glass\nfill(0, 255, 255);\nrect(this.x + 16, this.y + 11, 14, 8);   \n};\n    \n};\n// The AI\nx = x + mx;\ny = y + my;\nif (x >= placex){\nmx = 0;\npart1 = 1;\n}\nif (y >= placey){\nmy = 0;\npart2 = 1;\n}\nif (part1 + part2 === 2){\n\n}\n\n};\n",
+    "configVersion": 4,
+    "created": "2021-05-14T13:53:54.860708Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "4717513542680576"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/6207620703535104",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

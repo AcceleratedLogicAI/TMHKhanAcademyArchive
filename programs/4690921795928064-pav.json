@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-03-01T02:25:53.910309Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_576874948068452389965675",
+    "kaid": "kaid_576874948068452389965675",
+    "nickname": "WildWorld4154",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/AnimalA09/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4690921795928064",
+  "imagePath": "/computer-programming/pav/4690921795928064/6717549359185920.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMO65cuqCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/*\nWow... 18th row on the hot list is a new record for me!\n\nThis is so very Pavé!\n\n\nAnyone who plays Animal crossing should know that today (Feb 28 2022) is Festivale! This is a decent-but-I-could-do-better graphic of Pavé, the peacock who comes to your village every year on Festivale!\n\n*/\nnoStroke();\nbackground(191, 240, 183);\nfill(242, 242, 242);\n{ellipse(174, 111, 30, 30);\nellipse(203, 105, 30, 30);\nellipse(232, 114, 30, 30);\nellipse(148, 125, 30, 30);\nellipse(264, 130, 30, 30);\nfill(80, 222, 51);\nellipse(174, 111, 20, 20);\nellipse(203, 105, 20, 20);\nellipse(232, 114, 20, 20);\nellipse(148, 125, 20, 20);\nellipse(264, 130, 20, 20);}//head feathers\nfill(101, 228, 235);\nellipse(200, 200, 200, 190);//head base\nrect(150, 250, 100, 158);//neck\n{rotate(30);\nellipse(195, 302, 324, 61);\nrotate(-60);\nellipse(140, 503, 324, 61);\nrotate(30);}//arms\n{fill(242, 242, 242);\nrect(150, 366, 18, 18, 4);\nrect(168, 366, 18, 18, 4);\nrect(184, 366, 18, 18, 4);\nrect(201, 366, 18, 18, 4);\nrect(218, 366, 18, 18, 4);\nrect(235, 366, 18, 18, 4);\nfill(238, 255, 0);\nrect(153,  369, 12, 12, 4);\nrect(221, 369, 12, 12, 4);\nfill(3, 230, 29);\nrect(239, 369, 12, 12, 4);\nfill(185, 126, 217);\nrect(170, 369, 12, 12, 4);\nfill(219, 0, 0);\nrect(188, 369, 12, 12, 4);\nfill(242, 242, 242);\nstroke(133, 0, 0);\nrect(204, 369, 12, 12, 4);\nnoStroke();}\n//necklace\n{\n    fill(230, 143, 227);\n    triangle(271, 233, 130, 233, 200, 149);\n    fill(0, 0, 0);\n    triangle(264, 233, 136, 233, 200, 178);\n    fill(230, 143, 227);\n    rect(136, 225, 130, 8);\n    rect(177, 177, 45, 19);\n    ellipse(199, 227, 118, 26);\n    fill(101, 228, 235);\n    rect(136, 146, 101, 38);\n}//bill\n{fill(255, 255, 255);\nellipse(128, 186, 50, 50);\nfill(0, 0, 0);\nellipse(119, 187, 28, 28);\nfill(202, 35, 217);\narc(128, 183, 55, 40, -178, 12);\nfill(230, 143, 227);\narc(128, 180, 55, 40, -178, 12);\n\nfill(255, 255, 255);\nellipse(275, 186, 50, 50);\nfill(0, 0, 0);\nellipse(282, 187, 28, 28);\nfill(202, 35, 217);\narc(275, 183, 55, 40, -188, 2);\nfill(230, 143, 227);\narc(275, 180, 55, 40, -188, 2);\n\n}//eyes\n{\nfill(242, 242, 242);\nellipse(155, 155, 20, 20);\nellipse(242, 155, 20, 20);\nellipse(171, 176, 10, 10);\nellipse(224, 176, 10, 10);\nfill(219, 0, 0);\nellipse(155, 155, 15, 15);\nellipse(242, 155, 15, 15);\nfill(234, 252, 161);\nellipse(171, 176, 5, 5);\nellipse(224, 176, 5, 5);\n}//gems\n{\nfill(242, 242, 242);\nellipse(200, 117, 87, 22);\ntriangle(155, 119, 245, 119, 200, 161);\n}//head thing",
+    "configVersion": 4,
+    "created": "2022-03-01T14:35:03.707058Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "6717549359185920"
+  },
+  "slug": "pav",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 4,
+  "title": "Pavé!",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Pavé!",
+  "upVoted": false,
+  "url": "/computer-programming/pav/4690921795928064",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

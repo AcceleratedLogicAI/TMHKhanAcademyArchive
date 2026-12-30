@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-05T19:46:22.109498Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6692176610148352",
+  "imagePath": "/computer-programming/spin-off-of-3d-code-tutorial/6692176610148352/4854311920025600.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3M_M_xCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "3D code tutorial",
+    "url": "/computer-programming/3d-code-tutorial/4622658033778688"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\nvar g = createGraphics(width/2, height/2, 2);\nvar move = 0;\n\ndraw = function() {\n    g.background(255, 255, 255);\n    g.camera(0, 0, 0, 0, 0, -1, 0, 1, 0);\n    \n\n    g.translate(0, 0, -80);\n   \n    g.rotateX(-0.4);\n\n    g.rotateY(move/20);\n\n    g.fill(255, 0, 255);\n    g.stroke(0, 255, 191);\n\n    g.beginShape();\n    g.vertex(33, -25, 0);\n    g.vertex(0, -20, 5);\n    g.vertex(5, -20, 0);\n    g.vertex(0, -25, 0);\n    g.vertex(0, -20, -5);\n    g.vertex(-5, -20, 0);\n    g.vertex(0, -25, 0);\n    g.vertex(0, -20, 5);\n    g.vertex(-5, -20, 0);\n    g.vertex(0, -25, 0);\n    g.vertex(0, -20, -5);\n    g.vertex(5, -20, 0);\n    g.endShape(CLOSE);\n    //g.box(width, height, depth)\n    g.fill(255);\n    g.box(-18, -18, 43);\n    g.translate(14, 0, 10);\n    g.noStroke();\n    //g.sphere(radius)\n    g.sphere(5);\n    \n    //this puts the 3d image onto the screen\n    imageMode(CENTER);\n    image(g, width/2, height/2, width, height);\n    \n    move++;\n    move = false;\n};\n",
+    "configVersion": 4,
+    "created": "2021-06-05T19:57:39.160079Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "4854311920025600"
+  },
+  "slug": "spin-off-of-3d-code-tutorial",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"3D code tutorial\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"3D code tutorial\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-3d-code-tutorial/6692176610148352",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

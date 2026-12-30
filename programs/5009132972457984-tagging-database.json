@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2023-05-29T22:42:58.715631Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_646381122738983452452454",
+    "kaid": "kaid_646381122738983452452454",
+    "nickname": "PhineasGreene",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/PhineasGreene/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/sql-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5009132972457984",
+  "imagePath": "/computer-programming/tagging-database/5009132972457984/5151518545461248.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNO7-vjyCAw",
+  "newUrlPath": "/computer-programming/new/sql",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "CREATE TABLE skills (\n  skillid    INTEGER PRIMARY KEY, \n  name  TEXT\n);\n\nCREATE TABLE tags (\n    tagid   INTEGER PRIMARY KEY,\n    name TEXT\n);\n\nCREATE TABLE tagmaps (\n  skillid INTEGER,\n  tagid INTEGER,\n  FOREIGN KEY(skillid) REFERENCES skills(skillid),\n  FOREIGN KEY (tagid) REFERENCES tags(tagid)\n);\n\nINSERT INTO tags VALUES (1, \"Bronze\");\nINSERT INTO tags VALUES (2, \"HS\");\nINSERT INTO tags VALUES (3, \"Shaping\");\nINSERT INTO tags VALUES (4, \"Silver\");\nINSERT INTO tags VALUES (5, \"BHS\");\nINSERT INTO tags VALUES (6, \"Gold\");\nINSERT INTO tags VALUES (7, \"Roll\");\n\nINSERT INTO skills VALUES (1, \"Front Roll Down Cheese\");\nINSERT INTO tagmaps SELECT skills.skillid, tags.tagid FROM skills, tags WHERE tags.name=\"Bronze\" AND skills.name=\"Front Roll Down Cheese\";\nINSERT INTO tagmaps SELECT skills.skillid, tags.tagid FROM skills, tags WHERE tags.name=\"Roll\" AND skills.name=\"Front Roll Down Cheese\";\n\nSELECT tags.name FROM tagmaps, skills, tags ON tagmaps.skillid=1 AND tags.tagid = tagmaps.tagid;",
+    "configVersion": 4,
+    "created": "2023-05-29T22:42:58.478097Z",
+    "editorType": "sql",
+    "folds": [],
+    "id": "5151518545461248"
+  },
+  "slug": "tagging-database",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Tagging Database",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Tagging Database",
+  "upVoted": false,
+  "url": "/computer-programming/tagging-database/5009132972457984",
+  "userAuthoredContentType": "SQL",
+  "width": 400
+}

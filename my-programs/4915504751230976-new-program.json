@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-04T12:39:56.113739Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4915504751230976",
+  "imagePath": "/computer-programming/new-program/4915504751230976/6584751105687552.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNuUgtTdCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\nnoStroke();\n\n// Volcano    Base\nfill(94, 87, 87);\nbeginShape();\nvertex(27.4444580078125,375.93316650390625,27.4444580078125,375.93316650390625);\nvertex(369.09033203125,377.4329833984375,369.09033203125,377.4329833984375);\nvertex(279.9290771484375,237.781494140625,279.9290771484375,237.781494140625);\nvertex(259.4302978515625,229.44906616210938,259.4302978515625,229.44906616210938);\nvertex(221.2659912109375,144.45828247070312,221.2659912109375,144.45828247070312);\nvertex(134.93792724609375,150.624267578125,134.93792724609375,150.624267578125);\nvertex(105.439697265625,214.28402709960938,105.439697265625,214.28402709960938);\nvertex(86.774169921875,231.615478515625,86.774169921875,231.615478515625);\nvertex(32.4442138671875,377.4329833984375,32.4442138671875,377.4329833984375);\nendShape();\n// Lava\nfill(255, 132, 0, 240);\nbeginShape();\nvertex(198, 145);\nbezierVertex(189, 187, 254, 381, 222, 145); // First Time in over 2 years\nendShape();\nbeginShape();\nvertex(164, 145);\nbezierVertex(152, 195, 192, 392, 193, 145); // Second Time in over 2 years\nendShape();\nbeginShape();\nvertex(134, 147.5);\nbezierVertex(130, 195, 138, 396, 159, 150); // Second Time in over 2 years\nendShape();\n// Rock\n/**fill(199, 199, 199);\nbeginShape();\nvertex(125,187,125,187);\nvertex(194,187,194,187);\nvertex(193,168,193,168);\nvertex(192,157,192,157);\nvertex(185,149,185,149);\nvertex(178,141,178,141);\nvertex(170,122,170,122);\nvertex(154,113,154,113);\nvertex(138,119,138,119);\nvertex(133,127,133,127);\nvertex(131,140,131,140);\nvertex(124,152,124,152);\nvertex(125,183,125,183);\nendShape();**/",
+    "configVersion": 4,
+    "created": "2024-09-06T11:48:34.130162Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "6584751105687552"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 3,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/4915504751230976",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

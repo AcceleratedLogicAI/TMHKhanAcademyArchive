@@ -1,0 +1,73 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-05-04T19:44:07.438673Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1152620490185361154142770",
+    "kaid": "kaid_1152620490185361154142770",
+    "nickname": "Levi F. 🍍",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/LeviCoder/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4910498620424192",
+  "imagePath": "/computer-programming/hair-on-the-shower-wall/4910498620424192/5877456954245120.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMPvqMLcCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n\n\n\n// what fun.\n\n// also kinda gross ngl\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n// and no i am not back ;)\n\n\n\n\n\n\n\n\ncursor(\"none\");\nstrokeJoin(ROUND);\nframeRate(0);\n\n// length of a segment\nvar l = 3;\n// number of segments\nvar seg = 100;\n\n\nvar arr = (function() {\n    var a = [];\n    for(var i = 0; i < seg; i++) {\n        a.push([0, 0]);\n    }\n    return a;\n})();\n\nvar pull = function(n) {\n    if (n === 0) {\n        arr[n][0] = mouseX;\n        arr[n][1] = mouseY;\n    } else {\n        var a = atan2(arr[n][0] - arr[n - 1][0], arr[n][1] - arr[n - 1][1]);\n        arr[n][0] = arr[n - 1][0] + sin(a)*l;\n        arr[n][1] = arr[n - 1][1] + cos(a)*l;\n    }\n};\n\ndraw= function() {\n    background(255, 252, 250);\n    noFill();\n    stroke(54, 35, 18);\n    beginShape();\n    for(var i = 0; i < arr.length; i++) {\n        pull(i);\n        vertex(arr[i][0], arr[i][1]);\n    }\n    endShape();\n};\n",
+    "configVersion": 4,
+    "created": "2022-05-05T18:58:36.252693Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        41,
+        47
+      ],
+      [
+        49,
+        58
+      ],
+      [
+        60,
+        70
+      ]
+    ],
+    "id": "5877456954245120"
+  },
+  "slug": "hair-on-the-shower-wall",
+  "spinoffCount": 2,
+  "sumVotesIncremented": 121,
+  "title": "hair on the shower wall",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "hair on the shower wall",
+  "upVoted": false,
+  "url": "/computer-programming/hair-on-the-shower-wall/4910498620424192",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

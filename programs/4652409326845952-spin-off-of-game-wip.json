@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-08T19:44:15.566273Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1078378520650574901650073",
+    "kaid": "kaid_1078378520650574901650073",
+    "nickname": "1001programmer1001",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/programmer1001/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4652409326845952",
+  "imagePath": "/computer-programming/spin-off-of-game-wip/4652409326845952/4527110090047488.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJuq9-qhCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Game WIP",
+    "url": "/computer-programming/game-wip/5149904574267392"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\nStarted 7/8/24\n**/\n// Variables\nvar keys = [];\nvar charX = 0;\nvar charY = 0;\nvar collision = function(x, y, w, h){\nrect(x, y, w, h);\n// Ifs\n// Top\n\n};\n// Draw\nkeyPressed = function() {keys[keyCode] = true;};\n    keyReleased = function(){keys[keyCode] = false;};\ndraw = function() {\n    \n    background(255, 0, 0);\n    noStroke();\n    // Movement\n    if (keys[UP] === true){\n        charY--;\n    } else if (keys[DOWN] === true){\n        charY++;\n    }\n    \n    \n    if (keys[LEFT] === true){\n        charX--;\n    } else if (keys[RIGHT] === true){\n        charX++;\n    }\n    \n    \n    // Character\n    rect(0 + charX, 0 + charY, 20, 20);\n    // Collision\n    collision(300, 300, 40, 40);\n};\n",
+    "configVersion": 0,
+    "created": "2024-07-08T19:44:15.064283Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "4527110090047488"
+  },
+  "slug": "spin-off-of-game-wip",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"Game WIP\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"Game WIP\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-game-wip/4652409326845952",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

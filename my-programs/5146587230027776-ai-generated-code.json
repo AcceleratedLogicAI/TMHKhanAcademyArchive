@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-05T22:36:21.738553Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5146587230027776",
+  "imagePath": "/computer-programming/ai-generated-code/5146587230027776/5706551442980864.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJu9s5mSCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// jshint esnext:true\nconst e = 1; // Delete the above comment and see what happens\nlet a = 1;\nlet player;\nframeRate(10);\n  \n  player = {\n    x: 100,\n    y: 0,\n    velocityX: 0,\n    velocityY: 0,\n    gravity: 0.5,\n  };\n\ndraw = function() {\n\nfunction keyPressed() {\n  if (keyCode === LEFT) {\n    player.velocityX = -5;\n  } else if (keyCode === RIGHT) {\n    player.velocityX = 5;\n  }\n}\n  background(220);\n  // Update player position\n  player.x += player.velocityX;\n  player.y += player.velocityY;\n  player.velocityY += player.gravity;\n\n  // Draw the player (you can use an ellipse or a sprite)\n  ellipse(player.x, player.y, 30, 30);\n\n  // ... (previous code)\n  rect(200, 400, 200, 10); // Example platform\n\nfunction checkCollisions() {\n  if (player.y > 400) {\n    player.y = 400; // Snap player to the top of the platform\n    player.velocityY = 0; // Stop falling\n  }\n\n  // ... (previous code)\n  if (keyCode === 32) {\n    // Spacebar\n    player.velocityY = -10; // Jump!\n  }\n\n}\nprintln(player.y);\n};",
+    "configVersion": 0,
+    "created": "2024-08-06T12:24:53.927731Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5706551442980864"
+  },
+  "slug": "ai-generated-code",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "AI Generated Code",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "AI Generated Code",
+  "upVoted": false,
+  "url": "/computer-programming/ai-generated-code/5146587230027776",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

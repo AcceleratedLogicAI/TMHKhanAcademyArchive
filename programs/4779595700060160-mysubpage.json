@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-07-15T21:29:05.344488Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1099420059925389979736243",
+    "kaid": "kaid_1099420059925389979736243",
+    "nickname": "Sapphire Dove",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/SapphireDove/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4779595700060160",
+  "imagePath": "/computer-programming/mysubpage/4779595700060160/5998174665654272.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2-xeC-CAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n// A big thanks for Rainbow Lava for teaching me this!\nvar color1 = color(255, 0, 0); //creating a color, it can be any color. \nvar color2 = color(242, 0, 255); //creating a second color, it can be any color.\ncolorMode(HSB); //changing the colorMode so that the color will start at our color1, which is red, and go through any color until it comes to the other color, purple.\nfor(var y = 0; y < 500; y ++){\nstroke(lerpColor(color1, color2, y/500)); //lerpColor makes a gradient.\nline(0, y, 500, y);\n\n}\ntextSize(19);\nfill(0, 0, 0);\ntext(\"SUBSCRIBE BY TYPING IN THE TIPS AND \\n            THANKS SOMETHING NICE\", 9, 55);\n\ndraw = function() {\n    fill(0, 255, 255);\n    rect(0, 200, 455, 200);\n    if (mouseIsPressed) {\n        fill(255, 0, 0);\n        background(234, 0, 255);\n        text(\"SUBSCRIBE BY TYPING IN THE TIPS AND \\n            THANKS SOMETHING NICE\", 9, 55);\n        }\n};",
+    "configVersion": 4,
+    "created": "2021-07-22T20:51:17.984709Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5998174665654272"
+  },
+  "slug": "mysubpage",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 4,
+  "title": "MySubpage",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "MySubpage",
+  "upVoted": false,
+  "url": "/computer-programming/mysubpage/4779595700060160",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

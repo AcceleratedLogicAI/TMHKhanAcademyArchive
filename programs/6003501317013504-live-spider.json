@@ -1,0 +1,89 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-09-01T22:04:05.949003Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1152620490185361154142770",
+    "kaid": "kaid_1152620490185361154142770",
+    "nickname": "Levi F. 🍍",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/LeviCoder/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6003501317013504",
+  "imagePath": "/computer-programming/live-spider/6003501317013504/5440551363592192.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKOb8YTVCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n\n\n/**\n\n\nSaw something like this and wanted to give it a try.\n\nEvery 2 frames, the spider moves a leg to the closest point (to the body) that hasn't been stepped on for 40 frames. Having a timer on each point fixed a problem where the spider would move a leg in the wrong direction.\n\n\n\n**/\n\n\n// grid or randomness?\nvar rand = false;\n\n// points the spider can choose to step to\nvar p = [];\n\n// fill points array\nif(rand) {\n    // creates an array of random points\n    for(var i = 0; i < 400; i ++) {\n        p.push([random(0, 400), random(0, 400), 0]);\n    }\n} else {\n    // creates an even grid of points\n    for(var x = 0; x <= 400; x += 20) {\n        for(var y = 0; y <= 400; y += 20) {\n            p.push([x, y, 0]);\n        }\n    }\n}\n\n\n// spider object\nvar s = {\n    \n    x: 200,\n    y: 200,\n    \n    // retaining velocity helps streamline movement \n    vx: 0,\n    vy: 0,\n    \n    // coords of each foot\n    arms: [],\n    \n    // sets of coords in here move smoothly towards corresponding sets in 'arms'\n    // this gives the spider smooth leg movements instead of sudden jerks\n    drawn: [],\n    \n    // counter to move one leg at a time, in sequence\n    c: 0,\n    \n    // weighted coords, used to direct steps\n    px: 200,\n    py: 200,\n    \n};\n\n// sorts 'p' array.\n// points closer to spider's weighted coords (s.px, s.py) get\n// sorted to the beginning of array\nfunction sortP(a, b) {\n    return (dist(a[0], a[1], s.px, s.py) - dist(b[0], b[1], s.px, s.py));\n}\n\n// draws a leg from 2 points\nfunction bez(ax, ay, bx, by) {\n    bezier(ax, ay, lerp(ax, bx, 0.2), ay - 10, lerp(ax, bx, 0.8), by - 20, bx, by);\n}\n\n// sort 'p' and create legs\np.sort(sortP);\nfor(var i = 0; i < 8; i++) {\n    s.arms.push([p[i][0], p[i][1], i]);\n    s.drawn.push([p[i][0], p[i][1]]);\n}\n\n\ndraw = function() {\n    background(250);\n    strokeWeight(1.2);\n    \n    // draw points in 'p'...\n    stroke(184, 184, 184);\n    for(var i = 0; i < p.length; i++) {\n        // ...but only if it's available to step to.\n        if(p[i][2] === 0) {\n            point(p[i][0], p[i][1]);\n        }\n        // decrements the point's timer.\n        // the timer tracks if the point has been stepped on recently\n        p[i][2] = max(0, p[i][2] - 1);\n    }\n    \n    // sets weighted coords to be closer to the mouse\n    s.px = s.x + (mouseX - s.x)*0.1;\n    s.py = s.y + (mouseY - s.y)*0.1;\n    \n    \n    // dampen velocity\n    s.vx *= 0.9;\n    s.vy *= 0.9;\n    \n    // move body coords by velocity\n    s.x += s.vx;\n    s.y += s.vy;\n    \n    // at a set interval and if the spider isn't near the mouse, move a leg\n    // legs are moved in sequence, this is controlled by 's.c'\n    if(frameCount % 2 === 0 && dist(s.x, s.y, mouseX, mouseY) > 50) {\n        \n        // sort 'p'\n        p.sort(sortP);\n        \n        // find the first point whose timer (p[i][2]) is at 0\n        // that means it's available for stepping to\n        var j = 0;\n        while(p[j][2] > 0 && j < p.length - 1) { j++; }\n        \n        // move a foot to that point\n        s.arms[s.c] = [p[j][0], p[j][1], j];\n        \n        // set point's timer.\n        // remember: if this timer is above 0, the spider will not step to that point.\n        p[j][2] = 30;\n        \n        // increments to move the next leg in sequence at the next interval\n        s.c++;\n        // wraps it to 0 if it's too high of a number\n        s.c = s.c % s.arms.length;\n    }\n    \n    // draws the legs!\n    noFill();\n    stroke(61, 33, 14);\n    for(var i = 0; i < s.arms.length; i++) {\n        \n        \n        p[s.arms[i][2]][2]++;\n        \n        // smoothly move leg's drawn coords to match target coords\n        s.drawn[i][0] += (s.arms[i][0] - s.drawn[i][0])*0.5;\n        s.drawn[i][1] += (s.arms[i][1] - s.drawn[i][1])*0.5;\n        \n        // draw the leg\n        bez(s.drawn[i][0], s.drawn[i][1], s.x, s.y);\n        \n        \n        // calculate a spring force and add it to the velocity \n        s.vx += (s.arms[i][0] - s.x)*0.01;\n        s.vy += (s.arms[i][1] - s.y)*0.01;\n    }\n};\n\n",
+    "configVersion": 4,
+    "created": "2022-09-01T22:04:05.958982Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        22,
+        26
+      ],
+      [
+        27,
+        34
+      ],
+      [
+        38,
+        61
+      ],
+      [
+        66,
+        68
+      ],
+      [
+        71,
+        73
+      ],
+      [
+        77,
+        80
+      ],
+      [
+        89,
+        97
+      ]
+    ],
+    "id": "5440551363592192"
+  },
+  "slug": "live-spider",
+  "spinoffCount": 7,
+  "sumVotesIncremented": 173,
+  "title": "live spider",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "live spider",
+  "upVoted": false,
+  "url": "/computer-programming/live-spider/6003501317013504",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

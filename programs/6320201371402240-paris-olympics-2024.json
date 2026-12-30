@@ -1,0 +1,73 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-02T16:34:17.055528Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_889584744100087037395082",
+    "kaid": "kaid_889584744100087037395082",
+    "nickname": "SnackerDavis",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/SnackerDavis/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6320201371402240",
+  "imagePath": "/computer-programming/paris-olympics-2024/6320201371402240/5598751119294464.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvtiIadCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var flame = function(x, y, r, s){\ntranslate(x,y);\nrotate(r);\nscale(s);\nnoStroke();\npushMatrix();\n\nfill(214, 180, 94);\nellipse(292,174,303,311);\n\nfill(245, 245, 245);\nbeginShape();\nvertex(246, 316);\nvertex(236, 312);\nvertex(219, 300);\nvertex(200, 277);\nvertex(188, 254);\nvertex(180, 232);\nvertex(178, 205);\nvertex(186, 178);\nvertex(191, 169);\nvertex(193, 166);\nvertex(195, 171);\nvertex(197, 177);\nvertex(201, 186);\nvertex(210, 197);\nvertex(222, 206);\nvertex(237, 215);\nvertex(240, 215);\nvertex(234, 197);\nvertex(230, 180);\nvertex(225, 150);\nvertex(232, 114);\nvertex(243, 87);\nvertex(263, 61);\nvertex(282, 41);\nvertex(296, 32);\nvertex(301, 30);\nvertex(301, 35);\nvertex(299, 48);\nvertex(299, 57);\nvertex(302, 69);\nvertex(315, 95);\nvertex(328, 110);\nvertex(341, 121);\nvertex(356, 131);\nvertex(372, 146);\nvertex(386, 164);\nvertex(395, 193);\nvertex(393, 216);\nvertex(390, 231);\nvertex(377, 247);\nvertex(368, 257);\nvertex(368, 264);\nvertex(396, 250);\nvertex(404, 242);\nvertex(411, 240);\nvertex(399, 265);\nvertex(393, 276);\nvertex(374, 297);\nvertex(351, 313);\nvertex(343, 320);\nvertex(308, 333);\nvertex(264, 326);\nvertex(246, 317);\nendShape();\n\nfill(214, 180, 94);\nbeginShape();\nvertex(264, 282);\nvertex(289, 281);\nvertex(296, 284);\nvertex(308, 280);\nvertex(324, 283);\nvertex(325, 288);\nvertex(313, 295);\nvertex(288, 299);\nvertex(275, 295);\nvertex(267, 285);\nendShape();\n\npopMatrix();\n};\nvar hoops = function(x, y, r, s){\ntranslate(x,y);\nrotate(r);\nscale(s);\nnoStroke();\npushMatrix();\nstrokeWeight(4);\nnoFill();\n\nstroke(255, 208, 0);\nellipse(212,406,60,60);\n\nstroke(0, 132, 255);\nellipse(178,374,60,60);\n\nstroke(0, 0, 0);\nellipse(247,373,60,60);\n\nstroke(54, 232, 80);\nellipse(279,406,60,60);\n\nstroke(255, 20, 20);\nellipse(317,375,60,60);\n\nfill(0, 0, 0);\npopMatrix();\n};\n\n{\n\n  background(255, 255, 255);\n\n        noStroke();\n\n        for (var i = 0; i < 577; i += 15) {\n\n            fill(255, 255, 255, 3);\n            ellipse(476, 122, i * 0.9, i * 0.9);\n\n            fill(209, 209, 209, 3);\n            ellipse(163, 63, i * 0.9, i * 0.9);\n\n            fill(212, 212, 212, 3);\n            ellipse(476, 367, i * 0.9, i * 0.9);\n\n            fill(255, 255, 255, 3);\n            ellipse(147, 298, i * 0.9, i * 0.9);\n\n            fill(252, 252, 252, 3);\n            ellipse(76, 321, i * 0.9, i * 0.9);\n\n            fill(255, 255, 255, 3);\n            ellipse(216, 530, i * 0.9, i * 0.9);\n\n        }\n\n        noFill();\n\n        strokeWeight(8);\n        stroke(255, 255, 255, 10);\n\n        for (var i = 0; i < 798; i += 56) {\n\n            ellipse(196, 181, i * 0.9, i * 0.9);\n\n            strokeWeight(5);\n\n            ellipse(330, 532, i * 0.5, i * 0.5);\n\n            strokeWeight(6);\n\n            ellipse(604, 299, i * 0.7, i * 0.7);\n\n        }\n}//Background\n    \n   flame(-5,0,0.1,0.7);\nhoops(-7,14,0,1.2);\nvar f = createFont(\"monospace\");\ntextFont(f);\ntextSize(39);\ntext(\"Paris  2O24\",107,310);",
+    "configVersion": 4,
+    "created": "2024-08-02T16:34:16.824635Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        0,
+        82
+      ],
+      [
+        83,
+        109
+      ],
+      [
+        111,
+        157
+      ]
+    ],
+    "id": "5598751119294464"
+  },
+  "slug": "paris-olympics-2024",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 14,
+  "title": "Paris Olympics 2024",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Paris Olympics 2024",
+  "upVoted": false,
+  "url": "/computer-programming/paris-olympics-2024/6320201371402240",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

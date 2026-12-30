@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-10T03:30:29.451042Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_862703415184077457346988",
+    "kaid": "kaid_862703415184077457346988",
+    "nickname": "ice to meet you #FirstKhantuber",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/HTMLCoder4life/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6380677094129664",
+  "imagePath": "/computer-programming/forgotten-but-never-gone/6380677094129664/6631778431221760.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP28kuaqCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Little Buzzy Bee",
+    "url": "/computer-programming/little-buzzy-bee/5310968076648448"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//I'm still lurking around Khan Academy though y'all forgot me :)\n/** \n * Have some many WIP games I'm hoping to finish in the next month so stay tuned!\n * \n * This quote is actually an original quote by me :o\n**/\ndraw = function() {\n    background(186, 211, 255);\n    fill(0, 0, 0);\n    textAlign(CENTER,CENTER);\n    textFont(createFont(\"Trebuchet MS\"));\n    textSize(50);\n    text(\"Forgotten\",150,50);\n    textSize(35);\n    text(\"but\",350,150);\n    text(\"never\",50,250);\n    textSize(60);\n    text(\"gone.\",300,350);\n    stroke(0, 0, 0);\n    strokeWeight(3);\n    line(100,100,300,100);\n    line(300,100,300,300);\n    line(300,300,100,300);\n    line(100,300,100,100);\n    //Inside the Box (or so it seems)\n    for(var i = 120; i < 300; i += 20){\n        stroke(255, 255, 255);\n        line(110,i,290,i);\n    }\n    noStroke();\n    //Sun\n    fill(255, 183, 0);\n    ellipse(200,150,120,120);\n    fill(87, 41, 0);\n    beginShape();\n    vertex(150,300);\n    vertex(175,280);\n    vertex(200,200);\n    vertex(230,150);\n    vertex(240,200);\n    vertex(230,250);\n    vertex(240,275);\n    vertex(250,300);\n    endShape();\n    fill(0, 112, 13);\n    ellipse(210,150,50,50);\n    ellipse(230,170,60,50);\n    ellipse(250,170,50,50);\n};",
+    "configVersion": 4,
+    "created": "2021-06-10T15:31:22.072797Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "6631778431221760"
+  },
+  "slug": "forgotten-but-never-gone",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 34,
+  "title": "Forgotten but never gone.",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Forgotten but never gone.",
+  "upVoted": false,
+  "url": "/computer-programming/forgotten-but-never-gone/6380677094129664",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

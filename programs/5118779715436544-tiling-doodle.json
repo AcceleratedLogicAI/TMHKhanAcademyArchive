@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-04T20:38:51.47503Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_635504323514339937071278",
+    "kaid": "kaid_635504323514339937071278",
+    "nickname": "Dalendrion",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/Dalendrion/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5118779715436544",
+  "imagePath": "/computer-programming/tiling-doodle/5118779715436544/6512392584249344.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP20jPCLCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/*\nhttps://easychair.org/publications/open/4mz\nI don't pretend to understand much of it.\nLet's see how far I get.\n*/\n\n/* Applying Bob Lyon's improvements from\n * https://www.khanacademy.org/computer-programming/lfps/4684587452399616\n */\n(function() {\n    function whatNewDoes() {\n        var obj = Object.create(this.prototype);\n        this.apply(obj, arguments);\n        return obj;\n    }\n    Object.constructor.prototype.new = whatNewDoes;\n    \n    (function(PVector) {\n        /*\n         * Khan Academy leaks objects.  Here is a PVector \"patch\" that\n         * can mitigate PVector leaks iff the programmer invokes\n         *      PVector.new()\n         * instead of \"new PVector()\".\n         */\n        \n        /* Reimplement the get method to call PVector.new(). */\n        function get() {\n            return PVector.new(this.x, this.y, this.z);\n        }\n        PVector.prototype.get = get;\n    \n        /* Reimplement the cross method to call PVector.new(). */\n        function cross(v) {\n            var ax = this.x, ay = this.y, az = this.z;\n            return PVector.new(ay*v.z - az*v.y, az*v.x - ax*v.z, ax*v.y - ay*v.x);\n        }\n        PVector.prototype.cross = cross;\n        \n        /*\n         * Rewrite static function to invoke PVector.new().  Why the\n         * static method was not robotically generated is a mystery.\n         */\n        function sub(v1, v2) {\n            return PVector.new(v1.x - v2.x, v1.y - v2.y, v1.z - v2.z);\n        }\n        PVector.sub = sub;\n        \n        /* Rewrite static function to invoke PVector.new(). */\n        function fromAngle(angle, v) {\n            v = v || PVector.new();\n            v.x = cos(angle);\n            v.y = sin(angle);\n            return v;\n        }\n        PVector.fromAngle = fromAngle;\n        \n        /* Rewrite static function to invoke PVector.new(). */\n        function random3D(v) {\n            var angle = Math.random() * TWO_PI;\n            var vz = Math.random() * 2 - 1;\n            var mult = Math.sqrt(1 - vz * vz);\n            var vx = mult * Math.cos(angle);\n            var vy = mult * Math.sin(angle);\n            if (! v) {\n                v = PVector.new(vx, vy, vz);\n            } else {\n                v.set(vx, vy, vz);\n            }\n            return v;\n        }\n        PVector.random3D = random3D;\n        \n        /* Rewrite static function to invoke PVector.new(). */\n        function lerp(v1, v2, amt) {\n            var retval = PVector.new(v1.x, v1.y, v1.z);\n            retval.lerp(v2, amt);\n            return retval;\n        }\n        PVector.lerp = lerp;\n    \n        /* Let also fix a real bug in Processing.js PVectors... */\n        function angleBetween(a, b) {\n            var cosine = a.dot(b) / (a.mag() * b.mag());\n            return acos(constrain(cosine, -1, 1));\n        }\n        PVector.angleBetween = angleBetween;\n    \n    })(PVector);  /* Patches PVector leaks... */\n})();\n\nvar Tile = function(size, top, right, bottom, left) {\n    this.top = top;\n    this.right = right;\n    this.bottom = bottom;\n    this.left = left;\n    this.size = 20;\n};\n\nTile.prototype.draw = function() {\n    pushStyle();\n    noStroke();\n    fill(this.top);\n    triangle(this.size / 2, this.size / 2, 0, 0, this.size, 0);\n    fill(this.right);\n    triangle(this.size / 2, this.size / 2, this.size, 0, this.size, this.size);\n    fill(this.bottom);\n    triangle(this.size / 2, this.size / 2, this.size, this.size, 0, this.size);\n    fill(this.left);\n    triangle(this.size / 2, this.size / 2, 0, this.size, 0, 0);\n    stroke(0);\n    noFill();\n    rect(0, 0, this.size, this.size);\n    popStyle();\n};\n\nvar TileFactory = function(size, colors) {\n    this.size = size;\n    this.colors = colors;\n};\n\nTileFactory.prototype.create = function(top, right, bottom, left) {\n    return Tile.new(this.size, top, right, bottom, left);\n};\n\nTileFactory.prototype.createAll = function() {\n    var tiles = [];\n    for (var t = 0; t < this.colors.length; t++) {\n        for (var b = 0; b < this.colors.length; b++) {\n            for (var r = 0; r < this.colors.length; r++) {\n                for (var l = 0; l < this.colors.length; l++) {\n                    var verticalSame = t === b;\n                    var horizontalSame = l === r;\n                    if (!verticalSame && horizontalSame ||\n                            verticalSame && !horizontalSame) {\n                        tiles.push(\n                            Tile.new(\n                                this.size,\n                                this.colors[t],\n                                this.colors[r],\n                                this.colors[b],\n                                this.colors[l]\n                            )\n                        );\n                    }\n                }\n            }\n        }\n    }\n    return tiles;\n};\n\nvar colors = [\n    color(255, 255,   0),\n    color(  0, 255, 128),\n    color(255, 128,   0),\n    color(255,   0, 128),\n    color(128,   0, 255),\n    color(  0, 128, 255),\n];\n\nvar tileFactory = TileFactory.new(20, colors);\n\nvar tiles = tileFactory.createAll();\n\nvar w = width / tileFactory.size;\nfor (var i = 0; i < tiles.length; i++) {\n    var x = i % w;\n    var y = floor(i / w);\n    pushMatrix();\n    translate(x * w, y * w);\n    tiles[i].draw();\n    popMatrix();\n}\n",
+    "configVersion": 4,
+    "created": "2021-06-04T20:40:34.205763Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "6512392584249344"
+  },
+  "slug": "tiling-doodle",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 3,
+  "title": "Tiling doodle",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Tiling doodle",
+  "upVoted": false,
+  "url": "/computer-programming/tiling-doodle/5118779715436544",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

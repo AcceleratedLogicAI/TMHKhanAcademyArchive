@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-17T17:15:43.905895Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_0007498013281732122503526",
+    "kaid": "kaid_0007498013281732122503526",
+    "nickname": "Robbi Sullivan",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/kaid_0007498013281732122503526/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4591743696584704",
+  "imagePath": "/computer-programming/baby-dragons-for-sale/4591743696584704/6641722874445824.png",
+  "isOwner": false,
+  "isProjectOrFork": true,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgL2fqoWUCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Project: Ad design",
+    "url": "/computing/computer-programming/programming/text-basics/pp/project-ad-design"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\nbackground(133, 255, 222);\nfill(22, 61, 34);\ntextSize(30);\ntext(\"Baby Dragons For Sale\", 10, 30);\n\n// Storm Dragon\nimage(getImage(\"avatars/duskpin-sapling\"), 30,90,90,90);\n\n// Water Dragon\nimage(getImage(\"avatars/aqualine-ultimate\"), 260,90,90,90);\n\n// Arbor Dragon\nimage(getImage(\"avatars/leafers-sapling\"), 150,90,90,90);\n\n// Sun Dragon\nimage(getImage(\"avatars/primosaur-ultimate\"), 30,200,90,90);\n\n// Shadow Dragon\nimage(getImage(\"avatars/starky-sapling\"), 150,200,90,90);\n\n// Fire Dragon\nimage(getImage(\"avatars/piceratops-tree\"), 260,200,90,90);\n\nfill(255, 0, 0);\ntextSize(15);\ntext(\"$99.99\", 50,181,90,90);\ntext(\"$79.00\", 168,181,90,90);\ntext(\"$122.50\", 284,181,90,90);\ntext(\"$102.99\", 50,295,90,90);\ntext(\"$100.00\", 168,295,90,90);\ntext(\"$104.80\",284,295,90,90);\n\nfill(81, 23, 163);\ntext('\"Worth every cent!\" - an excited customer about her new Storm dragon', 10,359,390,90);",
+    "configVersion": 4,
+    "created": "2021-11-27T17:41:02.934584Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "6641722874445824"
+  },
+  "slug": "baby-dragons-for-sale",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 33,
+  "title": "Baby dragons for sale!",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xb0180d93",
+    "kaLocale": "en",
+    "nodeSlug": "text-basics",
+    "relativeUrl": "/computing/computer-programming/programming/text-basics",
+    "slug": "text-basics",
+    "translatedTitle": "Text and strings"
+  },
+  "translatedTitle": "Baby dragons for sale!",
+  "upVoted": false,
+  "url": "/computer-programming/baby-dragons-for-sale/4591743696584704",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

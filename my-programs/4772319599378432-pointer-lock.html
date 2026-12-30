@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pointer lock!</title>
+    <style>
+        body { 
+            margin: 0; 
+            display: block;
+            padding: 20px;
+            background-color: #1a1a2e; 
+            color: white;
+            font-family: sans-serif;
+            text-align: center;
+        }
+        canvas { border: 2px solid #3a86ff; cursor: crosshair; background: #000; }
+        #status { margin-top: 20px; color: #ffeb3b; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h2>Pointer Lock API Test (ES5 Version)</h2>
+    <p>Click the square to lock your mouse. Move mouse to rotate.</p>
+    <!--BTW, this is AI generated.-->
+    
+    <canvas id="testCanvas" width="400" height="400"></canvas>
+    
+    <div id="status">Status: Unlocked (Click box to start)</div>
+
+    <script>
+        var canvas = document.getElementById('testCanvas');
+        var ctx = canvas.getContext('2d');
+        var status = document.getElementById('status');
+
+        var rotationX = 0;
+        var isLocked = false;
+
+        // 1. Request Pointer Lock (using standard function)
+        canvas.addEventListener('click', function() {
+            var requestMethod = canvas.requestPointerLock || 
+                                canvas.mozRequestPointerLock || 
+                                canvas.webkitRequestPointerLock;
+            if (requestMethod) {
+                requestMethod.call(canvas);
+            }
+        });
+
+        // 2. Track Lock State changes
+        document.addEventListener('pointerlockchange', handleLockChange);
+        document.addEventListener('mozpointerlockchange', handleLockChange);
+        document.addEventListener('webkitpointerlockchange', handleLockChange);
+
+        function handleLockChange() {
+            if (document.pointerLockElement === canvas || 
+                document.mozPointerLockElement === canvas || 
+                document.webkitPointerLockElement === canvas) {
+                isLocked = true;
+                status.innerText = "Status: LOCKED (Press ESC to exit)";
+                status.style.color = "#4caf50";
+            } else {
+                isLocked = false;
+                status.innerText = "Status: Unlocked (Click box to start)";
+                status.style.color = "#ffeb3b";
+            }
+        }
+
+        // 3. Capture relative mouse movement
+        document.addEventListener('mousemove', function(e) {
+            if (isLocked) {
+                // Support prefixed movement properties for older vendors
+                var movementX = e.movementX || e.mozMovementX || e.webkitMovementX || 0;
+                rotationX += movementX * 0.5;
+                draw();
+            }
+        });
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.save();
+            ctx.translate(200, 200);
+            ctx.rotate(rotationX * Math.PI / 180);
+            
+            // Draw a simple visual
+            ctx.fillStyle = "#8338ec";
+            ctx.fillRect(-50, -50, 100, 100);
+            
+            // Draw a "front" indicator
+            ctx.fillStyle = "#ff006e";
+            ctx.fillRect(-10, -60, 20, 20);
+            
+            ctx.restore();
+        }
+
+        // Initial draw
+        draw();
+    </script>
+</body>
+</html>

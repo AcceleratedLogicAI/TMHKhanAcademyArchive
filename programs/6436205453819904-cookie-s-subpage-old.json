@@ -1,0 +1,89 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-15T14:11:21.930146Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1826046083730180486895887",
+    "kaid": "kaid_1826046083730180486895887",
+    "nickname": "Cookie #KeepKASocial",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/Cookie09/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": true,
+  "id": "6436205453819904",
+  "imagePath": "/computer-programming/cookies-subpage-old/6436205453819904/5603843383869440.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvenba3Cww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//This is my old subpage! go sub here: https://www.khanacademy.org/computer-programming/cookies-subpage/6052727394516992\n\n//Credit to Gray Wolf for his pixel art tutorial\n\nvar a = 43;\nvar b = -44;\nvar scene = 1;\nvar c = [255, 255, 255, 255];\n\nvar drawBackground = function() {\nbackground(201, 255, 254);\n\nfor(var i = 0; i < 5; i++){\n    for(var j = 0; j < 6; j ++){\n\nvar x = i*87;\nvar y = j*87 + 8;\n\nvar data = [\n    \"      aaaabb      \",\n    \"    aabbaaaaaa    \",\n    \"   aaaaaaaaaaab   \",\n    \"  aaabaabbabaaaa  \",\n    \"  bbaaaabbabaaaa  \",\n    \"  aaaabaaaaaaaba  \",\n    \"  aaaabaaaaaaaaa  \",\n    \"  aaaaaabbaabaaa  \",\n    \"  baabaaaaaaaaab  \",\n    \"   baaaaaabaaab   \",\n    \"    bbaaaaaabb    \",\n    \"      bbbbbb      \",\n    \"                  \"\n    \n];\n\nvar pixelSize = 3;\nvar colors = {\n    \"a\": color(250, 135, 5),     //Light brown\n    \"b\": color(87, 54, 1)  //Dark brown\n    \n};\n\nfor(var row = 0; row < data.length; row++) {\n    \n    //loop through the string to get each character\n    for(var col = 0; col < data[row].length; col++) {\n        \n        //get the character from the string\n        var character = data[row][col];\n        \n        //only draw a rectangle if the character is NOT a space\n        if(character !== \" \") {\n        \n            //remove the outline from each rectangle\n            noStroke();\n            \n            //set the fill color for the character\n            fill(colors[character]);\n            \n            //draw the rectangle\n            rect(x + col * pixelSize, y + row * pixelSize, pixelSize, pixelSize);\n            \n        }\n    }\n}\n\n}\n} //background\n};\n\nvar drawScene1 = function(){\nscene = 1;\ndrawBackground();\n//buttons\nstrokeWeight(3);\nstroke(0, 0, 0);\nfill(c[0], c[0], c[0]);\nrect(50, 251, 90, 55, 10);\nfill(c[1], c[1], c[1]);\nrect(260, 251, 90, 55, 10);\nfill(c[2], c[2], c[2]);\nrect(156, 315, 90, 55, 10);\ntextSize(25);\nfill(0, 0, 0);\ntext(\"Sub?\", 68, 288);\ntext(\"Why?\", 274, 287);\ntext(\"About\", 166, 352);\n\n\n{\n\n\n//Cookie\nstrokeWeight(5);\nfill(245, 131, 17);\nellipse(a + 154, b + 261, 104, 103);\nfill(255, 255, 255);\nnoStroke();\nellipse(a + 131, b + 252, 16, 21);\nellipse(a + 168, b + 252, 16, 21);\nfill(0);\nellipse(a + 130, b + 252, 12, 15);\nellipse(a + 167, b + 252, 12, 15);\nnoFill();\nstroke(0);\narc(a + 151, b + 258, 29, 44, 41, 141);\nstroke(255, 255, 255);\nstrokeWeight(3);\nfill(65, 35, 5);\nnoStroke();\nellipse(a + 189, b + 269, 14, 14);\nellipse(a + 121, b + 282, 16, 15);\nellipse(a + 185, b + 239, 14, 14);\nellipse(a + 152, b + 232, 18, 14);\nellipse(a + 168, b + 295, 15, 15);\nellipse(a + 112, b + 256, 12, 14);\nellipse(a + 142, b + 302, 10, 10);\n//hat\nfill(255, 255, 255);\nnoStroke();\nrect(a + 116, b + 197, 77, 28);\nellipse(a + 193, b + 160, 61, 51);\nellipse(a + 147, b + 125, 59, 57);\nellipse(a + 112, b + 157, 51, 56);\nrect(a + 118, b + 139, 78, 59);\nstroke(0, 0, 0);\nstrokeWeight(5);\narc(a + 121, b + 150, 75, 70, 88, 291);\narc(a + 154, b + 117, 62, 55, 191, 405);\narc(a + 199, b + 155, 57, 63, 213, 453);\nline(a + 194, b + 224, a + 194, b + 187);\nline(a + 115, b + 224, a + 115, b + 187);\nline(a + 115, b + 226, a + 191, b + 226);\n\nfill(0);\ntextFont(createFont(\"Comic sans MS\"), 22);\ntext(\"Cookie\", a + 122, b + 216);\n}//Logo\n};\n\nvar drawButton = function(){\nstrokeWeight(3);\nstroke(0, 0, 0);\nfill(c[3], c[3], c[3]);\nrect(50, 315, 90, 55, 10);\n};\n\nvar drawScene2 = function(){\nscene = 2;\nbackground(201, 255, 254);\ndrawButton();\n};\n\nvar drawScene3 = function(){\nscene = 3;\nbackground(201, 255, 254);\ndrawButton();\n};\n\nvar drawScene4 = function(){\nscene = 4;\nbackground(201, 255, 254);\ndrawButton();\n};\n\ndraw = function() {\n\nif(scene === 1){\ndrawScene1();\n}\n\nif(mouseX > 50 && mouseX < 140 && mouseY > 251 && mouseY < 306){\n    c[0] = 200;\n}else{\n    c[0] = 255;\n}\n\nif(mouseX > 260 && mouseX < 350 && mouseY > 251 && mouseY < 306){\n    c[1] = 200;\n}else{\n    c[1] = 255;\n}\n\nif(mouseX > 156 && mouseX < 246 && mouseY > 315 && mouseY < 370){\n    c[2] = 200;\n}else{\n    c[2] = 255;\n}\n\nif(mouseX > 90 && mouseX < 140 && mouseY > 315 && mouseY < 370){\nc[3] = 200;\n}else{\n    c[3] = 255;\n}\n\nif(mouseIsPressed && scene === 1 && mouseX > 50 && mouseX < 140 && mouseY > 251 && mouseY < 306){\n    drawScene2();    \n\ntextSize(30);\nfill(0, 0, 0);\ntext(\"Post a dot, or anything under three characters in the subscription thread below.\", 49, 70, 350, 350);\ntext(\"Back\", 62, 352);\n\n}\n\nif(mouseIsPressed && scene === 1 && mouseX > 260 && mouseX < 350 && mouseY > 251 && mouseY < 306){\n    drawScene3();\n\nfill(0);\ntextSize(30);\ntext(\"So you can be notified when I release a new program. And also it would make me happy.\", 58, 74, 350, 350); \ntext(\"Back\", 62, 352);\n\n}\n\nif(mouseIsPressed && scene === 1 && mouseX > 156 && mouseX < 246 && mouseY > 315 && mouseY < 370){\n    drawScene4();\n\nfill(0);\ntextSize(30);\ntext(\"I make graphics and pixel art sometimes.\", 61, 122, 300, 300);\ntext(\"Back\", 62, 352);\n}\n\nif(mouseIsPressed && scene > 1 && mouseX > 50 && mouseX < 140 && mouseY > 315 && mouseY < 370){\n    drawScene1();\n}\n\n};\n",
+    "configVersion": 0,
+    "created": "2026-05-04T16:35:59.980743Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        9,
+        68
+      ],
+      [
+        70,
+        138
+      ],
+      [
+        140,
+        145
+      ],
+      [
+        147,
+        151
+      ],
+      [
+        153,
+        157
+      ],
+      [
+        159,
+        163
+      ],
+      [
+        165,
+        228
+      ]
+    ],
+    "id": "5603843383869440"
+  },
+  "slug": "cookies-subpage-old",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 96,
+  "title": "Cookie's Subpage (Old)",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Cookie's Subpage (Old)",
+  "upVoted": false,
+  "url": "/computer-programming/cookies-subpage-old/6436205453819904",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

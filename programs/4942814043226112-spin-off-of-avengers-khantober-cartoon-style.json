@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2023-10-18T17:33:29.361602Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_838662788247019128796880",
+    "kaid": "kaid_838662788247019128796880",
+    "nickname": "Federico Chang",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/Fedefrico/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": true,
+  "id": "4942814043226112",
+  "imagePath": "/computer-programming/spin-off-of-avengers-khantobercartoon-style/4942814043226112/5978481745510400.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgPOZ6e7jCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Avengers [KHANTOBER]",
+    "url": "/computer-programming/avengers-khantober/6137352728395776"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/** Generated using Art Maker by Timothy Smit5555h:\n\n * https://www.khanacademy.org/cs/art-maker/1643518190\n\n */\n\n// Speed of drawing\nframeRate(20);\nvar speed = 25;\n//frameRZ2);\n// The data for the drawing\nstrokeWeight(8);\nvar drawing =[0, 0, 30, 0,60, -70, 30, 0,60, -70, 100, -70,100, -45, 100, -70,100, -45, 130, -80,100, -110, 130, -80,100, -110, 100, -90,70, -90, 100, -90,70, -90, 100, -150,100, -115, 100, -150,0, 0, 100, -200,100, -200, 130, -200,130, -90, 130, -200,\n130, -40, 130, -70,130, -40, 110, -40];\n// Generated using Art Maker by Timothy Smith\n\n// https://www.khanacademy.org/cs/art-maker/1643518190\n\n// This is the code that reads the data.\n\nvar strknum = 0;\n\nvar strknum = 0;\n\nvar strkpos = 0;\nbackground(255, 252, 247);\n\nstrokeWeight(5);\n\n//noFill();\nstroke(13, 0, 13);\n\nvar draw = function() {\n//   println(\"draw\"+drawing.length);\npushMatrix();\n translate(96,268);       \n\n        if(strkpos < drawing.length-4) {\n//println(\"strknum\"+strknum);\n         line(drawing[0+strkpos],drawing[1+strkpos],drawing[2+strkpos],drawing[3+strkpos]);\n            strkpos+=4;\n            strknum++;\n\n\n        }\n        popMatrix();\n//println(strkpos);\n        \n\n};\n",
+    "configVersion": 0,
+    "created": "2023-10-21T01:02:18.424981Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5978481745510400"
+  },
+  "slug": "spin-off-of-avengers-khantobercartoon-style",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "Spin-off of \"Avengers [KHANTOBER]cartoon style\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"Avengers [KHANTOBER]cartoon style\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-avengers-khantobercartoon-style/4942814043226112",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

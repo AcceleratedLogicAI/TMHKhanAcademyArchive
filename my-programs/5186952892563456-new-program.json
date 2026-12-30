@@ -1,0 +1,121 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-11-26T14:33:36.7627Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5186952892563456",
+  "imagePath": "/computer-programming/new-program/5186952892563456/5489775106637824.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIOlmbCbCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\nSubscribe?\nhttps://www.khanacademy.org/computer-programming/subpage-for-the-multiverse-hero/4953095865843712\n11/26/21**/\n// Vars\nvar scene = 0;\nvar time = 0;\nvar x = 0;\nframeRate(100);\n// Draw Function\ndraw = function() {\n    // Time Function\n    time++;\n    if (time >= 0 && time <= 300){\n        scene = 0;\n    }\n    if (time >= 300 && time <= 400){\n        scene = 1;\n    }\n    if (time >= 400 && time <= 500){\n        scene = 2;\n    }\n    if (time >= 500 && time <= 600){\n        scene = 3;\n    }\n    if (time >= 600 && time <= 800){\n        scene = 4;\n    }\n    if (time >= 800 && time <= 1000){\n        scene = 5;\n    }\n    if (time >= 1000 && time <= 1200){\n        scene = 6;\n    }\n    if (time >= 1000 && time <= 1200){\n        scene = 7;\n    }\n    if (time >= 1200 && time <= 1400){\n        scene = 8;\n    }\n    if (time >= 1400 && time <= 1600){\n        scene = 9;\n    }\n    if (time >= 1600 && time <= 1800){\n        scene = 10;\n    }\n    if (time >= 2000 && time <= 2300){\n        scene = 11;\n    }\n    // Logo\n    if (scene === 0){\n        \n// Background\nbackground(0, 217, 255);\npushMatrix();\nscale(2, 2);\ntranslate(-173, -115);\n// The Hilt\nfill(128, 0, 0);\nnoStroke();\nrect(190, 190, 15, 30);\nrect(170, 197.5, 20, 15);\n// The Sword\nfill(161, 161, 161);\nbeginShape();\nvertex(205, 200);\nvertex(205, 215);\nvertex(300, 215);\nvertex(310, 210);\nvertex(300, 200);\nendShape();\n// The Text\ntextSize(10);\nfill(0, 0, 0);\ntext(\"The Multiverse Hero\", 207, 215);\n\n// The Hilt\nfill(128, 0, 0);\npushMatrix();\ntranslate(x, 0);\nbeginShape();\nvertex(205, 200);\nvertex(205, 215);\nvertex(300, 215);\nvertex(310, 210);\nvertex(300, 200);\nendShape();\npopMatrix();\nx++;\npopMatrix();\n\n    }\n    // Scenes\n    if (scene === 1){\n        // Background\nbackground(0, 0, 0);\n// Text\nfill(255, 255, 255);\ntextSize(20);\ntext(\"Hi guys\", 20, 20);\n    }\n    if (scene === 2){\n        // Background\nbackground(0, 0, 0);\n// Text\nfill(255, 255, 255);\ntextSize(20);\ntext(\"TMH Here\", 20, 20);\n    }\n    if (scene === 3){\n        // Background\nbackground(0, 0, 0);\n// Text\nfill(255, 255, 255);\ntextSize(20);\ntext(\"I have so much to tell you\", 20, 20);\n    }\n    if (scene === 4){\n        // Background\nbackground(0, 0, 0);\n// Text\nfill(255, 255, 255);\ntextSize(20);\ntext(\"To begin, let me tell you about\", 20, 20);\n    }\n    if (scene === 5){\n        // Background\nbackground(0, 0, 0);\n// Text\nfill(255, 255, 255);\ntextSize(20);\ntext(\"How I fell down the stairs\", 20, 20);\n    }\n    if (scene === 6){\n        // Background\nbackground(0, 0, 0);\n// Text\nfill(255, 255, 255);\ntextSize(20);\ntext(\"I had a concussion and \\ncouldn't program\", 20, 20);\n    }\n    if (scene === 7){\n        // Background\nbackground(0, 0, 0);\n// Text\nfill(255, 255, 255);\ntextSize(20);\ntext(\"I'm a lot better now\", 20, 20);}\nif (scene === 8){\n        // Background\nbackground(0, 0, 0);\n// Text\nfill(255, 255, 255);\ntextSize(20);\ntext(\"In other news...\", 20, 20);\n    }\nif (scene === 9){\n        // Background\nbackground(0, 0, 0);\n// Text\nfill(255, 255, 255);\ntextSize(20);\ntext(\"I joined scratch\", 20, 20);\n    }\nif (scene === 10){\n        // Background\nbackground(0, 0, 0);\n// Text\nfill(255, 255, 255);\ntextSize(20);\ntext(\"Copy the println \\nlink to find \\n my projects\", 20, 20);\nprintln(\"https://scratch.mit.edu/users/MAXMIRZATTI/\");\n    }\nif (scene === 11){\n        // Background\nbackground(0, 0, 0);\n// Text\nfill(255, 255, 255);\ntextSize(20);\ntext(\"Well, I'm back on khan\\n FOREVER\", 20, 20);\n    }\n};\n",
+    "configVersion": 4,
+    "created": "2021-11-26T15:07:56.238267Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        13,
+        15
+      ],
+      [
+        16,
+        18
+      ],
+      [
+        19,
+        21
+      ],
+      [
+        50,
+        91
+      ],
+      [
+        93,
+        100
+      ],
+      [
+        101,
+        108
+      ],
+      [
+        109,
+        116
+      ],
+      [
+        117,
+        124
+      ],
+      [
+        125,
+        132
+      ],
+      [
+        133,
+        140
+      ],
+      [
+        141,
+        147
+      ],
+      [
+        148,
+        155
+      ],
+      [
+        156,
+        163
+      ],
+      [
+        164,
+        172
+      ],
+      [
+        173,
+        180
+      ]
+    ],
+    "id": "5489775106637824"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/5186952892563456",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

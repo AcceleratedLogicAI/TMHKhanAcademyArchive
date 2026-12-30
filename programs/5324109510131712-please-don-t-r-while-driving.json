@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-09-18T02:19:28.521965Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1951177718620902028150388",
+    "kaid": "kaid_1951177718620902028150388",
+    "nickname": "𝘼𝙈𝘼𝘿𝙀𝙊[ACTIVE!!!]",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/KaylebEgana/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5324109510131712",
+  "imagePath": "/computer-programming/please-dont-r-while-driving/5324109510131712/6723899884093440.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOPA_ce6CQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Making animations",
+    "url": "/computing/computer-programming/programming/animation-basics/pt/making-animations"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\nnoStroke();\n\n// position of the car\nvar x = 10;\nvar x1 = 400;\nvar x2 = 200;\nvar rotate1 = 0;\nvar z = 1;\nvar timer = 0;\ndraw = function() {\n    rect(timer,0,0,0);\n    background(0,255,255);\n    \n    fill(71);\n    rect(-2,100,402,400);\n    textSize(200);\n    //oh look! a hospital!\n    text(\"🏨🏦🏢\",-399,100);\n    //even if the car is position is weird the guy is texting so...\n    fill(255);\n    textSize(70);\n    text(\"____________\\n- - - - - - - - \\n____________\",0,150);\n    if (timer > 100){\n        fill(0);\n        textSize(50);\n        text(\"BUZZ! BUZZ!\",80,80);\n    }\n// draw the car body\nfill(255,0,0);\nrect(x, 200, 100, 20);\nrect(x + 15, 178, 70, 40);\n\n// draw the wheels\nfill(0);\nellipse(x + 25, 221, 24, 24);\nellipse(x + 75, 221, 24, 24);\n//window \nfill(0,255,255);\nrect(x + 18,183,60,17);\n//text\nfill(0,100,255);\ntextSize(20);\ntextFont(createFont(\" Bold\"));\ntext(\"15\",x + 35,217);\n//spoiler \nfill(0);\nrect(x,180,5,20);\n//WARNING! GET OF THE PHONE!!!\nfill(100);\ntextSize(50);\nrect(200,330,10,60);\ntext(\"⚠️\",175,330);\n//commands \nx = x + z* 1;\ntimer = timer + z* 1;\n//wait what?\n//{\nif (timer > 200){\n    background(0,255,255);\n    rect(-2,100,602,402);\n    textSize(230);\n    text(\"📱\",20,300);\n    fill(0,255,255);\n    textSize(10);\n    text(\"NEVER GONNA GIVE\\n YOU UP NEVER\\n GONNA LET YOU\\n DOWN NEVER GONNA\\n RUN AROOOUND\\n AND DESERT YOU!\\n NEVER GONNA MAKE\\n YOU CRY NEVER\\n GONNA SAAY GOODBYE\\nNEVER GONNA TEELL\\n A LIIIE AND\\n HURT YOU! \\n Got rickrolled muhhaha!\",100,160);\n    fill(255);\n    rect(100,105,117,40,200);\n    fill(70,255,160);\n\n        ellipse(160,125,20,20);\n        fill(255);\n        textSize(15);\n        text(\"K\",156,130);\n        fill(0);\n        text(\"khan Academy\",100,145);\n\n    if(timer > 440){rect(timer,0,0,0);\n    background(0,255,255);\n    \n    fill(71);\n    rect(-2,100,402,400);\n    textSize(200);\n    //oh look! a hospital!\n    text(\"🏨🏦🏢\",-299,100);\n    //even if the car the guy is texting so...\n    fill(255);\n    textSize(70);\n    text(\"____________\\n- - - - - - - - \\n____________\",0,150);\n    \n// draw the car body\nfill(255,0,0);\nrect(x1, x2, 100, 20);\nrect(x1 + 15, x2 - 28, 70, 40);\n\n// draw the wheels\nfill(0);\nellipse(x1 + 25, x2 + 21, 24, 24);\nellipse(x1 + 75, x2 + 21, 24, 24);\n//window \nfill(0,255,255);\nrect(x1 + 18,x2 - 17,60,17);\n//text\nfill(0,100,255);\ntextSize(20);\ntextFont(createFont(\" Bold\"));\ntext(\"15\",x1 + 35,x2 + 17);\n//spoiler \nfill(0);\nrect(x1,x2 - 20,5,20);\nif (timer > 450){\n    x2 = x2+ z* 3;\n}\n//WARNING! GET OF THE PHONE!!!\nfill(100);\ntextSize(50);\nrect(200,330,10,60);\ntext(\"⚠️\",175,330);\n//commands \nx = x + z* 1;\ntimer = timer + z* 1;}\n           \n    \n    if (timer > 650){\n        background(227, 226, 209);\n        textSize(90);\n        text(\"PLEASE,\",20,100);\n        if (timer > 750){\n            textSize(35);\n            text(\"Don't rickrool while driving\",50,250);\n        }\n    }\n}\n//}\n\n\n\n\n\n};\n",
+    "configVersion": 4,
+    "created": "2022-09-19T15:01:25.622047Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "6723899884093440"
+  },
+  "slug": "please-dont-r-while-driving",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 31,
+  "title": "Please, don't r******* While driving ",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "x3312fbc8",
+    "kaLocale": "en",
+    "nodeSlug": "animation-basics",
+    "relativeUrl": "/computing/computer-programming/programming/animation-basics",
+    "slug": "animation-basics",
+    "translatedTitle": "Animation basics"
+  },
+  "translatedTitle": "Please, don't r******* While driving ",
+  "upVoted": false,
+  "url": "/computer-programming/please-dont-r-while-driving/5324109510131712",
+  "userAuthoredContentType": "PJS",
+  "width": 500
+}

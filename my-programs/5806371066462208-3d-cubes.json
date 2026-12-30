@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-01-30T18:14:08.254317Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5806371066462208",
+  "imagePath": "/computer-programming/3d-cubes/5806371066462208/6286756078534656.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOfm0ZuoCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n * Two Separate Static 3D Grids (Non-Stacked View)\n * Group A: 100 Cubes (10x10 Flat Plane)\n * Group B: 1000 Cubes (10x10x10 Block)\n */\n\nvar zoom = 400;\nvar targetZoom = 2200;\nvar camX = -300; \nvar targetCamX = 600;\nvar tiltY = -200; // Look down from above to prevent stacking\nvar speed = 0.015;\n\nvar cubes1 = []; \nvar cubes2 = []; \n\n// Projection Function with Y-axis tilt\nvar project = function(x, y, z) {\n    var focalLength = 800;\n    // We add tiltY to the y calculation to look down at the grids\n    var perspective = focalLength / (z + zoom + focalLength);\n    return {\n        x: ((x - camX) * perspective) + width / 2,\n        y: ((y - tiltY) * perspective) + height / 2,\n        s: 18 * perspective\n    };\n};\n\n// --- Group 1: 100 Cubes (Arranged as a 10x10 flat square) ---\nfor (var z = 0; z < 10; z++) {\n    for (var x = 0; x < 10; x++) {\n        cubes1.push({\n            x: x * 50 - 250, \n            y: 100, // Fixed height makes it a flat floor\n            z: z * 50,\n            col: color(0, 200, 150)\n        });\n    }\n}\n\n// --- Group 2: 1000 Cubes (Arranged as a 10x10x10 block) ---\n// Positioned far to the right and slightly back\nfor (var z = 0; z < 10; z++) {\n    for (var y = 0; y < 10; y++) {\n        for (var x = 0; x < 10; x++) {\n            cubes2.push({\n                x: x * 60 + 500, \n                y: y * 60 - 200, \n                z: z * 60 + 200,\n                col: color(100, 100, 255)\n            });\n        }\n    }\n}\n\ndraw = function() {\n    background(10, 12, 18);\n    \n    // Animation Logic\n    zoom += (targetZoom - zoom) * speed;\n    camX += (targetCamX - camX) * speed;\n\n    rectMode(CENTER);\n    noStroke();\n\n    // Helper to draw objects\n    var drawGroup = function(group) {\n        // Draw from back (highest Z) to front (lowest Z) for correct depth\n        for (var i = group.length - 1; i >= 0; i--) {\n            var c = group[i];\n            var p = project(c.x, c.y, c.z);\n            \n            // Draw \"Shadow\" first\n            fill(0, 0, 0, 60);\n            rect(p.x + 2, p.y + 2, p.s, p.s);\n            \n            // Draw Cube Face\n            fill(c.col);\n            rect(p.x, p.y, p.s, p.s);\n            \n            // Highlight top edge to emphasize 3D\n            fill(255, 255, 255, 50);\n            rect(p.x, p.y - p.s/2, p.s, p.s/4);\n        }\n    };\n\n    drawGroup(cubes1);\n    \n    // Reveal 1000 cubes as we zoom out\n    if (zoom > 600) {\n        drawGroup(cubes2);\n    }\n\n    // Cinematic 16:9 Bars\n    fill(0);\n    rectMode(CORNER);\n    rect(0, 0, width, height * 0.15);\n    rect(0, height * 0.85, width, height * 0.15);\n    \n    // Labels\n    fill(255);\n    textSize(15);\n    text(\"100 CUBES\", project(-150, 150, 0).x, project(-150, 150, 0).y + 50);\n    if(zoom > 1000) {\n        text(\"1,000 CUBES\", project(750, 450, 200).x, project(750, 450, 200).y + 50);\n    }\n};",
+    "configVersion": 4,
+    "created": "2026-01-30T18:28:55.712921Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "6286756078534656"
+  },
+  "slug": "3d-cubes",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "3D Cubes",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "3D Cubes",
+  "upVoted": false,
+  "url": "/computer-programming/3d-cubes/5806371066462208",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

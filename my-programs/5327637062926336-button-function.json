@@ -1,0 +1,73 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-11-30T22:42:15.614944Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5327637062926336",
+  "imagePath": "/computer-programming/button-function/5327637062926336/5628996781916160.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIPV0q67CQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Variables\nvar scene = 1;\nvar x = 0;\nvar btn = function(btn1x, btn1y, btn1w, btn1h, sceno, texto, sizeText){\n    noStroke();\n    fill(0, 204, 255);\n    rect(btn1x, btn1y, btn1w, btn1h);\n    \n    if (mouseIsPressed && mouseX >= btn1x && mouseX <= btn1x + btn1w && mouseY <= btn1y + btn1h && mouseY >= btn1y){\nscene = sceno;   \n}\n// Text\ntextSize(sizeText);\nfill(0, 0, 0);\ntext(texto, btn1x, btn1y + 50);\n};\ndraw = function() {\n    // Background\n    background(0, 221, 255);\n    // Text\n    fill(0, 0, 0);\n    textSize(20);\n    text(\"THE MULTIVERSE PROGRAMMERS\".substring(0, x), 20, 20);\n    x = x + 0.1;\n/**Buttons**/\n// Join\nbtn(20, 50, 120, 70, 2, \"JOIN\", 50);\n// About\nbtn(160, 50, 180, 70, 3, \"ABOUT\", 50);\n// Programs\nbtn(350, 50, 180, 70, 4, \"PROGRAMS\", 30);\nif (scene === 2){\n    fill(0, 181, 209);\n    rect(0, 110, width, height);\n    fill(0, 0, 0);\n    textSize(30);\n    text(\"Just answer the println questions and\\nsubmit them in the join thread\", 20, 150);\n    println(\"1.How long have you been programming?\\n2.Which programming languages do you know?\\n3.Which Job do you want?(Tester, Gameplay, Graohics)note:you can pick multiple\\n4.Optional: Give me the link to your best program [DONE]\");\n}\nif (scene === 3){\n    fill(0, 181, 209);\n    rect(0, 110, width, height);\n    fill(0, 0, 0);\n    textSize(30);\n    text(\"  The Multiverse Programmers were a huge\\nteam including 1001programmer1001, \\nCoyote Programming, Winter, and more.\\nSadly, a month after it was created, most\\nmembers left or went inactive. Only a few\\nare left. This is my attempt to recreate it.\", 20, 150);\n    \n}\nif (scene === 4){\n    fill(0, 181, 209);\n    rect(0, 110, width, height);\n    fill(0, 0, 0);\n    textSize(30);\n    text(\"COMING SOON\", 20, 150);\n    \n}\n};\n\n",
+    "configVersion": 4,
+    "created": "2021-12-01T13:12:27.501862Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        31,
+        38
+      ],
+      [
+        39,
+        46
+      ],
+      [
+        47,
+        54
+      ]
+    ],
+    "id": "5628996781916160"
+  },
+  "slug": "button-function",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Button Function",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Button Function",
+  "upVoted": false,
+  "url": "/computer-programming/button-function/5327637062926336",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

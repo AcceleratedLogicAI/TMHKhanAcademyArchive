@@ -1,0 +1,73 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-06-05T23:58:29.347019Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_16165259528380007032964",
+    "kaid": "kaid_16165259528380007032964",
+    "nickname": "SRK",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/Steve20000/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6310117927075840",
+  "imagePath": "/computer-programming/dodge-game/6310117927075840/5384978079203328.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKOMzeCaCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n * my sub-page\n * https://www.khanacademy.org/computer-programming/my-sub-page/4594638639546368\n**/\n\n//checks if game is in progress\nvar gamePlay = false;\n//checks if player has lost yet\nvar loss = false;\n\n//Really? you can figure this out for yourself\nvar score = 0;\n//high score\nvar high = score;\n\n//countdown till new fireball is created\nvar newFall = 0;\n//stores fireballs\nvar falls = [];\n\n//fire ball prototypes\nvar Fall = function(x, y) {\n    //x and y position\n    this.x = x;\n    this.y = y;\n    \n    //velocity\n    this.v = random(3, 10);\n    \n    //art work\n    this.draw = function() {\n        //preset\n        fill(212, 169, 12);\n        noStroke();\n        //body\n        ellipse(this.x, this.y, 20, 20);\n        //flames\n        triangle(this.x - 10, this.y, this.x + 10, this.y, this.x, this.y - 20);\n        triangle(this.x - 10, this.y, this.x + 10, this.y, this.x -8, this.y - 15);\n        triangle(this.x - 10, this.y, this.x + 10, this.y, this.x + 8, this.y - 15);\n    };\n    //falling action\n    this.fall = function() {\n        this.y += this.v;\n    };\n    //move back to the top\n    this.reset = function() {\n        //check position\n        if(this.y > 420) {\n            //reset everything\n            this.y = random(0, -800);\n            this.x = random(0, 400);\n            this.v = random(3, 10);\n            //add to countdown\n            newFall ++;\n            //add to score\n            score ++;\n            \n            //update high score\n            if(score >= high) {\n                high = score;\n            }\n        }\n    };\n    //all functions\n    this.todo = function() {\n        this.draw();\n        this.fall();\n        this.reset();\n    };\n};\n\n//player prototypes\nvar Guy = function(x, y) {\n    //position\n    this.x = x;\n    this.y = y;\n    \n    //rotation\n    this.r = 0;\n    \n    //life\n    this.l = 100;\n    \n    //art work\n    this.draw = function() {\n        //set new center\n        translate(this.x, this.y);\n        //rotate center\n        rotate(this.r);\n        \n        //presets\n        fill(176, 227, 73);\n        noStroke();\n        \n        //body\n        ellipse(0, 0, 40, 40);\n        \n        //eyes\n        stroke(0, 0, 0);\n        strokeWeight(2);\n        point(-7, -5);\n        point(7, -5);\n        \n        //mouth\n        fill(199, 28, 28);\n        ellipse(0, 10, 10, 5);\n        //reset center\n        resetMatrix();\n        \n        //text presets\n        textSize(20);\n        fill(255, 255, 255);\n        textAlign(LEFT, CENTER);\n        \n        //text score and high score\n        text(\"Score:\" + score + \"\\n High: \" + high, 50, 50);\n        \n        //show life\n        fill(168, 3, 3);\n        rect(150, 30, this.l * 2, 25);\n    };\n    //movement\n    this.move = function() {\n        //move right\n        if(mouseX - 3 > this.x) {\n            //increase x\n            this.x += (mouseX - this.x)/10;\n            //increase rotation\n            this.r += (mouseX - this.x)/5;\n        }\n        //move left\n        else if(mouseX + 3 < this.x) {\n            //decrease x\n            this.x -= (this.x - mouseX)/10;\n            //decrease rotation\n            this.r -= (this.x - mouseX)/5;   \n        }\n    };\n    //lose life\n    this.loseLife = function(cae) {\n        //check fireball positions\n        if(dist(this.x, this.y, cae.x, cae.y) < 30) {\n            //subtract life\n            this.l --;\n        }\n    };\n    //lose game\n    this.lose = function() {\n        //check life\n        if(this.l <= 0) {\n            //set booleans\n            gamePlay = false;\n            loss = true;\n            //make sur life is not negative\n            this.l = 0;\n        }\n    };\n    //all guy functions (except for lose life)\n    this.todo = function() {\n        this.draw();\n        this.move();\n        this.lose();\n    };\n};\n//literal\nvar guy = new Guy(200, 380);\n\n//code compilation\ndraw = function() {\n    //background\n    background(0, 0, 0);\n    \n    //player\n    guy.todo();\n    \n    //fireballs\n    for(var i = 0; i < falls.length; i ++) {\n        falls[i].todo();\n        //loseLife function\n        guy.loseLife(falls[i]);\n    }\n    \n    //increase fireballs\n    if(newFall > 20) {\n        //add to array\n        falls.push(new Fall(random(0, 400), random(0, -800)));\n        //reset countdown\n        newFall = 0;\n    }\n    \n    //check if game is in play\n    if(!gamePlay) {\n        //presets\n        textAlign(CENTER, CENTER);\n        textSize(30);\n        fill(255, 255, 255);\n        //check if player has lost\n        if(loss) {\n            //reset fireballs and score\n            falls = [];\n            score = 0;\n            \n            //text death note\n            text(\"Game Over!\\n\\nClick to go again!\", 200, 200);\n        }\n        //check if player has not lost\n        else{\n            //how to play note\n            text(\"Use mouse to role.\\nDodge fire balls\\n\\nClick to begin!\", 200, 200);\n        }\n        \n        //check if mouse is pressed\n        if(mouseIsPressed) {\n            //create fireball literals\n            for(var i = 0; i < 10; i ++) {\n                falls.push(new Fall(random(0, 400), random(0, -800)));\n            }\n            //turn to playing mode\n            gamePlay = true;\n            //reset life\n            guy.l = 100;\n        }\n    }\n};",
+    "configVersion": 4,
+    "created": "2022-06-07T23:53:30.151786Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        21,
+        70
+      ],
+      [
+        73,
+        164
+      ],
+      [
+        169,
+        224
+      ]
+    ],
+    "id": "5384978079203328"
+  },
+  "slug": "dodge-game",
+  "spinoffCount": 2,
+  "sumVotesIncremented": 18,
+  "title": "Dodge Game",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Dodge Game",
+  "upVoted": false,
+  "url": "/computer-programming/dodge-game/6310117927075840",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

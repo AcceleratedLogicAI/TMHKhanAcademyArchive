@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-08-07T04:09:14.842866Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5011499521097728",
+  "imagePath": "/computer-programming/the-multiverse-heros-logo/5011499521097728/6647726383087616.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3F6r3zCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**https://www.khanacademy.org/computer-programming/subpage-for-the-multiverse-hero/4953095865843712**/\n// The Variables\nvar swordX = 0;\ndraw = function() {\n// Background\nbackground(0, 217, 255);\npushMatrix();\nscale(2, 2);\ntranslate(-173, -188);\n// The Hilt\nfill(128, 0, 0);\nnoStroke();\nrect(190, 190, 15, 30);\nrect(170, 197.5, 20, 15);\n// The Sword\nfill(161, 161, 161);\nbeginShape();\nvertex(205, 200);\nvertex(205, 215);\nvertex(300, 215);\nvertex(310, 210);\nvertex(300, 200);\nendShape();\n// The Text\ntextSize(10);\nfill(0, 0, 0);\ntext(\"The Multiverse Hero\", 207, 215);\n\n// The Hilt\nfill(128, 0, 0);\npushMatrix();\ntranslate(swordX, 0);\nbeginShape();\nvertex(205, 200);\nvertex(205, 215);\nvertex(300, 215);\nvertex(310, 210);\nvertex(300, 200);\nendShape();\npopMatrix();\nswordX++;\npopMatrix();\n};",
+    "configVersion": 4,
+    "created": "2021-12-01T13:45:07.712448Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "6647726383087616"
+  },
+  "slug": "the-multiverse-heros-logo",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 2,
+  "title": "The Multiverse Hero's Logo",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "The Multiverse Hero's Logo",
+  "upVoted": false,
+  "url": "/computer-programming/the-multiverse-heros-logo/5011499521097728",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

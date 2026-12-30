@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-24T18:11:51.559283Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1111444645373975142506044",
+    "kaid": "kaid_1111444645373975142506044",
+    "nickname": "JentGent",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/JentacularGent/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4911751932329984",
+  "imagePath": "/computer-programming/brute-force-sort/4911751932329984/5812137813721088.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvp5ebcCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\nrandom();\n\n// jshint ignore:start\n\nfunction Node(key) {\n    this.key = key;\n    this.smaller = {};\n    this.bigger = {};\n    this.numSmaller = 0;\n    this.numBigger = 0;\n}\nNode.prototype.setIsBiggerThan = function(node) {\n    if (this.smaller[node]) return;\n    this.numSmaller++;\n    this.smaller[node] = node;\n    for (let key in this.bigger) {\n        this.bigger[key].setIsBiggerThan(node);\n    }\n    node.setIsSmallerThan(this);\n};\nNode.prototype.setIsSmallerThan = function(node) {\n    if (this.bigger[node]) return;\n    this.numBigger++;\n    this.bigger[node] = node;\n    for (let key in this.smaller) {\n        this.smaller[key].setIsSmallerThan(node);\n    }\n    node.setIsBiggerThan(this);\n};\nNode.prototype.toString = function() {\n    return \"{\" + this.key.toString() + \"}\";\n};\n\nfunction string(arr) {\n    let result = \"[\";\n    for (let i = 0; i < arr.length; i++) {\n        if (Array.isArray(arr[i])) result += string(arr[i]);\n        else result += arr[i].toString();\n        if (i < arr.length - 1) result += \",\";\n    }\n    return result + \"]\";\n}\n\nfunction compareNumbers(a, b) { return a - b; }\n\nfunction ksort(compare, arr, start, end) {\n    const sorted = arr.slice(start, end).sort(function(a, b) { return compare(a.key, b.key); });\n    for (let i = 1; i < end - start; i++) {\n        sorted[i].setIsBiggerThan(sorted[i - 1]);\n    }\n    for (let i = start; i < end; i++) {\n        arr[i] = sorted[i - start];\n    }\n    return sorted;\n}\n\nfunction swap(arr, i, j) {\n    const temp = arr[i];\n    arr[i] = arr[j];\n    arr[j] = temp;\n}\n\nfunction mergeInsertion(arr, compare, k) {\n    if (arr.length < 2) return 0;\n    if (arr.length <= k) {\n        arr.sort(compare);\n        return 1;\n    }\n    let comparisons = 0;\n    const largest = [];\n    const nodes = arr.map(function(a) { return new Node(a); });\n    for (let i = k - 1; i < arr.length; i += k) {\n        comparisons++;\n        ksort(compare, nodes, i - k + 1, i + 1);\n        largest.push(nodes[i]);\n    }\n    comparisons += mergeInsertion(largest, function(a, b) { return compare(a.key, b.key); }, k);\n    for (let i = 1; i < largest.length; i++) {\n        largest[i].setIsBiggerThan(largest[i - 1]);\n    }\n    \n    let sorted = 0;\n    let m = 0;\n    while (sorted < arr.length) {\n        for (let i = nodes.length - 1; i >= 0; i--) {\n            const node = nodes[i];\n            if (node.numBigger >= arr.length - node.numSmaller - 1) {\n                arr[node.numSmaller] = node.key;\n                sorted++;\n                nodes.splice(i, 1);\n            }\n        }\n        if (nodes.length <= 0) break;\n        nodes.sort(function(a, b) { return a.numSmaller - b.numSmaller; });\n        for (let i = 0; i < nodes.length; i++) { nodes[i].seen = false; }\n        for (let i = 1; i < Math.min(k, nodes.length); i++) {\n            if (nodes[i].seen) {\n                break;\n            }\n            nodes[i].seen = true;\n            let redundant = false;\n            for (let j = 0; j < i; j++) {\n                if (nodes[j].smaller[nodes[i]] || nodes[j].bigger[nodes[i]]) {\n                    redundant = true;\n                    break;\n                }\n            }\n            if (redundant) {\n                for (let j = i + 1; j < nodes.length; j++) {\n                    swap(nodes, j, j - 1);\n                }\n                i--;\n            }\n        }\n        ksort(compare, nodes, 0, Math.min(k, nodes.length));\n        comparisons++;\n        m++;\n        // if (m > 5) break;\n    }\n    return comparisons;\n}\n\nfunction shuffle(arr) {\n    for (let i = arr.length - 1; i > 0; i--) {\n        const j = Math.floor(Math.random() * (i + 1));\n        const temp = arr[i];\n        arr[i] = arr[j];\n        arr[j] = temp;\n    }\n    return arr;\n}\n\n\nfunction fac(n) {\n    for (let i = n - 1; i > 0; i--) {\n        n *= i;\n    }\n    return n;\n}\nfunction logFac(n) {\n    let result = 0;\n    for (let i = 1; i <= n; i++) {\n        result += Math.log(i);\n    }\n    return result;\n}\n\nconst k = 3;\nconst N = 300;\nconst iterations = 1;\n// for (let n = 2; n <= 22; n++) {\nfor (let n = N; n <= N; n++) {\n    let M = 0, merges = 0;\n    println(\"info: \" + logFac(n) / Math.log(fac(k)));\n    println(\"2: \" + logFac(n) / Math.log(2));\n    for (let iter = 0; iter < iterations; iter++) {\n        const arr = [];\n        for (let i = 0; i < n; i++) {\n            arr[i] = i;\n        }\n        shuffle(arr);\n        // println(string(arr));\n        const m = mergeInsertion(arr, compareNumbers, k);\n        // println(string(arr));\n        M = Math.max(M, m);\n        merges += m;\n        for (let i = 1; i < arr.length; i++) {\n            if (arr[i] < arr[i - 1]) {\n                println(\"WRONG\");\n                break;\n            }\n        }\n    }\n    \n    println(n + \": \" + M + \", \" + merges / iterations);\n}\n\n",
+    "configVersion": 0,
+    "created": "2026-05-18T04:38:10.626065Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5812137813721088"
+  },
+  "slug": "brute-force-sort",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 3,
+  "title": "brute force sort",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "brute force sort",
+  "upVoted": false,
+  "url": "/computer-programming/brute-force-sort/4911751932329984",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

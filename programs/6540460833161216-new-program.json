@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-11-25T17:49:55.035205Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_724677149575185996637814",
+    "kaid": "kaid_724677149575185996637814",
+    "nickname": "Tanmay Natani",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/TanmayNatani/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6540460833161216",
+  "imagePath": "/computer-programming/new-program/6540460833161216/5474016465043456.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIOlu5DPCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\nvar arr = [];\nvar int = [];\n\nvar s = 250;\nvar n = 5;\nvar tx = 100;\nvar ty = 100;\nvar fd = 0;\n\nstroke(0);\nstrokeWeight(1.5);\n\npushMatrix();\n    translate(tx, ty);\n    for (var i = 0; i < n + 1; i++) {\n        line(0, s - i * s / n, 0 + i * s / n, 0);\n        \n        var yp = s - i * s / n;\n        var xp = 0 + i * s / n;\n        \n        arr.push({\n            p1: {\n                x: tx + 0, \n                y: ty + yp,\n            },\n            p2: {\n                x: tx + xp,\n                y: ty + 0,\n            },\n        });\n    }\npopMatrix();\n\nfunction inter(p1, p2, p3, p4) {\n    var m1 = (p2.y - p1.y) / (p2.x - p1.x);\n    var m2 = (p4.y - p3.y) / (p4.x - p3.x);\n    \n    var b1 = p1.y - m1 * p1.x;\n    var b2 = p3.y - m2 * p3.x;\n    \n    var xint = (b2 - b1) / (m1 - m2);\n    var yint = m1 * xint + b1;\n    \n    return {\n        x: xint,\n        y: yint,\n    };\n}\n\nint.push(arr[1].p1);\n\nfor (var i = 0; i < arr.length - 1; i++) {\n    int.push(inter(arr[i + 1].p1, arr[i + 1].p2, arr[i].p1, arr[i].p2));\n}\n\nint.splice(1, 1);\n\nstrokeWeight(5);\n\nfor (var i = 0; i < arr.length; i++) {\n    point(arr[i].p1.x, arr[i].p1.y);\n    point(arr[i].p2.x, arr[i].p2.y);\n}\n\nstrokeWeight(10);\n\nfor (var i = 0; i < int.length; i++) {\n    point(int[i].x, int[i].y);\n}\n\n\n\nfor (var i = 0; i < int.length - 1; i++) {\n    /*if (i === 0) {\n        fd += dist(int[0].x, int[0].y, int[2].x, int[2].y);\n    } else if (i === 1) {\n        i = 2;\n    } else {*/\n        fd += dist(int[i].x, int[i].y, int[i + 1].x, int[i + 1].y);\n    //}\n}\n\nfunction distance(p1, p2) {\n    return sqrt((p2.x - p1.x) * (p2.x - p1.x) + (p2.y - p1.y) * (p2.y - p1.y));\n}\n\nfd += 2 * s / n;\n\nvar a = 4;\nprintln(dist(int[a].x, int[a].y, 350, 350));\n\nrandom();\n",
+    "configVersion": 0,
+    "created": "2023-03-14T02:13:38.774583Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5474016465043456"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/6540460833161216",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

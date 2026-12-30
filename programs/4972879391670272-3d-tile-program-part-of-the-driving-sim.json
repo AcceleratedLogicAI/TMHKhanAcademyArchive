@@ -1,0 +1,73 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-06T06:12:35.642267Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_272469301376595443707502",
+    "kaid": "kaid_272469301376595443707502",
+    "nickname": "Masterisk",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/Masterisk/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4972879391670272",
+  "imagePath": "/computer-programming/3d-tile-program-part-of-the-driving-sim/4972879391670272/4842865744592896.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJut69nqCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//arrow keys to rotate\n\n\n\nvar distanz = 200;\nvar prox = -distanz;\nvar s = 73;\nvar dirv = 0;\nvar dirh = 0;\nvar square_nodes = function(x,y,d,s,rh,sl){\nstrokeWeight(5);\npushMatrix();\ntranslate(x,y);\nif(sl === false){\npoint(s*-cos(rh+45),s*-sin(rh+45)*(400/((400-d)+(s*+sin(rh+45)))));\npoint(s*+sin(rh+45),s*-cos(rh+45)*(400/((400-d)+(s*+cos(rh+45)))));\npoint(s*+cos(rh+45),s*+sin(rh+45)*(400/((400-d)+(s*-sin(rh+45)))));\npoint(s*-sin(rh+45),s*+cos(rh+45)*(400/((400-d)+(s*-cos(rh+45)))));\n}else if(sl === true){\npoint(s*-cos(rh+45),s*-sin(rh+45)*(400/((400-d)+(s*+sin(rh+45)))));\npoint(s*+sin(rh+45),s*-cos(rh+45)*(400/((400-d)+(s*+cos(rh+45)))));\npoint(s*+cos(rh+45),s*+sin(rh+45)*(400/((400-d)+(s*-sin(rh+45)))));\npoint(s*-sin(rh+45),s*+cos(rh+45)*(400/((400-d)+(s*-cos(rh+45)))));\nstrokeWeight(2);\nline((200-x)+200*(tan(rh)),200-y,200-x+prox*tan(rh),400-y);\nline((200-x)+200*tan(rh+90),200-y,200-x+prox*tan(rh+90),400-y);\nline((200-x)+200*tan(rh-90),200-y,200-x+prox*tan(rh-90),400-y);\n}\npopMatrix();\n};\nvar square = function(x,y,d,s,rh){\n\npushMatrix();\ntranslate(x,y);\nstrokeWeight(2);\nquad(s*-cos(rh+45),s*-sin(rh+45)*(400/((400-d)+(s*+sin(rh+45)))),s*+sin(rh+45),s*-cos(rh+45)*(400/((400-d)+(s*+cos(rh+45)))),s*+cos(rh+45),s*+sin(rh+45)*(400/((400-d)+(s*-sin(rh+45)))),s*-sin(rh+45),s*+cos(rh+45)*(400/((400-d)+(s*-cos(rh+45)))));\npopMatrix();\n};\nvar keys = [];\ndraw = function() {\nvar obdist = 200*(tan(atan2(200,prox-200)));\nvar vpx1 = 200+200*tan(dirh);\nvar vpx2 = 200+prox*tan(dirh);\nvar vpy1 = 200+200*tan(dirh+90);\nvar vpy2 = 200+prox*tan(dirh+90);\nvar vpz1 = 0;\nvar vpz2 = 0;\nstrokeWeight(2);\nbackground(255, 255, 255);\nkeyPressed = function(){\nkeys[keyCode] = true;\n};\nkeyReleased = function(){\nkeys[keyCode] = false;\n};\nfill(0, 0, 0);\n//text(keys.length,20,28);\ntext(dirh,20,60);\nif(keys[39]){\ndirh++;\n}\nif(keys[37]){\ndirh--;\n}\nif(dirh >= 361){\ndirh = 1;\n}\nif(dirh <=-1){\ndirh = 359;\n}\n\nnoFill();\nline(0,200,400,200);\n\n\nellipse(200,50,80,80*(400/(400-prox)));\nline(200,50,200+40*sin(dirh),50-40*cos(dirh)*(400/(400-prox)));\n\n//line(200+200*(tan(dirh)),200,200+prox*tan(dirh),400);\n//line(200+200*tan(dirh+90),200,200+prox*tan(dirh+90),400);\n//line(200+200*tan(dirh-90),200,200+prox*tan(dirh-90),400);\n//line(200,200,0,400);\n\n\n\nquad(20,20,20,40,40,40,40,20);\n\nsquare_nodes(200,200-obdist,prox,s,dirh,false);\nsquare(200,200-obdist,prox,s,dirh,false);\n\n};\n",
+    "configVersion": 4,
+    "created": "2024-08-06T11:29:55.539468Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        9,
+        29
+      ],
+      [
+        30,
+        37
+      ],
+      [
+        39,
+        90
+      ]
+    ],
+    "id": "4842865744592896"
+  },
+  "slug": "3d-tile-program-part-of-the-driving-sim",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "3d tile program, part of the driving sim",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "3d tile program, part of the driving sim",
+  "upVoted": false,
+  "url": "/computer-programming/3d-tile-program-part-of-the-driving-sim/4972879391670272",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

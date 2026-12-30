@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-17T18:04:16.595515Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_977835270864345643792620",
+    "kaid": "kaid_977835270864345643792620",
+    "nickname": "Aiden Mckay",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/kaid_977835270864345643792620/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5272515203481600",
+  "imagePath": "/computer-programming/spin-off-of-project-ad-design/5272515203481600/5419325104504832.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvesequCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Spin-off of \"Project: Ad design\"",
+    "url": "/computer-programming/spin-off-of-project-ad-design/5640271174221824"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "background(255, 246, 191);\nvar c = createFont(\"monospace\");\n\n//title\ntextFont(c);\nfill(0, 0, 0);\ntextSize(36);\ntext(\"Fluffy Puppy!\", 70, 50);\n\n//reason\ntextSize(19);\ntext(\"Super loyal and will never give you\", 22, 90);\ntext(\"time to yourself. It will also keep\", 22, 120);\ntext(\"you safe 24/7. It is also a man's\", 22, 150);\ntext(\"best that will give you kiss and\", 22, 180);\ntext(\"cuddles if you give it food.\", 95, 210);\n\n                            //DOG//\n//shadow\nnoStroke();\nfill(64, 64);\nellipse(172, 351, 328, 50);\n\n//tail\nnoFill();\nstrokeWeight(27);\nstroke(0, 0, 0);\narc(223, 246, 130, 146, 392, 415);\n\nstrokeWeight(25);\nstroke(255, 240, 201);\narc(223, 246, 130, 146, 392, 415);\n\n//left ear\nrotate(-38);\nstroke(0, 0, 0);\nstrokeWeight(1);\nfill(255, 240, 201);\nellipse(-107, 215, 34, 20);\n\n\n//behind legs\nrotate(40);\nstroke(0, 0, 0);\nstrokeWeight(1);\nfill(240, 225, 187);\nellipse(99, 326, 92, 37);\n\nellipse(273, 326, 92, 37);\n\n//behind paws\nellipse(314, 326, 43, 31);\nnoStroke();\n\nellipse(300, 325, 20, 25);\n\nstroke(0, 0, 0);\nellipse(51, 327, 43, 31);\nnoStroke();\nellipse(64, 326, 20, 22);\n\nrotate(-1);\n\n//body\nstroke(0, 0, 0);\nfill(255, 240, 201);\nellipse(180, 303, 190, 64);\nnoStroke();\nfill(255, 233, 173);\nellipse(180, 313, 151, 40);\nfill(255, 222, 130);\nellipse(180, 321, 129, 26);\n\n//head\nstroke(0, 0, 0);\nfill(255, 240, 201);\nellipse(89, 264, 92, 92);\nstroke(255, 218, 97);\nfill(255, 222, 130);\nellipse(64, 257, 28, 33);\n\n//snout\nfill(255, 226, 153);\nellipse(83, 281, 60, 43);\nstroke(255, 218, 150);\nfill(255, 248, 229);\nellipse(82, 284, 60, 43);\n\n//nose\nfill(0, 0, 0);\nellipse(75, 279, 22, 13);\n\n//eyes\nnoStroke();\nrotate(30);\nfill(255, 222, 130);\nellipse(210, 153, 52, 28);\n\nrotate(-30);\nfill(0, 0, 0);\nellipse(62, 256, 12, 12);\n\nnoFill();\nstroke(0, 0, 0);\nstrokeWeight(2);\narc(101, 286, 29, 69, 245, 297);\n\n//right ear\nnoFill();\nstrokeWeight(29);\nstroke(0, 0, 0);\narc(41, 260, 185, 96, 327, 343);\nstrokeWeight(27);\nstroke(255, 222, 130);\narc(41, 260, 185, 96, 327, 343);\n\n// front legs\nrotate(-9);\nstroke(0, 0, 0);\nstrokeWeight(1);\nfill(255, 240, 201);\nellipse(53, 348, 92, 37);\n\n\nrotate(15);\nellipse(283, 303, 92, 37);\n\n//front paws\nellipse(327, 305, 43, 31);\nnoStroke();\n\nellipse(314, 304, 20, 25);\n\nrotate(-15);\nstroke(0, 0, 0);\nellipse(8, 347, 43, 31);\nnoStroke();\n\nellipse(22, 348, 20, 25);\n",
+    "configVersion": 0,
+    "created": "2024-07-17T18:04:19.839449Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5419325104504832"
+  },
+  "slug": "spin-off-of-project-ad-design",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 14,
+  "title": "Spin-off of \"Project: Ad design\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xb0180d93",
+    "kaLocale": "en",
+    "nodeSlug": "text-basics",
+    "relativeUrl": "/computing/computer-programming/programming/text-basics",
+    "slug": "text-basics",
+    "translatedTitle": "Text and strings"
+  },
+  "translatedTitle": "Spin-off of \"Project: Ad design\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-project-ad-design/5272515203481600",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

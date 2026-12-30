@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-11-06T22:41:35.174989Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1826046083730180486895887",
+    "kaid": "kaid_1826046083730180486895887",
+    "nickname": "Cookie #KeepKASocial",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/Cookie09/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4955151883878400",
+  "imagePath": "/computer-programming/ahhh-a-notification/4955151883878400/5229045848588288.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOOe89XmCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//No, you're not allowed to see this. Go away. no voting or else.\n{//How was this 2nd on the Hotlist?!\n\n/**\nSTOP VOTING D:< I'm trying to make a program that passes this in votes, and now it's almost impossible>:(\n*/\n\nstroke(3, 40, 255);\nfill(3, 40, 255);\nellipse(230, 40, 25, 25);\nfill(0, 0, 0);\ntextSize(33);\n\n\n\ntext(\"Notifications\", 30, 50);\nstroke(161, 153, 153);\nline(-4, 77, 438, 78);\nfill(50, 50, 255);\ntext(\"Learner home\", 30, 140);\ntext(\"Settings\", 30, 206);\ntext(\"Help\", 30, 272);\ntext(\"Log out\", 30, 339);\nstroke(0, 0, 0);\nstrokeWeight(3);\nline(358, 49, 367, 39);\nline(358, 29, 367, 39);\n{\nbackground(255, 255, 255);\n}\n\ndraw = function() {\n    \n\nif(mouseIsPressed && mouseX > 0 && mouseX < 400 && mouseY > 0 && mouseY < 77){\nbackground(255);\n\ntextSize(20); \nfill(0);\ntext(\"🎵 Never gonna give you up \\nNever gonna let you down \\nNever gonna run around and desert\\n you \\nNever gonna make you cry \\nNever gonna say goodbye \\nNever gonna tell a lie and hurt you 🎵\", 35, 100);\n    \n}\n};\n\n}",
+    "configVersion": 4,
+    "created": "2025-06-23T17:22:41.868821Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        1,
+        44
+      ]
+    ],
+    "id": "5229045848588288"
+  },
+  "slug": "ahhh-a-notification",
+  "spinoffCount": 2,
+  "sumVotesIncremented": 160,
+  "title": "ahhh... a notification.",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "ahhh... a notification.",
+  "upVoted": false,
+  "url": "/computer-programming/ahhh-a-notification/4955151883878400",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

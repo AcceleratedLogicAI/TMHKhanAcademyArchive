@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-03-18T14:44:58.963138Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5391522009759744",
+  "imagePath": "/computer-programming/stick-spreadsheet/5391522009759744/5556475251965952.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMPR-PHJCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Variables and Setup\nstroke(0);\nstrokeWeight(5);\ntextSize(20);\nvar stickMan = function(x, y, scene, color, r, g, b, t){ \n// Stick Man\nnoFill();\n// Coloring\nswitch (color){\n    case \"black\":\n    stroke(0);\n    break;\n    case \"white\":\n    stroke(255, 255, 255);\n    break;\n    case \"red\":\n    stroke(255, 0, 0);\n    break;\n    case \"blue\":\n    stroke(0, 0, 255);\n    break;\n    case \"green\":\n    stroke(0, 255, 0);\n    break;\n    case \"blue-green\":\n    stroke(0, 255, 255);\n    break;\n    case \"custom\":\n    stroke(r, g, b, t);\n    break;\n}\n\nstrokeWeight(5);\npushMatrix();\ntranslate(x, y);\nswitch (scene){\n    case 1:{\n// Head\nellipse(0, 0, 30, 30);\n// Back, Which is 50 pixels down\nline(0, 15, 0, 50);\n// Right-hand Leg 30 pixels down, 20 pixels right\nline(20, 80, 0, 50);\n// Left-hand Leg 30 pixels down, 20 pixels left\nline(-20, 80, 0, 50);\n// Right-hand Hand 20 pixels down, 30 right\nline(30, 40, 0, 20);\n// Left-hand Hand 20 pixels down, 30 left\nline(-30, 40, 0, 20);\npopMatrix();}\nbreak;\n    case 2:\n// Head\nellipse(0, 0, 30, 30);\n// Back, Which is 50 pixels down\nline(0, 15, 0, 50);\n// Right-hand Leg 30 pixels down, 20 pixels right\nline(20, 80, 0, 50);\n// Left-hand Leg 30 pixels down, 20 pixels left\nline(-20, 80, 0, 50);\n// Right-Hand Hand 0 pixels down, 30 right\nline(30, 20, 0, 20);\n// Left-hand Hand 20 pixels down, 30 left\nline(-30, 40, 0, 20);\npopMatrix();\nbreak;\ncase 3:\n// Head\nellipse(0, 0, 30, 30);\n// Back, Which is 50 pixels down\nline(0, 15, 0, 50);\n// Right-hand Leg 30 pixels down, 20 pixels right\nline(20, 80, 0, 50);\n// Left-hand Leg 30 pixels down, 20 pixels left\nline(-20, 80, 0, 50);\n// Right-Hand Hand 20 pixels down, 30 right\nline(30, 40, 0, 20);\n// Left-hand Hand 0 pixels down, 30 left\nline(-30, 20, 0, 20);\npopMatrix();\nbreak;\ncase 4:\n// Head\nellipse(0, 0, 30, 30);\n// Back, Which is 50 pixels down\nline(0, 15, 0, 50);\n// Right-hand Leg 30 pixels down, 20 pixels right\nline(20, 80, 0, 50);\n// Left-hand Leg 30 pixels down, 20 pixels left\nline(-20, 80, 0, 50);\n// Right-Hand Hand 20 pixels down, 30 right\nline(30, 20, 0, 20);\n// Left-hand Hand 0 pixels down, 30 left\nline(-30, 20, 0, 20);\npopMatrix();\nbreak;\n}\n};\n// Scene 1\nrect(0, 0, 80, 110);\nstickMan(40, 20, 1, \"black\");\nfill(0);\ntext(1, 35, 25);\nnoFill();\n// Scene 2\nrect(80, 0, 80, 110);\nstickMan(120, 20, 2, \"black\");\nfill(0);\ntext(2, 115, 25);\nnoFill();\n// Scene 3\nrect(160, 0, 80, 110);\nstickMan(200, 20, 3, \"black\");\nfill(0);\ntext(3, 195, 25);\nnoFill();\n// Scene 3\nrect(240, 0, 80, 110);\nstickMan(280, 20, 4, \"black\");\nfill(0);\ntext(4, 275, 25);\nnoFill();",
+    "configVersion": 4,
+    "created": "2022-10-05T13:07:28.241585Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5556475251965952"
+  },
+  "slug": "stick-spreadsheet",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 1,
+  "title": "Stick Spreadsheet",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Stick Spreadsheet",
+  "upVoted": false,
+  "url": "/computer-programming/stick-spreadsheet/5391522009759744",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

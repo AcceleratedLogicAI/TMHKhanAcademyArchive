@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-28T18:26:51.527433Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_706406430552760652245376",
+    "kaid": "kaid_706406430552760652245376",
+    "nickname": "𝕜𝕚𝕒𝕒𝕟𝕥𝕠𝕝𝕚𝕒",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/kiaantolia.ka/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4676349472456704",
+  "imagePath": "/computer-programming/google-remake-4-release-notes/4676349472456704/6201915916861440.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJup16OnCAw",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n<html>\n    <head>\n        <meta charset=\"utf-8\">\n        <title>Google Remake 4 Release Notes</title>\n        <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n        <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Roboto+Flex:opsz,wght@8..144,100..1000&display=swap\" rel=\"stylesheet\">\n        <style>\n            body, html{\n                margin-left:10px;\n                margin-right:10px;\n                font-family: 'Roboto Flex', 'Lato', Sans;\n            }\n            h1{\n                font-weight:600;\n            }\n            p, ol, ul{\n                font-weight:30;\n            }\n        \n        </style>\n    </head>\n    <body>\n        \n        <h1>Google Remake 4 Release Notes</h1>   \n        <p>The long awaited Google Remake 4 is under a months work of construction! Since I am basically inactive, developement may take a month from this release(7/28/24) ranging till august.</p>\n        \n        <p>But, you may be remembering 'Google Remake 3' saying: OmG NoT AnOtHeR PiEcE Of GaRBaGe!¡ Well your wrong, then. Google Remake 4 is a complete recode totalling over 10,000 lines of code, and hundreds of features listed further.</p>\n        \n        <p>First, let's go over what was wrong with Google remake 3? And 2? And 1? And what 4, and 5(to cap off the series), will have.. <br><br>        <img src = \"https://www.khanacademy.org/computer-programming/google-remake/6283356762849280/latest.png\">\n<br><a href = \"https://www.khanacademy.org/computer-programming/google-remake/6283356762849280\">Google Remake 1</a>. Well, sure it had a lot of nice comments saying \"No WaY iT WoRkEd\", but it was frankly overvoted, with 90+ votes at the time of speaking. It only redirected to the url you wanted\n        </p>\n        <img src = \"https://www.khanacademy.org/computer-programming/google-remake-2/4882239736823808/latest.png\">\n        <p>\n        <a href = \"https://www.khanacademy.org/computer-programming/google-remake-2/4882239736823808\">Google Remake 2</a>\n        This project was a <em>little</em> bit better than the first one, but it still kinda trash.. I incorporated a \"search mechanism\" by adding ' before each search.. otherwise it would go to a non existant url.\n        </p>\n        <p>\n        <img src = \"https://www.khanacademy.org/computer-programming/google-remake-3/6670340873961472/latest.png\"><br>\n        <a href = \"https://www.khanacademy.org/computer-programming/google-remake-3/6670340873961472/\">Google remake 3.</a> The only difference between it, and Google Remake 2, is you didn't have to do that horrendous ' thing to search it. Plus the do a barrel roll thing was kinda neat\n        </p>\n        <h1>Google Remake 4 Changes</h1>\n        <p>Well, other than a few creative liberties I took, it looks pretty darn close to Google so far! Here are some design notes:<ol>\n        <li>5 responsive themes, 2 bg-image choices, and 1 animated background with 10 different combinations</li>\n        <li>The most accurate public available fonts</li>\n        <li>100% accurate 'I'm feeling..' buttons</li>\n    </ol>\n        <p>Those are some quick notes about the design changes. Now, I will mention overall changes (+) = added, (=) = stayed the same, and (-) = removed.</p>\n        (+):\n        <ol type = \"i\">\n            <li>1000+ possible keywords to get results</li>\n            <li>An accurate search-url algorithm written in pure JavaScript</li>\n            <li>1000+ lines of styling</li>\n            <li>Search history going back years</li>\n            <li>Console assistance</li>\n            <li>Accurate styles</li>\n\n\n        </ol>\n\n        (-)\n        <ol type = \"i\">\n            <li>Everything</li>\n        </ol>\n        <p>If you want to contribute to Google Remake 4, and get a personalized page, spin-off my subpage.</p>\n        If you have questions post them in the questions tab. or t&t idrc<br>\n        surbscribe to know when it releases (link in t&t) =)\n        <small><br><br>Apologies for the horrible webpage. Don't have much time</small>\n        <!--The Thumbnail Script 2.1.0 12/18/2023 by Bluebird@kaid_157624541333313939750668--><script src=\"https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js\"></script><script type>var r=600,s=document.documentElement.clientWidth;window.parent.html2canvas=t=>{try{html2canvas(document.body,{width:s,height:s,useCORS:!0,onclone:t=>t.getAnimations().forEach((t=>{try{t.finish()}catch{}}))}).then((t=>{var e=document.createElement(\"canvas\");e.width=r,e.height=r,e.getContext(\"2d\").drawImage(t,0,0,t.width,t.height,0,0,r,r),window.top.postMessage(e.toDataURL(),\"*\")})).catch((t=>{alert(\"Thumbnail Script Error: \"+t)}))}catch{window.top.postMessage(document.createElement(\"canvas\").toDataURL(),\"*\")}};</script>\n    </body>\n</html>\n",
+    "configVersion": 4,
+    "created": "2024-07-28T18:39:57.397681Z",
+    "editorType": "webpage",
+    "folds": [],
+    "id": "6201915916861440"
+  },
+  "slug": "google-remake-4-release-notes",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 32,
+  "title": "Google Remake 4 Release Notes",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Google Remake 4 Release Notes",
+  "upVoted": false,
+  "url": "/computer-programming/google-remake-4-release-notes/4676349472456704",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

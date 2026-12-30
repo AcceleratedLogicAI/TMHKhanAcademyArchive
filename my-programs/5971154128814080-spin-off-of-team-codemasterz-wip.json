@@ -1,0 +1,102 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-08-08T16:36:54.916066Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5971154128814080",
+  "imagePath": "/computer-programming/spin-off-of-team-codemasterz-wip/5971154128814080/5399195414380544.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3FutfNCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Spin-off of \"Team CodeMasterZ WIP\"",
+    "url": "/computer-programming/spin-off-of-team-codemasterz-wip/6752776637857792"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/** This game works best with a Right/Left Click & A Scroller Button on your mouse. A mobile version may be added in later versions of the game.\n\nWASD to move.\n\nSpace to Reload if using bow, gun, or sling shot. Otherwise it is used to auto switch to your main weapon.\n\nLeft Click to lauch attack, or to select an option after right clicking, or to use something or switch weapons when hovering the Item Bar.\n**/\n//  Variables\nvar xMove = 0;\nvar yMove = -500;\n\nvar Username_Here = \"Warrior_\" + round(random(0, 1000));\n\nvar Pointing = \"Left\";\nvar cursorType = \"crosshair\";\n\nmouseButton =+ 0;\n\nvar mouseYrC = \"Unknown\";\nvar mouseXrC = \"Unknown\";\nvar OptionOn = false;\nvar keysPress = [];\n\n\n\n\nvar Player = function(name, x, y, color) {\nthis.name = name;\nthis.x = x;\nthis.y = y;\nthis.color = color;\n};\nPlayer.prototype.draw = function() {\n    \n    pushMatrix();\n    translate(this.x,this.y);\n    rotate(atan2(mouseY-height/2, mouseX-width/2));\n    noStroke();\nfill(this.color);\nellipse(0, 0, 50, 50);\n\nellipse( 20 ,  -36, 15, 15);\nellipse( 40 ,  8, 15, 15);\npopMatrix();\nfill(0);\ntext(this.name, this.x - 30, this.y + 40);\n};\n\nvar MainPlayer = new Player(Username_Here, 380, 350, color(250, 199, 13));\n\nvar ItemsBar = function(x, y) {\nthis.x = x;\nthis.y = y;\n};\nItemsBar.prototype.draw = function(item1, item2, item4) {\n    \n};\n\nvar Enemy = function(x, y, hp, atk, name) {\nthis.x = x;\nthis.y = y;\nthis.hp =hp;\nthis.atk=atk;\nthis.name = name;\n};\nEnemy.prototype.draw = function() {\nfill(130, 123, 123);\nellipse(this.x, this.y, 50, 50);\nfill(0);\ntext(this.name, this.x - 30, this.y + 40);\n};\n\nvar Merchant = function(name, items) {\nthis.name = name;\nthis.items = items;\n};\nMerchant.prototype.draw = function(x, y) {\nfill(255, 132, 0);\nrect(x, y, 100, 50);\n};\n\nvar BobTheWeaponMerchant = new Merchant(\"Bob\", \"What do you think yur doin?\\nThis store's only for real Warriors!\\nNot someone like you skinny lad! Shooo Now!\");\n\nvar Gate = function() {};\nGate.prototype.draw = function(x, y) {\n    fill(0);\n    rect(x, y, 100, 100, 5);\n};\n\nvar YourGate = new Gate();\nvar EnemyGate = new Gate();\n\ndraw = function() {\n    //Wall Graphic + Wall Collisions {\n    background(112, 111, 111);\n    \n    if (yMove > 500) {\nyMove =+ 500;\n}   \nelse if (yMove < -500) {\n    yMove =+ -500;\n}\n\nif (xMove > 500) {\nxMove =+ 500;\n}   \nelse if (xMove < -500) {\n    xMove =+ -500;\n}\n\n    //}\n    \n    \n//Arena Main Floor {\n    fill(145, 108, 6);\n    rect(xMove - 160, yMove - 190, 1080, 1070);\npushMatrix();\ntranslate(xMove, yMove);\n// The Base\nfill(158, 158, 158);\nstrokeWeight(5);\nrect(20, 20, 200, 200);\nrect(220, 20, 30, 50);\nnoStroke();\nrect(215, 22.5, 10, 45);\n// Top Lines\nstroke(138, 138, 138);\nline(215, 140, 25, 140);\nline(40, 215, 40, 25);\nline(90, 215, 90, 25);\nline(140, 215, 140, 25);\nline(190, 215, 190, 25);\nline(220, 65, 220, 25);\nline(235, 65, 235, 25);\nline(220, 45, 245, 45);\n\npopMatrix();\n\n//}\n\n//Cursor {\n    cursor(cursorType);\n//}\n\n//Player {\n    textSize(13);\n    MainPlayer.draw();\n    //}\n    \n    //Merchants {\n   BobTheWeaponMerchant.draw(xMove + 0, yMove - 240);\n   //}\n   \n   //Movement {\n   if (keyCode === keyCode) {\n   \n    if (keyCode === 32 && Pointing) {\n        \n    }\n   }\n   //}\n    if (keysPress[65] || keyCode === 37 && keyIsPressed) {\n        debug(\"Moved Left\");\n        xMove = xMove + 3;\n    }\n    else if (keysPress[68] || keyCode === RIGHT && keyIsPressed) {\n        xMove = xMove - 3;\n        debug(\"Moved Right\");\n    }\n   if (keysPress[87] || keyCode === 38 && keyIsPressed) {\n       debug(\"Moved Up\");\n        yMove = yMove + 3;\n       \n    }\n     else if (keysPress[83] || keyCode === DOWN && keyIsPressed) {\n         debug(\"Moved Down\");\n        yMove = yMove - 3;\n       \n    }\n// X, Y Cordinates {   \n   fill(0);\n   textSize(20);\n   text(\"X: \" + xMove + \"  Y: \" + yMove, 0, 20);\n   //}\n\n//Right Click/Left Click/Middle Click - Options {\nif (mouseButton === 39 & mouseIsPressed === true) {\n    mouseXrC =+ mouseX;\n    mouseYrC =+ mouseY;\n    \n}\n   if (mouseButton === 39) {\n       pushMatrix();\n       translate(mouseXrC  - 50, mouseYrC - 50);\n       OptionOn =+ true;\n       stroke(0);\n       strokeWeight(0.1);\n       fill(300, 300, 300);\n       rect(50, 50, 150, 15);\n          rect(50, 65, 150, 15);\n        rect(50, 80, 150, 15);\n       fill(0);\n       textSize(15);\n       text(\"Retry\", 50, 63);\n       text(\"Home\", 50, 78);\n       text(\"Stats\", 50, 92);\n       popMatrix();\n       //debug(\"Options Bar Opened\");\n   }\n   else if (mouseButton === 37) {\n       OptionOn =+ false;\n       //debug(\"Options Bar Closed\");\n       \n   }\n   // The Inventory\n   stroke(0, 0, 0);\n   strokeWeight(5);\n   fill(255, 255, 255);\n  rect(50, 450, 500, 100);\n  line(250, 450, 250, 550);\n  line(350, 450, 350, 550);\n  line(450, 450, 450, 550);\n  line(150, 450, 150, 550);\n  line(550, 500, 50, 500);\n   //}\n};\nkeyPressed = function() {\n    keysPress[keyCode] = true;\n};\nkeyReleased = function() {\n    keysPress[keyCode] = false;\n};\n/**END**/",
+    "configVersion": 4,
+    "created": "2021-08-09T00:39:40.604638Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        27,
+        32
+      ],
+      [
+        33,
+        47
+      ],
+      [
+        51,
+        54
+      ],
+      [
+        55,
+        57
+      ],
+      [
+        59,
+        65
+      ],
+      [
+        66,
+        71
+      ],
+      [
+        73,
+        76
+      ],
+      [
+        77,
+        80
+      ],
+      [
+        85,
+        88
+      ]
+    ],
+    "id": "5399195414380544"
+  },
+  "slug": "spin-off-of-team-codemasterz-wip",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "Spin-off of \"Team CodeMasterZ WIP\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"Team CodeMasterZ WIP\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-team-codemasterz-wip/5971154128814080",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

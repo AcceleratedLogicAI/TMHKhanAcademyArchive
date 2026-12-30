@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-02-11T18:38:10.525398Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6573328119676928",
+  "imagePath": "/computer-programming/new-program/6573328119676928/5461758840979456.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMO8g83WCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Variables and Setup\nvar scene = 1;\nvar time = 0;\nframeRate(100);\n// Draw Function\ndraw = function() {\n    // Time Function\n    time++;\n    // Scene 1\n    if (scene === 1){\n        // Background\nbackground(196, 196, 196);\n// Boxes\nnoFill();\nstroke(0);\nstrokeWeight(2);\nrect(20, height/2 - 100, width/3, height/3);\nrect(20 + width/3, height/2 - 100, 360, height/3);\nline(220, 375, 20, 375);\n// E\npushMatrix();\ntranslate(-40, 30);\nrotate(-20);\nfill(0);\nrect(20, 250, 20, 100);\nrect(40, 330, 60, 20);\nrect(40, 290, 60, 20);\nrect(40, 250, 60, 20);\npopMatrix();\n// Rating Text\ntextSize(20);\ntext(\"Everyone\", 25, 395);\n// Why it's rated \ntext(\"Extreme sequences of guns \\nand some mild violence\", 250, 250);\n// Fine Print\ntextSize(10);\ntext(\"(c) Khan Academy Rating Association\", 20, 580);\n    }\n    // Scene 2\n    if (scene === 2){\n        // Background\nbackground(196, 196, 196);\n// Boxes\nnoFill();\nstroke(0);\nstrokeWeight(2);\nrect(20, height/2 - 100, width/3, height/3);\nrect(20 + width/3, height/2 - 100, 360, height/3);\nline(220, 375, 20, 375);\n// E\npushMatrix();\ntranslate(-40, 30);\nrotate(-20);\nfill(0);\nrect(20, 250, 20, 100);\nrect(40, 330, 60, 20);\nrect(40, 290, 60, 20);\nrect(40, 250, 60, 20);\npopMatrix();\n// Rating Text\ntextSize(20);\ntext(\"Everyone\", 25, 395);\n// Why it's rated \ntext(\"Extreme sequences of guns \\nand some mild violence\", 250, 250);\n// Fine Print\ntextSize(10);\ntext(\"(c) Khan Academy Rating Association\", 20, 580);\n    }\n    };",
+    "configVersion": 4,
+    "created": "2022-02-12T01:14:53.679234Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        9,
+        37
+      ]
+    ],
+    "id": "5461758840979456"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/6573328119676928",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

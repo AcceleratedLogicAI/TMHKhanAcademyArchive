@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2023-04-09T11:39:02.389874Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5197644084592640",
+  "imagePath": "/computer-programming/snes-controller/5197644084592640/6311323674394624.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNOKreedCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "noStroke();\n// Base\n// Left circle\nfill(222, 222, 222);\nellipse(150, 350, 200, 200);\n// Right Circle\nellipse(450, 350, 200, 200);\n// Rectangle\nrect(150, 250, 300, 150, 20);\n// XYAB Surround\nfill(184, 184, 184);\nellipse(450, 350, 175, 175);\n// DPad surround\nstroke(120, 120, 120);\nnoFill();\nellipse(150, 350, 125, 125);\n// Dpad\nnoStroke();\nfill(120, 120, 120);\nrect(130, 300, 40, 100, 10);\nrect(100, 330, 100, 40, 10);\n// Select\nstrokeWeight(15);\nstroke(120, 120, 120);\nline(275, 350, 250, 375);\n// Start\nline(325, 350, 300, 375);\n// XY Surround\nstrokeWeight(40);\nstroke(222, 222, 222);\nline(475, 312.5, 425, 350);\n// AB Surround\nline(500, 350, 450, 387.5);\n// XY\nnoStroke();\nfill(230, 189, 255);\nellipse(475, 312.5, 37.5, 37.5);\nellipse(425, 350, 37.5, 37.5);\n// AB\nnoStroke();\nfill(157, 0, 255);\nellipse(500, 350, 37.5, 37.5);\nellipse(450, 387.5, 37.5, 37.5);\n",
+    "configVersion": 0,
+    "created": "2023-08-17T16:49:09.530989Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "6311323674394624"
+  },
+  "slug": "snes-controller",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Snes Controller",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Snes Controller",
+  "upVoted": false,
+  "url": "/computer-programming/snes-controller/5197644084592640",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

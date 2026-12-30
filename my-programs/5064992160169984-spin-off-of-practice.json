@@ -1,0 +1,94 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-08-25T17:44:46.647605Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5064992160169984",
+  "imagePath": "/computer-programming/spin-off-of-practice/5064992160169984/6059259355676672.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2T1tL_CAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Practice",
+    "url": "/computer-programming/practice/5408874290954240"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "noStroke();\nrectMode(CENTER);\ntextAlign(CENTER, CENTER);\n{\n    var i,t;\nvar r = function(number1, number2) {\n    if (Array.isArray(number1)) {return number1[floor(random(number1.length))];\n    } else if (!number2) {number2 = number1;number1 = 0;}\n    return floor(random(number1, number2));\n};\nvar mouseWithin = function(x0, y0, x1, y1) {\n    return mouseX > x0 && mouseX < x1 && mouseY > y0 && mouseY < y1;\n};\nvar keys = [];\nkeyReleased = function() {\n    keys[keyCode] = false;\n};\nkeyPressed = function() {\n    // println(keyCode);\n    keys[keyCode] = true;\n};\n}\n\nvar death = 0;\n\nvar numKind = \"year\";\nvar allTradeGoods = [];\n\nvar good = function(Name, id) {\n    this.name = Name;\n    this.id = id;\n    this.qty = 0;\n};\n\nallTradeGoods.push(new good(\"Wood\", 0));\nallTradeGoods.push(new good(\"Soldiers\", 0));\n\nvar level = 1;\n\nvar health = 25;\n\nvar time = 0;\n\nvar scene = 1;\n\nvar gainGood = function(name, qty) {\n    for (var i = 0; i < allTradeGoods.length; i++) {\n        t = allTradeGoods[i];\n        if (t.name === name) {\n            t.qty += qty;\n        }\n    }\n};\n\nvar actionList = [\"Rest\"];\nvar actionChoice = 0;\nvar previousAction = 0;\nvar energy = [2.0, 5.0, 0.01, 0.0]; // current, max, rest, auto\nvar gold = [0, 25, 0, 0.01]; // current max auto work\nvar woodCuttingRate = 0.05;\nvar actionButtons = [];\nvar actionButton = function(p, id) {\n    this.x = p[0];\n    this.y = p[1];\n    this.w = 70;\n    this.w2 = this.w/2;\n    this.h = 20;\n    this.h2 = this.h/2;\n    this.id = id;\n    this.textName = \"\";\n    this.selected = false;\n    this.mouseIn = function() {\n        return mouseWithin(this.x - this.w2, this.y - this.h2, this.x + this.w2, this.y + this.h2);\n    };\n    this.draw = function() {\n        pushMatrix();\n        translate(this.x, this.y);\n        fill(255, 255, 255);\n        if (this.mouseIn()) {fill(240, 79, 143);}\n        if (actionChoice === this.id) {\n            fill(20, 217, 66);\n        }\n        rect(0, 0, 70, 20);\n        fill(0, 0, 0);\n        textSize(10);\n        text(this.textName, 0, 0);\n        popMatrix();\n    };\n    this.run = function() {\n        this.draw();\n    };\n    this.getId = function() {\n        if (this.id === 0) {\n            this.textName = \"Rest\";\n        } else if (this.id === 1) {\n            this.textName = \"Work\";\n        } else if (this.id === 2) {\n            this.textName = \"Gather Wood\";\n        }\n    };this.getId();\n};\n\nvar rest = new actionButton([50, 20], 0);\nvar work = new actionButton([120, 20], 1);\nvar gatherWood = new actionButton([190, 20], 2);\nvar gatherSoldiers = new actionButton([50, 40], 2);\n\n\nactionButtons.push(rest);\n\nactionButtons.push(work);\nactionButtons.push(gatherWood);\nactionButtons.push(gatherSoldiers);\n\n\nvar drawActionButtons = function() {\n    actionButtons.forEach(function(a) {a.run();});\n};\nvar runAction = function() {\n    gold[0] += gold[2];\n    \n    if (actionChoice === 1) {\n        // working\n        if (energy[0] > 0) {\n            energy[0] -= 0.01;\n            gold[0] += gold[3];\n        } else {\n            previousAction = 0;\n            actionChoice = 0;\n        }\n    } else if (actionChoice === 2) {\n        // gathering wood\n        if (energy[0] > 0) {\n            energy[0] -= 0.01;\n            allTradeGoods[0].qty += woodCuttingRate;\n        } else {\n            previousAction = 1;\n            actionChoice = 0;\n        }\n    }\n    if (energy[0] <= 20){\n    \n    } \n    \n    \n    \n    if (gold[0] > gold[1]) {\n        gold[0] = gold[1];\n    }\n};\n\n\n\n\nvar runTime = function(x, y, r, g, b){\ntime++;\nfill(r, g, b);\nif (floor(time/1000) >= 2){\n    numKind = \"years\";\n} \nif (floor(time/1000) === 1){\nnumKind = \"year\";\n}\nif (floor(time/1000) < 1){\n    numKind = \"years\";\n}\ntext(\"Your empire is \" + floor(time/1000) + \" \" + numKind + \" old\", x, y);\ndeath = death + floor(time/10000);\n};\n\nvar runGoods = function(x, y) {\n    pushMatrix();\n    translate(x, y);\n    fill(255, 255, 255);\n    rect(0, 0, 100, 180);\n    textAlign(RIGHT, CENTER);\n    fill(0, 0, 0);\n    text(\"Gold: \" + floor(gold[0]) + \" / \" + gold[1], 46, 80);\n    for (var i = 0; i < allTradeGoods.length; i++) {\n        t = allTradeGoods[i];\n        text(t.name + \" / \" + floor(t.qty), 46, 65);\n    }\n    textAlign(CENTER, CENTER);\n    \n    popMatrix();\n    \n    \n    \n    \n};\n\nvar runEnergyBar = function(x, y) {\n    pushMatrix();\n    translate(x, y);\n    rectMode(CORNER);\n    fill(255, 255, 255);\n    rect(0, 0, 100, 10);\n    fill(250, 233, 47);\n    rect(0, 0, (energy[0] / energy[1]) * 100, 10);\n    rectMode(CENTER);\n    popMatrix();\n    \n    if (energy[0] <= energy[1]) {\n        energy[0] += energy[3];\n        if (actionChoice === 0) {\n            energy[0] += energy[2];\n        }\n    }\n    if (energy[0] > energy[1]) {\n        energy[0] = energy[1];\n    }\n    \n    \n};\ndraw = function() {\n    \n    background(120, 113, 120);\n    runEnergyBar(290, 20);\n    runGoods(344, 302);\n    runAction();\n    drawActionButtons();\n    runTime(59, 391, death, 0, 0);\n};\n\n\n\nmouseClicked = function() {\n    actionButtons.forEach(function(a) {if (a.mouseIn()) {actionChoice = a.id;}});\n};\n\n\n\n\n\n\n\n\n",
+    "configVersion": 4,
+    "created": "2021-08-26T14:32:51.085466Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        3,
+        21
+      ],
+      [
+        28,
+        32
+      ],
+      [
+        45,
+        52
+      ],
+      [
+        61,
+        100
+      ],
+      [
+        126,
+        129
+      ],
+      [
+        154,
+        168
+      ],
+      [
+        170,
+        189
+      ]
+    ],
+    "id": "6059259355676672"
+  },
+  "slug": "spin-off-of-practice",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"Practice\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"Practice\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-practice/5064992160169984",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

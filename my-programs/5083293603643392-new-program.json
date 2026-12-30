@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-06-07T00:55:12.518Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5083293603643392",
+  "imagePath": "/computer-programming/new-program/5083293603643392/5980102236618752.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKOsqOeDCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**Power Button**/\npushMatrix();\nnoFill();\ntranslate(30, 40);\nnoFill();\nstroke(0, 0, 0);\nstrokeWeight(2);\narc(0, 0, 20, 20, -45, 240);\nline(0, 0, 0, -15);\npopMatrix();\n/**Reload Button**/\npushMatrix();\nnoFill();\ntranslate(210, 40);\nnoFill();\nstroke(0, 0, 0);\nstrokeWeight(2);\narc(0, 0, 20, 20, 45, 315);\nline(7.5, -7.5, -2.5, -2.5);\nline(7.5, -7.5, -2.5, -17.5);\npopMatrix();\n/**Windows Button**/\npushMatrix();\ntranslate(60, 30);\nrect(0, 0, 10, 10);\nrect(15, 0, 10, 10);\nrect(15, 15, 10, 10);\nrect(0, 15, 10, 10);\npopMatrix();\n/**Fullscreen Button**/\npushMatrix();\ntranslate(240, 30);\nrect(0, 0, 40, 30);\nline(5, 5, 5, 10);\nline(5, 5, 10, 5);\nline(30, 25, 35, 25);\nline(35, 25, 35, 20);\npopMatrix();\n/**Fullscreen Button**/\npushMatrix();\ntranslate(300, 30);\nrect(0, 0, 40, 30);\nline(45, 0, 45, 30);\nline(50, 0, 50, 30);\npopMatrix();\n// Light Button\npushMatrix();\ntranslate(120, 40);\nellipse(0, 0, 20, 20);\nline(10, 10, 15, 15);\nline(-10, 10, -15, 15);\nline(-10, -10, -15, -15);\nline(10, -10, 15,- 15);\nline(0, 20, 0, 15);\nline(0, -20, 0, -15);\npopMatrix();\n// Dark Button\npushMatrix();\ntranslate(170, 40);\nellipse(0, 0, 10, 10);\nline(5, 5, 10, 10);\nline(-5, 5, -10, 10);\nline(-5, -5, -10, -10);\nline(5, -5, 10,- 10);\nline(0, 15, 0, 10);\nline(0, -15, 0, -10);\npopMatrix();\n",
+    "configVersion": 4,
+    "created": "2022-06-07T16:05:42.975271Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5980102236618752"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/5083293603643392",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

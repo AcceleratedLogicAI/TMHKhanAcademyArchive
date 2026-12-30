@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-26T18:03:58.483984Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_744028292194823636700570",
+    "kaid": "kaid_744028292194823636700570",
+    "nickname": "Vixz (Retired Permanently)",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/TheVixz/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6197537142128640",
+  "imagePath": "/computer-programming/khan-outfitters-poster/6197537142128640/4747264265732096.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNv-iJSBCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/** Credits: RedSteve | Original Design **/\n\nvar color1 = color(237, 147, 237);\nvar color2 = color(0, 255, 217);\nvar scene = 0;\nvar clicked = false;\nvar Background = function(){\n    for (var i = 0; i < height; i++) {\n    noStroke(); \n    fill(lerpColor(color2, color1, i / height)); \n    rect(0, i, width, -82); \n}\n    fill(0, 0, 0);\n};\n\nmouseClicked = function(){\n    clicked = true;\n};\n\ndraw = function() {\n    switch(scene){\n        case 0:\n        Background();\n        textSize(48);\n        text(\"Khan Outfitters\", 50, 174);\n        text(\"Clickable\", 110, 300);\n        break;\n        \n        case 1:\n        Background();\n        textAlign(CENTER);\n        text(\"Whats to come?\", 44, 77, 324, 327);\n        break;    \n        \n        case 2:\n        Background();\n        text(\"What could the game be?\", 57, 121, 324, 327);\n        break;\n        \n        case 3: \n        Background();\n        textSize(45);\n        text(\"What is Khan Outfitters?\", 41, 106, 324, 372);\n        break;\n        \n        case 5:\n        Background();   \n        text(\"What is Blackout Developments?\", 19, 106, 361, 293);\n        break;\n        \n        case 6:\n        Background();\n        text(\"What will the Khan Community Get?\", 45, 134, 324, 327);\n        break;\n        \n        case 7:\n        Background();\n        text(\"Who needs 15 developers for a game?\", 45, 108, 324, 327);\n        break;\n        \n        case 8:\n        Background();\n        text(\"Why so many.\", 45, 112, 324, 327);\n        break;\n        \n        case 9:\n        Background();\n        text(\"What will this game even possibly be about?\", 57, 134, 324, 327);\n        break;\n        \n        case 10:\n        Background();\n        text(\"Hmmmmmmmm..........\", 46, 113, 324, 327);\n        break;\n        \n        case 11:\n        Background();\n        text(\"HMMMM......\", 57, 117, 324, 327);\n        break;\n        \n        case 12:\n        Background();\n        textSize(36);\n        text(\"*Strokes Chin Thinking*\", 45, 99, 324, 327);\n        break;\n        \n        case 13:\n        Background();\n        text(\"*Raises a eyebrow doing it*\", 51, 132, 324, 327);\n        break;\n        \n        case 14:\n        Background();\n        text(\"Hi, im Vixz!\", 45, 147, 324, 327);\n        break;\n        \n        case 15:\n        Background();\n        text(\"Khan outfitters is a game that is going to be released in 2025\", 47, 107, 324, 327        );\n        break; \n        \n        case 16:\n        Background();\n        text(\"The game will be more better than any game on Khan combined.\", 57, 144, 324, 327);\n        break;  \n        \n        case 17:\n        Background();\n        text(\"Our team Blackout Developments is spending hours a day to work on the game.\", 57, 144, 324, 327);\n        break;\n        \n        case 18:\n        Background();\n        text(\"Who knows whats to come, heres a few words to describe it.\", 42, 154, 324, 327);\n        break;\n        \n        case 19:\n        Background();\n        text(\"Cartoony\", 57, 132, 324, 327);\n        break;\n        \n        case 20:\n        Background();\n        text(\"Simulator\", 40, 172, 324, 327);\n        break;\n        \n        case 21:\n        Background();\n        text(\"Brightish\", 29, 170, 324, 327);\n        break;\n        \n        case 22:\n        Background();\n        text(\"Fun\", 41, 175, 324, 327);\n        break;\n        \n        case 23:\n        Background();\n        text(\"Great player functions and mobility\", 57, 135, 324, 327);\n        break;\n        \n        case 24:\n        Background();\n        text(\"Level up and gain more money\", 42, 171, 324, 327);\n        break;\n        \n        case 25:\n        Background();\n        text(\"This has been brought to you by: Blackout Developments.\", 34, 160, 324, 327);\n        break;\n        \n    \n    }\n        if(clicked === true){\n            scene ++;\n            clicked = false;\n            \n    }\n};\n",
+    "configVersion": 4,
+    "created": "2024-09-27T02:13:17.429406Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "4747264265732096"
+  },
+  "slug": "khan-outfitters-poster",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 23,
+  "title": "Khan Outfitters Poster.",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Khan Outfitters Poster.",
+  "upVoted": false,
+  "url": "/computer-programming/khan-outfitters-poster/6197537142128640",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

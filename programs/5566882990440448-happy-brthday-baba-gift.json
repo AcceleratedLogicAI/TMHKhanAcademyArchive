@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-29T15:09:36.363665Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_92878889702202851876328",
+    "kaid": "kaid_92878889702202851876328",
+    "nickname": "💙✨Potter head✨💙",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/HarryPotter/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5566882990440448",
+  "imagePath": "/computer-programming/happy-brthday-baba-gift/5566882990440448/6383622240452608.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJuZz-HxCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "noStroke();\n\n//ground\nfill(0, 255, 128);\nrect(-12,299,514,135);\n//Happy birthday baba sign\nfill(0, 191, 255);\ntextSize(38);\ntext(\"Happy\",18,87);\ntext(\" birthday\",129,65);\ntext(\" baba!\",286,87);\n//birthday cake\n noStroke();\n rect(114,304,191,85);//first big layer\n fill(255, 255, 255);\n ellipse(125,311,20,45);//cream\nellipse(144,311,20,45);\nellipse(163,311,20,45);\nellipse(182,311,20,45);\nellipse(201,311,20,45);\nellipse(220,311,20,45);\nellipse(239,311,20,45);\nellipse(257,311,20,45);\nellipse(276,311,20,45);\nellipse(294,311,20,45);\nstroke(0, 191, 255);\nline(305, 305, 115, 305);\n noStroke();\n fill(0, 191, 255);// second medium layer\n rect(128,230,164,75);\nfill(255, 255, 255);\nvar x = 139;\n\n\nwhile (x < 294) {\nellipse(x,234,20,45);\n   \n    x=x+20;}\nstroke(0, 191, 255);\nline(293, 231, 127, 231);\n\nfill(0, 191, 255);//third small layer\nrect(153,185,109,45);\nvar x = 164;\n\n\nwhile (x < 255) {\nnoStroke();\nfill(255, 255, 255);\nellipse(x,184,20,45);\n   \n    x=x+20;}\n    stroke(0, 191, 255);\n    line(262, 185, 152, 185);\n    //candles\n    noStroke();\n    fill(234, 255, 0);\n    rect(179,147,12,37);\n    rect(224,147,12,37);\n     rect(167,195,12,37);\n    rect(232,196,12,37);\n     rect(200,195,12,37);\n    rect(224,147,12,37);\n    rect(179,270,12,37);\n    rect(224,270,12,37);\n     rect(143,271,12,37);\n    rect(262,268,12,37);\n    //fire\n    fill(255, 102, 0);\n     ellipse(185,128,12,41);\n      ellipse(231,128,12,41);\n      ellipse(174,176,12,41);\n      ellipse(239,177,12,41);\n      ellipse(207,177,12,41);\n       \n       ellipse(186,252,12,41);\n      ellipse(230,253,12,41);\n      ellipse(149,252,12,41);\n      ellipse(268,253,12,41);\n      //baloons\n      stroke(0, 0, 0);\n      var x = 41;\nwhile (x < 148) {\n    fill(0, 191, 255);\n    line(x, 113, 68, 372);\n    ellipse(x, 131, 40, 60);\n    x += 49;}\n            var x = 276;\nwhile (x < 421) {\n    fill(0, 191, 255);\n    line(x, 113, 368, 373);\n    ellipse(x, 131, 44, 60);\n    x += 50;}\n      ",
+    "configVersion": 0,
+    "created": "2026-04-03T06:18:14.539071Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "6383622240452608"
+  },
+  "slug": "happy-brthday-baba-gift",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 5,
+  "title": "Happy brthday baba gift",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Happy brthday baba gift",
+  "upVoted": false,
+  "url": "/computer-programming/happy-brthday-baba-gift/5566882990440448",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

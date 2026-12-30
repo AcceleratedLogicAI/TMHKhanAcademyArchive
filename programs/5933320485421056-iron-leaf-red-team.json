@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-07-16T17:09:22.891015Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_324052261470784810603731",
+    "kaid": "kaid_324052261470784810603731",
+    "nickname": "𝕭𝖆𝖙𝖒𝖆𝖓2.0 #RedLeaf",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/Lighting2.0/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5933320485421056",
+  "imagePath": "/computer-programming/iron-leafred-team/5933320485421056/5370370531999744.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2erYrFCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\nvar ironleaf = function(x, y, s){\n    \n    pushMatrix();\n        \n        translate(x, y);\n        scale(s);\n        \nfill(240, 40, 40);\nstrokeWeight(3);\n//left side\nbeginShape();\ncurveVertex(317,459);\ncurveVertex(265,116);\ncurveVertex(138,111);\ncurveVertex(124,316);\ncurveVertex(241,267);\n//curveVertex(112,-7);\n//curveVertex(20,20);\nendShape();\n//right side body\nbeginShape();\ncurveVertex(53,26);\ncurveVertex(255,123);\ncurveVertex(257,315);\ncurveVertex(238,194);\ncurveVertex(250,72);\n\nendShape();\n\n//foot part right\nbeginShape(); \ncurveVertex(231,205);\ncurveVertex(257,314);\ncurveVertex(204,315);\ncurveVertex(318,280);\nendShape();\n//left foot\nbeginShape();\ncurveVertex(162,215);\ncurveVertex(186,315);\ncurveVertex(123,313);\ncurveVertex(193,240);\nendShape();\n\n//backback big part\nbeginShape();\ncurveVertex(173,104);\ncurveVertex(89,258);\ncurveVertex(90,175);\ncurveVertex(222,134);\nendShape();\n\n//backpack bottom part\nbeginShape();\ncurveVertex(133,221);\ncurveVertex(112,259);\ncurveVertex(86,259);\ncurveVertex(77,241);\n\n\nendShape();\n\nbeginShape();\ncurveVertex(20,177);\ncurveVertex(116,167);\ncurveVertex(86,179);\ncurveVertex(20,305);\n\nendShape();\n\n\n\nstrokeWeight(3);\nstroke(255, 0, 0);\nline(255,316,238,141);\nline(112,230,115,170);\nline(112,230,118,170);\nnoStroke();\n//fill in the foot parts\nrect(142,185,80,99);\nrect(216,175,43,109);\nrect(202,275,54,40);\nrect(124,205,43,109);\nrect(137,275,49,40);\nrect(183,273,20,20);\nrect(87,193,26,66);\nrect(90,174,23,37);\nrect(100,168,17,10);\n\n\nstroke(0, 0, 0);\nstrokeWeight(3);\n//band at left foot\nfill(255, 255, 5);\nrect(120,297,64,13,11);\nrect(203,297,56,13,11);\nfill(184, 37, 37);\nrect(115,248,152,22,20);\nnoFill();\narc(178,283,94,20,27,81);\narc(195,188,162,29,22,160);\n//circle beside head\nfill(240, 40, 40);\nellipse(154,151,39,49);\n//foot part\nstrokeWeight(3);\nstroke(0, 0, 0);\nline(202,317,202,293);\nline(185,315,185,293);\n\n//helment part\nfill(255, 255, 5);\nbeginShape();\nvertex(209,129);\nvertex(190,102);\nvertex(221,102);\nvertex(225,107);\nvertex(244,107);\nvertex(254,102);\nvertex(271,122);\nendShape();\n\n//vizer\nstrokeWeight(3);\nstroke(8, 8, 8);\nfill(0, 136, 255);\nrect(198,118,102,61,154);\n//chest blaster\nfill(13, 224, 252);\nellipse(230,234,47,47);\nfill(161, 237, 247);\nellipse(230,234,30,30);\n\n//leaf on backpack\nimage(getImage(\"avatars/leaf-red\"),78,193,40,40);\n\n//leaf blasters on feet\nimage(getImage(\"avatars/leaf-red\"),110,314,40,40);\nimage(getImage(\"avatars/leaf-red\"),122,314,40,40);\nimage(getImage(\"avatars/leaf-red\"),136,314,40,40);\nimage(getImage(\"avatars/leaf-red\"),151,314,40,40);\nimage(getImage(\"avatars/leaf-red\"),155,314,40,40);\n\n//second row left foot\nimage(getImage(\"avatars/leaf-red\"),121,331,40,40);\nimage(getImage(\"avatars/leaf-red\"),133,331,40,40);\nimage(getImage(\"avatars/leaf-red\"),142,331,40,40);\n\n//final row\nimage(getImage(\"avatars/leaf-red\"),129,347,40,40);\n\n//leaf blasters on right foot\nimage(getImage(\"avatars/leaf-red\"),189,312,40,40);\nimage(getImage(\"avatars/leaf-red\"),205,314,40,40);\nimage(getImage(\"avatars/leaf-red\"),220,314,40,40);\nimage(getImage(\"avatars/leaf-red\"),228,314,40,40);\nimage(getImage(\"avatars/leaf-red\"),207,314,40,40);\n\n//second row right foot\nimage(getImage(\"avatars/leaf-red\"),197,331,40,40);\nimage(getImage(\"avatars/leaf-red\"),215,331,40,40);\nimage(getImage(\"avatars/leaf-red\"),208,331,40,40);\n\n//final row right foot\nimage(getImage(\"avatars/leaf-red\"),202,347,40,40);\npopMatrix();\n            \n            \n};\n\nironleaf(10,-6,1);",
+    "configVersion": 4,
+    "created": "2021-07-16T17:09:22.904015Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5370370531999744"
+  },
+  "slug": "iron-leafred-team",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 5,
+  "title": "Iron leaf(RED TEAM)",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Iron leaf(RED TEAM)",
+  "upVoted": false,
+  "url": "/computer-programming/iron-leafred-team/5933320485421056",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

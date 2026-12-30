@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-11-14T16:02:33.595152Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6323343805300736",
+  "imagePath": "/computer-programming/gun-crate/6323343805300736/4852206994898944.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgLuqw-GdCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Power Crate",
+    "url": "/computer-programming/power-crate/5406314046865408"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Crate\nstrokeWeight(10);\nfill(125, 0, 0);\nrect(0, 0, 200, 200);\nrect(25, 25, 150, 150, 5);\n// Lines\nline(0, 0, 25, 25);\nline(200, 0, 175, 25);\nline(0, 200, 25, 175);\nline(200, 200, 175, 175);\n// GUN Symbol\nfill(230, 255, 0);\npushMatrix();\nrotate(-30);\ntranslate(-65, 100);\nscale(0.4);\n// The Big Top Part\nnoFill();\nstrokeWeight(7);\nstroke(0, 0, 0);\nbeginShape();\nvertex(136, 30);\nvertex(434, 30);\nvertex(434, 51);\nvertex(384, 63);\nvertex(120, 61);\nendShape(CLOSE);\n// The Trigger\nellipse(143, 94, 20, 20);\nellipse(143, 130, 10, 10);\nrect(121, 72, 41, 94);\nline(198, 86, 208, 101);\nrect(172, 72, 91, 56);\nrect(183, 85, 63, 28, 20);\n// The Ammo Storage\nquad(340, 72, 306, 72, 322, 141, 356, 141);\n// The Line\n\nline(131, 43, 431, 43);\npopMatrix();",
+    "configVersion": 0,
+    "created": "2024-11-14T16:05:52.766215Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "4852206994898944"
+  },
+  "slug": "gun-crate",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Gun Crate",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Gun Crate",
+  "upVoted": false,
+  "url": "/computer-programming/gun-crate/6323343805300736",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

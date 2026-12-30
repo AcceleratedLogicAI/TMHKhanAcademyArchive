@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-08-09T17:22:09.434666Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5376428296060928",
+  "imagePath": "/computer-programming/new-program/5376428296060928/4972596848181248.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2V1LrGCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// The Variables\nvar btn1x = 0;\nvar btn1y = 0;\nvar btn1w = 0;\nvar btn1h = 0;\n// The Draw Function\ndraw = function() {\n// The Background\nbackground(86, 191, 186);\n// The Gun\n// The Gun\npushMatrix();\ntranslate(width/2, height/2);\nvar a = atan2(mouseY-height/2, mouseX-width/2);\nfill(0, 44, 64);\ntranslate(0, 0);\nrotate(a);\nfill(145, 5, 5);\nrect(-12, -5, width/5, 10);\nfill(110, 110, 110);\ntriangle(88, 47, 69, -5, 105, -5);\ntriangle(88, -47, 69, -5, 105, -5);\npopMatrix();\n// The Bow\nnoFill();\nstroke(163, 3, 3);\nstrokeWeight(3);\npushMatrix();\ntranslate(20, 20);\narc(0, 210, 100, 100, -90, 90);\nstroke(0, 0, 0);\narc(0, 210, 30, 100, 90, 265);\n// The Arrow\nline(5, 200, 77, 200);\nline(20, 200, 10, 190);\nline(20, 200, 10, 211);\nfill(143, 143, 143);\nnoStroke();\ntriangle(90, 200, 70, 185, 70, 215);\npopMatrix();\n};\n",
+    "configVersion": 4,
+    "created": "2021-08-09T20:18:11.09239Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "4972596848181248"
+  },
+  "slug": "new-program",
+  "spinoffCount": 3,
+  "sumVotesIncremented": 2,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/5376428296060928",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

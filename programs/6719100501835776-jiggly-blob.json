@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-05T16:26:10.145706Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_4164356982737975081215128",
+    "kaid": "kaid_4164356982737975081215128",
+    "nickname": "Dat",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/Dddatt/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6719100501835776",
+  "imagePath": "/computer-programming/jiggly-blob/6719100501835776/4566982500237312.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP30x9_3Cww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/** \n\nWASD to move but S doesn't do anything\n\n\nif you touch the ceiling you win (its easy if you know how to do it)\n\nThe blob is a bunch of points that are connected to both their neighbors using a spring force. Then, a pressure force is applied on each point in a direction going away from it's neighbors. I also used the normalized dot product of the direction and the direction to the center. This finds out if the direction is going towards the center. If so, then reverse the direction, preventing the blob 'deflating' if you press it against a wall. The strength of the pressure force is calculated by the volume of the blob. The method I used to appoximate the volume of the blob is pretty weird but works. I don't know if it is an already exsisting method, since I didn't properly find a way to calculate the volume of a oval-like blob. I just calculated the average position of the blob, by going through all the points. Then, I went though all the points and got the average distance of all the points. After, I used the area of a circle formula, pi*r^2.\n\n\nthe top number on the screen if the frame rate and the second is the pressure force. The pressure force is proportional to the volume of the blob\n\n**/\n\nvar points=[];\n\nvar radius=1;\nvar detail=20;\nvar x=300;\nvar y=300;\nvar col=color(random(255),random(255),random(255),random(90,255));\n\nfor(var i=0;i<360;i+=360/detail){\n    \n    points.push({\n        \n        pos:new PVector(radius*cos(i)+x,radius*sin(i)+y),\n        vel:new PVector(),\n        acc:new PVector(),\n    });\n}\n\nvar avgPos=new PVector();\nvar avgVolume=PI*radius*radius;\nvar avgDist=0;\nvar dt=1;\nvar pm=millis();\nvar f,d,rl,s,j,n,p1,p2,pressure,win;\nrl=sin(360/detail)*radius;\nvar movement=new PVector();\nvar keys={};\nvar canJump=0;\nvar win=false;\n\nkeyPressed=function(){\n    \n    keys[key.toString().toLowerCase()]=true;\n};\n\nkeyReleased=function(){\n    \n    keys[key.toString().toLowerCase()]=false;\n};\n\ndraw= function() {\n    \n    movement.x*=0.9;\n    \n    if(movement.y<0.7){\n        \n        movement.y+=0.1;\n    }\n    \n    if(keys.a){\n        \n        movement.add(-0.2,0);\n    }\n    \n    if(keys.d){\n        \n        movement.add(0.2,0);\n    }\n    \n    if(keys.w && canJump>=2){\n        \n        movement.add(0,-0.4);\n        canJump=0;\n    }\n    \n    avgPos.mult(0);\n    avgDist=0;\n    background(64, 194, 157);\n    dt=(millis()-pm)*0.5;\n    dt=4;\n    \n    for(var i in points){\n        \n        avgPos.add(points[i].pos);\n    }\n    \n    avgPos.div(points.length);\n    \n    for(var i in points){\n        \n        avgDist+=dist(points[i].pos.x,points[i].pos.y,avgPos.x,avgPos.y);\n        \n    }\n    \n    avgDist/=points.length;\n    avgVolume=PI*sq(avgDist);\n    avgVolume=avgDist;\n    fill(col);\n    beginShape();\n\n\n    for(var i=0;i<points.length;i++){\n        \n        // points[i].vel.add(0,0.3);\n        stroke(255);\n        strokeWeight(4);\n        \n        for(var _j=-1;_j<2;_j+=2){\n            \n            j=_j+i;\n            \n            if(j===-1){\n                \n                j=points.length-1;\n                \n            } else if(j===points.length){\n                \n                j=0;\n            }\n            \n            if(_j===-1){\n                \n                p1=new PVector(points[j].pos.x,points[j].pos.y);\n            }\n            \n            if(_j===1){\n                \n                p2=new PVector(points[j].pos.x,points[j].pos.y);\n            }\n            \n            f=PVector.sub(points[i].pos,points[j].pos);\n            d=f.mag();\n            s=d-rl;\n            f.normalize();\n            f.mult(s);\n            f=PVector.div(f,-2);\n            points[i].acc.add(f);\n            line(points[i].pos.x,points[i].pos.y,points[j].pos.x,points[j].pos.y);\n            \n        }\n        \n        var towardsCenter=PVector.sub(points[i].pos,avgPos);\n        towardsCenter.normalize();\n        var p=new PVector(points[i].pos.x,points[i].pos.y);\n        var f1=PVector.sub(p,p1);\n        var f2=PVector.sub(p,p2);\n        f1.normalize();\n        f2.normalize();\n        var vel=PVector.add(f1,f2);\n        vel.normalize();\n        if(vel.dot(towardsCenter)<0){\n            \n            vel.mult(-1);\n        }\n        \n        pressure=(630)/(avgVolume);\n        vel.mult(pressure);\n\n        points[i].vel.add(points[i].acc);\n        \n        points[i].vel.add(movement);\n        points[i].vel.add(vel);\n        points[i].vel.mult(0.15);\n        \n        points[i].vel.mult(dt);\n        points[i].pos.add(points[i].vel);\n        points[i].acc.mult(0);\n        \n        if(points[i].pos.y>=585){\n            \n            canJump++;\n        }\n        \n        if(points[i].pos.y<=0 && frameCount>150){\n            \n            win=true;\n        }\n        \n        points[i].pos.x=constrain(points[i].pos.x,10,590);\n        points[i].pos.y=constrain(points[i].pos.y,0,585);\n        vertex(points[i].pos.x,points[i].pos.y);\n        \n    }\n    \n    endShape(CLOSE);\n    \n    fill(0);\n    textSize(12);\n    text(this.__frameRate+'\\n\\n'+pressure,20,20);\n    pm=millis();\n    \n    if(win){\n        \n        textSize(25);\n        text('you win yay',240,200);\n    }\n    \n    if(keys.y){\n        \n        Program.restart();\n        background(255);\n    }\n};\n\n",
+    "configVersion": 4,
+    "created": "2021-06-05T16:29:21.331193Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "4566982500237312"
+  },
+  "slug": "jiggly-blob",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 17,
+  "title": "Jiggly Blob",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Jiggly Blob",
+  "upVoted": false,
+  "url": "/computer-programming/jiggly-blob/6719100501835776",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

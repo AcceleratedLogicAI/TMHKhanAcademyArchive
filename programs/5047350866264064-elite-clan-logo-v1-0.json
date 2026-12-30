@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-04-21T05:51:47.576317Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_862703415184077457346988",
+    "kaid": "kaid_862703415184077457346988",
+    "nickname": "ice to meet you #FirstKhantuber",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/HTMLCoder4life/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5047350866264064",
+  "imagePath": "/computer-programming/elite-clan-logo-v10/5047350866264064/5993403077672960.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMObn9H7CAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//Going to expand the width to fix the E, and I will animate in a future update.\n//Um also ignore the code. It 100% could've be cleaner, but copy and paste calls at 1:00am.\nenableContextMenu();\nvar x = 200;\nvar y = 310;\ndraw = function() {\n    background(0, 0, 0);\n    /**\"Blur\"**/\n    stroke(255, 25, 25, 100);\n    strokeWeight(5);\n    fill(0, 0, 0);\n    //ELITE Letters\n    beginShape();\n    vertex(10,150);\n    vertex(100,150);\n    vertex(100,250);\n    vertex(85,250);\n    vertex(70,230);\n    vertex(80,230);\n    vertex(80,210);\n    vertex(55,210);\n    vertex(40,190);\n    vertex(80,190);\n    vertex(80,170);\n    vertex(25,170);\n    vertex(10,150);\n    vertex(100,150);\n    endShape();\n    beginShape();\n    vertex(110,150);\n    vertex(130,150);\n    vertex(130,230);\n    vertex(160,230);\n    vertex(160,250);\n    vertex(110,250);\n    vertex(110,150);\n    endShape();\n    beginShape();\n    vertex(170,150);\n    vertex(230,150);\n    vertex(230,170);\n    vertex(210,170);\n    vertex(210,230);\n    vertex(230,230);\n    vertex(230,250);\n    vertex(170,250);\n    vertex(170,230);\n    vertex(190,230);\n    vertex(190,170);\n    vertex(170,170);\n    vertex(170,150);\n    endShape();\n    beginShape();\n    vertex(240,150);\n    vertex(290,150);\n    vertex(290,170);\n    vertex(275,170);\n    vertex(275,250);\n    vertex(255,250);\n    vertex(255,170);\n    vertex(240,170);\n    vertex(240,150);\n    endShape();\n    beginShape();\n    vertex(300,150);\n    vertex(300,250);\n    vertex(315,250);\n    vertex(330,230);\n    vertex(320,230);\n    vertex(320,210);\n    vertex(345,210);\n    vertex(360,190);\n    vertex(320,190);\n    vertex(320,170);\n    vertex(375,170);\n    vertex(390,150);\n    vertex(300,150);\n    vertex(300,250);\n    endShape();\n    //Ribbon\n    beginShape();\n    vertex(100,25);\n    vertex(300,25);\n    vertex(300,125);\n    vertex(210,225);\n    vertex(190,225);\n    vertex(100,125);\n    vertex(100,25);\n    endShape();\n    line(125,50,275,50);\n    line(125,75,275,75);\n    line(125,100,275,100);\n    line(135,125,265,125);\n    line(155,150,245,150);\n    line(175,175,225,175);\n    line(198,200,202,200);\n    //Medal\n    ellipse(x,y,150,150);\n    //Medal Designs\n    beginShape();\n    vertex(x,y - 70);\n    vertex(x + 70,y);\n    vertex(x,y + 70);\n    vertex(x - 70,y);\n    vertex(x,y - 70);\n    vertex(x + 70,y);\n    endShape();\n    /**\"Regular\"**/\n    stroke(255, 25, 25);\n    strokeWeight(2);\n    fill(0, 0, 0);\n    //Ribbon\n    beginShape();\n    vertex(100,25);\n    vertex(300,25);\n    vertex(300,125);\n    vertex(210,225);\n    vertex(190,225);\n    vertex(100,125);\n    vertex(100,25);\n    endShape();\n    line(125,50,275,50);\n    line(125,75,275,75);\n    line(125,100,275,100);\n    line(135,125,265,125);\n    line(155,150,245,150);\n    line(175,175,225,175);\n    line(198,200,202,200);\n    //Medal\n    ellipse(x,y,150,150);\n    //Hidden Phoenix\n    beginShape();\n    vertex(x - 40,280);\n    vertex(x - 42,277);\n    vertex(x - 45,273);\n    vertex(x - 47,268);\n    vertex(x - 48,264);\n    vertex(x - 48,260);\n    vertex(x - 45,264);\n    vertex(x - 42,267);\n    vertex(x - 34,272);\n    vertex(x + 34,272);\n    vertex(x + 42,267);\n    vertex(x + 45,264);\n    vertex(x + 48,260);\n    vertex(x + 48,264);\n    vertex(x + 47,268);\n    vertex(x + 45,273);\n    vertex(x + 42,277);\n    vertex(x + 40,280);\n    vertex(x + 44,278);\n    vertex(x + 47,274);\n    vertex(x + 47,276);\n    vertex(x + 46,280);\n    vertex(x + 42,285);\n    vertex(x + 10,285);\n    vertex(x + 10,370);\n    vertex(x + 15,377);\n    vertex(x + 5,373);\n    vertex(x + 7,381);\n    vertex(x,375);\n    vertex(x - 7,381);\n    vertex(x - 5,373);\n    vertex(x - 15,377);\n    vertex(x - 10,370);\n    vertex(x - 10,285);\n    vertex(x - 42,285);\n    vertex(x - 46,280);\n    vertex(x - 47,276);\n    vertex(x - 47,274);\n    vertex(x - 44,278);\n    vertex(x - 40,280);\n    endShape();\n    //Medal Designs\n    beginShape();\n    vertex(x,y - 70);\n    vertex(x + 70,y);\n    vertex(x,y + 70);\n    vertex(x - 70,y);\n    vertex(x,y - 70);\n    vertex(x + 70,y);\n    endShape();\n    line(x - 10,y - 40,x + 10,y - 40);\n    line(x - 10,y + 40,x + 10,y + 40);\n    //Text\n    fill(255, 25, 25);\n    textAlign(CENTER,CENTER);\n    textSize(15);\n    textFont(createFont(\"Trebuchet MS\"));\n    text(\"ELITE Clan\\nEst. Oct 2021\\nClan ELITE\",x,y);\n};\n//End of Code\n",
+    "configVersion": 3,
+    "created": "2022-04-21T05:54:51.605931Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        5,
+        190
+      ]
+    ],
+    "id": "5993403077672960"
+  },
+  "slug": "elite-clan-logo-v10",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 8,
+  "title": "ELITE Clan Logo v1.0",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "ELITE Clan Logo v1.0",
+  "upVoted": false,
+  "url": "/computer-programming/elite-clan-logo-v10/5047350866264064",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

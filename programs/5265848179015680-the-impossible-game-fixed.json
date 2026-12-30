@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-18T08:50:00.689381Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1007917720138311644870056",
+    "kaid": "kaid_1007917720138311644870056",
+    "nickname": "Blah blah 1234568",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/Blahblah1234568/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5265848179015680",
+  "imagePath": "/computer-programming/the-impossible-game-fixed/5265848179015680/5819068186017792.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJuRraitCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/*\n    Press the up or space key to jump!\n    \n    My code has only 183 lines(Not including the comment tags.)\n    All code by Blah blah 1234568.\n    © Blah blah 1234568, 2024.\n    All rights reserved.\n    \n    I might create new levels in the future.\n    \n    Thank you to B0az0n#Midsane (Offline) for giving me feedback about the hitboxes.\n*/\n\n//My code {\nvar keys = [];\nvar keyPressed = function() {\n    keys[keyCode] = true;\n};\nvar keyReleased = function() {\n    delete keys[keyCode];\n};\nvar s = [100];\nvar sx = 5;\nvar squarePos = [150, 200];\nvar squareSpeed = 4;\nvar squareVel = 0;\nvar jumping = true;\nvar sRotate = 0;\nvar dead = false;\nvar explosionTimer = 0;\nvar attempts = 0;\nvar g = 0;\nvar drawSquare = function() {\n    if(jumping) {\n        sRotate += squareSpeed;\n    }\n    if(!dead) {\n        pushMatrix();\n        translate(squarePos[0] + 20, squarePos[1] + 20);\n        rotate(sRotate);\n        fill(0, 255, 0);\n        strokeWeight(2);\n        rect(-20, -20, 40, 40);\n        popMatrix();\n    } else if(dead) {\n        pushMatrix();\n        translate(squarePos[0], squarePos[1]);\n        fill(255, 0, 0);\n        ellipse(0, 0, explosionTimer, explosionTimer);\n        popMatrix();\n        g = 10;\n    }\n};\nvar jump = function() {\n    if(keys[UP] || keys[32]) {\n        if(!jumping) {\n            squareVel = -6;\n            jumping = true;\n        }\n    }\n    squarePos[1] += squareVel;\n    squareVel += 0.2;\n};\n\nvar block = function(x, y, w, h) {\n    fill(64);\n    strokeWeight(2);\n    rect(x, y, w, h);\n    if(squarePos[0]+40>x&&squarePos[0]<x+w&&squarePos[1]+40>y&&squarePos[1]<y+5) {\n        squareVel = 0;\n        jumping = false;\n        sRotate = 0;\n    }\n    if(squarePos[0]+40>x&&squarePos[0]<x+w&&squarePos[1]+40>y+5&&squarePos<y+h) {\n        dead = true;\n    }\n};\nvar spike = function(x, y) {\n    fill(133);\n    triangle(x, y, x + 40, y, x + 20, y - 40);\n    if(dist(squarePos[0] + 20, squarePos[1] + 20, x + 20, y - 20)< 40) {\n        dead = true;\n    }\n};\n\nvar scene = 0;\nvar level = 0;\nvar scrollX = [0, 0];\n\nvar b1 = [140, 140];\nvar b2 = [140, 250];\nvar draw = function() {\n    strokeWeight(2);\n    cursor(ARROW);\n    if(scene === 0) {\n        background(0, 174, 255);\n        fill(0, 255, 255);\n        textSize(30);\n        text(\"No more hitboxes!!!\", 50, s[0]);\n        fill(255, 0, 0);\n        textSize(40);\n        text(\"The impossible game.\", 10, 40);\n        fill(255, 255, 0);\n        rect(b1[0], b1[1], 100, 65);\n        fill(0, 255, 0);\n        rect(b2[0], b2[1], 100, 65);\n        fill(0);\n        textSize(25);\n        text(\"Level 1.\", 147, 180);\n        text(\"Level 2.\", 147, 290);\n        text(\"By Blah blah 1234568.\", 72, 350);\n        if(mouseX>=b1[0]&&mouseX<=b1[0]+100&&mouseY>=b1[1]&&mouseY<=b1[1]+65) {\n            cursor(HAND);\n        }\n        if(mouseX>=b2[0]&&mouseX<=b2[0]+100&&mouseY>=b2[1]&&mouseY<=b2[1]+65) {\n            cursor(HAND);\n        }\n        \n        if(mouseX>=b1[0]&&mouseX<=b1[0]+100&&mouseY>=b1[1]&&mouseY<=b1[1]+65&&mouseIsPressed) {\n            level = 1;\n            scene = 1;\n        }\n        if(mouseX>=b2[0]&&mouseX<=b2[0]+100&&mouseY>=b2[1]&&mouseY<=b2[1]+65&&mouseIsPressed) {\n            level = 2;\n            scene = 1;\n        }\n    }\n    if(scene === 1) {\n        background(0, 174, 255);\n        drawSquare();\n            jump();\n        if(level === 1) {\n            squareSpeed = 4;\n            \n            block(scrollX[0], 300, 10000, 20);\n            spike(scrollX[0] + 600, 300);\n            spike(scrollX[0] + 800, 300);\n            spike(scrollX[0] + 1100, 300);\n            spike(scrollX[0] + 1140, 300);\n            spike(scrollX[0] + 1180, 300);\n            spike(scrollX[0] + 1780, 300);\n            spike(scrollX[0] + 1820, 300);\n            spike(scrollX[0] + 1861, 300);\n            \n            if(scrollX[0] <= -2000) {\n                fill(255);\n                rect(85, 85, 210, 210);\n                fill(0);\n                textSize(33);\n                text(\"Well done!\", 105, 120);\n                textSize(25);\n                text(\"Click to go to the\\n next level.\", 90, 170);\n                squareSpeed = 0;\n                if(mouseIsPressed) {\n                    level = 2;\n                }\n            }\n            scrollX[0] -= squareSpeed;\n        } else if(level === 2) {\n            squareSpeed = 4;\n            block(scrollX[1], 300, 10000, 20);\n            spike(scrollX[1] + 450, 300);\n            spike(scrollX[1] + 950, 265);\n            spike(scrollX[1] + 800, 300);\n            spike(scrollX[1] + 990, 265);\n            spike(scrollX[1] + 1030, 265);\n            spike(scrollX[1] + 1070, 265);\n            spike(scrollX[1] + 1110, 265);\n            spike(scrollX[1] + 1220, 300);\n            spike(scrollX[1] + 1620, 300);\n            spike(scrollX[1] + 1660, 300);\n            spike(scrollX[1] + 2000, 300);\n            scrollX[1] -= squareSpeed;\n            if(scrollX[1] <= -2000) {\n                scene = 2;\n            }\n        }\n    }\n    if(scene === 2) {\n        background(255);\n        fill(0);\n        textSize(40);\n        text(\"Congratulations!!!\", 20, 40);\n        textSize(25);\n        text(\"You beat the IMPOSSIBLE GAME.\\nSo I guess it's not impossible then\\nxD\", 10, 100);\n    }\n    if(scene === 3) {\n        background(255, 0, 0);\n        fill(0);\n        textSize(40);\n        text(\"Game over!!!\", 20, 40);\n        textSize(25);\n        text(\"Well, it IS the impossible game...\\nGood try though.\", 20, 100);\n    }\n    explosionTimer += g;\n    if(explosionTimer > 100) {\n        scene = 3;\n    }\n};\n//}\n",
+    "configVersion": 4,
+    "created": "2024-07-19T03:23:50.643153Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        13,
+        199
+      ]
+    ],
+    "id": "5819068186017792"
+  },
+  "slug": "the-impossible-game-fixed",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 7,
+  "title": "The impossible game, fixed!",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "The impossible game, fixed!",
+  "upVoted": false,
+  "url": "/computer-programming/the-impossible-game-fixed/5265848179015680",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

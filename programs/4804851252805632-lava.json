@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-24T07:42:31.393417Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_279160903010307933244387",
+    "kaid": "kaid_279160903010307933244387",
+    "nickname": "avie",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/FInChatBois/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4804851252805632",
+  "imagePath": "/computer-programming/lava/4804851252805632/5526349621968896.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3gyb_ECAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "\"I got a jar of DIRT\"",
+    "url": "/computer-programming/i-got-a-jar-of-dirt/6263273835937792"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "stroke(140, 140, 140);\nnoStroke();\nvar colors=[\n    color(255, 0, 0),     \n    color(255, 102, 0),   \n    color(242, 255, 0),\n    color(238, 255, 3),\n    color(255, 0, 0),\n\n   \n];\n\nvar chars = '123456789abcdefghijklmnopqrstuvwxy';\n\n\n   \n\nbackground(255, 255, 255);\n\n\n\nvar array=[\n    \"00000000000000000000\",//1\n    \"00000000000000000000\",//2\n    \"00000000000000000000\",//3\n    \"00000000000000000000\",//4\n    \"00001331311331330000\",//1\n    \"00003311131313310000\",//2\n    \"00002121312154110000\",//3\n    \"00001221224122120000\",//4\n    \"00002452452212520000\",//1\n    \"00004252222252220000\",//2\n    \"00002224452455240000\",//3\n    \"00002542522224220000\",//4\n    \"00004222242242520000\",//1\n    \"00004242525225520000\",//2\n    \"00002425422244220000\",//3\n    \"00005224252425540000\",//4\n    \"00000000000000000000\",//1\n    \"00000000000000000000\",//2\n    \"00000000000000000000\",//3\n    \"00000000000000000000\",//4\n  \n    \n    \n\n\n    \n    \n];\n\n\n\nfor(var i=0; i<array.length; i++){\n    \n    for(var j=0; j<array[i].length; j++){\n        strokeWeight(0.3);\n        var wid=20;\n        var hei=20;\n        var x=0;\n        var y=0;\n        if(array[i][j] !== \" \"){\n            fill(colors[chars.indexOf(array[i][j])]);\n            rect(x+(j*wid), y+(i*hei), wid, hei);\n        }\n    }\n}\n\nfor (var i = 0; i < 6; i+=1) {\n    var x = i * 80;\n    strokeWeight(1.5);\n    line(0, x, 600, x);\n}\n\nfor (var i = 0; i < 6; i+=1) {\n    var x = i * 80;\n    line(x, 0, x, 600);\n}\n",
+    "configVersion": 4,
+    "created": "2021-05-24T07:44:31.590289Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5526349621968896"
+  },
+  "slug": "lava",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Lava",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Lava",
+  "upVoted": false,
+  "url": "/computer-programming/lava/4804851252805632",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

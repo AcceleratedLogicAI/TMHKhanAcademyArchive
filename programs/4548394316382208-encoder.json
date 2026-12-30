@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-06-30T20:29:26.631213Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1161636173501911064328685",
+    "kaid": "kaid_1161636173501911064328685",
+    "nickname": "Paperwad 🗞️",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/paperwad/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4548394316382208",
+  "imagePath": "/computer-programming/encoder/4548394316382208/5482670746681344.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJuc2ZeKCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n\n/* jshint ignore:start */\nvar obj = {\n    \" \": \"~\",\n    a:\"+\",\n    b:\"@\",\n    c:\"#\",\n    d:\"$\",\n    e:\"%\",\n    f:\"^\",\n    g:\"&\",\n    h:\"*\",\n    i:\")\",\n    j:\"(\",\n    k:\"[\",\n    l:\"]\",\n    m:\"<\",\n    n:\"⫛\",\n    o:\"⨞\",\n    p:\"⨁\",\n    q:\"-\",\n    r:\"◵\",\n    s:\"※\",\n    t:\"₸\",\n    u:\"□\",\n    v:\"↻\",\n    w:\"ϙ\",\n    x:\"⫍\",\n    y:\"⨝\",\n    z:\"⫩\",\n    \n};\n\n\nvar encode = function(letter) {\n    if (obj[letter] !== undefined) {\n        return obj[letter];\n    } else {\n        return letter\n    }\n};\n\nvar message = \"when all eight clues are what you have the answer is what you do not have\";\nvar encodedMessage = \"\";\n\n\nfor (var i = 0; i < message.length; i ++) {\n    encodedMessage += encode(message[i]);\n}\n\nprintln(encodedMessage);\n/* jshint ignore:end */\n",
+    "configVersion": 0,
+    "created": "2024-06-30T23:10:39.962147Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5482670746681344"
+  },
+  "slug": "encoder",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 4,
+  "title": "encoder",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "encoder",
+  "upVoted": false,
+  "url": "/computer-programming/encoder/4548394316382208",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-20T02:38:49.840174Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_101904269317089495055459",
+    "kaid": "kaid_101904269317089495055459",
+    "nickname": "nl",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/tr4shc0der/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5059675533262848",
+  "imagePath": "/computer-programming/byesyke/5059675533262848/6401412531863552.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNuW-Lf-CAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n * goodbye guys <3\n * i've had a great time here on KA but i'm leaving now\n * i might come back. probably not tho. i'll checkin for comments sometimes\n * to those who've been here since the beginning way back when i had my other acc\n * thank you so much\n * and to those who are more recent, my old acc is linked below xD go check out my old stuff\n * i've improved a whole lot if you couldnt tell xD\n * i'd suggest hot air balloon if you're going to my old acc. pretty fun simple game\n * i think it was my first completely solo game\n * if you want to comment on any of those projects please drop it in the comments here instead\n * cause i dont have access to that acc anymore lol\n * love you guys <3\n * this is probably the last program I'm ever gonna do on my own, I might come back to finish    * some collabs but till then adios\n * ~NL\n * \n * old acc: https://www.khanacademy.org/profile/kaid_57704683150812924077033/projects\n * k:https://www.khanacademy.org/computer-programming/you-and-everyone-else/6405189388255232\n * atl: @TimeFlow\n * \n * special thanks to these peeps <3\n * LJE, JLE, LJ, AGnawKneeMouse Coder, Quinn Hardbrook, HB the Pencil, Little Moose,\n * The No Sock Guy, MM, Aussie, Leaf, Fifth, Gray WOlf, SXB, Levi F, Ace, Ace Rogers,\n * Cora L, Annabanana07, Eprony, Silverleaf, Leafers1234, CBF, jfsh, PFP, Virtuosa,\n * Vexcess, Sax Man, kiaantolia.\n**/\nbackground(0);\nfill(255);\nstroke(255);\nbeginShape();\nvertex(337,316);\nbezierVertex(337,316,368,300,383,283);\nbezierVertex(391,273,390,263,386,256);\nbezierVertex(381,250,367,248,364,252);\nbezierVertex(359,257,353,261,348,268);\nbezierVertex(345,258,340,245,328,239);\nbezierVertex(315,236,307,244,308,258);\nbezierVertex(312,275,322,297,336,314);\nendShape();\nbeginShape();\nvertex(267,320);\nbezierVertex(267,320,243,310,228,296);\nbezierVertex(216,282,214,274,214,267);\nbezierVertex(216,262,221,257,228,257);\nbezierVertex(238,259,249,266,254,270);\nbezierVertex(256,260,264,250,272,243);\nbezierVertex(276,242,281,241,288,247);\nbezierVertex(291,253,292,265,289,274);\nbezierVertex(284,290,276,304,268,318);\nendShape();\nvar shp = get();\nbackground(0, 0, 0);\nnoStroke();\nrandomSeed(0);\nfor(var i = 0; i < 22; i ++){\nfor(var j = 0; j < 31; j ++){\n    var a = random(50);\nfill(64, 64, 64);\n    ellipse(i*30,-285+i*15+j*30,a+2,a+2);\n}\n}\nrandomSeed(0);\nfor(var i = 0; i < 22; i ++){\nfor(var j = 0; j < 31; j ++){\n    var a = random(50);\nfill(31, 31, 31);\n    ellipse(i*30,-285+i*15+j*30,a,a);\n}\n}\nbackground(255);\nvar a = 0;\nvar b = 0;\nvar c = 0;\nvar d = 0;\nfill(0,4);\nfor(var i = 0; i < 799; i ++){\n    a += random(3.5);\n    b += random(4);\n    c += random(1);\n    d += random(1.4);\n    bezier(650,a,400,b,200,c,-50,d);\n}\nstroke(200);\nnoFill();\nbeginShape();\nvertex(211,230);\nvertex(201,290);\nbezierVertex(201,290,232,269,253,222);\nbezierVertex(244,266,216,301,205,318);\nbezierVertex(238,297,260,277,277,234);\nbezierVertex(277,265,263,313,243,347);\nbezierVertex(276,311,303,259,314,205);\nbezierVertex(297,316,296,346,281,357);\nbezierVertex(320,320,340,247,336,187);\nbezierVertex(337,280,332,306,320,330);\nbezierVertex(349,291,356,261,359,236);\nbezierVertex(364,282,364,304,355,326);\nbezierVertex(377,276,380,250,383,236);\nendShape();\nstroke(255,0,0);\nnoFill();\nbeginShape();\nvertex(337,316);\nbezierVertex(337,316,368,300,383,283);\nbezierVertex(391,273,390,263,386,256);\nbezierVertex(381,250,367,248,364,252);\nbezierVertex(359,257,353,261,348,268);\nbezierVertex(345,258,340,245,328,239);\nbezierVertex(315,236,307,244,308,258);\nbezierVertex(312,275,322,297,336,314);\nendShape();\nbeginShape();\nvertex(267,320);\nbezierVertex(267,320,243,310,228,296);\nbezierVertex(216,282,214,274,214,267);\nbezierVertex(216,262,221,257,228,257);\nbezierVertex(238,259,249,266,254,270);\nbezierVertex(256,260,264,250,272,243);\nbezierVertex(276,242,281,241,288,247);\nbezierVertex(291,253,292,265,289,274);\nbezierVertex(284,290,276,304,268,318);\nendShape();\nvar txture = get();\nif(txture){\n    txture.mask(shp);\n}\nvar axt = [];\nvar byu = [];\nnoStroke();\ntextAlign(CENTER,CENTER);\ntextFont(createFont('Arial Black'));\nbackground(0,0);\nfill(47);\ntextSize(100);\n//text(\"I miss you\",300,100);\ntextSize(90);\n//text(\"#NeverForgotten\",300,500);\nfill(255, 255, 255);\ntextSize(105);\ntext(\"NL\",250,300);\ntext(\"___\",250,300);\nfor(var i = 0; i < 600; i ++){\n    axt.push(get(0,i,600,1));\n}\nbackground(0,0);\nfor(var i = 0; i < 599; i ++){\n    image(axt[i],sin(i*3)*5,i);\n}\nfor(var i = 0; i < 600; i ++){\n    byu.push(get(i,0,1,600));\n}\nbackground(0,0);\n    for(var i = 0; i < 599; i ++){\n        image(byu[i],i,sin(i*3)*5);\n    }\nfilter(BLUR,1);\nrandom();\nvar img = get();\nbackground(255);\nfill(0);\nrect(250,130,600,340);\nvar out = get();\nbackground(0);\nvar In = get();\nif(In){\n    In.mask(out);\n}\nbackground(0,0);\n//haha\nimage(In,0,0);\nfilter(BLUR,10);\nvar cover = get();\nbackground(0);\na = 0;\nb = 0;\nc = 0;\nd = 0;\nstroke(255,15);\nfill(255,1);\nfor(var i = 0; i < 799; i ++){\n    a += random(3.5);\n    b += random(4);\n    c += random(2);\n    d += random(1.4);\n    bezier(650,a,400,b,200,c,-50,d);\n}\nimage(txture,0,0);\nstroke(64, 64, 64);\nnoStroke();\nfor (var x = 0; x < width; x += 2) {\n\tfor (var y = 0; y < height; y += 2) {\n\t\tfill(255, random(15,40));\n\t\trect(x,y,2,2,1);\n\t}\n}\nimage(img,450,450,200,200);\nenableContextMenu();",
+    "configVersion": 0,
+    "created": "2026-04-02T03:16:58.265146Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "6401412531863552"
+  },
+  "slug": "byesyke",
+  "spinoffCount": 2,
+  "sumVotesIncremented": 85,
+  "title": "bye(syke)",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "bye(syke)",
+  "upVoted": false,
+  "url": "/computer-programming/byesyke/5059675533262848",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

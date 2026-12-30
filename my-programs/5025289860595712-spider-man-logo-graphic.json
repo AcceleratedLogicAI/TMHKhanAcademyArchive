@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-05-22T12:21:09.45037Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5025289860595712",
+  "imagePath": "/computer-programming/spider-man-logo-graphic/5025289860595712/6122983173701632.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKPIl8_2CAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\nSub?\nhttps://www.khanacademy.org/computer-programming/subpage-for-the-multiverse-hero/4953095865843712**/\npushMatrix();\ntranslate(width/2, height/2- 100);\n// half Circle\nnoStroke();\nfill(0, 0, 0);\narc(0, 0, 50, 50, 90, 270);\n// Half Hex\nfill(0, 0, 0);\nquad(-50, 30, -50, 80, 0, 100, 0, 0);\n// Line closest to body down\nstroke(0, 0, 0);\nstrokeWeight(10);\nline(-60, 100, -60, 30);\n// Line on the bottom of the ><\nline(-60, 30, -40, 10);\n// Line on the top of the ><\nline(-40, 10, -60, -20);\n// Line on top\nline(-60, -60, -60, -20);\n/**Next Line**/\npushMatrix();\ntranslate(-20, 0);\n// Line closest to body down\nstroke(0, 0, 0);\nstrokeWeight(10);\nline(-60, 100, -60, 30);\n// Line on the bottom of the ><\nline(-60, 30, -40, 10);\n// Line on the top of the ><\nline(-40, 10, -60, -20);\n// Line on top\nline(-60, -60, -60, -20);\npopMatrix();\npopMatrix();\n/**Side 2**/\npushMatrix();\ntranslate(width/2, height/2- 100);\nscale(-1, 1);\n// half Circle\nnoStroke();\nfill(0, 0, 0);\narc(0, 0, 50, 50, 90, 270);\n// Half Hex\nfill(0, 0, 0);\nquad(-50, 30, -50, 80, 0, 100, 0, 0);\n// Line closest to body down\nstroke(0, 0, 0);\nstrokeWeight(10);\nline(-60, 100, -60, 30);\n// Line on the bottom of the ><\nline(-60, 30, -40, 10);\n// Line on the top of the ><\nline(-40, 10, -60, -20);\n// Line on top\nline(-60, -60, -60, -20);\n/**Next Line**/\npushMatrix();\ntranslate(-20, 0);\n// Line closest to body down\nstroke(0, 0, 0);\nstrokeWeight(10);\nline(-60, 100, -60, 30);\n// Line on the bottom of the ><\nline(-60, 30, -40, 10);\n// Line on the top of the ><\nline(-40, 10, -60, -20);\n// Line on top\nline(-60, -60, -60, -20);\npopMatrix();\npopMatrix();\n\n",
+    "configVersion": 4,
+    "created": "2022-05-22T12:24:24.525554Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "6122983173701632"
+  },
+  "slug": "spider-man-logo-graphic",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 6,
+  "title": "Spider-Man Logo [Graphic]",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spider-Man Logo [Graphic]",
+  "upVoted": false,
+  "url": "/computer-programming/spider-man-logo-graphic/5025289860595712",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

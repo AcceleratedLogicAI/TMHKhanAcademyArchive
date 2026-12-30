@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-10-22T18:39:27.365842Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5050353713004544",
+  "imagePath": "/computer-programming/sprite-sheet-for-undeleted/5050353713004544/4816617859825664.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgLfY0aj8CAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Story: Undeleted \n/**Base**/\n/**\n// Base\npushMatrix();\ntranslate(200, 200);\nstrokeWeight(3);\nstroke(143, 143, 143);\nfill(148, 148, 148);\nellipse(0, 0, 40, 40);\n\n// Hands\nellipse(20, 20, 10, 10);\nellipse(-20, 20, 10, 10);\n// Eyes\nstroke(209, 209, 209);\nline(-5, 0, -5, 10);\nline(5, 0, 5, 10);\npopMatrix();\n**/\n/**Pistol**/\n// Base\npushMatrix();\ntranslate(200, 200);\nstrokeWeight(3);\nstroke(143,143,143);\nfill(148, 148, 148);\nellipse(0, 0, 40, 40);\n\n//Pistol\nrectMode(CENTER);\nfill(102, 102, 102);\nrect(0, 45, 10, 40, 20);\nfill(148, 148, 148);\n\n// Hands\nellipse(10, 50, 10, 10);\nellipse(-10, 30, 10, 10);\n// Eyes\nstroke(209, 209, 209);\nline(-5, 0, -5, 10);\nline(5, 0, 5, 10);\npopMatrix();\n\n",
+    "configVersion": 4,
+    "created": "2026-10-22T18:48:36.028235Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "4816617859825664"
+  },
+  "slug": "sprite-sheet-for-undeleted",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "Sprite Sheet For Undeleted",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Sprite Sheet For Undeleted",
+  "upVoted": false,
+  "url": "/computer-programming/sprite-sheet-for-undeleted/5050353713004544",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-30T01:08:11.167776Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_147080920894647815154369",
+    "kaid": "kaid_147080920894647815154369",
+    "nickname": "obsta07",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/SupaMonkey9/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5825823951470592",
+  "imagePath": "/computer-programming/edit/5825823951470592/4830186636230656.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJu55dGsCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Another Scene from the KA Movie",
+    "url": "/computer-programming/another-scene-from-the-ka-movie/5970065554325504"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var r = 0;\nvar r1 = 0;\ndraw = function() {\n\n  noStroke();\n    background(0, 200, 255);\n    fill(0, 115, 0);\nrect(0,310,400,90);\n{\n    pushMatrix();\n    rotate(0);\n    translate(192, 0);\n    strokeWeight(12);\n    stroke(255, 217 + r, 15 + r);\n    fill(255 -r, 217 + r, 15 + r);\n    rect(0 -r1, 290, 5, 20);\n    rect(10 + r, 290, 5, 20);\n    rect(r1, 268, 17, 20);\n    rect(18, 269 + r, 10, 10);\n    \n    strokeWeight(1);\n    stroke(0 - r, 0, 0);\nfill(255, 0, 0);\nellipse(10 - r, 277, 10, 10);\nr -= 2;\nif (r <= -150 && r >-300){\n    fill(0, 0, 0);\n    textSize(10);\n    text(\"uh oh\",20,250);\n}\nif (r <= -300){\n    r1 += 2;\n}\npushMatrix();\n\nimage(getImage(\"creatures/Winston\"), 2, 249 - r1, 15, 15);\npopMatrix();\n    popMatrix();\n\n}\nfill(0, 0, 0);\ntextSize(20);\ntext(\"🎵Winston's Mech has gone INSANE🎵\".substring(0, -r/5),2,25);\n};\n",
+    "configVersion": 0,
+    "created": "2024-07-30T01:10:37.939068Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "4830186636230656"
+  },
+  "slug": "edit",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 3,
+  "title": "Edit",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Edit",
+  "upVoted": false,
+  "url": "/computer-programming/edit/5825823951470592",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

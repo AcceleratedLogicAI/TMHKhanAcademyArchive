@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2025-09-20T20:35:31.455258Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6735936772227072",
+  "imagePath": "/computer-programming/ai-shooter/6735936772227072/5091071722373120.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKf0x8n7Cww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// =====================\n// Top-Down Shooter Game\n// Processing.js (Khan Academy)\n// =====================\n\n// Player variables\nvar playerX = 200;\nvar playerY = 200;\nvar playerSize = 20;\nvar playerSpeed = 3;\n\n// Bullets\nvar bullets = [];\nvar bulletSpeed = 7;\n\n// Enemies\nvar enemies = [];\nvar enemySpawnTimer = 0;\nvar enemySpawnRate = 90; // frames\n\n// Keys\nvar keys = [];\nkeyPressed = function() {\n    keys[keyCode] = true;\n};\nkeyReleased = function() {\n    keys[keyCode] = false;\n};\n\n// Helper: distance\nvar distBetween = function(x1,y1,x2,y2){\n    return sqrt((x1-x2)*(x1-x2)+(y1-y2)*(y1-y2));\n};\n\n// Bullet constructor\nvar Bullet = function(x, y, dirX, dirY){\n    this.x = x;\n    this.y = y;\n    this.dx = dirX;\n    this.dy = dirY;\n};\nBullet.prototype.update = function(){\n    this.x += this.dx * bulletSpeed;\n    this.y += this.dy * bulletSpeed;\n};\nBullet.prototype.draw = function(){\n    fill(0,0,0);\n    ellipse(this.x, this.y, 6, 6);\n};\n\n// Enemy constructor\nvar Enemy = function(x, y){\n    this.x = x;\n    this.y = y;\n    this.size = 20;\n};\nEnemy.prototype.update = function(){\n    var angle = atan2(playerY - this.y, playerX - this.x);\n    this.x += cos(angle) * 1.5;\n    this.y += sin(angle) * 1.5;\n};\nEnemy.prototype.draw = function(){\n    fill(255,0,0);\n    rect(this.x, this.y, this.size, this.size);\n};\n\n// Shoot function\nvar shoot = function(){\n    var angle = atan2(mouseY - playerY, mouseX - playerX);\n    var dx = cos(angle);\n    var dy = sin(angle);\n    bullets.push(new Bullet(playerX, playerY, dx, dy));\n};\n\n// Main draw loop\ndraw = function(){\n    background(200,200,220);\n    \n    // Player movement\n    if(keys[LEFT]){ playerX -= playerSpeed; }\n    if(keys[RIGHT]){ playerX += playerSpeed; }\n    if(keys[UP]){ playerY -= playerSpeed; }\n    if(keys[DOWN]){ playerY += playerSpeed; }\n    \n    // Draw player\n    fill(0,0,255);\n    ellipse(playerX, playerY, playerSize, playerSize);\n    \n    // Update/draw bullets\n    for(var i=bullets.length-1; i>=0; i--){\n        bullets[i].update();\n        bullets[i].draw();\n        if(bullets[i].x < 0 || bullets[i].x > width || bullets[i].y < 0 || bullets[i].y > height){\n            bullets.splice(i,1);\n        }\n    }\n    \n    // Spawn enemies\n    enemySpawnTimer++;\n    if(enemySpawnTimer > enemySpawnRate){\n        enemySpawnTimer = 0;\n        var side = floor(random(4));\n        var ex, ey;\n        if(side === 0){ ex = 0; ey = random(height); }\n        if(side === 1){ ex = width; ey = random(height); }\n        if(side === 2){ ex = random(width); ey = 0; }\n        if(side === 3){ ex = random(width); ey = height; }\n        enemies.push(new Enemy(ex,ey));\n    }\n    \n    // Update/draw enemies\n    for(var j=enemies.length-1; j>=0; j--){\n        enemies[j].update();\n        enemies[j].draw();\n        \n        // Check collision with bullets\n        for(var k=bullets.length-1; k>=0; k--){\n            if(distBetween(enemies[j].x,enemies[j].y,bullets[k].x,bullets[k].y) < 15){\n                enemies.splice(j,1);\n                bullets.splice(k,1);\n                break;\n            }\n        }\n        \n        // Check collision with player\n        if(distBetween(enemies[j].x,enemies[j].y,playerX,playerY) < 20){\n            background(0);\n            fill(255);\n            textSize(40);\n            text(\"GAME OVER\", 100, 200);\n            noLoop();\n        }\n    }\n};\n\n// Mouse shooting\nmouseClicked = function(){\n    shoot();\n};\n",
+    "configVersion": 4,
+    "created": "2025-09-20T20:35:31.223743Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5091071722373120"
+  },
+  "slug": "ai-shooter",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "AI Shooter",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "AI Shooter",
+  "upVoted": false,
+  "url": "/computer-programming/ai-shooter/6735936772227072",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

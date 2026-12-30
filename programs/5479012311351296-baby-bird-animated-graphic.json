@@ -1,0 +1,77 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2025-09-21T14:56:54.374357Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_609002702615665499707399",
+    "kaid": "kaid_609002702615665499707399",
+    "nickname": "The Inactive Codemeister",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/thecodemeister/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5479012311351296",
+  "imagePath": "/computer-programming/baby-bird-animated-graphic/5479012311351296/4516626741968896.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKe0n-TdCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\nvar It_Can_Fly=false;//I dare ya to try it.\n\n\nvar wings=color(255, 200, 0);\nvar body=color(227, 201, 0);\nvar f=createFont(\"Arial Black\");\n\n\nfunction arms(){\npushMatrix();\ntranslate(200,200);\nrotate(random(0,12));\nfill(wings);\nrect(0,0,90,17,11);\npopMatrix();\n\npushMatrix();\ntranslate(200,200);\nrotate(random(0,-12));\nfill(wings);\nrect(-90,0,90,17,11);\npopMatrix();\n}\n\nfunction chicky(){\n    arms();\n    fill(body);\n    rect(150,random(156,160),100,100,10);\n    \n    pushMatrix();\n    translate(0,random(2,-2));\n    fill(0);\n    textSize(39);\n    text(\"> <\",200,200);\n    fill(255, 68, 0);\n    ellipse(200,219,79,26);\n    ellipse(172,260,40,11);\n    ellipse(224,260,40,11);\n    fill(0);\n    textFont(f,28);\n    text(\"⌢\",193,219);\n    \n    popMatrix();\n    \n}\n\nfunction ground(){\n    fill(17, 255, 0);\n    rect(0,263,400,30);\n    fill(222, 118, 0);\n    rect(0,293,400,200);\n}\n\ndraw= function() {\n    background(0, 165, 235);\n    ground();\n    noStroke();\n    textAlign(CENTER,CENTER);\n    textFont(f);\n    chicky();\n    fill(0);\n    textSize(32);\n    text(\"I BELIEVE I CAN FLY\",200,64);\n    if(It_Can_Fly===true){\n        background(0, 0, 0);\n        fill(255);\n        textSize(19);\n        text(\"NEVER GONNA GIVE YOU UP\\nNEVER GONNA LET YOU DOWN\",200,200);\n    }\n};\n",
+    "configVersion": 4,
+    "created": "2025-09-21T15:56:05.818243Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        9,
+        23
+      ],
+      [
+        25,
+        45
+      ],
+      [
+        47,
+        52
+      ],
+      [
+        54,
+        70
+      ]
+    ],
+    "id": "4516626741968896"
+  },
+  "slug": "baby-bird-animated-graphic",
+  "spinoffCount": 10,
+  "sumVotesIncremented": 54,
+  "title": "Baby Bird [Animated Graphic]",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Baby Bird [Animated Graphic]",
+  "upVoted": false,
+  "url": "/computer-programming/baby-bird-animated-graphic/5479012311351296",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

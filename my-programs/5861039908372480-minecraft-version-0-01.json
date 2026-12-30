@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-11-01T20:47:13.805517Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5861039908372480",
+  "imagePath": "/computer-programming/minecraft-version-001/5861039908372480/5610822193692672.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIOO29K0Cgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//11/1/2021\n//\n// Variables\nvar worldY = 20;\nvar zombie = function(x, y, health, state, color){\nthis.x = x;\nthis.y = y;\nthis.y = worldY;\nthis.health = health;\nthis.state = state;\nthis.color = color;\n};\nzombie.prototype.draw = function(){\n    noStroke();\n    fill(0, 158, 5);\n    pushMatrix();\n    translate(this.x, this.y);\n    // Head\nrect(0, 0, 30, 30);\n// Hair\nfill(64, 191, 0);\nrect(0, 0, 10, 20);\nrect(0, 0, 30, 10);\n// Eye\nfill(0, 0, 0);\nrect(20, 15, 10, 5);\n// Body\nfill(0, 173, 204);\nrect(5, 30, 20, 50);\n// Hand\nfill(0, 143, 168);\n rect(10, 30, 10, 10);\n    fill(0, 158, 5);\n    rect(10, 40, 10, 30);\n    // Foot\n    fill(0, 143, 168);\n    rect(5, 80, 20, 50);\n    fill(153, 153, 153);\n    rect(5, 120, 20, 10);\npopMatrix();\n\n\n};\nzombie.prototype.click = function(){\n// 1\nvar btn1y = 300;\nvar btn1x = 200;\nvar btn1w = 80;\nvar btn1h = 40;\n// 2\nvar btn2x = 270;\nvar btn2y = 280;\nvar btn2w = 40;\nvar btn2h = 40;\n// 3\nvar btn3x = 200;\nvar btn3y = 330;\nvar btn3w = 20;\nvar btn3h = 40;\n// 4\nvar btn4x = 260;\nvar btn4y = 330;\nvar btn4w = 20;\nvar btn4h = 40;\nif (mouseIsPressed && mouseX >= btn1x && mouseX <= btn1x + btn1w && mouseY <= btn1y + btn1h && mouseY >= btn1y){\nthis.color = color(255, 0, 0);\n\n}\n\nif (mouseIsPressed && mouseX >= btn2x && mouseX <= btn2x + btn2w && mouseY <= btn2y + btn2h && mouseY >= btn2y){\nthis.color = color(255, 0, 0);\n\n\n}\nif (mouseIsPressed && mouseX >= btn3x && mouseX <= btn3x + btn3w && mouseY <= btn3y + btn3h && mouseY >= btn3y){\nthis.color = color(255, 0, 0);\n\n\n}\n\nif (mouseIsPressed && mouseX >= btn4x && mouseX <= btn4x + btn4w && mouseY <= btn4y + btn4h && mouseY >= btn4y){\nthis.color = color(255, 0, 0);\n\n\n}\n};\nzombie.prototype.hit = function(){\n\n};\nvar player = function(x, y, health){\n\n};\nzombie = new zombie(20, 20);\nzombie.click();\nzombie.draw();\n",
+    "configVersion": 4,
+    "created": "2021-11-03T21:28:03.435939Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5610822193692672"
+  },
+  "slug": "minecraft-version-001",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Minecraft Version 0.01",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Minecraft Version 0.01",
+  "upVoted": false,
+  "url": "/computer-programming/minecraft-version-001/5861039908372480",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

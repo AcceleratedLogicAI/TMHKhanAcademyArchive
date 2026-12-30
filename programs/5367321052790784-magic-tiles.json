@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-08-07T16:51:01.820784Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_6910977324376194098447428",
+    "kaid": "kaid_6910977324376194098447428",
+    "nickname": "CJRteam",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/TEAMCJR/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5367321052790784",
+  "imagePath": "/computer-programming/magic-tiles/5367321052790784/5137761329266688.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2FzbHECQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//{\nvar tile=[];var n=120;var p=-10;var score=0;var scene=\"MENU\";var nn=color(255, 238, 0); var ii = color(255, 0, 0); var cc = color(255, 0, 0);\nvar d=color(255, 0, 0);\nvar h=0; var mode=\"\"; var sound=0;\nvar speed=1;var record=0;var newrecord=false; var boom=0;\ndraw= function() {\nbackground(255, 0, 0);\nframeRate(0);\nfor(var b=0;b<700;b++){\n    stroke(lerpColor(d,nn,b/700));\n    line(0,b,700,b);} if(sound===1){playSound(getSound(\"rpg/coin-jingle\")); sound=0;\n    }if(sound===2){playSound(getSound(\"rpg/coin-jingle\"));\n    sound=0;}if(sound===3){playSound(getSound(\"rpg/coin-jingle\"));\n    sound=0;}if(sound===4){playSound(getSound(\"rpg/coin-jingle\"));\n    sound=0;}if(sound===5){playSound(getSound(\"rpg/coin-jingle\"));\n    sound=0;}\nframeRate(0);if(scene===\"MENU\"){fill(255, 255, 255);textFont(createFont(\"Inpact Italic\",80));text(\"MAGIC TILES\",117,200);textFont(createFont(\"Inpact Italic\",50));text(\"PLAY\",279,458);if(mouseIsPressed&&mouseX>281&&mouseX<281+125&&mouseY>416&&mouseY<416+46){scene=\"HARDY\";}}if(scene===\"HARDY\"){fill(0, 255, 94);rect(154,200,150,50);\nfill(251, 255, 0);rect(299,200,150,50);\nfill(255, 0, 0);rect(449,200,150,50);\n    fill(255, 255, 255);\n    text(\"PICK YOUR DIFFICULTY LEVEL!\", 152, 397);\n  \n    textFont(createFont(\"Inpact Italic\",30));\n    text(\"   EASY      MEDIUM  EXTREME\",163,237);\n    if(mouseIsPressed&&mouseX>154&&mouseX<154+150&&mouseY>200&mouseY<200+50){\n    mode=\"EASY\";\n    speed=4;\n    scene=\"GAME\";\n    boom=2;\n    }\n    if(mouseIsPressed&&mouseX>304&&mouseX<304+150&&mouseY>200&mouseY<200+50){mode=\"MEDIUM\";\n    speed=6;\n    scene=\"GAME\";\n    boom=4;\n    }\n    if(mouseIsPressed&&mouseX>452&&mouseX<452+150&&mouseY>200&mouseY<200+50){mode=\"EXTREME\";\n    speed=10;\n    scene=\"GAME\";\n    boom=5;\n    }\n    }\n    if(scene===\"GAME\"){\n    if(mode===\"EASY\"){\n    speed+=0.01;\n    }\n    if(mode===\"MEDIUM\"){\n    speed+=0.05;\n    }\n    if(mode===\"EXTREME\"){\n    speed+=0.07;\n    }\n    p+=boom;\n    textSize(40);\n    text(\"SCORE: \"+score,30,88);\n    if(p%n===0){\n    tile.push(\n        {\n        x:random(0,610),\n        y:0,\n        }\n        \n        );\n        n = constrain(n - 1, 10, 80);\n        if(n<0){n=30;}\n    }for(var t = tile.length-1; t>=0; t--){var tiles=tile[t];fill(255, 255, 255);rect(tiles.x,tiles.y,90,130);tiles.y+=speed;if(mouseIsPressed&&mouseX>+tiles.x&&mouseX<+tiles.x+90&&mouseY>+tiles.y&&mouseY<+tiles.y+130){tile.splice(t,1);score+=5;sound=floor(random(1,5));}if(tiles.y>700){scene=\"SCORE\";tile.splice(t,1);}}   }if(scene===\"SCORE\"){\n    fill(255, 255, 255);\n    text(\"SCORE: \"+score,200,200);\n    text(\"HIGHSOCRE: \"+record,164,256);\n    if(score>record){\n    newrecord=true;\n    }\n    if(newrecord===true){\n    record=score;\n    fill(255, 0, 0);\n    text(\"NEW RECORD\",202,346);\n    }\n    fill(255, 255, 255);\n    text(\"MENU\",279,458);\n    if(mouseIsPressed&&mouseX>281&&mouseX<281+125&&mouseY>416&&mouseY<416+46){\n    scene=\"MENU\";\n    n=100;\n    score=0;\n    speed=1;\n    newrecord=false;\n    tile=[];\n    }\n    }\n};\n\nif(height<699){\n    throw{\n    message:\"\\\"Make the screen bigger with:\\\" ?height=700&width=700&editor=no\"\n    };\n}\n//}\n",
+    "configVersion": 4,
+    "created": "2023-01-01T18:05:28.787766Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        64,
+        86
+      ]
+    ],
+    "id": "5137761329266688"
+  },
+  "slug": "magic-tiles",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 7,
+  "title": "Magic Tiles",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Magic Tiles",
+  "upVoted": false,
+  "url": "/computer-programming/magic-tiles/5367321052790784",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-12-15T13:27:02.295372Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4590102841966592",
+  "imagePath": "/computer-programming/new-program/4590102841966592/6621280788856832.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIPLydWTCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n * Thanks to weather for this amazing SVG converter\n * https://www.khanacademy.org/computer-programming/i/5011025125146624\nStart Date 3/29/2021**/\n// The Computer Homescreen Variables\nvar scene = 1;\nvar btn = function(btn1x, btn1y, btn1w, btn1h, scenol, r, g, b){\n    noStroke();\n    fill(r, g, b);\n    rect(btn1x, btn1y, btn1w, btn1h);\n    \n    if (mouseIsPressed && mouseX >= btn1x && mouseX <= btn1x + btn1w && mouseY <= btn1y + btn1h && mouseY >= btn1y){\nscene = scenol;   \n}\n};\n// The Logo Variables\nvar fade = 0;\nvar turn = 468;\n// Vars for Mine 11\nvar sceneM = 1;\nvar btn1y = 140;\nvar btn1x = 86;\nvar btn2x = 86;\nvar btn2y = 240;\nvar column = 1;\nvar health = 3;\nframeRate(10);\nvar timer = 0;\n// Draw Function\ndraw = function() {\n    if (scene === 0){\n        background(0, 0, 0);\nnoFill();\nstrokeWeight(5);\nstroke(255, 0, 0);\narc(300, 300, width, height/5, turn, 223);\nturn = turn - 3;\n// The Text\nfill(0, 204, 255, fade);\ntextSize(height/20);\ntext(\"The Multiverse Hero\", width/2 - height/5, height/2);\nfill(0, 204, 255, fade - 300);\ntextSize(height/25);\ntext(\"Presents\", width/2 - 50, height/2 + 100);\nif (turn >= 100){\n    fade = fade + 3;\n}\n// Click for next\nif (mouseIsPressed){\n    scene = 1;\n}\n    }\n    // Homescreen\n    if (scene === 1){\n        background(255, 0, 0);\n        // Sniper Button\nbtn(20, 20, 60, 60, 2, 0, 0, 0);}\n// Avatar Sniper Shot\nif (scene === 2){\n// The Background\nbackground(0, 145, 255);\n// Wheels\nfill(0, 0, 0);\nrect(40, 140, 20, 70, 20);\nrect(190, 140, 20, 70, 20);\n// Behind the Grill\nfill(255, 234, 0);\nnoStroke();\nrect(50, 130, 150, 60);\n// The Grill\nstroke(0, 0, 0);\nfill(196, 196, 196);\nbeginShape();\n// The Right Side Top\nvertex(175, 150);\n// The Right Side Bottom \nvertex(175, 170);\n// The Right Middle Bottom\nvertex(165, 180);\n// The Left Middle Bottom\nvertex(80, 180);\n// The Left Side Bottom\nvertex(70, 170);\n// The Left Side Top\nvertex(70, 150);\n// The Left Middle Top\nvertex(80, 140);\nvertex(165, 140);\nendShape(CLOSE);\nline(170, 150, 75, 150);\nline(170, 160, 75, 160);\nline(170, 170, 75, 170);\n// The Windshield\nfill(0, 225, 255);\nnoStroke();\nquad(200, 130, 195, 50, 55, 50, 50, 130);\n// The M\npushMatrix();\ntranslate(-25, -69);\nstroke(0, 0, 0);\nline(70, 200, 90, 80);\nline(110, 200, 90, 80);\nline(110, 200, 130, 80);\nline(150, 200, 130, 80);\npopMatrix();\n// The Rest\nfill(0, 0, 0);\ntext(\"ine 11\", 154, 123);\n// The Play Button Object\ntextSize(59);\nfill(0, 0, 0);\ntext(\"PLAY\", btn1x, btn1y + 50);\n// The How Button object\nfill(0, 0, 0);\ntext(\"How\", btn2x, btn2y + 50);\n// Makes The Buttons Work\nif (mouseIsPressed && mouseX >= btn1x && mouseX <= btn1x + 200 && mouseY <= btn1y + 100 && mouseY >= btn1y){\nsceneM= 2;   \ncursor(\"pointer\");\n}\nif (mouseX >= btn1x && mouseX <= btn1x + 200 && mouseY <= btn1y + 100 && mouseY >= btn1y){\ncursor(\"pointer\");\n} else{\n    cursor();\n}\nif (keyIsPressed && keyCode === 82){\n        scene = 1;\n    }\nif (mouseX >= btn2x && mouseX <= btn2x + 200 && mouseY <= btn2y + 100 && mouseY >= btn2y){\n    background(255, 255, 255);\n    fill(0, 0, 0);\n    textSize(40);\n    background(235, 124, 124);\n    text(\"Use the arrow \\nKeys to dodge \\nmines\", 7, 112);\n    \n}\nif (sceneM=== 2){ \n// The Timer Ticks...\ntimer++;\n// The Background\nbackground(0, 0, 0);\nif (keyIsPressed && keyCode === LEFT){\ncolumn = column - 1;\n}\nif (keyIsPressed && keyCode === RIGHT){\ncolumn = column + 1;\n}\n// Side Collisions\nif (column >= 9){\n    column = 1;\n}\nif (column <= 0){\n    column = 8;\n}\n// Death 1\nif (column === 3 && timer >= 50 && timer <= 100){\nsceneM= 3;\n}\nif (timer >= 50 && timer <= 100){\nfill(255, 0, 0);\nrect(150, 300, -50, 100);\n}\nif (timer >= 0 && timer <= 50){\nfill(51, 255, 0);\nrect(150, 300, -50, 100);\n}\n// Death 2\nif (column === 7 && timer >= 70 && timer <= 120){\nsceneM= 3;\n}\nif (timer >= 70 && timer <= 120){\nfill(255, 0, 0);\nrect(350, 300, -50, 100);\n}\nif (timer >= 20 && timer <= 70){\nfill(51, 255, 0);\nrect(350, 300, -50, 100);\n}\n// Death 2\nif (column === 1 && timer >= 120 && timer <= 180){\nsceneM= 3;\n}\nif (timer >= 120 && timer <= 180){\nfill(255, 0, 0);\nrect(350, 300, -50, 100);\n}\nif (timer >= 70 && timer <= 120){\nfill(51, 255, 0);\nrect(350, 300, -50, 100);\n}\nif (timer >= 120){\nsceneM= 4;\n\n}\nfor (var i = 0; i <= 600; i += 50){\nstroke(255, 0, 0);\nline(i, 0, i, 600);\n}\n// Player\nnoStroke();\nfill(225, 255, 0);\nrect(column * 50, 300, -50, 100);\n\n}\nif (sceneM=== 3){ \n    background(255, 0, 0);\n}\nif (sceneM=== 4){\nbackground(125, 125, 125);\nfill(0, 0, 0);\ntext(\"You Win!\", 20, 76);\n}}\n};\n",
+    "configVersion": 4,
+    "created": "2021-12-16T13:09:45.583302Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        53,
+        56
+      ]
+    ],
+    "id": "6621280788856832"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/4590102841966592",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

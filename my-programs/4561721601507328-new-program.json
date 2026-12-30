@@ -1,0 +1,77 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-08T03:18:40.388323Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4561721601507328",
+  "imagePath": "/computer-programming/new-program/4561721601507328/4763170119925760.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2cyZuNCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// The Variables\nvar scene = \"home\";\nvar name = \"Max\";// Add your name here\nvar btnH = {\n    x: 4,\n    y: 17,\n    width: 150,\n    height: 50,\n     text: \"Home\"\n};\nvar btnM = {\n    x: 184,\n    y: 17,\n    width: 154,\n    height: 50,\n    text: \"Movies\"\n};\nvar btnU = {\n    x: 364,\n    y: 17,\n    width: 154,\n    height: 50,\n    text: \"Upcoming\"\n};\n// The Background\nbackground(255, 255, 255);\nvar drawButton = function(btn) {\n\n      noStroke();\n    fill(0, 34, 171);\n    rect(btn.x, btn.y, btn.width, btn.height, 5);\n    fill(255, 255, 255);\n    textSize(19);\n    textAlign(LEFT, TOP);\n    text(btn.text, btn.x + 35, btn.y + btn.height/4);\n};\n\n\nvar isMouseInside = function(btn) {\n    return (mouseX >= btn.x &&\n            mouseX <= (btn.x + btn.width) &&\n            mouseY >= btn.y && \n            mouseY <= (btn.y + btn.height));\n};\ndraw = function() {\n\nmouseClicked = function() {\n    if (isMouseInside(btnH))     {\n        scene = \"home\";    \n    } else if (isMouseInside(btnM))     {\n        scene = \"movies\";    \n    } else if (isMouseInside(btnU))     {\n        scene = \"upcoming\";    \n    }\n};\nif (scene === \"home\"){\nbackground(255, 255, 255);\nmouseClicked = function() {\n   \n    if (isMouseInside(btnH))     {\n        scene = \"home\";    \n    } else if (isMouseInside(btnM))     {\n        scene = \"movies\";    \n    } else if (isMouseInside(btnU))     {\n        scene = \"upcoming\";    \n    }\n};\n drawButton(btnH);\ndrawButton(btnM);\ndrawButton(btnU);\n\n}\nif (scene === \"movies\"){\n    background(255, 0, 0);\n}\n};\n",
+    "configVersion": 4,
+    "created": "2021-09-27T16:43:08.234903Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        3,
+        9
+      ],
+      [
+        10,
+        16
+      ],
+      [
+        17,
+        23
+      ],
+      [
+        38,
+        43
+      ]
+    ],
+    "id": "4763170119925760"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/4561721601507328",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

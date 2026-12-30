@@ -1,0 +1,69 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-02-03T17:36:16.175228Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1128613546817829933939217",
+    "kaid": "kaid_1128613546817829933939217",
+    "nickname": "Snarky Ghost",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/EmmaXCII/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 500,
+  "hideFromHotlist": false,
+  "id": "5779221466103808",
+  "imagePath": "/computer-programming/tryna-figure-out-how-music-works/5779221466103808/5451935630016512.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMPUvYWiCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// you know when you've played music by ear your whole life and then innocently sign up for a handbell choir and realize that you're expected to know a new strange language of lines and circles and arbitrary hashtags and lowercase b's and what the heck does 5/9 time even mean?\n\ntextAlign(CENTER, CENTER);\ntextFont(createFont('georgia'));\n\nfunction note(n, x, y, type){\n    pushMatrix();\n    translate(x, y);\n    scale(4.42, 1.00);\n    \n    fill(255, 160);\n    strokeWeight(1);\n    ellipse(0, 0, 4, 18);\n    \n    popMatrix();\n    \n    fill(0);\n    if(type === 'sharps'){\n        textSize(9);\n        text(n, x, y);\n        textSize(35);\n        text('♭', x-17, y-3);\n    }else if(type === 'flats'){\n        textSize(9);\n        text(n, x, y);\n        textSize(30);\n        text('♯', x-17, y);\n    }else{\n        textSize(10);\n        text(n, x, y);\n    }\n}\n\nfunction musicScale(type, y){\n    pushMatrix();\n    translate(0, y);\n    \n    stroke(0, 100);\n    line(0, 20, 600, 20);\n    line(0, 40, 600, 40);\n    line(0, 60, 600, 60);\n    line(0, 80, 600, 80);\n    line(0, 100, 600, 100);// bars\n    \n    pushMatrix();\n    translate(35, 60);\n    scale(0.68, 1.00);\n    fill(0);\n    textSize(107);\n    text('𝄞', 0, 0);\n    popMatrix();// treble clef\n    \n    translate(110, 0);\n    line(-35, 120, -5, 120);\n    line(-35, 130, -5, 130);\n    line(-35, 140, -5, 140);\n    stroke(70);\n    note('G', -20, 150, type);\n    stroke(0, 100);\n    line(5, 120, 35, 120);\n    line(5, 130, 35, 130);\n    stroke(70);\n    note('A', 20, 140, type);\n    stroke(0, 100);\n    line(45, 120, 75, 120);\n    stroke(70);\n    note('B', 60, 130, type);\n    stroke(0, 100);\n    line(80, 120, 120, 120);\n    stroke(70);\n    note('C', 100, 120, type);\n    note('D', 140, 110, type);\n    note('E', 180, 100, type);\n    note('F', 220, 90, type);\n    note('G', 260, 80, type);\n    note('A', 300, 70, type);\n    note('B', 340, 60, type);\n    note('C', 380, 50, type);\n    note('D', 420, 40, type);\n    note('E', 460, 30, type);\n    \n    popMatrix();\n}\n\nmusicScale('natural', 0);\nmusicScale('flats', 160);\nmusicScale('sharps', 320);\n\ntextFont(createFont('monospace'), 20);\ntext('v', 55, 270);\ntext('^', 55, 440);\n\n\n// a sharp (b) is higher\n// a flat (#) is lower\n\n// sharps and flats don't have spaces or lines to themselves, and are indicated by attaching themselves to their respective... um... naturals? Sounds like a toxic relationship to me, smh\n// therefore Ab is the same note as B#\n\n// because E - F is a half step, Eb is F and F# is E\n\nenableContextMenu();\n",
+    "configVersion": 4,
+    "created": "2022-02-03T18:38:00.247107Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        5,
+        31
+      ],
+      [
+        33,
+        82
+      ]
+    ],
+    "id": "5451935630016512"
+  },
+  "slug": "tryna-figure-out-how-music-works",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "tryna figure out how music works",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "tryna figure out how music works",
+  "upVoted": false,
+  "url": "/computer-programming/tryna-figure-out-how-music-works/5779221466103808",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-20T09:33:10.437784Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6749777526439936",
+  "imagePath": "/computer-programming/spin-off-of-ss-intro-wipppy/6749777526439936/5250143765315584.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvesNz-Cww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "SS Intro WIPPPY",
+    "url": "/computer-programming/ss-intro-wipppy/6108600817074176"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//I assumed that most of our programs will be on a 600X600 canvas, so yeah.\n\n\n\n//let's get this party start!\n\nvar loaded = false;//load images later\nvar grad;\nvar digits = [];\nvar type = 0;\nvar y = -1000;\nvar y1 = 100;\nvar type1 = -40;\nvar fade = 0;\n//define digit object\nvar dig = function(x, sp){\n    this.x = x;\n    this.y = random(0, 600);\n    this.num = round(random(-0.5, 1.4));\n    this.siz = random(10, 20);\n    this.sp = sp;\n};\n\n//do stuff\ndig.prototype.exist = function(){\n    textSize(this.siz);\n    fill(0, 0, 0, 100);\n    text(this.num, this.x + 2.5, this.y - 5);\n    fill(17, 255, 0, 200);\n    text(this.num, this.x, this.y);\n    //move\n    this.x += this.sp;\n    //change number every now and then\n    if(random(0, 60) > 59){\n        if(this.num === 0){\n            this.num = 1;\n        }else{\n            this.num = 0;\n        }\n    }\n};\n\n//font, we can change it to regular monospace if we want\nvar f = createFont('monospace Bold');\ntextFont(f);\n//draw gets function\ndraw = function() {\n    //create the background image because it would be extremely laggy otherwise... and lag is a no no\n    if(!loaded){\n        noStroke();\n        for(var i = 850; i > 0; i --){\n           var start = color(59, 59, 59);\n           var end = color(0, 0, 0);\n           var lerpo = lerpColor(start, end, i / 850);\n           fill(lerpo);\n           ellipse(300, 300, i, i);\n        }\n        \n        grad = get(0, 0, 600, 600);\n        loaded = true;\n    }\n    image(grad, 0, 0);\n    //make digits exist\n    for(var i = 0; i < digits.length; i ++){\n        digits[i].exist();\n        //no more number\n        if(digits[i].x > 630 || digits[i].x < -30){\n            digits.splice(i, 1);\n        }\n    }\n    //make a new one\n    if(frameCount % 10 === 9){\n        digits.push(new dig(-10, random(1, 3)));\n        digits.push(new dig(610, random(-3, -1)));\n    }\n    //hehe\n    image(grad, 100, y, 400, 150);\n    //the shadow/border thing around the rect that the text is on...\n    for(var i = 400; i < 450 + sin(frameCount * 2) * 20; i ++){\n        var s = s || 150;\n        var str = str || 255;\n        rectMode(CENTER);\n        noFill();\n        var st = color(0, 0, 0, 255);\n        var ed = color(0, 0, 0, 10);\n        var lepo = lerpColor(st, ed, i / 450 + sin(frameCount * 2) * 20);\n        stroke(lepo, str);\n        rect(300, y + 75, i, s, 5);\n        rectMode(CORNER);\n        s ++;\n        str -= 15;\n    }\n    //text stuf\n    fill(47, 255, 0);\n    textSize(50);\n    textAlign(CENTER, CENTER);\n    text(\"Spark Studios\".slice(0, type), 300, y + 40);\n    textSize(45);\n    text(\"Presents\".substring(0,type1), 300, y + 90);\n    textAlign(BASELINE);\n    //frame rate, will remove when done working\n    fill(255, 255, 255);\n    textSize(20);\n    text(this.__frameRate, 10, 20);\n    //smooth movement\n    y += dist(150, y, 150, 200) / 50;\n    //type\n\n    if(y >= 196){\n        type += 0.5;\n        type1 += 0.5;\n        y1 += 0.5;\n    }\n    if(y1 >= 300){\n        fill(0, 0, 0, fade); // Change this color to the game's background\n        rect(0, 0, width, height); \n        fade++;\n    }\n};\n\n\n\n\n\n\n",
+    "configVersion": 0,
+    "created": "2024-07-20T10:32:13.94917Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5250143765315584"
+  },
+  "slug": "spin-off-of-ss-intro-wipppy",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"SS Intro WIPPPY\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"SS Intro WIPPPY\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-ss-intro-wipppy/6749777526439936",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

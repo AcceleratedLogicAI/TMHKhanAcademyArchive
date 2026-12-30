@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-08-17T14:15:53.321768Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5597846795403264",
+  "imagePath": "/computer-programming/the-eye-of-agamotto-predicts-the-future/5597846795403264/6530622558257152.png",
+  "isOwner": false,
+  "isProjectOrFork": true,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2t5Ob4CQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Project: Magic 8-Ball",
+    "url": "/computing/computer-programming/programming/logic-if-statements/pp/project-magic-8-ball"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**Subscribe?\nhttps://www.khanacademy.org/computer-programming/subpage-for-the-multiverse-hero/4953095865843712**/\n// Variables\nvar answer = floor(random(1, 5));\nvar fade = 0;\nvar eZ = 0;\n// The Draw Function\ndraw = function() {\nfill(0, 0, 0);\nellipse(200, 200, 375, 375);\nfill(60, 0, 255);\ntriangle(200, 104, 280, 280, 120, 280);\nfill(255, 255, 255);\nif (answer === 1){\n    textSize(20);\n    fill(255, 0, 0, fade);\n    fade++;\n    text(\"It seem\\ns you ha\\nve run out\\nof luck\", 167, 200);\n    fill(255, 0, 0);\n    ellipse(0, 0, eZ, eZ);\n    eZ += 1;\n}\nif (answer === 2){\n    \n    fill(255, 0, 255, fade);\n    fade++;\n    text(\"Better\\nnot tell \\nyou now\", 167, 200);\n    \n}\nif (answer === 3){\n    \n    fill(0, 0, 0, fade);\n    fade++;\n    text(\"Cannot\\n predict now\", 167, 200);\n    \n}\nif (answer === 4){\n    \n    fill(0, 0, 0, fade);\n    fade++;\n    text(\"It is certain\", 167, 200);\n    \n}\n\n// The Back\nfill(143, 0, 0);\nnoStroke();\nellipse(200, 350, 100, 50);\n// The Eyeball(Time Stone) \nfill(0, 184, 58);\nellipse(200, 350, 50, 50);};",
+    "configVersion": 4,
+    "created": "2021-08-17T14:19:08.62958Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "6530622558257152"
+  },
+  "slug": "the-eye-of-agamotto-predicts-the-future",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "The Eye of Agamotto Predicts the Future!",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "x7323ca45",
+    "kaLocale": "en",
+    "nodeSlug": "logic-if-statements",
+    "relativeUrl": "/computing/computer-programming/programming/logic-if-statements",
+    "slug": "logic-if-statements",
+    "translatedTitle": "Logic and if Statements"
+  },
+  "translatedTitle": "The Eye of Agamotto Predicts the Future!",
+  "upVoted": false,
+  "url": "/computer-programming/the-eye-of-agamotto-predicts-the-future/5597846795403264",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

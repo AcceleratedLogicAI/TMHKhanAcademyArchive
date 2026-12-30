@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2017-11-16T09:09:24.51547Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_233021907329429657855338",
+    "kaid": "kaid_233021907329429657855338",
+    "nickname": "Mary Rose Cook",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/maryrosecook/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-science/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5786985227026432",
+  "imagePath": "/computer-programming/spin-off-of-project-recursive-art/5786985227026432/5632984900173824.png",
+  "isOwner": false,
+  "isProjectOrFork": true,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJz2t-ejCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Project: Recursive art",
+    "url": "/computer-programming/project-recursive-art/6665781324021760"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var randomColor = function() {\n    return color(random(0, 255), random(0, 255), random(0, 255));\n};\n\nvar drawRandomShape = function(x, y, size) {\n    if (size > 20) {\n        ellipse(x, y, size, size);\n    } else {\n        rect(x - size / 2, y - size / 2, size, size);\n    }\n};\n\nvar drawShape = function(x, y, size, xOffset, yOffset) {\n    stroke(randomColor());\n    drawRandomShape(x, y, size);\n    \n    var newSize = size / 1.4;\n    if (newSize >= 2) {\n        drawShape(x - xOffset / 2, \n                  y - yOffset, \n                  newSize, \n                  xOffset - newSize, \n                  yOffset - newSize);\n        drawShape(x - xOffset, \n                  y - yOffset / 2, \n                  newSize, \n                  xOffset + newSize, \n                  yOffset + newSize);\n    }\n};\n\nnoFill();\ndrawShape(width/2, height/2, 80, 0, 0);\n",
+    "configVersion": 3,
+    "created": "2017-11-22T08:35:38.59294Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5632984900173824"
+  },
+  "slug": "spin-off-of-project-recursive-art",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 5,
+  "title": "Spin-off of \"Project: Recursive art\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xdb0785c4",
+    "kaLocale": "en",
+    "nodeSlug": "recursive-algorithms",
+    "relativeUrl": "/computing/computer-science/algorithms/recursive-algorithms",
+    "slug": "recursive-algorithms",
+    "translatedTitle": "Recursive algorithms"
+  },
+  "translatedTitle": "Spin-off of \"Project: Recursive art\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-project-recursive-art/5786985227026432",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

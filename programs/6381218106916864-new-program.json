@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-08-26T14:49:39.811772Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6381218106916864",
+  "imagePath": "/computer-programming/new-program/6381218106916864/5948613834260480.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3z8fWqCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "draw = function() {\n// One Eyed\nvar oneEyed = function(x, y){\npushMatrix();\ntranslate(x, y);\nnoStroke();\n// Body\nfill(238, 255, 0);\nrect(20, 20, 40, 70, 20);\n// Hands\nrect(55, 50, 20, 10, 20);\nrect(5, 50, 20, 10, 20);\nfill(0, 0, 0);\nrect(70, 50, 5, 10, 20);\nrect(5, 50, 5, 10, 20);\n// Goggles\nfill(255, 255, 255);\nstrokeWeight(4);\nstroke(130, 130, 130);\nellipse(40, 40, 20, 20);\nnoStroke();\nfill(0, 0, 0);\nellipse(40, 40, 5, 5);\n// Feet\nfill(0, 230, 255);\nrect(20, 80, 15, 20, 20);\nrect(45, 80, 15, 20, 20);\n// Suspenders\nrect(20, 70, 40, 20);\nstroke(0, 225, 255);\nstrokeWeight(6);\nline(30, 70, 25, 45);\nline(50, 70, 55, 45);\npopMatrix();\n\n};\n// Two-Eyed\nvar twoEyed = function(x, y){\npushMatrix();\ntranslate(x, y);\nnoStroke();\n// Body\nfill(238, 255, 0);\nrect(20, 20, 40, 70, 20);\n// Hands\nrect(55, 50, 20, 10, 20);\nrect(5, 50, 20, 10, 20);\nfill(0, 0, 0);\nrect(70, 50, 5, 10, 20);\nrect(5, 50, 5, 10, 20);\n// Goggles\nfill(255, 255, 255);\nstrokeWeight(4);\nstroke(130, 130, 130);\nellipse(30, 40, 15, 15);\nellipse(50, 40, 15, 15);\nnoStroke();\nfill(0, 0, 0);\nellipse(30, 40, 5, 5);\nellipse(50, 40, 5, 5);\n// Feet\nfill(0, 225, 255);\nrect(20, 80, 15, 20, 20);\nrect(45, 80, 15, 20, 20);\n// Suspenders\nrect(20, 70, 40, 20);\nstroke(0, 225, 255);\nstrokeWeight(6);\nline(30, 70, 25, 55);\nline(50, 70, 55, 55);\npopMatrix();\n};\n// The First Scene\n\n// Background\nbackground(97, 218, 255);\nnoStroke();\n// Ground\nfill(10, 199, 0);\nrect(0, height/2, width, height/2);\n// Minions\ntwoEyed(20, 181);\noneEyed(137, 181);\n// LInes\n\n};\n",
+    "configVersion": 4,
+    "created": "2021-08-26T15:43:37.196286Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5948613834260480"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/6381218106916864",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

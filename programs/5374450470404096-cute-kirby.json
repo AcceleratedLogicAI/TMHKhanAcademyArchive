@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-22T22:19:59.09608Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_410930663650820568137353",
+    "kaid": "kaid_410930663650820568137353",
+    "nickname": "Hax",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/HackRabbit35/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5374450470404096",
+  "imagePath": "/computer-programming/cute-kirby/5374450470404096/4924893928275968.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJuZjIHGCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//Finally finished!\n\nbackground(255, 214, 245);\n\n//a few stars\nimage(getImage(\"cute/Star\"), 217, 68, 96, 154);\nimage(getImage(\"cute/Star\"), 198, -38, 40, 80);\nimage(getImage(\"cute/Star\"), 118, 100, 40, 80);\n//some clouds\nfill(255, 255, 255);\nnoStroke();\nellipse(163, 231, 100, 100);\nellipse(207, 239, 100, 100);\nstrokeWeight(3);\nstroke(255, 168, 196);\nfill(255, 255, 255);\narc(130, 185, 56, 52, 122, 321);\narc(129, 219, 57, 52, 105, 243);\narc(140, 255, 57, 52, 56, 228);\narc(176, 279, 57, 52, 1, 195);\narc(222, 279, 57, 52, -18, 186);\narc(253, 262, 57, 52, -71, 162);\narc(277, 215, 58, 63, -97, 174);\n//more stars\nimage(getImage(\"cute/Star\"), 89, 133, 50, 90);\nimage(getImage(\"cute/Star\"), 284, 181, 30, 70);\nimage(getImage(\"cute/Star\"), 142, 247, 50, 90);\nimage(getImage(\"cute/Star\"), 70, 328, 30, 70);\n//Body\nstroke(255, 133, 200);\nstrokeWeight(3);\nfill(255, 219, 247);\nellipse(200, 200, 118, 118);\n//cheeks\nfill(252, 154, 213);\nellipse(174, 210, 15, 10);\nellipse(226, 210, 15, 10);\n//arms\nfill(255, 219, 247);\narc(144, 201, 50, 50, 82, 276);\narc(256, 201, 50, 50, 264, 459);\n//feet\nstroke(255, 102, 150);\nfill(255, 138, 179);\nellipse(158, 232, 42, 53);\nellipse(241, 232, 42, 53);\n//eyes\nstroke(0, 0, 0);\nfill(23, 23, 23);\nellipse(183, 191, 10, 21);\nellipse(219, 191, 10, 21);\n//mouth\nfill(0, 0, 0);\narc(201, 209, 24, 4, 361, 541);\n//more clouds\nstrokeWeight(3);\nstroke(255, 168, 196);\nfill(255, 255, 255);\narc(171, 260, 50, 47, 166, 361);\nnoStroke();\narc(32, 51, 58, 63, 179, 361);\narc(77, 51, 58, 42, 179, 361);\narc(382, 51, 84, 86, 179, 361);\narc(324, 52, 58, 63, 179, 361);\narc(5, 268, 58, 63, 179, 361);\narc(59, 268, 58, 34, 179, 361);\narc(328, 326, 58, 92, 179, 361);\narc(288, 326, 59, 68, 179, 361);\narc(371, 326, 59, 68, 179, 361);\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n//you found me! Heres the code! 20exz89",
+    "configVersion": 4,
+    "created": "2024-07-22T22:19:58.925834Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "4924893928275968"
+  },
+  "slug": "cute-kirby",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 10,
+  "title": "Cute Kirby!",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Cute Kirby!",
+  "upVoted": false,
+  "url": "/computer-programming/cute-kirby/5374450470404096",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

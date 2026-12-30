@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-08T20:13:28.683452Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6425492345765888",
+  "imagePath": "/computer-programming/collision-template/6425492345765888/4543393059749888.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJumuP60Cww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Game WIP",
+    "url": "/computer-programming/game-wip/5149904574267392"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\nStarted 7/8/24\n**/\n// Variables\nframeRate(60);\nvar rightPressed = false;\nvar leftPressed = false;\nvar upPressed = false;\nvar downPressed = false;\nvar keys = [];\n// Variables for player\nvar charSpeed = 2;\nvar charX = 177;\nvar charY = 145;\nvar charW = 20;\nvar charH = 20;\n// Variables for Collisions\nvar colW = 90;\nvar colH = 40;\nvar colX = 200;\nvar colY = 200;\n\n// Draw\ndraw = function() {\n    // Checks if a key is pressed.\n    keyPressed = function() {keys[keyCode] = true;};\n   keyReleased = function(){keys[keyCode] = false;};\n    background(255, 0, 0);\n    noStroke();\n    // Movement Ifs\n    \n    if (keys[UP] === true) {\n        upPressed = true;\n    } else {\n        upPressed = false;\n    }\n    \n    if (keys[DOWN] === true) {\n        downPressed = true;\n    } else {\n        downPressed = false;\n    }\n    \n    if (keys[LEFT] === true) {\n        leftPressed = true;\n    } else {\n        leftPressed = false;\n    }\n    \n    if (keys[RIGHT] === true) {\n        rightPressed = true;\n    } else {\n        rightPressed = false;\n    }\n    //Movement\n    if (upPressed === true){\n        charY -= charSpeed;\n    }\n    if (downPressed === true){\n        charY += charSpeed;\n    }\n    if (rightPressed === true){\n        charX += charSpeed;\n    }\n    if (leftPressed === true){\n        charX -= charSpeed;\n    }\n  \n    // TOP\n    if (charY + charH >= colY &&  charY + charH <= colY + charSpeed &&  charX + charW >= colX && charX <= colX + colW){\n        charY = colY - charH;\n    } else {\n        charSpeed = 2;\n    }\n    // Bottom\n    if (charY >= colY + colH && charY <= colY + colH && charX + charW >= colX && charX <= colX + colW){\n        charY = colY + colH+charSpeed;\n    } else {\n        charSpeed = 2;\n    }\n    // Left\n    if (charX + charW >= colX &&  charX + charW <= colX + charSpeed &&  charY + charH >= colY && charY <= colY + colH){\n        charX = colX - charW;\n    } else {\n        charSpeed = 2;\n    }\n    // Right\n    if (charX >= colX + colW && charX <= colX + colW && charY + charH >= colY && charY <= colY + colH){\n        charX = colX + colW + charSpeed;\n    } else {\n        charSpeed = 2;\n    }\n    // Character\n    fill(0, 0, 0);\n    rect(charX, charY, charW, charH);\n    fill(255, 255, 255);\n    // Collision rects\n    rect(colX, colY, colW, colH);\n    rect(colX, colY, colW, colH);\n    \n\n};\n",
+    "configVersion": 0,
+    "created": "2024-08-07T19:12:56.910355Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "4543393059749888"
+  },
+  "slug": "collision-template",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "Collision Template",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Collision Template",
+  "upVoted": false,
+  "url": "/computer-programming/collision-template/6425492345765888",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

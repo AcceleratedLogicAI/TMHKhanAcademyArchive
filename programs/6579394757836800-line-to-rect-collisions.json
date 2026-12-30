@@ -1,0 +1,74 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-12-21T15:23:29.037512Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6579394757836800",
+  "imagePath": "/computer-programming/line-to-rect-collisions/6579394757836800/4993378292908032.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIO7y_3XCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Spin-off of \"New program\"",
+    "url": "/computer-programming/spin-off-of-new-program/5318097047175168"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n * sub?\n * https://www.khanacademy.org/computer-programming/subpage-for-the-multiverse-hero/4953095865843712\nNote: charY - colY = the top\ncharY = the bottom\n12/17/21\nAfter A month of hard work I made it!!!!!!!!!!!!**/\n// Vars\nvar scene = 2;\nvar charX = 580;\nvar charY = 20;\nvar health = 10;\nvar colX = 100;\nvar colY = 100;\nvar colW = 2;\nvar colH = 2;\nvar col = function(colX, colY){\n    fill(0, 0, 0);\n        rect(colX, colY, colW, colH);\n    // Top\n    if (charY >= colY - colH && charY <= colY - colH + 1 && charX >= colX - colW && charX <= colX  + colW){\n        charY = colY - colH;\n    }\n    // Bottom\n    if (charY <= colY + colH && charY >= colY + colH - 1 && charX >= colX - colW && charX <= colX  + colW){\n        charY = colY + colH;\n    }\n    // Left\n    if (charX >= colX - colW && charX <= colX - colW + 1 && charY >= colY - colH && charY <= colY + colH){\n        charX = colX - colW;\n    }\n    // Right\n    if (charX <= colX + colW && charX >= colX + colW - 1 && charY >= colY - colH && charY <= colY + colH){\n        charX = colX + colW;\n    }\n    };\nvar bean = function(x, y, flip, r, g, b){\n// The Body\npushMatrix();\ntranslate(x, y);\nscale(flip, 1);\n// Body\nfill(r, g, b); // put in the vars here\nstroke(0, 0, 0);\nstrokeWeight(5);\nrect(0, 0, 40, 60, 20);\n// Feet\nfill(r - 30, g - 30, b - 30); // Put in 30 Darker var\nrect(0, 40, 15, 40, 20);\nrect(25, 40, 15, 40, 20);\n/**The Over**/\n// Body\nnoStroke();\nfill(r, g, b); // put in the vars here\nrect(0, 0, 40, 60, 20);\n// Feet\nfill(r - 30, g - 30, b -30); // Put in 30 Darker var\nrect(0, 40, 15, 40, 20);\nrect(25, 40, 15, 40, 20);\n// Shading\nrect(10, 5, 30, 55, 20);\n// Glass\nstroke(0, 0, 0);\nfill(0, 113, 148);\nrect(10, 10, 40, 20, 20);\nfill(115, 222, 255);\nnoStroke();\nrect(20, 12.5, 30, 10, 20);\nfill(255, 255, 255);\nrect(30, 12.5, 15, 5, 20);\npopMatrix();};\n// Draw Function\ndraw = function() {\n   \n    background(158, 158, 158);\n    noStroke();\n    // Char Stuff\n    fill(255, 255, 255);\n    bean(width/2, height/2, 1, 100, 100, 100);\n    if (keyIsPressed && keyCode === UP){\n        charY = charY + 0.9999;\n    }\n    \n    if (keyIsPressed && keyCode === LEFT){ \n        charX = charX + 0.9999;\n    }\n    if (keyIsPressed && keyCode === RIGHT){\n        charX = charX - 0.9999;\n    }\n    if (keyIsPressed && keyCode === DOWN){\n        charY = charY - 0.9999;\n    }\n    pushMatrix();\n    translate(charX, charY);\n    for (var i = 0; i <= 600; i++){\n    col(i, i);}\npopMatrix();\n};\n",
+    "configVersion": 4,
+    "created": "2021-12-21T16:23:41.837777Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        16,
+        35
+      ],
+      [
+        36,
+        70
+      ]
+    ],
+    "id": "4993378292908032"
+  },
+  "slug": "line-to-rect-collisions",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 2,
+  "title": "Line to Rect Collisions",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Line to Rect Collisions",
+  "upVoted": false,
+  "url": "/computer-programming/line-to-rect-collisions/6579394757836800",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

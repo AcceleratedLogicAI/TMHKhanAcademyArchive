@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-01-13T16:37:21.639068Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_179150728161371935159799",
+    "kaid": "kaid_179150728161371935159799",
+    "nickname": "SecretCoder",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/secretcoder.ka/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6358755182690304",
+  "imagePath": "/computer-programming/darth-maul-art/6358755182690304/6489839802302464.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIP_kOilCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n * Darth Maul (Art)\n * \n * Based on: https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.lego.com%2Fsv-se%2Fproduct%2Fstar-wars-the-sith-31200&psig=AOvVaw0g-ks6GG0gJ3BHHXVV0cDU&ust=1642182704273000&source=images&cd=vfe&ved=0CAsQjRxqFwoTCMjqubilr_UCFQAAAAAdAAAAABAD\n * \n * \n * Darth Vader (Art) : https://www.khanacademy.org/computer-programming/darth-vader-art/5589061374885888\n * \n * Kylo Ren (Art) : https://www.khanacademy.org/computer-programming/kylo-ren-art/5273531572076544\n**/\n\nvar mode = 0; // 0 is circular, 1 is rectangular\n\nnoStroke();\nellipseMode(CORNER);\n\nvar x = 8;\nvar y = 8;\nvar s = round(400/48);\nvar data = [\n    \"6666115615511111111111111111111111111115516bbaa8\",\n    \"666111515511111c61111111116cbcc111111111516bbaa8\",\n    \"6661156551111ccc6661111116cbbbbcc1111111151bbaa8\",\n    \"661115151111ccccc611611666cbbbbbcc111111151baaa8\",\n    \"66111651111ccccccc6616116cbbbbbbbcc111c1155bbaa8\",\n    \"661161511cccccccbc6661666baabbbbbbcc1111115bbaa8\",\n    \"6111651111cccccbbbc66666baaaabb6bbcc1c1c115bbaa8\",\n    \"61616511c6166cbbbbb66666aaa9aa6b61bc111c115bbaa8\",\n    \"11115111ccc666bbbbba666baa9996abbb1cc111c1cbaa88\",\n    \"11615111ccccb66bbbaaa66aaa9966aabbbcc1c111bbaa88\",\n    \"61165111cccca666baaaa6baa999669abbbbc11c1ccbaa88\",\n    \"16161111cccb9666baa996aaa996669aabbbc11ccbcbaa88\",\n    \"1116111c1cca9b66ba9996aa999ccc99abbbc1c1ccbbaa88\",\n    \"1116161cccca996cba9996aa999ccc99abbb111ccccbaa88\",\n    \"11661111cc16bbcc6ac996aa99966699aabb211cccbbaa87\",\n    \"11161111cbbb6bb66a9c91a998666a99aab1111cccbbaa87\",\n    \"61661111cbbaaab666a9c1a9986a6999aab121ccccbbaa87\",\n    \"116611111bbba6abb66aa1a999a69996a611111cbcbbaa87\",\n    \"6166161b1166aa6a9b66a1a9966999666111211cccbbaa87\",\n    \"6666111ba116666669996aa9a699666111111111ccbbaa87\",\n    \"6166111ba118911666996169666691185111111ccbbba887\",\n    \"6161111bc1118984111111cc111489811111111ccbbaa887\",\n    \"6661111c1111111111111bbbb11111111111211ccbbaa887\",\n    \"6661111cc11111111111ca99bb111111661b211cbbbaa877\",\n    \"6161111c11111ba9911cb169abbbaa11111b2111cbaaa877\",\n    \"66611111c1bbba99991ca6969abb999aab11111cbbbaa877\",\n    \"6661111111bbbaa99acba6699aa1198aabb1111cbbaaa877\",\n    \"66611111111bbaaa111baa99991119aabb11111cbbaaa877\",\n    \"66611111111bbbb111bba199991111aab1111c1cbaaaa877\",\n    \"66611611b111bb1111bba1199891111b11a1111bbbaaa877\",\n    \"66111611cb11bb1111bba1919791a11111a11cccbbaa8877\",\n    \"66116611cb11b111116ba1197911aa111aa111cbbbaa8877\",\n    \"661166111bb111111116ba199111aaa1aaa11cccbaaa8877\",\n    \"661166611bb1111a11116b991ba19aaaaa111ccbbbaa8777\",\n    \"661166611bbb11a111111111ba11aa1aaa111cbcbbaa8777\",\n    \"6611661111bbbbb11111abbba11aa11aaa111ccbbaaa8777\",\n    \"6611666111bbbb111111199a1111111aa1b1cccbbaaa8777\",\n    \"66116616111bb11111111111111cc11ab111bcbbbaaa8777\",\n    \"66116616111bb11111b1959952bc111b1111cccbaaa88777\",\n    \"661166111112b111b1bc11122ba111b11111bcbbbaa88777\",\n    \"661166616111b111bb1bb666aa1bc111b11b1ccbaaa88777\",\n    \"66116661111111111bb1111111bb1111b111bcbbaaa88777\",\n    \"611161111111111111bbbb1bbbbb111a11111cbbaaa87777\",\n    \"611111111111211111bb11111aa111ab1211cbbbaaa87777\",\n    \"6111111111211611111bbb1aaa1111a1121b1cbbaaa87777\",\n    \"6111111111211211111bb111aa111121c211cbabaa887777\",\n    \"6111111111b11166111bb111aa111a11221c1cbbaa887777\",\n    \"6111111111bb111211bb11111aa1b11c2211cbbaaa887777\"\n];\nvar colors = {\n    \"1\": color(0, 0, 0),\n    \"2\": color(68, 63, 58),\n    \"3\": color(102, 101, 97),\n    \"4\": color(168, 166, 163),\n    \"5\": color(108, 134, 157),\n    \"6\": color(0, 53, 91),\n    \"7\": color(255, 255, 255),\n    \"8\": color(255, 243, 115),\n    \"9\": color(238, 117, 0),\n    \"a\": color(215, 0, 8),\n    \"b\": color(131, 16, 16),\n    \"c\": color(63, 27, 12)\n};\n\nbackground(0);\nfor (var row = 0; row < data.length; row++) {\n    for (var col = 0; col < data[row].length; col++) {\n        var char = data[row][col];\n        \n        if (mode === 0) {\n            fill(colors[char]);\n            ellipse(x + (col * s), y + (row * s), s, s);\n        } else if (mode === 1) {\n            fill(colors[char]);\n            rect(x + (col * s), y + (row * s), s, s);\n        }\n    }\n}",
+    "configVersion": 4,
+    "created": "2022-01-16T15:31:35.741029Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "6489839802302464"
+  },
+  "slug": "darth-maul-art",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 26,
+  "title": "Darth Maul (Art)",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Darth Maul (Art)",
+  "upVoted": false,
+  "url": "/computer-programming/darth-maul-art/6358755182690304",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

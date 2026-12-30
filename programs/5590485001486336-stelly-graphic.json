@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2023-12-13T18:09:14.24266Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5590485001486336",
+  "imagePath": "/computer-programming/stelly-graphic/5590485001486336/5361853298556928.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIvFw5D3CQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Sub or no cookie\n//https://www.khanacademy.org/computer-programming/subpage-for-the-multiverse-hero/4953095865843712\n// To be honest, I don't see why it looks sad.\nnoStroke();\npushMatrix();\ntranslate(200, 100);\nscale(2);\n// Star\nfill(174, 211, 217);\nquad(0, 0, -50, 20, 0, 40, 50, 20);\ntriangle(-25, 20, 0, -25, 25, 20);\ntriangle(-25, 20, -25, 70, 20, 20);\ntriangle(-25, 20, 25, 70, 20, 20);\n// Eyes\nfill(255, 255, 255);\nellipse(-10, 20, 15, 15);\nellipse(10, 20, 15, 15);\n// Pupils\nfill(0, 0, 0);\narc(17, 20, 11, 12.5, 100, 260);\narc(-3, 20, 11, 12.5, 100, 260);\n// Lines\nstroke(3, 82, 135);\nstrokeWeight(2);\nnoFill();\narc(-10, 50, 46, 20, -125, -12);\narc(-10, 55, 37, 20, -136, -73);\narc(-15, 61, 37, 20, -118, -74);\narc(-10, 65, 37, 20, -136, -100);\nline(-20, 63, -24, 59);\nline(-24, 63, -16, 59);\narc(14, 50, 17, 10, -160, -22);\narc(18, 56, 14, 10, -160, -47);\narc(17, 53, 18, 10, -160, -47);\npopMatrix();\n",
+    "configVersion": 0,
+    "created": "2024-02-02T18:42:13.624798Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5361853298556928"
+  },
+  "slug": "stelly-graphic",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 19,
+  "title": "Stelly [GRAPHIC]",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Stelly [GRAPHIC]",
+  "upVoted": false,
+  "url": "/computer-programming/stelly-graphic/5590485001486336",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

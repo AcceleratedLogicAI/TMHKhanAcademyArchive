@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-05-12T21:59:15.436971Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5571818841030656",
+  "imagePath": "/computer-programming/dynithium-logo/5571818841030656/4631284756627456.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJfWovHyCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var dynithiumLogo = function(x, y) {\npushMatrix();\ntranslate(x, y);\nstrokeWeight(5);\n// D\nline(0, 0, 0, 60);\nline(20, 20, 0, 60);\nline(0, 0, 20, 0);\nline(20, 20, 20, 0);\n\n// y\nline(25, 40, 35, 60);\nline(45, 40, 25, 80);\n\n// n\nline(55, 60, 55, 40);\nline(55, 40, 70, 40);\nline(70, 60, 70, 40);\n// i\nline(80, 60, 80, 50);\nline(80, 40, 80, 40);\n// t\nline(95, 60, 95, 40);\nline(100, 50, 90, 50);\n// h\nline(110, 60, 110, 40);\nline(110, 50, 120, 50);\nline(120, 50, 120, 60);\n// i \nline(130, 60, 130, 50);\nline(130, 40, 130, 40);\n// u\nline(140, 60, 140, 40);\nline(155, 60, 140, 60);\nline(155, 60, 155, 40);\n// u\nline(140, 60, 140, 40);\nline(155, 60, 140, 60);\nline(155, 60, 155, 40);\n// m\nline (165, 40, 165, 60);\nline (165, 40, 175, 60);\nline (185, 40, 175, 60);\nline (185, 40, 185, 60);\npopMatrix();\n\n};\ndynithiumLogo(20, 20);",
+    "configVersion": 0,
+    "created": "2026-05-12T23:34:52.067298Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "4631284756627456"
+  },
+  "slug": "dynithium-logo",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "Dynithium Logo",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Dynithium Logo",
+  "upVoted": false,
+  "url": "/computer-programming/dynithium-logo/5571818841030656",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

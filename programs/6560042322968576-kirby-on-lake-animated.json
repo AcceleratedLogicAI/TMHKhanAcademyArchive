@@ -1,0 +1,77 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-14T22:30:58.755794Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1059692776362521321530641",
+    "kaid": "kaid_1059692776362521321530641",
+    "nickname": "rubix",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/RubixArrow21/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6560042322968576",
+  "imagePath": "/computer-programming/kirby-on-lake-animated/6560042322968576/4673426079825920.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2CrsrTCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n/*\n\nhello, i'm ra21!\ni hope you enjoy the graphic :)\nas an explanation, i just got two vaccines today and i'm not feeling great ;_; so i made a lil kirby picture because yes\n\nnote: if you're feeling stressed out, i recommend breathing to kirby's moving hehehhehehe\n(but only on like, a pc because the animation is wayyy slowed down on other devices and i don't want you dying)\n\nsubpage: https://www.khanacademy.org/computer-programming/interactive-subpage/5287563625447424\n\npoke-series (* means animated):\n1. pika in rain*\n   https://www.khanacademy.org/computer-programming/pika-in-rain/4908593394434048\n2. kirby & ditto\n   https://www.khanacademy.org/computer-programming/kirby-ditto/5980220433580032\n3. pika nest [simple animation]*\n   https://www.khanacademy.org/computer-programming/pika-nest-simple-animation/6172396681641984\n4. this program lol*\n\naye 90 votes? what the bean?!\n\n*/\n\nvar y = 0;\n\nvar floatie = function() {\n\n    noStroke();\n    fill(134, 190, 222);\n    ellipse(145, 185, 115, 95); // float shadow - y doesn't change\n\n    stroke(77, 73, 100);\n    strokeWeight(3);\n    fill(148, 108, 170);\n    \n    ellipse(150, sin(y) * 3 + 177, 115, 95); // float base [shadow]\n    \n    fill(235, 146, 178);\n    noStroke();\n    ellipse(152, sin(y) * 3 + 175, 105, 85); // float light part\n    \n    stroke(255, 255, 255);\n    noFill();\n    arc(151, sin(y) * 3 + 165, 85, 70, 0, 76); // float highlight pt 1sin(y) * 3 + \n    arc(151, sin(y) * 3 + 165, 85, 70, 84, 86); // float highlight pt 2\n\n};\nvar tree = function(x, y, sx, sy, r, fc, sc, sw) {\n\n    pushMatrix();\n    pushStyle();\n    translate(x, y);\n    \n    scale(sx, sy);\n    rotate(r);\n    fill(fc);\n    stroke(sc);\n    strokeWeight(sw);\n    \n    // tree base\n    ellipse(160, 200, 190, 190);\n    ellipse(232, 107, 170, 170);\n    ellipse(139, 112, 40, 30);\n    \n    // cover up\n    noStroke();\n    ellipse(165, 199, 190, 190);\n    ellipse(232, 112, 170, 170);\n    \n    popStyle();\n    popMatrix();\n\n};\nvar dock = function() {\n    \n    pushMatrix();\n    noStroke();\n    rotate(-15);\n    \n    fill(134, 190, 222);\n    rect(182, 585, 285, 160, 15); // dock shadow\n    \n    stroke(77, 73, 100);\n    strokeWeight(3);\n    fill(224, 172, 105);\n    rect(190, 580, 285, 160, 15); // dock body\n    \n    noStroke();\n    fill(236, 188, 139);\n    rect(193, 620, 275, 40); // dock stripe 1\n    rect(193, 700, 275, 40); // dock stripe 2\n    popMatrix();\n\n};\n\ndraw = function() {\n    \n    background(154, 235, 246);\n    y += 1;\n    \n    floatie();\n    \n    stroke(77, 73, 100);\n    strokeWeight(3);\n    \n    fill(234, 168, 194);\n    arc(175, sin(y) * 3 + 176, 30, 30, 24, 125); // right arm pt 1\n    arc(166, sin(y) * 3 + 172, 50, 50, -49, 23); // right arm pt 2\n    \n    ellipse(150, sin(y) * 3 + 150, 80, 80); // kirby's body shadow\n    \n    arc(139, sin(y) * 3 + 191, 30, 30, 0, 91); // left arm pt 1\n    arc(139, sin(y) * 3 + 181, 50, 50, 90, 204); // left arm pt 2\n    \n    noStroke();\n    arc(138, sin(y) * 3 + 186, 30, 30, -105, 91); // covering up some left arm\n    \n    fill(245, 213, 226);\n    ellipse(152, sin(y) * 3 + 148, 70, 70); // kirby's body - light\n    \n    fill(247, 107, 180);\n    ellipse(142, sin(y) * 3 + 174, 20, 15); // left blush\n    \n    pushMatrix();\n    rotate(-25);\n    ellipse(92, sin(y) * 3 + 225, 17, 13); // right blush\n    popMatrix();\n    \n    stroke(77, 73, 100);\n    strokeWeight(8);\n    noFill();\n    \n    arc(51, sin(y) * 3 + 174, 200, 200, -10, 0); // left eye\n    arc(71, sin(y) * 3 + 178, 200, 200, -15, -5); // right eye\n    \n    stroke(255, 255, 255);\n    strokeWeight(4);\n    \n    arc(51, sin(y) * 3 + 174, 200, 200, -10, -7); // left eye highlight\n    arc(71, sin(y) * 3 + 178, 200, 200, -15, -12); // right eye highlight\n    \n    strokeWeight(3); // commence the watery highlights!\n    arc(150, sin(y) * 3 + 177, 130, 110, 23, 55);\n    arc(150, sin(y) * 3 + 177, 130, 110, -4, 9);\n    arc(150, sin(y) * 3 + 177, 130, 110, 98, 144);\n    arc(150, sin(y) * 3 + 177, 140, 120, 67, 103);\n    arc(150, sin(y) * 3 + 177, 140, 120, -19, 16);\n    arc(150, sin(y) * 3 + 177, 140, 120, 121, 163);\n    \n    dock();\n    tree(299 + sin(y - 10) * 5, 370, 1.55, 1.55, 0, color(0, 0, 0, 30), color(0, 0, 0, 10), 2);\n    tree(307 + sin(y - 10) * 5, 367, 1.55, 1.55, 0, color(158, 241, 196), color(77, 73, 100), 2);\n    \n};\n\n// if you saw this, feel free to end your comment with your summer plansss :DD yes summerrr",
+    "configVersion": 4,
+    "created": "2021-06-24T03:10:09.722122Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        27,
+        48
+      ],
+      [
+        49,
+        74
+      ],
+      [
+        75,
+        95
+      ],
+      [
+        97,
+        155
+      ]
+    ],
+    "id": "4673426079825920"
+  },
+  "slug": "kirby-on-lake-animated",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 103,
+  "title": "kirby on lake [animated]",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "kirby on lake [animated]",
+  "upVoted": false,
+  "url": "/computer-programming/kirby-on-lake-animated/6560042322968576",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

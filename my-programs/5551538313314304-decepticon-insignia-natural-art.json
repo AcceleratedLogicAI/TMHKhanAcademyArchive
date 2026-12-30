@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-28T16:29:01.458159Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 500,
+  "hideFromHotlist": false,
+  "id": "5551538313314304",
+  "imagePath": "/computer-programming/decepticon-insignia-natural-art/5551538313314304/5693377829879808.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3og6PuCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/** \nBefore you go saying that the art is uneven, it's supposed to be like that. If everything was even, the world would never grow, ad we'll all be stuck with the current technology forever. We'll never find an habitable planet and we'll never have fun. \nStart 5/28/2021\nFinish 5/28/2021*/\n// Setup\nframeRate(40);\n// The Variables\nvar g = 255;\nvar b = 255;\n// The Draw function\ndraw = function() {\n// The Background\nbackground(255, 255, 255);\n// The Left Mask Part\nfill(106, 45, 163);\nnoStroke();\ntriangle(196, 296, 122, 188, 126, 254);\n// The Right Mask Part\ntriangle(213, 296, 268, 188, 265, 254);\n// The Main Thing\nbeginShape();\nvertex(284, 154);\nvertex(204, 300);\nvertex(77, 107);\nvertex(70, 45);\nvertex(86, 93);\nvertex(143, 100);\nvertex(168, 153);\nvertex(196, 183);\nvertex(216, 157);\nvertex(236, 103);\nvertex(277, 95);\nvertex(295, 42);\nendShape();\n// The Head Piece\nbeginShape();\nvertex(168, 139);\nvertex(144, 35);\nvertex(181, 95);\nvertex(212, 94);\nvertex(248, 30);\nvertex(216, 132);\nvertex(196, 171);\nendShape();\n// The Eyes\nfill(255, g, b);\ntriangle(265, 166, 226, 221, 218, 182);\ntriangle(128, 164, 177, 221, 175, 182);\n\n// The Four Rectangles\npushMatrix();\nrotate(10);\nfill(255, 255, 255);\nrect(132, 103, 50, 5);\nrect(142, 116, 50, 5);\nrotate(-20);\nrect(187, 182, 50, 5);\nrect(194, 170, 50, 5);\npopMatrix();\n// Head thing\ntriangle(194, 137, 200, 110, 184, 109);\n// The Quote\nfill(0, 0, 0);\ntextSize(30);\ntext(\"Decepticons, Transform and Arise!\\n~Megatron\", 20, 394);\n//\ng--;\nb--;\n};\n",
+    "configVersion": 4,
+    "created": "2021-05-31T01:12:26.787649Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5693377829879808"
+  },
+  "slug": "decepticon-insignia-natural-art",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 4,
+  "title": "Decepticon Insignia Natural Art",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Decepticon Insignia Natural Art",
+  "upVoted": false,
+  "url": "/computer-programming/decepticon-insignia-natural-art/5551538313314304",
+  "userAuthoredContentType": "PJS",
+  "width": 500
+}

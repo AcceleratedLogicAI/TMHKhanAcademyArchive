@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-02T03:01:03.392314Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6180355071492096",
+  "imagePath": "/computer-programming/survivio-custom-gun-maker/6180355071492096/5879919340896256.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3kgKD9Cgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var drawKillBill = function(x, y, s) {\npushMatrix();\ntranslate(x, y);\nscale(s);\n// The Big Top Part\nnoFill();\nstrokeWeight(5);\nstroke(0, 0, 0);\nbeginShape();\nvertex(136, 30);\nvertex(434, 30);\nvertex(434, 51);\nvertex(384, 63);\nvertex(120, 61);\nendShape(CLOSE);\n// The Trigger\nellipse(143, 94, 20, 20);\nellipse(143, 130, 10, 10);\nrect(121, 72, 41, 94);\nline(198, 86, 208, 101);\nrect(172, 72, 91, 56);\nrect(183, 85, 63, 28, 20);\n// The Ammo Storage\nquad(340, 72, 306, 72, 322, 141, 356, 141);\n// The Line\n\nline(131, 43, 431, 43);\npopMatrix();\n};\ndrawKillBill(20, 20, 1);\n// The Text\ntextSize(20);\nfill(0, 0, 0);\ntext(\"I can make you your own custom surviv.io - style gun. \\nJust ask me how it will be.\", 20, 235);",
+    "configVersion": 4,
+    "created": "2021-06-11T20:06:35.674977Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        0,
+        28
+      ]
+    ],
+    "id": "5879919340896256"
+  },
+  "slug": "survivio-custom-gun-maker",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 3,
+  "title": "Surviv.io Custom Gun Maker",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Surviv.io Custom Gun Maker",
+  "upVoted": false,
+  "url": "/computer-programming/survivio-custom-gun-maker/6180355071492096",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

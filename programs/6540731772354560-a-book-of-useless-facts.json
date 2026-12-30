@@ -1,0 +1,101 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2023-10-07T13:57:51.240851Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1177900359630066548867079",
+    "kaid": "kaid_1177900359630066548867079",
+    "nickname": "COOLHOPPER",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/KHANMOVIES/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6540731772354560",
+  "imagePath": "/computer-programming/a-book-of-useless-facts/6540731772354560/6671685297946624.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgPPOrJjPCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**A totally random program I made for fun*/\n/**It only took 15mins to finish it.*/\n//THERE ARE LOUD SOUNDS! \nvar currentScene;\nvar drawScene1 = function(){\n    currentScene=1;\n    background(24, 143, 139);\n    fill(51, 99, 171);\n    rect(80,50,430,100);\n    textSize(30);\n    fill(255, 255, 255);\n    text(\"BOOK OF USELESS FACTS!\",100,100);\n    playSound(getSound(\"retro/boom1\"));\n};\nvar drawScene2 = function(){\n    currentScene=2;\n    background(24,143,139);\n    text(\"A dragonfly has a lifespan of 1 day \\nto a few months\",50,100);\n    playSound(getSound(\"retro/laser1\"));\n};\nvar drawScene3=function(){\n    currentScene=3;\n    background(24,143,139);\n    text(\"Only one person in about one hundred \\n million will live to be 116 or older.\",40,100);\n    playSound(getSound(\"retro/laser2\"));\n};\nvar drawScene4=function(){\n    currentScene=4;\n    background(24,143,139);\n    text(\"Slinkies are about 82 feet long.\",100,100);\n};\nvar drawScene5=function(){\n    currentScene=5;\n    background(24,143,139);\n    text(\"Your eyes blink around 20 times a \\n minute.\",50,100);\n    playSound(getSound(\"retro/laser3\"));\n};\nvar drawScene6=function(){\n    currentScene=6;\n    background(24,143,139);\n    text(\"A shrimp's heart is in its head.\",100,100);\n    playSound(getSound(\"retro/laser4\"));\n};\nvar drawScene7=function(){\n    currentScene=7;\n    background(24,143,139);\n    text(\"Now that you know some random facts,\\nit is the end of this random program!\",50,50);\n    playSound(getSound(\"rpg/metal-clink\"));\n};\nvar drawScene8=function(){\n    currentScene=8;\n    background(0, 0, 0);\n    textSize(50);\n    text(\"THE END\",190,300);\n    playSound(getSound(\"rpg/metal-clink\"));\n};\ndrawScene1();\nmousePressed = function(){\n    if(currentScene===1){\n        drawScene2();\n    }\n    else if(currentScene===2){ \n        drawScene3();\n    }\n    else if(currentScene===3){\n        drawScene4();\n    }\n    else if(currentScene===4){\n        drawScene5();\n    }\n    else if (currentScene===5){\n        drawScene6();\n    }\n    else if(currentScene===6){\n        drawScene7();\n    }\n    else if(currentScene===7){\n        drawScene8();\n    }\n    else if(currentScene===8){\n        drawScene1();\n    }\n};\n",
+    "configVersion": 0,
+    "created": "2023-10-13T21:38:25.101097Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        0,
+        1
+      ],
+      [
+        4,
+        13
+      ],
+      [
+        14,
+        19
+      ],
+      [
+        20,
+        25
+      ],
+      [
+        26,
+        30
+      ],
+      [
+        31,
+        36
+      ],
+      [
+        37,
+        42
+      ],
+      [
+        43,
+        48
+      ],
+      [
+        49,
+        55
+      ],
+      [
+        57,
+        82
+      ]
+    ],
+    "id": "6671685297946624"
+  },
+  "slug": "a-book-of-useless-facts",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 20,
+  "title": "A Book Of Useless Facts",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "A Book Of Useless Facts",
+  "upVoted": false,
+  "url": "/computer-programming/a-book-of-useless-facts/6540731772354560",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

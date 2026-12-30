@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-14T18:00:54.502685Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_604185015553843455987612",
+    "kaid": "kaid_604185015553843455987612",
+    "nickname": "sgh07-2026",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/sgh07/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5582969702924288",
+  "imagePath": "/computer-programming/ice-cream-poll-ends-june-14th/5582969702924288/4540548206608384.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgL3v5rX1CQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//If you have any poll requests please leave them in the Tips & Thanks!\n\n    var w = 12;\n    var h = 400;\n    \n    \n    noStroke();\n    fill(255, 0, 238);\n    rect(0,0,12,401);\n    fill(216, 250, 23);\n    rect(12,0,w,h);\n    fill(38, 0, 255);\n    rect(24,0,w,h);\n    fill(0, 255, 30);\n    rect(36,0,w,h);\n    fill(247, 165, 0);\n    rect(48,0,w,h);\n    fill(255, 0, 238);\n    rect(60,0,w,h);\n    fill(216, 250, 23);\n    rect(72,0,w,h);\n    fill(38, 0, 255);\n    rect(84,0,w,h);\n    fill(0, 255, 30);\n    rect(96,0,w,h);\n    fill(247, 165, 0);\n    rect(108,0,w,h);\n    fill(255, 0, 238);\n    rect(120,0,w,h);\n    fill(216, 250, 23);\n    rect(132,0,w,h);\n    fill(38, 0, 255);\n    rect(144,0,w,h);\n    fill(0, 255, 30);\n    rect(156,0,w,h);\n    fill(247, 165, 0);\n    rect(168,0,w,h);\n    fill(255, 0, 238);\n    rect(180,0,w,h);\n    fill(216, 250, 23);\n    rect(192,0,w,h);\n    fill(38, 0, 255);\n    rect(204,0,w,h);\n    fill(0, 255, 30);\n    rect(216,0,w,h);\n    fill(247, 165, 0);\n    rect(228,0,w,h);\n    fill(255, 0, 238);\n    rect(240,0,w,h);\n    fill(216, 250, 23);\n    rect(252,0,w,h);\n    fill(38, 0, 255);\n    rect(264,0,w,h);\n    fill(0, 255, 30);\n    rect(276,0,w,h);\n    fill(247, 165, 0);\n    rect(288,0,w,h);\n    fill(255, 0, 238);\n    rect(300,0,w,h);\n    fill(216, 250, 23);\n    rect(312,0,w,h);\n    fill(38, 0, 255);\n    rect(324,0,w,h);\n    fill(0, 255, 30);\n    rect(336,0,w,h);\n    fill(247, 165, 0);\n    rect(348,0,w,h);\n    fill(255, 0, 238);\n    rect(360,0,w,h);\n    fill(216, 250, 23);\n    rect(372,0,w,h);\n    fill(38, 0, 255);\n    rect(384,0,w,h);\n    fill(0, 255, 30);\n    rect(396,0,w,h);\n    fill(0);\n    ellipse(77,195,100,100);\n    ellipse(195,195,100,100);\n    ellipse(325,195,100,100);\n    \n    fill(0);\n    textSize(40);\n    text(\"POLL:\",20,20,127,71);\n    fill(0, 255, 255);\n    textSize(16);\n    text(\"chocolate brownie\",39,172,64,62);\n    text(\"2\",67,213,64,62);\n    text(\"chocolate and peanut butter\",161,161,101,74);\n    text(\"1\",184,218,64,62);\n    text(\"s'mores\",295,188,71,74);\n    text(\"6\",322,213,71,74);\n    fill(0);\n    textFont(createFont('cursive'));\n    textSize(26);\n    text(\"Which one out of these is your favorite flavor:\",48,74,299,70);\n    text(\"Post your answers in the T&T and I will tally up the results June 14th 2022.\",17,278,258,161);\n\n",
+    "configVersion": 4,
+    "created": "2022-05-04T15:17:35.867745Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "4540548206608384"
+  },
+  "slug": "ice-cream-poll-ends-june-14th",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 13,
+  "title": "Ice cream poll (ends June 14th)",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Ice cream poll (ends June 14th)",
+  "upVoted": false,
+  "url": "/computer-programming/ice-cream-poll-ends-june-14th/5582969702924288",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

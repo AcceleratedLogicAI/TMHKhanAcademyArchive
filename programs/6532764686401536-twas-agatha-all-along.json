@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-06-05T21:33:59.264623Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_403745346995141846794076",
+    "kaid": "kaid_403745346995141846794076",
+    "nickname": "MearvuRae343",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/fantasticgeek28/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6532764686401536",
+  "imagePath": "/computer-programming/twas-agatha-all-along/6532764686401536/6329098209640448.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKP0vLDNCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//and she killed sparky too...\n\n//it looked better in my head\n\n//i know i make too many pixel arts shhhhh\n//they're just too fun\n\n//anyways here ya go\n\n//credit to KWC for the pixel art function.\n\n// CODE { \n\n//background {\nnoStroke();\n//colors\nvar col1 = color(255, 0, 0);\nvar col2 = color(36, 71, 145);\n\nfor(var i = 0; i < width; i++) {\n    fill(lerpColor(col1, col2, i/width));\n    rect(i, 0, i, 400);\n}\n\nfill(255, 0, 0);\nrect(0, 0, 30, 400);\n//}\n\n//glitch things {\nfor(var s = 0; s < 350; s += random(0, 1)) {\n    fill(255, 0, 0);\n    rect(s, random(0, 400), 3, 3);\n}\n//}\n\nvar sketchProc = function () {\n  random(0);\n  colorMode(PConstants.RGB);\n  resetMatrix();\n  scale(3);\n\n  var paintSprite = (\n  function (pixelMap, palette, x, y, pixelSize) {\n    pushMatrix();\n      translate(x, y);\n      scale(pixelSize);\n      strokeWeight(1);\n      var j = pixelMap.length;\n      while (j --> 0) {\n        var i = pixelMap[j].length;\n        while (i --> 0) {\n          var ch = pixelMap[j].charAt(i);\n          if (ch in palette) {\n            stroke(palette[ch]);\n            point(i, j);\n          }\n        }\n      }\n    popMatrix();\n  });\n\n  var char_map = [\n   \n    \"------------6666666666666666------------\",\n    \"-----------6644446666644466666-------------\",\n    \"----------664444666644466555556-------------\",\n    \"---------64444466655666555555566-----------\",\n    \"---------44444465555555555555664--6666------\",\n    \"--------4444444455555555555555646644446-----\",\n    \"------44444444445555555555555564444446---\",\n    \"------444444444445555555555555564444446-\",\n    \"------4444444464555555555555555566444446--\",\n    \"------44445555444221115555554444444644444----------\",\n    \"-----444555554442211111111111111111644444--\",\n    \"-----4445555544422111111111111111111144444---------\",\n    \"-----4455555444421111111111111111111144444--\",\n    \"------4455555544421111111111111111111114444--\",\n    \"------45555555544111111111111111111111144444-\",\n    \"----445555555443111111111111111111111114444--\",\n    \"----445555554433111111111111111111111114444----\",\n    \"----4555555443321114444411111111144441114444-\",\n    \"----4555544433331444111444111111441144414444-\",\n    \"----4555444333314411111111111111111111111444-\",\n    \"----4455444433111111111122211111211111111444-\",\n    \"----4454442331111100000112211112110000011444-\",\n    \"----44444423211110707www3222111211707ww014444--\",\n    \"----44444433221111777ww33222111211777ww11444--\",\n    \"--44444223322211111111122221112111111111144--\",\n    \"--44444223222111111111112222112111111111144--\",\n    \"--44444423222111111111111222111211111111144-\",\n    \"--44444423322211111111111122111211111111144-\",\n    \"-444444443322222211111111113311131111111144-\",\n    \"-4444444443322221111111111311111311111114444-\",\n    \"-4444444443322211111111111311111311111114444-\",\n    \"-4444444445332211111111111131111131111144444-\",\n    \"-444444444523322111111111111221121111114444-\",\n    \"-444444444522333211111111111121211111114444-\",\n    \"-44444444339222332111111111111111111114444-\",\n    \"-444444443392222232111111188888888111144444-\",\n    \"-44444444333922222111111188wwwwww881144444-\",\n    \"444455444433392221111111855555555551144444-\",\n    \"4444554444333392211111111888wwww888114444-\",\n    \"44455544443333392211111111888888881144444-\",\n    \"44445554443333339211111111111111111144444-\",\n    \"444555544433333339211111111111111114444444-\",\n    \"444455554443333333991111111111111144444444\",\n    \"4455555544443333333399111111211124444444444-\",\n    \"444555544444433333333392222222224444444444-\",\n    \"444444444444333333333333333333334444444444-\",\n    \"--444444444ww0000w0w33333333333444444444-\",\n    \"----4444444ww0000w0w080ww3333334444444---\",\n    \"------44444ww0000w0w080ww0000w044444-----\",\n    \"-------wwwww0000w0w080ww0000w0w080-----\"\n  ];\n\n  var color_map = {\n    \"w\": color(255, 255, 255), //white\n    \"0\": color(0, 0, 0), //black\n    \"1\": color(222, 179, 136), //skin light\n    \"2\": color(189, 130, 93), //skin med\n    \"3\": color(171, 104, 77), //skin dark\n    \"4\": color(82, 51, 22), //brown med\n    \"5\": color(51, 32, 15), //brown dark\n    \"6\": color(133, 74, 49), //brown light\n    \"7\": color(6, 87, 82), //teal\n    \"8\": color(179, 23, 23), //red\n    \"9\": color(110, 73, 21)\n   \n  };\n  \n  paintSprite(char_map, color_map, 14, 34, 2);\n};\n\nsketchProc();\n//}\n\n// :D",
+    "configVersion": 4,
+    "created": "2022-06-06T00:33:49.841735Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        11,
+        134
+      ]
+    ],
+    "id": "6329098209640448"
+  },
+  "slug": "twas-agatha-all-along",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 7,
+  "title": "twas agatha all along",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "twas agatha all along",
+  "upVoted": false,
+  "url": "/computer-programming/twas-agatha-all-along/6532764686401536",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

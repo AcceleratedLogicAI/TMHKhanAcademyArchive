@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-10-02T00:52:03.051364Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5292176207888384",
+  "imagePath": "/computer-programming/goo-gun-for-zr/5292176207888384/6646640449798144.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNfXzKazCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// variables\nvar gunX = 180;\nvar gunY = 200;\nvar gunScale = 1.35;\n\n// weapon\nvar drawWeapon = function(x, y, sc, rot) {\n    pushMatrix();\n    translate(x, y);\n    rotate(rot || 0);\n    scale(sc || 1);\n\n    stroke(42, 48, 55);\n    strokeWeight(4);\n    strokeJoin(ROUND);\n    strokeCap(ROUND);\n\n    // pipe\n    fill(50, 62, 74);\n    rect(30, 8, 28, 10, 3);\n\n    // tank\n    pushMatrix();\n    translate(68, 40);\n    rotate(0.38);\n\n    // tank bottom\n    fill(52, 122, 140);\n    rect(-20, 18, 40, 12, 4);\n\n    // tank body\n    fill(158, 224, 52);\n    rect(-20, -16, 40, 17);\n    fill(112, 185, 35);\n    rect(-20, 1, 40, 17);\n    noFill();\n    rect(-20, -16, 40, 34, 4);\n\n    // tank top\n    fill(118, 192, 204);\n    rect(-20, -24, 40, 8, 3);\n    popMatrix();\n\n    // barrel\n    fill(118, 192, 204);\n    rect(40, -32, 60, 16);\n    fill(52, 122, 140);\n    rect(40, -16, 60, 16);\n    noFill();\n    rect(40, -32, 60, 32, 3);\n\n    // nozzle\n    fill(118, 192, 204);\n    rect(100, -30, 16, 10, 2);\n    fill(52, 122, 140);\n    rect(100, -12, 12, 6, 2);\n\n    // handle\n    fill(242, 115, 54);\n    quad(-55, -5, -25, -5, -28, 30, -60, 30);\n    fill(224, 72, 46);\n    quad(-60, 30, -28, 30, -32, 65, -65, 65);\n\n    // grip outline\n    noFill();\n    beginShape();\n    vertex(-55, -5);\n    vertex(-25, -5);\n    vertex(-32, 65);\n    vertex(-65, 65);\n    endShape(CLOSE);\n\n    // grip pad\n    fill(50, 62, 74);\n    quad(-38, 2, -25, 2, -29, 42, -40, 42);\n\n    // base cap\n    fill(50, 62, 74);\n    rect(-68, 65, 38, 8, 3);\n\n    // guard\n    fill(224, 72, 46);\n    rect(-25, 0, 30, 22, 4);\n    fill(35, 44, 53);\n    rect(-20, 5, 20, 12, 2);\n\n    // trigger\n    fill(50, 62, 74);\n    triangle(-14, 5, -8, 5, -14, 14);\n\n    // body top\n    fill(242, 115, 54);\n    beginShape();\n    vertex(-92, -36);\n    vertex(45, -40);\n    vertex(45, -20);\n    vertex(-95, -20);\n    endShape(CLOSE);\n\n    // body bottom\n    fill(224, 72, 46);\n    beginShape();\n    vertex(-95, -20);\n    vertex(45, -20);\n    vertex(42, 0);\n    vertex(-90, 0);\n    endShape(CLOSE);\n\n    // body outline\n    noFill();\n    beginShape();\n    vertex(-92, -36);\n    vertex(45, -40);\n    vertex(42, 0);\n    vertex(-90, 0);\n    endShape(CLOSE);\n\n    // back cap\n    fill(118, 192, 204);\n    rect(-100, -36, 10, 32, 4);\n\n    // highlight\n    fill(250, 160, 90);\n    noStroke();\n    rect(-85, -37, 125, 3, 1);\n\n    // capsule\n    stroke(42, 48, 55);\n    fill(50, 62, 74);\n    rect(-65, -27, 75, 14, 7);\n\n    // core\n    fill(50, 62, 74);\n    ellipse(0, -20, 32, 32);\n    fill(118, 192, 204);\n    ellipse(0, -20, 24, 24);\n    fill(35, 44, 53);\n    ellipse(0, -20, 17, 17);\n    fill(158, 224, 52);\n    ellipse(0, -20, 12, 12);\n\n    // strap\n    fill(242, 115, 54);\n    rect(28, -44, 10, 58, 5);\n\n    popMatrix();\n};\n\n// render\ndraw = function() {\n    background(240, 243, 246);\n    \n    // aim\n    var angle = atan2(mouseY - gunY, mouseX - gunX) * 0.1;\n    drawWeapon(gunX, gunY, gunScale, angle);\n};",
+    "configVersion": 4,
+    "created": "2026-10-02T00:54:11.34567Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "6646640449798144"
+  },
+  "slug": "goo-gun-for-zr",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 4,
+  "title": "Goo Gun for Zr",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Goo Gun for Zr",
+  "upVoted": false,
+  "url": "/computer-programming/goo-gun-for-zr/5292176207888384",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

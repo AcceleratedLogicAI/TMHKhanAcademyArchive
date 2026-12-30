@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-11-04T17:13:57.718576Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_147080920894647815154369",
+    "kaid": "kaid_147080920894647815154369",
+    "nickname": "obsta07",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/SupaMonkey9/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5224130832941056",
+  "imagePath": "/computer-programming/toasty-is-back/5224130832941056/5397351364476928.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgLv0m-qjCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n    After being revived from Dr. Winston's old laboratory (Before he vanished off Khan)...\n    \n    Being one of the only people who remember him, I decided he deserves one more project to     show his greatness.\n    \n    He will be making his grand return on a contest I found; Contest: Bread.\n    \n    You go, little guy.\n    \n    It will be released the day before the contest ends, so look out for it!\n    \n    Thanks to the praise #SAVETOASTY brought for the singular slice.\n    \n**/\n\n\n// Credit to (And dedicated to) 🅳🆁 🆆🅸🅽🆂🆃🅾🅽 (no longer active) for the Toasty (Including the text box) function.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nvar faces = [\"I'm back?!\", \"OMG Seriously?\"];\nvar faceSeed = random(0, 1000);\nvar TOASTY = function(x, y, w, h, emoti){\npushStyle();\nbackground(228, 230, 172);\ntextAlign(CENTER);\ntextFont(createFont(\"mono\"), 40);\n\nvar face = function(emot, txt){\n    rectMode(CENTER);\n    fill(0, 0, 0, 50);\n    rect(47, (-15)-50/4, txt.length*25, 50, 200);\n    triangle(33, -5, 60, -10, 70, 20);\n    fill(255, 255, 255);\n    rect(50, -20-50/4, txt.length*25, 50, 200);\n    triangle(40, -10, 60, -10, 70, 20);\n    fill(0, 0, 0, 50);\n    text(txt, 47, -17);\n    fill(0, 0, 0);\n    text(txt, 50, -20);\nif(emot === \"I'm back?!\"){\n    fill(0);\n    ellipse(100, 125, 12, 12);\n}\nif(emot === \"OMG Seriously?\"){\n    fill(200, 200, 200);\n    ellipse(100, 120, 75, 25);\n    ellipse(100, 130, 75, 25);\n    fill(255, 255, 255);\n    ellipse(102, 120, 65, 20);\n    ellipse(102, 130, 65, 20);\n    fill(0);\n    rect(100, 125, 70, 12);\n    arc(65, 125.5, 10, 15, -270, -90);\n    arc(135, 125.5, 10, 15, -90, 90);\n    \n}\n};\n\n\n\nvar blink = random(0, 20);\n\npushMatrix();\ntranslate(-100, -100);\ntranslate(x, y);\nscale(0.004, 0.004);\nscale(w, h);\n\nnoStroke();\nfill(0, 0, 0, 40);\n    beginShape();\n    curveVertex(20,90); \n    curveVertex(10,50); \n    curveVertex(30,30); \n    curveVertex(50,30); \n    curveVertex(70,40); \n    curveVertex(90,50); \n    curveVertex(90,50); \n    curveVertex(110,40); \n    curveVertex(130,30); \n    curveVertex(150,30); \n    curveVertex(170,50); \n    curveVertex(160,90); \n    curveVertex(160,100); \n    curveVertex(160,160); \n    curveVertex(120,180); \n    curveVertex(50,180); \n    curveVertex(20,160); \n    curveVertex(20,100); \n    curveVertex(20,90); \n    curveVertex(10,50); \n    curveVertex(30,30); \n    endShape();\n\nstrokeWeight(7);\nfill(240, 224, 180);\nstroke(133, 99, 19);\n    beginShape();\n    curveVertex(30,80); \n    curveVertex(20,40); \n    curveVertex(40,20); \n    curveVertex(60,20); \n    curveVertex(80,30); \n    curveVertex(100,40); \n    curveVertex(100,40); \n    curveVertex(120,30); \n    curveVertex(140,20); \n    curveVertex(160,20); \n    curveVertex(180,40); \n    curveVertex(170,80); \n    curveVertex(170,90); \n    curveVertex(170,150); \n    curveVertex(130,170); \n    curveVertex(60,170); \n    curveVertex(30,150); \n    curveVertex(30,90); \n    curveVertex(30,80); \n    curveVertex(20,40); \n    curveVertex(40,20); \n    endShape();\nnoStroke();\nrandomSeed(620);\nfor(var i = 0; i < 150; i++){\n    fill(0, 0, 0, 7);\n    ellipse(random(25, 175), random(25, 175), 5, 5);\n}\nrandomSeed(faceSeed);\n\nif(blink > 14.5 && blink < 15.5){\nfill(214, 200, 160);\nstroke(255, 239, 194);\nstrokeWeight(2);\narc(67, 75, 43, 43, -360, -180);\narc(135, 80, 43, 43, -360, -180);\nnoStroke();\nfill(224, 210, 170);\narc(67, 75, 43, 43, -180, 0);\narc(135, 80, 43, 43, -180, 0);\n    \n}\nelse{\nfill(230, 230, 230);\nellipse(67, 75, 45, 45);\nellipse(135, 80, 45, 45);\n\nfill(255, 255, 255);\narc(67, 75, 45, 45, -270, -90);\narc(135, 80, 45, 45, -90, 90);\narc(67, 75, 30, 45, -360, 180);\narc(135, 80, 30, 45, -180, -90);\narc(67, 75, 15, 45, -90, 90);\narc(135, 80, 15, 45, -270, -90);\narc(135, 80, 45, 35, 0, 90);\narc(135, 80, 30, 35, -270, 90);\narc(67, 75, 30, 45, 180, 360);\n\nnoFill();\nstroke(199, 0, 0);\nstrokeWeight(3);\nellipse(60, 70, 13, 13);\nellipse(145, 76, 13, 13);\nnoStroke();\n\nfill(0, 0, 0);\nellipse(60, 70, 9, 9);\nellipse(145, 76, 9, 9);\n\n}\n\nface(emoti, emoti);\n\npopStyle();\npopMatrix();\n\n};\n\n    frameRate(20);\n    \nvar draw = function() {\nfaceSeed = random(0, 100000);\nvar findFace = faces[floor(random(0, faces.length))];\nTOASTY(random(230, 240), random(220, 230), 200, 200, findFace);\nfill(255, 166, 0);\nvar f3 = createFont(\"times\", 30);\ntextFont(f3);\ntext(\"Toasty is coming back!\",70,50);\ntext(\"Yes, Toasty! You best get ready \\nfor the day when you debut!\\n     (November 17th, 2024)...\",10,300);\n};",
+    "configVersion": 0,
+    "created": "2024-11-18T00:42:25.414337Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5397351364476928"
+  },
+  "slug": "toasty-is-back",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 20,
+  "title": "Toasty is back!",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Toasty is back!",
+  "upVoted": false,
+  "url": "/computer-programming/toasty-is-back/5224130832941056",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-27T12:30:51.05619Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_460330406411328152379375",
+    "kaid": "kaid_460330406411328152379375",
+    "nickname": "Captain Longtreader",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/ThornSeaclaw/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5985970480431104",
+  "imagePath": "/computer-programming/joke-news-episode-3/5985970480431104/5423020527009792.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3g1YbRCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var timer = 0;\nvar speed = 0;\nvar XX = -160;\nvar enemy = function(x,y){\nthis.y = y;\nthis.x = x;\nthis.g = 0;\n};\nvar xxx = 0;\nvar X = 400;\nenemy.prototype.draw = function() {\n    fill(201, 145, 66);\n    noStroke();\n    arc(this.x+1, this.y, 60, 40, -176, 1);\n    ellipse(this.x+10, this.y-22, 6, 24);\n    noFill();\n    strokeWeight(2);\n    stroke(255, 255, 255);\n    ellipse(this.x+10, this.y-20, 10, 30);\n    fill(0);\n    noStroke();\n    ellipse(this.x+23, this.y-9, 5, 5);\n    fill(252, 249, 249);\n    ellipse(this.x-25, this.y-15, 20, 20);\n};\nenemy.prototype.hop = function(){\nif(this.y>380){\n    this.g = -3;\n}\nthis.y+=this.g;\nthis.g+=0.25;\nif(this.y>380){\n    this.g = 0;\n}\n\n};\nvar x = -300;\nvar e = new enemy(68, 370);\nvar e1 = new enemy(43, 374);\nvar e2 = new enemy(33, 382);\nvar e3= new enemy(23, 374);\nfunction graphics(){\n    \n     fill(255, 221, 0);\n    ellipse(357, 41, 80, 80);\n    strokeWeight(23);\n    noFill();\n    stroke(255, 89, 0, 100);\n    ellipse(357, 41, 83, 83);\n    fill(13, 110, 4);\n    noStroke();\n    rect(-10, 370, 450, 60000000000);\n    pushMatrix();\n    translate(xxx,0);\n    if(xxx<-1127){\n        xxx = 614;\n    }\n   \n    arc(300, 376, 60, 70, -177, 3);\n    arc(339, 376, 72, 76, -177, 3);\n    arc(535, 376, 72, 76, -177, 3);\n    \n      arc(571, 376, 60, 70, -177, 3);\n    arc(639, 376, 72, 76, -177, 3);\n    fill(250, 250, 250, 120);\n    ellipse(40, 20, 279, 60);\n    ellipse(137, 20, 202, 60);\n    ellipse(228, 21, 265, 59);\n    \n    ellipse(400, 20, 279, 60);\n    ellipse(537, 20, 202, 60);\n    ellipse(628, 21, 265, 59);\n    ellipse(500, 20, 279, 60);\n    ellipse(637, 20, 202, 60);\n    ellipse(728, 21, 265, 59);\n    ellipse(-80, 20, 279, 60);\n    ellipse(-53, 20, 202, 60);\n    ellipse(-38, 21, 265, 59);\n    stroke(92, 58, 7);\n    strokeWeight(6);\n    line(20, 389, 20, 330);\n    line(39, 389, 39, 350);\n   fill(5, 140, 8);\n   noStroke();\n   ellipse(20, 333, 38, 38);\n   ellipse(40, 347, 32, 32);\n   \n   popMatrix();\n   fill(99, 99, 99);\n   rect(-10, 379, 450, 400);\n  \n    strokeWeight(3);\n    \n    stroke(0);\n    fill(250, 245, 245);\n    line(156, 348, 178, 322);\n    text(\"HEEEELP!!!\", 153, 310);\n  noFill();\n  ellipse(190, 304, 98, 30);\n}\nvar setGradient = function(x, y, w, h, color1, color2) {\n    noFill();\n\n    for(var i = y; i <= y + h; i++) {\n      var inter = map(i, y, y + h, 0, 1);\n      var c = lerpColor(color1, color2, inter);\n      stroke(c);\n      line(x, i, x + w, i);\n    }\n};\n\nvar color1 = color(191, 195, 242);\nvar color2 = color(93, 77, 240);\ndraw  = function() {\n     setGradient(0, 0, width, 421, color2, color1);\n     graphics();\nnoStroke();\n\npushMatrix();\ntranslate(XX, 0);\n  fill(255, 0, 0);\n   rect(282, 368, 50, 20);\n   quad(283, 368, 292, 358, 312, 358, 332, 371);\n   fill(161, 158, 158);\n   ellipse(291, 386, 15, 15);\n    ellipse(324, 386, 15, 15);\n    \n   popMatrix();\n   xxx-=7.0;\n    e.draw();\n    e.hop();\n    e1.draw();\n    e1.hop();\n    timer++;\n    if(timer>200){\n        e2.draw();\n        e2.hop();\n    }\n    if(timer>400){\n        e3.draw();\n        e3.hop();\n    }\n    fill(255, 0, 0);\n    rect(-1, 100, 405, 40);\n    rect(-1, -1, 37, 14);\n    ellipse(41, 7, 7, 7);\n    fill(0);\n    textSize(13);\n    text(\"Phoenix, Arizona: Big Bad mean Bunnies chase small car!\", X-=2, 123);\n    if(X<-344){\n        X = 400;\n    }\n    text(\"LIVE\", 5, 12);\n    \n};\n\n\n\n\n\n\n",
+    "configVersion": 4,
+    "created": "2021-05-27T12:30:51.068163Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5423020527009792"
+  },
+  "slug": "joke-news-episode-3",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 56,
+  "title": "JOKE NEWS Episode 3",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "JOKE NEWS Episode 3",
+  "upVoted": false,
+  "url": "/computer-programming/joke-news-episode-3/5985970480431104",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

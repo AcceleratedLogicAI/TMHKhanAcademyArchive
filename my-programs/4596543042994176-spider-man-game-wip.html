@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spider-Man Game WIP</title>
+    <style>
+        body { margin: 0; overflow: hidden; background: #1a1a2e; font-family: sans-serif; cursor: crosshair; }
+        #instructions {
+            position: absolute; top: 20px; left: 20px; color: white;
+            text-shadow: 2px 2px 0 #000; pointer-events: none; z-index: 10;
+        }
+        .key { background: #ff3333; padding: 2px 6px; border-radius: 4px; color: #fff; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div id="instructions">
+        <h1>Elder War 3: Elastic Web</h1>
+        <p>Move: <span class="key">W A S D</span> | Web: <span class="key">Hold Left Click</span></p>
+        <p>The web is loose until it reaches its limit, then it snaps back!</p>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        // --- GLOBALS ---
+        var scene, camera, renderer, player, elderCube, webLine;
+        var keys = { w: false, a: false, s: false, d: false };
+        
+        var isGrappling = false;
+        var grapplePoint = new THREE.Vector3();
+        var restLength = 0;
+        
+        // Physics variables
+        var velocity = new THREE.Vector3(0, 0, 0);
+        var gravity = -0.015;
+        var friction = 0.98; // Air resistance
+        var springStiffness = 0.05; // How hard the web pulls back
+        var playerRadius = 0.5;
+
+        var raycaster = new THREE.Raycaster();
+        var mouse = new THREE.Vector2();
+
+        function init() {
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x050510);
+
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            document.body.appendChild(renderer.domElement);
+
+            scene.add(new THREE.AmbientLight(0x404060));
+            var light = new THREE.DirectionalLight(0xffffff, 1);
+            light.position.set(10, 20, 10);
+            scene.add(light);
+
+            // Platform
+            var floor = new THREE.Mesh(
+                new THREE.BoxGeometry(200, 1, 200), 
+                new THREE.MeshPhongMaterial({ color: 0x111122 })
+            );
+            floor.position.y = -0.5;
+            scene.add(floor);
+
+            // Anchor Cube
+            elderCube = new THREE.Mesh(
+                new THREE.BoxGeometry(6, 6, 6), 
+                new THREE.MeshPhongMaterial({ color: 0xa166ff, emissive: 0x220044 })
+            );
+            elderCube.position.set(0, 20, 0); 
+            scene.add(elderCube);
+
+            // Player
+            player = new THREE.Mesh(
+                new THREE.SphereGeometry(playerRadius, 16, 16), 
+                new THREE.MeshPhongMaterial({ color: 0xff3333 })
+            );
+            player.position.set(10, 2, 0);
+            scene.add(player);
+
+            // Web Line
+            var lineGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
+            webLine = new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: 0xffffff }));
+            webLine.visible = false;
+            scene.add(webLine);
+
+            camera.position.set(0, 10, 30);
+
+            // Listeners
+            window.addEventListener('keydown', function(e) { handleKeys(e, true); });
+            window.addEventListener('keyup', function(e) { handleKeys(e, false); });
+            window.addEventListener('mousedown', onMouseDown);
+            window.addEventListener('mouseup', onMouseUp);
+            window.addEventListener('resize', onWindowResize);
+
+            animate();
+        }
+
+        function onMouseDown(event) {
+            mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+            mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+            raycaster.setFromCamera(mouse, camera);
+            var intersects = raycaster.intersectObject(elderCube);
+
+            if (intersects.length > 0) {
+                isGrappling = true;
+                grapplePoint.copy(intersects[0].point);
+                // The length at which the "slack" ends
+                restLength = player.position.distanceTo(grapplePoint) * 0.8;
+                webLine.visible = true;
+            }
+        }
+
+        function onMouseUp() {
+            isGrappling = false;
+            webLine.visible = false;
+        }
+
+        function handleKeys(e, isDown) {
+            var key = e.key.toLowerCase();
+            if (key === 'w') keys.w = isDown;
+            if (key === 'a') keys.a = isDown;
+            if (key === 's') keys.s = isDown;
+            if (key === 'd') keys.d = isDown;
+        }
+
+        function updatePhysics() {
+            // 1. Manual WASD Thrust (helps guide the swing)
+            if (keys.w) velocity.z -= 0.005;
+            if (keys.s) velocity.z += 0.005;
+            if (keys.a) velocity.x -= 0.005;
+            if (keys.d) velocity.x += 0.005;
+
+            // 2. Gravity
+            velocity.y += gravity;
+
+            // 3. Elastic Web Logic
+            if (isGrappling) {
+                var currentDist = player.position.distanceTo(grapplePoint);
+                
+                // Hooke's Law: Force = stiffness * displacement
+                if (currentDist > restLength) {
+                    var displacement = currentDist - restLength;
+                    var pullDir = new THREE.Vector3().subVectors(grapplePoint, player.position).normalize();
+                    var springForce = pullDir.multiplyScalar(displacement * springStiffness);
+                    velocity.add(springForce);
+                }
+
+                // Update Visuals (Line connects player and anchor)
+                webLine.geometry.setFromPoints([player.position, grapplePoint]);
+            }
+
+            // 4. Apply Velocity & Friction
+            velocity.multiplyScalar(friction);
+            player.position.add(velocity);
+
+            // 5. Floor Collision
+            if (player.position.y < playerRadius) {
+                player.position.y = playerRadius;
+                velocity.y *= -0.2; // Small bounce
+            }
+
+            // 6. Camera Follow
+            var camTarget = new THREE.Vector3(player.position.x, player.position.y + 8, player.position.z + 25);
+            camera.position.lerp(camTarget, 0.05);
+            camera.lookAt(player.position);
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            updatePhysics();
+            renderer.render(scene, camera);
+        }
+
+        function onWindowResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+
+        init();
+    </script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-25T13:32:33.695598Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_2905471572033263860077355",
+    "kaid": "kaid_2905471572033263860077355",
+    "nickname": "NJK",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/kaid_2905471572033263860077355/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/intro-to-python-fundamentals/python-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5212096322519040",
+  "imagePath": "/computer-programming/flappy-bird/5212096322519040/6610034347130880.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNvu-4uhCQw",
+  "newUrlPath": "/computer-programming/new/python",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "{\"files\":[{\"code\":\"# Flappy Bird Game\\n# Sorry it is not working, please refer to my new version of this game (its only avaible on pc for now)\\n\\n\\nimport pygame\\nimport random\\n\\n# Initialize Pygame\\npygame.init()\\n\\n# Constants\\nSCREEN_WIDTH = 400\\nSCREEN_HEIGHT = 600\\nGRAVITY = 0.25\\nFLAP_STRENGTH = -6.5\\nPIPE_GAP = 150\\nPIPE_FREQUENCY = 1500  # milliseconds\\n\\n# Colors\\nWHITE = (255, 255, 255)\\nBLACK = (0, 0, 0)\\nGREEN = (0, 255, 0)\\n\\n# Load images\\nbird_image = pygame.image.load('bird.png')\\npipe_image = pygame.image.load('pipe.png')\\n\\n# Bird class\\nclass Bird:\\n    def __init__(self):\\n        self.x = 50\\n        self.y = SCREEN_HEIGHT // 2\\n        self.velocity = 0\\n\\n    def flap(self):\\n        self.velocity = FLAP_STRENGTH\\n\\n    def update(self):\\n        self.velocity += GRAVITY\\n        self.y += self.velocity\\n\\n# Pipe class\\nclass Pipe:\\n    def __init__(self):\\n        self.x = SCREEN_WIDTH\\n        self.height = random.randint(100, 400)\\n        self.passed = False\\n\\n    def update(self):\\n        self.x -= 5\\n\\n# Game loop\\ndef main():\\n    screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))\\n    clock = pygame.time.Clock()\\n    bird = Bird()\\n    pipes = []\\n    score = 0\\n\\n    pygame.time.set_timer(pygame.USEREVENT, PIPE_FREQUENCY)\\n\\n    running = True\\n    while running:\\n        for event in pygame.event.get():\\n            if event.type == pygame.QUIT:\\n                running = False\\n            if event.type == pygame.KEYDOWN:\\n                if event.key == pygame.K_SPACE:\\n                    bird.flap()\\n            if event.type == pygame.USEREVENT:\\n                pipes.append(Pipe())\\n\\n        bird.update()\\n        for pipe in pipes:\\n            pipe.update()\\n            if pipe.x < bird.x and not pipe.passed:\\n                score += 1\\n                pipe.passed = True\\n\\n        screen.fill(WHITE)\\n        screen.blit(bird_image, (bird.x, bird.y))\\n        for pipe in pipes:\\n            screen.blit(pipe_image, (pipe.x, pipe.height - pipe_image.get_height()))\\n            screen.blit(pipe_image, (pipe.x, pipe.height + PIPE_GAP))\\n\\n        pygame.display.flip()\\n        clock.tick(60)\\n\\n    pygame.quit()\\n\\nif __name__ == \\\"__main__\\\":\\n    main()\\n\\n\",\"filename\":\"main.py\",\"language\":\"python\"}]}",
+    "configVersion": 0,
+    "created": "2024-10-02T19:07:56.909204Z",
+    "editorType": "python",
+    "folds": [],
+    "id": "6610034347130880"
+  },
+  "slug": "flappy-bird",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 10,
+  "title": "Flappy Bird",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "x4a84181f9ff93565",
+    "kaLocale": "en",
+    "nodeSlug": "x5279a44ae0ab15d6:designing-algorithms-with-conditionals",
+    "relativeUrl": "/computing/intro-to-python-fundamentals/x5279a44ae0ab15d6:designing-algorithms-with-conditionals",
+    "slug": "x5279a44ae0ab15d6:designing-algorithms-with-conditionals",
+    "translatedTitle": "Designing algorithms with conditionals"
+  },
+  "translatedTitle": "Flappy Bird",
+  "upVoted": false,
+  "url": "/python-program/flappy-bird/5212096322519040",
+  "userAuthoredContentType": "PYTHON",
+  "width": 400
+}

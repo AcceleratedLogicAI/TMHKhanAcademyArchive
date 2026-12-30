@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-16T00:24:25.77797Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4998582601990144",
+  "imagePath": "/computer-programming/oh-noes-shooter/4998582601990144/5129084512190464.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2i88XwCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Variables\nvar b = -1;\nvar scene = 1;\n// Draw Function\ndraw = function() {\nif (scene === 1){\n// The Background\nbackground(0, 255, 255);\n// Oh-Noes\nimage(getImage(\"creatures/OhNoes-Happy\"), 130, 150);\nfilter(BLUR, b);\n// The Sniper View\nstrokeWeight(300);\nnoFill();\nstroke(0, 0, 0);\nellipse(189, 198, 470, 470);\n// The Little Thing\nstrokeWeight(3);\nstroke(255, 0, 0);\nellipse(190, 190, 20, 20);\nline(190, 170, 190, 160);\nline(190, 210, 190, 220);\nkeyPressed = function(){\nb = b + 1;\n};}\nif (b >= 30){\n  // Background\nbackground(255, 0, 0);\n// Text\nfill(255, 255, 255);\ntextSize(20);\ntext(\"Why did you do that?\\nOh-noes is a valuable member of Khan\\nAcademy. Without him, \\n most programs wouldn't exist!\", 20, 20);\n}\n};\n",
+    "configVersion": 4,
+    "created": "2021-06-16T00:39:37.900039Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5129084512190464"
+  },
+  "slug": "oh-noes-shooter",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 7,
+  "title": "Oh-noes Shooter",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Oh-noes Shooter",
+  "upVoted": false,
+  "url": "/computer-programming/oh-noes-shooter/4998582601990144",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

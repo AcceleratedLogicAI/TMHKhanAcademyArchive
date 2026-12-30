@@ -1,0 +1,93 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2023-09-21T21:59:25.879289Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1033843320533810672626423",
+    "kaid": "kaid_1033843320533810672626423",
+    "nickname": "FreeRadical",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/TeaCon/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5075179732254720",
+  "imagePath": "/computer-programming/new-program/5075179732254720/5146040384405504.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgPPolfuBCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var bullet = [];\n\nvar Bullet = function(x, y, V, direction) {\n    this.x = x;\n    this.y = y;\n    this.V = V;\n    this.direction = direction;\n    this.draw = function() {\n        strokeWeight(3);\n        stroke(255,200,0);\n        line(this.x+this.V*cos(this.Direction), this.y+this.V*cos(this.direction),this.x-this.V*cos(this.Direction), this.y-this.V*cos(this.direction));\n        \n    };\n};\nBullet.prototype.update = function() {\n    this.x+=this.V*cos(this.direction);\n    this.y+=this.V*sin(this.direction);\n    this.draw();\n};\n\nvar Cannon = function(x, y) {\n    this.x = x;\n    this.y = y;\n    this.V = 10;\n};\nCannon.prototype.CollisionAngle = function(target) {\n    /**\n    var DeltaX = target.x-this.x;\n    var DeltaY = target.x - this.y;\n    \n    var theta = asin(\n        (DeltaX*target.V*sin(target.direction)-DeltaY*target.V*cos(target.direction))/(this.V*sqrt(DeltaX^2+DeltaY^2))\n        )+atan2(DeltaY, DeltaX);\n    return theta;\n    **/\n};\nCannon.prototype.draw = function() {\n    fill(0,255, 0);\n    rect(this.x, this.y, 20, 20);\n};\nCannon.prototype.fire = function(target) {\n    if(mouseIsPressed) {\n        print(true);\n        bullet.push(new Bullet(this.x, this.y, this.V, this.CollisionAngle(target)));\n        println(this.CollisionAngle(target));\n    }\n};\nCannon.prototype.update = function(target) {\n    this.draw();\n    this.fire(target);\n};\n\nvar Target = function(x, y, V, direction) {\n    this.x = x;\n    this.y = y;\n    this.V = V;\n    this.direction = direction;\n};\nTarget.prototype.draw = function() {\n    fill(255, 0, 0);\n    ellipse(this.x, this.y, 25,25);\n};\nTarget.prototype.update = function() {\n    this.x+=this.V*cos(this.direction);\n    this.y+=this.V*sin(this.direction);\n};\nvar a = new Target(20,20,3,0);\nvar c = new Cannon(200, 200);\n\ndraw = function() {\n    background(0);\n    a.draw();\n    a.update();\n    c.update(a);\n    for(var i = 0; i < bullet.length; i++) {\n        bullet[i].update();\n    }\n    \n};\n",
+    "configVersion": 4,
+    "created": "2023-09-21T21:59:25.587953Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        2,
+        13
+      ],
+      [
+        20,
+        24
+      ],
+      [
+        36,
+        39
+      ],
+      [
+        47,
+        50
+      ],
+      [
+        52,
+        57
+      ],
+      [
+        58,
+        61
+      ],
+      [
+        62,
+        65
+      ],
+      [
+        69,
+        78
+      ]
+    ],
+    "id": "5146040384405504"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 3,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/5075179732254720",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

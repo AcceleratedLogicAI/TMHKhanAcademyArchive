@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-17T13:19:06.408536Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_40707693625133083351245",
+    "kaid": "kaid_40707693625133083351245",
+    "nickname": "Tadublup",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/Tadublup/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6138358330212352",
+  "imagePath": "/computer-programming/cheese/6138358330212352/5921337424396288.png",
+  "isOwner": false,
+  "isProjectOrFork": true,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJve3tnzCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Project: Ad design",
+    "url": "/computing/computer-programming/programming/text-basics/pp/project-ad-design"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "fill(255, 170, 0);\ntextSize(50);\ntext(\"THE CHEESE\", 45, 55);  //name\nnoStroke();\n\nfill(0,0,0,35);\ntriangle(20,300,395,314,363,176);\n\nfill(235, 235, 235);\nquad(20,200,370,180,370,280,20,300);\n\n\nfill(255, 223, 168);\ntriangle(20,200,280,80,370,180);  //upper cheese\n\nfill(255, 205, 140);\nquad(20,200,370,180,370,280,20,300);  //lower cheese\n\nfill(255, 187, 84);  //holes\nellipse(200,233,50,50);\nellipse(132,264,30,30);\nellipse(283,254,40,40);\nellipse(64,240,25,25);\nellipse(200,200,0,0);\nrotate(-3);  //upper holes\narc(273,200,67,45,0,180);\narc(273,200,67,21,180,360);\nrotate(-13);\nellipse(200,186,52,20);\nellipse(72,201,75,27);\n\n\nrotate(7);\nfill(255, 0, 0);\nellipse(265,355,160,160);\nfill(0, 0, 0);\ntextSize(30);\ntext('BUY NOW',195,365);\n\nrotate(9);\n\ntextSize(10);\nfill(0, 0, 255);\ntext('Terms and Conditions',5,395);\nstroke(0, 0, 255);\nline(5,396,105,396);\n\n\n\n",
+    "configVersion": 0,
+    "created": "2024-07-17T13:19:06.238692Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5921337424396288"
+  },
+  "slug": "cheese",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 3,
+  "title": "Cheese",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xb0180d93",
+    "kaLocale": "en",
+    "nodeSlug": "text-basics",
+    "relativeUrl": "/computing/computer-programming/programming/text-basics",
+    "slug": "text-basics",
+    "translatedTitle": "Text and strings"
+  },
+  "translatedTitle": "Cheese",
+  "upVoted": false,
+  "url": "/computer-programming/cheese/6138358330212352",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-17T22:12:29.309235Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_47426498467631603567904",
+    "kaid": "kaid_47426498467631603567904",
+    "nickname": "Holly Rebbeck",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/aviconazulForever/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5591157756084224",
+  "imagePath": "/computer-programming/primavera-information/5591157756084224/5799700966883328.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgL3fjaT3CQw",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!doctype html>\n<html>\n    <head>\n        <meta charset=\"utf-8\">\n        <title>Primavera Information</title>\n    </head>\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\">\n<link href=\"https://fonts.googleapis.com/css2?family=Orbitron&display=swap\" rel=\"stylesheet\">\n<link href=\"https://fonts.googleapis.com/css2?family=Tangerine&display=swap\" rel=\"stylesheet\">\n<link href=\"https://fonts.googleapis.com/css2?family=Raleway:wght@200&display=swap\" rel=\"stylesheet\">\n    <style>\n    body {\n    font-family: Orbitron, Sans-Serif;\n    text-align: center;\n    background-image: url(\"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Andromeda_Galaxy_560mm_FL.jpg/600px-Andromeda_Galaxy_560mm_FL.jpg\");\n    background-attachment: fixed;\n    }\n    ::-webkit-scrollbar {\n    width: 15px;\n    background-color: white;\n    }\n    ::-webkit-scrollbar-thumb {\n    background-color: rgba(200, 200, 200, 1);\n    }\n    ::-webkit-scrollbar-thumb:hover {\n    background-color: rgba(150, 150, 150, 1);\n    }\n    ::-webkit-scrollbar-thumb:active {\n    background-color: rgba(100, 100, 100, 1);\n    }\n    h1 {\n    font-size: 65px;\n    color: white;\n    font-family: Orbitron;\n    }\n    .cap {\n    background-color: lightblue;\n    width: 60%;\n    margin-left: 95px;\n    border-radius: 15px;\n    padding: 1px;\n    padding-left: 20px;\n    padding-right: 20px;\n    }\n    p,\n    ul {\n    font-weight: bold;\n    align-items: center;\n    }\n    p {\n    font-family: Raleway;\n    }\n    ul {\n    text-align: left;\n    }\n    #footer {\n    background-color: white;\n    }\n    a {\n    text-decoration: none;\n    color: blue;\n    }\n    a:hover {\n    text-decoration: underline;\n    }\n    h2 {\n    font-family: Tangerine;\n    font-size: 50px;\n    }\n    </style>\n    <body>\n    <h1>PRIMAVERA INFORMATION</h1>\n    <div class = \"cap\">\n    <h2>About Primavera</h2>\n    <p>Primavera is a spring coding contest hosted by Iron Programming. Lasting around 3 months, it is made up of 7 challanges and 3 mini-challanges. This program was made for mini challange 1: Make a program with <em>less</em> than 200 lines of code. I made it for Team Aviconazul, 1 of 7 teams participating. I hope I help my team a lot and learn a lot along the way!</p>\n    </div>\n    <br>\n    <br>\n    <br>\n    <div class = \"cap\">\n    <h2>Challanges</h2>\n    <p>Challange 0: Homepage Contest<br>Challange 1: Create a Themed Program<br>Challange 2: Create an Avatar Themed Program<br>Challange 3: Make Your Own Font<br>Challange 4: Create a 3D Object<br>Challange 5: Anything You Want!</p>\n    </div>\n    <br>\n    <br>\n    <br>\n    <div class = \"cap\">\n    <h2>Mini Challanges</h2>\n    <p>Mini Challange 1: Create a Program Under ??? lines of code<br>Mini Challange 2: No PJS Libraries!<br>Mini Challange 3: Create an Artificial Intelligence Simulation</p>\n    </div>\n    <br>\n    <br>\n    <br>\n    <div class = \"cap\">\n    <h2>Useful Links</h2>\n    <p>To go to Primavera, please click <a href = \"https://www.khanacademy.org/computer-programming/primavera-2021/4760316467429376\">here</a>. To go to my team's homepage, please click <a href = \"https://www.khanacademy.org/computer-programming/aviconazul-homepage/5253399692918784\">here.</a>\n    </p>\n    </div>\n    <br>\n    <br>\n    <br>\n    <div class = \"cap\">\n    <h2>Interesting Facts About Primavera</h2>\n        <ul>\n        <li>Primavera means Spring</li>\n        <li>This is only the <em>second</em> Primavera.</li>\n        <li>Team Frostine is currently winning primavera.</li>\n        </ul>\n    </div>\n    <br>\n    <br>\n    <br>\n    <div class = \"cap\">\n    <h2>Credits</h2>\n    <p>Primavera Information was made by Khan Academy user Holly Rebbeck. Team Aviconazul for Primavera 2021. Primavera was made by Iron Programming. Holly Rebbeck does <em>not</em> claim to have created Team Aviconazul, Primavera, or the Aviconazul homepage.</p>\n    </div>\n    <p id = \"footer\">&copy 2021 by Holly Rebbeck</p>\n    </body>\n</html>",
+    "configVersion": 4,
+    "created": "2021-05-18T21:59:40.88074Z",
+    "editorType": "ace_webpage",
+    "folds": [],
+    "id": "5799700966883328"
+  },
+  "slug": "primavera-information",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 7,
+  "title": "Primavera Information",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Primavera Information",
+  "upVoted": false,
+  "url": "/computer-programming/primavera-information/5591157756084224",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

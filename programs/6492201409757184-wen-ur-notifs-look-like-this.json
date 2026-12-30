@@ -1,0 +1,89 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-19T19:02:39.437034Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_714780036830891967670231",
+    "kaid": "kaid_714780036830891967670231",
+    "nickname": "ASBackup #75thMostVotes #RIPKACP",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/ASBackup/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6492201409757184",
+  "imagePath": "/computer-programming/wen-ur-notifs-look-like-this/6492201409757184/6134337741373440.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNv29pPECww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/*\n\nlol love wen its like this :)\n\nsubby dubidy dub? :>\nkhanacademy.org/cs/-/5825015778033664\n\nsorry if images for boggle dont load. idk y they don't tbh\n\nimages and consistent loading by cwalsh @C0T :)\nfixed spacing by Luke Ellis :)\nimage instant load by snoopy :)\n\n*/\n\nProgram.restart();\n\nsmooth();\nrandom();\ntextAlign(LEFT, CENTER);\nrectMode(CENTER);\nstrokeJoin(ROUND);\nstroke(200);\ntranslate(0, 25);\n\nvar restarts = restarts || 0; restarts++;\n\nvar victims = [\n    getImage('cute/Blank'),\n    getImage(\"space/5\"),\n    getImage('space/8')\n];\nvar avatars = [\n    \"boggle-green\",\n    \"boggle-blue\",\n    \"duskpin-ultimate\"\n];\n\nfor(var i = 0; i < victims.length; i++) {\n    victims[i].sourceImg.src = \"https://cdn.kastatic.org/images/avatars/svg/\" + avatars[i] + \".svg\";\n}\n\nif(restarts <= 2){Program.restart();}\n\nvar txts = [\n    [1, 12, 119, 78, 'Green Ghost                                       my\\nfirst ka program ever'\n    ],\n    [0, 12, 119, 95, \"                       added a comment on\\n                                     : see XLP's T&T lol\\n\\nan hour ago\"\n    ],\n    \n    [1, 12, 119, 183, 'x.asper                                     Subpage |\\nGames'\n    ],\n    [0, 12, 119, 200, \"              posted feedback on\\n            : Honestly why wasn't I subbed :P\\n\\n3 hours ago\"\n    ],\n    \n    [1, 12, 119, 281, 'Liam K.                                        New\\nprogram'\n    ],\n    [0, 12, 119, 307, \"              added a comment on\\n               : Thank you! It's not a sequel for\\nanything, but rather just part of a sma...\\n\\n3 hours ago\"\n    ],\n];\nvar fonts = ['Calibri Light', 'Calibri Light Bold'];\n\nfunction Font (fnt, sz) {\n    textFont(createFont(fonts[fnt], sz));\n}\nfunction AvatarNEW (x, y, s, r, id) {\n    pushMatrix();\n    translate(x, y);\n    scale(s);\n    rotate(r);\n    translate(-200, -200);\n    this.externals.context.drawImage(victims[id].sourceImg, 0, 0);\n    popMatrix();\n}\n\nfill(255);\nrect(200, 25, 250, 50);\nfill(240);\nrect(200, 200, 250, 300);\nline(75, 145, 325, 145);\nline(75, 255, 325, 255);\nstroke(0);\nline(90,25,100,35);\nline(90,25,100,15);\n\nfill(0);\nFont(1, 20);\ntext('Notifications', 130, 24);\n\nfor(var i = 0; i < txts.length; i ++){\n    Font(txts[i][0], txts[i][1]);\n    text(txts[i][4], txts[i][2], txts[i][3]);\n}\n\nAvatarNEW(100, 90, 0.1, 0, 0);\nAvatarNEW(100, 200, 0.1, 0, 1);\nAvatarNEW(95, 295, 0.05, 0, 2);",
+    "configVersion": 0,
+    "created": "2025-03-09T04:42:04.197118Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        27,
+        31
+      ],
+      [
+        32,
+        36
+      ],
+      [
+        38,
+        40
+      ],
+      [
+        44,
+        59
+      ],
+      [
+        62,
+        64
+      ],
+      [
+        65,
+        73
+      ],
+      [
+        89,
+        92
+      ]
+    ],
+    "id": "6134337741373440"
+  },
+  "slug": "wen-ur-notifs-look-like-this",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 58,
+  "title": "wen ur notifs look like this",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "wen ur notifs look like this",
+  "upVoted": false,
+  "url": "/computer-programming/wen-ur-notifs-look-like-this/6492201409757184",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

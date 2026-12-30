@@ -1,0 +1,69 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-10-05T20:01:30.884925Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_689041202483677885792121",
+    "kaid": "kaid_689041202483677885792121",
+    "nickname": "😆BugWarrior😆",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/BugWarrior/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6397287509049344",
+  "imagePath": "/computer-programming/3x-1/6397287509049344/4531870901518336.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIOMycmuCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n// It's very simple,\n// if the number is even, divide by 2;\n// if the number is odd, multiply by 3, and add 1.\n\n// This is the starting number (the first number to be multiplied or divided).\nvar startNum = 500;\n// This is the starting interval (which position in the timeline to start).\n// 0 for the beginning, and Infinity (or just a higher number than the total amount of intervals) for the very end.\nvar startInterval = 0;\n\n// This is how fast you can render the nodes.\n// The lower it is, the faster it is.\n// any whole number between 1 and Infinity.\nvar tickSpeed = 3;\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nstrokeCap(SQUARE);\n\nvar offset = 30;\n\nvar lineGraph = function(num, interval) {\n    this.startNum = num;\n    this.startInterval = interval;\n    this.currentInterval = 0;\n    this.num = this.startNum;\n    \n    this.nodes = [];\n    \n    if (this.currentInterval === this.startInterval) {\n        this.nodes = [new PVector(this.startNum, this.currentInterval)];\n        this.currentInterval ++;\n    }\n    \n    this.spacing = num;\n    this.timeSpacing = 20;\n    \n    this.display = function() {\n        while (this.currentInterval < this.startInterval) {\n            if (this.nodes.length <= 0) {\n                this.nodes = [new PVector(this.startNum, this.currentInterval)];\n                this.currentInterval ++;\n            }\n            this.equation();\n        }\n        \n        noFill();\n        for (var i = 0; i < this.nodes.length - 1; i++) {\n            strokeWeight(3);\n            stroke(68, 73, 163);\n            line(offset + (this.timeSpacing * this.nodes[i].y), height - offset - (this.spacing * (this.nodes[i].x - 1)), offset + (this.timeSpacing * this.nodes[i + 1].y), height - offset - (this.spacing * (this.nodes[i + 1].x - 1)));\n        }\n        for (var i = 0; i < this.nodes.length; i++) {\n            strokeWeight(6);\n            stroke(122, 201, 114);\n            point(offset + (this.timeSpacing * this.nodes[i].y), height - offset - (this.spacing * (this.nodes[i].x - 1)));\n        }\n    };\n    this.equation = function() {\n        if (this.num === 1) {\n            this.startInterval = this.currentInterval;\n            return;\n        }\n        \n        if (this.num % 2 === 0) {\n            this.num /= 2;\n            \n            this.nodes.push(new PVector(this.num, this.currentInterval));\n            this.currentInterval++;\n            return;\n        }\n        this.num *= 3;\n        this.num++;\n        \n        this.nodes.push(new PVector(this.num, this.currentInterval));\n        this.currentInterval++;\n    };\n};\nvar graph = new lineGraph(startNum, startInterval);\n\nvar highestNum = startNum;\nvar timer = 0;\ndraw = function() {\n    background(51, 54, 87);\n    \n    textAlign(CENTER, CENTER);\n    textSize(50);\n    fill(255);\n    text(graph.num, 200, 200);\n    \n    noFill();\n    strokeWeight(3);\n    stroke(68, 73, 163);\n    line(offset, 0, offset, height - offset);\n    line(offset, height - offset, width, height - offset);\n    \n    graph.display();\n    \n    fill(255);\n    textSize(10);\n    textAlign(LEFT, TOP);\n    text(round(highestNum), 2, 0);\n    text(round(highestNum/1.35), 2, (height - offset + 5)/4);\n    text(round(highestNum/2), 2, (height - offset + 5)/2);\n    text(round(highestNum/4), 2, (height - offset + 5)/1.35);\n    textAlign(RIGHT, TOP);\n    text(\"0\", offset - 5, height - offset - 5);\n    text(\"1\", offset + 5, height - offset + 5);\n    text(graph.currentInterval, width - 2, height - offset + 5);\n    textAlign(CENTER, TOP);\n    text(round(graph.currentInterval/4), (width + offset)/4, height - offset + 5);\n    text(round(graph.currentInterval/2), (width + offset)/2, height - offset + 5);\n    text(round(graph.currentInterval/1.25), (width + offset)/1.35, height - offset + 5);\n    \n    timer ++;\n    if (timer >= tickSpeed) {\n        graph.equation();\n        for (var i = 0; i < graph.nodes.length; i++) {\n            if (graph.nodes[i].x > highestNum) {\n                highestNum = graph.nodes[i].x;\n            }\n        }\n        graph.spacing = (height - offset - 5) / highestNum;\n        graph.timeSpacing = (width - offset - 5) / (graph.currentInterval - 1);\n        timer = 0;\n    }\n};\n",
+    "configVersion": 4,
+    "created": "2021-10-26T15:10:57.023315Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        39,
+        95
+      ],
+      [
+        100,
+        144
+      ]
+    ],
+    "id": "4531870901518336"
+  },
+  "slug": "3x-1",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 41,
+  "title": "3x + 1",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "3x + 1",
+  "upVoted": false,
+  "url": "/computer-programming/3x-1/6397287509049344",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

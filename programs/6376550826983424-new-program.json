@@ -1,0 +1,81 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-12T21:00:46.679651Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6376550826983424",
+  "imagePath": "/computer-programming/new-program/6376550826983424/5799789248593920.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgL33hu6pCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Setup\nframeRate(50);\n// The Functions\nvar gus = function(r, g, b, x, y){\n// The Body\nnoStroke();\nfill(r, g, b);\nrect(x + 116, y + 311, 38, 57, 20);\n// The Feet\nrect(x + 120, y + 359, 15, 30, 20);\nrect(x + 137, y + 359, 15, 30, 20);\n// The glass thing\nfill(0, 255, 255);\nrect(x + 127, y + 324, 20, 10);\n};\nvar table = function(cx, cy){\n// The Tabletop\nstroke(0, 0, 0);\nstrokeWeight(5);\nfill(255, 255, 255);\nrect(cx + 294, cy + 225, 150, 150, 20);\n// The Plates\nellipse(cx + 405, cy + 340, 60, 60);\nellipse(cx + 405, cy + 340, 40, 40);\nellipse(cx + 331, cy + 340, 60, 60);\nellipse(cx + 331, cy + 340, 40, 40);\n// Big One\nellipse(cx + 366, cy + 272, 90, 90);\nellipse(cx + 366, cy + 272, 70, 70);\n// Chicken\nfill(255, 255, 255);\nrect(cx + 367, cy + 263, 20, 10, 20);\nfill(122, 23, 23);\nellipse(cx + 348, cy + 271, 50, 30);\nnoStroke();\n};\nvar comp = function(x, y){\nfill(92, 92, 92);\nrect(x + 140, y + 20, 70, 90);\nfill(19, 176, 10);\nstroke(0, 0, 0);\nstrokeWeight(5);\nrect(x + 150, y + 20, 50, 50, 20);\nfill(209, 198, 198);\nrect(x + 155, y + 76, 40, 15);\nnoStroke();\n\n};\nvar scene1 = function(){\n// The Background\nbackground(153, 153, 153);\n// The Computers\ncomp(-7, 303);\ncomp(69, 303);\ncomp(138, 303);\n// The Beans\ngus(20, 20, 20, 20, 20); \ngus(-2, 255, -13, 380, 20);\n// The Ground\nfill(77, 75, 75);\nrect(0, 410, width, 200);\n// The Base\nrect(201, 317, 20, 100, 20);\n// The Thing\nrect(201, 313, 90, 20, 20);\n// The Other Thing\npushMatrix();\ntranslate(56, 5);\nquad(182, 330, 182, 309, 217, 279, 217, 366);\npopMatrix();\n// The Text\nfill(0, 0, 0);\ntextSize(40);\ntext(\"Green Bean: What is that?\", 19, 475);\n};\nvar scene2 = function(){\n// The Background\nbackground(153, 153, 153);\n// The Computers\ncomp(-7, 303);\ncomp(69, 303);\ncomp(138, 303);\n// The Beans\ngus(20, 20, 20, 20, 20); \ngus(-2, 255, -13, 380, 20);\n// The Ground\nfill(77, 75, 75);\nrect(0, 410, width, 200);\n// The Base\nrect(201, 317, 20, 100, 20);\n// The Thing\nrect(201, 313, 90, 20, 20);\n// The Other Thing\npushMatrix();\ntranslate(56, 5);\nquad(182, 330, 182, 309, 217, 279, 217, 366);\npopMatrix();\n// The Text\nfill(0, 0, 0);\ntextSize(40);\ntext(\"Black Bean: A lamp\", 19, 475);};\nvar scene2 = function(){\n// The Background\nbackground(153, 153, 153);\n// The Computers\ncomp(-7, 303);\ncomp(69, 303);\ncomp(138, 303);\n// The Beans\ngus(20, 20, 20, 20, 20); \ngus(-2, 255, -13, 380, 20);\n// The Ground\nfill(77, 75, 75);\nrect(0, 410, width, 200);\n// The Base\nrect(201, 317, 20, 100, 20);\n// The Thing\nrect(201, 313, 90, 20, 20);\n// The Other Thing\npushMatrix();\ntranslate(56, 5);\nquad(182, 330, 182, 309, 217, 279, 217, 366);\npopMatrix();\n// The Text\nfill(0, 0, 0);\ntextSize(40);\ntext(\"Black Bean: A lamp\", 19, 475);};\n// The Variables\nvar scene = 0;\n// The Draw Function\ndraw = function() {\n\n};\n",
+    "configVersion": 4,
+    "created": "2021-05-13T03:08:40.971835Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        3,
+        14
+      ],
+      [
+        15,
+        35
+      ],
+      [
+        36,
+        47
+      ],
+      [
+        48,
+        74
+      ],
+      [
+        75,
+        100
+      ]
+    ],
+    "id": "5799789248593920"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/6376550826983424",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

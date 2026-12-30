@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-10-21T15:37:03.281684Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_47542012989358012242668",
+    "kaid": "kaid_47542012989358012242668",
+    "nickname": "August Berning",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/augustberning/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4846306430337024",
+  "imagePath": "/computer-programming/spin-off-of-dice-for-risk-europe/4846306430337024/4535077420711936.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIOqivbNCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "dice For Risk Europe...",
+    "url": "/computer-programming/dice-for-risk-europe/6594935843241984"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n\nvar mjc = false;\nmouseClicked = function () {\nmjc = true;\n};\n\n//A nice little shortcut to round(random(a, b));\nvar RR = function (mn, mx) {\n\nreturn round(random(mn - 0.49, mx + 0.49));\n\n};\n\n\n//This stores the dots. The first is referenced by 0, and since the numbers on a die are 1-6, not 0-6, the first is a blank one that is not used.\nvar dieCircles = [\n    {\n    dots : function (x, y, s) {\n    \n    },\n    },\n    {\n    dots : function (x, y, s) {\n        pushMatrix();\n        translate(x, y);\n        scale(s);\n    fill(255);\n    stroke(0, 127);\n    strokeWeight(0.2);\n    ellipse(0, 0, 1, 1);\n    strokeWeight(1);\n    noStroke();\n    popMatrix();\n    },\n    },\n    {\n    dots : function (x, y, s) {\n        pushMatrix();\n        translate(x, y);\n        scale(s);\n    fill(255);\n    stroke(0, 127);\n    strokeWeight(0.2);\n    ellipse(-1.25, -1.25, 1, 1);\n    ellipse(1.25, 1.25, 1, 1);\n    strokeWeight(1);\n    noStroke();\n    popMatrix();\n    },\n    },\n    {\n    dots : function (x, y, s) {\n    pushMatrix();\n        translate(x, y);\n        scale(s);\n    fill(255);\n    stroke(0, 127);\n    strokeWeight(0.2);\n    ellipse(-1.25, -1.25, 1, 1);\n    ellipse(0, 0, 1, 1);\n    ellipse(1.25, 1.25, 1, 1);\n    strokeWeight(1);\n    noStroke();\n    popMatrix();\n    },\n    },\n    {\n    dots : function (x, y, s) {\n    pushMatrix();\n        translate(x, y);\n        scale(s);\n    fill(255);\n    stroke(0, 127);\n    strokeWeight(0.2);\n    ellipse(-1.25, -1.25, 1, 1);\n    ellipse(1.25, 1.25, 1, 1);\n    ellipse(1.25, -1.25, 1, 1);\n    ellipse(-1.25, 1.25, 1, 1);\n    strokeWeight(1);\n    noStroke();\n    popMatrix();\n    },\n    },\n    {\n    dots : function (x, y, s) {\n    pushMatrix();\n        translate(x, y);\n        scale(s);\n    fill(255);\n    stroke(0, 127);\n    strokeWeight(0.2);\n    ellipse(-1.25, -1.25, 1, 1);\n    ellipse(0, 0, 1, 1);\n    ellipse(1.25, 1.25, 1, 1);\n    ellipse(1.25, -1.25, 1, 1);\n    ellipse(-1.25, 1.25, 1, 1);\n    strokeWeight(1);\n    noStroke();\n    popMatrix();\n    },\n    },\n    {\n    dots : function (x, y, s) {\n    pushMatrix();\n        translate(x, y);\n        scale(s);\n    fill(255);\n    stroke(0, 127);\n    strokeWeight(0.2);\n    ellipse(-1.25, -1.25, 1, 1);\n    ellipse(1.25, 1.25, 1, 1);\n    ellipse(-1.25, 0, 1, 1);\n    ellipse(1.25, 0, 1, 1);\n    ellipse(1.25, -1.25, 1, 1);\n    ellipse(-1.25, 1.25, 1, 1);\n    strokeWeight(1);\n    noStroke();\n    popMatrix();\n    },\n    },\n    \n    \n    ];\n    \n//And here is the die function\nvar die = function (x, y, s, colour, no) {\n    \n    //So it does not mess with other strokes\n    noStroke();\n    //Makes sure translate() and scale() only affect this code until it reaches popMatrix();\npushMatrix();\n\n    //Easier than x+40, y+40 kinda thing\ntranslate(x, y);\n\n//Now your dice can be as big as you want. s/100 because the dice are 100px wide, so this just makes the scale by pixel, because 100/100 = 1.\nscale(s/100);\n\nstroke(0, 127);\nstrokeWeight(4);\n\n//Fills the die with the colour (not color) parameter.\nfill(colour);\nrect(-50, -50, 100, 100, 10);\n\n//Puts the dots on. no is the reference number.\ndieCircles[no].dots(0, 0, 20);\n\n//Repairs stroke. I always do this to make sure stroke doesn't leak into other things.\nstrokeWeight(1);\nnoStroke();\n\n//Stops translate() and scale() from working on code after this.\npopMatrix();\n};\n\nvar redDice = [];\nvar blueDice = [];\n\nvar sorter = function () {\nfor (var j = 0; j < redDice.length-1; j ++) {\nfor (var i = redDice.length - 1; i >= 0; i -= 1) {\n    if (i > 0) {\n        if (redDice[i] > redDice[i - 1]) {\n            var n1 = redDice[i];\n            var n2 = redDice[i-1];\n            \n            redDice[i] = n2;\n            redDice[i-1] = n1;\n        }\n    }\n}\n}\nfor (var j = 0; j < blueDice.length-1; j ++) {\nfor (var i = blueDice.length - 1; i >= 0; i -= 1) {\n    if (i > 0) {\n        if (blueDice[i] > blueDice[i - 1]) {\n            var n1 = blueDice[i];\n            var n2 = blueDice[i-1];\n            \n            blueDice[i] = n2;\n            blueDice[i-1] = n1;\n        }\n    }\n}\n}\n};\n\nvar roll = function (red, blue) {\nredDice = [];\nblueDice = [];\n\nfor (var i = 0; i < red; i ++) {\n    redDice.push(RR(1, 6));\n}\nfor (var i = 0; i < blue; i ++) {\n    blueDice.push(RR(1, 6));\n}\n\nsorter();\n\n};\n\nvar diceDisplayer = function (x, y) {\npushMatrix();\ntranslate(x, y);\nfor (var i = 0; i < redDice.length; i ++) {\ndie(i * 50, 0, 50, color(255, 50, 50), redDice[i]);    \n}\nfor (var i = 0; i < blueDice.length; i ++) {\ndie(i * 50, 75, 50, color(50, 50, 255), blueDice[i]);    \n}\npopMatrix();\n};\n\ndraw = function() {\n    \n    \n    background(255);\n    if (mjc === true) {\n        roll(3, 2);\n    }\n    diceDisplayer(25, 300);\n    \n    \n    mjc = false;\n};\n",
+    "configVersion": 4,
+    "created": "2022-04-07T23:57:50.776815Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "4535077420711936"
+  },
+  "slug": "spin-off-of-dice-for-risk-europe",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"dice For Risk Europe...\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"dice For Risk Europe...\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-dice-for-risk-europe/4846306430337024",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

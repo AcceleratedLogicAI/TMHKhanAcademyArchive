@@ -1,0 +1,77 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-05T22:51:04.822631Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1826046083730180486895887",
+    "kaid": "kaid_1826046083730180486895887",
+    "nickname": "Cookie #KeepKASocial",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/Cookie09/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5690247222837248",
+  "imagePath": "/computer-programming/best-friends/5690247222837248/6704835838001152.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvj_ueNCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//Credit to Gray Wolf🐺 for his tutorial on pixel art\n\nvar color1 = color(159, 242, 187);\nvar color2 = color(255, 255, 255);\n\n//background\nfor (var i = 0; i < height; i++) {\n    noStroke(); \n    fill(lerpColor(color2, color1, i / height)); \n    rect(0, i, width, 279); \n}\n\nvar x = -27;\nvar y = 129;\n\nvar pixelSize = 7;\n\nvar data = [\n    \"                       bb                     b                \",\n    \"         bb     b  b  bbbb                   byy               \",\n    \"        bbbb bbbbbbbbbbcbb              byy  byyb  b           \",\n    \"        bbcabaaabbbbbbbcbb               byyybyyyb yb          \",\n    \"        bbcaaaabbaaaaabbb                 byyybyyyyyby         \",\n    \"         bbaaabbccccccbab                  bbyyyyyyyyyb        \",\n    \"          bbbacccccccccbb                yyyyyyyyyyyybyyb      \",\n    \"          baaaccccccccccb               ybbbyyyyyyyyyyyby      \",\n    \"          baaacccbccbcccbb              b bdddddddyyyyyyb      \",\n    \"          bbaacccbccbccbddb               bddddddddyyyyby      \",\n    \"       bbbbdbaccccccccccdb                bdbdbddddyybbyb      \",\n    \"        bdddccccccbbbbcccdbb              bdbdbdddddbddb       \",\n    \"      bbbbddcccccbcccbbccddd               bbbdddddddddb       \",\n    \"        dddddccccbcbbbbccbbbbb            bddddddddddbb        \",\n    \"        bddddcccccbbbbcccd                bddddddbddbb         \",\n    \"       bbbbdddccbcccccccddd                bbddbbdddb          \",\n    \"          bdbddccbbccccbbbb                 bbdddddb           \",\n    \"           b bdddcccccb                       bbbbb            \",\n    \"              bbdddddb                                         \",\n    \"                bbbbb                                          \"\n                                       \n        \n        \n];\nvar colors = {\n    \"a\": color(255, 111, 0),//orange\n    \"b\": color(0, 0, 0),//black\n    \"c\": color(255, 255, 255),//white\n    \"d\": color(227, 192, 127),//light brown \n    \"y\": color(255, 255, 0)//yellow\n};\n\n\nfor(var row = 0; row < data.length; row++) {\n    \n    for(var col = 0; col < data[row].length; col++) {\n        \n        var character = data[row][col];\n        \n        if(character !== \" \") {\n        \n            noStroke();\n            \n            fill(colors[character]);\n            \n            rect(x + col * pixelSize, y + row * pixelSize, pixelSize, pixelSize);\n            \n        }\n    }\n}",
+    "configVersion": 0,
+    "created": "2024-08-09T18:15:21.612103Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        6,
+        10
+      ],
+      [
+        17,
+        41
+      ],
+      [
+        42,
+        48
+      ],
+      [
+        51,
+        67
+      ]
+    ],
+    "id": "6704835838001152"
+  },
+  "slug": "best-friends",
+  "spinoffCount": 2,
+  "sumVotesIncremented": 44,
+  "title": "Best friends",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Best friends",
+  "upVoted": false,
+  "url": "/computer-programming/best-friends/5690247222837248",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

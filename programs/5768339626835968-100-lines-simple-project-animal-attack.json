@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-08T20:45:28.527069Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_8440730068624120325523558",
+    "kaid": "kaid_8440730068624120325523558",
+    "nickname": "Sameer Vaince",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/kaid_8440730068624120325523558/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5768339626835968",
+  "imagePath": "/computer-programming/100-lines-simple-project-animal-attack/5768339626835968/4842295470243840.png",
+  "isOwner": false,
+  "isProjectOrFork": true,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvT48ifCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Project: Animal attack",
+    "url": "/computing/computer-programming/programming/resizing-with-variables/pp/project-animal-attack"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var bodyX = 0;\nvar bodyY = 0;\nvar scaleT = 1;\nvar textS = 22;\nvar timeM = 0;\n\ndraw = function() {\n    scale(scaleT);\n    \n    background(166, 236, 255);\n    \n    fill(0, 0, 0);\n    noStroke();\n    fill(255, 141, 10);\n    \n    //feet\n    ellipse(bodyX +180,bodyY + 300,50,40);\n    ellipse(bodyX + 240,bodyY + 300,50,40);\n    \n    //feet\n    \n    //head\n    \n    fill(0, 0, 0);\n    rect(bodyX + 158,bodyY +85,100,90,200);\n    \n    //head\n    \n    //body and Whites\n    \n    fill(0, 0, 0);\n    rect(bodyX +155,bodyY +132,105,165,70);\n    \n    fill(255, 255, 255);\n    ellipse(bodyX + 204,bodyY +220,80,120);\n    ellipse(bodyX +212,bodyY +220,80,120);\n    \n    ellipse(bodyX +208,bodyY +126,70,60);\n    \n    //body\n    \n    //face\n    fill(0, 0, 0);\n    ellipse(bodyX +193,bodyY +117,10,15);\n    ellipse(bodyX +221,bodyY +117,10,15);\n    \n    fill(255, 111, 0);\n    triangle(bodyX +199,bodyY +131,bodyX +209,bodyY +145,bodyX +218,bodyY +131);\n    \n    //face\n    \n    //arms\n    fill(0, 0, 0);\n    arc(bodyX +138,bodyY +205,54,85,-49,127);\n    arc(bodyX +278,bodyY +205,54,85,49,227);\n    //arms\n    \n    mouseClicked = function(){\n    \n     scaleT =4;\n        bodyX = -158;\n        bodyY = -90;\n        textS = 0;\n    \n    };\n    \n    if(scaleT===4){\n        \n        timeM++;\n        \n        if(timeM > 400){\n            \n        bodyX = 0;\n        bodyY = 0;\n        scaleT = 1;\n        textS = 22;\n        timeM = 0;\n            \n            \n        }\n    }\n    \n   \n    \n    fill(0, 0, 0);\n    textSize(textS);\n    text(\"Don't Touch Him He Doesn't Like it!\", 38, 61);\n    \n\n    \n};",
+    "configVersion": 0,
+    "created": "2024-08-08T20:52:44.860981Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "4842295470243840"
+  },
+  "slug": "100-lines-simple-project-animal-attack",
+  "spinoffCount": 5,
+  "sumVotesIncremented": 20,
+  "title": "100 Lines, Simple \"Project: Animal attack\".",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "x42259a14",
+    "kaLocale": "en",
+    "nodeSlug": "resizing-with-variables",
+    "relativeUrl": "/computing/computer-programming/programming/resizing-with-variables",
+    "slug": "resizing-with-variables",
+    "translatedTitle": "Bonus: Resizing with variables"
+  },
+  "translatedTitle": "100 Lines, Simple \"Project: Animal attack\".",
+  "upVoted": false,
+  "url": "/computer-programming/100-lines-simple-project-animal-attack/5768339626835968",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

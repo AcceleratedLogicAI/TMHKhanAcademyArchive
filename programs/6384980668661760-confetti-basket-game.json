@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2020-12-26T14:26:51.995006Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1106045969219303253674367",
+    "kaid": "kaid_1106045969219303253674367",
+    "nickname": "Vortex",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/Indrapar1/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6384980668661760",
+  "imagePath": "/computer-programming/confetti-basket-game/6384980668661760/5929260377653248.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJ3FsuOrCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/** \nI present to you Confetti Basket, a game I made for New Year!\n\nHOW TO PLAY: \nUse mouse to move the bowl\nCollect as many confetti pieces as you can!\n\nSpin-off proof is necessary this time to get on the leaderboard\n\nLEADERBOARD:\n\n\n1. Malygos 🐉  - 1220\n2. ice to meet you - 1116\n3. ★·.´ÃǪǗÃĹĮŇẸŘ`.·★ - 1079\n4. ChooYumSpecial - 1105\n5. The No-Sock Guy - 977\n6. RivannaLovesCoding2008 - 915\n\n\nAll code is by me, although I did get the idea of rotating the rects from Vecxess.\n**/\n\n\n\n\n\n\n\nvar confetti = [];\nvar score = 0;\nvar timer = 1500;\nvar start = false;\nvar playerX = 305;\nvar tTransparency = 255;\nvar TTFadeSpeed = 7.5;\n\nfor (var i = 0; i < 100; i++) {\n    confetti.push(\n        {\n            x: random(0, width),\n            y: random(-height, 0),\n            w: random(7, 18),\n            h: random(8, 20),\n            rot: random(0, 360),\n            rot_veloc: random(1.5, 3),\n            fall_speed: random(2, 4),\n            c1: random(0, 255),\n            c2: random(0, 255),\n            c3: random(0, 255),\n            x_sway: random(-1.5, 1.5)\n        }\n    );\n}\n\ndraw = function() {\n    background(255, 255, 255);\n    \n    noStroke();\n    \n    mouseClicked = function() {\n        start = true;\n    };\n    \n    if (start === true) {\n        timer -= 1;\n        playerX = mouseX;\n    }\n    \n    if (timer > 0 && timer < 1500) {\n        fill(0, 0, 0);\n        textFont(createFont(\"monospace\"), 50);\n        // text(\"Score: \"+score, 282, 100);\n        text(timer, 474, 100);\n    }\n    \n    for (var i = 0; i < confetti.length; i++) {\n        \n        fill(confetti[i].c1, confetti[i].c2, confetti[i].c3);\n        \n        confetti[i].y += confetti[i].fall_speed;\n        confetti[i].rot += confetti[i].rot_veloc;\n        confetti[i].x += confetti[i].x_sway;\n        \n        pushMatrix();\n        \n        translate(confetti[i].x, confetti[i].y);\n        rotate(confetti[i].rot);\n        \n        rect(0, 0, confetti[i].w, confetti[i].h);\n        \n        popMatrix();\n        \n        \n    if (confetti[i].x > playerX && confetti[i].x < playerX+88 && confetti[i].y > 550)\n    {\n        confetti[i].c1 = 255;\n        confetti[i].c2 = 255;\n        confetti[i].c3 = 255;\n        if (start === true && timer > 0) {\n            score += 1;\n        }\n    }\n        \n        if (confetti[i].y > 610) {\n            confetti[i].x = random(0, width);\n            confetti[i].y = random(-height, 0);\n            confetti[i].w = random(7, 18);\n            confetti[i].h = random(8, 20);\n            confetti[i].rot = random(0, 360);\n            confetti[i].rot_veloc = random(1.5, 3);\n            confetti[i].fall_speed = random(2, 4);\n            confetti[i].c1 = random(0, 255);\n            confetti[i].c2 = random(0, 255);\n            confetti[i].c3 = random(0, 255);\n            confetti[i].x_sway = random(-2, 2);\n        }\n    }\n    \n    fill(176, 98, 14);\n    arc(playerX, 561, 127, 111, -3, 186);\n    rect(playerX-60, 555, 123, 10);\n    \n    if (timer <= 0) {\n        timer += 1;\n        fill(0, 0, 0);\n        textSize(69);\n        text(\"Score: \"+score, 86, 233);\n        \n        fill(0, 0, 0, tTransparency);\n        textSize(30);\n        text(\"Click to play again\", 128, 377);\n        \n       tTransparency -= TTFadeSpeed;\n        \n        if (tTransparency < 0) {\n            TTFadeSpeed = -TTFadeSpeed;\n        }\n        \n        if (tTransparency > 250) {\n            TTFadeSpeed = -TTFadeSpeed;\n        }\n       \n        mouseClicked = function() {\n            Program.restart();\n        };\n    }\n    \n    if (start === false) {\n        textFont(createFont(\"monospace\"), 30);\n        fill(0, 0, 0, tTransparency);\n        text(\"Click to start\", 179, 225);\n        \n        tTransparency -= TTFadeSpeed;\n        \n        if (tTransparency < 0) {\n            TTFadeSpeed = -TTFadeSpeed;\n        }\n        \n        if (tTransparency > 250) {\n            TTFadeSpeed = -TTFadeSpeed;\n        }\n        \n        fill(0, 0, 0);\n        textSize(60);\n        text(\"Confetti Basket\", 34, 100);\n    }\n};\n",
+    "configVersion": 4,
+    "created": "2021-01-23T12:36:03.178226Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5929260377653248"
+  },
+  "slug": "confetti-basket-game",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 28,
+  "title": "Confetti Basket [GAME]",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Confetti Basket [GAME]",
+  "upVoted": false,
+  "url": "/computer-programming/confetti-basket-game/6384980668661760",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

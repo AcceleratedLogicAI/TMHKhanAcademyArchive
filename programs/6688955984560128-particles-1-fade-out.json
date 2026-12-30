@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-12-22T12:50:14.651843Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_639291037700385781852565",
+    "kaid": "kaid_639291037700385781852565",
+    "nickname": "Gray Wolf 🐺",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/grantjenkins/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6688955984560128",
+  "imagePath": "/computer-programming/particles-1-fade-out/6688955984560128/6406054541836288.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIPrnvLwCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n\nParticles Example # 1\nGray Wolf, December 2021\n\n@Summary\nClick the screen to add a particle.\n\nWhen a particle's opacity is zero it will be removed from the array\n\n@Game_Examples\nThis makes up part of my game examples. I'm hoping to make a bunch of small programs that focus on just one or two items that form some part of a game.\n\nAll of my game examples can be found in my subpage under the Tutorials section (see subscribe link at the bottom of the comments)\n\n@Subscribe\nWant to be notified when I create a new program? Sub here:\nhttps://www.khanacademy.org/cs/gray-wolf/4876588413698048\n\n**/\n\n//array to hold the particles\nvar particles = [];\n\n//add new particle\nvar addParticle = function() {\n    particles.push({\n        x: mouseX,\n        y: mouseY,\n        vx: random(-1, 1),\n        vy: random(-1, 1),\n        diameter: random(15, 20),\n        color: color(232, 25, 32),\n        //set a slightly different starting opacity\n        opacity: random(200, 255) | 0\n    });\n};\n\n//run the particles\nvar runParticles = function() {\n    noStroke();\n    for(var i = particles.length - 1; i >= 0; i--) {\n        var p = particles[i];\n        \n        //reduce the opacity\n        p.opacity = constrain(p.opacity - 2, 0, 255);\n        \n        //set the fill color (plus opacity)\n        fill(p.color, p.opacity);\n\n        //move the particles\n        p.x+= p.vx;\n        p.y+= p.vy;\n        \n        //draw the particle\n        ellipse(p.x, p.y, p.diameter, p.diameter);\n        \n        //if the opacity is zero then remove the particle\n        if(p.opacity === 0) {\n            particles.splice(i, 1);\n        }\n    }\n};\n\ndraw = function() {\n    background(255);\n    \n    runParticles();\n\n    //TESTING PURPOSES ONLY\n    //shows how many items are in the particles array\n    pushStyle();\n        textAlign(CENTER, CENTER);\n        textSize(70);\n        fill(0, 20);\n        text(particles.length, width / 2, height / 2);\n        text(\"click\", width / 2, 50);\n    popStyle();\n};\n\nmouseClicked = function() {\n    //add 10 particles\n    for(var i = 0; i < 10; i++) {\n        addParticle();\n    }\n};\n\n",
+    "configVersion": 4,
+    "created": "2021-12-22T12:51:01.012825Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "6406054541836288"
+  },
+  "slug": "particles-1-fade-out",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 32,
+  "title": "Particles # 1 - Fade out",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Particles # 1 - Fade out",
+  "upVoted": false,
+  "url": "/computer-programming/particles-1-fade-out/6688955984560128",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

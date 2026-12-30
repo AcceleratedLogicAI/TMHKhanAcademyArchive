@@ -1,0 +1,69 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-07-14T14:53:14.432803Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5245067579047936",
+  "imagePath": "/computer-programming/new-program/5245067579047936/6014377993912320.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2ux8uoCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// jul 12 2021\n// The Variables and Functions\nvar x = 0;\nvar bm1 = 0;\nvar pl1 = 0;\nvar scene = 2;\nvar Idle_Man = function(x, y){\npushMatrix();\ntranslate(x, y);\n// The Head\nnoFill();\nstrokeWeight(3);\nellipse(280, 290, 70, 70);\n// The Body\nline(280, 325, 280, 380);\n// Right Leg 1\nline(280, 380, 300, 400);\n// Right Leg 2\nline(295, 450, 300, 400);\n// Left Leg 1\nline(280, 380, 260, 400);\n// Left Leg 2\nline(265, 450, 260, 400);\n// Right Hand\nline(280, 355, 350, 300);\n// Left Hand\nline(280, 355, 210, 295);\n// Right Eye\npoint(300, 280);\n// Left Eye\npoint(270, 280);\n// Mouth\narc(280, 300, 20, 11, 14, 191);\npopMatrix();\n};\nvar Bean = function(r, g, b, x, y, ro, left){\nif (left === false){\npushMatrix();\ntranslate(x, y);\nrotate(ro);\n// Shadowing\nnoStroke();\nfill(140, 140, 140);\nellipse(163, 164, 50, 30);\n// The Backpack\nstroke(0, 0, 0);\nstrokeWeight(2);\nfill(r, g, b);\nrect(132, 116, 20, 40, 50);\n// The Legs\nrect(143, 137, 15, 33, 100);\nrect(166, 137, 15, 30, 100);\n// The Body\nrect(143, 110, 38, 45, 224);\n// The Legs 2\nnoStroke();\nfill(r, g, b);\nrect(145, 137, 13, 33, 100);\nrect(166, 137, 13, 30, 100);\n// The Light part\nfill(r + 40, g + 40, b + 40);\nrect(151, 113, 30, 36, 30);\n// Glass\nfill(0, 255, 255);\nbezier(165, 130, 150, 106, 203, 120, 181, 129);\nfill(255, 255, 255);\npushMatrix();\nrotate(10);\nrect(194, 86, 8, 4, 20);\npopMatrix();\npopMatrix();}\nif (left === true){\npushMatrix();\ntranslate(x, y);\nrotate(ro);\n// Shadowing\nnoStroke();\nfill(140, 140, 140);\nellipse(163, 164, 50, 30);\n// The Backpack\nstroke(0, 0, 0);\nstrokeWeight(2);\nfill(r, g, b);\nrect(170, 116, 20, 40, 50);\n// The Legs\nrect(143, 137, 15, 33, 100);\nrect(166, 137, 15, 30, 100);\n// The Body\nrect(143, 110, 38, 45, 224);\n// The Legs 2\nnoStroke();\nfill(r, g, b);\nrect(145, 137, 13, 33, 100);\nrect(166, 137, 13, 30, 100);\n// The Light part\nfill(r + 40, g + 40, b + 40);\nrect(147, 113, 30, 36, 30);\n// Glass\nfill(0, 255, 255);\nbezier(148, 130, 142, 114, 174, 114, 172, 126);\nfill(255, 255, 255);\nrect(154, 119, 8, 4, 20);\npopMatrix();\n}\nstroke(0, 0, 0);\n};\nvar Square_Bean = function(x, y, ex, r){\npushMatrix();\nrotate(r);\ntranslate(x, y);\n// Feet\nstrokeWeight(3);\nfill(255, 0, 0);\nrect(175, 207, 25, 40);\nrect(210, 207, 25, 40);\n// The Top\nrect(170, 115, 70, 100, 20);\n// The Visor\nfill(0, 238, 255);\nrect(ex + 180, 122, 60, 50, 20);\npopMatrix();\n};\n// The Draw Function\ndraw = function() {\nif (scene === 0){\n// The Background\nbackground(255, 255, 255);\n// Idle\nIdle_Man(20, 20);\n// The Good Looking One\nBean(20, 20, 20, 20, 20, 0, false);\n// The Square One\nSquare_Bean(241, 20, -5, 0);\n// Text\nfill(0, 0, 0);\ntextSize(40);\ntext(\"Animation Station Episode I: \\n    The Beginning, Part 1\\n\\n\\n\\n\\n\\nClick to \\nContinue\", 20, 35);\n// The Subscribe Println\nprintln(\"Want to Subscribe? It's simple and only takes a second   https://www.khanacademy.org/computer-programming/subpage-for-the-multiverse-hero/4953095865843712\".substring(0, x));\n\nx++;\nmouseClicked = function(){\nif (mouseClicked){\n    scene = 1;\n}};\n}\nif (scene === 1){\n// The Background\nbackground(0, 94, 255);\n// The Ground\nnoStroke();\nfill(0, 255, 0);\nrect(0, height/2, width, height/2);\n// The Head\nnoFill();\nstroke(0, 0, 0);\nstrokeWeight(3);\nellipse(280, 290, 70, 70);\n// The Body\nline(280, 325, 280, 380);\n// Right Leg 1\nline(280, 380, 283, 400);\n// Right Leg 2\nline(311, 400, 283, 400);\n// Left Leg 1\nline(280, 380, 260, 400);\n// Left Leg 2\nline(pl1 + 231, pl1 + 423, 260, 400);\n// Right Hand\nline(280, 355, 199, 338);\n// Left Hand\nline(280, 355, 199, 324);\n// Right Eye\npoint(290, 280);\n// Left Eye\npoint(262, 280);\n// Mouth\narc(280, 300, 20, 11, 14, 191);\n// The Ball\nfill(0, 0, 0);\nellipse(bm1 + 239, bm1 + 430, 40, 40);\nbm1 = bm1 - 1;\npl1 = pl1 - 1;\nif (pl1 <= -30){\n    pl1++;\n}\n\n}\nif (scene === 2){\n// \nbackground(156, 156, 156);\n}\n};\n",
+    "configVersion": 4,
+    "created": "2021-07-18T21:33:46.692553Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        35,
+        105
+      ],
+      [
+        146,
+        187
+      ]
+    ],
+    "id": "6014377993912320"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/5245067579047936",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

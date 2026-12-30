@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-26T14:52:18.918238Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_335279540512177885166674",
+    "kaid": "kaid_335279540512177885166674",
+    "nickname": "hza",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/yk.hza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6353196509249536",
+  "imagePath": "/computer-programming/hot-list-mini-challenge-2-primavera/6353196509249536/5079975432503296.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2orcakCww",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n<html>\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\">\n    <link href=\"https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700&display=swap\" rel=\"stylesheet\">\n    <head>\n        <meta charset=\"utf-8\">\n        <title>Hot List (Mini Challenge 2 Primavera)</title>\n        <style>\n            body{\n                background: black;\n            }\n            h1{\n                color: lightgreen;\n                text-align: center;\n                font-family: 'Noto Sans JP', sans-serif;\n                font-size: 3em;\n            }\n            a{\n                color: orange;\n                font-size: 25px;\n            }\n            hr{\n                border-bottom: 5px solid green;\n            }\n            #programs{\n                text-align: center;\n            }\n            #program{\n                border: 5px solid white;\n            }\n            #more-button{\n                background: red;\n                border: none;\n                border-radius: 20px 40px 20px 40px;\n                cursor: pointer;\n                width: 200px;\n                height: 30px;\n                margin: 35px;\n                transition: all 1.5s;\n            }\n            #more-button:hover{\n                background: orange;\n                border-radius: 40px 20px 40px 20px;\n            }\n        </style>\n    </head>\n    <body>\n    \n    <h1>Hot List</h1>\n    <hr>\n    <div id=\"programs\"></div>\n    \n    <script>\nvar amount_of_programs = 30;\n    \n        function getJSON(a, b) {\n            getJSON.callbacks || (getJSON.callbacks = {});\n            var c = \"abcdefghijklmnopqrstuvwxyz\";\n            c += c.toUpperCase();\n            for (var d = \"\"; d.length < 9 || getJSON.callbacks[d]; d += c[Math.floor(Math.random() * c.length)]) { }\n            getJSON.callbacks[d] = b, a += a.indexOf(\"?\") > -1 ? \"&\" : \"?\", a += \"callback=getJSON.callbacks.\" + d;\n            var e = document.createElement(\"script\");\n            e.src = a, document.head.appendChild(e)\n        }\n        \n        function fetchAPI(){\n            document.querySelector(\"#programs\").innerHTML = \"\";\n            getJSON(\"https://www.khanacademy.org/api/internal/scratchpads/top?casing=camel&sort=3&page=2&limit=\"+amount_of_programs+\"&format=pretty&topic_id=xffde7c31\", function(data){\n                for(var i = 0; i < data.scratchpads.length; i++){\n                    programs.innerHTML += \"<a target='_blank' href=\"+data.scratchpads[i].url+\">\"+data.scratchpads[i].title+\"<br><img id='program' width='150' height='150' src='https://www.khanacademy.org\"+data.scratchpads[i].thumb+\"'></a><br>\"\n                }\n            })\n        }\n        \n        getJSON(\"https://www.khanacademy.org/api/internal/scratchpads/top?casing=camel&sort=3&page=2&limit=\"+amount_of_programs+\"&format=pretty&topic_id=xffde7c31\", function(data){\n            for(var i = 0; i < data.scratchpads.length; i++){\n            programs.innerHTML += \"<a target='_blank' href=\"+data.scratchpads[i].url+\">\"+data.scratchpads[i].title+\"<br><img id='program' width='150' height='150' src='https://www.khanacademy.org\"+data.scratchpads[i].thumb+\"'></a><br>\"\n  }\n        });\n        \n        function clicked(){\n            amount_of_programs+=10;\n            fetchAPI()\n        }\n    </script>\n    \n    <button id=\"more-button\" onClick=\"clicked()\">More</button>\n    \n    </body>\n</html>\n",
+    "configVersion": 4,
+    "created": "2021-05-31T17:06:55.567335Z",
+    "editorType": "ace_webpage",
+    "folds": [
+      [
+        1,
+        89
+      ]
+    ],
+    "id": "5079975432503296"
+  },
+  "slug": "hot-list-mini-challenge-2-primavera",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 28,
+  "title": "Hot List (Mini Challenge 2 Primavera)",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Hot List (Mini Challenge 2 Primavera)",
+  "upVoted": false,
+  "url": "/computer-programming/hot-list-mini-challenge-2-primavera/6353196509249536",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

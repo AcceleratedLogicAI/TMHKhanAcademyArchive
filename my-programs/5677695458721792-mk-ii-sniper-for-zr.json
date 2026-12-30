@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-10-03T01:14:39.306899Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5677695458721792",
+  "imagePath": "/computer-programming/mk-ii-sniper-for-zr/5677695458721792/5682292113915904.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNfn1_qKCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// vars\nvar gunX = 170;\nvar gunY = 240;\nvar gunScale = 1.1;\n\n// weapon\nvar drawSniperGraphic = function(x, y, sc, rot) {\n    pushMatrix();\n    translate(x, y);\n    rotate(rot || 0);\n    scale(sc || 1);\n\n    stroke(38, 44, 54);\n    strokeWeight(3.5);\n    strokeJoin(ROUND);\n    strokeCap(ROUND);\n\n    // barrel\n    fill(48, 56, 70);\n    rect(20, -15, 280, 9, 2);\n\n    // handguard cap\n    fill(38, 44, 54);\n    rect(82, -18, 16, 16, 4);\n\n    // stock shadow\n    fill(195, 202, 212);\n    beginShape();\n    vertex(-130, 20);\n    vertex(-85, 38);\n    vertex(-52, 52);\n    vertex(-25, 48);\n    vertex(-32, 28);\n    vertex(15, 12);\n    vertex(82, -2);\n    vertex(82, 8);\n    vertex(12, 18);\n    vertex(-20, 18);\n    vertex(-45, 56);\n    vertex(-88, 46);\n    vertex(-130, 50);\n    endShape(CLOSE);\n\n    // stock body\n    fill(235, 238, 242);\n    beginShape();\n    vertex(-130, -6);\n    vertex(-65, -14);\n    vertex(20, -16);\n    vertex(82, -18);\n    vertex(82, 8);\n    vertex(12, 18);\n    vertex(-20, 18);\n    vertex(-32, 28);\n    vertex(-25, 48);\n    vertex(-52, 52);\n    vertex(-85, 38);\n    vertex(-130, 50);\n    endShape(CLOSE);\n\n    // stock outline\n    noFill();\n    beginShape();\n    vertex(-130, -6);\n    vertex(-65, -14);\n    vertex(82, -18);\n    vertex(82, 8);\n    vertex(12, 18);\n    vertex(-20, 18);\n    vertex(-32, 28);\n    vertex(-25, 48);\n    vertex(-52, 52);\n    vertex(-85, 38);\n    vertex(-130, 50);\n    endShape(CLOSE);\n\n    // cheek pad\n    fill(38, 44, 54);\n    rect(-125, -12, 42, 9, 3);\n\n    // buttpad\n    fill(38, 44, 54);\n    rect(-142, -10, 15, 64, 5);\n\n    // thumbhole\n    fill(240, 243, 246);\n    stroke(38, 44, 54);\n    ellipse(-54, 25, 20, 26);\n\n    // stock pins\n    fill(38, 44, 54);\n    ellipse(-115, 38, 6, 6);\n    ellipse(-118, 20, 6, 6);\n    ellipse(-62, 5, 7, 7);\n    ellipse(68, -5, 7, 7);\n\n    // trigger guard\n    fill(48, 56, 70);\n    rect(-28, 12, 22, 16, 4);\n    fill(240, 243, 246);\n    rect(-24, 15, 14, 10, 2);\n    fill(38, 44, 54);\n    line(-16, 15, -18, 22);\n\n    // magazine\n    fill(48, 56, 70);\n    quad(-8, 12, 18, 12, 14, 38, -12, 38);\n    fill(38, 44, 54);\n    rect(-6, 20, 16, 12, 2);\n\n    // receiver\n    fill(48, 56, 70);\n    rect(-45, -22, 65, 12, 2);\n\n    // bolt\n    fill(38, 44, 54);\n    line(-25, -14, -20, -6);\n    ellipse(-20, -4, 7, 7);\n\n    // scope mounts\n    fill(38, 44, 54);\n    rect(-32, -28, 8, 8, 1);\n    rect(12, -28, 8, 8, 1);\n\n    // scope body\n    fill(58, 68, 85);\n    rect(-46, -37, 72, 11, 2);\n\n    // scope ends\n    quad(-60, -43, -46, -38, -46, -25, -60, -20);\n    quad(26, -38, 44, -44, 44, -19, 26, -25);\n\n    // scope glass\n    fill(135, 145, 175);\n    ellipse(-55, -31, 6, 15);\n    ellipse(39, -31, 8, 20);\n\n    // scope highlights\n    fill(190, 200, 225);\n    noStroke();\n    ellipse(-54, -33, 3, 8);\n    ellipse(40, -33, 4, 10);\n    stroke(38, 44, 54);\n\n    // scope knobs\n    fill(38, 44, 54);\n    rect(-14, -43, 10, 7, 1);\n\n    popMatrix();\n};\n\n// render\ndraw = function() {\n    background(240, 243, 246);\n\n    // angle\n    var angle = -0.68;\n    drawSniperGraphic(gunX, gunY, gunScale, angle);\n};",
+    "configVersion": 0,
+    "created": "2026-10-03T01:24:38.57574Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5682292113915904"
+  },
+  "slug": "mk-ii-sniper-for-zr",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "MK II? Sniper for ZR",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "MK II? Sniper for ZR",
+  "upVoted": false,
+  "url": "/computer-programming/mk-ii-sniper-for-zr/5677695458721792",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

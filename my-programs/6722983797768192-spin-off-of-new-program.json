@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-09-22T21:54:31.453813Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6722983797768192",
+  "imagePath": "/computer-programming/spin-off-of-new-program/6722983797768192/6281977730220032.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOOoytD4Cww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Spin-off of \"New program\"",
+    "url": "/computer-programming/spin-off-of-new-program/6291963076198400"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "{// The Variables\nvar bullets = [];\nvar riseY = 0;\nvar Bullet = function(x, y, riseY, run, a){\nthis.x = x;\nthis.y = y;\nthis.run = run;\nthis.riseY = riseY;\nthis.a = atan2(mouseY-height/2, mouseX-width/2);\n};\n// The Draw Function\ndraw = function() {\n// The Background\nbackground(86, 191, 186);\n// The Gun\npushMatrix();\ntranslate(width/2, height/2);\nvar a = atan2(mouseY-height/2, mouseX-width/2);\nfill(0, 44, 64);\ntranslate(0, 0);\nrotate(a);\nfill(145, 5, 5);\nrect(0, 0, 4000, 1);\npopMatrix();\nellipse(Bullet.x, Bullet.y, 10, 10);\n\ntext(a, 20, 20);\ntext(mouseX + \",\" + mouseY, 20, 50);\n};\n}",
+    "configVersion": 4,
+    "created": "2022-09-26T10:32:41.489556Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "6281977730220032"
+  },
+  "slug": "spin-off-of-new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"New program\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"New program\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-new-program/6722983797768192",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-14T21:23:57.930754Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1122358641061010013832844",
+    "kaid": "kaid_1122358641061010013832844",
+    "nickname": "No Name",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/Logan4ever/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5448908111036416",
+  "imagePath": "/computer-programming/dawg-that-has-to-be-love-oo/5448908111036416/6703743338758144.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3CjPjWCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// LIFES NOT FAIR\n\nnoStroke();\n\n// ground\nfill(237, 237, 237);\nrect(34, 301, 336, 11, 32);\n\n//  green guy\nfill(133, 245, 163);\nrect(164 + 60, 184, 89, 121, 70, 70, 0, 0);\n\n// hand\nellipse(212, 269, 9, 9);\nellipse(329, 269, 9, 9);\n\n// hat\nfill(0);\nrect(260, 182, 27, 4, 3);\nrect(264, 173, 20, 11, 3);\n// ribbon\nfill(163, 0, 163);\nrect(263, 180, 22, 2);\n\n// face\nfill(168, 255, 190, 90);\nrect(169 + 60, 205, 58, 51, 136, 70, 0, 0);\nrect(237 + 60, 229, 5, 57, 136, 70, 70, 70);\n\nfill(0, 0, 0);\nellipse(183 + 60, 233, 9, 9);\nellipse(197 + 60, 233, 9, 9);\n\nfill(255, 145, 204);\narc(189 + 60, 241, 9, 9, 0, 180);\n\n// pink gal\nfill(188, 109, 194);\nrect(104, 184, 89, 121, 70, 70, 0, 0);\n\n// hand\nellipse(208, 269, 9, 9);\nellipse(94, 269, 9, 9);\n\n// face\nfill(255, 168, 245, 90);\nrect(127, 205, 58, 51, 136, 70, 0, 0);\nrect(113, 229, 5, 57, 136, 70, 70, 70);\n\nfill(0, 0, 0);\nellipse(160, 233, 9, 9);\nellipse(176, 233, 9, 9);\n\nnoFill();\nstroke(0);\narc(178, 225, 9, 9, 0, 83);\narc(176, 225, 9, 9, 0, 83);\narc(162, 225, 9, 9, 0, 83);\narc(160, 225, 9, 9, 0, 83);\n\nnoStroke();\nfill(255, 145, 204);\narc(169, 241, 9, 9, 0, 180);\n\n// text\ntextSize(20);\nfill(226, 156, 230);\ntext(\"-Hi\", 179, 190);\nfill(133, 245, 163);\ntext(\"Hello-\", 200, 167);\ntextSize(25);\nfill(133, 133, 133);\ntext(\"They are in love!\", 118, 69);\n//  uh oh\ntextSize(9);\nfill(135, 135, 135);\ntext(\"  But alas the green guy is dying. He is sick, but niether of them know that.\\nHe will die in exactly three months, and during those months they get very \\nattatched to each other. The girl stays with him the enitre time until he\\ntakes his last breath. Even then, she was holding his hand. They never \\nhad the time to get married before he passed on. But if you were to ask the\\ngirl she would tell you those were the most special three months of her life...     \", 64, 90);\n\n\n\n\n\n\n",
+    "configVersion": 4,
+    "created": "2021-06-14T21:54:19.600544Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "6703743338758144"
+  },
+  "slug": "dawg-that-has-to-be-love-oo",
+  "spinoffCount": 3,
+  "sumVotesIncremented": 134,
+  "title": "dawg that has to be love o.O",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "dawg that has to be love o.O",
+  "upVoted": false,
+  "url": "/computer-programming/dawg-that-has-to-be-love-oo/5448908111036416",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

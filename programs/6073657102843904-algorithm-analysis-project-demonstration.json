@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2020-04-15T23:27:27.591896Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_310371842299713634476745",
+    "kaid": "kaid_310371842299713634476745",
+    "nickname": "Red Cow",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/HbFloyd/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6073657102843904",
+  "imagePath": "/computer-programming/algorithm-analysis-project-demonstration/6073657102843904/5510707149422592.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOnw1_7kCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var V = [0, 0, 0, 1, 3, 3, 3, 4, 4];\nvar Q = [null, -4, -2, -2, -2, 0, 1, 1, 1];\nvar evaluateBackwards = function(){\n    var S = [];\n    var examiningV = true;\n    //iterate backwards through list\n    for(var i = V.length-1; i>0; i--){\n        //first examine v\n        if(examiningV){\n            if(V[i-1]!==V[i]){\n                S[i-1] = \"Sell\";\n                 //switch to examining q\n                examiningV = false;\n            }\n            else{\n                 S[i-1] = \"None\";\n            }\n        }\n       \n        else{\n            if(Q[i-1]!==Q[i]){\n                S[i-1] = \"Buy\";\n                examiningV = true;\n            }\n            else{\n                 S[i-1] = \"None\";\n            }\n        }\n    }\n    return S;\n};\nprintln(evaluateBackwards());\n",
+    "configVersion": 4,
+    "created": "2020-04-15T23:27:27.605791Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5510707149422592"
+  },
+  "slug": "algorithm-analysis-project-demonstration",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 4,
+  "title": "Algorithm Analysis Project Demonstration",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Algorithm Analysis Project Demonstration",
+  "upVoted": false,
+  "url": "/computer-programming/algorithm-analysis-project-demonstration/6073657102843904",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

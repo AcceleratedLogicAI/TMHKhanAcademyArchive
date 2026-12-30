@@ -1,0 +1,97 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-09-21T03:20:35.032691Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_271912402949069748863336",
+    "kaid": "kaid_271912402949069748863336",
+    "nickname": "Render",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/kaid_271912402949069748863336/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4942532609163264",
+  "imagePath": "/computer-programming/is-math-broken/4942532609163264/5500140529238016.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNfj0ObjCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//is math broken????\nvar st = 0;\nvar T = [\n    \"THE IMPOSSIBLE PROOF\",\n    \"STEP 1\",\n    \"STEP 2\",\n    \"STEP 3\",\n    \"STEP 4\",\n    \"STEP 5\",\n    \"STEP 6\",\n    \"STEP 7\",\n    \"STEP 8\",\n    \"WAIT A SECOND...\",\n    \"MATH HAS BROKEN\"\n];\nvar E = [\n    \"Can we prove that 1 = 2?\",\n    \"a = b\",\n    \"a² = ab\",\n    \"a² - b² = ab - b²\",\n    \"(a + b)(a - b) = b(a - b)\",\n    \"a + b = b\",\n    \"b + b = b\",\n    \"2b = b\",\n    \"2 = 1\",\n    \"Wait, WHAT????\",\n    \"1 = 2\"\n];\nvar X = [\n    \"Let's see if we can break math\",\n    \"We begin with two equal numbers.\",\n    \"Multiply both sides by a.\",\n    \"Subtract b² from both sides.\",\n    \"Factor both sides.\",\n    \"Cancel (a - b).\",\n    \"Remember: a = b.\",\n    \"Combine the two b's.\",\n    \"Divide both sides by b.\",\n    \"What has happened here?\",\n    \"THE PROOF IS FAKE!\"\n];\nvar A = [\n    \"TEXA?\",\n];\nvar S = [\n    \"TEXAS?\",\n];\nvar Equation = function() {\n    fill(255);\n    textSize(30);\n    text(E[st], 200, 180);\n    fill(12, 0, 143);\n    textSize(16);\n    text(X[st], 200, 245);\n};\nvar Button = function(x, y, w, h, label) {\n    fill(35, 35, 45);\n    stroke(100, 100, 115);\n    strokeWeight(2);\n    rect(x, y, w, h, 8);\n    fill(255);\n    noStroke();\n    textSize(17);\n    text(label, x + w / 2, y + h / 2);\n};\ndraw = function() {\n    textFont(createFont(\"Arial Bold Italic\"));\n    background(251, 0, 255);\n    if (st === 10) {\n        fill(255, 40, 40);\n        textSize(37);\n        text(\"HAS MATH\", 200 + random(0, 5), 125 + random(0, 5));\n        text(\"BROKEN?\", 200 + random(0, 6), 175 + random(0, 6));\n        fill(255);\n        textSize(24);\n        text(\"1 = 2!!!!!!!\", 200, 245);\n        Button(140, 335, 120, 40, \"RESTART\");\n        return;\n    }\n    fill(0, 0, 0);\n    textAlign(CENTER, CENTER);\n    textSize(30);\n    text(T[st], 200, 55);\n    noStroke();\n    Equation();\n    if (st > 0) {\n        Button(35, 335, 95, 40, \"BACK\");\n    }\n    if (st < 10) {\n        Button(270, 335, 95, 40, \"NEXT\");\n    }\n};\nmouseClicked = function() {\n    if (st < 10 && mouseX > 270 && mouseX < 365 && mouseY > 335 && mouseY < 375) {\n        st++;\n        return;\n    }\n    if (st > 0 && mouseX > 35 && mouseX < 130 && mouseY > 335 && mouseY < 375) {\n        st--;\n        return;\n    }\n    if (st === 10 && mouseX > 140 && mouseX < 260 && mouseY > 335 && mouseY < 375) {\n        st = 0;\n    }\n};",
+    "configVersion": 0,
+    "created": "2026-09-21T03:25:48.750649Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        2,
+        14
+      ],
+      [
+        15,
+        27
+      ],
+      [
+        28,
+        40
+      ],
+      [
+        41,
+        43
+      ],
+      [
+        44,
+        46
+      ],
+      [
+        47,
+        54
+      ],
+      [
+        55,
+        64
+      ],
+      [
+        65,
+        91
+      ],
+      [
+        92,
+        104
+      ]
+    ],
+    "id": "5500140529238016"
+  },
+  "slug": "is-math-broken",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 36,
+  "title": "IS MATH BROKEN??",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "IS MATH BROKEN??",
+  "upVoted": false,
+  "url": "/computer-programming/is-math-broken/4942532609163264",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

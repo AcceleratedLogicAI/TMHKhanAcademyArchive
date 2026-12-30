@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2017-07-24T21:43:07.62867Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6475785183232000",
+  "imagePath": "/computer-programming/spin-off-of-when-youre-bored-and-ka-doesnt-like-recursion/6475785183232000/5629499534213120.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgPTbk7bACww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "When you're bored and KA doesn't like recursion...",
+    "url": "/computer-programming/when-youre-bored-and-ka-doesnt-like-recursion/5886686562942976"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/*\nHey everyone! It's been a while hasn't it? Anyways I was kinda bored, so I made this...\nNot exactly sure what it is, but its slightly mesmerizing....\nEnjoy,\nтєςтσиις нσяιzσи\n*/\n\n\n\n\n\n{\nrectMode(CENTER);\nvar circleOfCircles = function(x, y, w, n, r) {\n    var a = 360/n;\n    var s = 2*PI*(w/2)*(a/360);\n    pushMatrix();\n    colorMode(HSB);\n    translate(x, y);\n    rotate(r);\n    for (var i = 0; i < n; i++) {\n        var x = cos(i*a) * w,\n        y = sin(i*a) * w;\n        fill((255/2)*sin(i*a+5)+(255/2), 255, 255);\n        ellipse(x, y, s, s);\n    }\n    popMatrix();\n    colorMode(RGB);\n};\nvar circleOfCirclesOfCircles = function(x, y, w, n, r) {\n    var a = 360/n;\n    var s = 2*PI*(w/2)*(a/360);\n    pushMatrix();\n    translate(x, y);\n    rotate(r);\n    for (var i = 0; i < n; i++) {\n        var x = cos(i*a) * w,\n        y = sin(i*a) * w;\n\n        circleOfCircles(x, y, s, n/2, (i*10) - r);\n    }\n    popMatrix();\n};\nvar circleOfCirclesOfCirclesOfCircles = function(x, y, w, n, r) {\n    var a = 360/n;\n    var s = 2*PI*(w/2)*(a/360);\n    pushMatrix();\n    translate(x, y);\n    rotate(r);\n    for (var i = 0; i < n; i++) {\n        var x = cos(i*a) * w,\n        y = sin(i*a) * w;\n        circleOfCirclesOfCircles(x, y, s, n/2, (i*10) - r);\n    }\n    popMatrix();\n};\nbackground(0);\ndraw = function() {\n    fill(0, 0, 0, 10);\n    rect(width/2, height/2, width, height);\n    noStroke();\n    for (var i = 0; i < 10; i++) {\n        var s = width/(2 + i*2);\n        fill(0, 0, 0, 10);\n        rect(width/2, height/2, width, height);\n        circleOfCirclesOfCircles(200, 200, width/3-s, 10, frameCount*((width-s)/500));\n    }\n};\n}",
+    "configVersion": 4,
+    "created": "2017-07-24T21:43:07.70175Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5629499534213120"
+  },
+  "slug": "spin-off-of-when-youre-bored-and-ka-doesnt-like-recursion",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"When you're bored and KA doesn't like recursion...\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"When you're bored and KA doesn't like recursion...\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-when-youre-bored-and-ka-doesnt-like-recursion/6475785183232000",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

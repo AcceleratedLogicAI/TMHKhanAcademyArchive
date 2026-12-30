@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-02-03T19:11:00.681322Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_850256633184459090843545",
+    "kaid": "kaid_850256633184459090843545",
+    "nickname": "Sandy Lindon",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/LightingStudios/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5680366284226560",
+  "imagePath": "/computer-programming/does-anyone-remember-him-or-dang3rous-for-that-matter/5680366284226560/5117416330805248.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMO0tciLCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "noStroke();\n\nbackground(255);\nrandomSeed(14);\n\nvar clr1 = color(0, 0, 0);\nvar clr2 = color(138, 8, 30);\nfor(var i = 500; i > 0; i --){\n    fill(lerpColor(clr1,clr2,i/500));\n    ellipse(300,470,i*10,i*2);   \n}\n/****\n Credit to 𝕯𝖆𝖓𝖌Ӡ𝖗𝖔𝖚𝖘\n****/\n\n\nnoStroke();\nvar x = 200;\nvar y = 350;\nvar ballWidth = 300;\nvar ballHeight = 200;\nvar x2 = 200;\nvar y2 = 350;\nvar ballWidth2 = 300;\nvar ballHeight2 = 200;\nvar x3 = 200;\nvar y3 = 50;\nvar ballWidth3 = 300;\nvar ballHeight3 = 200;\nvar x4 = 200;\nvar y4 = 50;\nvar ballWidth4 = 300;\nvar ballHeight4 = 200;\nvar ellip = -140;\nvar t = ellip - 1;\nvar r = ellip - 60;\ndraw = function() {\n    \n    fill(0, 0, 0);\n    ellipse(x, y, ballWidth, ballHeight);\n    ellipse(x2, y2, ballWidth2, ballHeight2);\n    ellipse(x3, y3, ballWidth3, ballHeight3);\n    ellipse(x4, y4, ballWidth4, ballHeight4);\n    x = x + 1;\n    y = y - 2;\n    ballWidth = ballWidth * 99/100;\n    ballHeight = ballHeight *  99/100;\n    x2 = x2 - 1;\n    y2 = y2 - 2;\n    ballWidth2 = ballWidth2 * 99/100;\n    ballHeight2 = ballHeight2 * 99/100;\n    x3 = x3 - 1;\n    y3 = y3 + 2;\n    ballWidth3 = ballWidth3 * 99/100;\n    ballHeight3 = ballHeight3 * 99/100;\n    x4 = x4 + 1;\n    y4 = y4 + 2;\n    ballWidth4 = ballWidth4 * 99/100;\n    ballHeight4 = ballHeight4 * 99/100;\n    \nif(y4 > 450){\n   fill(0, 255, 255);\ntextSize(20);\ntextFont(createFont(\"Impact\"), 30);\nfill(79, 33, 33);\nellipse(200, ellip, 200, 200);\nfill(0, 0, 0);\ntext(\"Wolf Studios\\n   Presents\", 120, t);\nfill(125, 15, 24);\nrectMode(CENTER);\nrect(r, 201, 400, 400);\nellip += 1;\nt += 1;\nr += 0.2;\nif (ellip > 200) {\n    ellip = 200;\n    r += 2;\n}\nif (t > 188) {\n    t = 188;\n    r += 2;\n}\nif (frameCount > 750) {\nbackground(0, 0, 0);\ntext(\"Menu\", 172, 230);var f = createFont(\"fantasy\");\ntextFont(f, 35);\ntext(\"Credit to Dang3rous\", 78, 100);\n}\n}\n};",
+    "configVersion": 4,
+    "created": "2022-02-03T19:11:00.699612Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5117416330805248"
+  },
+  "slug": "does-anyone-remember-him-or-dang3rous-for-that-matter",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "Does anyone remember him??????? (Or Dang3rous for that matter.)",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Does anyone remember him??????? (Or Dang3rous for that matter.)",
+  "upVoted": false,
+  "url": "/computer-programming/does-anyone-remember-him-or-dang3rous-for-that-matter/5680366284226560",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

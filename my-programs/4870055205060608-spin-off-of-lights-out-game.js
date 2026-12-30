@@ -1,0 +1,173 @@
+/**
+Note: charY - colY = the top
+charY = the bottom
+12/18/21
+After A month of hard work I made it!!!!!!!!!!!!
+Using the arrow keys, navigate through the maze, and don't go into corners. you'll get stuck
+Also, please subscribe for more programs
+https://www.khanacademy.org/computer-programming/subpage-for-the-multiverse-hero/4953095865843712**/
+// Vars
+var scene = 2;
+var charX = 300;
+var charY = 40;
+var health = 10;
+var ableUp = true;
+var colX = 100;
+var colY = 100;
+var colW = 2;
+var colH = 2;
+var blonk = 100;
+var tonk = 0;
+var conk = 0;
+var lineX = 262;
+var lineY = 0;
+var portal = function(colX, colY, seeo){
+    fill(255, 0, 255);
+        rect(colX, colY, colW, colH);
+    // Top
+    if (charY >= colY - colH && charY <= colY - colH + 1 && charX >= colX - colW && charX <= colX  + colW){
+        scene = seeo;
+    }
+    // Bottom
+    if (charY <= colY + colH && charY >= colY + colH - 1 && charX >= colX - colW && charX <= colX  + colW){
+        scene = seeo;
+    }
+    // Left
+    if (charX >= colX - colW && charX <= colX - colW + 1 && charY >= colY - colH && charY <= colY + colH){
+        scene = seeo;
+    }
+    // Right
+    if (charX <= colX + colW && charX >= colX + colW - 1 && charY >= colY - colH && charY <= colY + colH){
+        scene = seeo;
+    }
+    };
+var col = function(colX, colY){
+    fill(0, 0, 0);
+        rect(colX, colY, colW, colH);
+    // Top
+    if (charY >= colY - colH && charY <= colY - colH + 1 && charX >= colX - colW && charX <= colX  + colW){
+        charY = colY - colH;
+    }
+    // Bottom
+    if (charY <= colY + colH && charY >= colY + colH - 1 && charX >= colX - colW && charX <= colX  + colW){
+        charY = colY + colH;
+    }
+    // Left
+    if (charX >= colX - colW && charX <= colX - colW + 1 && charY >= colY - colH && charY <= colY + colH){
+        charX = colX - colW;
+    }
+    // Right
+    if (charX <= colX + colW && charX >= colX + colW - 1 && charY >= colY - colH && charY <= colY + colH){
+        charX = colX + colW;
+    }
+    };
+var Nbtn = function(btn1x, btn1y, btn1w, btn1h, sceno, texto, sizeText, r, g, b, tr, tg, tb){
+    noStroke();
+    fill(r, g, b);
+    rect(btn1x, btn1y, btn1w, btn1h);
+    
+    if (mouseIsPressed && mouseX >= btn1x && mouseX <= btn1x + btn1w && mouseY <= btn1y + btn1h && mouseY >= btn1y){
+scene = sceno;   
+}
+// Text
+textSize(sizeText);
+fill(tr, tg, tb);
+text(texto, btn1x, btn1y + 50);
+};
+// Draw Function
+draw = function() {
+    
+   if (scene === 2){
+    background(158, 158, 158);
+    noStroke();
+    // Char Stuff
+    fill(255, 255, 255);
+    ellipse(charX, charY, colW + 10, colH + 10);
+    if (keyIsPressed && keyCode === UP){
+        charY = charY - 1;
+    }
+    
+    if (keyIsPressed && keyCode === LEFT){ 
+        charX = charX - 1;
+    }
+    if (keyIsPressed && keyCode === RIGHT){
+        charX = charX + 1;
+    }
+    if (keyIsPressed && keyCode === DOWN){
+        charY = charY + 1;
+    }
+    
+    
+    for (var f = 300; f >= 200; f = f - 1){
+        
+        col(f, f);
+    
+    }
+       charY++;
+    
+    // Portal
+    portal(560, 560, 3);
+    
+   }
+    if (scene === 3){
+   
+    background(158, 158, 158);
+    noStroke();
+    // Char Stuff
+    fill(255, 255, 255);
+    ellipse(charX, charY, 10, 10);
+    if (keyIsPressed && keyCode === UP){
+        charY = charY - 1;
+    }
+    
+    if (keyIsPressed && keyCode === LEFT){ 
+        charX = charX - 1;
+    }
+    if (keyIsPressed && keyCode === RIGHT){
+        charX = charX + 1;
+    }
+    if (keyIsPressed && keyCode === DOWN){
+        charY = charY + 1;
+    }
+    // Top And Bottom
+    for (var i = 0; i <= 600; i = i + 20){
+    col(i, 0);}
+    for (var i = 0; i <= 600; i = i + 20){
+    col(i, 580);}
+    // Left And Right
+    for (var i = 0; i <= 600; i = i + 20){
+    col(0, i);}
+  for (var i = 0; i <= 600; i = i + 20){
+    col(580, i);}
+    // Cols
+    for (var i = 0; i <= 500; i = i + 20){
+    col(450, i);}
+    for (var i = 0; i <= 500; i = i + 20){
+    col(400, i);}
+    for (var i = 0; i <= 500; i = i + 20){
+    col(350, i);}
+    for (var i = 100; i <= 500; i = i + 20){
+    col(300, i );}
+    for (var i = 100; i <= 500; i = i + 20){
+    col(250, i );}
+    for (var i = 100; i <= 500; i = i + 20){
+    col(200, i );}
+    for (var i = 0; i <= 300; i = i + 20){
+    col(i, 100 );}
+  
+    // Portal
+    portal(20, 20, 4);
+    
+    // Circle of light
+    stroke(0, 0, 0);
+    strokeWeight(1000);
+    noFill();
+    ellipse(charX, charY, 1100, 1100);
+    }
+    if (scene === 4){
+        background(255);
+        textSize(100);
+        fill(0, 0, 0);
+        text("You Won!", 20, 100);
+    }
+};

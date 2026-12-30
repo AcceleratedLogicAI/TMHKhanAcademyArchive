@@ -1,0 +1,101 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-08-08T13:31:13.703252Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_107451569190120182456300",
+    "kaid": "kaid_107451569190120182456300",
+    "nickname": "𝙎𝙪𝙥𝙚𝙧𝙉𝙤𝙫𝙖",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/TheSupern0va/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5431805758881792",
+  "imagePath": "/computer-programming/spin-off-of-gladiatorio/5431805758881792/5725908073660416.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2lrYbTCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/** GLADIATOR.IO\n * \n * a game by Team CodemasterZ\n * \n * \n ** DESCRIPTION\n * \n * This game works best with a Right/Left Click & A Scroller Button on your mouse. A mobile version may be added in later versions of the game.\n * \n * WASD to move.\n * \n * Space to Reload if using bow, gun, or sling shot. Otherwise it is used to auto switch to your main weapon.\n * \n * Left Click to lauch attack, or to select an option after right clicking, or to use something or switch weapons when hovering the Item Bar.\n * \n * \n ** CREDITS\n * \n * Nightwaves Coding: Team Leader\n * Chris Studios: Enemy AI\n * TMH, MajorlyMinor: Graphics\n * SuperNova: Code Organization\n * \n * @Nightwaves Let me know what I forgot :)\n * \n**/\n\n//// CODE {\n\n// DEBUG MODE {\n\n// This provides a variety of changes to make the code editor's job more convenient. No cheats will be accessible this way in the final release, though ;)\nvar debugMode = true;\n\n// }\n\n// SETTINGS {\n\nvar camSpeed = 0.05;\nvar arenaWidth = 1000;\nvar arenaHeight = 1000;\n\n// }\n\n// VARIABLES {\n\n// key tracking\nvar keys = [];\n\n// this is whether or not a fight is currently going on\nvar fighting = false;\n\n// }\n\n// KEY TRACKING {\n\nkeyPressed = function() {\n    keys[keyCode] = true;\n};\nkeyReleased = function() {\n    keys[keyCode] = false;\n};\n\n//}\n\n// CAMERA OBJECT {\n\nvar Camera = function(speed) {\n    // x and y are the coordinates the camera is currently focusing on\n    this.x = 0;\n    this.y = 0;\n    // speed is how fast the camera moves to follow its subject\n    this.speed = speed;\n};\nCamera.prototype.applyTo = function(scene) {\n    // This function draws the scene with camera tranformations applied.\n    \n    pushMatrix();\n    translate(width/2 - this.x, height/2 - this.y);\n    scene();\n    popMatrix();\n};\nCamera.prototype.shiftMouse = function() {\n    // The mouse coordinates are adjusted here so that they correspond to the shifted scene.\n    return { x: mouseX + this.x, y: mouseY + this.y };\n};\nCamera.prototype.follow = function(x, y) {\n    // This moves the camera towards the coordinates given.\n    \n    this.x = lerp(this.x, x, this.speed);\n    this.y = lerp(this.y, y, this.speed);\n};\n\nvar cam = new Camera(camSpeed);\n\n// }\n\n// PLAYER OBJECT {\n\nvar Player = function(spawnX, spawnY, speed, name) {\n    // spawnX and spawnY correspond to the place where the player will first appear, and where they reappear when defeated.\n    this.spawnX = spawnX;\n    this.spawnY = spawnY;\n    \n    \n    // x and y are the player's current position\n    this.x = spawnX;\n    this.y = spawnY;\n    \n    \n    // how fast the player moves (pixels per second)\n    this.speed = speed;\n    \n    \n    // should be obvious\n    this.name = name;\n    \n    \n    // targetX and targetY are the coordinates of the current eligible attack target (null if none is eligible)\n    this.targetX = null;\n    this.targetY = null;\n    \n    \n    // facingX and facingY are the pointer coordinates\n    this.facingX = 0;\n    this.facingY = 0;\n};\nPlayer.prototype.draw = function() {\n    noStroke();\n    pushMatrix();\n    translate(this.x, this.y);\n    rotate(atan2(mouseY-height/2, mouseX-width/2));\n    \n    noStroke();\n    fill(50, 100, 200);\n    ellipse(0, 0, 50, 50); // body\n    ellipse(30, -30, 15, 15); // left hand\n    ellipse(30, 30, 15, 15); // right hand\n    popMatrix();\n    \n    fill(0);\n    textSize(15);\n    text(this.name, this.x - 30, this.y + 40);\n};\nPlayer.prototype.move = function() {\n    // actual movement\n    if (keys[65]) {\n        this.x -= this.speed;\n    }\n    else if (keys[68]) {\n        this.x += this.speed;\n    }\n    if (keys[87]) {\n        this.y -= this.speed;\n    }\n    else if (keys[83]) {\n        this.y += this.speed;\n    }\n    \n    // stay in the arena\n    this.x = constrain(this.x, -arenaWidth/2, arenaWidth/2);\n    this.y = constrain(this.y, -arenaHeight/2, arenaHeight/2);\n};\nPlayer.prototype.display = function() {\n    this.draw();\n    this.move();\n};\n\nvar player = new Player(0, 400, 5, \"Player_\" + floor(random(0,1000)));\n\n// }\n\n// ENEMY OBJECT {\n\nvar Enemy = function(x, y, projectileDetectionRange, agility) {\n    // coordinates\n    this.x = x;\n    this.y = y;\n    \n    // selectedWeapon is whatever the enemy is using\n    this.weapon = null;\n    // attackCooldown will be derived from the weapon\n    this.attackCooldown = 0;\n    // this will determine how easily an enemy can be hit\n    this.pdr = projectileDetectionRange;\n    // this is how fast the enemy changes direction\n    this.agility = agility;\n};\nEnemy.prototype.draw = function() {\n    ellipse(this.x, this.y, 50, 50);\n    \n    // enemy graphic (hands facing the top of the canvas pls)\n    // @Graphic_Designers\n};\nEnemy.prototype.move = function() {\n    // @AI_Designers\n};\nEnemy.prototype.attack = function(p) {\n    // p represents the player to attack\n    \n    // @AI_Designers/@Gameplay_Designers\n};\nEnemy.prototype.display = function() {\n    this.draw();\n    this.move();\n    \n    // if player is in range,\n    // enemy is ready to attack,\n    // and a fight is going on, attack the player\n    if (dist(player.x, player.y, this.x, this.y) < this.weapon.attackRange && this.attackCooldown <= 0) {\n        this.attack(player);    \n    }\n};\n\n// }\n\n// GATE OBJECT {\n\nvar Gate = function() {\n    // SN: I have absolutely no idea what this is for, I just copied it from the main program...\n};\n\n// }\n\n// MAIN SCREEN {\n\nvar main = function() {\n    // drawing the arena\n    fill(148, 148, 107);\n    stroke(0, 0, 0);\n    strokeWeight(2);\n    rect(-arenaWidth/2, -arenaHeight/2, arenaWidth, arenaHeight);\n    \n    // insert floor details here\n    \n    \n    // @Graphic_Designers\n    \n    \n    player.display();\n};\n\n// }\n\n// DRAW {\n\ndraw = function() {\n    background(117, 117, 117);\n    cam.follow(player.x, player.y);\n    cam.applyTo(main);\n};\n\n// }\n\n//// }\n\n\n\n\n\n",
+    "configVersion": 4,
+    "created": "2021-08-09T21:10:05.890362Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        29,
+        34
+      ],
+      [
+        36,
+        42
+      ],
+      [
+        44,
+        52
+      ],
+      [
+        54,
+        63
+      ],
+      [
+        65,
+        95
+      ],
+      [
+        97,
+        170
+      ],
+      [
+        172,
+        214
+      ],
+      [
+        216,
+        222
+      ],
+      [
+        224,
+        242
+      ],
+      [
+        244,
+        252
+      ]
+    ],
+    "id": "5725908073660416"
+  },
+  "slug": "spin-off-of-gladiatorio",
+  "spinoffCount": 2,
+  "sumVotesIncremented": 4,
+  "title": "Spin-off of \"GLADIATOR.IO\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"GLADIATOR.IO\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-gladiatorio/5431805758881792",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

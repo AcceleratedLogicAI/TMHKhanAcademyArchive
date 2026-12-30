@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-10T11:55:22.43661Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6015506528518144",
+  "imagePath": "/computer-programming/nuclear-waste/6015506528518144/6729748063895552.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJuOpOLXCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// 80 x 120\n// Variables\nvar x = 200;\nvar y = 200;\nvar s = 1;\npushMatrix();\nscale(s);\ntranslate(x, y);\n// Base\nstrokeWeight(5);\nfill(161, 161, 161);\nrect(0, 0, 80, 120, 20);\n// Nuclear\nstrokeWeight(2);\nfill(255, 242, 66);\nellipse(40, 60, 60, 60);\nfill(0, 0, 0);\nellipse(40, 60, 10, 10);\n// Top\nbeginShape();\nvertex(35, 50);\nvertex(25, 40);\nvertex(35, 35);\nvertex(45, 35);\nvertex(55, 40);\nvertex(45, 50);\nendShape();\n// Bottom\nbeginShape();\nvertex(35, 70);\nvertex(25, 75);\nvertex(35, 85);\nvertex(45, 85);\nvertex(55, 75);\nvertex(45, 70);\nendShape();\n// Right\nbeginShape();\nvertex(50, 52.5);\nvertex(55, 42.5);\nvertex(65, 52.5);\nvertex(65, 62.5);\nvertex(55, 72.5);\nvertex(50, 62.5);\nendShape();\n// Left\nbeginShape();\nvertex(30, 52.5);\nvertex(25, 42.5);\nvertex(15, 52.5);\nvertex(15, 62.5);\nvertex(25, 72.5);\nvertex(30, 62.5);\nendShape();\npopMatrix();\n",
+    "configVersion": 0,
+    "created": "2024-07-10T16:10:32.435547Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "6729748063895552"
+  },
+  "slug": "nuclear-waste",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Nuclear Waste",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Nuclear Waste",
+  "upVoted": false,
+  "url": "/computer-programming/nuclear-waste/6015506528518144",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

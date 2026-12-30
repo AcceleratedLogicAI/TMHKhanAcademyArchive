@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-08-05T20:40:32.424523Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4513819623636992",
+  "imagePath": "/computer-programming/new-program/4513819623636992/5315494890389504.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP25uKmCCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Background\nbackground(158, 146, 146);\npushMatrix();\ntranslate(300, 100);\n// The Head\nfill(255, 255, 255);\nnoStroke();\nrect(0, 0, 10, 60);\nrect(0, 0, 50, 10);\nrect(50, 0, 10, 60);\n// Ears\narc(5, 30, 20, 30, 90, 270);\narc(55, 30, 20, 30, -90, 90);\n// The Faceplate\nfill(163, 163, 163);\nrect(10, 10, 40, 50);\n// Nose\nstroke(0, 0, 0);\nrect(25, 30, 10, 12.5);\nrect(25, 30, 10, 10);\n// Mouth\nline(40, 50, 20, 50);\n// Eyes\nnoStroke();\nfill(0, 238, 255);\nrect(15, 20, 10, 5, 20);\nrect(35, 20, 10, 5, 20);\n// Black Thing\nfill(0, 0, 0);\ntriangle(-10, -20, 30, 25, 30, 10);\ntriangle(70, -20, 30, 25, 30, 10);\n// The Chest\n// The White Part\nfill(255, 255, 255);\nrect(-35, 60, 140, 70);\n// Glass Part\nfill(0, 166, 255);\nrect(-25, 65, 120, 60);\n// Left Foot\nfill(255, 255, 255);\nrect(-30, 150, 40, 170);\n// Right Foot\nfill(255, 255, 255);\nrect(60, 150, 40, 170);\n// Details on Left Foot\nrect(-35, 240, 50, 30);\nstroke(0, 0, 0);\nline(-30, 210, 10, 210);\nline(-30, 280, 10, 280);\nrect(-30, 310, 40, 10);\n// Details on Left Foot\nnoStroke();\nrect(55, 240, 50, 30);\nstroke(0, 0, 0);\nstroke(0, 0, 0);\nline(60, 210, 100, 210);\nline(60, 280, 100, 280);\nrect(60, 310, 40, 10);\n// Small Under Thing\nnoStroke();\nfill(255, 0, 0);\nquad(-35, 130, 105, 130, 85, 200, -10, 200);\nstroke(0, 0, 0);\nfill(0, 0, 0, 0);\nrect(15, 130, 40, 70);\n// Left Hand\n// The Back\nnoStroke();\nfill(255, 255, 255);\nrect(-75, 60, 40, 120);\n// Medical Symbol\nfill(255, 0, 0);\nrect(-60, 70, 10, 30);\nrect(-70, 80, 30, 10);\nfill(179, 179, 179);\nquad(-60, 250, -50, 250, -35, 180, -75, 180);\n// Right Hand\n// The Back\nnoStroke();\nfill(255, 255, 255);\nrect(105, 60, 40, 120);\n// Medical Symbol\nfill(255, 0, 0);\nrect(120, 70, 10, 30);\nrect(110, 80, 30, 10);\n// Fingers\nrect(135, 180, 10, 25);\nrect(125, 195, 20, 10);\nrect(105, 180, 10, 20);\npopMatrix();\n\n",
+    "configVersion": 4,
+    "created": "2021-08-06T01:32:06.137851Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5315494890389504"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/4513819623636992",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

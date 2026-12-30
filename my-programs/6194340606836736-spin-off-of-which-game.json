@@ -1,0 +1,70 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2017-07-24T21:20:15.91789Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6194340606836736",
+  "imagePath": "/computer-programming/spin-off-of-which-game/6194340606836736/5629499534213120.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgPT7hLeACww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "[CLOSED] Which Game?",
+    "url": "/computer-programming/closed-which-game/4821866694639616"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n * \n * ARROW KEYS TO SCROLL\n \n Hi there!\n \n I had a long list of game ideas (about 20+ ideas). \n I started coding the games, but because I tried to work on multiple games, \n I couldn't finish even ONE of my game ideas.\n So I decided to only work on 1 game at a time.\n \n Please vote down below at T&T! Thanks!\n \n \n-> Visit PLANET's monument food! Dinner Dash is similar to this:\nhttps://www.khanacademy.org/cs/-/4594682733592576\n \n \n **ALL of these ideas were planned by me since 2015.\n **VOTES (POLL votes AND votes) are appreciated! :)\n \n - MinyoungSong\n \n*/\n\n\nvar upDown = 0;\nvar velocity = 0;\n\nvar games = [\"Island Survival\", \"Hogwarts: A History\", \"Dinner Dash\" , \"Icecream Blast\", \"Fishing Frenzy\"];\nvar explanation = [ \"Craft, Hunt, Farm, Gather and use your wits to survive 1 year in an Island! You will have to survive the intense heat, sunburn, disease and hunger!\", \"A Harry Potter RPG. Brew Potions, Play Quidditch, Duel, Choose your wand and pet, Take various lessons and defeat the Dark Lord once and for all!\", \"Prepare dinner! Run around the mountains, lakes and forests to catch salmon, pick apples, gather mushrooms. Return home in time to cook the ingredients.\", \"Quickly and Correctly make icecreams that your customers ordered. Be quick or the icecream will melt! Earn money to customerize your shop.\", \"Catch fish to Eat (eat raw, cook soups, etc.) and Sell. Sell fish to earn money. Buy new fishing rods and buy better lures.\"];\n\nvar votes = [\"9\", \"3\", \"1\", \"2\", \"2\"];\n\nvar drawCloud = function(x, y, size){\n    pushMatrix();\n    scale(size);\n    \n    fill(224, 224, 224);\n    ellipse(x + 7, y - 3, size + 1.5, size + 1.5);\n    \n    fill(224, 224, 224);\n    ellipse(x - 1, y - 5, size + 5.7, size + 5.7);\n    fill(255, 255, 255);\n    ellipse(x - 2, y - 6, size + 5.7, size + 5.7);\n    \n    fill(224, 224, 224);\n    ellipse(x - 6.6, y - 3, size + 1.8, size + 1.5);\n    fill(255, 255, 255);\n    ellipse(x - 6.6, y - 4, size + 1.8, size + 1.5);\n    \n    fill(224, 224, 224);\n    ellipse(x + 4, y - 5, size + 4.5, size + 4.5);\n    fill(255, 255, 255);\n    ellipse(x + 3, y - 5.7, size + 4.5, size + 4.5);\n    \n    /*\n    fill(224, 224, 224);\n    ellipse(x + 7, y - 3, size + 1.5, size + 1.5);\n    fill(255, 255, 255);\n    //ellipse(x + 3, y - 5.7, size + 4.5, size + 4.5);\n    \n    fill(224, 224, 224);\n    ellipse(x - 1, y - 5, size + 5.7, size + 5.7);\n    fill(255, 255, 255);\n    ellipse(x - 2, y - 6, size + 5.7, size + 5.7);\n    \n    fill(224, 224, 224);\n    ellipse(x - 6.6, y - 3, size + 1.8, size + 1.5);\n    fill(255, 255, 255);\n    ellipse(x - 6.6, y - 4, size + 1.8, size + 1.5);\n    \n    fill(224, 224, 224);\n    ellipse(x + 4, y - 5, size + 4.5, size + 4.5);\n    fill(255, 255, 255);\n    ellipse(x + 3, y - 5.7, size + 4.5, size + 4.5);\n    \n    */\n    \n    popMatrix();\n};\n\ndraw = function() {\n    \n    noStroke();\n    \n    background(145, 209, 255);\n    pushMatrix();\n    translate(0, upDown);\n    \n    textFont(createFont(\"Trebuchet MS Bold\"));\n    \n    fill(255, 183, 0, 70);\n    ellipse(340, 100, 140, 140);\n    \n    fill(255, 183, 0, 50);\n    ellipse(340, 100, 180, 180);\n    \n    fill(255, 183, 0, 20);\n    ellipse(340, 100, 220, 220);\n    \n    fill(255, 183, 0);\n    ellipse(340, 100, 100, 100);\n    \n    drawCloud(60, 60, 5);\n    drawCloud(60, 90, 3.6);\n    drawCloud(5, 30, 4);\n    \n    fill(92, 92, 92, 50);\n    rect(20, 20, 355, 80);\n    \n    fill(38, 38, 38, 50);\n    rect(40, 25, 315, 70);\n    \n    textSize(46);\n    fill(0, 0, 0);\n    text(\"What Game\", 70, 64);\n    \n    fill(255, 255, 255);\n    textSize(33);\n    text(\"Should I Make?\", 83, 90);\n    \n    pushMatrix();\n    translate(-90, 310);\n    scale(1.5);\n    \n    beginShape();\n    fill(64, 135, 64);\n    vertex(39,397);\n    bezierVertex(85,18,183,32,310,397);\n    bezierVertex(275,395,96,397,39,397);\n    endShape();\n    \n    popMatrix();\n    \n    pushMatrix();\n    translate(100, 510);\n    \n    fill(81, 166, 83);\n    beginShape();\n    vertex(39,397);\n    bezierVertex(181,23,264,73,310,397);\n    bezierVertex(275,395,96,397,39,397);\n    endShape();\n    \n    popMatrix();\n    \n    \n    fill(71, 71, 71, 50);\n    rect(20, 120, 355, 760);\n\n    for (var i = 0; i < games.length; i ++) {\n        textFont(createFont(\"Trebuchet MS\"));\n        textSize(30);\n        \n        fill(0, 0, 0);\n        text(games[i], 40, 160 + i * 150);\n        \n        textSize(17);\n        fill(38, 38, 38);\n        text(explanation[i], 40, 172 + i * 150, 340, 100);\n        \n        fill(82, 82, 82, 60);\n        rect(320, 130 + i * 150, 40, 30);\n        \n        textSize(20);\n        fill(82, 82, 82);\n        text(votes[i], 323, 153 + i * 150);\n    \n    }\n    \n    upDown += velocity;\n    \n    if (keyIsPressed && keyCode === UP) {\n        velocity += 0.2;\n    } else if (keyIsPressed && keyCode === DOWN) {\n        velocity -= 0.2;\n    } else {\n        velocity = 0;\n    }\n    \n    if (upDown > 0) {\n        upDown = 0;   \n    }\n    \n    if (upDown < -367) {\n        upDown = -367;   \n    }\n    \n    \n    popMatrix();\n    \n};\n",
+    "configVersion": 4,
+    "created": "2017-07-24T21:20:15.946Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        34,
+        80
+      ]
+    ],
+    "id": "5629499534213120"
+  },
+  "slug": "spin-off-of-which-game",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 5,
+  "title": "Spin-off of \"Which Game?\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"Which Game?\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-which-game/6194340606836736",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

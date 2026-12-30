@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-08-25T14:38:58.961074Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4844230123929600",
+  "imagePath": "/computer-programming/camera-tutorial-without-oop/4844230123929600/5344990387552256.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2907nNCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/** Subscribe?\n * https://www.khanacademy.org/computer-programming/subpage-for-the-multiverse-hero/4953095865843712 **/\n// The Variables\nvar camX = 0;\nvar camY = 0;\nvar colX = 0;\nvar colY = 0;\nvar colW = 20;\nvar colH = 20;\n// Draw Function\ndraw = function() {\n// Background\nbackground(0, 255, 9);\n// The Things\npushMatrix();\ntranslate(camX, camY);\nfill(133, 133, 133);\nrect(-320, -310, -40, 660); \nrect(-320, -310, 640, -80); \nrect(-315, 315, 635, 40); \nrect(320, 315, 80, -630); \nrect(colX, colY, colW, colH);\npopMatrix();\n// Player Function\nvar player = function(x, y, s){\n    pushMatrix();\n    translate(x, y);\nstrokeWeight(5);\nstroke(0, 0, 0);\nfill(246, 255, 122);\nellipse(0, 0, 40, 40);\npopMatrix();\n};\nplayer(300, 300);\n// Keycodes\n    if (keyIsPressed && keyCode === UP){\n\n        camY = camY + 5;\n    }\n    if (keyIsPressed && keyCode === DOWN){\n\n        camY = camY - 5;\n    }\n    if (keyIsPressed && keyCode === LEFT){\n\n        camX = camX + 5;\n    }\n    if (keyIsPressed && keyCode === RIGHT){\n\n        camX = camX - 5;\n    }\n    // Character Wall Collisons\nif (camX <= 0){\n    camX = 0;\n}\nif (camX >= 600){\n    camX = 600;\n}\nif (camY >= 600){\n    camY = 600;\n}\nif (camY <= 0){\n    camY = 0;\n}\n\n// Character Colls\n// Top\nif (camY <= colY && camY >= colY && camX <= colX && camX >= colX + colW){\ncamY = colY;\n} \n};\n",
+    "configVersion": 4,
+    "created": "2021-12-17T00:25:41.683476Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5344990387552256"
+  },
+  "slug": "camera-tutorial-without-oop",
+  "spinoffCount": 4,
+  "sumVotesIncremented": 1,
+  "title": "Camera Tutorial without OOP",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Camera Tutorial without OOP",
+  "upVoted": false,
+  "url": "/computer-programming/camera-tutorial-without-oop/4844230123929600",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

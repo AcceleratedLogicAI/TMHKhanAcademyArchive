@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-17T14:16:44.521424Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_286229724490605800583292",
+    "kaid": "kaid_286229724490605800583292",
+    "nickname": "Cubic Coding",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/CubicCoding/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4658815516491776",
+  "imagePath": "/computer-programming/hardship/4658815516491776/5821632316489728.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgL2fsKWjCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//Update 10/17/23: More than two years after making this game, I lightened the background (adding 20 to the value of each color) to make the text more readable.\n\nvar xwid = 40;\nvar yhei = 40;\nvar px = 300;\nvar py = (height - (yhei / 2));\nvar yVel = 0;\nvar xVel = 0;\nvar canJump = false;\nvar keys = [];\nkeyPressed = function(){\n    keys[keyCode] = true;\n};\nkeyReleased = function(){\n    keys[keyCode] = false;\n};\nvar messages = [\n\"hardship\", \"that's what makes you grow\", \"as you go through life\", \"just know\", \"it's the hardship\", \"that makes you grow\", \"every time you cry\", \"every time you pray\", \"every time you're struggling\", \"every time you don't\\nknow what to do\", \"you're moving forwards\", \"you're pushing on\", \"every trial\", \"thanks for playing\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"end a comment in 2 periods (no more) to let me know if you found this\"\n]; //try reading them in reverse order\nvar circle = function(x, y, sz){\n    fill(lerpColor(color(90, 40, 160), color(0), 0.2));\n    ellipse(x + (px - x) / 10, y + (300 - y) / 10, sz * 0.9, sz * 0.9);\n    fill(230);\n    ellipse(x, y, sz, sz);\n    if(dist(x, y, px, py) < sz / 2 + 20){\n        if(py < y){\n            canJump = true;\n        }\n        if(yVel > 0){\n            yVel = 0;\n        }\n        var newP = new PVector(px - x, py - y);\n        newP.normalize();\n        px = (newP.x * (sz / 2 + 20)) + x;\n        py = (newP.y * (sz / 2 + 20)) + y;\n    }\n};\nvar block = function(x, y, w, h){\n    fill(lerpColor(color(90, 40, 160), color(0), 0.2));\n    rect(x + (px - x) / 10, y + (300 - y) / 10, w * 0.9, h * 0.9);\n    fill(255);\n    rect(x, y, w, h);\n    if(py > y - (yhei / 2) && py < y - 10 && yVel > 0 && px + (xwid / 2) > x && px - (xwid / 2) < x + w){\n        yVel = 0;\n        py = y - (yhei / 2);\n        canJump = true;\n    }\n    if(py < y + h + (yhei / 2) && py > y + 10 + h && yVel < 0 && px + (xwid / 2) > x && px - (xwid / 2) < x + w){\n        yVel = 0;\n        py = y + (yhei / 2) + h;\n    }\n    if(!keys[RIGHT] && px - (xwid / 2) < x + w && px + (xwid / 2) > x + w - 14 && py - (yhei / 2) < y + h && py + (yhei / 2) > y + 1){\n        xVel = 0;\n        px = x + w + (xwid / 2);\n    }\n    if(!keys[LEFT] && px + (xwid / 2) > x && px + (xwid / 2) < x + 14 && py - (yhei / 2) < y + h && py + (yhei / 2) > y + 1){\n        xVel = 0;\n        px = x - (xwid / 2);\n    }\n};\ntextFont(createFont(\"Courier Bold\"), 30);\ntextAlign(CENTER, BASELINE);\nvar cRot = 0;\ndraw = function(){\n    py += yVel;\n    px += xVel;\n    cRot += xVel;\n    yVel += 0.3;\n    if(keys[LEFT]){\n        xVel -= 0.3;\n    } else if(keys[RIGHT]){\n        xVel += 0.3;\n    }\n    if(keys[UP] && canJump){\n        yVel = -10;\n        canJump = false;\n    }\n    if(py > (height - (yhei / 2)) && yVel > 0){\n        yVel = 0;\n        py = (height - (yhei / 2));\n        canJump = true;\n    }\n    if(!keys[RIGHT] && !keys[LEFT]){\n        if(xVel > 0){\n            xVel -= 0.6;\n        } else if(xVel < 0){\n            xVel += 0.6;\n        }\n        if(dist(xVel, 0, 0, 0) < 0.2){\n            xVel = 0;\n        }\n    }\n    xVel = constrain(xVel, -6, 6);\n    yVel = constrain(yVel, -9, 9);\n    resetMatrix();\n    translate(-px + 300 + xVel, 0);\n    background(90, 40, 160);\n    for(var i = 0; i < messages.length; i++){\n        textSize(27);\n        fill(lerpColor(color(90, 40, 160), color(0), 0.2));\n        text(messages[i], ((i+0.5)*600) + ((px - ((i+0.5)*600)) / 10), 100 + (300 - 100) / 10);\n    }\n    noStroke();\n    fill(lerpColor(color(90, 40, 160), color(0), 0.2));\n    ellipse(px, py + (300 - py) / 10, xwid * 0.9, yhei * 0.9);\n    circle(180, 460, 60);\n    block(400, 330, 60, 270);\n    block(600, 330, 300, 60);\n    block(800, 200, 300, 60);\n    block(1200, 200, 60, 400);\n    circle(1400, 350, 60);\n    circle(1600, 350, 60);\n    circle(1800, 350, 60);\n    block(1940, 200, 60, 400);\n    block(2100, 0, 60, 73);\n    block(2100, 110, 60, 290);\n    circle(2300, 600, 60);\n    circle(2300, 560, 60);\n    circle(2300, 520, 60);\n    circle(2300, 480, 60);\n    circle(2300, 440, 60);\n    circle(2300, 400, 60);\n    circle(2300, 360, 60);\n    circle(2300, 320, 60);\n    circle(2300, 280, 60);\n    circle(2600, 300, 60);\n    circle(2900, 300, 60);\n    circle(3200, 300, 60);\n    circle(3500, 300, 60);\n    block(3800, 110, 60, 190);\n    block(3800, 0, 60, 73);\n    block(3800, 370, 60, 230);\n    circle(4000, 500, 60);\n    circle(4100, 350, 60);\n    circle(4200, 200, 60);\n    circle(4700, 200, 60);\n    block(5100, 120, 60, 500);\n    circle(5500, 480, 60);\n    circle(5500, 440, 60);\n    circle(5500, 400, 60);\n    circle(5500, 360, 60);\n    circle(5500, 320, 60);\n    circle(5500, 120, 60);\n    circle(5500, 160, 60);\n    circle(5500, 200, 60);\n    circle(5500, 240, 60);\n    circle(5500, 280, 60);\n    circle(5700, 300, 60);\n    circle(5900, 300, 60);\n    circle(6100, 300, 60);\n    circle(6300, 300, 60);\n    circle(6500, 300, 60);\n    circle(6700, 300, 60);\n    circle(6900, 300, 60);\n    circle(7100, 300, 60);\n    block(7400, 150, 60, 500);\n    block(7700, 270, 60, 60);\n    block(7860, 270, 60, 60);\n    block(8020, 270, 60, 60);\n    block(8180, 270, 60, 60);\n    pushMatrix();\n    translate(px, py);\n    rotate(cRot);\n    translate(-px, -py);\n    fill(255);\n    ellipse(px, py, xwid, yhei);\n    stroke(20);\n    strokeWeight(5);\n    arc(px, py - 2, 25, 25, 40, 140);\n    strokeWeight(8);\n    point(px - 8, py - 5);\n    point(px + 8, py - 5);\n    noStroke();\n    popMatrix();\n    for(var i = 0; i < messages.length; i++){\n        textSize(30);\n        fill(20);\n        text(messages[i], (i+0.5)*600, 100);\n    }\n    if(keys[ALT] && keys[68] && mouseIsPressed){\n        background(90, 40, 160);\n        textSize(27*3.5);\n        fill(lerpColor(color(90, 40, 160), color(0), 0.2));\n        text(\"HARDSHIP\", 300, 300);\n        textSize(30*3.5);\n        fill(255);\n        text(\"HARDSHIP\", 300, 280);\n        textSize(27*1.4);\n        fill(lerpColor(color(90, 40, 160), color(0), 0.2));\n        text(\"a game with a journey\", 300, 360);\n        textSize(30*1.4);\n        fill(20);\n        text(\"a game with a journey\", 300, 370);\n    }\n};",
+    "configVersion": 4,
+    "created": "2023-10-18T02:34:43.276519Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        16,
+        18
+      ]
+    ],
+    "id": "5821632316489728"
+  },
+  "slug": "hardship",
+  "spinoffCount": 6,
+  "sumVotesIncremented": 258,
+  "title": "Hardship",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Hardship",
+  "upVoted": false,
+  "url": "/computer-programming/hardship/4658815516491776",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

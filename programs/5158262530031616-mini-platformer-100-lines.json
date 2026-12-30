@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2023-12-04T20:36:08.233151Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_889538221957342292210697",
+    "kaid": "kaid_889538221957342292210697",
+    "nickname": "Mushy Avocado",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/MushyAvocado/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5158262530031616",
+  "imagePath": "/computer-programming/mini-platformer-100-lines/5158262530031616/4566916417110016.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIuume2UCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// No I am not \"back\". I was just bored. Also it's not for TCW.\nfunction isTouching(a, b) { return a.x + a.width > b.x && a.x < b.x + b.width && a.y + a.height > b.y && a.y < b.y + b.height; }\nfunction Entity(x, y, w, h) { this.x = x; this.y = y; this.width = w; this.height = h; }\nvar PLAYER_WIDTH = 20, PLAYER_HEIGHT = 25, GRAVITY = 0.3, BLOCK_SIZE = 40, blocks = [], Player, loadLevel, levelWidth = 0, levelHeight = 0, collisionTypes, blockTypes, player = null, keys = [], levelIndex = 0, levels = [[\"#-------##\",\"#---------\",\"#----#^---\",\"----###---\",\"~#----#--^\",\"##----#--#\",\"---#--#---\",\"---#--#-!-\",\"@-##~~#^#^\",\"##########\",],[\"----@-----\",\"---###----\",\"---~~~----\",\"---###----\",\"^^^^^^^-^^\",\"#######-##\",\"#---------\",\"#---------\",\"#!------^^\",\"###~~~####\",],[\"----------\",\"#---------\",\"#---------\",\"#----##---\",\"##----#---\",\"##----#---\",\"---#--#---\",\"---#--#-!-\",\"@-##~~#^##\",\"##########\",],[\"----------\",\"----------\",\"------^--#\",\"-----###--\",\"-#---#----\",\"-----#----\",\"-@--#-----\",\"-#-----!--\",\"------##^-\",\"~~~~~~###~\",],[\"#-----###-\",\"#---##----\",\"-#-#-#----\",\"--#---#---\",\"-#--#--#--\",\"#--#@#--#-\",\"=#---#--#-\",\"--###--#--\",\"-#----#-#-\",\"#-!-###--#-\",],[\"----------\",\"----------\",\"-#-####-#-\",\"---#@-#---\",\"-#-##-#-#-\",\"---#--#---\",\"-#-#-#--#-\",\"-!-#-------\",\"-#-####-#-\",\"~~~####~~~\",],[\"----------\",\"----^-----\",\"----#-----\",\"----!-##--\",\"----#---#-\",\"---#-#----\",\"----~---#-\",\"---~-~----\",\"--~-@---#-\",\"##########\",],[ \"#-#-#-#-#-\", \"-#-0-0-#-#\", \"#-0-#-0-#-\", \"-!-#-#-0-#\", \"#-#-#-#-0-\", \"-#-#-#-0-#\", \"#-#-#-0-#-\", \"-#-#@0-#-#\", \"#-#-#-#-#-\", \"-#-#-#-#-#\", ],[\"----------\",\"----------\",\"----------\",\"----------\",\"----------\",\"----@-----\",\"----------\",\"----------\",\"----------\",\"##########\",], ];\nkeyPressed = function() { keys[key] = keys[keyCode] = true; };\nkeyReleased = function() { keys[key] = keys[keyCode] = false; };\nfunction nextLevel() { loadLevel(levelIndex + 1); }\ncollisionTypes = {\n    \"solid\": { \n        x: function(a, b) { \n            a.x = a.prevX < b.x ? b.x - a.width : b.x + b.width; a.velocityX = 0; }, \n        y: function(a, b) {\n            a.y = a.prevY < b.y ? b.y - a.height : b.y + b.height; \n            if (a.y < b.y) { a.isGrounded = true; }\n            a.velocityY = 0; },\n    },\n    \"goal\": { x: nextLevel, y: function() {}, },\n    \"death\": { x: function() { loadLevel(levelIndex); }, y: function() {} },\n    \"none\": { x: function() {}, y: function() {}, },\n};\nblockTypes = {\n    \"@\": function(x, y) {\n        player = player || new Player(x, y);\n        player.x = x;\n        player.y = y;\n    },\n    \"#\": { collide: \"solid\", render: function(block) {\n            fill(0);\n            rect(block.x, block.y, block.width, block.height); \n        },\n    },\n    \"!\": { collide: \"goal\", render: function(block) { \n            fill(251, 0, 255);\n            rect(block.x, block.y, block.width, block.height); \n        },\n    },\n    \"^\": { collide: \"death\", render: function(block) {\n            fill(100);\n            triangle(block.x + block.width / 2, block.y, block.x, block.y + block.height, block.x + block.width, block.y + block.height); \n        },\n    },\n    \"~\": { collide: \"death\", render: function(block) {\n            fill(255, 100, 0); var s = block.width * 0.25;\n            arc(block.x + s, block.y + s, s * 2, s * 2, -180, 0);\n            arc(block.x + block.width - s, block.y + s, s * 2, s * 2, -180, 0);\n            rect(block.x, block.y + s, block.width, block.height - s);\n        },\n    },\n    \"0\": { collide: \"none\", render: function(){}, },\n};\nblockTypes[0].render = blockTypes[\"#\"].render;\nfunction Block(x, y, type) {\n    Entity.call(this, x, y, BLOCK_SIZE, BLOCK_SIZE);\n    this.type = type; this.collisionType = collisionTypes[blockTypes[type].collide];\n    this.render = function() { blockTypes[type].render(this); } || function() {};\n}\nfunction loadLevel(index) {\n    blocks.length = 0;\n    levelIndex = index;\n    var level = levels[index];\n    levelWidth = Math.max.apply(null, level.map(function(row) { return row.length; })) * BLOCK_SIZE; levelHeight = level.length * BLOCK_SIZE;\n    level.forEach(function (array, row) {\n        array.split(\"\").forEach(function(id, column) {\n            var x = column * BLOCK_SIZE, y = row * BLOCK_SIZE;\n            if (!blockTypes[id]) { return; }\n            else if (typeof blockTypes[id] === \"function\") { blockTypes[id](x, y); }\n            else { blocks.push(new Block(x, y, id)); }\n        });\n    });\n}\nfunction Player(x, y) {\n    Entity.call(this, x, y, PLAYER_WIDTH, PLAYER_HEIGHT);\n    this.velocityY = 0; this.jumpHeight = 7.5; this.speed = 3;\n}\nPlayer.prototype.draw = function() {\n    this.prevX = this.x; this.prevY = this.y; this.velocityX = 0;\n    if (keys[LEFT]) { this.velocityX -= this.speed; }\n    if (keys[RIGHT]) { this.velocityX += this.speed; }\n    this.x += this.velocityX;\n    blocks.forEach(function(block) { \n        if (isTouching(this, block)) { block.collisionType.x(this, block); }\n    }.bind(this));\n    this.velocityY += GRAVITY;\n    if (keys[UP] && this.isGrounded) { this.velocityY -= this.jumpHeight; }\n    this.y += this.velocityY;\n    this.isGrounded = false;\n    blocks.forEach(function(block) { \n        if (isTouching(this, block)) { block.collisionType.y(this, block); }\n    }.bind(this));\n    this.x = constrain(this.x, 0, levelWidth - this.width); this.y = constrain(this.y, 0, levelHeight - this.height);\n    fill(255, 0, 0);\n    rect(this.x, this.y, this.width, this.height);\n};\nloadLevel(0); noStroke();\ndraw = function() {\n    background(255);\n    blocks.forEach(function(block) { block.render(); });\n    player.draw();\n    if (levelIndex === levels.length - 1) { textSize(20); textAlign(CENTER, CENTER); text(\"YOU WIN\\nYOU BEAT 100 LINES OF CODE\\ngood for you\", width / 2, 100); }\n}; // 100 lines",
+    "configVersion": 0,
+    "created": "2023-12-04T21:10:38.493064Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "4566916417110016"
+  },
+  "slug": "mini-platformer-100-lines",
+  "spinoffCount": 21,
+  "sumVotesIncremented": 98,
+  "title": "Mini platformer (100 lines)",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Mini platformer (100 lines)",
+  "upVoted": false,
+  "url": "/computer-programming/mini-platformer-100-lines/5158262530031616",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

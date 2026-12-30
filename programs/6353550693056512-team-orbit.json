@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-23T20:15:38.611806Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_47426498467631603567904",
+    "kaid": "kaid_47426498467631603567904",
+    "nickname": "Holly Rebbeck",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/aviconazulForever/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6353550693056512",
+  "imagePath": "/computer-programming/team-orbit/6353550693056512/5620816756555776.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3g1NCkCww",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n<html>\n<meta charset = \"UTF-8\">\n<head>\n<title>Team ORBIT</title>\n</head>\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\">\n<link href=\"https://fonts.googleapis.com/css2?family=Orbitron&display=swap\" rel=\"stylesheet\">\n<style>\n\nbody {\nfont-family: Roboto;\nbackground-image: url(\"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/UGC_12158.jpg/700px-UGC_12158.jpg\");\nbackground-attachment: fixed;\n}\n\n.title {\nfont-size: 50px;\nmargin-left: 50px;\ncolor: gray;\n}\n\np,\nh2 {\ncolor: white;\n}\n\n#name {\nfont-family: Orbitron;\nfont-style: italic;\n}\n\ninput {\nheight: 20px;\nborder: none;\noverflow-x: none;\n}\n\nbutton {\nbackground-color: white;\ntext-align: center;\nwidth: 100px;\n}\n\nbutton:hover {\nbackground-color: gray;\ncursor: POINTER;\n}\n\n#members-list h2 {\nbackground-color: white;\ncolor: black;\n}\n</style>\n<body>\n\n<span id = \"home\">\n<h1 class = \"title\">TEAM <span id = \"name\">ORBIT</span></h1>\n<button id = \"mb\">Members</button>\n<button id = \"jb\">Join</button>\n<p>Team Orbit is a programming club that is made up of web designers. We are made  up of 1 member and we are awaiting more. If you are a web developer that loves to code, Team Orbit is just right for you!</p>\n</span>\n<span id = \"members\">\n<h1 class = \"title\">TEAM <span id = \"name\">ORBIT</span></h1>\n<button class = \"eb\">Exit</button>\n<h2>Members: 1</h2>\n<span id = \"members-list\">\n<h2 style = \"background-color: cyan;\">NAME: HOLLY REBBECK<br>STATUS: LEADER<br>RANK: 3<br>JOB: HTML/JQUERY/CSS DEVELOPER</h2>\n<h2 style = \"background-color: blue;\">NAME: MILA SULTHANA<br>STATUS: VICE LEADER<br>RANK: 2.5<br>JOB: HTML DEVELOPER</h2>\n</span>\n</span>\n<span id = \"join\">\n<h1 class = \"title\">TEAM <span id = \"name\">ORBIT</span></h1>\n<button class = \"eb\">Exit</button>\n<p>Joining is easy-peasy lemon-squesy. Simply comment in the join thread and answer the questions, and you will be added! Once you are added, you will get notifications saying 'We are making a new webpage at _____. Want to help?' and then everybody will make spin-offs and we will merge them.</p>\n</span>\n<!-- JQuery -->\n<script src=\"https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js\"></script>\n<script>\n\n$(document).ready(function() {\n  $(\"button.not-ready\").click(function () {\n      alert(\"This feature is not avalible yet.\");\n  });\n  $(\"#members\").hide();\n  $(\"#join\").hide();\n  $(\"#mb\").click(function () {\n      $(\"#members\").show();\n      $(\"#join\").hide();\n      $(\"#home\").hide();\n  });\n  $(\".eb\").click(function () {\n      $(\"#members\").hide();\n      $(\"#join\").hide();\n      $(\"#home\").show();\n  });\n  $(\"#jb\").click(function () {\n      $(\"#members\").hide();\n      $(\"#join\").show();\n      $(\"#home\").hide();\n  });\n  \n});\n\n\n</script>\n</body>\n</html>",
+    "configVersion": 4,
+    "created": "2021-05-24T16:01:32.372765Z",
+    "editorType": "ace_webpage",
+    "folds": [],
+    "id": "5620816756555776"
+  },
+  "slug": "team-orbit",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 5,
+  "title": "Team ORBIT",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Team ORBIT",
+  "upVoted": false,
+  "url": "/computer-programming/team-orbit/6353550693056512",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

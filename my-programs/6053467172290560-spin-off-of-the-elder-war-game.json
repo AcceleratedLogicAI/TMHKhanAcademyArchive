@@ -1,0 +1,70 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-10-12T18:58:27.958765Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6053467172290560",
+  "imagePath": "/computer-programming/spin-off-of-the-elder-war-game/6053467172290560/5051764465647616.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNvDirPgCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "The Elder War [GAME]",
+    "url": "/computer-programming/the-elder-war-game/6497302354509824"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n// Started 9/12/24\n// General Vars\nvar scene = 1;\n/** Game Vars **/ \n\n// Key Stuffs\nvar rightPressed = false;\nvar leftPressed = false;\nvar upPressed = false;\nvar downPressed = false;\nvar keys = [];\n\n// Character Stuff\nvar charSpeed = 1; \nvar charX = 0;\nvar charY = 300;\nvar charW = 20;\nvar charH = 40;\n\n// ColStuff\nvar hardY = 0;\nvar charCollide = false;\n\n// Scene 2 Variables\nvar scene2CharY = 0;\n\n\n\n\n\n\n/** Important Functions **/\n\n\nvar Btn = function(x, y, w, h, goToScene, r, g, b, textR, textG, textB, textS, t, xOffset){\n    \nthis.x = x;\nthis.y = y;\nthis.w = w;\nthis.h = h;\nthis.goToScene = goToScene;\nthis.r = r;\nthis.g = g;\nthis.b = b;\nthis.t = t;\n\n\n\nBtn.prototype.click = function() {\n    if (mouseIsPressed && mouseX >= this.x && mouseX <= this.x + this.w && mouseY <= this.y + this.h && mouseY >= this.y){\n   scene = this.goToScene;\n}\n};\n\nBtn.prototype.draw = function() {\n    textMode(CENTER);\n    noStroke();\n    fill(r, g, b);\n    rect(this.x, this.y, this.w, this.h);\n    fill(textR, textG, textB);\n    textSize(textS);\n    text(t, x + xOffset, y + (h/2)+(textS/4));\n};\n\n};\n\nvar collide = function(obj1, obj2) {\n    if (obj1.x < obj2.x + obj2.w && obj1.x + obj1.w > obj2.x &&           obj1.y < obj2.y + obj2.h && obj1.y + obj1.h > obj2.y) {\n        return true; //collision is true\n    }    \n};\n\n\n\n/** Calling Functions **/\n// Play Button var in the first Screen\nvar playButton = new Btn(width/2 - 100, height/2, 200, 50, 1, 73, 109, 231, 0, 0, 0, 50, \"Play\", 55);  \n\n\ndraw = function() {\n    if (scene === 0){\n    background(184, 184, 184);\n\nnoStroke();\n\n    // Play button\n    playButton.click();\n    playButton.draw();}\n    \n    // Scene 1: Game\n    if (scene === 1){\n        // Background\n        background(128, 128, 128);\n        // Let's begin!\n        keyPressed = function() {keys[keyCode] = true;};\n    keyReleased = function(){keys[keyCode] = false;};\n\n    // Movement Ifs\n    \n    if (keys[UP] === true) {\n        upPressed = true;\n    } else {\n        upPressed = false;\n    }\n    \n    if (keys[DOWN] === true) {\n         downPressed = true;\n    } else {\n        downPressed = false;\n    }\n    \n    if (keys[LEFT] === true) {\n        leftPressed = true;\n    } else {\n        leftPressed = false;\n    }\n    \n    if (keys[RIGHT] === true) {\n        rightPressed = true;\n    } else {\n        rightPressed = false;\n    }\n    \n    // Movement\n\n    if (rightPressed === true){\n        charX += charSpeed;\n    }\n    if (leftPressed === true){\n        charX -= charSpeed;\n    }\n    if (upPressed === true){\n        charY -= charSpeed;\n    }\n    if (downPressed === true){\n        charY += charSpeed;\n    }\n    \n    \n        // Character\n        fill(0, 0, 0);\n        rect(charX, charY, charW, charH);\n        \n        // Collsion Stuff\nvar colArray = [];\n\n    fill(171, 171, 171);\n  point(20, 20);\n    \nif (collide((charX, charY, charW, charH), (20, 20, 20, 20)) === true){\n    println(\"dwa\");\n}\n        \n        \n    }\n    // Scene 2: \"Win\"\n    if (scene === 2){}\n};\n",
+    "configVersion": 0,
+    "created": "2024-10-15T13:11:47.599837Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        35,
+        65
+      ]
+    ],
+    "id": "5051764465647616"
+  },
+  "slug": "spin-off-of-the-elder-war-game",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"The Elder War [GAME]\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"The Elder War [GAME]\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-the-elder-war-game/6053467172290560",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

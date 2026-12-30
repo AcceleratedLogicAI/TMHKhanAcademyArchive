@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-03-10T13:48:42.065723Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4772319599378432",
+  "imagePath": "/computer-programming/pointer-lock/4772319599378432/5227184351985664.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOfz44y9CAw",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n<html>\n<head>\n    <title>Pointer lock!</title>\n    <style>\n        body { \n            margin: 0; \n            display: block;\n            padding: 20px;\n            background-color: #1a1a2e; \n            color: white;\n            font-family: sans-serif;\n            text-align: center;\n        }\n        canvas { border: 2px solid #3a86ff; cursor: crosshair; background: #000; }\n        #status { margin-top: 20px; color: #ffeb3b; font-weight: bold; }\n    </style>\n</head>\n<body>\n\n    <h2>Pointer Lock API Test (ES5 Version)</h2>\n    <p>Click the square to lock your mouse. Move mouse to rotate.</p>\n    <!--BTW, this is AI generated.-->\n    \n    <canvas id=\"testCanvas\" width=\"400\" height=\"400\"></canvas>\n    \n    <div id=\"status\">Status: Unlocked (Click box to start)</div>\n\n    <script>\n        var canvas = document.getElementById('testCanvas');\n        var ctx = canvas.getContext('2d');\n        var status = document.getElementById('status');\n\n        var rotationX = 0;\n        var isLocked = false;\n\n        // 1. Request Pointer Lock (using standard function)\n        canvas.addEventListener('click', function() {\n            var requestMethod = canvas.requestPointerLock || \n                                canvas.mozRequestPointerLock || \n                                canvas.webkitRequestPointerLock;\n            if (requestMethod) {\n                requestMethod.call(canvas);\n            }\n        });\n\n        // 2. Track Lock State changes\n        document.addEventListener('pointerlockchange', handleLockChange);\n        document.addEventListener('mozpointerlockchange', handleLockChange);\n        document.addEventListener('webkitpointerlockchange', handleLockChange);\n\n        function handleLockChange() {\n            if (document.pointerLockElement === canvas || \n                document.mozPointerLockElement === canvas || \n                document.webkitPointerLockElement === canvas) {\n                isLocked = true;\n                status.innerText = \"Status: LOCKED (Press ESC to exit)\";\n                status.style.color = \"#4caf50\";\n            } else {\n                isLocked = false;\n                status.innerText = \"Status: Unlocked (Click box to start)\";\n                status.style.color = \"#ffeb3b\";\n            }\n        }\n\n        // 3. Capture relative mouse movement\n        document.addEventListener('mousemove', function(e) {\n            if (isLocked) {\n                // Support prefixed movement properties for older vendors\n                var movementX = e.movementX || e.mozMovementX || e.webkitMovementX || 0;\n                rotationX += movementX * 0.5;\n                draw();\n            }\n        });\n\n        function draw() {\n            ctx.clearRect(0, 0, canvas.width, canvas.height);\n            ctx.save();\n            ctx.translate(200, 200);\n            ctx.rotate(rotationX * Math.PI / 180);\n            \n            // Draw a simple visual\n            ctx.fillStyle = \"#8338ec\";\n            ctx.fillRect(-50, -50, 100, 100);\n            \n            // Draw a \"front\" indicator\n            ctx.fillStyle = \"#ff006e\";\n            ctx.fillRect(-10, -60, 20, 20);\n            \n            ctx.restore();\n        }\n\n        // Initial draw\n        draw();\n    </script>\n</body>\n</html>",
+    "configVersion": 4,
+    "created": "2026-03-10T13:49:10.427112Z",
+    "editorType": "webpage",
+    "folds": [
+      [
+        5,
+        13
+      ]
+    ],
+    "id": "5227184351985664"
+  },
+  "slug": "pointer-lock",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Pointer lock!",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Pointer lock!",
+  "upVoted": false,
+  "url": "/computer-programming/pointer-lock/4772319599378432",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

@@ -1,0 +1,81 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-05-06T23:15:19.056328Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_714780036830891967670231",
+    "kaid": "kaid_714780036830891967670231",
+    "nickname": "ASBackup #75thMostVotes #RIPKACP",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/ASBackup/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5493414523420672",
+  "imagePath": "/computer-programming/scariest-program-on-ka/5493414523420672/5154365350723584.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJfqs4fhCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// !! Sorry, had to remove sound !!\n\n/**\n    The scariest program in the History of Khanacademy\n    \n    Tvm SwankyMan @IAmChaos for the audio system\n    \n    Subscribe (promise quality stuff coming out soon massive game in the works)\n    khanacademy.org/cs/-/5825015778033664\n**/\n\nsmooth();\nrandom();\nrectMode(CENTER);\ntextAlign(CENTER, CENTER);\n\nbackground(0, 0);\n\nfill(255);\nrect(300, 300, 400, 500);\n\ntextFont(createFont('Times New Roman Italics', 50));\nfill(0);\ntext('Job Application', 300, 100);\n\nvar a = [];\nfor(var i = 0; i < 40; i ++){\n    a.push([random(10, 150), random(50, 170)]);\n}\n\nfor(var i in a){\n    line(130, 140 + i * 10, 130 + a[i][0], 140 + i * 10);\n    line(130 + a[i][0] + 10, 140 + i * 10, 130 + a[i][0] + a[i][1] + 10, 140 + i * 10);\n    line(470, 140 + i * 10, 470 - (320 - a[i][0] - a[i][1]), 140 + i * 10);\n}\n\nvar ew = get(), s = 0, c = false, t = [\n    180, 0, function (to) {\n        t[0] = 0;\n        t[1] = to;\n    }\n], a = [0, 0, 4];\n\nbackground(255);\n\nfunction mouseReleased () {\n    c = true;\n}\n\nfunction draw () {\n    if(s === 0){\n        background(0);\n        \n        textFont(createFont('Arial Italic', 35));\n        \n        fill(200);\n        text('I was told to remove the audio,\\nsorry.', 300, 390);\n        \n        fill(255);\n        text('Warning:\\n\\nThis program contains flashing\\nlights, sound, and a jumpscare.\\n\\nThis program has been tested and\\nproven to terrify KA users.\\n\\n\\n\\n\\nViewer discretion is advised.', 300, 280);\n        \n        textFont(createFont('Arial Italic', 20));\n        text('Click to continue', 300, 580);\n        \n        if(c){\n            t[2](1);\n        }\n    }\n    if(s === 1){\n        background(50 + cos(frameCount * 10) * 70, 0, 0);\n        \n        pushMatrix();\n        translate(300, 300);\n        for(var i = 0; i < 8; i ++){\n            stroke(200 + sin(frameCount * 10 + i * 20) * 50, 0, 0);\n            scale(1 + i * 0.1);\n            rotate(i * 3 + cos(frameCount * i) * i);\n            rect(0, 0, 50, 50);\n        }\n        popMatrix();\n        \n        pushMatrix();\n        translate(300, 300);\n        scale(a[1] / 90);\n        rotate(a[1] - 90);\n        translate(-300, -300);\n        image(ew, 0, 0);\n        popMatrix();\n        \n        a[0] ++;\n        if(a[0] > 200){\n            a[1] += a[2];\n            a[2] += 0.7;\n        }\n        if(a[1] > 100){\n            a[1] = 100;\n        }\n    }\n    if(s === 2){\n        background(200, 0, 0);\n        \n        pushMatrix();\n        translate(300, 300);\n        for(var i = 0; i < 8; i ++){\n            stroke(255, 0, 0);\n            scale(1 + i * 0.1);\n            rotate(i * 3);\n            rect(0, 0, 50, 50);\n        }\n        popMatrix();\n        \n        textFont(createFont('Arial Black', 60));\n        \n        for(var i = 0; i < 360; i += 20){\n            fill(0); text('THE SCARIEST\\nPROGRAM ON\\nKHANACADEMY', 300 + cos(i) * 2, 300 + sin(i)  *2, textLeading(140)\n            );\n        }\n        \n        fill(255); text('THE SCARIEST\\nPROGRAM ON\\nKHANACADEMY', 300, 300, textLeading(140)\n        );\n    }\n    \n    if(mouseIsPressed && mouseX > 580 && mouseY > 580){\n        s = 2;\n    }\n    \n    fill(0, sin(t[0]) * 260);\n    rect(300, 300, 620, 620);\n    if(t[0] < 180){\n        t[0] ++;\n    }\n    if(sin(t[0]) * 260 > 255){\n        s = t[1];\n    }\n    \n    c = false;\n}",
+    "configVersion": 0,
+    "created": "2026-05-21T18:40:37.78205Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        26,
+        28
+      ],
+      [
+        30,
+        34
+      ],
+      [
+        36,
+        41
+      ],
+      [
+        45,
+        47
+      ],
+      [
+        49,
+        136
+      ]
+    ],
+    "id": "5154365350723584"
+  },
+  "slug": "scariest-program-on-ka",
+  "spinoffCount": 4,
+  "sumVotesIncremented": 111,
+  "title": "Scariest Program on KA",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Scariest Program on KA",
+  "upVoted": false,
+  "url": "/computer-programming/scariest-program-on-ka/5493414523420672",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-02-06T01:34:34.604139Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6230434288549888",
+  "imagePath": "/computer-programming/spin-off-of-new-program/6230434288549888/6690581582495744.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMO0wNGICww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "New program",
+    "url": "/computer-programming/new-program/5472891644723200"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Vars\nvar lX = 0;\nvar lY = 200;\ndraw = function() {\n    background(255);\n// Super Lario!\npushMatrix();\ntranslate(lX, lY);\nscale(0.5);\nnoStroke();\nfill(255, 0, 0);\n// Hat\nrect(0, 0, 40, 10);\nrect(10, -10, 10, 10);\nfill(237, 237, 0);\nrect(20, -10, 10, 10);\n// Eye\nfill(0, 0, 0);\nrect(20, 10, 10, 10);\n// Face\nfill(255, 236, 140);\nrect(10, 10, 10, 10);\nrect(0, 10, 10, 10);\nrect(0, 20, 10, 10);\nrect(10, 20, 10, 10);\nrect(20, 20, 10, 10);\nrect(30, 20, 10, 10);\nrect(0, 30, 10, 10);\nrect(10, 30, 10, 10);\nrect(30, 10, 10, 10);\n// Mouth\nfill(255, 0, 0);\nrect(30, 30, 10, 10);\nrect(20, 30, 10, 10);\n// Body\nfill(0, 145, 255);\nfor (var k = 40; k <= 80; k += 10){\nrect(0, k, 40, 10);\n}\n// Foot\nfill(0, 125, 214);\nfor (var k = 90; k <= 120; k += 10){\nrect(0, k, 20, 10);\n}\n// Foot 2\nrect(0, 130, 50, 10);\nrect(0, 140, 50, 10);\npopMatrix();\nlX++;\nif (lX >= 200){\n    lY++;\n}\nif (lY >= 400){\n    background(255, 0, 0);\n    textSize(30);\n    fill(0);\n    text(\"GAME OVER\", 100, 200);\n    textSize(10);\n    text(\"Player's last words:\\n You can jump?\", 200, 300);\n}\n};\n",
+    "configVersion": 4,
+    "created": "2022-02-07T12:51:46.905559Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "6690581582495744"
+  },
+  "slug": "spin-off-of-new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"New program\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"New program\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-new-program/6230434288549888",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

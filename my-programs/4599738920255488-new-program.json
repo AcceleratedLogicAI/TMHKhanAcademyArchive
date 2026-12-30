@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-07T18:17:51.151229Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4599738920255488",
+  "imagePath": "/computer-programming/new-program/4599738920255488/4599472330293248.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvjgu6VCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": " var x=200,y=200,pixelSize=5;\n  \n  var Pokemon = [\"        rbr\"];\n var colors = {//this is an example feel free to add or delete colors\n  \n    \"g\":color(55, 255, 0),\n    \"e\":color(119, 255, 82),\n    \"b\":color(25, 38, 26), //  black\n    \"r\":color(43, 71, 50), // Slightly Lighter\n    \n};   \nfor(var ro = 0; ro < Pokemon.length; ro++) {\n        \n        for(var col = 0; col < Pokemon[ro].length; col++) {\n            var character = Pokemon[ro][col];\n            \n            fill(colors[character]);\n            stroke(colors[character]);\n            if(character !== \"#\") {\n            \n            //noStroke();\n            rect(x + col * pixelSize, y + ro * pixelSize, pixelSize, pixelSize);\n            \n            }\n        }\n    }",
+    "configVersion": 4,
+    "created": "2024-08-07T18:26:31.075639Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "4599472330293248"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/4599738920255488",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

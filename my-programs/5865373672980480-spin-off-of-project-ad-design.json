@@ -1,0 +1,74 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-10-18T13:18:53.461018Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5865373672980480",
+  "imagePath": "/computer-programming/spin-off-of-project-ad-design/5865373672980480/5632283298021376.png",
+  "isOwner": false,
+  "isProjectOrFork": true,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIPS69C1Cgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Project: Ad design",
+    "url": "/computing/computer-programming/programming/text-basics/pp/project-ad-design"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**Thanks to everyone on the team. Want to join?\nhttps://www.khanacademy.org/computer-programming/spin-off-of-avatar-sniper-sht/6054591040897024**/\n// Vars \nvar scalelec = 0.1;\n// Draw Function\ndraw = function() {\n// Background\nbackground(0, 0, 0);\n\n// Electrical\nvar elec = function(x, y, r, g, b){\n// \n// The Body\npushMatrix();\ntranslate(x, y);\nfill(r, g, b);\nrect(349, 282, 250, 100);\nrect(349, 223, 250, 59);\n// The Warning Sign\nfill(204, 255, 0);\npushMatrix();\ntranslate(492, 293);\nscale(1.4);\ntriangle(20, 12, 37, 40, 3, 40);\npopMatrix();\nfill(0, 0, 0);\ntextSize(20);\ntext(\"!\", 519, 342);\n// The Divider\nline(470, 282, 470, 382);\n\n/// Outlet\nfill(0, 0, 0);\nrect(368, 296, 20, 75, 20);\nrect(429, 296, 20, 75, 20);\npopMatrix();\n};\npushMatrix();\nscale(scalelec);\n// Wire\nstrokeWeight(3);\nnoFill();\nbeginShape();\nvertex(387, 236);\nbezierVertex(399, -82, 234, 462, 258, 97);\nendShape();\n// The Wires\nline(391, 222, 600, -4);\nline(391, 234, 600, 8);\nline(433, 302, 600, 58);\nline(459, 264, 600, 90);\nline(411, 361, 600, 12);\nline(454, 234, 600, 8);\nline(372, 264, 600, 20);\nline(376, 264, 600, 90);\nstroke(255, 0, 0);\nline(391, 303, 600, 3);\nline(391, 319, 600, 42);\nline(438, 222, 600, 80);\nline(391, 283, 600, 100);\nline(391, 359, 600, 86);\nline(493, 222, 600, 38);\nstroke(0, 0, 0);\n// Wire\nnoFill();\nbeginShape();\nvertex(384, 361);\nbezierVertex(399, 145, 286, 535, 179, 398);\nendShape();\n// The Electric things\nelec(0, 0, 177, 184, 201);\nelec(-181, -234, 212, 214, 210);\n// The Side\nnoStroke();\nfill(135, 139, 161);\nrect(-1, 533, 480, 72);\n// Triangle\ntriangle(0, 229, 0, 735, 384, 577);\n// Side 2\nrect(-2, 20, 72, 600);\npopMatrix();\n\n// Storage\nvar Storage_Boxes = function(x, y, s) {\n  /** Author: Name@username **/\n  pushMatrix();\n  translate(x, y);\n  scale(s);\n\n//center big box\nfill(128, 179, 124);\nstrokeWeight(3);\nrect(18,140,209,169,1);\nstrokeWeight(1);\nrect(23,145,199,159);\nstrokeWeight(2);\nline(81,218,24,218);\nline(93,250,83,218);\nline(221,218,164,218);\nline(102,331,164,218);\nfill(255, 255, 255);\ntextSize(8);\ntext(\"Side\",32,209,50,50);\ntext(\"Overside\",187,211,50,50);\nfill(82, 128, 82);\nrect(18,57,210,83);\nrect(22,61,200,74);\ntriangle(227,61,237,198,227,306);\n\n// Side blue Box\nvar Blue_Box = function(x, y, s) {\n  pushMatrix();\n  translate(x, y);\n  scale(s);\nfill(145, 208, 242);\nrect(-75,115,92,139);\nstrokeWeight(1);\nline(15,124,-65,124);\nline(17,248,-65,248);\nline(-54,247,-54,125);\nvar a = 125;\nline(-54+10,247,-54+10,a);\nline(-54+20,247,-54+20,a);\nline(-54+30,247,-54+30,a);\nline(-54+40,247,-54+40,a);\nline(-54+50,247,-54+50,a);\nline(-54+60,247,-54+60,a);\nfill(131, 164, 230);\nrect(-75,-47,171,158);\nline(19,117,-73,-41);\n  popMatrix();\n};\n\nBlue_Box(0,-57,1);\n// Side red box\nfill(138, 63, 63);\nrect(96,-44,173,99);\nrect(100,-37,162,87);\nfill(194, 120, 120);\nrect(231,56,38,164);\nline(252,57,252,217);\n\n//gas can\nvar Gas_Can = function(x, y, s) {\n  pushMatrix();\n  translate(x, y);\n  scale(s);\nfill(113, 189, 199);\nstroke(113, 189, 199);\nrect(257,187,45,58);\nellipse(280,248,44,24);\nfill(160, 224, 232);\nellipse(280,189,44,24);\nfill(87, 159, 161);\narc(258,254,68,-118,51,86);\nstrokeWeight(1);\nfill(92, 81, 81);\nellipse(280,182,33,20);\npopMatrix();\n};\nGas_Can(0,0,1);\n\n//the small boxes facing the same way\nstroke(0, 0, 0);\nvar Small_Box = function(x, y, s) {\n  pushMatrix();\n  translate(x, y);\n  scale(s);\nstrokeWeight(3);\nfill(97, 135, 94);\nquad(14,74,15,6,69,41,69,114);\nfill(42, 92, 44);\nquad(122,74,126,6,69,41,69,114);\nfill(77, 110, 60);\nquad(15,6,70,-21,127,6,68,40);\nstrokeWeight(1);\n\nquad(18,72,18,13,64,43,65,106);\nfill(42, 92, 44);\nquad(117,71,120,17,76,43,74,103);\nfill(77, 110, 60);\nquad(24,6,70,-16,114,5,70,32);\nstrokeWeight(2);\n\nline(30,49,19,39);\nline(63,75,52,67);\nline(30,49,32,74);\nline(44,84,52,67);\nline(33,75,44,85);\n\nline(76,75,117,47);\n\n\nfill(255, 255, 255);\nellipse(70,26,10,5);\npopMatrix();\n}; // Code\n\nSmall_Box(45,261,1);\nSmall_Box(-243,-388,1);\nSmall_Box(16,-3,1.05);\nSmall_Box(-187,79,0.9);\nGas_Can(-510,-524,1);\nGas_Can(-556,-496,1);\nGas_Can(-611,-452,1);\n\n  popMatrix();\n};  \nStorage_Boxes(247,250,scalelec);\nscalelec = scalelec + 0.001;\n// The Text\ntextSize(30);\nfill(255, 255, 255);\ntext(\"AMONG US IS BACK!\", 20, 25);\n};\n",
+    "configVersion": 4,
+    "created": "2021-10-20T12:40:50.606511Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        10,
+        36
+      ],
+      [
+        83,
+        207
+      ]
+    ],
+    "id": "5632283298021376"
+  },
+  "slug": "spin-off-of-project-ad-design",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"Project: Ad design\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xb0180d93",
+    "kaLocale": "en",
+    "nodeSlug": "text-basics",
+    "relativeUrl": "/computing/computer-programming/programming/text-basics",
+    "slug": "text-basics",
+    "translatedTitle": "Text and strings"
+  },
+  "translatedTitle": "Spin-off of \"Project: Ad design\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-project-ad-design/5865373672980480",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

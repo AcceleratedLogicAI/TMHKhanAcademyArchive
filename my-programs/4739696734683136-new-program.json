@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-27T22:19:15.727697Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4739696734683136",
+  "imagePath": "/computer-programming/new-program/4739696734683136/5640662510125056.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNuhqte1CAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Collisions\nvar collide = function(obj1, obj2) {\n    if (obj1.x < obj2.x + obj2.w && obj1.x + obj1.w > obj2.x &&           obj1.y < obj2.y + obj2.h && obj1.y + obj1.h > obj2.y) {\n        return true; // collision is true\n    }    \n};\n\nvar blocks = [13, 0, 100, 0];\n// The Scanner simulation\nvar Scanner = function(x, y, upTrue, downTrue, leftTrue, rightTrue, scanArray){\n    this.x = x;\n    this.y = y;\n    \n    Scanner.prototype.draw = function(){\n    fill(20, 20, 20);\n    rect(this.x, this.y, 20, 20);\n    };\n    \n    Scanner.prototype.move = function(){\n        if (this.x <= 300){\n            this.x++;\n        }\n    };\n    \n    Scanner.prototype.applyCollision = function(velx, vely) {\n    for (var i = 0; i < blocks.length; i++) {\n        rect(blocks[i], blocks[i + 1], blocks[i + 2], blocks[i + 3]);\n        if (collide(this, blocks[i] === true)) {\n\n            \n        }\n        }\n    \n};\n    \n    \n};\n\n  \n\n\n\ndraw = function() {\n     \n\n    background(220);\n    var p1 = new Scanner(10, 10);\n    p1.draw();\n    p1.applyCollision();\n    p1.move();\n};",
+    "configVersion": 0,
+    "created": "2024-10-01T12:54:01.250907Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5640662510125056"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/4739696734683136",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

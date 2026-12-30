@@ -1,0 +1,69 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-22T12:17:59.979974Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_287661105799232762144759",
+    "kaid": "kaid_287661105799232762144759",
+    "nickname": "Foo54",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/Foo54/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6575889066672128",
+  "imagePath": "/computer-programming/hello/6575889066672128/6384545589280768.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvfx5fXCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n * \n * Been a while due to summer, but I'm back.\n * Gotten a lot more coding experience over the summer, specificly in python and discord.py (heartbeats are dumb and painful and I hate optimization)\n * Anyway got some plans for my first game of the year (continuing the ball theme)\n * \n**/\n\nvar pSize = 10;\nfunction RGBNoiseMap (x, y) {\n    var r = noise(x / 400, y / 400) + noise(x / 200, y / 200) * 0.5 + noise(x / 100, y / 100) * 0.25 + noise(x / 50, y / 50) * 0.125;\n    x += 400;\n    y += 400;\n    var g = noise(x / 400, y / 400) + noise(x / 200, y / 200) * 0.5 + noise(x / 100, y / 100) * 0.25 + noise(x / 50, y / 50) * 0.125;\n    x += 400;\n    y += 400;\n    var b = noise(x / 400, y / 400) + noise(x / 200, y / 200) * 0.5 + noise(x / 100, y / 100) * 0.25 + noise(x / 50, y / 50) * 0.125;\n    return color(r * 255, g * 255, b * 255);\n}\n\nvar colorMap = [];\nfor (var y = 0; y < 400; y += pSize) {\n    colorMap[y] = [];\n    for (var x = 0; x < 400; x += pSize) {\n        colorMap[y][x] = RGBNoiseMap(x, y);\n    }\n}\n\nvar colorMap2 = [];\nvar offset = {x: random(0, 400), y: random(0, 400)};\nfor (var y = 0; y < 400; y += pSize) {\n    colorMap2[y] = [];\n}\n\nvar transition = 0;\nvar TRANSITION_TIME = 10;\n\nvar lines = [\n    [{x:50,y:85},{x:154,y:76}],\n    [{x:156,y:80},{x:156,y:105}],\n    [{x:156,y:107},{x:115,y:109}],\n    [{x:115,y:109},{x:119,y:188}],\n    [{x:119,y:188},{x:154,y:183}],\n    [{x:154,y:183},{x:150,y:203}],\n    [{x:150,y:203},{x:74,y:204}],\n    [{x:74,y:204},{x:74,y:204}],\n    [{x:75,y:188},{x:77,y:205}],\n    [{x:74,y:187},{x:102,y:186}],\n    [{x:102,y:186},{x:98,y:108}],\n    [{x:98,y:108},{x:51,y:100}],\n    [{x:51,y:100},{x:51,y:87}],\n    [{x:196,y:112},{x:182,y:122}],\n    [{x:196,y:126},{x:183,y:122}],\n    [{x:193,y:126},{x:191,y:141}],\n    [{x:191,y:141},{x:184,y:148}],\n    [{x:184,y:148},{x:201,y:143}],\n    [{x:201,y:143},{x:204,y:123}],\n    [{x:204,y:123},{x:204,y:116}],\n    [{x:204,y:116},{x:197,y:114}],\n    [{x:219,y:134},{x:219,y:204}],[{x:218,y:204},{x:232,y:203}],[{x:232,y:158},{x:232,y:158}],[{x:243,y:152},{x:233,y:157}],[{x:233,y:157},{x:233,y:206}],[{x:242,y:153},{x:254,y:157}],[{x:254,y:157},{x:252,y:201}],[{x:252,y:201},{x:262,y:197}],[{x:262,y:197},{x:263,y:158}],[{x:263,y:158},{x:275,y:150}],[{x:275,y:150},{x:284,y:158}],[{x:284,y:158},{x:285,y:195}],[{x:285,y:195},{x:297,y:194}],[{x:297,y:194},{x:296,y:153}],[{x:296,y:153},{x:284,y:146}],[{x:284,y:146},{x:267,y:145}],[{x:267,y:145},{x:261,y:148}],[{x:261,y:148},{x:253,y:147}],[{x:253,y:147},{x:237,y:147}],[{x:237,y:147},{x:227,y:144}],[{x:227,y:144},{x:220,y:134}],[{x:43,y:252},{x:45,y:343}],[{x:45,y:343},{x:75,y:342}],[{x:75,y:342},{x:85,y:335}],[{x:85,y:335},{x:85,y:325}],[{x:85,y:325},{x:68,y:310}],[{x:68,y:310},{x:67,y:295}],[{x:67,y:295},{x:85,y:278}],[{x:85,y:278},{x:84,y:263}],[{x:84,y:263},{x:70,y:256}],[{x:70,y:256},{x:44,y:254}],[{x:58,y:267},{x:61,y:278}],[{x:61,y:278},{x:71,y:273}],[{x:71,y:273},{x:58,y:267}],[{x:63,y:320},{x:64,y:330}],[{x:64,y:330},{x:77,y:327}],\n    [{x:77,y:327},{x:65,y:323}],[{x:128,y:298},{x:109,y:298}],[{x:96,y:312},{x:95,y:328}],\n    [{x:109,y:342},{x:130,y:341}],[{x:111,y:342},{x:97,y:328}],[{x:96,y:314},{x:108,y:299}],\n    [{x:128,y:298},{x:136,y:305}],[{x:136,y:305},{x:135,y:297}],[{x:135,y:298},{x:139,y:298}],\n    [{x:140,y:300},{x:142,y:340}],[{x:142,y:340},{x:137,y:340}],[{x:137,y:340},{x:135,y:330}],\n    [{x:135,y:330},{x:130,y:338}],[{x:113,y:321},{x:111,y:311}],[{x:109,y:313},{x:119,y:311}],\n    [{x:119,y:311},{x:121,y:321}],[{x:121,y:321},{x:113,y:320}],[{x:197,y:317},{x:189,y:306}],\n    [{x:189,y:306},{x:168,y:307}],[{x:168,y:307},{x:160,y:322}],[{x:160,y:322},{x:166,y:336}],\n    [{x:166,y:336},{x:187,y:341}],[{x:187,y:341},{x:196,y:332}],[{x:196,y:332},{x:185,y:330}],\n    [{x:186,y:331},{x:182,y:334}],[{x:182,y:334},{x:172,y:332}],[{x:172,y:332},{x:167,y:323}],\n    [{x:167,y:323},{x:172,y:309}],[{x:172,y:309},{x:184,y:311}],[{x:184,y:311},{x:186,y:317}],\n    [{x:186,y:317},{x:186,y:317}],[{x:194,y:317},{x:185,y:318}],[{x:222,y:270},{x:222,y:344}],\n    [{x:222,y:344},{x:232,y:341}],[{x:232,y:341},{x:233,y:320}],[{x:233,y:320},{x:252,y:341}],\n    [{x:252,y:341},{x:265,y:338}],[{x:265,y:338},{x:241,y:314}],[{x:241,y:314},{x:264,y:292}],\n    [{x:264,y:292},{x:250,y:292}],[{x:250,y:292},{x:231,y:306}],[{x:231,y:306},{x:231,y:274}],\n    [{x:231,y:274},{x:224,y:271}],[{x:294,y:329},{x:296,y:347}],[{x:297,y:345},{x:311,y:343}],\n    [{x:311,y:343},{x:309,y:331}],\n    [{x:309,y:331},{x:292,y:328}],\n    [{x:292,y:309},{x:288,y:247}],\n    [{x:289,y:249},{x:300,y:250}],\n    [{x:301,y:250},{x:307,y:309}],\n    [{x:307,y:309},{x:293,y:307}]\n];\n\nstrokeWeight(5);\ndraw = function() {\n    transition++;\n    noStroke();\n    colorMap[0][pSize * ceil(400 / pSize)] = colorMap[0][0] + 0;\n    colorMap[pSize * ceil(400 / pSize)] = colorMap[0];\n    for (var y = 0; y < 400; y += pSize) {\n        colorMap[y][pSize * ceil(400 / pSize)] = colorMap[y][0] + 0;\n        for (var x = 0; x < 400; x += pSize) {\n            if (transition === 1) {\n                colorMap2[y][x] = [colorMap[y + pSize][x], colorMap[y + pSize][x + pSize], colorMap[y][x + pSize]][floor(3 * Math.random())];\n            } else if (transition === TRANSITION_TIME) {\n                colorMap[y][x] = colorMap2[y][x];\n            }\n            fill(lerpColor(colorMap[y][x], colorMap2[y][x], transition / TRANSITION_TIME));\n            rect(x, y, pSize, pSize);\n        }\n    }\n    \n    stroke(124);\n    noFill();\n    lines.forEach(function(a) {\n        line(a[0].x + random(-1, 1), a[0].y + random(-1, 1), a[1].x + random(-1, 1), a[1].y + random(-1, 1));\n    });\n    \n    transition = transition % TRANSITION_TIME;\n};\n\n\n\n",
+    "configVersion": 4,
+    "created": "2024-08-26T15:19:12.517575Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        9,
+        18
+      ],
+      [
+        37,
+        81
+      ]
+    ],
+    "id": "6384545589280768"
+  },
+  "slug": "hello",
+  "spinoffCount": 2,
+  "sumVotesIncremented": 26,
+  "title": "Hello",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Hello",
+  "upVoted": false,
+  "url": "/computer-programming/hello/6575889066672128",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

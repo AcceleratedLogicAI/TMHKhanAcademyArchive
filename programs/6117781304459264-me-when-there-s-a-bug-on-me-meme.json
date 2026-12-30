@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-03-01T12:15:26.952963Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_73656865894951272751214",
+    "kaid": "kaid_73656865894951272751214",
+    "nickname": "Boazon",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/boazon/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6117781304459264",
+  "imagePath": "/computer-programming/me-when-theres-a-bug-on-me-meme/6117781304459264/6590061416923136.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgN2r74LvCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "textFont(createFont(\"Tahoma Bold\"), 20);\nstrokeWeight(3);\nvar draw = function() {\n    background(255);\n    fill(255, 0, 0);\n    rect(160, 239, 70, 100, 5);\n    fill(235, 206, 162);\n    ellipse(194, 205, 72, 73);\n    fill(0, 0, 0);\n    ellipse(180, 207, 10, 30);\n    ellipse(209, 207, 10, 30);\n    if (mouseIsPressed) { text(\"Mom:\\nStop break dancing.\\n\\nMe: Nah\", 119, 94); }\n    else { text(\"Me when there's\\na bug on me\", 126, 84); }\n    for (var i = -1;++i < 4;) { line(165 + i % 2 * 60, 239 + 100 * floor(i / 2), random(160, 230), random(239, 339)); }\n    for (var i = 0;++i < 15;) { point(random(70) + 160, random(100) + 239); }\n};\n// As of 20/11/26, This has 16 lines and 219 votes. This program has over 13 times votes than lines.",
+    "configVersion": 0,
+    "created": "2026-11-20T12:29:28.509787Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "6590061416923136"
+  },
+  "slug": "me-when-theres-a-bug-on-me-meme",
+  "spinoffCount": 2,
+  "sumVotesIncremented": 220,
+  "title": "Me when there's a bug on me [MEME]",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Me when there's a bug on me [MEME]",
+  "upVoted": false,
+  "url": "/computer-programming/me-when-theres-a-bug-on-me-meme/6117781304459264",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

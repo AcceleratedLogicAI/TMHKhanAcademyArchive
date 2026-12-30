@@ -1,0 +1,77 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-02-01T16:35:46.521886Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_689041202483677885792121",
+    "kaid": "kaid_689041202483677885792121",
+    "nickname": "😆BugWarrior😆",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/BugWarrior/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5081633246986240",
+  "imagePath": "/computer-programming/simplified-name-picker/5081633246986240/6207533153828864.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMOE_7aDCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\nrectMode(CENTER);\n\nvar Names = [];\n\nvar names = [];\nvar name = function(x, y, name) {\n    this.x = x;\n    this.y = y;\n    this.name = name;\n    this.toWho = null;\n    \n    this.display = function() {\n        noStroke();\n        fill(100);\n        rect(this.x - 100, this.y, 100, 30);\n        rect(this.x + 100, this.y, 100, 30);\n        \n        fill(255);\n        textAlign(CENTER, CENTER);\n        textSize(20);\n        text(this.name, this.x - 100, this.y);\n        text(this.toWho, this.x + 100, this.y);\n    };\n};\nfor (var i = 0; i < Names.length; i++) {\n    names.push(new name(200, (200 - (30 * (Names.length / 2))) + (30 * i), Names[i]));\n}\n\nvar notPicked = Names;\nvar Pick = function() {\n    for (var i = 0; i < names.length; i++) {\n        var num = round(random(0, notPicked.length - 1));\n        names[i].toWho = notPicked[num];\n        notPicked.splice(num, 1);\n    }\n};\nPick();\n\ndraw = function() {\n    background(200);\n    \n    for (var i = 0; i < names.length; i++) {\n        names[i].display();\n    }\n};\n",
+    "configVersion": 4,
+    "created": "2022-02-01T16:35:46.534597Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        6,
+        24
+      ],
+      [
+        25,
+        27
+      ],
+      [
+        30,
+        36
+      ],
+      [
+        39,
+        45
+      ]
+    ],
+    "id": "6207533153828864"
+  },
+  "slug": "simplified-name-picker",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "Simplified name picker",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Simplified name picker",
+  "upVoted": false,
+  "url": "/computer-programming/simplified-name-picker/5081633246986240",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

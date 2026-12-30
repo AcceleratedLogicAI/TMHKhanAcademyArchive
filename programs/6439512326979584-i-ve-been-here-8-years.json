@@ -1,0 +1,78 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-11T08:14:11.057459Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_73656865894951272751214",
+    "kaid": "kaid_73656865894951272751214",
+    "nickname": "Boazon",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/boazon/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6439512326979584",
+  "imagePath": "/computer-programming/ive-been-here-8-years/6439512326979584/5403422006624256.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvmvJa4Cww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": true,
+    "translatedTitle": "Celebrate your khan birthday with me!",
+    "url": "/computer-programming/celebrate-your-khan-birthday-with-me/6328249756336128"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "background(217, 217, 217);\n\npushMatrix();\ntranslate(0, 100);\nstrokeWeight(3);\nnoFill();\nfill(255, 0, 0);\nrect(160,239,70,100,10);\nfill(235, 206, 162);\nellipse(194,205,72,73);\nfill(0, 0, 0);\nellipse(180,207,10,30);\nellipse(209,207,10,30);\npopMatrix();\n\nvar elf = function(x, y) {\n    pushMatrix();\n    translate(x,y);\n    scale(2);\n    stroke(161, 110, 55);\n    strokeWeight(1);\n    fill(245, 219, 115);\n    ellipse(100,345,20,20);\n    noStroke();\n    fill(47, 107, 30);\n    quad(100,335,120,340,100,315,80,340);\n    quad(90,350,110,350,115,365,85,365);\n    stroke(0, 0, 0);\n    strokeWeight(2);\n    line(97,340,97,345);\n    line(103,340,103,345);\n    noFill();\n    stroke(255, 255, 255,70);\n    arc(102,345,20,17,199,245);\n    popMatrix();\n};\nelf(145, -316);\n\nvar player = function(x,y) {\n    var tile = 20;\n    pushMatrix();\n    translate(x, y);\n    scale(3);\n    fill(255, 0, 0);\n    rect(0,0,tile,tile,4);\n    fill(0);\n    ellipse(tile/4/2,tile/4/2,tile/4/2,tile/4/2);\n    ellipse(tile-tile/4/2,tile/4/2,tile/4/2,tile/4/2);\n    \n    popMatrix();\n};\n\nplayer(60, 351);\n\nvar img = get();\n\nfill(0, 0, 0);\n\ntextSize(20);\ntextAlign(CENTER);\n\n\nvar msg = [\n    \"I released my second program 8\\nyears ago.\\n(Click)\", \"That's 8 years of coding.\", \"I've seen programs rise and fall\\nfrom the hotlist.\", \"Coders became famous and then forgotten.\", \"When I talked to people for here for\\nthe first time 4 years ago, I made friends.\", \"And then,\", \"They all left.\", \"I was lonely for a long time.\", \"I entered contests, hoping to win...\", \"and only won when there were 3 entries.\", \"I thought of leaving.\", \"Then,\\na flame burned inside me.\", \"A spark, if you will.\", \"And I suddenly found myself\\ntalking to a friend.\", \"I made myself a subpage again.\", \"Now...\", \"I'm back.\", \"I've been here for more than half of my life.\", \"About six tenths, I think.\", \"That's a lot to me.\", \"I've invested a lot of\\ntime and energy into this site.\", \"And honestly?\", \"In the end...\", \"It was worth it.\", \"Thank you @SparkyGreen for inspiring me\\nto make this program and being my friend.\", \"And thank you @NearlyEveryone for\\nsupporting me during my time here.\", \"And a fun fact:\", \"I can't find it right now,\\nbut my first program had three lines\\nof code.\", \"We all have to start somewhere.\", \"And if you want to be great,\", \"You need to work for it.\", \"I didn't get 160 votes by being\\nlazy,\", \"I got it by writing 44 lines of code.\", \"Wait, that's not right.\", \"#Don'tVoteMemes\", \"Also, if you're wondering who\\nthe characters under me are,\", \"They're all from my programs.\", \"Some are from good programs,\", \"some are from trash.\", \"But they're all mine.\\nAnd I love them all.\",\"Except Squardey the Square (Not shown)\",\"He's just a square.\", \"He sucked.\", \"\", \"@Harry Potter If by any chance you're\\nreading this, thanks for being my first ever\\nsubber.\", \"Yeah bye\", \"\", \"\", \"\", \"\", \"Oh wait I forgot to give you\\nan easter egg.\", \"Here 🥚\", \"\", \"\", \"\"];\n\nvar num = 0;\n\nfunction mouseClicked() {\n    image(img, 0, 0);\n    text(msg[num], 200, 200);\n    num ++;\n}\n\nmouseClicked();\n\nrandom();\n\n",
+    "configVersion": 0,
+    "created": "2024-07-11T10:50:40.83076Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        15,
+        35
+      ],
+      [
+        38,
+        50
+      ],
+      [
+        67,
+        71
+      ]
+    ],
+    "id": "5403422006624256"
+  },
+  "slug": "ive-been-here-8-years",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 25,
+  "title": "I've been here 8 years",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "I've been here 8 years",
+  "upVoted": false,
+  "url": "/computer-programming/ive-been-here-8-years/6439512326979584",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

@@ -1,0 +1,70 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-05-17T23:49:53.037385Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_385018757067546466040544",
+    "kaid": "kaid_385018757067546466040544",
+    "nickname": "Jonathan",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/GamerGuy007/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6618359663345664",
+  "imagePath": "/computer-programming/this-needs-to-be-about-20-cooler/6618359663345664/6577291697766400.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOuFz-vgCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "TEMPLATE MEME CONTEST! entry",
+    "url": "/computer-programming/template-meme-contest-entry/5788763174912000"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "draw= function() {\n    background(255, 255, 255);\n    imageMode(CENTER);    \n    for(var i=1000;i>300;i-=5){    \n\n        image(getImage(\"creatures/OhNoes\"),208,195,i*1,i*1);\n    }\n\n\n    fill(0, 0, 0);\n    textSize(25);\n    text(\"If the multiverse theory is true...\"  ,40,50);\n    fill(255, 255, 255);\n    text(\"then there's a universe where it isn't\",0,380);\n\n};\n\n\n//{\n//Are there any Bronies on KA?\n//if you don't get the reference you wouldn't understand\n\n\n//}//for people who understand the title's reference only...\n/*\n        | |\n       \\___/\n\n\n*/\n",
+    "configVersion": 0,
+    "created": "2024-05-18T00:17:30.141124Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        18,
+        23
+      ]
+    ],
+    "id": "6577291697766400"
+  },
+  "slug": "this-needs-to-be-about-20-cooler",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 4,
+  "title": "This needs to be about 20% cooler",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "This needs to be about 20% cooler",
+  "upVoted": false,
+  "url": "/computer-programming/this-needs-to-be-about-20-cooler/6618359663345664",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

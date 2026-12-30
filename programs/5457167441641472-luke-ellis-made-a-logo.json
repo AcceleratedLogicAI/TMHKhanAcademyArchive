@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-22T01:06:13.570193Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_8535468719137003545030723",
+    "kaid": "kaid_8535468719137003545030723",
+    "nickname": "Luke Ellis",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/RichardBachman/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5457167441641472",
+  "imagePath": "/computer-programming/luke-ellis-made-a-logo/5457167441641472/4830830381154304.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNv2vOjYCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/* Cool Logo drawing. Not official Logo however; not creative enough. . .\n------------------------------------------------------------------------------------------------*/\n\ndraw = function() { \n    background(16, 230, 102);\n    \n    var f18 = createFont(\"Monotype Corsiva\", 95);\n    textFont(f18, 95);\n    fill(255, 43, 0);\n    text(\"Luke\" , 115, 166);\n    text(\"Ellis\", 115, 260); // Text \n    \n    strokeWeight(5);\n    line(125, 100, 290, 100);\n    line(125, 275, 290, 275); // Lines above and below text \n    \n    strokeWeight(1);\n    for(var x = 1; x < 400; x += 2) {\n    line (x^2, 1, x, 399);\n    } // Makes multiple horizontal lines that are close together\n\n    for(var y = 1; y < 400; y += 2) {\n    line (1 , y^2, 399, y);\n    } // Makes multiple vertical lines that are close together\n    \n    \n};\n",
+    "configVersion": 0,
+    "created": "2024-09-22T21:53:21.047135Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "4830830381154304"
+  },
+  "slug": "luke-ellis-made-a-logo",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 8,
+  "title": " Luke Ellis Made A Logo",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": " Luke Ellis Made A Logo",
+  "upVoted": false,
+  "url": "/computer-programming/luke-ellis-made-a-logo/5457167441641472",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

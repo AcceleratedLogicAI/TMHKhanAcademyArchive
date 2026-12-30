@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2020-06-02T22:06:34.265545Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1042619938477951343593853",
+    "kaid": "kaid_1042619938477951343593853",
+    "nickname": "diagram1111",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/diagram1111/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5398513199431680",
+  "imagePath": "/computer-programming/three-body/5398513199431680/5203144612069376.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMXstL3LCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Number of planets\nvar NUM_BODIES = 3;\n\n// 'cold' or 'bw' or 'rainbow'\nvar THEME = 'cold';\n\n// Show a duplicate planet system where a single planet is offset by a tenth of a pixel\n// Demonstrates chaotic nature of system\nvar GHOST_PLANETS = false;\n\n// Disable for high NUM_BODIES\nvar RESET_ON_OUT_OF_BOUNDS = true;\n\n// Tries to automatically balance the taste of \n// many constants. Recommended values: 1-10\n// Alternatively, manually set them below...\nvar SOFTENING = 2;\n\n// Force of gravity\nvar ACC_SCALE = 130;\n\n// How far off the edge planets can travel before resetting simulation\nvar EDGE_PADDING = 10;\nif(!RESET_ON_OUT_OF_BOUNDS){\n    EDGE_PADDING = Infinity;\n}\n// Friendliness of collisions via extra distance in some abritrary dimension\nvar EXTRA_DIST = 25*pow(2,SOFTENING);\n\nvar TYPICAL_DIST = 300;\n// Speed of simulation\nvar TIME_SCALE = (sq(TYPICAL_DIST) + EXTRA_DIST)/(sq(TYPICAL_DIST) + 100);\n\n\nvar BODY_RADIUS = 10;\nvar VEL_RAND_SCALE = min(1,sq(100)/sq(EXTRA_DIST));\nvar INIT_DISTRIBUTION = 100;\n\n\nvar themes = {\n    cold: {\n        minHue: 130,\n        maxHue: 230,\n        saturation: 255,\n    },\n    rainbow: {\n        minHue: 0,\n        maxHue: 210,\n        saturation: 200,\n    },\n    bw: {\n        minHue: null,\n        maxHue: null,\n        saturation: null\n    }\n};\nfunction Vector2D(x, y){\n    this.x = x;\n    this.y = y;\n}\nVector2D.prototype.plus = function(v){\n    return new Vector2D(this.x+v.x, this.y+v.y);\n};\nVector2D.prototype.minus = function(v){\n    return this.plus(v.timesScalar(-1));\n};\nVector2D.prototype.timesScalar = function(k){\n    return new Vector2D(this.x*k, this.y*k);\n};\nVector2D.prototype.magnitude = function(){\n    return Math.sqrt(Math.pow(this.x,2) + Math.pow(this.y,2));\n};\nVector2D.prototype.unit = function(){\n    return this.timesScalar(1 / this.magnitude());\n};\nVector2D.prototype.distanceTo = function(v){\n\treturn Math.sqrt( Math.pow(v.x-this.x, 2) + Math.pow(v.y-this.y, 2) );\n};\n\n\nfunction Body(c) {\n    this.color = c;\n    this.pos = new Vector2D(random(200-INIT_DISTRIBUTION, 200+INIT_DISTRIBUTION), random(200-INIT_DISTRIBUTION, 200+INIT_DISTRIBUTION));\n    this.vel = new Vector2D(random(-1,1)*VEL_RAND_SCALE, random(-1,1)*VEL_RAND_SCALE);\n}\n\nvar frames = 0;\nBody.prototype.draw = function() {\n    noStroke();\n    fill(this.color);\n    if(THEME === 'rainbow'){\n        fill((hue(this.color)+frames*2)%255, saturation(this.color), brightness(this.color), alpha(this.color));\n    }else if(THEME === 'bw'){\n        fill(0,0,0,alpha(this.color));\n    }\n    ellipse(this.pos.x, this.pos.y, BODY_RADIUS, BODY_RADIUS);\n};\nfunction System(bodies){\n    this.bodies = bodies;\n    this.normalize();\n}\nSystem.prototype.normalize = function(){\n    var totalVel = new Vector2D(0,0);\n    for(var i in this.bodies){\n        totalVel = totalVel.plus(this.bodies[i].vel);\n    }\n    var velAdjust = totalVel.timesScalar(-1/this.bodies.length);\n    for(var i in this.bodies){\n        this.bodies[i].vel = this.bodies[i].vel.plus(velAdjust);\n    }\n    \n    var totalPos = new Vector2D(0,0);\n    for(var i in this.bodies){\n        totalPos = totalPos.plus(this.bodies[i].pos);\n    }\n    var posAdjust = totalPos.timesScalar(-1/this.bodies.length);\n    for(var i in this.bodies){\n        this.bodies[i].pos = this.bodies[i].pos.plus(posAdjust).plus(new Vector2D(200,200));\n    }\n};\nSystem.prototype.run = function(){\n    this.update();\n    \n    this.draw();\n};\nSystem.prototype.update = function(){\n    this.normalize();\n    for(var i in this.bodies){\n        this.bodies[i].pos = this.bodies[i].pos.plus(this.bodies[i].vel.timesScalar(TIME_SCALE));\n    }\n    for(var i in this.bodies){\n        for(var j in this.bodies){\n            if(i === j){\n                continue;\n            }\n            // j on i\n            var dist = sqrt(sq(this.bodies[i].pos.distanceTo(this.bodies[j].pos)) + EXTRA_DIST);\n            var mag = ACC_SCALE/sq(dist);\n            var dir = this.bodies[j].pos.minus(this.bodies[i].pos).unit();\n            var acc = dir.timesScalar(mag);\n            this.bodies[i].vel = this.bodies[i].vel.plus(acc.timesScalar(TIME_SCALE));\n            if (abs(200 - this.bodies[i].pos.x) > 200 + EDGE_PADDING){\n                this.reset();\n            } else if (abs(200 - this.bodies[i].pos.y) > 200 + EDGE_PADDING){\n                this.reset();\n            }\n        }\n    }\n};\n\nSystem.prototype.draw = function(){\n    for(var i in this.bodies){\n       this.bodies[i].draw();\n    }\n};\n\n\n\n\nvar sys2 = new System([]);\n\nSystem.prototype.reset = function(){\n    if(this === sys2){\n        return;\n    }\n    for(var i in this.bodies){\n       this.bodies[i] = new Body(this.bodies[i].color);\n    }\n    \n    var clonedBodies = [];\n    for (var i in this.bodies){\n        var body = new Body(color(hue(this.bodies[i].color),saturation(this.bodies[i].color),brightness(this.bodies[i].color),30));\n        body.pos.x = this.bodies[i].pos.x + 0.1;\n        body.pos.y = this.bodies[i].pos.y;\n        body.vel.x = this.bodies[i].vel.x;\n        body.vel.y = this.bodies[i].vel.y;\n        clonedBodies.push(body);\n    }\n    sys2.bodies = clonedBodies;\n    this.normalize();\n};\n\ncolorMode(HSB);\n\nvar bodies = [];\n\nvar minHue = themes[THEME].minHue;\nvar maxHue = themes[THEME].maxHue;\nvar hueDiff = (maxHue - minHue) / max(1,NUM_BODIES - 1);\n\nfor(var i=0; i < NUM_BODIES; i++){\n    bodies.push(new Body(color(minHue + i*hueDiff, themes[THEME].saturation, 255)));\n}\nvar sys = new System(bodies);\nsys.bodies[0].pos.x+=2000;\n\nmouseReleased = function(){\n    sys.reset();\n};\n\nbackground(0);\nvar draw = function() {\n    frames++;\n    fill(0,0,0,40);\n    if(THEME === 'bw'){\n        fill(0, 0, 255,70);\n    }\n    rect(-10,-10,420,420);\n    sys.run();\n    if(GHOST_PLANETS){\n        sys2.run();\n    }\n};\n",
+    "configVersion": 4,
+    "created": "2020-06-03T19:44:03.671408Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5203144612069376"
+  },
+  "slug": "three-body",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 5,
+  "title": "three body",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "three body",
+  "upVoted": false,
+  "url": "/computer-programming/three-body/5398513199431680",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

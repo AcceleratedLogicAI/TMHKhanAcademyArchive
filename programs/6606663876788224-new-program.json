@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-06-30T21:40:56.439119Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_716488551714127278797372",
+    "kaid": "kaid_716488551714127278797372",
+    "nickname": "Cavan P",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/loyaltyKA/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6606663876788224",
+  "imagePath": "/computer-programming/new-program/6606663876788224/4693761410383872.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvsnJfeCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var PlayerBlock = function(x, y, s, col){\n    var highlightThickness = s / 8;\n    \n    noStroke();\n    rectMode(CENTER);\n    \n    fill(col);\n    rect(x, y, s, s);\n    \n    fill(0, 50);\n    beginShape();\n    vertex(x - s / 2, y + s / 2);\n    vertex(x - s / 2 + highlightThickness, y + s / 2 - highlightThickness);\n    vertex(x + s / 2 - highlightThickness, y + s / 2 - highlightThickness);\n    vertex(x + s / 2 - highlightThickness, y - s / 2 + highlightThickness);\n    vertex(x + s / 2, y - s / 2);\n    vertex(x + s / 2, y  + s / 2);\n    endShape(CLOSE);\n    \n    fill(255, 80);\n    beginShape();\n    vertex(x - s / 2, y + s / 2);\n    vertex(x - s / 2 + highlightThickness, y + s / 2 - highlightThickness);\n    vertex(x - s / 2 + highlightThickness, y - s / 2 + highlightThickness);\n    vertex(x + s / 2 - highlightThickness, y - s / 2 + highlightThickness);\n    vertex(x + s / 2, y - s / 2);\n    vertex(x - s / 2, y - s / 2);\n    endShape(CLOSE);\n};\n\n/*\n// Soft Pastels\nPlayerBlock(20, 20, 40, color(255, 182, 193));\nPlayerBlock(60, 20, 40, color(135, 206, 250));\nPlayerBlock(100, 20, 40, color(152, 251, 152));\nPlayerBlock(140, 20, 40, color(255, 218, 185));\n\n// Vibrant Tones\nPlayerBlock(220, 20, 40, color(255, 99, 71));\nPlayerBlock(260, 20, 40, color(255, 165, 0));\nPlayerBlock(300, 20, 40, color(255, 215, 0));\nPlayerBlock(340, 20, 40, color(144, 238, 144));\n*/\n// Bold Primary Colors\nPlayerBlock(50, 50, 100, color(255, 69, 0));\nPlayerBlock(150, 50, 100, color(255, 140, 0));\nPlayerBlock(250, 50, 100, color(0, 128, 255));\nPlayerBlock(350, 50, 100, color(0, 204, 102));\n/*\n// Spring Palette\nPlayerBlock(220, 65, 40, color(255, 192, 203));\nPlayerBlock(260, 65, 40, color(255, 160, 122));\nPlayerBlock(300, 65, 40, color(173, 216, 230));\nPlayerBlock(340, 65, 40, color(144, 238, 144));\n\n// Tropical Vibes\nPlayerBlock(20, 110, 40, color(255, 127, 80));\nPlayerBlock(60, 110, 40, color(255, 255, 102));\nPlayerBlock(100, 110, 40, color(102, 205, 170));\nPlayerBlock(140, 110, 40, color(135, 206, 250));\n\n// Nature's Colors\nPlayerBlock(220, 110, 40, color(222, 184, 135));\nPlayerBlock(260, 110, 40, color(255, 228, 181));\nPlayerBlock(300, 110, 40, color(147, 112, 219));\nPlayerBlock(340, 110, 40, color(143, 188, 143));\n\n// Fresh Greens\nPlayerBlock(20, 155, 40, color(124, 252, 0));\nPlayerBlock(60, 155, 40, color(127, 255, 0));\nPlayerBlock(100, 155, 40, color(0, 255, 127));\nPlayerBlock(140, 155, 40, color(0, 250, 154));\n\n// Cozy Browns\nPlayerBlock(220, 155, 40, color(210, 105, 30));\nPlayerBlock(260, 155, 40, color(139, 69, 19));\nPlayerBlock(300, 155, 40, color(160, 82, 45));\nPlayerBlock(340, 155, 40, color(205, 133, 63));\n\n// Sunset Tones\nPlayerBlock(20, 200, 40, color(255, 99, 71));\nPlayerBlock(60, 200, 40, color(255, 140, 0));\nPlayerBlock(100, 200, 40, color(255, 69, 0));\nPlayerBlock(140, 200, 40, color(255, 165, 0));\n\n// Bright Accents\nPlayerBlock(220, 200, 40, color(255, 105, 180));\nPlayerBlock(260, 200, 40, color(255, 20, 147));\nPlayerBlock(300, 200, 40, color(0, 255, 255));\nPlayerBlock(340, 200, 40, color(255, 255, 0));\n\n// Pastel Hues\nPlayerBlock(20, 245, 40, color(175, 238, 238));\nPlayerBlock(60, 245, 40, color(219, 112, 147));\nPlayerBlock(100, 245, 40, color(238, 130, 238));\nPlayerBlock(140, 245, 40, color(255, 182, 193));\n\n// Ocean Blues\nPlayerBlock(220, 245, 40, color(0, 128, 128));\nPlayerBlock(260, 245, 40, color(70, 130, 180));\nPlayerBlock(300, 245, 40, color(95, 158, 160));\nPlayerBlock(340, 245, 40, color(176, 224, 230));\n\n// Warm Yellows\nPlayerBlock(20, 290, 40, color(255, 255, 0));\nPlayerBlock(60, 290, 40, color(255, 215, 0));\nPlayerBlock(100, 290, 40, color(240, 230, 140));\nPlayerBlock(140, 290, 40, color(238, 232, 170));\n\n// Muted Reds\nPlayerBlock(220, 290, 40, color(220, 20, 60));\nPlayerBlock(260, 290, 40, color(255, 69, 0));\nPlayerBlock(300, 290, 40, color(205, 92, 92));\nPlayerBlock(340, 290, 40, color(233, 150, 122));\n\n// Bright Greens\nPlayerBlock(20, 335, 40, color(127, 255, 0));\nPlayerBlock(60, 335, 40, color(124, 252, 0));\nPlayerBlock(100, 335, 40, color(173, 255, 47));\nPlayerBlock(140, 335, 40, color(0, 255, 127));\n\n// Rich Purples\nPlayerBlock(220, 335, 40, color(128, 0, 128));\nPlayerBlock(260, 335, 40, color(147, 112, 219));\nPlayerBlock(300, 335, 40, color(186, 85, 211));\nPlayerBlock(340, 335, 40, color(216, 191, 216));\n\n// Cool Grays\nPlayerBlock(20, 380, 40, color(169, 169, 169));\nPlayerBlock(60, 380, 40, color(128, 128, 128));\nPlayerBlock(100, 380, 40, color(192, 192, 192));\nPlayerBlock(140, 380, 40, color(211, 211, 211));\n*/",
+    "configVersion": 4,
+    "created": "2024-06-30T22:04:29.795227Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        0,
+        28
+      ]
+    ],
+    "id": "4693761410383872"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 7,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/6606663876788224",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

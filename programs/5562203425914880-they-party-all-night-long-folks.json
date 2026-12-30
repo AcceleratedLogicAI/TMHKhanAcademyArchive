@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2025-01-23T15:58:47.422346Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_147080920894647815154369",
+    "kaid": "kaid_147080920894647815154369",
+    "nickname": "obsta07",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/SupaMonkey9/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5562203425914880",
+  "imagePath": "/computer-programming/they-party-all-night-long-folks/5562203425914880/6714833254662144.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgPu6ttnwCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "He's growing up, folks",
+    "url": "/computer-programming/hes-growing-up-folks/6110999029399552"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/*\nGuess I'm in on the trend now again...\n\nHe may be old, but he's also... a funky breakdancer.\n\nUpdate: Made him faster. No time for framerate caps here!\n\nUpdate 2: On the plus side, he's not so BLUE anymore.\n\nUpdate 3: Changed it back to the old title, for consistency.\n\nUpdate 4: Aw, Oh Noes, you're no fun...\n\nUpdate 5: Oh Noes has stopped complaining and has joined in on the fun!\n*/\n\n\nvar r = 0;\nvar change = 0;\n\ndraw = function() {\n    background(r, r, r);\n    pushMatrix();\n    translate(200,200);\n    rotate(frameCount*50);\n    scale(sin(frameCount*2), sin(frameCount*-250));\n    image(getImage(\"avatars/old-spice-man\"), 0, 0, 200, 130+10*sin(20*frameCount));\n    scale(sin(frameCount*2), sin(frameCount*-2));\n    image(getImage(\"creatures/OhNoes-Happy\"), 0, 0, 200, 130+10*sin(20*frameCount));\n    popMatrix();\n    if (r > 254) {\n        change = -1;\n    }\n    if (r < 1) {\n        change = 1;\n    }\n \n r=r+change;\n \n};\n\n\n\n// This is fun!\n\n\n\n",
+    "configVersion": 0,
+    "created": "2025-01-29T16:28:52.493354Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "6714833254662144"
+  },
+  "slug": "they-party-all-night-long-folks",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 27,
+  "title": "They party all night long, folks",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "They party all night long, folks",
+  "upVoted": false,
+  "url": "/computer-programming/they-party-all-night-long-folks/5562203425914880",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

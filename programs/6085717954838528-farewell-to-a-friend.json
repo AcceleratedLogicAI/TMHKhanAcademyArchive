@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-16T02:27:20.672216Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_287879839213083022099587",
+    "kaid": "kaid_287879839213083022099587",
+    "nickname": "Chickenfarmer2009",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/Chickenfarmer2009/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6085717954838528",
+  "imagePath": "/computer-programming/farewell-to-a-friend/6085717954838528/5020185625280512.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJuH2t3nCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//Don't talk about this friend or ask about them in the comments, please. \nnoStroke();\nfor(var i = 0; i < 400; i ++){\n    var start = color(69, 69, 69);\n    var end = color(20, 20, 20);\n    var lep = lerpColor(start, end, i / 400);\n    fill(lep);\n    rect(0, i, 400, 1);\n}\n\nfor(var i = 0; i < 400; i ++){\n    var start = color(186, 186, 186, 50);\n    var end = color(0, 0, 0, 50);\n    var lep = lerpColor(start, end, i / 400);\n    fill(lep);\n    rect(i, 0, 1, 400);\n}\n\ntextSize(12);\nfill(4, 255, 0);\ntextFont(createFont('monospace'));\ntextAlign(CENTER, CENTER);\ntext(\"Thousands of people have been on KA.\\nBut among all of them, I found a friend.\\nThey were rather lofty in their goals,\\nAmbitious to say the least.\\nBut they were my friend nonetheless.\\nWe talked together, hosted contests together,\\nWe taught together, laughed together...\\nTill one day,\\nMy friend was no more.\\nNow I stand here, with nothing left but ashes.\\nAshes of a friendship I once had.\\nNothing left but memories and a broken empire.\\nThey said they'd come back one day.\\nBut hope is a hard thing to hold on to.\\nI only hope that, if they do come back,\\nI'll still be here, too.\\n\\nI'll never forget you, my friend.\\nEven if I never see you again.\\nIf you're really gone for good,\\nPlease remember me as well.\\nUntil we meet again,\\nGoodbye, my friend.\", 200, 200);\n",
+    "configVersion": 4,
+    "created": "2024-08-16T02:27:20.477924Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5020185625280512"
+  },
+  "slug": "farewell-to-a-friend",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 32,
+  "title": "Farewell to a Friend",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Farewell to a Friend",
+  "upVoted": false,
+  "url": "/computer-programming/farewell-to-a-friend/6085717954838528",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

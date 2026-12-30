@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-07-16T10:34:00.360923Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5408809293299712",
+  "imagePath": "/computer-programming/spin-off-of-ai-detector/5408809293299712/4874811143995392.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNfkiOnNCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": true,
+    "translatedTitle": "AI detector!",
+    "url": "/computer-programming/ai-detector/6411229329735680"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var inputCode = \"// Main game loop\\nvar gravity = 0.5;\\nif (score > 10) {\\n    // 1. Set the textSize\\n    textSize(20);\\n}\";\n// The rules (i used AI for that annoying regex)\nvar rules = [\n    {\n        name: \"AI Comment Style\",\n        regex: /\\/\\/\\s*---+\\s*\\w+\\s*---+/g\n    },\n    {\n        name: \"Dumb Comments\",\n        regex: /var\\s+\\w+\\s*=\\s*\\d+;\\s*\\/\\/\\s*the\\s+\\w+\\s+variable/gi\n    },\n    {\n        name: \"Generative Fix Comments\",\n        regex: /\\/\\/\\s*I\\s+fixed\\s+this\\s+for\\s+you/gi\n    },\n    {\n        name: \"Step-by-step Comments\",\n        regex: /\\/\\/\\s*\\d+\\.\\s+\\w+/gi\n    },\n    {\n        name: \"Main Game Loop Header\",\n        regex: /\\/\\/\\s*Main\\s+game\\s+loop/gi\n    },\n    {\n        name: \"Game Logic Header\",\n        regex: /\\/\\/\\s*Game\\s+logic/gi\n    },\n    {\n        name: \"Explicit HTML/Setup wrappers\",\n        regex: /(void\\s+setup\\(\\)|void\\s+draw\\(\\))/gi\n    },\n    {\n        name: \"Overly Descriptive Variables\",\n        regex: /var\\s+gravity\\s*=/gi\n    }\n];\n\nvar detectedFlags = [];\nvar totalScore = 0;\n\nvar analyzeCode = function(code) {\n    detectedFlags = [];\n    var lines = code.split(\"\\n\");\n    var totalLines = lines.length;\n    if (totalLines === 0) {\n        totalLines = 1;\n    }\n    var aiLinesCount = 0;\n    var flagMap = {};\n    // Goes through every line looking to see if it is Ai generated\n    for (var i = 0; i < lines.length; i++) {\n        var line = lines[i];\n        var isAiLine = false;\n        for (var j = 0; j < rules.length; j++) {\n            var rule = rules[j];\n            rule.regex.lastIndex = 0;\n            if (rule.regex.test(line)) {\n                isAiLine = true;\n                if (!flagMap[rule.name]) {\n                    flagMap[rule.name] = true;\n                    detectedFlags.push(rule.name);\n                }\n            }\n        }\n        if (isAiLine) {\n            aiLinesCount++;\n        }\n    }\n    \n    totalScore = Math.round((aiLinesCount / totalLines) * 100);\n    totalScore = constrain(totalScore, 0, 100);\n};\n\nanalyzeCode(inputCode);\n\ndraw = function() {\n    background(20, 24, 33);\n    \n    fill(255, 255, 255);\n    textSize(24);\n    textAlign(CENTER, TOP);\n    text(\"AI Code Detector 2.0\", 200, 20);\n    \n    noFill();\n    stroke(50, 55, 70);\n    strokeWeight(15);\n    ellipse(200, 130, 120, 120);\n    \n    // nice ittle circle lol\n    strokeWeight(15);\n    strokeCap(ROUND);\n    if (totalScore < 30) {\n        stroke(46, 204, 113);\n    } else if (totalScore < 60) {\n        stroke(241, 196, 15);\n    } else {\n        stroke(231, 76, 60);\n    }\n    \n    var angle = map(totalScore, 0, 100, 0, 360);\n    arc(200, 130, 120, 120, -90, angle - 90);\n    \n    fill(255, 255, 255);\n    textSize(28);\n    textAlign(CENTER, CENTER);\n    text(totalScore + \"%\", 200, 130);\n    \n    textSize(16);\n    var verdict = \"Clean Code (Human)\";\n    if (totalScore >= 30 && totalScore < 60) {\n        verdict = \"Suspicious Code\";\n    } else if (totalScore >= 60) {\n        verdict = \"AI Generated Code Detected!\";\n    }\n    text(verdict, 200, 210);\n    \n    stroke(50, 55, 70);\n    strokeWeight(1);\n    line(30, 235, 370, 235);\n    \n    fill(180, 190, 200);\n    textSize(14);\n    textAlign(LEFT, TOP);\n    text(\"Detected Red Flags:\", 40, 245);\n    \n    if (detectedFlags.length === 0) {\n        fill(100, 120, 140);\n        text(\"- None! Code looks completely handwritten.\", 50, 275);\n    } else {\n        for (var j = 0; j < detectedFlags.length; j++) {\n            fill(230, 100, 100);\n            text(\"• \" + detectedFlags[j], 50, 275 + (j * 20));\n        }\n    }\n};",
+    "configVersion": 0,
+    "created": "2026-07-16T10:51:31.259451Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "4874811143995392"
+  },
+  "slug": "spin-off-of-ai-detector",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "Spin-off of \"AI detector!\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"AI detector!\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-ai-detector/5408809293299712",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

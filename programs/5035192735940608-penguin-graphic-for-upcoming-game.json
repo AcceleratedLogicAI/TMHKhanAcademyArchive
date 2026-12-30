@@ -1,0 +1,73 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-09T22:13:48.910547Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_154605635905555420140323",
+    "kaid": "kaid_154605635905555420140323",
+    "nickname": "VVhiteTiger",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/haydenpros/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5035192735940608",
+  "imagePath": "/computer-programming/penguin-graphic-for-upcoming-game/5035192735940608/4769174363488256.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvTsu_4CAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n/**\nVVhiteTiger\n8/9/2024\n\n2nd on the HL only to a meme?! <- that being said in surprise not me mad that it's not 1st\nno offence intended to Ace Rogers & InsaniSpark(SparkyGreen)\n(refering to thumbnail [click])\n**/\n\n//Broadway, showcard gothic, Snap ITC\ntextFont(createFont(\"Snap ITC\"));\ntextAlign(CENTER, CENTER);\nvar bgMessage = \"Program\\nPenguins\";\n\nvar flip = 0;\nvar flipY = 0;\nvar footR = 0;\n\n//{\nvar from = color(255);\nvar to = color(255, 169, 10);\n\nbackground(0, 0);\nfor(var i = 0; i < width; i++) {\n    stroke(lerpColor(from, to, i/height));\n    line(0, i-100, 220, i-100);\n}//gradient\nvar grad = get();\n\n//body\nbackground(0, 0);\nstroke(0);\nstrokeWeight(4);\nfill(255);\nbeginShape();\ncurveVertex(41,187); \ncurveVertex(43,105); \ncurveVertex(55,54); \ncurveVertex(73,19); \ncurveVertex(104,26); \ncurveVertex(150,64);\ncurveVertex(167,95);\ncurveVertex(185,139); \ncurveVertex(192,230); \ncurveVertex(175,308); \ncurveVertex(177,346); \ncurveVertex(193,371); \ncurveVertex(168,368);\ncurveVertex(140,353); \ncurveVertex(121,370); \ncurveVertex(101,365);\ncurveVertex(86,348); \ncurveVertex(71,295); \ncurveVertex(41,187); \ncurveVertex(43,105); \ncurveVertex(55,54);  \nendShape();\nvar whtBody = get();\nif(grad) {\n    grad.mask(whtBody); \n}\n//}masking for penguin\nvar Penguin = function(x, y, sx, sy, r) {\n\n/**\n * This was made using troy cook's curve vertex tool\n * \n * I used the same blue and orange colors that Peregrine used on the homepage\n *\n * reference img\n * https://upload.wikimedia.org/wikipedia/commons/2/25/Penguin.svg\n**/\n    \n    pushMatrix();\n    translate(x, y);\n    scale(sx, sy);\n    rotate(r);\n    \n    //body\n    stroke(0);\n    strokeWeight(4);\n    fill(255);\n    beginShape();\n    curveVertex(41,87); \n    curveVertex(43,5); \n    curveVertex(55,-46); \n    curveVertex(73,-81); \n    curveVertex(104,-74); \n    curveVertex(150,-36);\n    curveVertex(167,-5);\n    curveVertex(185,39); \n    curveVertex(192,130); \n    curveVertex(175,208); \n    curveVertex(177,246); \n    curveVertex(193,271); \n    curveVertex(168,268);\n    curveVertex(140,253); \n    curveVertex(121,270); \n    curveVertex(101,265);\n    curveVertex(86,248); \n    curveVertex(71,195); \n    curveVertex(41,87); \n    curveVertex(43,5); \n    curveVertex(55,-46);  \n    endShape();\n    \n    //grad\n    image(grad, 0, -100);\n    \n    //navy body\n    strokeWeight(1);\n    fill(24, 25, 37);\n    beginShape();\n    curveVertex(116,242); \n    curveVertex(123,219);\n    curveVertex(117,187); \n    curveVertex(118,152); \n    curveVertex(120,132); \n    curveVertex(129,109);\n    curveVertex(126,81); \n    \n    //flipper/wing\n    curveVertex(flip+119,flipY+98); \n    curveVertex(flip+111,flipY+111);\n    curveVertex(flip+105,flipY+141); \n    curveVertex(flip+113,flipY+181);\n    curveVertex(flip+104,flipY+190);\n    curveVertex(flip+92,flipY+171); \n    curveVertex(flip+84,flipY+148); \n    curveVertex(flip+85,flipY+110); \n    curveVertex(flip+93,flipY+76); \n    \n    curveVertex(90,53);\n    curveVertex(84,27); \n    curveVertex(96,6);\n    curveVertex(93,-11);\n    curveVertex(89,-43);\n    curveVertex(116,-53);\n    curveVertex(101,-64); \n    curveVertex(78,-66);\n    curveVertex(80,-50); \n    curveVertex(57,-51);\n    curveVertex(45,-71);\n    curveVertex(29,-85); \n    curveVertex(5,-85); \n    curveVertex(21,-95); \n    curveVertex(44,-92);\n    curveVertex(95,-86);\n    curveVertex(147,-45);\n    curveVertex(175,-2); \n    curveVertex(190,56); \n    curveVertex(194,129); \n    curveVertex(183,195); \n    curveVertex(178,241); \n    curveVertex(197,271); \n    curveVertex(174,271); \n    curveVertex(141,257); \n    curveVertex(119,270); \n    curveVertex(116,242); \n    curveVertex(123,219); \n    curveVertex(117,187);\n    endShape();\n    \n    //mouth\n    noFill();\n    stroke(255);\n    strokeWeight(1);\n    arc(39, -67, 28, 23, -90, -31);\n    \n    //eye\n    strokeWeight(0.4);\n    fill(0, 102, 143);\n    ellipse(66, -80, 4, 4);\n    \n    //foot\n    pushMatrix();\n    rotate(footR);\n    strokeWeight(2);\n    stroke(0, 0, 0);\n    fill(207, 173, 135);\n    beginShape();\n    curveVertex(61,283); \n    curveVertex(69,274); \n    curveVertex(86,270); \n    curveVertex(99,265); \n    curveVertex(114,273);\n    curveVertex(106,284); \n    curveVertex(102,297);\n    curveVertex(100,301); \n    curveVertex(91,291);\n    curveVertex(73,298); \n    curveVertex(80,282);\n    curveVertex(61,283); \n    curveVertex(69,274);\n    curveVertex(86,270);\n    endShape();\n    \n    strokeWeight(1);\n    stroke(0);\n    line(81, 280, 101, 270);\n    line(74, 276, 96, 269);\n    line(85, 282, 104, 270);\n    line(85, 282, 82, 286);\n    line(108, 278, 103, 282);\n    line(101, 292, 103, 282);\n    popMatrix();\n    \n    popMatrix();\n\n};\n\ndraw = function() {\n    background(24, 25, 37);\n    \n    noStroke();\n    fill(255, 169, 10);//orange\n    rect(50, 50, 500, 500);\n    \n    textSize(90);\n    \n    fill(24, 25, 37);//blue\n    for (var i = 0; i < 75; i++) {\n        text(bgMessage, 300 + cos(i * 5) * 7, 300 + sin(i * 5) * 7);\n    }\n    \n    fill(255, 169, 10);//orange\n    for (var i = 0; i < 75; i++) {\n        text(bgMessage, 300 + cos(i * 5) * 2, 300 + sin(i * 5) * 2);\n    }\n    \n    fill(24, 25, 37);//blue\n    text(bgMessage, 300, 300);\n    \n    //background(255, 255, 255);\n    fill(0, 200);\n    rect(-5, -5, 610, 610);\n    \n    Penguin(200, 200, 1, 1, 0);\n    \n    //flip += sin(frameCount*18);\n    //flipY += sin(frameCount*19);\n    //footR += sin(frameCount*50);\n    \n    if (mouseIsPressed) {\n        fill(0, 200);\n        rect(-5, -5, 610, 610);\n        textFont(createFont(\"arial black\"));\n        \n        fill(18, 0, 133);\n        textSize(250);\n        rotate(30);\n        text(\"XD\\nwut\", 425, 85);\n        rotate(-30);\n        \n        textSize(60);\n        fill(0, 255, 4);\n        text(\"top 3 on hl:\\n1. a meme\\n2. a penguin\\n3. a rerelease of\\na graphic +\\nrecreation of\\na badge\", 300, 300);\n        \n    }\n    \n};\n",
+    "configVersion": 0,
+    "created": "2024-11-22T23:48:03.64372Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        19,
+        62
+      ],
+      [
+        63,
+        210
+      ],
+      [
+        212,
+        261
+      ]
+    ],
+    "id": "4769174363488256"
+  },
+  "slug": "penguin-graphic-for-upcoming-game",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 22,
+  "title": "Penguin Graphic for upcoming game",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Penguin Graphic for upcoming game",
+  "upVoted": false,
+  "url": "/computer-programming/penguin-graphic-for-upcoming-game/5035192735940608",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2020-04-06T04:35:09.838295Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_175380636330529096589319",
+    "kaid": "kaid_175380636330529096589319",
+    "nickname": "Ben F",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/Ben0nator/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4767651552444416",
+  "imagePath": "/computer-programming/making-gravity-consistent/4767651552444416/5498956841893888.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMmJ9oS8CAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Making Gravity",
+    "url": "/computer-programming/making-gravity/5523115831607296"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var y_position = 200;\nvar y_velocity = -0.5; // (Starts moving upward)\nvar gravity_constant = 0.001;\n\nvar time_between_loops = 0;\nvar loop_time = millis(); // (this function gives the milliseconds since the page loaded)\nvar previous_loop_time = loop_time;\n\nvar draw = function() {\n    // Calculate the time between loops\n    previous_loop_time = loop_time;\n    loop_time = millis(); \n    time_between_loops = loop_time - previous_loop_time;\n    // Update the position\n    y_position = y_position + y_velocity * time_between_loops;\n    // Draw the new position immediately\n    background(255,255,255);\n    fill(24, 217, 69);\n    ellipse(200,y_position,20,20);\n    // Update the movement\n    y_velocity = y_velocity + gravity_constant * time_between_loops;\n};",
+    "configVersion": 4,
+    "created": "2020-04-06T04:59:36.720262Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5498956841893888"
+  },
+  "slug": "making-gravity-consistent",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 8,
+  "title": "Making Gravity Consistent",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Making Gravity Consistent",
+  "upVoted": false,
+  "url": "/computer-programming/making-gravity-consistent/4767651552444416",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-10-18T13:04:22.294058Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5342398976671744",
+  "imagePath": "/computer-programming/spin-off-of-storage-room-boxes-team-among-us/5342398976671744/4653086605885440.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIOKo9y-CQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Spin-off of \"Storage Room Boxes [Team Among Us]\"",
+    "url": "/computer-programming/spin-off-of-storage-room-boxes-team-among-us/5939852231098368"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var Storage_Boxes = function(x, y, s) {\n  /** Author: Name@username **/\n  pushMatrix();\n  translate(x, y);\n  scale(s);\n// Background\nbackground(0, 0, 0);\n//center big box\nfill(128, 179, 124);\nstrokeWeight(3);\nrect(18,140,209,169,1);\nstrokeWeight(1);\nrect(23,145,199,159);\nstrokeWeight(2);\nline(81,218,24,218);\nline(93,250,83,218);\nline(221,218,164,218);\nline(102,331,164,218);\nfill(255, 255, 255);\ntextSize(8);\ntext(\"Side\",32,209,50,50);\ntext(\"Overside\",187,211,50,50);\nfill(82, 128, 82);\nrect(18,57,210,83);\nrect(22,61,200,74);\ntriangle(227,61,237,198,227,306);\n\n// Side blue Box\nvar Blue_Box = function(x, y, s) {\n  pushMatrix();\n  translate(x, y);\n  scale(s);\nfill(145, 208, 242);\nrect(-75,115,92,139);\nstrokeWeight(1);\nline(15,124,-65,124);\nline(17,248,-65,248);\nline(-54,247,-54,125);\nvar a = 125;\nline(-54+10,247,-54+10,a);\nline(-54+20,247,-54+20,a);\nline(-54+30,247,-54+30,a);\nline(-54+40,247,-54+40,a);\nline(-54+50,247,-54+50,a);\nline(-54+60,247,-54+60,a);\nfill(131, 164, 230);\nrect(-75,-47,171,158);\nline(19,117,-73,-41);\n  popMatrix();\n};\n\nBlue_Box(0,-57,1);\n// Side red box\nfill(138, 63, 63);\nrect(96,-44,173,99);\nrect(100,-37,162,87);\nfill(194, 120, 120);\nrect(231,56,38,164);\nline(252,57,252,217);\n\n//gas can\nvar Gas_Can = function(x, y, s) {\n  pushMatrix();\n  translate(x, y);\n  scale(s);\nfill(113, 189, 199);\nstroke(113, 189, 199);\nrect(257,187,45,58);\nellipse(280,248,44,24);\nfill(160, 224, 232);\nellipse(280,189,44,24);\nfill(87, 159, 161);\narc(258,254,68,-118,51,86);\nstrokeWeight(1);\nfill(92, 81, 81);\nellipse(280,182,33,20);\npopMatrix();\n};\nGas_Can(0,0,1);\n\n//the small boxes facing the same way\nstroke(0, 0, 0);\nvar Small_Box = function(x, y, s) {\n  pushMatrix();\n  translate(x, y);\n  scale(s);\nstrokeWeight(3);\nfill(97, 135, 94);\nquad(14,74,15,6,69,41,69,114);\nfill(42, 92, 44);\nquad(122,74,126,6,69,41,69,114);\nfill(77, 110, 60);\nquad(15,6,70,-21,127,6,68,40);\nstrokeWeight(1);\n\nquad(18,72,18,13,64,43,65,106);\nfill(42, 92, 44);\nquad(117,71,120,17,76,43,74,103);\nfill(77, 110, 60);\nquad(24,6,70,-16,114,5,70,32);\nstrokeWeight(2);\n\nline(30,49,19,39);\nline(63,75,52,67);\nline(30,49,32,74);\nline(44,84,52,67);\nline(33,75,44,85);\n\nline(76,75,117,47);\n\n\nfill(255, 255, 255);\nellipse(70,26,10,5);\npopMatrix();\n}; // Code\n\nSmall_Box(45,261,1);\nSmall_Box(-243,-388,1);\nSmall_Box(16,-3,1.05);\nSmall_Box(-187,79,0.9);\nGas_Can(-510,-524,1);\nGas_Can(-556,-496,1);\nGas_Can(-611,-452,1);\n\n  popMatrix();\n};  \nnoStroke();\n\nfill(102, 122, 119);\n\nrect(130,20,432,600);\nquad(131,20,38,137,37,428,130,600);\nfill(186, 169, 74);\nrect(36,184,525,10);\nrect(58,113,505,10);\n\nrect(40,382,525,10);\nrect(35,255,528,10);\nrect(52,458,515,10);\nrect(37,320,524,10);\nrect(95,529,475,10);\nrect(166,62,10,527);\nrect(307,62,10,527);\n\nrect(440,62,10,527);\nfill(156, 145, 145);\nrect(128,30,226,33);\nrect(451,30,108,33);\nquad(128,63,37,168,39,143,130,30);\nfill(41, 41, 41);\n\nstroke(0, 0, 0);\nquad(128,20,31,135,39,140,130,30);\nquad(127,600,31,428,41,429,130,590);\nrect(128,20,226,10);\nrect(449,20,110,10);\nrect(125,589,435,11);\nrect(449,20,110,10);\nrect(559,20,10,194);\nrect(559,304,10,296);\nrect(31,417,10,11);\nrect(30,134,10,175);\nrect(3,417,38,10);\nrect(3,308,38,10);\nrect(559,214,38,10);\nrect(559,294,38,10);\nfill(110, 135, 131);\nquad(165,116,165,67,128,65,89,112);\nquad(165,591,165,540,101,540,129,591);\nquad(166,528,165,470,63,469,97,528);\nquad(166,393,165,470,63,469,97,528);\nrect(178,64,127,48);\nrect(318,64,121,48);\nrect(450,64,108,48);\nrect(177,124,127,59);\nrect(318,123,121,59);\nrect(450,123,108,61);\nrect(177,194,127,59);\nrect(318,194,121,59);\nrect(41,194,123,59);\nrect(41,267,123,51);\nrect(41,331,123,51);\nrect(450,194,108,61);\nrect(177,266,127,59);\nrect(318,266,121,53);\nrect(450,266,108,54);\nrect(177,330,127,51);\nrect(318,329,121,51);\nrect(450,329,108,51);\nrect(177,393,127,64);\nrect(318,393,121,64);\nrect(450,393,108,64);\nrect(177,468,127,59);\nrect(318,468,121,59);\nrect(450,468,108,59);\nrect(177,538,127,51);\nrect(318,539,121,51);\n\nfill(131, 143, 156);\nrect(26,315,15,15);\nrect(557,220,15,15);\nfill(125, 179, 240);\nrect(26,318,15,19);\nrect(557,226,15,19);\nfill(109, 194, 180);\nrect(353,20,6,42);\nrect(443,20,6,42);\nfill(66, 63, 63);\nrect(450,539,106,50);\nfill(255, 255, 0);\nrect(452,541,9,9);\nrect(471,541,9,9);\nfill(0, 0, 0);\nrect(461,541,9,9);\nStorage_Boxes(247,250,0.5);\n",
+    "configVersion": 4,
+    "created": "2021-10-18T13:04:34.180386Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "4653086605885440"
+  },
+  "slug": "spin-off-of-storage-room-boxes-team-among-us",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"Storage Room Boxes [Team Among Us]\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"Storage Room Boxes [Team Among Us]\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-storage-room-boxes-team-among-us/5342398976671744",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

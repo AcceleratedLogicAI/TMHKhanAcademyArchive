@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2015-03-30T20:24:03.07086Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_286506355967486363210084",
+    "kaid": "kaid_286506355967486363210084",
+    "nickname": "! ℜɅMℙɅGℇ",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/R4MP4G37008/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6030309312954368",
+  "imagePath": "/computer-programming/mathematic-mind-reader/6030309312954368/5717271485874176.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgPDjjJHbCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var nums = [0, 0, 0, 0];\nvar s = 0;\nvar num = 0;\nvar Text;\nvar mouse_pressed =  0;\nvar r = random(1, 30);\nvar mm = random(0, 1);\nvar c = color(255, 0, 0);\ncolorMode(HSB);\ntextAlign(CENTER);\nvar a = 4;\nmouseClicked=function(){mouse_pressed=true;};\ndraw = function(){\nnum=nums[0]+nums[1]+nums[2]+nums[3];\nvar rr = round(r);\nvar m = round(mm);\nbackground(0);\nfor(var i = 0;i<255;i++){\npushMatrix();\ntranslate(200, 200);\nstroke(i, 255, 255);\nrotate(i*2+i*a);\nrect(i-200, -200, 1, i);\npopMatrix();\n}\na+=0.01;\nstroke(0, 0, 0, 150);\nfill(0, 0, 0, 150);\nrect(0, 0, 400, 400);\nfill(c);\ntextSize(40);\ntext(Text, 200, 200);\ntextSize(12);\ntext(\"click the mouse to move on\", 200, 350);\n{\nfor(var i = 0;i<6;i++){\n}\nif(s===0){\nText=\"pick a number\\nbetween 1 & 10\";\n}\nif(s===1){\nif(m===0){\nText=\"subtract \"+rr;\nnums[0]=-rr;\n}else{\nText=\"add \"+rr;\nnums[0]=rr;\n}\n}\nif(s===2){\nif(m===0){\nText=\"subtract \"+rr;\nnums[1]=-rr;\n}else{\nText=\"add \"+rr;\nnums[1]=rr;\n}\n}\nif(s===3){\nif(m===0){\nText=\"subtract \"+rr;\nnums[2]=-rr;\n}else{\nText=\"add \"+rr;\nnums[2]=rr;\n}\n}\nif(s===4){\nif(m===0){\nText=\"subtract \"+rr;\nnums[3]=-rr;\n}else{\nText=\"add \"+rr;\nnums[3]=rr;\n}\n}\nif(s===5){\nText=\"subtract your\\n1st number\";\n}\nif(s===6){\nText=\"is your ending\\nnumber \"+num+\"?\";\n}\n}\nif(mouse_pressed){\nc=color(random(100, 255), 255, 255);\nmm=random(0, 1);\nr=random(1, 20);\ns++;\nmouse_pressed=false;\n}\n};\n",
+    "configVersion": 4,
+    "created": "2015-06-05T18:12:25.09239Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5717271485874176"
+  },
+  "slug": "mathematic-mind-reader",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 12,
+  "title": "Mathematic Mind Reader",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Mathematic Mind Reader",
+  "upVoted": false,
+  "url": "/computer-programming/mathematic-mind-reader/6030309312954368",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

@@ -1,0 +1,89 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-22T19:22:17.09953Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_8535468719137003545030723",
+    "kaid": "kaid_8535468719137003545030723",
+    "nickname": "Luke Ellis",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/RichardBachman/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6606634840670208",
+  "imagePath": "/computer-programming/english-teacher-describe-a-tree-with-words-coder-okay/6606634840670208/4842503601045504.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNvWsJbeCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// This is a picture made completely out of words. Each object is made by its own name. It is a pretty simple picture you would see kids drawing, but I needed something simple. I'll get better. . . ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------Now 45 votes! Wow. I didn't think it would go that far. --------------------------------------------------------------------------------------------------------------------------------------\nfor(var x = 0; x < 400; x += 16) {\n    fill(62, 118, 214);\n    textSize(10);\n    text(\"sky\", x, 7);\n    \n    for(var y = 7; y < 325; y += 8) {\n        fill(62, 118, 214);\n        text(\"sky\", x, y);\n    }\n} // The sky\n\nfor(var x = 0; x < 400; x += 25) {\n    fill(49, 117, 55);\n    text(\"grass\", x, 325);\n    \n    for(var y = 325; y < 404; y += 6) {\n        fill(49, 117, 55);\n        text(\"grass\", x, y);\n    }\n} // The grass\n\nfor(var x = 178; x < 233; x += 24) {\n    fill(82, 48, 48);\n    text(\"trunk\", x, 200);\n    \n    for(var y = 200; y < 390; y += 6) {\n        fill(82, 48, 48);\n        text(\"trunk\", x, y);\n    }\n} // The trunk\n\nvar leaf = function(x, y) {\n    fill(28, 227, 34);\n    text(\"leaves\", x, y);\n}; // The leaf function\n\nleaf(200, 95); // Detailed leaves\nleaf(168, 95);\nleaf(235, 95);\nleaf(182, 88);\nleaf(216, 88);\nleaf(267, 95);\nleaf(135, 95);\nleaf(151, 88);\nleaf(249, 88);\nleaf(200, 81);\nleaf(233, 81);\nleaf(166, 81);\nleaf(187, 74);\nleaf(221, 74);\nleaf(246, 206);\nleaf(282, 206);\nleaf(265, 213);\nleaf(152, 206);\nleaf(117, 206);\nleaf(128, 213);\nleaf(310, 170);\nleaf(310, 177);\nleaf(303, 184);\nleaf(297, 191);\nleaf(198, 205);\nleaf(303, 163);\nleaf(300, 156);\nleaf(290, 149);\nleaf(292, 142);\nleaf(296, 135);\nleaf(301, 128);\nleaf(304, 121);\nleaf(312, 114);\nleaf(313, 107);\nleaf(304, 100);\nleaf(300, 93);\nleaf(284, 86);\nleaf(269, 79);\nleaf(250, 72);\nleaf(233, 65);\nleaf(98, 191);\nleaf(94, 184);\nleaf(85, 177);\nleaf(89, 170);\nleaf(92, 163);\nleaf(93, 156);\nleaf(101, 149);\nleaf(105, 142);\nleaf(92, 135);\nleaf(85, 128);\nleaf(79, 121);\nleaf(80, 116);\nleaf(83, 109);\nleaf(87, 102);\nleaf(102, 95);\nleaf(117, 88);\nleaf(132, 81);\nleaf(152, 74);\nleaf(199, 64);\nleaf(162, 64);\nleaf(182, 57);\nleaf(215, 57);\n\nfor(var x = 112; x < 291; x += 33) {\n    fill(28, 227, 34);\n    text(\"leaves\", x, 102);\n    \n    for(var y = 102; y < 200; y += 6) {\n        fill(28, 227, 34);\n        text(\"leaves\", x, y);\n    }\n} // Leaves in the middle\n\nvar sun = function (x, y) {\n    fill(255, 225, 0);\n    text(\"sun\", x, y);\n}; // Sun function\n\nsun(11, 10); // Detailed sun\nsun(27, 10);\nsun(43, 10);\nsun(22, 4);\nsun(38, 4);\nsun(50, 16);\nsun(34, 16);\nsun(17, 16);\nsun(2, 16);\nsun(2, 22);\nsun(18, 22);\nsun(34, 22);\nsun(54, 22);\nsun(54, 28);\nsun(37, 28);\nsun(20, 28);\nsun(6, 28);\nsun(-9, 28);\nsun(53, 34);\nsun(34, 34);\nsun(15, 34);\nsun(-1, 34);\nsun(51, 40);\nsun(35, 40);\nsun(19, 40);\nsun(1, 40);\nsun(47, 46);\nsun(29, 46);\nsun(9, 46);\nsun(44, 52);\nsun(44, 52);\nsun(28, 52);\nsun(13, 52);\nsun(36, 58);\nsun(19, 58);\n\nvar shadow = function (x, y) {\n    fill(38, 27, 27);\n    text(\"shadow\", x, y);\n}; // Shadow function\n\nshadow(206, 390); // Detailed shadow of tree\nshadow(247, 390);\nshadow(221, 396);\nshadow(258, 396);\nshadow(239, 402);\nshadow(276, 402);",
+    "configVersion": 0,
+    "created": "2024-10-21T16:47:53.629797Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        1,
+        10
+      ],
+      [
+        12,
+        20
+      ],
+      [
+        22,
+        30
+      ],
+      [
+        32,
+        35
+      ],
+      [
+        100,
+        108
+      ],
+      [
+        110,
+        113
+      ],
+      [
+        151,
+        154
+      ]
+    ],
+    "id": "4842503601045504"
+  },
+  "slug": "english-teacher-describe-a-tree-with-words-coder-okay",
+  "spinoffCount": 2,
+  "sumVotesIncremented": 57,
+  "title": "English Teacher: Describe A Tree With Words. Coder: Okay.",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "English Teacher: Describe A Tree With Words. Coder: Okay.",
+  "upVoted": false,
+  "url": "/computer-programming/english-teacher-describe-a-tree-with-words-coder-okay/6606634840670208",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

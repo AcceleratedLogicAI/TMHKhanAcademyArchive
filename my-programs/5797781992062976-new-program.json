@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-17T22:38:53.200991Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5797781992062976",
+  "imagePath": "/computer-programming/new-program/5797781992062976/6405841715412992.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2A1aGmCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// The Variables\nvar btn1y = 469;\nvar btn1x = 103;\nvar btn2x = 155;\nvar btn2y = 315;\nvar cardx = 0;\nvar cardy = 0;\ndraw = function() {\ntextFont(createFont(\"Copperplate Gothic Light\"), 20);\n// The Backgroud\nbackground(0, 0, 0);\n// Body\nfill(176, 176, 176);\nrect(114, 102, 300, 300);\n// Text\nfill(0, 0, 0);\nrect(104, 108, 200,40);\nfill(156, 156, 156);\nrect(318, 126, 81, 265, 20);\nfill(255, 255, 255);\ntext('Please swipe card', 114, 130);\n// The Line\nstrokeWeight(10);\nline(cardx + 504, cardy + 104, 363, 385);\nnoStroke();\n// The Back\nfill(189, 189, 189);\nrect(cardx + 103, cardy + 469, 195, 174, 30);\n// The Brown\nfill(92, 64, 23);\nrect(cardx + 105, cardy + 509, 189, 90);\nstroke(0, 0, 0);\nstrokeWeight(3);\n// The Other line\nline(cardx + 207, cardy + 597, 205, 511);\nfill(179, 168, 168);\nnoStroke();\nfill(0, 0, 0);\ntext('id- 127362etr3', cardx + 132, cardy + 469 + 37);\nif (mouseIsPressed && mouseX >= btn1x && mouseX <= btn1x + 200 && mouseY <= btn1y + 100 && mouseY >= btn1y){\nprintln(\"\");\n}\n};",
+    "configVersion": 4,
+    "created": "2021-05-17T23:05:15.012361Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "6405841715412992"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/5797781992062976",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

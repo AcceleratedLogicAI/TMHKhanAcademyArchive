@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-05-01T23:30:44.982144Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4726508452757504",
+  "imagePath": "/computer-programming/multzinity-logo-wip/4726508452757504/5181099021615104.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOuKwNeyCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// 100 by 100\nnoStroke();\n// Variables\nvar scene = 0;\nvar time = 0;\nvar colorTurn = 0;\nvar textEnlarge = -10;\nvar infTurn = -900;\nvar rotate1 = 0;\nvar move1 = 0;\nvar rotate2 = 0;\nvar move2 = 0;\nvar rotate3 = 0;\nvar move3 = 0;\nvar rotate4 = 0;\nvar move4 = 0;\nvar rotate5 = 0;\nvar move5 = 0;\nvar rotate6 = 0;\nvar move6 = 0;\nvar rotate7 = 0;\nvar move7 = 0;\nvar rotate8 = 0;\nvar move8 = 0;\nvar rotate9 = 0;\nvar move9 = 0;\ndraw = function() {\n    \n// Time goes tick tick tick\ntime++;\n// Scene 1 Red\nif (time >= 0 && time <= 100){\n    rotate1 += 10;\nmove1 += 10;\npushMatrix();\ntranslate(600 - move1, 250);\nrotate(0 + rotate1);\nbackground(255, 255, 255);\n    fill(255, 0, 0);\n    rect(0, 0, 160, 40);\npopMatrix();\n    \n}\n// Scene 2 Green\nif (time >= 100 && time <= 200){\n    rotate2 += 10;\nmove2 += 10;\npushMatrix();\ntranslate(600 - move2, 300);\nrotate(0 + rotate2);\nbackground(255, 255, 255);\n    fill(0, 255, 0);\n    rect(0, 0, 160, 40);\npopMatrix();\n    \n}\n// Scene 3 Blue\nif (time >= 200 && time <= 300){\n    rotate3 += 10;\nmove3 += 10;\npushMatrix();\ntranslate(600 - move3, 300);\nrotate(0 + rotate3);\nbackground(255, 255, 255);\n    fill(0, 0, 255);\n    rect(0, 0, 160, 40);\npopMatrix();\n    \n}\n// Scene 4 Yellow\nif (time >= 300 && time <= 400){\n    rotate4 += 10;\nmove4 += 10;\npushMatrix();\ntranslate(600 - move4, 300);\nrotate(0 + rotate4);\nbackground(255, 255, 255);\n    fill(255, 255, 0);\n    rect(0, 0, 160, 40);\npopMatrix();\n    \n}\n// Scene 5 Light Blue\nif (time >= 400 && time <= 500){\n    rotate5 += 10;\nmove5 += 10;\npushMatrix();\ntranslate(600 - move5, 300);\nrotate(0 + rotate5);\nbackground(255, 255, 255);\n    fill(0, 255, 255);\n    rect(0, 0, 160, 40);\npopMatrix();\n    \n}\nif (time >= 500 && time <= 1000000000000000000000000){\npushMatrix();\ntranslate(-850, -750);\nscale(4);\n// M\nnoStroke();\ncolorTurn -= 3;\nbackground(255, 255, 255);\nfill(255 + colorTurn, 0 + colorTurn, 0 + colorTurn);\nrect(250, 250, 40, 10);\nfill(0 + colorTurn, 255 + colorTurn, 0 + colorTurn);\nrect(290, 250, 40, 10);\nfill(0 + colorTurn, 0 + colorTurn, 255 + colorTurn);\nrect(250, 260, 10, 40);\nfill(255 + colorTurn, 255 + colorTurn, 0 + colorTurn);\nrect(285, 260, 10, 40);\nfill(0 + colorTurn, 255 + colorTurn, 255 + colorTurn);\nrect(320, 260, 10, 40);\n// Infinity\nnoFill();\nstroke(0, 0, 0);\nstrokeWeight(3);\narc(272.5, 235, 32.5, 20, 0, 0 + infTurn);\narc(307.5, 235, 32.5, 20, 0, 0 + infTurn);\ninfTurn += 9;\n// Text\ntextEnlarge += 0.5;\nif (textEnlarge >= 10){\n    textEnlarge -= 0.5;\n}\nfill(0, 0, 0);\ntextSize(10 + textEnlarge);\ntext(\"Multzinity\", 248, 315);\npopMatrix();\n}\n};\n\n",
+    "configVersion": 0,
+    "created": "2024-05-21T15:18:19.242716Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5181099021615104"
+  },
+  "slug": "multzinity-logo-wip",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Multzinity Logo WIP",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Multzinity Logo WIP",
+  "upVoted": false,
+  "url": "/computer-programming/multzinity-logo-wip/4726508452757504",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

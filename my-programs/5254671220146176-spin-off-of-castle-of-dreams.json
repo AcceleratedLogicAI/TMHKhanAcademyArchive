@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2017-07-24T21:22:24.88501Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5254671220146176",
+  "imagePath": "/computer-programming/spin-off-of-castle-of-dreams/5254671220146176/5629499534213120.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgPTbh-OqCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Just another program by Orange Programer\n\n// 6th row on the Hot List! New Record!\n\nA person in the picture\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n// 0>====<0|============><============|0>====<0 0>====<0|============><============|0>====0\n\n\n/*Basics*/\nbackground(33, 1, 51);\nnoStroke();\n\n/*Moon*/\nfill(227, 224, 224);\nellipse(297, 241, 100, 100);\n\n/*Back*/\nfill(0);\nbeginShape();\nvertex(0, 400);\nvertex(0, 267);\nvertex(22, 261);\nvertex(34, 273);\nvertex(58, 267);\nvertex(76, 254);\nvertex(91, 277);\nvertex(101, 268);\nvertex(101, 257);\nvertex(119, 247);\nvertex(286, 240);\nvertex(299, 265);\nvertex(314, 251);\nvertex(327, 264);\nvertex(351, 257);\nvertex(370, 245);\nvertex(380, 268);\nvertex(392, 273);\nvertex(400, 260);\nvertex(400, 400);\nendShape();\n\n/*Castle*/\nfill(51, 51, 51);\nrect(174, 59, 46, 100);\nfill(0);\nquad(167, 60, 230, 60, 207, 40, 185, 40);\nfill(105, 71, 41);//Cathedral\nrect(142, 149, 114, 100);\nrect(226, 100, 28, 100);\nellipse(228, 99, 5, 10);\nellipse(233, 99, 5, 10);\nellipse(238, 99, 5, 10);\nellipse(243, 99, 5, 10);\nellipse(248, 99, 5, 10);\nellipse(252, 99, 4, 10);\nfill(0);\nquad(261, 153, 137, 153, 150, 135, 247, 135);\nfill(71, 71, 71);//Castle\nrect(130, 183, 144, 64);\nrect(130, 178, 5, 5);\nrect(140, 178, 5, 5);\nrect(150, 178, 5, 5);\nrect(160, 178, 5, 5);\nrect(170, 178, 5, 5);\nrect(180, 178, 5, 5);\nrect(190, 178, 5, 5);\nrect(200, 178, 5, 5);\nrect(210, 178, 5, 5);\nrect(220, 178, 5, 5);\nrect(230, 178, 5, 5);\nrect(240, 178, 5, 5);\nrect(250, 178, 5, 5);\nrect(260, 178, 5, 5);\nrect(269, 178, 5, 5);\nfill(54, 53, 54);//Gate\nrect(200, 211, 20, 30);\nfill(33, 16, 1);\nrect(203, 214, 15, 26);\n\n/*Center*/\nfill(19, 1, 26);\nbeginShape();\nvertex(0, 400);\nvertex(52, 325);\nvertex(82, 294);\nvertex(89, 276);\nvertex(107, 271);\nvertex(120, 251);\nvertex(134, 240);\nvertex(176, 227);\nvertex(197, 240);\nvertex(273, 240);\nvertex(293, 260);\nvertex(291, 280);\nvertex(314, 296);\nvertex(320, 309);\nvertex(400, 400);\nendShape();\n\n/*Left Front*/\nfill(23, 0, 43);\nbeginShape();\nvertex(0, 400);\nvertex(0, 300);\nvertex(21, 315);\nvertex(35, 301);\nvertex(57, 311);\nvertex(69, 326);\nvertex(91, 361);\nvertex(109, 348);\nvertex(116, 369);\nvertex(106, 386);\nvertex(114, 400);\nendShape();\n\n/*Right Front*/\nbeginShape();\nvertex(400, 400);\nvertex(300, 400);\nvertex(313, 375);\nvertex(307, 352);\nvertex(328, 342);\nvertex(348, 318);\nvertex(367, 305);\nvertex(378, 325);\nvertex(390, 284);\nvertex(400, 300);\nendShape();\n\n\n\n\n\n",
+    "configVersion": 4,
+    "created": "2017-07-24T21:22:24.9001Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5629499534213120"
+  },
+  "slug": "spin-off-of-castle-of-dreams",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"Castle of Dreams\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"Castle of Dreams\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-castle-of-dreams/5254671220146176",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

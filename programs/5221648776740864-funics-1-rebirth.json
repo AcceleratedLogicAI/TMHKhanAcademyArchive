@@ -1,0 +1,85 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-05-28T19:42:54.011255Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_7144607639930015310921",
+    "kaid": "kaid_7144607639930015310921",
+    "nickname": "ViperStrike",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/ViperStrikeStudios/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5221648776740864",
+  "imagePath": "/computer-programming/funics-1-rebirth/5221648776740864/4758953996763136.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOvD_aGjCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/* Funics #1 (by me)\n\n    Sometimes dads are so annoying, aren't they...\n    \n    Subscribe to ViperStrike here: https://www.khanacademy.org/computer-programming/viperstrikes-subpage/4514777940017152\n    \n    #BringBackFunics\n    \n    SECOND ON THE HOTLIST??!?!?!? Wow.... thanks guys.\n    30 VOTES??!?!?!? Wow.... thanks guys.\n    40 VOTES??!?!?!?!?!? Wow.... thanks guys.\n    50 VOTES??!?!?!?!?!?!? Wow.... thanks guys.\n    60 VOTES??!?!?!?!?!?!?!? WOW.... thanks guys.\n\n\n*/\n\n//{\nbackground(255, 255, 255);\nstrokeWeight(4);\nstroke(0, 0, 0);\nfill(0, 255, 255);\nrect(15, 15, 175, 175, 20);\nrect(210, 15, 175, 175, 20);\nrect(15, 210, 175, 175, 20);\nrect(210, 210, 175, 175, 20);\nfill(100, 50, 0);\nrect(15, 140, 175, 50, 20);\nrect(210, 140, 175, 50, 20);\nrect(15, 335, 175, 50, 20);\nrect(210, 335, 175, 50, 20);\n//} Background\n\n//{\nfill(255, 200, 0);\nrect(113, 97, 40, 40, 15);\nrect(313, 97, 40, 40, 15);\nrect(113, 297, 40, 40, 15);\nrect(313, 297, 40, 40, 15);\nfill(0, 0, 0);\nellipse(125, 115, 5, 5);\nellipse(138, 115, 5, 5);\nellipse(325, 115, 5, 5);\nellipse(340, 115, 5, 5);\nnoStroke();\narc(125, 310, 10, 10, -20, 160);\narc(138, 310, 10, 10, 20, 200);\narc(325, 315, 10, 10, -180, 0);\narc(340, 315, 10, 10, -180, 0);\nstroke(0, 0, 0);\n//} Dad who tells dad jokes 🙄\n\n//{\nfill(0, 0, 255);\nrect(110, 135, 50, 20, 20);\nrect(150, 95, 20, 60, 20);\nrect(310, 135, 50, 20, 20);\nrect(350, 95, 20, 60, 20);\nrect(110, 330, 50, 20, 20);\nrect(150, 290, 20, 60, 20);\nrect(310, 330, 50, 20, 20);\nrect(350, 290, 20, 60, 20);\n//} Chair(s)\n\n//{\nfill(255, 200, 0);\nrect(30, 130, 35, 35, 15);\nrect(230, 130, 35, 35, 15);\nrect(30, 325, 35, 35, 15);\nrect(230, 325, 35, 35, 15);\nfill(0, 0, 0);\nellipse(55, 145, 3, 3);\nellipse(45, 145, 3, 3);\nellipse(255, 145, 3, 3);\nellipse(245, 145, 3, 3);\nellipse(55, 340, 6, 6);\nellipse(45, 340, 6, 6);\nnoStroke();\narc(243, 340, 10, 10, 0, 180);\narc(255, 340, 10, 10, 0, 180);\nnoFill();\nstroke(0, 0, 0);\narc(80, 140, 50, 50, 80, 130);\narc(70, 148, 50, 50, 80, 130);\narc(280, 140, 50, 50, 80, 130);\narc(270, 148, 50, 50, 80, 130);\narc(80, 335, 50, 50, 80, 130);\narc(70, 343, 50, 50, 80, 130);\narc(280, 335, 50, 50, 80, 130);\narc(270, 343, 50, 50, 80, 130);\n//} Story-seeking kid\n\n//{\ntextFont(createFont('Impact'), 14);\nfill(255, 255, 255);\nrect(25, 50, 80, 50, 10);\nrect(225, 30, 100, 60, 10);\nrect(40, 235, 80, 50, 10);\nrect(225, 235, 120, 50, 10);\nfill(0, 0, 0);\ntext(\"Daddy, tell me a story!\", 35, 60, 80, 100);\ntext(\"Well, I used to work in a juice factory...\", 230, 35, 110, 100);\ntext(\"But I got canned...\", 55, 245, 80, 100);\ntext(\"Because I couldn't concentrate!\", 230, 245, 120, 100);\nline(85, 102, 70, 135);\nline(285, 92, 305, 110);\nline(95, 287, 107, 305);\n\n\nline(295, 287, 305, 307);\n//} Text boxes / Text\n\n//{\nvar VSL = function(x, y, s, r) {\n    pushMatrix();\n        translate(x, y);\n        scale(s);\n        rotate(r);\n        noStroke();\n        quad(197, 200, 175, 120, 125, 50, 197, 100);\n        quad(203, 200, 225, 120, 275, 50, 203, 100);\n        triangle(200, 90, 125, 35, 275, 35);\n        fill(255, 255, 255);\n        arc(215, 60, 15, 15, -45, 125);\n        arc(185, 60, 15, 15, -300, -125);\n    popMatrix();\n};\nfill(0, 0, 0);\nVSL(160, 185, 0.2, 0);\n//} Center Logo\n",
+    "configVersion": 4,
+    "created": "2024-05-31T19:46:28.749207Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        17,
+        31
+      ],
+      [
+        33,
+        50
+      ],
+      [
+        52,
+        62
+      ],
+      [
+        64,
+        90
+      ],
+      [
+        92,
+        110
+      ],
+      [
+        112,
+        129
+      ]
+    ],
+    "id": "4758953996763136"
+  },
+  "slug": "funics-1-rebirth",
+  "spinoffCount": 4,
+  "sumVotesIncremented": 68,
+  "title": "Funics #1 (Rebirth)",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Funics #1 (Rebirth)",
+  "upVoted": false,
+  "url": "/computer-programming/funics-1-rebirth/5221648776740864",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

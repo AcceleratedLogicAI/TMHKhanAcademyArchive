@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-03-17T20:20:10.130136Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1128557626705704656855875",
+    "kaid": "kaid_1128557626705704656855875",
+    "nickname": "𝕽𝖆𝖎𝖓𝖇𝖔𝖜 𝕷𝖆𝖛𝖆",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/Rainbowlava/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4735779369598976",
+  "imagePath": "/computer-programming/a-girl/4735779369598976/5590249502621696.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgL34qOW0CAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//background\nnoStroke();\nfill(135, 210, 245);\nrect(0, 0, 400, 200);\n//grass at the bottom\nfill(0, 255, 30);\nrect(0, 500, 400 , 100);\nfill(17, 189, 37);\n\n//grass at the top\nfill(0, 255, 30);\nrect(0, 270, 400, 130);\npushMatrix();\nrotate(50);\nrect(272 ,20, 50, 100);\npopMatrix();\npushMatrix();\nrotate(-49);\nrect(-60, 270, 50, 100);\npopMatrix();\nrect(0, 200, 150, 120);\nrect(210, 220, 150, 50);\n//trail\nfill(117, 125, 143);\nrect(-50, 400, 500, 150);\n//details on the trail\nfill(107, 107, 130);\nellipse(100, 450, 10, 10);\nellipse(300, 470, 7, 7);\nfill(52, 54, 84);\nellipse(200, 530, 5, 5);\nellipse(340, 430, 5, 5);\n//bushes\nnoStroke();\nfill(11, 207, 8);\nellipse(0, 500, 150, 150);\nellipse(50 , 600 , 150, 150);\nfill(14, 184, 11);\nellipse(50, 600, 25, 100);\nellipse(25, 500, 50, 25);\n\nfill(11,207,8);\nellipse(350, 570, 150, 150);\nellipse(410, 500, 150, 150);\nfill(14, 184, 11);\nellipse(310, 560, 20, 50);\nellipse(400, 500, 50, 100);\n//trees\n//trunk of the oak tree\nfill(176, 121, 10);\nrect(350,  150 , 70, 200, 5);\n//details on the trunk of the oak tree\nfill(143, 86, 6);\nellipse(400, 300 ,15, 30);\nellipse(360, 270, 15, 40);\nellipse(380, 320, 15, 45);\n//leaves of the oak tree\nfill(13, 199, 0);\nellipse(340, 150, 200, 140);\nellipse(300, 200, 150, 100);\nellipse(375, 230, 100, 55);\nellipse(400, 100, 100, 150);\nellipse(350, 100, 100 , 150);\n\n//trunk of the pine tree\nfill(105, 70, 0);\nrect(50, 157, 50,  200);\n//needles of the pine tree\nfill(0, 135, 25);\ntriangle(75, 200, -50, 300, 200, 300);\ntriangle(75, 100, 0, 230, 150, 230);\ntriangle(75, 50, 20, 150, 130, 150);\n//face\nstrokeWeight(1);\nstroke(1);\nfill(252, 250, 232);\nellipse(200, 200, 100, 115);\n//eye1\nnoFill();\narc(180, 190, 30, 13, 180, 360);\narc(180, 190, 30, 13, 0, 180);\nfill(0);\nellipse(175, 190, 10, 10);\nfill(255);\nellipse(177, 188, 5, 5);\n//eye 2\narc(220, 190, 30, 13, 180, 360);\narc(220, 190, 30, 13, 0, 180);\nfill(0);\nellipse(215, 190, 10, 10);\nfill(255);\nellipse(217, 188, 5, 5);\n//mouth\nnoFill();\nstroke(255, 0, 0);\nline(185 ,224, 215, 224);\narc(200, 185, 50, 100, 50, 130);\nfill(255, 0, 0);\nellipse(200, 230, 10, 10);\nellipse(205, 229, 10, 8);\nellipse(210 , 227, 6,  6);\nellipse(195, 230, 10, 8);\nellipse(190, 227, 9,  6);\n//nose\nnoFill();\nstroke(0 );\nline(200, 191, 190, 210);\narc(195, 210, 10, 10, 30, 200);\n//hands\nfill(252, 250, 232);\npushMatrix();\nrotate(-50);\nrect(-190, 360, 12.5, 50);\npopMatrix();\nrect(230, 360, 12.5, 50);\n//shirt\nnoStroke();\nfill(30, 8, 199);\nrect(180, 275, 50 , 100, 5);\nbeginShape();  \nvertex(170, 280);\nvertex(192, 260);\nvertex(170, 370);\nvertex(150, 380);\nendShape(END);\nellipse(210, 270, 10, 10);\nbeginShape();  \nvertex(230, 280); \nvertex(212, 260);\nvertex(230, 370);\nvertex(250, 380);\nendShape(END);\nellipse(210, 270, 10, 12);\nellipse(190 , 270 , 10, 12);\nstroke(18, 3, 3);\n//hair\nnoStroke();\nfill(135, 87, 5);\npushMatrix();\nrotate(50);\nellipse(235, -30, 25, 80);\npopMatrix();\npushMatrix();\nrotate(140);\nellipse(-67, -275, 25, 80);\npopMatrix();\nellipse(245, 220, 25, 100);\nellipse(150, 220, 25, 100);\n//neck\nfill(252, 250, 232);\nstroke(0, 0, 0);\nline(190, 255, 190, 267);\nline(210, 255, 210, 267);\narc(200, 265, 20,20,  0, 180);\n//pants\nfill(0, 174, 255);\nrect(205, 400, 20, 100);\nrect(180 , 400, 20, 100);\n//skirt\nfill(140, 0, 255);\nbeginShape();\nvertex(180, 375);\nvertex(228, 375);\nvertex(250, 430);\nvertex(150, 430);\nendShape();\n//shoes\nnoStroke();\nfill(0, 5, 97);\nrect(200, 500, 10, 20);\nrect(210, 520, 15, 2);\nellipse(220, 510, 30, 22);\nrect(180, 500, 10, 20);\nrect(190, 520, 15, 2);\nellipse(200, 510, 30, 22);",
+    "configVersion": 4,
+    "created": "2021-04-12T21:16:16.977147Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5590249502621696"
+  },
+  "slug": "a-girl",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 5,
+  "title": "A Girl",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "A Girl",
+  "upVoted": false,
+  "url": "/computer-programming/a-girl/4735779369598976",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

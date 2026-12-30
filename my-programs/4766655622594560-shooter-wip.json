@@ -1,0 +1,78 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-29T19:24:55.277693Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4766655622594560",
+  "imagePath": "/computer-programming/shooter-wip/4766655622594560/5798553232785408.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJv59-e7CAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Spin-off of \"New program\"",
+    "url": "/computer-programming/spin-off-of-new-program/6261520055320576"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Variables\n\n// The Draw Function\ndraw = function() {\nvar bullets = [];\nfunction Bullet (x, y, r, shot){\n    this.x = x;\n    this.y = y; \n    this.r = r;\n    this.shot = shot;\n}\nBullet.prototype.collide = function(){};\nBullet.prototype.shoot = function(){\nthis.y++;\n};\nBullet.prototype.display = function(){\nfill(255, 0, 0);\nellipse(this.x, this.y, 20, 20);\n};\nvar a = atan2(mouseY-height/2, mouseX-width/2);\n// The Background\nbackground(0, 0, 0);\nif (mouseIsPressed){\nvar bullet1 = new Bullet(53, 20, 20, 20);\nbullet1.display();\nbullet1.shoot();\n}\n// The Gun\npushMatrix();\ntranslate(width/2, height/2);\ntranslate(0, 0);\nrotate(a);\nnoStroke();\nfill(255, 255, 255);\nrect(0, 0, 100, 10);\npopMatrix();\ntext(a, 200, 20);\n\n\n};\n",
+    "configVersion": 0,
+    "created": "2024-08-01T13:41:54.493999Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        5,
+        10
+      ],
+      [
+        12,
+        14
+      ],
+      [
+        15,
+        18
+      ]
+    ],
+    "id": "5798553232785408"
+  },
+  "slug": "shooter-wip",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Shooter WIP",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Shooter WIP",
+  "upVoted": false,
+  "url": "/computer-programming/shooter-wip/4766655622594560",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

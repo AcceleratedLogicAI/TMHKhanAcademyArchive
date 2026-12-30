@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-11T16:19:21.895542Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1101980422307022860184430",
+    "kaid": "kaid_1101980422307022860184430",
+    "nickname": "xgr369",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/xgr/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5489881327779840",
+  "imagePath": "/computer-programming/new-program/5489881327779840/6630751586336768.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvTyaDgCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "Array.make = function(){\n    var args = arguments;\n    var rtn = [];\n    for (var i = 0; i < args.length; i++){\n        var n = 1;\n        if (typeof args[i] === \"number\"){\n            n = args[i++];\n        }\n        rtn = rtn.concat(Array(n).fill(args[i]));\n    }\n    return rtn;\n};\n\nvar tileTypes = [\n    \"water\",\"swampland\",\"field\",\"dirtland\",\n    \"stoneland\",\"desert\",\"forest\",\"house\"\n];\n\nvar tileDict = {};\n\nvar setPossibleNeighbor = function(a, b, number){\n    if (!tileDict[a]) { tileDict[a] = []; }\n    if (!tileDict[b]) { tileDict[b] = []; }\n    tileDict[a] = tileDict[a].concat(Array.make(number, b));\n    tileDict[b] = tileDict[b].concat(Array.make(number, a));\n};\n\nsetPossibleNeighbor(\"water\", \"water\", 6);\nsetPossibleNeighbor(\"water\", \"swampland\", 6);\nsetPossibleNeighbor(\"swampland\", \"water\", 8);\nsetPossibleNeighbor(\"swampland\", \"swampland\", 10);\nsetPossibleNeighbor(\"swampland\", \"field\", 4);\nsetPossibleNeighbor(\"swampland\", \"forest\", 4);\nsetPossibleNeighbor(\"field\", \"field\", 14);\nsetPossibleNeighbor(\"field\", \"forest\", 6);\nsetPossibleNeighbor(\"field\", \"dirtland\", 6);\nsetPossibleNeighbor(\"field\", \"swampland\", 3);\nsetPossibleNeighbor(\"dirtland\", \"dirtland\", 12);\nsetPossibleNeighbor(\"dirtland\", \"field\", 8);\nsetPossibleNeighbor(\"dirtland\", \"stoneland\", 5);\nsetPossibleNeighbor(\"dirtland\", \"forest\", 5);\nsetPossibleNeighbor(\"dirtland\", \"desert\", 2);\nsetPossibleNeighbor(\"forest\", \"forest\", 14);\nsetPossibleNeighbor(\"forest\", \"field\", 8);\nsetPossibleNeighbor(\"forest\", \"dirtland\", 6);\nsetPossibleNeighbor(\"forest\", \"swampland\", 3);\nsetPossibleNeighbor(\"forest\", \"house\", 2);\nsetPossibleNeighbor(\"stoneland\", \"stoneland\", 10);\nsetPossibleNeighbor(\"stoneland\", \"dirtland\", 6);\nsetPossibleNeighbor(\"stoneland\", \"field\", 2);\nsetPossibleNeighbor(\"stoneland\", \"desert\", 2);\nsetPossibleNeighbor(\"desert\", \"desert\", 14);\nsetPossibleNeighbor(\"desert\", \"dirtland\", 5);\nsetPossibleNeighbor(\"desert\", \"field\", 2);\nsetPossibleNeighbor(\"desert\", \"stoneland\", 3);\nsetPossibleNeighbor(\"house\", \"field\", 10);\nsetPossibleNeighbor(\"house\", \"dirtland\", 10);\nsetPossibleNeighbor(\"house\", \"forest\", 6);\nsetPossibleNeighbor(\"house\", \"house\", 2);\n\n// build allowed adjacency (unique set)\nvar allowed = {};\nfor (var t in tileDict){\n    allowed[t] = [];\n    var arr = tileDict[t];\n    for (var i = 0; i < arr.length; i++){\n        if (allowed[t].indexOf(arr[i]) === -1){\n            allowed[t].push(arr[i]);\n        }\n    }\n}\n\nvar worldSize = 50;\nvar tileSize = width / worldSize;\nvar grid = [];\n\nvar makeCell = function(){\n    return {\n        collapsed: false,\n        options: tileTypes.slice()\n    };\n};\n\nfor (var y = 0; y < worldSize; y++){\n    grid[y] = [];\n    for (var x = 0; x < worldSize; x++){\n        grid[y][x] = makeCell();\n    }\n}\n\nvar getCell = function(x,y){\n    if (x < 0 || y < 0 || x >= worldSize || y >= worldSize) { return null; }\n    return grid[y][x];\n};\n\nvar intersectsAllowed = function(options, neighborOptions){\n    var result = [];\n    for (var i = 0; i < options.length; i++){\n        var a = options[i];\n        var ok = false;\n\n        for (var j = 0; j < neighborOptions.length; j++){\n            var b = neighborOptions[j];\n            if (allowed[a].indexOf(b) !== -1){\n                ok = true;\n                break;\n            }\n        }\n\n        if (ok) { result.push(a); }\n    }\n    return result;\n};\n\nvar entropySort = function(){\n    var lowest = 9999;\n    var candidates = [];\n\n    for (var y = 0; y < worldSize; y++){\n        for (var x = 0; x < worldSize; x++){\n            var c = grid[y][x];\n            if (!c.collapsed){\n                var e = c.options.length;\n                if (e < lowest){\n                    lowest = e;\n                    candidates = [[x,y]];\n                } else if (e === lowest){\n                    candidates.push([x,y]);\n                }\n            }\n        }\n    }\n\n    if (candidates.length === 0) { return null; }\n    return candidates[floor(random(candidates.length))];\n};\n\n\nvar getItem = function(arr) {\n    return arr[floor(random(arr.length))];\n};\n\nvar collapse = function(x,y){\n    var cell = grid[y][x];\n    cell.collapsed = true;\n    cell.options = [getItem(cell.options)];\n};\n\nvar propagate = function(){\n    var changed = true;\n\n    while (changed){\n        changed = false;\n\n        for (var y = 0; y < worldSize; y++){\n            for (var x = 0; x < worldSize; x++){\n\n                var cell = grid[y][x];\n                if (cell.collapsed) { continue; }\n\n                var n = [\n                    getCell(x-1,y),\n                    getCell(x+1,y),\n                    getCell(x,y-1),\n                    getCell(x,y+1)\n                ];\n\n                var possible = tileTypes.slice();\n\n                for (var i = 0; i < n.length; i++){\n                    if (!n[i]) { continue; }\n                    if (n[i].options.length === 0) { continue; }\n\n                    possible = intersectsAllowed(possible, n[i].options);\n                }\n\n                if (possible.length !== cell.options.length){\n                    cell.options = possible;\n                    changed = true;\n                }\n            }\n        }\n    }\n};\n\nvar step = function(){\n    var next = entropySort();\n    if (!next) { return; }\n\n    collapse(next[0], next[1]);\n    propagate();\n};\n\nvar colors = {\n    water: [130,213,255],\n    swampland: [147,153,107],\n    field: [103,176,39],\n    dirtland: [138,78,10],\n    stoneland: [117,117,117],\n    desert: [255,227,150],\n    forest: [0,92,11],\n    house: [255,255,255]\n};\n\ndraw = function(){\n    // keep collapsing until done\n    for (var i = 0; i < 5; i++){\n        step();\n    }\n\n    background(255);\n    noStroke();\n    for (var y = 0; y < worldSize; y++){\n        for (var x = 0; x < worldSize; x++){\n            var c = grid[y][x];\n            var type = c.options[0];\n            var col = c.collapsed ? colors[c.options[0]] : [255,255,255];\n            fill(col[0], col[1], col[2]);\n            rect(x*tileSize, y*tileSize, tileSize+1, tileSize+1);\n        }\n    }\n};",
+    "configVersion": 0,
+    "created": "2026-06-20T23:19:25.606684Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "6630751586336768"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/5489881327779840",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

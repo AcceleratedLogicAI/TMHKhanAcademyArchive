@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-18T09:00:52.36226Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_865511748773609136437695",
+    "kaid": "kaid_865511748773609136437695",
+    "nickname": "NitroFoxKA",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/NitroFoxKA/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5258750171496448",
+  "imagePath": "/computer-programming/qr-code-scanner-quick-art-18/5258750171496448/6068467073499136.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgL3_4tmrCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// By: GLADIATOR STUDIOS\n\n/** guys a quick note to this project, it went through so many BETA testing. The project is still a bit laggy\n\n• If the code stops press restart \n\n• uhm… guys some credit to my school coding teacher :P for helping my delagg this project\n\n• guys this was first a school project but I changed a littel bit to post it on my sub-page \n\n- IDK this is some QR code scaner lol or its a red lazer scaner \n\n                      NEW PROJECT UPDATE\n- Guys I have found a way to debug and project without that extra code, well I used FPS to make the red line move smoothly then added that code. Also from now on fourth I will not be using sound in my projects, because its make it wierd and lol that sound is really bad. and most of all it adds unwanted gliches, lag, wierd bugs, and if I like comment BTS on YT then its copywrite. \n\n\n*/\n\n\n// All code start here\n\n//{\n\n\nbackground(0, 0, 0);\n var crunch = function(input){\n     var dec = round(random(0,1));\n     var output=0;\n     if(dec){\n         output=input*0.618;\n     }\n     else{\n         output=input*(1-0.618);\n     }\n     return output;\n };\n\nvar draw = function() {\n    frameRate(100000);\n    noStroke();\n    fill(0, 0, 0,5);\n     rect(0,0,400,400);\n\n   //text(crunch(frameCount),200,200);\n   for(var x=0;x<=width;x+=1){\n       fill(255, 0, 0,100);\n       ellipse(x*3,sin(frameCount)*124+crunch(cos(frameCount)*PI)+200,3,3);\n   }\n};\n//}\n\n// All code end here\n\n\n",
+    "configVersion": 4,
+    "created": "2021-07-20T02:13:03.662023Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        21,
+        49
+      ]
+    ],
+    "id": "6068467073499136"
+  },
+  "slug": "qr-code-scanner-quick-art-18",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 8,
+  "title": "QR Code Scanner  ( Quick Art #18 ) ",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "QR Code Scanner  ( Quick Art #18 ) ",
+  "upVoted": false,
+  "url": "/computer-programming/qr-code-scanner-quick-art-18/5258750171496448",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

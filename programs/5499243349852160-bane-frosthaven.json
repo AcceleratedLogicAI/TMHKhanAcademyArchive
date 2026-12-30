@@ -1,0 +1,69 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-12T14:52:15.351481Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_73656865894951272751214",
+    "kaid": "kaid_73656865894951272751214",
+    "nickname": "Boazon",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/boazon/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5499243349852160",
+  "imagePath": "/computer-programming/bane-frosthaven/5499243349852160/6581417578774528.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvzhbHiCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n// This is an attempt to make Bane from the game Frosthaven\n\n//Ta-dam\n\n\nstrokeCap(ROUND);\nsmooth();\n\nbackground(46, 46, 46);\n//{\nvar color1 = color(46, 46, 46);\nvar color2 = color(161, 161, 161);\n\nfor (var i = 0;i < 400;i ++) {\n    stroke(lerpColor(color1, color2, i/400));\n    line(i, 0, i, 400);\n}\n\n//} background\n\nvar txtr = get();\n\n//{\nbackground(0, 0);\nstroke(0, 0, 0);\nfill(255, 255, 255);\nbeginShape();\nvertex(200, 380);\nvertex(30, 200);\nvertex(200, 30);\nvertex(370, 200);\nendShape(CLOSE);\n\nfill(0, 0, 0);\n\n//{\nbeginShape();\nvertex(200, 330);\nvertex(185, 310);\nvertex(185, 260);\nvertex(215, 260);\nvertex(215, 310);\nendShape();\n\nbeginShape();\nvertex(200, 190);\nvertex(185, 180);\nvertex(185, 145);\nvertex(165, 145);\nvertex(160, 135);\nvertex(240, 135);\nvertex(235, 145);\nvertex(215, 145);\nvertex(215, 180);\nendShape();\n\nbeginShape();\nvertex(210, 120);\nvertex(190, 120);\nvertex(190, 90);\nvertex(180, 90);\nvertex(180, 80);\nvertex(220, 80);\nvertex(220, 90);\nvertex(210, 90);\nendShape();\n//} sword\narc(200, 225, 110, 114, 0, 180);\narc(175, 225, 60, 58, 180, 360);\narc(225, 225, 60, 58, 180, 360);\n\nfill(255, 255, 255);\nnoFill();\nstroke(255, 255, 255);\nstrokeWeight(6);\narc(200, 243, 47, 30, 0, 180);\narc(182, 251, 10, 30, 116, 198);\n\narc(219, 252, 10, 30, 333, 428);\n\nvar renameThis = function(x,y,sx,sy,r,fc,sc,sw){\n /* Created with https://www.khanacademy.org/cs/curvevertexxy/4922655547326464 by Troy Cook */\n    pushMatrix();\n    pushStyle();\n    translate(x,y);\n    scale(sx,sy);\n    rotate(r);\n    fill(fc);\n    stroke(sc);\n    strokeWeight(sw);\n    beginShape();\n    curveVertex(8,-38); curveVertex(3,-73); curveVertex(-10,-68); curveVertex(3,-36); curveVertex(-5,1); curveVertex(18,2); curveVertex(8,-38); curveVertex(3,-73); curveVertex(-10,-68); /**/\n    endShape();\n    popStyle();\n    popMatrix();\n};\nrenameThis(203,280,0.3,0.3,0,0xFF0000FF, color(255, 255, 255),4);\n\n//} shapes\nvar shp = get();\n\nbackground(255, 255, 255);\ntxtr.mask(shp);\n\nimage(txtr, 0, 0);\n\nrandom();\n",
+    "configVersion": 0,
+    "created": "2024-08-13T10:23:43.477154Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        10,
+        19
+      ],
+      [
+        23,
+        99
+      ]
+    ],
+    "id": "6581417578774528"
+  },
+  "slug": "bane-frosthaven",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 14,
+  "title": "Bane [Frosthaven]",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Bane [Frosthaven]",
+  "upVoted": false,
+  "url": "/computer-programming/bane-frosthaven/5499243349852160",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

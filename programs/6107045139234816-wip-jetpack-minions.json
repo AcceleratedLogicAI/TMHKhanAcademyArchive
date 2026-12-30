@@ -1,0 +1,93 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-18T15:31:37.148144Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_3409445036296964226947053",
+    "kaid": "kaid_3409445036296964226947053",
+    "nickname": "Nightwaves [INACTIVE]",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/NightwaveStudios/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6107045139234816",
+  "imagePath": "/computer-programming/wip-jetpack-minions/6107045139234816/6430221362708480.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJuBtMrsCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/** Main Variables **/\nvar score = 0;\nvar scene = \"game\";\n\n/** Player **/\nvar Player = function(x, y) {\nthis.x = x;\nthis.y = y;\n};\nPlayer.prototype.draw = function(dir) {\npushMatrix();\nthis.y = constrain(this.y, 0, height - 106);\ntranslate(this.x - 60, this.y - 18);\n\nif (dir === \"down\") {\n\n} else if (dir === \"left\") {\n    //Hair\nstroke(0, 0, 0);\nstrokeWeight(2);\nline(70, 20, 70, 25);\nline(65, 20, 70, 25);\nline(75, 20, 70, 25);\n\n//Body\nnoStroke();\nfill(255, 217, 0);\nellipse(70, 50, 40, 50);\nrect(50, 50, 40, 50);\nellipse(70, 100, 40, 25);\n\n//Google\nfill(0, 0, 0);\nrect(87.5, 40, 7, 20, 10);\n\n//Google Strap\nfill(0, 0, 0);\nrect(50, 45, 40, 7.5);\nfill(255, 255, 255);\nrect(87, 45, 1, 7.5);\n\n//Smile\npushMatrix();\nnoFill();\nstroke(0, 0, 0);\nstrokeWeight(2);\narc(95, 63, 25, 10, 0, 180);\npopMatrix();\n\n//Block Edge Of Smile\nnoStroke();\nfill(255, 255, 255);\nrect(90, 61, 20, 20);\n\n//Back Arm\npushMatrix();\nrotate(40);\nfill(255, 217, 0);\nrect(90, 20, 10, 40, 10);\npopMatrix();\n\n//Suspenders\nnoStroke();\nfill(0, 77, 255);\nrect(50, 75, 40, 25);\narc(70, 96, 40, 40, 0, 180);\n\n//Front Arm\npushMatrix();\nrotate(-50);\nfill(255, 217, 0);\nrect(-20, 110, 10, 40, 10);\npopMatrix();\n\n//Hands\nfill(0, 0, 0);\nellipse(101.5, 105, 10, 10);\nellipse(36, 105, 10, 10);\n\n//Legs\npushMatrix();\ntranslate(40, -15);\nrotate(20);\nfill(0, 77, 255);\nrect(57.5, 108, 10, 15, 20);\nfill(0, 0, 0);\nellipse(63, 120, 10, 10);\npopMatrix();\npushMatrix();\ntranslate(-24, 24);\nrotate(-15);\nfill(0, 77, 255);\nrect(72.5, 108, 10, 15, 20);\nfill(0, 0, 0);\nellipse(78, 120, 10, 10);\npopMatrix();\n} else if (dir === \"right\") {\n    \n}\n\npopMatrix();\n};\nPlayer.prototype.jump = function() {\nthis.y -= 5;\n};\nPlayer.prototype.fall = function() {\nthis.y += 5;\n};\nPlayer.prototype.collision = function(Coin) {\n    if ((Coin.x >= this.x && Coin.x <= (this.x + 10)) &&\n        (Coin.y >= this.y && Coin.y <= (this.y + 105))) {\n        Coin.y = -400;\n        score = score + 1;\n    }\n};\nvar Player = new Player(50, 50);\n\n/** Coins **/\nvar Coin = function(x, y) {\n    this.x = x;\n    this.y = y;\n};\nCoin.prototype.draw = function() {\n    noStroke();\n    fill(255, 200, 3);\n    ellipse(this.x, this.y, 25, 25);\n    fill(0, 0, 0);\n    textFont(\"\", 14);\n    text(\"$\", this.x - 3.1, this.y + 3.5);\n};\nvar Coins = [];\nfor (var i = 0; i < 100; i++) {  \n    Coins.push(new Coin(i * random(100, 300) + 300, random(20, 370)));\n}\n\n/** Spikes **/\n\ndraw = function() {\n    \n/** Background **/\nbackground(255, 255, 255);\n    \n/** Draw Coins **/\nfor (var i = 0; i < Coins.length; i++) {\n        Coins[i].draw();\n        Player.collision(Coins[i]);\n        Coins[i].x -= 1;\n    }\n\n/** Jump/Fall **/\n    if (keyIsPressed && keyCode === 0) {\n        Player.jump();\n        \n    } else {\n        Player.fall();\n    }\n\n/** Initially Draw Player **/\nPlayer.draw(\"left\");\n};\n",
+    "configVersion": 0,
+    "created": "2024-07-18T16:14:25.310563Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        5,
+        8
+      ],
+      [
+        9,
+        101
+      ],
+      [
+        102,
+        104
+      ],
+      [
+        105,
+        107
+      ],
+      [
+        108,
+        114
+      ],
+      [
+        118,
+        121
+      ],
+      [
+        122,
+        129
+      ],
+      [
+        137,
+        159
+      ]
+    ],
+    "id": "6430221362708480"
+  },
+  "slug": "wip-jetpack-minions",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 3,
+  "title": "WIP (Jetpack Minions)",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "WIP (Jetpack Minions)",
+  "upVoted": false,
+  "url": "/computer-programming/wip-jetpack-minions/6107045139234816",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

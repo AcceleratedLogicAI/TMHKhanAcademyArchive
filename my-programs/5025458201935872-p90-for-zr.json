@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-10-03T01:27:41.139445Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5025458201935872",
+  "imagePath": "/computer-programming/p90-for-zr/5025458201935872/5372345329238016.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNfXitT2CAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// vars\nvar gunX = 190;\nvar gunY = 200;\nvar gunScale = 1.15;\n\n// weapon\nvar drawP90Graphic = function(x, y, sc, rot) {\n    pushMatrix();\n    translate(x, y);\n    rotate(rot || 0);\n    scale(sc || 1);\n\n    stroke(42, 48, 58);\n    strokeWeight(3.5);\n    strokeJoin(ROUND);\n    strokeCap(ROUND);\n\n    // barrel\n    fill(62, 68, 80);\n    rect(65, -12, 38, 8, 1);\n\n    // muzzle\n    fill(72, 78, 92);\n    beginShape();\n    vertex(95, -18);\n    vertex(128, -18);\n    vertex(122, 2);\n    vertex(95, 2);\n    endShape(CLOSE);\n    fill(42, 48, 58);\n    rect(106, -14, 5, 12);\n\n    // buttpad\n    fill(45, 50, 62);\n    beginShape();\n    vertex(-115, -35);\n    vertex(-92, -37);\n    vertex(-90, 40);\n    vertex(-118, 35);\n    endShape(CLOSE);\n\n    // main body\n    fill(252, 250, 230);\n    beginShape();\n    vertex(-92, -37);\n    vertex(65, -35);\n    vertex(68, -12);\n    vertex(78, -12);\n    vertex(78, 22);\n    vertex(70, 22);\n    vertex(58, 48);\n    vertex(32, 52);\n    vertex(15, 38);\n    vertex(-8, 38);\n    vertex(-25, 52);\n    vertex(-62, 36);\n    vertex(-90, 40);\n    endShape(CLOSE);\n\n    // body stripes\n    fill(185, 215, 235);\n    noStroke();\n    rect(-91, 2, 168, 14);\n\n    fill(215, 245, 240);\n    beginShape();\n    vertex(-91, 16);\n    vertex(77, 16);\n    vertex(77, 22);\n    vertex(70, 22);\n    vertex(58, 48);\n    vertex(32, 52);\n    vertex(15, 38);\n    vertex(-8, 38);\n    vertex(-25, 52);\n    vertex(-62, 36);\n    vertex(-90, 40);\n    endShape(CLOSE);\n\n    // body outline\n    stroke(42, 48, 58);\n    noFill();\n    beginShape();\n    vertex(-92, -37);\n    vertex(65, -35);\n    vertex(68, -12);\n    vertex(78, -12);\n    vertex(78, 22);\n    vertex(70, 22);\n    vertex(58, 48);\n    vertex(32, 52);\n    vertex(15, 38);\n    vertex(-8, 38);\n    vertex(-25, 52);\n    vertex(-62, 36);\n    vertex(-90, 40);\n    endShape(CLOSE);\n\n    // body slot\n    fill(42, 48, 58);\n    rect(-35, -25, 45, 3, 2);\n\n    // rear grip cutout\n    fill(240, 243, 246);\n    beginShape();\n    vertex(-32, 22);\n    vertex(-8, 22);\n    vertex(-5, 38);\n    vertex(-20, 42);\n    vertex(-35, 32);\n    endShape(CLOSE);\n\n    // front grip cutout\n    fill(240, 243, 246);\n    rect(8, 20, 28, 16, 6);\n\n    // trigger\n    fill(42, 48, 58);\n    rect(12, 22, 6, 12, 2);\n\n    // optic handle base\n    fill(65, 70, 82);\n    beginShape();\n    vertex(-12, -35);\n    vertex(0, -60);\n    vertex(72, -60);\n    vertex(82, -22);\n    vertex(82, -5);\n    vertex(68, -5);\n    vertex(68, -35);\n    endShape(CLOSE);\n\n    // handle window\n    fill(240, 243, 246);\n    beginShape();\n    vertex(12, -48);\n    vertex(60, -48);\n    vertex(62, -28);\n    vertex(12, -28);\n    endShape(CLOSE);\n\n    // magazine block\n    fill(45, 50, 62);\n    rect(20, -25, 50, 20, 2);\n\n    // sight slot\n    fill(35, 38, 45);\n    rect(68, -38, 4, 12, 1);\n\n\n    popMatrix();\n};\n\n// render\ndraw = function() {\n    background(240, 243, 246);\n\n    // angle\n    var angle = 0;\n    drawP90Graphic(gunX, gunY, gunScale, angle);\n};",
+    "configVersion": 4,
+    "created": "2026-10-03T01:29:04.885363Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5372345329238016"
+  },
+  "slug": "p90-for-zr",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "P90 for ZR",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "P90 for ZR",
+  "upVoted": false,
+  "url": "/computer-programming/p90-for-zr/5025458201935872",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

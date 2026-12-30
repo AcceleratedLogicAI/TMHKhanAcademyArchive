@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-01T19:42:03.958361Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5777771252891648",
+  "imagePath": "/computer-programming/survivio-kill-bill-252/5777771252891648/6488822617423872.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2Yo9uhCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "draw = function() {\n// The Background\nbackground(49, 194, 0);\n// The Body\npushMatrix();\ntranslate(209, 150);\nnoStroke();\nfill(248, 197, 116);\nellipse(200, 220, 100, 100);\n// The Gun\nstrokeWeight(5);\nstroke(0, 0, 0);\nfill(0, 128, 128);\nellipse(213, 303, 28, 106);\n// The Rect\nfill(2, 90, 184);\nrect(187, 337, 48, 20, 20);\n// The Point\nfill(0, 0, 0);\ntriangle(225, 358, 204, 358, 214.5, 425);\n// The Hands\nfill(248, 197, 116);\nellipse(231, 276, 30, 30);\nellipse(204, 330, 30, 30);\npopMatrix();\n/**The Gun**/\nfill(0, 0, 0);\nvar gun = function(rotat, x, y){\npushMatrix();\nrotate(rotat);\nfill(0, 0, 0);\n// The Counterbalance\nnoFill();\nstrokeWeight(5);\nstroke(0, 0, 0);\nfill(0, 0, 0);\n// The Scope\nrect(252, 58, 10, 20);\nrect(252, 58, 33, 10, 20);\n// The Top\nrect(151, 76, 342, 37);\n// The Back\nrect(185, 93, 30, 109, 20);\n// The Trigger\nrect(248, 111, 10, 40);\nrect(220, 141, 25, 10);\nrect(238, 116, 2, 15);\n// The White Things\nfill(255, 255, 255);\nrect(477, 78, 15, 15);\nrect(459, 92, 15, 15);\nrect(443, 78, 15, 15);\n};\ngun(0, 168, 116);\nif (mouseIsPressed){\n// The Red Thing\nfill(255, 0, 0, 20);\nstroke(224, 0, 0, 20);\nquad(283, 65, 283, 56, 610, 20, 610, 76);}\n};\n",
+    "configVersion": 4,
+    "created": "2021-06-01T19:43:18.754931Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "6488822617423872"
+  },
+  "slug": "survivio-kill-bill-252",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Surviv.io Kill Bill 252",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Surviv.io Kill Bill 252",
+  "upVoted": false,
+  "url": "/computer-programming/survivio-kill-bill-252/5777771252891648",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

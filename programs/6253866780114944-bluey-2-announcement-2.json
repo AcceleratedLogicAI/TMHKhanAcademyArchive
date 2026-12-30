@@ -1,0 +1,81 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-22T21:35:41.414621Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_68859322444115567573661",
+    "kaid": "kaid_68859322444115567573661",
+    "nickname": "RomanStarCoder ⭐",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/RomanNoodlez12/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6253866780114944",
+  "imagePath": "/computer-programming/bluey-2-announcement-2/6253866780114944/5234496826163200.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJufvfuNCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n * \n * Recently I've been online and working on BTC2\n * but I want people to be more aware of it so I'm starting the Hashtag #Bluey2 or #BlueyTheCircle2\n * I think the game should be wide known because it could be the biggest (PJS) game ever\n * Man this game takes alot, if you want to help then you can go to the thread below that says HELP THREAD\n * The DLC is most likely coming around after BTC3A is finished (The game will possibly be split into 3 parts)\n * Yes another demo is possibly coming on the 24th, could introduce slopes, gimmicks, more redesigned levels and enemies!\n * \n * but still, are you up 2 it? are you up 2 the challenge?\n * \n * Bluey The Circle 2 (actual trademark pending)\n * \n * Also heres a statement for the future of BTC:\n * after Bluey 3 is possibly a state of dormancy for the games for now, there could be spin-off games or possibly a prequel game but due to the consistency of the games so far, its possible for more BTC games for the future, maybe outside of the platformer realm, the 2D realm...\n * Heres a demo video on youtube and 3 screenshots:\n * https://www.youtube.com/watch?v=sDn1QWCYkOk\n * https://i.sstatic.net/oTFSZfEA.png\n * https://i.sstatic.net/A2nJU1B8.png\n * https://i.sstatic.net/wjmkynPY.png\n * \n * \n * \n * \n * \n \n \n \n \n \n \n \n \n \n **/\nenableContextMenu();\nsmooth();\nvar bluY = 0;\nvar blueRot = 0;\nvar boltyX = 700;\nvar boltRot = 0;\nvar x = -100;\nvar y = 100;\nvar cblue = (4, 199, 4);\n\nnoStroke();\nvar bluey = function(x, y, scaley){\n    noStroke();\n    pushMatrix();\n    translate(100, bluY);\n    scale(scaley);\n    rotate(blueRot);\n    fill(4, 4, 209);\n    ellipse(x + 0, y + 0, 90, 90);\n    fill(255, 255, 255);\n    ellipse(x + -20, y + -10, 30, 30);\n    ellipse(x + 20, y + -10, 30, 30);\n    fill(0);\n    ellipse(x + -20, y + -10, 15, 15);\n    ellipse(x + 20, y + -10, 15, 15);\n    fill(0, 221, 255);\n    ellipse(x + 0, y + 10, 20, 20);\n    fill(255, 0, 0);\n    arc(x + 10, y + 21, 40, 40, 3, 150);\n    if(frameCount%300 < 30){\n        fill(4, 4, 209);\n        ellipse(x + -20, -10, 30, 30);\n        ellipse(x + 20, -10, 30, 30);\n        \n    }\n    popMatrix();\n};\nvar bolty = function(x, y, scaley){\n    pushMatrix();\n    scale(scaley);\n    translate(boltyX, 555);\n    rotate(boltRot);\n    fill(25, 168, 168);\n    ellipse(x + 395, y + 400, 90, 90);\n    fill(50, 235, 235);\n    ellipse(x + 395, y + 400, 90, 85);\nfill(25, 168, 168);\ntriangle(x + 383, y + 410, x + 388, y + 355, x + 397, y + 390);\ntriangle(x + 392, y + 390, x + 404, y + 370, x + 398, y + 440);\nfill(248, 255, 41);\ntriangle(x + 385, y + 410, x + 390, y + 355, x + 395, y + 390);\ntriangle(x + 395, y + 390, x + 406, y + 370, x + 400, y + 440);\nfill(255, 255, 255);\nellipse(x + 370, y + 400, 30, 20);\nellipse(x + 420, y + 400, 30,20);\nfill(25, 168, 168);\nellipse(x + 370, y + 401, 15, 15);\nellipse(x + 420, y + 401, 15, 15);\nfill(0, 0, 0);\nellipse(x + 370, y + 399, 15, 15);\nellipse(x + 420, y + 399, 15, 15);\nnoFill();\nstroke(0, 0, 0);\narc(x + 380, y + 420, 20, 20, 30, 180);\nif(frameCount%300 < 30){\n        stroke(50, 235, 235);\n        fill(50, 235, 235);\n        ellipse(x + 370, y + 399, 30, 20);\n        ellipse(x + 420, y + 399, 30, 20);\n        \n    }\n    popMatrix();\n    \n    \n};\n\nvar shadowtext = function(message, x, y, color, size, font){\n    fill(0, 0, 255);\n    textSize(size);\n    textFont(createFont(font));\n    text(message, x, y);\n    fill(10, 206, 245);\n    text(message, x - 2, y - 2);\n    fill(255);\n    text(message, x - 3, y - 3);\n    \n};\n\nvar main = function(){\nvar squareNum = 5;\n    var squareSize = width/squareNum + 1.2;\n    var squareColor = [color(4, 4, 209), color(50, 235, 235)];\n    var currentCol = 0;\n    noStroke();\n    for (var i = 0; i < squareNum; i++) {\n        for (var j = 0; j < squareNum; j++) {\n            fill(squareColor[currentCol]);\n            rect(i * squareSize, j * squareSize, squareSize, squareSize);\n            currentCol++;\n            if(currentCol> 1){\n                currentCol = 0;\n            }\n        }    \n    }\n\nbluey(x, 45, 3);\nbolty(boltyX - 300, -825, 3);\n\nx = x + 3;\nboltyX = boltyX - 3;\n\nif(x > 1300){\n    x  = -3;\n}\nif(boltyX  <  -1300){\n    boltyX = +3;\n}\nshadowtext(\"2\", 320, 130, 40, 170, \"\");\nshadowtext(\"Bluey The Circle\", 100, 100, cblue, 50, \"Impact Bold\");\nshadowtext(\"Support the games upcoming release by putting #Bluey2 in your bio\\n, it helps alot knowing others are in on the project. The game is almost at its next\\n demo coming around September or my birthday! (24th) The games levels are:\\n Emerald Expanse zone,\\n Rumble/Rigid Rock zone,\\nMechanical Madness zone,\\nDusty Desert zone,\\nWorking Woods zone,\\nCasino Central zone,\\n Aluminum Acropolis zone,\\n Teal Trench zone,\\nIsolated Icebergs zone,\\n Submerged Seaweed zone,\\n Sky-opils zone,\\nDeath Cube zone\\n\", 10, 150, 4, 17, \"\"); \n\nnoStroke();\nfill(0, 102, 255, 100);\nrect(250, 210, 400, 400);\n\nshadowtext(\"Other stuff in the game includes:\\nTime Attack - race the clock and beat others!\\nChallenges - Are you rad enough to beat these!\\n Extra Game Modes - BTC1, requested modes\\n Exra Levels - unlockable extra levels from other games\\n Sprite Mode - pefer BTC1 Bluey over 2? try this!\\n Window mode - want the same powerups?\\n Object Sprite - want custom object sprites?\\n Title Card mode - BTC1, BTC2, BTC3 title cards\\n Unlockable Characters - Cubio, Circland, etc\", 250, 250, 4, 17, \"\");\n\nshadowtext(\"DLC and other coming soon!\", 50, 550, 40, 37, \"\");\nshadowtext(\"DLC will include: BTC3 levels (half 1), a aftermath mode with harder levels and different palletes, new playable character(s)\", 50, 570, 40, 10, \"\");\n\nfill(36, 36, 36);\ntextSize(40);\ntextFont(createFont(\"Kristen ITC\"));\ntext(\"Are you up            it?\", 100, 130);\n\n\n\n\n\n\n};\n\ndraw = function() {\n    main();\n    /*\n    fill(0);\n    text(x, 300, 300);\n    text(boltyX, 300, 350);\n    */\n};\n\n",
+    "configVersion": 4,
+    "created": "2024-08-22T21:36:21.336437Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        46,
+        71
+      ],
+      [
+        72,
+        109
+      ],
+      [
+        111,
+        121
+      ],
+      [
+        123,
+        175
+      ],
+      [
+        177,
+        184
+      ]
+    ],
+    "id": "5234496826163200"
+  },
+  "slug": "bluey-2-announcement-2",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 9,
+  "title": "Bluey 2 Announcement 2",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Bluey 2 Announcement 2",
+  "upVoted": false,
+  "url": "/computer-programming/bluey-2-announcement-2/6253866780114944",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

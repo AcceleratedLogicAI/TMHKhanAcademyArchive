@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-10-19T20:43:53.158896Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_89762729095028357607883",
+    "kaid": "kaid_89762729095028357607883",
+    "nickname": "Timothy Kostenko Productions",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/TimothyKPro/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5390112573669376",
+  "imagePath": "/computer-programming/oldhurricane-times-1026-just-released/5390112573669376/5634920701542400.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIOK9sjJCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "  background(255, 255, 255);\n  textFont(createFont(\"Blackadder ITC\"));\n  fill(0, 0, 0);\n  textSize(44);\n  text(\"Hurricane Times\",173,50);\n    textSize(13);\n      textFont(createFont(\"arial\"));\n  text(\"Published at\\n10/26/2021\",472,33);\n    text(\"                   Writer:\\n Timothy Kostenko Productions\",-1,33);\n  rect(178,55,243,1);\n  textSize(20);\n    text(\"What Rude Words/Rude Activity Can Do To This Community\",31,107);\n      textSize(13);\n    text(\"                     Have you ever wondered why many great coders just\\n                                          leave Khan Academy?\\n                   Have You ever wondered why many projects disappear?\\nThe main reason Is that many don't give support, instead, for the people that worked alot,\\n               and are not that good at coding yet, people give mean words,\\nalso, if you noticed, there was many coders that lost their projects, i was one of them,\\n              if you can not do what you claim, then at least say that it was a wip,\\n                    You will help out this community, and please do not hack,\\n                                 or anything that will be hurtful for Khan. \\n\\n\\n Thank you for reading this, and forgive us for late release, and have a good weekend,\\n                                       see you on next monday!\",67,143);",
+    "configVersion": 4,
+    "created": "2021-11-01T21:04:39.707413Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5634920701542400"
+  },
+  "slug": "oldhurricane-times-1026-just-released",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 9,
+  "title": "{OLD}Hurricane Times, 10/26 Just released. ",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "{OLD}Hurricane Times, 10/26 Just released. ",
+  "upVoted": false,
+  "url": "/computer-programming/oldhurricane-times-1026-just-released/5390112573669376",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

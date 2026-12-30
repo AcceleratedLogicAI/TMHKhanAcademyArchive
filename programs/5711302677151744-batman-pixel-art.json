@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-06T20:29:18.107413Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_422311900407411474365414",
+    "kaid": "kaid_422311900407411474365414",
+    "nickname": "aisk8kid  # \\ (0.0) /",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/aisk8kid/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5711302677151744",
+  "imagePath": "/computer-programming/batman-pixel-art/5711302677151744/5796025436913664.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJu65MySCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//07/06/2024 Programmed By Adin\n//Subscribe: https://www.khanacademy.org/computer-programming/my-subpage/6583721725313024\n\nbackground(70);\n\nvar x = -9;\n\nvar y = 98;\n\nvar pixelSize =  5.5;\n\nvar batman = [\n    \n    \n    \"---------------------------ga-----------------ga\",\n    \"--------------------------gaea---------------gaea\",\n    \"--------------------------gaea---------------gaea\",\n    \"-------------------------gaeada-------------gaeada\",\n    \"------------------------gaeadaaa-----------gaeadaaa\",\n    \"------------------------gaeadaaa-----------gaeadaaa\",\n    \"-----------------------gaeadaaaaaa-------gaeadaaaaaa\",\n    \"-----------------------gaeadaaaaaaaa---gaeadaaaaaaaa\",\n    \"----------------------gaeadaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"----------------------gaeadaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"---------------------gaeadaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"---------------------gaeadaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"---------------------gaeadaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"---------------------gaeadaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"---------------------gaeadaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"---------------------gaeadaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"---------------------gaeadaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"---------------------gaeadaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"---------------------gaeadaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"---------------------gaeadaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"---------------------gaeaaddaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"---------------------gaeaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"---------------------gaeaabbbjjaaaaaaaaaaaaabbbjjaaaaa\",\n    \"---------------------geaabkbbbjjjaaeaaaaaabbkbbbjjaaaa\",\n    \"---------------------geabbbbbbbbjjaaeaaaabbbbbbbbjjaaa\",\n    \"---------------------geaabbbbbjjjaaeedaaaabbbbbbjjaaaa\",\n    \"---------------------gaeaabbjjjaaaaeeedaaaaabbjjjaaaaa\",\n    \"---------------------gaeaaaaaaaaaaeeeeaaaaaaaaaaaaaaaa\",\n    \"---------------------gaaeadaaaaaaaegeedaaaaaaaaaaaaaaa\",\n    \"----------------------gaeaadaaaaaeegeedaaadaaaaaaaaaa\",\n    \"----------------------gaeeeadaadeegggeaaaaadaaaaaaaaa\",\n    \"----------------------gaeehhhhcceeeegedaaaaiiiiiiaaaa\",\n    \"----------------------gahhhcccccccceeedahiiiihihiiiaa\",\n    \"----------------------gahccccccccccchhhhihhhhhhhhhiaa\",\n    \"-----------------------ghcccccccccccccccchchchchhiia\",\n    \"-----------------------ghccccccccccccccccccccchchhia\",\n    \"-----------------------ghcccccccccccccccccccccchhiia\",\n    \"-----------------------ghccccccccccccccccccccccchhia\",\n    \"-----------------------gccccccccccccccccccccchchhiia\",\n    \"----------------------gacccccccccccccccccccccchchhiaa\",\n    \"---------------------gaeccccccccccccccccccccccchhiiaaa\",\n    \"-------------------ggeadccccccccccccccccccccchchihiaaaaa\",\n    \"---------------ggeadaaaaccccccccccccccccchchchihiiiaaaaaaaaa\",\n    \"---------gggggggadaaaaaaaacccccccccccccchhhhihiiiaaaaaaaaaaaaaaaaa\",\n    \"------gggeadaaaaaaaaaaaaaaaacccccccccchhhhiiiiiaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"---ggeadaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"--geadaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"-geadaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"-geadaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"-geadaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"-geadaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"-geadaaaaaaaaaaaaaaaaaaaaaakaaaaaaakaakaaaaaaakaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"-geadaaaaaaaaaaaaaaaaaaaaaaakkaaaaaakkaaaaaakkaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"-geadaaaaaaaaaaaaaaaaaaaaaakkkkkaaakkkkaaakkkkkaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"-geadaaaaaaaaaaaaaaaaaaaaakkkkkkkkkkkkkkkkkkkkkkaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n  \n];\n\nvar colors = {\n\n    \"a\": color(0, 0, 0),\n    \n    \"b\": color(255, 255, 255),\n    \n    \"c\": color(200, 150, 100),\n    \n    \"d\": color(50, 50, 50),\n    \n    \"e\": color(100, 100, 100),\n    \n    \"f\": color(255, 255, 255),\n    \n    \"g\": color(140, 140, 140),\n    \n    \"h\": color(180, 130, 80),\n    \n    \"i\": color(160, 110, 60),\n    \n    \"j\": color(200, 200, 200),\n    \n    \"k\": color(255, 255, 0)\n\n};\n\nfor (var X = 0; X < batman.length; X++) {\n        \n        for (var Y = 0; Y < batman[X].length; Y++) {\n            \n            var drawBatman = batman[X][Y];\n            \n            if (drawBatman !== \"-\") {\n                \n                noStroke();\n                \n                fill(colors[drawBatman]);\n                \n                rect(x + Y * pixelSize, y + X * pixelSize, pixelSize, pixelSize);\n                \n            }\n            \n        }\n            \n    }\n    \nfill(0, 0, 0, 150);\n//rect(0, 0, 400, 400);\n\n//13th on the hot list!!",
+    "configVersion": 0,
+    "created": "2024-07-07T16:21:43.853595Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5796025436913664"
+  },
+  "slug": "batman-pixel-art",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 7,
+  "title": "Batman Pixel Art",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Batman Pixel Art",
+  "upVoted": false,
+  "url": "/computer-programming/batman-pixel-art/5711302677151744",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

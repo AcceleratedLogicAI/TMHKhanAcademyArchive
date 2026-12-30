@@ -1,0 +1,69 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-02-15T20:29:45.555115Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_460330406411328152379375",
+    "kaid": "kaid_460330406411328152379375",
+    "nickname": "Captain Longtreader",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/ThornSeaclaw/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4529575997521920",
+  "imagePath": "/computer-programming/logos-plus/4529575997521920/6158666465067008.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMPCgfSFCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/*\nApply in the thread below to have me make you your own custom logo!\nJust follow the instructions and fill out the form and I'll add you to the list!\n\nPayment: Subscription to me suggested. Nothing required. :)\n*/\n\n\nvar w = 400;\n\nvar Particles = function(x, y){\n    \nthis.circ = 2;//rect or circle change to true or false\n\nthis.x = x;\nthis.y = y;\n\nthis.xs = random(-2, 2);\nthis.ys = random(-4, 0);\n\nthis.o = 300;\n\nthis.rot = 0;\n\nthis.w = 100;\n\nthis.live = true;\n\n\n};\n\nParticles.prototype.run = function(){\ntextSize(30);\n\nthis.x+=this.xs;\nthis.y+=this.ys;\n\nnoStroke();\n\nthis.w-=0.9;\n\nif(this.circ===2){\n    rectMode(CENTER);\n    \n    pushMatrix();\n    \n    translate(this.x, this.y);\n    rotate(this.rot);\n    \n    fill(255, 34, 0, this.o);\n    rect(0, 0, this.w, this.w);\n    \n    popMatrix();\n    \n    this.rot+=this.ys*this.xs;\n    \n    this.o-=5;\n    this.w-=0.6;\n    \n    if(this.o<=0){\n        this.live = false;\n    }\n}\n\n};\n\nvar parts = [];\n\nvar x = 400;\n\ndraw = function() {\n    background(0);\n    \n    textAlign(CENTER, CENTER);\n    textFont(createFont(\"Trebuchet MS Italic\"));\n    \n    parts.push(new Particles(random(0, 400), 444));\n    \n    for(var i = parts.length-1; i>0; i--){\n        parts[i].run();\n        \n        \n        \n        if(parts[i].live===false){\n            parts.splice(i, 1);\n        }\n        \n        \n    }\n    fill(255);\n    rectMode(CORNER);\n    rect(x, 130, 800, 50);\n    fill(0, 230+sin(frameCount*12)*150);\n    textSize(31);\n    \n    translate(200, 151);\n    rotate(0+sin(frameCount*150));\n    text(\"Captain Longtreader\", 0, 0);\n    resetMatrix();\n    \n    textFont(createFont(\"Trebuchet MS Bold\"));\n    translate(200, 229);\n    rotate(-3);\n    textSize(50);\n    fill(255);\n    text(\"Logos+\", 0, 0);\n    resetMatrix();\n    textFont(createFont(\"Trebuchet MS Italic\"));\n    \n    fill(255);\n    textSize(17);\n    text(\"Follow the instructions in the thread below\\nand sign up for a custom logo !\", 200, 376);\n    x-=10;\n    \n    if(x<-800){\n        x = 400;\n    }\n};\n",
+    "configVersion": 4,
+    "created": "2022-05-03T16:23:55.934385Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        10,
+        29
+      ],
+      [
+        31,
+        64
+      ]
+    ],
+    "id": "6158666465067008"
+  },
+  "slug": "logos-plus",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 32,
+  "title": "Logos Plus",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Logos Plus",
+  "upVoted": false,
+  "url": "/computer-programming/logos-plus/4529575997521920",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

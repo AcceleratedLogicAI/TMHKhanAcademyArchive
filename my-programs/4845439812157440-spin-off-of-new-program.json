@@ -1,0 +1,70 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-07-14T22:56:57.736899Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4845439812157440",
+  "imagePath": "/computer-programming/spin-off-of-new-program/4845439812157440/4919634617221120.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKP27dzNCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "New program",
+    "url": "/computer-programming/new-program/5368530055675904"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\nvar kitchen = function(x, y, s){\n    pushMatrix();\n    translate(x, y);\n    scale(s);\n// The Functions\nvar stove = function(cx, cy, s){\n// The Tabletop\npushMatrix();\nscale(s);\nstroke(0, 0, 0);\nstrokeWeight(5);\nfill(255, 255, 255);\nrect(cx + 294, cy + 225, 150, 150, 20);\n// The Plates\nellipse(cx + 405, cy + 340, 60, 60);\nellipse(cx + 405, cy + 340, 40, 40);\nellipse(cx + 331, cy + 340, 60, 60);\nellipse(cx + 331, cy + 340, 40, 40);\nellipse(cx + 331, cy + 266, 60, 60);\nellipse(cx + 331, cy + 266, 40, 40);\nellipse(cx + 405, cy + 266, 60, 60);\nellipse(cx + 405, cy + 266, 40, 40);\npopMatrix();\n\n};\n// The Stoves\nstove(180, 397, 0.7);\nstove(149, 91, 0.7);  \n// The Table\nfill(117, 117, 117);\nrect(156, 220, 150, 100, 20);\n// The Sink\nrect(177, 441, 150, 100, 20);\nfill(0, 225, 255);\nnoStroke();\nstroke(0, 0, 0);\nstrokeWeight(3);\nrect(257, 455, 60, 80, 20);\nrect(185, 455, 60, 80, 20);\n// The Knife\npushMatrix();\ntranslate(177, 178);\nfill(82, 75, 82);\nrect(20, 105, 10, 20);\nfill(161, 161, 161);\ntriangle(12, 104, 33, 104, 28, 60);\npopMatrix();\npopMatrix();\n};\nkitchen(0, 0, 0.5);\n\n",
+    "configVersion": 4,
+    "created": "2022-07-14T23:00:22.479646Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        1,
+        49
+      ]
+    ],
+    "id": "4919634617221120"
+  },
+  "slug": "spin-off-of-new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"New program\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"New program\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-new-program/4845439812157440",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

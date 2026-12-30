@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-28T11:12:33.859352Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_3563621891021365862686148",
+    "kaid": "kaid_3563621891021365862686148",
+    "nickname": "YA",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/yaako/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4979958494969856",
+  "imagePath": "/computer-programming/bouncing-ball-i-genarated/4979958494969856/4676014321352704.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNuI76fsCAw",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n<html>\n    <head>\n        <title>Bouncing Ball ΑI genarated</title>\n        \n    </head>\n    <body>\n        <!--the canvas the js uses-->\n        <canvas id=\"myCanvas\" width=\"400\" height=\"300\" style=\"border:black double;\"></canvas>\n        <p>DO NOT CLICK RELOAD! If you want it to restart, CTRL+R instead!</p>\n        <script>\n        //consts\n        const canvas = document.getElementById('myCanvas');\n        const ctx = canvas.getContext('2d');\n        //vars\n        let x = canvas.width / 2;\n        let y = canvas.height - 30;\n        let dx = 2;\n        let dy = -2;\n        //draw\n        function draw() {\n            //display movement\n            ctx.clearRect(0, 0, canvas.width, canvas.height);\n            ctx.beginPath();\n            ctx.arc(x, y, \n         20, 0, 2 * Math.PI);\n            ctx.fillStyle = \"#0095DD\";\n            ctx.fill();\n            ctx.closePath();\n            \n            //velocity\n            x += dx;\n            y += dy;\n        \n            //collision check\n            if (x + 20 > canvas.width || x - 20 < 0) {\n                dx = -dx;\n            }\n            if (y + 20 > canvas.height || y - 20 < 0) {\n                dy = -dy;\n            }\n        }\n        \n        //repeat the draw function\n        setInterval(draw, 10);\n        </script>\n    </body>\n</html>\n",
+    "configVersion": 4,
+    "created": "2024-09-03T09:39:01.851624Z",
+    "editorType": "webpage",
+    "folds": [],
+    "id": "4676014321352704"
+  },
+  "slug": "bouncing-ball-i-genarated",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 8,
+  "title": "Bouncing Ball ΑI genarated",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Bouncing Ball ΑI genarated",
+  "upVoted": false,
+  "url": "/computer-programming/bouncing-ball-i-genarated/4979958494969856",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

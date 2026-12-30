@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-01T18:15:46.70125Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_129418452945784218016000",
+    "kaid": "kaid_129418452945784218016000",
+    "nickname": "Julian Wu",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/julianyjwu/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4540581294325760",
+  "imagePath": "/computer-programming/ammo-crate-survivio/4540581294325760/5411160897568768.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP24p7SICAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var drawAmmoCrate = function(x, y, s, r, type){\n    pushMatrix();\n    translate(x, y);\n    scale(s);\n    rotate(r);\n    \n    if(type === 0){\n        pushMatrix();\n        \n        stroke(25, 25, 25);\n        strokeWeight(9);\n    \n        rectMode(CENTER);\n        \n        fill(102, 51, 0);\n        rect(-138, 0, 76, 220);\n        rect(-46, 0, 76, 220);\n        rect(46, 0, 76, 220);\n        rect(138, 0, 76, 220);\n        \n        rect(0, -55, 367, 75);\n        rect(0, 55, 367, 75);\n        \n        strokeWeight(11);\n        fill(83, 112, 84);\n        rect(0, 0, 316, 154, 42);\n        \n        strokeWeight(8);\n        fill(137, 167, 138);\n        rect(-96, 0, 19, 92, 42);\n        rect(-32, 0, 19, 92, 42);\n        rect(32, 0, 19, 92, 42);\n        rect(96, 0, 19, 92, 42);\n        \n        popMatrix();\n    }\n    else if(type === 1){\n        pushMatrix();\n        translate(0, -82);\n        \n        stroke(25, 25, 25);\n        strokeWeight(9);\n    \n        rectMode(CORNER);\n        \n        fill(102, 51, 0);\n        rect(-175, -100, 76, 364);\n        rect(-84, -100, 76, 364);\n        rect(7, -100, 76, 364);\n        rect(98, -100, 76, 364);\n        \n        \n        rectMode(CENTER);\n        rect(0, -27, 367, 75);\n        rect(0, 81, 367, 75);\n        rect(0, 191, 367, 75);\n        \n        strokeWeight(11);\n        fill(83, 112, 84);\n        rect(0, 0, 316, 154, 42);\n        \n        strokeWeight(8);\n        fill(137, 167, 138);\n        rect(-96, 0, 19, 92, 42);\n        rect(-32, 0, 19, 92, 42);\n        rect(32, 0, 19, 92, 42);\n        rect(96, 0, 19, 92, 42);\n        \n        translate(0, 164);\n        strokeWeight(11);\n        fill(83, 112, 84);\n        rect(0, 0, 316, 154, 42);\n        \n        strokeWeight(8);\n        fill(137, 167, 138);\n        rect(-96, 0, 19, 92, 42);\n        rect(-32, 0, 19, 92, 42);\n        rect(32, 0, 19, 92, 42);\n        rect(96, 0, 19, 92, 42);\n        popMatrix();\n    }\n    \n    rectMode(CORNER);\n    popMatrix();\n};\n\ndrawAmmoCrate(200, 105, 0.6, 0, 0);\ndrawAmmoCrate(200, 290, 0.4, 0, 1);\n",
+    "configVersion": 4,
+    "created": "2021-06-01T19:22:16.523906Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5411160897568768"
+  },
+  "slug": "ammo-crate-survivio",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "Ammo Crate (Surviv.io)",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Ammo Crate (Surviv.io)",
+  "upVoted": false,
+  "url": "/computer-programming/ammo-crate-survivio/4540581294325760",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

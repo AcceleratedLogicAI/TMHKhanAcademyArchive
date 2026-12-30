@@ -1,0 +1,77 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-10-29T00:23:07.988159Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5310640872800256",
+  "imagePath": "/computer-programming/new-program/5310640872800256/6435259772092416.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIP2_r-3CQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Oct 28/ 2021\n// The Variables\nvar scene = \"title\";\n// The Non-button stuff\nvar pigColor = color(255, 140, 150);\nvar pigHealth = 5;// Can someone tell me a pig's health?\n// 1\nvar btn1y = 300;\nvar btn1x = 200;\nvar btn1w = 80;\nvar btn1h = 40;\n// 2\nvar btn2x = 270;\nvar btn2y = 280;\nvar btn2w = 40;\nvar btn2h = 40;\n// 3\nvar btn3x = 200;\nvar btn3y = 330;\nvar btn3w = 20;\nvar btn3h = 40;\n// 4\nvar btn4x = 260;\nvar btn4y = 330;\nvar btn4w = 20;\nvar btn4h = 40;\ndraw = function() {\n\n// Background\nbackground(255, 255, 255);\nif (mouseIsPressed && mouseX >= btn1x && mouseX <= btn1x + btn1w && mouseY <= btn1y + btn1h && mouseY >= btn1y){\npigColor = color(255, 0, 0);\n\n}\n\nif (mouseIsPressed && mouseX >= btn2x && mouseX <= btn2x + btn2w && mouseY <= btn2y + btn2h && mouseY >= btn2y){\npigColor = color(255, 0, 0);\n\n}\nif (mouseIsPressed && mouseX >= btn3x && mouseX <= btn3x + btn3w && mouseY <= btn3y + btn3h && mouseY >= btn3y){\npigColor = color(255, 0, 0);\n\n}\n\nif (mouseIsPressed && mouseX >= btn4x && mouseX <= btn4x + btn4w && mouseY <= btn4y + btn4h && mouseY >= btn4y){\npigColor = color(255, 0, 0);\n\n}\nelse {pigColor = color(255, 140, 150);}\n// Body\nnoStroke();\nfill(pigColor);\nrect(btn1x, btn1y, btn1w, btn1h);\n// Head\nrect(btn2x, btn2y, btn2w, btn2h);\n// Back leg\nrect(btn3x, btn3y, btn3w, btn3h);\n// Front Leg\nrect(btn4x, btn4y, btn4w, btn4h);\n// Eye\n// White\nfill(255, 255, 255);\nrect(btn4x + 25, btn4y - 40, 10, 5);\n// Black\nfill(0, 0, 0);\nrect(btn4x + 35, btn4y - 40, 5, 5);\ntext(pigHealth, 20, 20);\n};\n",
+    "configVersion": 4,
+    "created": "2021-10-29T01:00:39.279847Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        30,
+        33
+      ],
+      [
+        35,
+        38
+      ],
+      [
+        39,
+        42
+      ],
+      [
+        44,
+        47
+      ]
+    ],
+    "id": "6435259772092416"
+  },
+  "slug": "new-program",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/5310640872800256",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-10-25T13:28:57.017637Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4848818840256512",
+  "imagePath": "/computer-programming/acceleratedlogic-relay/4848818840256512/5285308313485312.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgLfkmb_OCAw",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><title>AcceleratedLogic Relay</title><style>body{font:16px Arial;padding:18px;background:#101827;color:#eef5ff}button{padding:12px 16px;margin-right:8px;border:0;border-radius:8px;background:#69e0bb;font-weight:bold}#status{margin-top:14px;padding:12px;background:#22334a;border-radius:8px;white-space:pre-wrap}</style></head><body><h2>Cloudflare Durable Object room test</h2><button id=\"join\">Join current host</button><button id=\"host\">Start a new host</button><div id=\"status\">Waiting for the existing host. Room: ka-arena-7c12</div><script>\nvar RELAY=\"https://relay.acceleratedlogicai.com/relay\";\nvar RELAY_ORIGIN=\"https://relay.acceleratedlogicai.com\";\nvar ROOM=\"ka-arena-7c12\";\nvar statusBox=document.getElementById(\"status\");\nfunction openRelay(action){var url=RELAY+\"?action=\"+encodeURIComponent(action)+\"&room=\"+encodeURIComponent(ROOM);var name=action===\"create\"?\"arena-relay\":\"arena-relay-join\";var popup=window.open(url,name,\"width=420,height=320\");statusBox.textContent=popup?\"Opened \"+action+\" popup.\":\"Popup blocked.\";}\ndocument.getElementById(\"join\").onclick=function(){openRelay(\"join\");};\ndocument.getElementById(\"host\").onclick=function(){openRelay(\"create\");};\nwindow.addEventListener(\"message\",function(event){if(event.origin!==RELAY_ORIGIN)return;var msg=event.data||{};if(msg.room&&msg.room!==ROOM)return;if(msg.type===\"relay_event\"&&msg.peerEvent===\"room_created\"){statusBox.textContent=\"Host connected to the room.\";event.source.postMessage({type:\"set_name\",room:ROOM,name:\"Test Host\"},RELAY_ORIGIN);return;}if(msg.type===\"relay_event\"&&msg.peerEvent===\"connected\"){statusBox.textContent=\"Second player connected; sending a test packet...\";event.source.postMessage({type:\"set_name\",room:ROOM,name:\"Test Joiner\"},RELAY_ORIGIN);event.source.postMessage({type:\"chat_send\",room:ROOM,name:\"Test Joiner\",senderId:\"joiner-test\",text:\"cloudflare-relay-probe\",timestamp:Date.now()},RELAY_ORIGIN);return;}if(msg.type===\"relay_event\"&&msg.peerEvent===\"user_list\"){var count=(msg.users||[]).length;statusBox.textContent=\"Room has \"+count+\" player(s).\";return;}if(msg.type===\"relay_event\"&&msg.peerEvent===\"error\"){statusBox.textContent=\"Relay error: \"+(msg.detail||\"unknown error\");return;}if(msg.type===\"chat\"&&msg.room===ROOM&&msg.text===\"cloudflare-relay-probe\"){statusBox.textContent=\"PASS: Khan Academy bridged two players through the Cloudflare Durable Object.\";}});\n</script></body></html>",
+    "configVersion": 0,
+    "created": "2026-10-25T13:33:48.787624Z",
+    "editorType": "webpage",
+    "folds": [],
+    "id": "5285308313485312"
+  },
+  "slug": "acceleratedlogic-relay",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "AcceleratedLogic Relay",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "AcceleratedLogic Relay",
+  "upVoted": false,
+  "url": "/computer-programming/acceleratedlogic-relay/4848818840256512",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

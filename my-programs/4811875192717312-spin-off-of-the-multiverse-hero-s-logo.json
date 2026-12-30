@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-02-13T16:30:55.133742Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4811875192717312",
+  "imagePath": "/computer-programming/spin-off-of-the-multiverse-heros-logo/4811875192717312/5390932628258816.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMP8_4vGCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "The Multiverse Hero's Logo",
+    "url": "/computer-programming/the-multiverse-heros-logo/5011499521097728"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**https://www.khanacademy.org/computer-programming/subpage-for-the-multiverse-hero/4953095865843712**/\n// The Variables\nvar swordX = 0;\ndraw = function() {\n// Background\n\nvar pixelart = function(x, y, size, pixels, colors){\n    for(var a = 0; a < pixels.length; a++){\n        for(var b = 0; b < pixels[a].length; b++){\n            var thisLine = pixels[a];\n            var thisPixel = thisLine[b];\n            \n            fill(colors[thisPixel]);\n            rect((b*size)+x,(a*size)+y,size,size);\n        }\n    }\n};\n\nnoStroke();\n\n//Colors for the drawing\nvar colors = [\n    color(255, 0, 0),\n    color(255, 130.5, 0),\n    color(255, 255, 0),\n    color(0, 255, 0),\n    color(0, 0, 255),\n    color(255, 0, 255)\n];\n\n//Drawing\nvar rainbowThing = [\n\t[0,1,2,3,4,5],\n\t[1,2,3,4,5,0],\n\t[2,3,4,5,0,1],\n\t[3,4,5,0,1,2],\n\t[4,5,0,1,2,3],\n\t[5,0,1,2,3,4]\n];\n\nbackground(255, 255, 255);\npixelart(0, 0, 200/3, rainbowThing, colors);\n\npushMatrix();\nscale(2, 2);\ntranslate(-173, -188);\n// The Hilt\nfill(128, 0, 0);\nnoStroke();\nrect(190, 190, 15, 30);\nrect(170, 197.5, 20, 15);\n// The Sword\nfill(161, 161, 161);\nbeginShape();\nvertex(205, 200);\nvertex(205, 215);\nvertex(300, 215);\nvertex(310, 210);\nvertex(300, 200);\nendShape();\n// The Text\ntextSize(10);\nfill(0, 0, 0);\ntext(\"Rainbow Cuddles\", 207, 215);\n\n// The Hilt\nfill(128, 0, 0);\npushMatrix();\ntranslate(swordX, 0);\nbeginShape();\nvertex(205, 200);\nvertex(205, 215);\nvertex(300, 215);\nvertex(310, 210);\nvertex(300, 200);\nendShape();\npopMatrix();\nswordX++;\npopMatrix();\nif (swordX >= width){\n    background(0);\n    fill(255, 255, 255);\n    textSize(30);\n    text(\"presents\", 200, 200);\n}\n};",
+    "configVersion": 4,
+    "created": "2022-02-13T17:00:16.677201Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5390932628258816"
+  },
+  "slug": "spin-off-of-the-multiverse-heros-logo",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"The Multiverse Hero's Logo\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"The Multiverse Hero's Logo\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-the-multiverse-heros-logo/4811875192717312",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

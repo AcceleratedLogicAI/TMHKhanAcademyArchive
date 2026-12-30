@@ -1,0 +1,73 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-04-28T17:55:05.096972Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_182089607744462391348494",
+    "kaid": "kaid_182089607744462391348494",
+    "nickname": "Schuck",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/schuck91/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6430940426354688",
+  "imagePath": "/computer-programming/logo/6430940426354688/6670896401956864.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgL39_5y2Cww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/*\nA very simple logo that you can feel free to use. \n*/\n\nvar scene = \"logo\";\n\n\n//The stuff thats in the logo\nvar logo = function(){\n    \n    //The color of the text\n    this.fade = 0;\n    \n    //Gets the width and height of the canvas\n    this.width = width;\n    this.height = height;\n    \n    \n    //The words to display\n    this.words = function(){\n        \n        //Prevents anything else form getting affected\n        pushMatrix();\n        pushStyle();\n        \n        //Color\n        fill(this.fade);\n        \n        //Text should fit into any screen size\n        textSize(width / 10);\n        textAlign(CENTER, CENTER);\n        \n        //The words set to be centered\n        text(\"[Name]\\nPresents\", this.width/2, this.height/2);\n        \n        popStyle();\n        popMatrix();\n        \n        \n    };\n    \n};\n\n//Draws the logo\nlogo.prototype.draw = function() {\n    \n    pushMatrix();\n    \n    //The background\n    background(0, 0, 0);\n    \n    //Calls the words to the screen\n    this.words();\n    \n    //Starts increasing the color of the word so you can see them\n    this.fade++;\n    \n    popMatrix();\n    \n    //If the color is greater than a certain amount go to the home screen\n    if (this.fade > 200){\n        scene = \"home\";\n    }\n    \n    \n};\n\n//Makes a new logo\nvar l = new logo();\n\ndraw = function() {\n     \n    l.draw();\n    \n    //What to do if the logo is over\n    if (scene === \"home\"){\n        \n        background(255,255,255);\n        \n        fill(0,0,0);\n        textAlign(CENTER, CENTER);\n        textSize(width/10);\n        text(\"Program here\", width/2, height/2);\n    }\n    \n};",
+    "configVersion": 4,
+    "created": "2021-06-23T16:09:36.588954Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        8,
+        41
+      ],
+      [
+        44,
+        65
+      ],
+      [
+        70,
+        85
+      ]
+    ],
+    "id": "6670896401956864"
+  },
+  "slug": "logo",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 5,
+  "title": "Logo",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Logo",
+  "upVoted": false,
+  "url": "/computer-programming/logo/6430940426354688",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

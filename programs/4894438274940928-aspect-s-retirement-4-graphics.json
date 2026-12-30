@@ -1,0 +1,85 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-10-28T03:15:56.977187Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1094031998671575136983713",
+    "kaid": "kaid_1094031998671575136983713",
+    "nickname": "Ghost",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/ghost9090/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4894438274940928",
+  "imagePath": "/computer-programming/aspects-retirement-4-graphics/4894438274940928/6582580740669440.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIO28-7YCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//jshint ignore:start\n/**\nAspect, 2020-2021\n\n\nI just decided to randomly mistify every place around the planet. It really\nhas no story behind it! :D\n\nCredit to Daniel T and KWC....\n\n\n\nNo need to link sub-page cuz this is one of the last projects. :(\n**/\nnoiseSeed(0) \n\n\nenableContextMenu() \n\n\n// Credit to KWC for \"setKALoopTimeout\"\nvar setKALoopTimeout = (function () {\n  var p = this.Processing.instances[0] \n  var k = \"KAInfiniteLoopSetTimeout\" \n  return k in p ? function (ms) {\n    p[k](p.round(ms)) \n  } : p.round \n}()) \nsetKALoopTimeout(10000) \n\n\n// Credit to Daniel T for cloud function\nvar cloud = function(x,y,s,r,c,change,amm){\n    var fade = -900 \n    var xoff = change \n    var yoff = 0.0 \n    scale(s+2,s+3) \n    pushMatrix() \n    translate(x,y) \n    rotate(r) \n    for (var x = 0 ; x < 170 ; x++) {\n        fade = -amm \n        var yoff = 0.0 \n        for (var y = 0 ; y < 100 ; y++) {\n            var bright = map(noise(xoff, yoff), 0, 1, fade, 800) \n            stroke(c, bright) \n            point(x, y) \n            yoff += 0.03 \n            fade += 30 \n        }\n        xoff += 0.02 \n    }\n    popMatrix() \n    resetMatrix() \n} \n\n\nvar Background = function(){\n\t\n                background(255) \n\n                var a = color(33, 14, 33) \n                var b = color(248, 107, 255) \n                var c = color(255, 85, 33) \n                for (var i = 0 ; i < 250 ; i+=1) {\n                    strokeWeight(2) \n                    noFill() \n                    stroke(lerpColor(a, b, i/250)) \n                    line(0,i,width,i) \n                    stroke(lerpColor(b, c, i/250)) \n                    line(0,i+250,width,i+250) \n                }\n                \n                \n                \n                for (var i = 0 ; i < 150 ; i++) {\n                    strokeWeight(random(1,2)) \n                    stroke(255, random(150,200)) \n                    point(random(0,800),random(0,400)) \n                }\n                filter(BLUR,0.8) \n                \n                \n                return get() \n            \n}() \n\nvar Planet = function() {\n    background(255, 255, 255,0) \n    \n    var mask = createGraphics(width,height, P2D) \n    mask.rectMode(CENTER) \n    \n    mask.background(0) \n    \n    mask.noStroke() \n    mask.fill(255) \n    mask.ellipse(300, 300, 270, 270) \n    \n    mask = mask.get() \n    \n    var bck = createGraphics(width, height, P2D) \n    \n    bck.rectMode(CENTER) \n    \n    bck.noStroke() \n    bck.fill(40, 58, 69) \n    bck.rect(389,250,500,500) \n    \n    for(var i = 0  ; i < 400 ; i += random(10,20)) {\n        for(var j = 0  ; j < 400  ; j += random(5, 5)) {\n            bck.noStroke() \n            bck.fill(255, 2) \n            bck.rect(i, j, random(20, 40), random(10, 14)) \n        }\n    }\n\n    \n    for (var i = 0 ; i < 50 ; i += 1) {\n        var c = color(201, 232, 240) \n        bck.strokeWeight(10) \n        bck.stroke(c,i*4) \n        bck.noFill() \n        bck.arc(i+257,-i+271,310,300,-66,-50) \n    }\n    \n    for(var i = 0 ;  i < 120  ; i += 1){\n        var y = 240 \n        var y2 = 330 \n        var c = color(78, 95, 102) \n        bck.stroke(c,i) \n        bck.strokeWeight(2) \n        bck.line(100,i+y,577,i+y2) \n    }\n    \n    bck = bck.get() \n    bck.mask(mask) \n    \n    image(bck,0,0) \n    \n    return get() \n}() \n\n\n\n\t\nvar Mist = function() {\n\tbackground(255,0)\n\tnoStroke()\n    cloud(-16,66,2,0,color(116, 111, 168),-6.7,1050) \n    filter(BLUR,2.5) \n    \n    return get() \n}() \n\n\nvar FrontMist = function() {\n\tbackground(255,0)\n\tnoStroke()\n    cloud(-0,75,2,0,color(78, 75, 115),-7,1000) \n    filter(BLUR,2.5) \n    \n    return get() \n}() \n\n\t\n\n\n\n\nbackground(0)\n\npushMatrix()\nimage(Background,0,0)\npopMatrix()\n\nimage(Mist,0,0)\n\nimage(Planet,0,0)\n\nimage(FrontMist,0,0)",
+    "configVersion": 4,
+    "created": "2021-10-28T10:20:04.233026Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        21,
+        27
+      ],
+      [
+        32,
+        54
+      ],
+      [
+        57,
+        85
+      ],
+      [
+        87,
+        141
+      ],
+      [
+        146,
+        153
+      ],
+      [
+        156,
+        163
+      ]
+    ],
+    "id": "6582580740669440"
+  },
+  "slug": "aspects-retirement-4-graphics",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 27,
+  "title": "Aspect's Retirement #4 - GRAPHICS",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Aspect's Retirement #4 - GRAPHICS",
+  "upVoted": false,
+  "url": "/computer-programming/aspects-retirement-4-graphics/4894438274940928",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

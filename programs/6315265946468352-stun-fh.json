@@ -1,0 +1,69 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-14T16:17:07.612581Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_73656865894951272751214",
+    "kaid": "kaid_73656865894951272751214",
+    "nickname": "Boazon",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/boazon/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6315265946468352",
+  "imagePath": "/computer-programming/stun-fh/6315265946468352/6749508078059520.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJv7tvabCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n// This is an attempt to make Stun from the game Frosthaven\n\n//Ta-dam\n\n\nstrokeCap(ROUND);\nsmooth();\n\nbackground(46, 46, 46);\n//{\nvar color1 = color(102, 92, 102);\nvar color2 = color(55, 44, 207);\n\nfor (var i = 0;i < 400;i ++) {\n    stroke(lerpColor(color1, color2, i/400));\n    line(i, 0, i, 400);\n}\n\n//} background\n\nvar txtr = get();\n\n//{\nbackground(0, 0);\nstroke(0, 0, 0);\nfill(255, 255, 255);\nbeginShape();\nvertex(200, 380);\nvertex(30, 200);\nvertex(200, 30);\nvertex(370, 200);\nendShape(CLOSE);\nfill(0, 0, 0);\n\n\nvar func = function(col, s, r) {\n    fill(col);\n    pushMatrix();\n    translate(200, 200);\n    rotate(r);\n    scale(s);\n    triangle(-10, -10, -10, 10, -50, 0);\n    triangle(-10, 10, 10, 10, 0, 50);\n    triangle(10, 10, 10, -10, 50, 0);\n    triangle(-10, -10, 10, -10, 0, -50);\n    \n    popMatrix();\n};\n\nfunc(color(0, 0, 0), 2);\nfunc(color(0, 0, 0), 1.3, 45);\nstroke(255, 255, 255);\nfunc(color(255, 255, 255), 1);\nfunc(color(255, 255, 255), 0.7, 45);\n\nstroke(0, 0, 0);\nfunc(color(0, 0, 0), 0.5);\n\nstrokeWeight(6);\n\n//} stun shape\nvar shp = get();\n\nbackground(255, 255, 255);\ntxtr.mask(shp);\n\nimage(txtr, 0, 0);\n\nrandom();\n",
+    "configVersion": 4,
+    "created": "2024-08-14T16:17:18.657667Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        10,
+        19
+      ],
+      [
+        23,
+        61
+      ]
+    ],
+    "id": "6749508078059520"
+  },
+  "slug": "stun-fh",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 13,
+  "title": "Stun - [FH]",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Stun - [FH]",
+  "upVoted": false,
+  "url": "/computer-programming/stun-fh/6315265946468352",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

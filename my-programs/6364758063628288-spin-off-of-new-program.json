@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-10-19T11:41:00.376052Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6364758063628288",
+  "imagePath": "/computer-programming/spin-off-of-new-program/6364758063628288/6359438234927104.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNu765anCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "New program",
+    "url": "/computer-programming/new-program/6578938444169216"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n// Variables\n\n\n// Functions\nvar slopeY = function(y1, y2){\n    return (y2 - y1);\n};\n\nvar slopeX = function(x1, x2){\n    return (x2 - x1);\n};\n\n// Shooting\nvar x = mouseX;\nvar y = mouseY;\nvar bullets = [200, 200];\nvar Bullet = function(xPlus, yPlus, xTarget, yTarget){\n    this.xPlus = xPlus;\n    this.yPlus = yPlus;\n    \n    Bullet.prototype.draw = function() {\n        \n\n    ellipse(this.xPlus, this.yPlus, 20, 20);\n    \n    if (this.xPlus <= slopeX(0, xTarget)){\n        this.xPlus += slopeX(0, xTarget)/50;\n    }\n    \n    if (this.yPlus <= slopeY(0, yTarget)){\n        this.yPlus += slopeY(0, yTarget)/50;\n    }\n    };\n};\nvar Bullet2 = new Bullet(0, 0, x, y);\n\n// Draw Function\ndraw = function() {\nbackground(255, 255, 255);\n    line(0, 0, mouseX, mouseY);\n    \n    \n    // Adding Bullets\n\n    // A\n\n\n\n\ntext(bullets, 20, 20);\n    \n    \n\n\n    \n};\n",
+    "configVersion": 0,
+    "created": "2024-10-19T11:41:00.147578Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "6359438234927104"
+  },
+  "slug": "spin-off-of-new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"New program\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"New program\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-new-program/6364758063628288",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-01-25T15:25:19.612822Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_634854349024486519317653",
+    "kaid": "kaid_634854349024486519317653",
+    "nickname": "munchiez",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/exultantexamination9000/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4696354589818880",
+  "imagePath": "/computer-programming/red-planet/4696354589818880/5112447941263360.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMOY9OmrCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//Based On Planet (Art) by Classified Coder https://www.khanacademy.org/computer-programming/planet-art/6462946663251968\nnoStroke();\n\nvar stars = [];\nvar Background = color(28, 28, 36);\nvar planetLight = color(222, 13, 27);\nvar planetDark = color(232, 28, 32);\n\nbackground(0, 0);\nfill(255);\nellipse(187, 200, 200, 200);\n\nvar Planet = get();\n\nbackground(planetLight);\npushMatrix();\n    translate(200, 200);\n    rotate(150);\n    fill(planetDark);\n    rect(-17, 96, 113, 12, 10);\n    rect(0, 66, 100, 12, 14);\n    rect(-34, 42, 132, 12, 10);\n    rect(0, 18, 100, 12, 10);\n    rect(-15, -6, 120, 12, 10);\n    rect(-34, -30, 141, 12, 10);\n    rect(22, -54, 100, 12, 10);\n    rect(-16, -78, 100, 12, 10);\n    rect(-31, -102, 100, 12, 10);\n    rect(22, 77, 100, 14);\n    rect(43, 53, 100, 14);\n    rect(22, 29, 100, 14);\n    rect(36, 5, 100, 14);\n    rect(20, -19, 100, 14);\n    rect(36, -43, 100, 14);\n    rect(52, -67, 100, 14);\n    rect(3, -91, 100, 14);\n    \n    fill(planetLight);\n    arc(22, 84, 12, 12, -90, 90);\n    arc(43, 60, 12, 12, -90, 90);\n    arc(22, 36, 12, 12, -90, 90);\n    arc(36, 12, 12, 12, -90, 90);\n    arc(20, -12, 12, 12, -90, 90);\n    arc(36, -36, 12, 12, -90, 90);\n    arc(52, -59, 12, 12, -90, 90);\n    arc(3, -84, 12, 12, -90, 90);\npopMatrix();\n\nvar planetTexture = get();\n\nbackground(Background);\n\nfor (var i = 0; i < 50; i++) {\n    stars.push({\n        x: random(width),\n        y: random(height),\n        size: random(1, 4)\n    });\n}\nfor (var i = 50; i >= 0; i--) {\n    fill(48, 237, 243, 1);\n    ellipse(200, 200, 200 + i, 200 + i);\n}\nfor (var i in stars) {\n    var star = stars[i];\n    \n    for (var i = 5; i >= 0; i--) {\n        fill(255, 10);\n        ellipse(star.x, star.y, star.size + i, star.size + i);\n    }\n    \n    \n    ellipse(star.x, star.y, star.size, star.size);\n}\n\nplanetTexture.mask(Planet);\nimage(planetTexture, 12, 9, 401, 389);",
+    "configVersion": 4,
+    "created": "2022-12-13T13:33:29.267553Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5112447941263360"
+  },
+  "slug": "red-planet",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 11,
+  "title": "Red Planet ",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Red Planet ",
+  "upVoted": false,
+  "url": "/computer-programming/red-planet/4696354589818880",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2025-01-21T03:41:35.325723Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1418532449612597727143882",
+    "kaid": "kaid_1418532449612597727143882",
+    "nickname": "Cyan Spirit",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/CyanSpirit/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5251203719938048",
+  "imagePath": "/computer-programming/oh-noes/5251203719938048/6033710082539520.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgPuikv6pCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/*\n\nJust something I made real quick for Oh Noes Appreciation Day!\n\n2025\n\n*/\n\n\n\n\nvar buddy = {\n    x: 50,\n    y: 200,\n    size: 50,\n    xVel: 0,\n    yVel: 0\n};\n\nvar keys = {};\n\nkeyPressed = function() {\n    keys[keyCode] = true;\n};\n\nkeyReleased = function() {\n    keys[keyCode] = false;\n};\n\nvar img = getImage(\"creatures/OhNoes-Happy\");\n\ndraw = function() {\n    fill(230, 230, 230, 100);\n    rect(0, 0, 400, 400);\n    \n    if (keys[DOWN]) {\n        img = getImage(\"creatures/OhNoes-Hmm\");\n    }\n    \n    if (keys[RIGHT]) {\n        buddy.xVel += 0.5;\n    }\n    if (keys[LEFT]) {\n        buddy.xVel -= 0.5;\n    }\n    buddy.x += buddy.xVel;\n    if (buddy.x < 0 + buddy.size / 2 || buddy.x > 400 - buddy.size / 2) {\n        buddy.x -= buddy.xVel;\n        buddy.xVel *= -1;\n    }\n    buddy.xVel *= 0.9;\n    \n    if (keys[UP] && buddy.y > 292 - buddy.size / 2) {\n        img = getImage(\"creatures/OhNoes-Happy\");\n        buddy.yVel = -10;\n    }\n    buddy.yVel += 0.3;\n    buddy.y += buddy.yVel;\n    if (buddy.y > 302 - buddy.size / 2) {\n        buddy.y -= buddy.yVel;\n        buddy.yVel *= -0.5;\n    }\n    buddy.yVel *= 0.99;\n    \n    noStroke();\n    fill(166, 166, 166);\n    rect(0, 300, 400, 100);\n    \n    imageMode(CENTER);\n    image(img, buddy.x, buddy.y, buddy.size, buddy.size);\n    \n    textAlign(CENTER);\n    textSize(50);\n    fill(150, 150, 150);\n    text(\"Oh Noes!\", 200, 75);\n    textSize(20);\n    fill(134, 173, 114);\n    text(\"Arrow Keys to Move\", 200, 100);\n\n};",
+    "configVersion": 0,
+    "created": "2026-05-26T20:50:43.047496Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "6033710082539520"
+  },
+  "slug": "oh-noes",
+  "spinoffCount": 4,
+  "sumVotesIncremented": 35,
+  "title": "Oh Noes",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Oh Noes",
+  "upVoted": false,
+  "url": "/computer-programming/oh-noes/5251203719938048",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

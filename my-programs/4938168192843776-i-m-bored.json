@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-03-18T16:51:58.160817Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4938168192843776",
+  "imagePath": "/computer-programming/im-bored/4938168192843776/4681155873456128.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOeHzufiCAw",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n<html>\n<head>\n    <title>I'm Bored</title>\n    <!--TBH, I'm bored. AI made this program and is a better programmer than I will ever be, so what should I do?-->\n    <style>\n        body {\n            margin: 0;\n            background-color: #000;\n            display: flex;\n            flex-direction: column;\n            align-items: center;\n            justify-content: center;\n            height: 100vh;\n            overflow: hidden;\n            font-family: sans-serif;\n        }\n        canvas {\n            display: block;\n            box-shadow: 0 0 20px rgba(0,0,0,0.5);\n        }\n        .text-overlay {\n            color: white;\n            font-size: 24px;\n            margin-top: 20px;\n            letter-spacing: 1px;\n        }\n    </style>\n</head>\n<body>\n\n    <canvas id=\"boatCanvas\"></canvas>\n    <div class=\"text-overlay\">What should I make next?</div>\n\n<script>\n    // ES5 Variable Declarations\n    var canvas = document.getElementById('boatCanvas');\n    var ctx = canvas.getContext('2d');\n    \n    // Set dimensions\n    canvas.width = 800;\n    canvas.height = 500;\n\n    function drawScene() {\n        var w = canvas.width;\n        var h = canvas.height;\n        var horizon = h * 0.6;\n\n        // 1. Draw Sky (Linear Gradient)\n        var skyGrad = ctx.createLinearGradient(0, 0, 0, horizon);\n        skyGrad.addColorStop(0, '#1a0033'); // Dark purple top\n        skyGrad.addColorStop(0.5, '#ff4500'); // Orange middle\n        skyGrad.addColorStop(1, '#feb47b'); // Peach horizon\n        ctx.fillStyle = skyGrad;\n        ctx.fillRect(0, 0, w, horizon);\n\n        // 2. Draw Sun\n        ctx.beginPath();\n        ctx.arc(w / 2, horizon - 20, 40, 0, Math.PI * 2);\n        var sunGrad = ctx.createRadialGradient(w/2, horizon-20, 5, w/2, horizon-20, 40);\n        sunGrad.addColorStop(0, '#fff');\n        sunGrad.addColorStop(1, '#ffcc00');\n        ctx.fillStyle = sunGrad;\n        ctx.fill();\n\n        // 3. Draw Water (Simulated 3D Perspective)\n        var waterGrad = ctx.createLinearGradient(0, horizon, 0, h);\n        waterGrad.addColorStop(0, '#312244'); \n        waterGrad.addColorStop(1, '#00001a');\n        ctx.fillStyle = waterGrad;\n        ctx.fillRect(0, horizon, w, h - horizon);\n\n        \n        // 5. Draw 3D-style Boat Silhouette\n        var bx = w / 2 - 50;\n        var by = horizon + 40;\n\n        ctx.fillStyle = '#050505';\n        \n        // Hull\n        ctx.beginPath();\n        ctx.moveTo(bx, by); // Left top\n        ctx.lineTo(bx + 100, by); // Right top\n        ctx.lineTo(bx + 80, by + 30); // Right bottom\n        ctx.lineTo(bx + 20, by + 30); // Left bottom\n        ctx.closePath();\n        ctx.fill();\n\n        // Mast\n        ctx.fillRect(bx + 48, by - 60, 4, 60);\n\n        // Sails (Simulating depth with two triangles)\n        ctx.beginPath();\n        ctx.moveTo(bx + 48, by - 55);\n        ctx.lineTo(bx + 15, by - 5);\n        ctx.lineTo(bx + 45, by - 5);\n        ctx.fill();\n\n        ctx.beginPath();\n        ctx.moveTo(bx + 54, by - 50);\n        ctx.lineTo(bx + 80, by - 10);\n        ctx.lineTo(bx + 54, by - 10);\n        ctx.fill();\n    }\n\n    // Run the draw function\n    drawScene();\n</script>\n\n</body>\n</html>",
+    "configVersion": 4,
+    "created": "2026-03-18T17:13:40.368405Z",
+    "editorType": "webpage",
+    "folds": [],
+    "id": "4681155873456128"
+  },
+  "slug": "im-bored",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 3,
+  "title": "I'm Bored",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "I'm Bored",
+  "upVoted": false,
+  "url": "/computer-programming/im-bored/4938168192843776",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-26T14:36:27.827896Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6250008175132672",
+  "imagePath": "/computer-programming/new-program/6250008175132672/5103113247604736.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3olouNCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// The Variables\nvar x = 100;\nvar st = 0;\nvar em = 0;\nvar es = 0;\nvar tex = 58;\ndraw = function() {\nvar m = month();\nvar y = year();\nvar d = day();\nvar mi = minute();\nvar h = hour();\n// The Background\nbackground(143, 143, 143);\n// The Car\nnoStroke();\nrotate(18);\npushMatrix();\nfill(0, 255, 0);\nrect(x, 20, 133, 53);\nfill(0, 217, 255);\nrect(x + 60, 28, 30, 40);\nrotate(-18);\nx++;\npopMatrix();\n// The Tree\nfill(48, 120, 0);\nellipse(408, -65, 100, 100);\n// The Earthquake\nstrokeWeight(st + 0);\nstroke(0, 0, 0);\nline(em, es, 0, 0);\nem++;\nst = st + 0.1;\n// The Live thing\nfill(255, 0, 0);\nnoStroke();\nrotate(-18);\nrect(225, 471, 200, 87);\nfill(255, 255, 255);\ntextSize(50);\ntext(\"LIVE\", 252, 526);\n// The Text\nfill(255, 0, 0);\nrect(0, 560, width, 40);\nfill(0, 0, 0);\ntextSize(30);\ntext(\"Green car gets chased by earthquake in MT. Tam, San Fransisco today, which is \"  + month() + \"/\" + day() + \"/\" + year() + \" at \" + hour() + \":\" + minute() + \". Red car driver stays home. Says 'someone is out to get him.'\", tex, 597);\ntex--;\n};\n",
+    "configVersion": 4,
+    "created": "2021-06-16T15:57:29.868527Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5103113247604736"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 16,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/6250008175132672",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

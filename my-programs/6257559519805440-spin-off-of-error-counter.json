@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-13T14:15:58.260211Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6257559519805440",
+  "imagePath": "/computer-programming/spin-off-of-error-counter/6257559519805440/4592004035428352.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNvi-eaOCww",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Error Counter",
+    "url": "/computer-programming/error-counter/4659099024670720"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n<!--Don't press restart-->\n<html>\n    <head>\n        <meta charset=\"utf-8\">\n        <title>Spin-off of \"Error Counter\"</title>\n    </head>\n    <body>\n\n<canvas id=\"myCanvas\" width=\"500\" height=\"50000\" style=\"border:1px solid #000000;\">\n</canvas>\n<script>\n// Calling ctx\nvar c = document.getElementById(\"myCanvas\");\nvar ctx = c.getContext(\"2d\");\n\n// Local Storage\nctx.fillText(localStorage.getItem(\"clickcount\"), 20, 20);\nctx.fillText(localStorage.getItem(\"typeStuff\"), 20, 200);\nif (localStorage.clickcount) {\n  localStorage.clickcount = Number(localStorage.clickcount) + 1;\n} else {\n  localStorage.clickcount = 1;\n}\n\n    localStorage.typeStuff = \"Edit this text and it will be saved forever.\";\n\n</script>\n    </body>\n</html>",
+    "configVersion": 0,
+    "created": "2024-09-13T14:15:58.028663Z",
+    "editorType": "webpage",
+    "folds": [],
+    "id": "4592004035428352"
+  },
+  "slug": "spin-off-of-error-counter",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"Error Counter\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"Error Counter\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-error-counter/6257559519805440",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

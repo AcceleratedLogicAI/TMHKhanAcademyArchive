@@ -1,0 +1,69 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-10-17T21:19:41.806807Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6264293792202752",
+  "imagePath": "/computer-programming/flipped/6264293792202752/6320134547357696.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIPy-KqQCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var bean = function(x, y, flip, r, g, b){\n// The Body\npushMatrix();\ntranslate(x, y);\nscale(flip, 1);\n// Body\nfill(r, g, b); // put in the vars here\nstroke(0, 0, 0);\nstrokeWeight(5);\nrect(0, 0, 40, 60, 20);\n// Feet\nfill(r - 30, g - 30, b - 30); // Put in 30 Darker var\nrect(0, 40, 15, 40, 20);\nrect(25, 40, 15, 40, 20);\n/**The Over**/\n// Body\nnoStroke();\nfill(r, g, b); // put in the vars here\nrect(0, 0, 40, 60, 20);\n// Feet\nfill(r - 30, g - 30, b -30); // Put in 30 Darker var\nrect(0, 40, 15, 40, 20);\nrect(25, 40, 15, 40, 20);\n// Shading\nrect(10, 5, 30, 55, 20);\n// Glass\nstroke(0, 0, 0);\nfill(0, 113, 148);\nrect(10, 10, 40, 20, 20);\nfill(115, 222, 255);\nnoStroke();\nrect(20, 12.5, 30, 10, 20);\nfill(255, 255, 255);\nrect(30, 12.5, 15, 5, 20);\npopMatrix();};\nvar deadBody = function(x, y, r, g ,b){\npushMatrix();\ntranslate(x, y);\nstrokeWeight(5);\n// Feet\nfill(r, g, b);// Put in var\nrect(10, -30, 20, 20, 20);\nrect(-30, -30, 20, 20, 20);\n// Outside\nellipse(0, 0, 50, 50);\n// Under\nfill(255, 0, 0);\nellipse(0, 0, 30, 30);\n// Bone\nfill(255, 255, 255);\nellipse(0, 0, 10, 10);\npopMatrix();\n};\ndeadBody(50, 300, 20, 20, 216);\ndeadBody(350, 300, 20, 237, 52);\nbean(200, 200, 1, 255, 0 , 0);\nbean(200, 200, -1, 100, 200, 100);\n/**Hockey**/\n\npushMatrix();\ntranslate(291, 203);\n// The Strap\nstroke(0, 0, 0);\nfill(71, 71, 71);\nstrokeWeight(4);\nrect(0, 10, 25, 10, 20);\n// Face\nfill(212, 212, 212);\nrect(10, 0, 30, 50, 20);\n// Eyes\nstroke(176, 0, 0);\nfill(255, 0, 0);\nrect(15, 20, 10, 5, 20);\nrect(30, 20, 10, 5, 20);\n// Mask Holes\nstroke(0, 0, 0);\nellipse(30, 40, 1, 1);\nellipse(25, 40, 1, 1);\nellipse(30, 35, 1, 1);\nellipse(25, 35, 1, 1);\n// Weird Things On Top\nfill(186, 186, 186);\nnoStroke();\nellipse(20, 10, 5, 5);\nellipse(30, 10, 5, 5);\npopMatrix();\n",
+    "configVersion": 4,
+    "created": "2021-11-29T16:28:20.097877Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        0,
+        34
+      ],
+      [
+        35,
+        52
+      ]
+    ],
+    "id": "6320134547357696"
+  },
+  "slug": "flipped",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 2,
+  "title": "Flipped",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Flipped",
+  "upVoted": false,
+  "url": "/computer-programming/flipped/6264293792202752",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-02-20T02:27:56.293185Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_782597021277827926197088",
+    "kaid": "kaid_782597021277827926197088",
+    "nickname": "Ashlynn Moran",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/Asha.Diamond/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6486629392269312",
+  "imagePath": "/computer-programming/new-webpage-wip/6486629392269312/5895103410814976.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgN3F4fHCCww",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n<html>\n    <head>\n        <meta charset=\"utf-8\">\n        <title>New webpage---WIP</title>\n    </head>\n    <body>\n<style>\n  .item1 {\n    background: LightSkyBlue;\n    grid-area: header;\n  }\n\n  .item2 {\n    background: LightSalmon;\n    grid-area: advert;\n  }\n\n  .item3 {\n    background: PaleTurquoise;\n    grid-area: content;\n  }\n\n  .item4 {\n    background: lightpink;\n    grid-area: footer;\n  }\n\n  .container {\n    font-size: 1.5em;\n    min-height: 300px;\n    width: 100%;\n    background: LightGray;\n    display: grid;\n    grid-template-columns: 1fr;\n    grid-template-rows: 50px auto 1fr auto;\n    grid-gap: 10px;\n    grid-template-areas:\n      \"header\"\n      \"advert\"\n      \"content\"\n      \"footer\";\n  }\n\n  @media (min-width: 300px){\n    .container{\n      grid-template-columns: auto 1fr;\n      grid-template-rows: auto 1fr auto;\n      grid-template-areas:\n        \"advert header\"\n        \"advert content\"\n        \"advert footer\";\n    }\n  }\n\n  @media (min-width: 400px){\n    .container{\n      grid-template-areas:\n        \"advert header\"\n        \"advert content\"\n        \"advert footer\";\n    }\n  }\n</style>\n\n<div class=\"container\">\n  <div class=\"item1\">header</div>\n  <div class=\"item2\">advert</div>\n  <div class=\"item3\">content</div>\n  <div class=\"item4\">footer</div>\n</div>\n\n    </body>\n</html>",
+    "configVersion": 4,
+    "created": "2021-02-20T02:28:13.626172Z",
+    "editorType": "ace_webpage",
+    "folds": [],
+    "id": "5895103410814976"
+  },
+  "slug": "new-webpage-wip",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "New webpage---WIP",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New webpage---WIP",
+  "upVoted": false,
+  "url": "/computer-programming/new-webpage-wip/6486629392269312",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

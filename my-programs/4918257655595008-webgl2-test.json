@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-03-12T18:02:09.955404Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4918257655595008",
+  "imagePath": "/computer-programming/webgl2-test/4918257655595008/6187900554821632.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOfDkaTeCAw",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n<html>\n<head>\n    <meta charset=\"utf-8\">\n    <title>WebGL2 Test</title>\n</head>\n<body style='overflow:hidden;margin:0px;background-color:#111'>\n\n<canvas id='uiCanvas'></canvas>\n\n<script src='https://cdnjs.cloudflare.com/ajax/libs/gl-matrix/2.8.1/gl-matrix-min.js'></script>\n\n<script>\n(function() {\n    var Math = window.Math,\n        dpr = window.devicePixelRatio || 1,\n        width = window.innerWidth * dpr | 0,\n        height = window.innerHeight * dpr | 0,\n        uiCanvas = document.getElementById('uiCanvas'),\n        ctx = uiCanvas.getContext('2d'),\n        glCanvas = new OffscreenCanvas(width, height),\n        gl = glCanvas.getContext('webgl2', {antialias: true}),\n        then = performance.now(),\n        time = 0;\n\n    uiCanvas.width = width; uiCanvas.height = height;\n    uiCanvas.style.width = '100vw'; uiCanvas.style.height = '100vh';\n\n    gl.viewport(0, 0, width, height);\n    gl.enable(gl.DEPTH_TEST);\n\n    // --- SHADERS ---\n    var vs = \"#version 300 es\\n\\\n        layout(location=0) in vec3 p; layout(location=1) in vec3 n;\\n\\\n        uniform mat4 pv, m; out vec3 vN; out vec3 vP;\\n\\\n        void main() { vN = n; vP = p; gl_Position = pv * m * vec4(p, 1.0); }\";\n\n    var fs = \"#version 300 es\\n\\\n        precision highp float; in vec3 vN; in vec3 vP; out vec4 fC;\\n\\\n        void main() {\\n\\\n            vec3 light = normalize(vec3(5, 10, 2));\\n\\\n            float d = max(dot(vN, light), 0.2);\\n\\\n            vec3 col = (vP.y < -0.4) ? vec3(0.1) : vec3(0.6, 0.67, 0.7);\\n\\\n            fC = vec4(col * d, 1.0);\\n\\\n        }\";\n\n    function createShader(gl, str, type) {\n        var s = gl.createShader(type); gl.shaderSource(s, str); gl.compileShader(s); return s;\n    }\n    var prog = gl.createProgram();\n    gl.attachShader(prog, createShader(gl, vs, gl.VERTEX_SHADER));\n    gl.attachShader(prog, createShader(gl, fs, gl.FRAGMENT_SHADER));\n    gl.linkProgram(prog);\n    gl.useProgram(prog);\n\n    // --- GEOMETRY (The Car) ---\n    // Simple boxy wedge shape: [x,y,z, nx,ny,nz]\n    var carData = new Float32Array([\n        // Front Hood\n        -1,-.5, 2,  0,0,1,  1,-.5, 2,  0,0,1,  0, .1, 2,  0,0,1,\n        // Roof slope\n        -1, .1, 2,  0,1,-.5, 1, .1, 2,  0,1,-.5, 0, .8,-1, 0,1,-.5,\n        // Rear\n        -1,-.5,-2,  0,0,-1, 1,-.5,-2,  0,0,-1,  0, .8,-1, 0,0,-1,\n        // Sides (simplified)\n        -1,-.5, 2, -1,0,0, -1, .1, 2, -1,0,0, -1, .8,-1, -1,0,0, -1,-.5,-2, -1,0,0,\n         1,-.5, 2,  1,0,0,  1, .1, 2,  1,0,0,  1, .8,-1,  1,0,0,  1,-.5,-2,  1,0,0\n    ]);\n    \n    var carVao = gl.createVertexArray();\n    gl.bindVertexArray(carVao);\n    var vbo = gl.createBuffer();\n    gl.bindBuffer(gl.ARRAY_BUFFER, vbo);\n    gl.bufferData(gl.ARRAY_BUFFER, carData, gl.STATIC_DRAW);\n    gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0);\n    gl.enableVertexAttribArray(0);\n    gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);\n    gl.enableVertexAttribArray(1);\n\n    // --- CAMERA & WORLD ---\n    var proj = mat4.create(), view = mat4.create(), pv = mat4.create(), model = mat4.create();\n    mat4.perspective(proj, 45 * Math.PI / 180, width / height, 0.1, 1000);\n\n    var carPos = [0, 0, 0], carRot = 0;\n\n    function render(now) {\n        var dt = (now - then) * 0.001; then = now; time += dt;\n\n        // Drive in a circle\n        carRot += dt * 0.8;\n        carPos[0] = Math.sin(carRot * 0.5) * 15;\n        carPos[2] = Math.cos(carRot * 0.5) * 15;\n\n        gl.clearColor(0.05, 0.05, 0.1, 1);\n        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);\n\n        // Camera Update\n        mat4.lookAt(view, [30, 20, 40], [0, 0, 0], [0, 1, 0]);\n        mat4.multiply(pv, proj, view);\n\n        // Draw Car\n        gl.useProgram(prog);\n        mat4.identity(model);\n        mat4.translate(model, model, carPos);\n        mat4.rotateY(model, model, carRot * 0.5 + Math.PI);\n        \n        gl.uniformMatrix4fv(gl.getUniformLocation(prog, \"pv\"), false, pv);\n        gl.uniformMatrix4fv(gl.getUniformLocation(prog, \"m\"), false, model);\n\n        gl.bindVertexArray(carVao);\n        gl.drawArrays(gl.TRIANGLES, 0, 15);\n\n        // Output to UI\n        ctx.clearRect(0,0,width,height);\n        ctx.drawImage(glCanvas, 0, 0);\n        ctx.fillStyle = \"white\";\n        ctx.font = \"16px monospace\";\n        ctx.fillText(\"WEBGL2 CAR - SPEED: \" + (0.8).toFixed(2), 20, 40);\n\n        requestAnimationFrame(render);\n    }\n    requestAnimationFrame(render);\n})();\n</script>\n</body>\n</html>",
+    "configVersion": 4,
+    "created": "2026-03-12T18:02:09.618776Z",
+    "editorType": "webpage",
+    "folds": [],
+    "id": "6187900554821632"
+  },
+  "slug": "webgl2-test",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "WebGL2 Test",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "WebGL2 Test",
+  "upVoted": false,
+  "url": "/computer-programming/webgl2-test/4918257655595008",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

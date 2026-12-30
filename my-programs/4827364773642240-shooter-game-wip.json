@@ -1,0 +1,74 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-06-01T00:58:34.940547Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4827364773642240",
+  "imagePath": "/computer-programming/shooter-game-wip/4827364773642240/4804314623688704.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKOU587JCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "The Multiverse Comics #1: Task Trouble",
+    "url": "/computer-programming/the-multiverse-comics-1-task-trouble/5817578348822528"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\nNote: charY - colY = the top\ncharY = the bottom\n12/18/21\nAfter A month of hard work I made it!!!!!!!!!!!!\nUsing the arrow keys, navigate through the maze, and don't go into corners. you'll get stuck\nAlso, please subscribe for more programs\nhttps://www.khanacademy.org/computer-programming/subpage-for-the-multiverse-hero/4953095865843712**/\n// Vars\nvar scene = 1;\nvar charX = 40;\nvar charY = 40;\nvar health = 10;\nvar colX = 100;\nvar colY = 100;\nvar colW = 20;\nvar colH = 20;\nvar btnUP = 1;\nvar portal = function(colX, colY, seeo){\n    fill(255, 0, 255);\n        rect(colX, colY, colW, colH);\n    // Top\n    if (charY >= colY - colH && charY <= colY - colH + 1 && charX >= colX - colW && charX <= colX  + colW){\n        scene = seeo;\n    }\n    // Bottom\n    if (charY <= colY + colH && charY >= colY + colH - 1 && charX >= colX - colW && charX <= colX  + colW){\n        scene = seeo;\n    }\n    // Left\n    if (charX >= colX - colW && charX <= colX - colW + 1 && charY >= colY - colH && charY <= colY + colH){\n        scene = seeo;\n    }\n    // Right\n    if (charX <= colX + colW && charX >= colX + colW - 1 && charY >= colY - colH && charY <= colY + colH){\n        scene = seeo;\n    }\n    };\nvar col = function(colX, colY){\n    fill(0, 0, 0);\n        rect(colX, colY, colW, colH);\n    // Top\n    if (charY >= colY - colH && charY <= colY - colH + 1 && charX >= colX - colW && charX <= colX  + colW){\n        charY = colY - colH;\n    }\n    // Bottom\n    if (charY <= colY + colH && charY >= colY + colH - 1 && charX >= colX - colW && charX <= colX  + colW){\n        charY = colY + colH;\n    }\n    // Left\n    if (charX >= colX - colW && charX <= colX - colW + 1 && charY >= colY - colH && charY <= colY + colH){\n        charX = colX - colW;\n    }\n    // Right\n    if (charX <= colX + colW && charX >= colX + colW - 1 && charY >= colY - colH && charY <= colY + colH){\n        charX = colX + colW;\n    }\n    };\nvar Mbtn = function(btn1x, btn1y, btn1w, btn1h, sceno, r, g, b){\n    noStroke();\n    fill(r, g, b);\n    rect(btn1x, btn1y, btn1w, btn1h);\n    \n    if (mouseIsPressed && mouseX >= btn1x && mouseX <= btn1x + btn1w && mouseY <= btn1y + btn1h && mouseY >= btn1y){\nscene = sceno;   \n}\n// Text\n\n\n};\n// Draw Function\ndraw = function() {\n    if (scene === 1){\n        // Background\n        background(255, 255, 255);\n        // 1 Button\n        Mbtn(0, 0, 100, 100, 2, 200, 200, 0);\n\n    }\n\n};",
+    "configVersion": 4,
+    "created": "2022-06-02T01:16:02.087031Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        18,
+        37
+      ],
+      [
+        38,
+        57
+      ]
+    ],
+    "id": "4804314623688704"
+  },
+  "slug": "shooter-game-wip",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Shooter Game WIP",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Shooter Game WIP",
+  "upVoted": false,
+  "url": "/computer-programming/shooter-game-wip/4827364773642240",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

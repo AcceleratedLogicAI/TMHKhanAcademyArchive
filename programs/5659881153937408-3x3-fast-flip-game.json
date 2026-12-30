@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-30T16:05:53.279895Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_365529960734648373482987",
+    "kaid": "kaid_365529960734648373482987",
+    "nickname": "• Kanav-Sah •",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/kanavsah7/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5659881153937408",
+  "imagePath": "/computer-programming/3x3-fast-flip-game/5659881153937408/5016000074792960.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJutnPSGCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var image1 = getImage(\"avatars/mr-pants-with-hat\");\nvar image2 = getImage(\"creatures/Hopper-Cool\");\nvar n=3; \nvar side = 400/n; \nvar images = []; \nvar probability = random(0.2, 0.8);\nvar image1count = 0; \nvar startTime = millis(); \n\nstrokeWeight(2);\n\n//setup\nmouseClicked = function() {\n    var mouseColumn = floor(mouseX/side); \n    var mouseRow = floor(mouseY/side);\n    \n    if (images[mouseRow][mouseColumn] === image1) {\n        images[mouseRow][mouseColumn] = image2;\n        image1count--; \n    } else {\n        images[mouseRow][mouseColumn] = image1;\n        image1count++;  \n    }\n    \n    rect(mouseColumn*side, mouseRow*side, side, side);\n    image(images[mouseRow][mouseColumn], mouseColumn*side, mouseRow*side, side, side);\n    \n    if (image1count === 0 || image1count === n*n) {\n        println(((millis()-startTime)/1000)+\" seconds\"); \n    }\n};\n\nfor(var row=0; row<n; row++) {\n    var oneRow = [];\n    for(var column=0; column<n; column++) {\n        if (random(1) < probability) {\n            oneRow[column] = image1;\n            image1count++; \n        } else {\n            oneRow[column] = image2;\n        }\n        rect(column*side, row*side, side, side);\n        image(oneRow[column], column*side, row*side, side, side);\n    }\n    images.push(oneRow); \n}",
+    "configVersion": 0,
+    "created": "2024-07-30T16:08:50.519036Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5016000074792960"
+  },
+  "slug": "3x3-fast-flip-game",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 6,
+  "title": "3x3 Fast Flip Game",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "3x3 Fast Flip Game",
+  "upVoted": false,
+  "url": "/computer-programming/3x3-fast-flip-game/5659881153937408",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

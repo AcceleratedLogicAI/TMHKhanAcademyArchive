@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2023-10-01T23:27:20.69813Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6153423239823360",
+  "imagePath": "/computer-programming/snes-controller-khantober/6153423239823360/5365351367622656.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgPPyl5D3Cgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/** Want to sub? https://www.khanacademy.org/computer-programming/subpage-for-the-multiverse-hero/4953095865843712**/\nnoStroke();\n// Base\n// Left circle\nfill(222, 222, 222);\nellipse(150, 350, 200, 200);\n// Right Circle\nellipse(450, 350, 200, 200);\n// Rectangle\nrect(150, 250, 300, 150, 20);\n// XYAB Surround\nfill(184, 184, 184);\nellipse(450, 350, 175, 175);\n// DPad surround\nstroke(120, 120, 120);\nnoFill();\nellipse(150, 350, 125, 125);\n// Dpad\nnoStroke();\nfill(120, 120, 120);\nrect(130, 300, 40, 100, 10);\nrect(100, 330, 100, 40, 10);\n// Select\nstrokeWeight(15);\nstroke(120, 120, 120);\nline(275, 350, 250, 375);\n// Start\nline(325, 350, 300, 375);\n// XY Surround\nstrokeWeight(40);\nstroke(222, 222, 222);\nline(475, 312.5, 425, 350);\n// AB Surround\nline(500, 350, 450, 387.5);\n// XY\nnoStroke();\nfill(230, 189, 255);\nellipse(475, 312.5, 37.5, 37.5);\nellipse(425, 350, 37.5, 37.5);\n// AB\nnoStroke();\nfill(157, 0, 255);\nellipse(500, 350, 37.5, 37.5);\nellipse(450, 387.5, 37.5, 37.5);\n",
+    "configVersion": 0,
+    "created": "2023-10-02T22:33:22.28366Z",
+    "editorType": "pjs",
+    "folds": [],
+    "id": "5365351367622656"
+  },
+  "slug": "snes-controller-khantober",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 17,
+  "title": "SNES Controller [KHANTOBER]",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "SNES Controller [KHANTOBER]",
+  "upVoted": false,
+  "url": "/computer-programming/snes-controller-khantober/6153423239823360",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

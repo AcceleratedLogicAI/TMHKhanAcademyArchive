@@ -1,0 +1,85 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-29T19:30:25.418168Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_714276242204949021450419",
+    "kaid": "kaid_714276242204949021450419",
+    "nickname": "Ace Rogers",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/AmericanGuard/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5164149384855552",
+  "imagePath": "/computer-programming/oop-tutorial/5164149384855552/6450546079088640.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvNw5iWCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n    \n    So there are multiple things you can make using OOP, such as:\n    * Buttons,\n    * Particles,\n    * Player/AI function,\n    * Block,\n    * etc.\n    \n    But we'll be making buttons, since that is one of the easiest things to do.\n    \n    \n**/\n\n/** If you are making a rectangle or square button, I'd suggest setting the rect mode to 'CENTER' **/\nrectMode(CENTER);\n/**\n    \n    The reason why I have it like this is because it's easier to position. Like if you wanted to put a button in the exact middle of the canvas, with rectMode at 'CORNER', you'll have to put it at the center of the canvas, then subtract half of the width from it. Something goes for the height.\n    But with it at 'CENTER', you can just put it in the middle and have it already at the right place.\n    When rectMode is at 'CENTER', it's also easier to add designs to the button.\n    \n    Although there are some times when having it set at 'CORNER' would be better.\nI used it at 'CORNER' to make these buttons: https://www.khanacademy.org/computer-programming/aureia-homepage/6384566526984192\n    \n**/\n\n/** Next, give your function a name. Since we are making buttons, I'm going to name my 'Button'. This is our 'constructor function'. **/\nfunction Button (x, y, w, h, txt, func) {\n    /**\n        Now in the parentheses put all the arguments that you want to be able to change ever time you add a new button (or whatever you're using this for)\n        \n        I always want to be able to change: the x position, the y position, the width* of the button, the height* of the button, the text on the button, and what happens after you click the button.\n        \n        Now I already added them, but you can add/remove any of them to be what you like and you can change all of them if the thing that you want to make requires different things.\n        \n        * If it's a circle button, then I just use 's' for the size of the button.\n    **/\n    \n    /**\n        \n        Now we need to actually attach the arguments to the Button object.\n        \n        We'll be using a keyword called 'this.' And 'this.' will refer to the current object instance.\n        \n        So add 'this.Something = one of the same arguments above', like so.\n        \n    **/\n    \n    // This is for the x position of the button\n    this.x = x;\n    \n    // This is for the y position of the button\n    this.y = y;\n    \n    // This is for the width of the button\n    this.w = w;\n    \n    // This is for the height of the button\n    this.h = h;\n    \n    // This is for the text on the button\n    this.txt = txt;\n    \n    // This is for the function of the button\n    this.func = func;\n    \n    /**\n        \n        Now we'll add things that we don't need to change for every button (or for whatever you are making).\n        \n        Like to check if the mouse is over the button.\n        \n    **/\n    \n    // This is for checking if the mouse is over the button or not\n    this.mouseOver = false;\n    \n    /**\n        \n        You can add more than this, like: addedS (to make the buttons bigger when hovered on), colors (for changing the color of the button when hovered on), etc. But we'll keep it simple. :P\n        \n    **/\n    \n}\n/**\n    Now to make a function that activate the function when clicked. For that we'll put the name of the constructor function, then '.prototype.' then the name of the function, which I usually name 'clicked'.\n    Look below to see what it should look like when it's done.\n**/\nButton.prototype.clicked = function () {\n    // If the mouse is over and you click, then...\n    if (this.mouseOver) {\n        this.func(); // ...Activate the function\n    }\n};\n\n/**\n    \n    Now we need to make one that draws the button.\n    We do it the same way as the function above, just give it a new name. Usually 'draw' or 'display' are the ones that people use.\n    \n**/\nButton.prototype.display = function () {\n    \n    /**\n        Now you can design the button how ever you'd like. But I'm going just make a simple button.\n        REMINDER: Make sure to use 'this.' for things. Otherwise it won't be attached to the buttons if you make multiple of them.\n    **/\n    \n    noStroke(); // Makes it so the button doesn't have stroke\n    fill(255, 0, 0); // Makes the button red\n    rect(this.x, this.y, this.w, this.h); // Makes the button shape\n    \n    fill(0); // The color of the text\n    textSize(20); // The size of the text\n    textAlign(CENTER, CENTER); // Align the text to the center of the button\n    text(this.txt, this.x, this.y); // The text on the button\n    \n    /** Now every button has to make the cursor change to a pointer. :P This is how to do it. **/\n    if (this.mouseOver) {\n        cursor(\"pointer\");\n        /** Please go down to the draw function... **/\n    }\n    \n    /** We need to now define the mouseOver **/\n    this.mouseOver = mouseX >= this.x - this.w / 2 &&\n                     mouseX <= this.x + this.w / 2 &&\n                     mouseY >= this.y - this.h / 2 &&\n                     mouseY <= this.y + this.h / 2;\n    \n    /** This makes it so that 'this.mouseOver' is within the button's borders **/\n    \n};\n\n/**\n    \n    You can add as many functions like this as needed\n    Now to create the button. We need to give it a unique name.\n    Then add ' = new Button();'\n    Then in the parentheses, add the values.\n    \n**/\n\nvar name = new Button(200, 200, 100, 50, \"Hello!\", function () {\n    _clearLogs(); // Makes the logs clear so it doesn't keep adding the message\n    println(\"It works!\"); // Just makes a message in the print line.\n});\n\n/** Now to make the button be able to be clicked. **/\nmouseClicked = function () {\n    /** We need to add the button's name then the clicked function **/\n    name.clicked();\n};\n\n/** Now to draw everything. **/\ndraw = function () {\n    \n    /** ...Now in the draw function we need to change the cursor back to default **/\n    cursor(\"default\");\n    \n    // The background\n    background(255);\n    \n    /** now to display the button **/\n    name.display();\n    \n};\n\n\n\n\n\n",
+    "configVersion": 0,
+    "created": "2024-07-31T21:18:51.473117Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        28,
+        84
+      ],
+      [
+        89,
+        94
+      ],
+      [
+        102,
+        132
+      ],
+      [
+        143,
+        146
+      ],
+      [
+        149,
+        152
+      ],
+      [
+        155,
+        166
+      ]
+    ],
+    "id": "6450546079088640"
+  },
+  "slug": "oop-tutorial",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 22,
+  "title": "OOP Tutorial",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "OOP Tutorial",
+  "upVoted": false,
+  "url": "/computer-programming/oop-tutorial/5164149384855552",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

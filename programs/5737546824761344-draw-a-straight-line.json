@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-14T21:12:51.934206Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_129418452945784218016000",
+    "kaid": "kaid_129418452945784218016000",
+    "nickname": "Julian Wu",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/julianyjwu/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5737546824761344",
+  "imagePath": "/computer-programming/draw-a-straight-line/5737546824761344/5796066425257984.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3Cy8iYCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/*\nHow: Hold left-click to draw. Try to draw a straight line. Right click to clear. Start in the left shaded region and end in the right. Click next to see your results after you finished drawing.\n*/\n\nvar points = [];\nvar slopes = [];\n\nvar scene = 0;\n\ntextFont(createFont(\"Verdana\"));\n\nvar start = false, end = false;\n\nvar scenesButton = function(x, y, w, h, txt, txtX, txtY, txtSize){\n    this.x = x;\n    this.y = y;\n    this.w = w;\n    this.h = h;\n    this.txt = txt;\n    this.txtX = txtX;\n    this.txtY = txtY;\n    this.txtSize = txtSize;\n};\n\nscenesButton.prototype.isOver = function(){\n    if(mouseX > this.x && mouseX < this.x+this.w && mouseY > this.y && mouseY < this.y+this.h){\n        return true;\n    }\n    else{\n        return false;\n    }\n};\n\nscenesButton.prototype.draw = function() {\n    strokeWeight(2);\n    stroke(0, 0, 0);\n    fill(255, 140, 0);\n    rect(this.x, this.y, this.w, this.h, 10);\n    fill(0, 0, 0);\n    textSize(this.txtSize);\n    text(this.txt, this.txtX, this.txtY);\n    \n    if(mouseX > this.x && mouseX < this.x+this.w && mouseY > this.y && mouseY < this.y+this.h){\n        cursor(HAND);\n    }\n};\n\n\nvar clear = function(arr){\n    arr.splice(0, arr.length);\n};\n\nvar next = new scenesButton(546, 2, 46, 20, \"Next\", 553, 18, 15);\nvar play = function() {\n    scene = 0;\n    background(255, 255, 255);\n    \n    noStroke();\n    fill(163, 163, 163, 100);\n    rect(0, 0, 69, height);\n    fill(0, 0, 0, 100);\n    rect(width-69, 0, 69, height);\n    \n    if(mouseIsPressed && mouseButton === LEFT){\n        if(start === false && mouseX < 69){\n            points.push([mouseX, mouseY]);\n            start = true;\n        }\n        if(start === true && end === false){\n            if(mouseX !== points[points.length-1][0] || mouseY !== points[points.length-1][1]){\n                points.push([mouseX, mouseY]);\n            }\n        }\n        if(start === true && end === false && mouseX > width-69){\n            end = true;\n        }\n    }\n    \n    if(!mouseIsPressed){\n        if(!(start && end)){\n            clear(points);\n            start = false;\n            end = false;\n        }\n    }\n    \n    stroke(255, 0, 0);\n    strokeWeight(3);\n    noFill();\n    beginShape();\n    for(var i=0; i<points.length; i++){\n        vertex(points[i][0], points[i][1]);\n    }\n    endShape();\n    \n    if(end){\n        next.draw();\n    }\n};\n\nvar leftR = 69-300;\nvar rightR = width-69;\n\nvar checked = false;\nvar avg = 0;\nvar mad = 0;\n\nvar again = new scenesButton(237, 503, 96, 40, \"Again\", 262, 525, 17);\nvar result = function(){\n    scene = 1;\n    background(255, 255, 255);\n    \n    if(!checked){\n        for(var i=1; i<points.length; i++){\n            if(points[i-1][0] > 69){\n                slopes.push(atan2(points[i][1]-points[i-1][1], points[i][0]-points[i-1][0]));\n            }\n        }\n        \n        for(var i=0; i<slopes.length; i++){\n            avg += slopes[i];\n        }\n        avg /= slopes.length;\n        \n        for(var i=0; i<slopes.length; i++){\n            mad += abs(avg - slopes[i]);\n        }\n        mad/=slopes.length;\n        checked = true;\n    }\n    \n    stroke(255, 0, 0, 125);\n    strokeWeight(3);\n    noFill();\n    beginShape();\n    for(var i=0; i<points.length; i++){\n        if(points[i][0] > 69){\n            vertex(points[i][0], points[i][1]);\n        }\n    }\n    endShape();\n    \n    textSize(55);\n    fill(0, 0, 0);\n    textAlign(CENTER);\n    if(mad === 0){\n        text(\"Perfect!\", 300, 100);\n    }\n    else if(mad < 5){\n        text(\"Great!\", 300, 100);\n    }\n    else if(mad < 10){\n        text(\"Nice!\", 300, 100);\n    }\n    else if(mad < 20){\n        text(\"Hmmm\", 300, 100);\n\n    }\n    else{\n        text(\"Yikes!\", 300, 100);\n    }\n    textSize(22);\n    text(\"Your consistency was \" + (100-mad).toFixed(3) + \"%\", 300, 174);\n    \n    textAlign(CORNER);\n    again.draw();\n    \n};\n\ndraw = function() {\n    cursor(\"default\");\n    if(scene === 0){\n        play();\n    }\n    else if(scene === 1){\n        result();\n    }\n};\n\n\nmouseOut = function(){\n    if(!(start && end) && scene === 0){\n        clear(points);\n        start = false;\n        end = false;\n    }\n};\n\nmouseClicked = function(){\n    if(scene === 0 && next.isOver() && end === true){\n        scene = 1;\n    }\n    else if(scene === 1 && again.isOver()){\n        clear(points);\n        clear(slopes);\n        start = false;\n        end = false;\n        avg = 0;\n        mad = 0;\n        scene = 0;\n        checked = false;\n    }\n    else if(scene === 0 && mouseButton === RIGHT){\n        clear(points);\n        start = false;\n        end = false;\n    }\n};",
+    "configVersion": 4,
+    "created": "2021-06-15T00:42:39.510515Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5796066425257984"
+  },
+  "slug": "draw-a-straight-line",
+  "spinoffCount": 3,
+  "sumVotesIncremented": 73,
+  "title": "Draw A Straight Line",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Draw A Straight Line",
+  "upVoted": false,
+  "url": "/computer-programming/draw-a-straight-line/5737546824761344",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

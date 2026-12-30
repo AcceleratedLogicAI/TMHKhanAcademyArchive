@@ -1,0 +1,69 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-16T16:25:58.260463Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6150715607531520",
+  "imagePath": "/computer-programming/death-cube-wip/6150715607531520/6548788829667328.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJuXscH2Cgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Variables\n    var cubeOn = -7;\n\ndraw = function() {\n    background(255, 255, 255);\n    // Base Cube\nvar deathCube = function(x, y, s, r){\n    noStroke();\npushMatrix();\ntranslate(x, y);\nscale(s);\nrotate(r);\nrectMode(CENTER);\n    // Base\n    fill(0, 0, 0);\n    rect(0, 0, 100, 100);\n    // Laser \n    fill(255, 43, 43);\n    rect(0, 0, 100, 10);\n    quad(0, 30, -30, 0, 0, -30, 30, 0);\npopMatrix();\n};\n// Turning on Cube\nvar deathCube1 = function(x, y, s, r){\n    \n    noStroke();\npushMatrix();\ntranslate(x, y);\nscale(s);\nrotate(r);\nrectMode(CENTER);\n    // Base\n    fill(0, 0, 0);\n    rect(0, 0, 100, 100);\n    // Laser \n    fill(cubeOn, 0, 0);\n    rect(0, 0, 100, 10);\n    quad(0, 30, -30, 0, 0, -30, 30, 0);\npopMatrix();\n\n};\n// Broken Cube\nvar deathCube2 = function(x, y, s, r){\n    noStroke();\npushMatrix();\ntranslate(x, y);\nscale(s);\nrotate(r);\nrectMode(CENTER);\n    // Base\n    fill(0, 0, 0);\n    rect(0, 0, 100, 100);\n    // Laser \n    fill(255, 43, 43);\n    rect(0, 0, 100, 10);\n    quad(0, 30, -30, 0, 0, -30, 30, 0);\n    // Broken Parts\n    beginShape();\n    vertex(-45, 10);\n    vertex(-40, 35);\n    vertex(-20, 40);\n    vertex(-30, 20);\n    vertex(-10, 20);\n    endShape();\n    // Broken Parts\n    beginShape();\n    vertex(45, 10);\n    vertex(40, 35);\n    vertex(17, 40);\n    vertex(30, 20);\n    vertex(10, 20);\n    endShape();\n    // Spike\n    fill(64, 64, 64);\n    triangle(50, -50, -50, -50, 0, -125);\npopMatrix();\n};\ndeathCube(200, 200, 1, 0);\ndeathCube1(50, 200, 1, 0);\ndeathCube2(350, 200, 1, 0);\ncubeOn++;\n};\n",
+    "configVersion": 0,
+    "created": "2024-08-22T20:46:43.916947Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        6,
+        21
+      ],
+      [
+        23,
+        40
+      ]
+    ],
+    "id": "6548788829667328"
+  },
+  "slug": "death-cube-wip",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Death Cube [WIP]",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Death Cube [WIP]",
+  "upVoted": false,
+  "url": "/computer-programming/death-cube-wip/6150715607531520",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

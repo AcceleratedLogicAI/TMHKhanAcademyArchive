@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-25T17:59:28.651409Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_460330406411328152379375",
+    "kaid": "kaid_460330406411328152379375",
+    "nickname": "Captain Longtreader",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/ThornSeaclaw/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4896381586063360",
+  "imagePath": "/computer-programming/joke-news-episode-2/4896381586063360/5148560032055296.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3ouqfZCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//credit to Mila Sulthana for helping with ideas for story-line.\n//check out episode 1 at:      https://www.khanacademy.org/computer-programming/joke-news-episode-1/4642749624041472 \n//I would appreciate ideas for the next one!\nvar x = -272;\nvar speed = 1;\nvar X = 200;\nvar Particle = function(position) {\n  this.acceleration = new PVector(0, 0.05);\n  this.velocity = new PVector(random(-1.5, 1.5), random(-1, -1.7));\n  this.position = position.get();\n  this.timeToLive = 255.0;\n};\n\nParticle.prototype.run = function() {\n  this.update();\n  this.display();\n};\n\nParticle.prototype.update = function(){\n  this.velocity.add(this.acceleration);\n  this.position.add(this.velocity);\n  this.timeToLive -= 0.7;\n};\n\nParticle.prototype.display = function() {\n noStroke();\n fill(247, 242, 242);\n ellipse(this.position.x, this.position.y, 20, 20);\n fill(5, 252, 17);\n ellipse(this.position.x, this.position.y, 14, 14);\n fill(237, 7, 122);\n ellipse(this.position.x, this.position.y, 10, 10);\n fill(249, 252, 60);\n ellipse(this.position.x, this.position.y, 4, 4);\n};\n\nParticle.prototype.isDead = function() {\n  if (this.timeToLive < 0) {\n      return true;\n  } else {\n      return false;\n  }\n};\n\nvar particles = [];\nvar setGradient = function(x, y, w, h, color1, color2) {\n    noFill();\n\n    for(var i = y; i <= y + h; i++) {\n      var inter = map(i, y, y + h, 0, 1);\n      var c = lerpColor(color1, color2, inter);\n      stroke(c);\n      line(x, i, x + w, i);\n    }\n};\n\nvar color1 = color(191, 195, 242);\nvar color2 = color(93, 77, 240);\ndraw = function() {\n    setGradient(0, 0, width, 421, color2, color1);\n\n  noStroke();\n  fill(115, 57, 7);\n    beginShape();\n    vertex(0, 400);\n    vertex(100, 250);\n    vertex(153, 200);\n    vertex(180, 168);\n    vertex(220, 167);\n    vertex(253, 200);\n    vertex(400, 400);\n    endShape(CLOSE);\n   fill(94, 93, 93);\n   rect(-1, 360, 450, 47);\n   pushMatrix();\n  translate(x+=speed, 0);\n  if(x>-103){\n      speed = 3.5;\n  }\n  fill(255, 0, 0);\n   rect(282, 368, 50, 20);\n   quad(283, 368, 292, 358, 312, 358, 332, 371);\n   fill(161, 158, 158);\n   ellipse(291, 386, 15, 15);\n    ellipse(324, 386, 15, 15);\n    \n    popMatrix();\n   if(x>-177){\n  particles.push(new Particle(new PVector(200, 163)));\n\n  for (var i = particles.length-1; i >= 1; i--) {\n    var p = particles[i];\n    p.run();\n    if (p.isDead()) {\n      particles.splice(i, 1);\n    }\n  }\n   }\n  if(x>267){\n      noLoop();\n      Program.restart();\n  }\n  fill(255, 0, 0);\n  rect(-1, 88, 405, 30);\n  textSize(13);\n  fill(0);\n text(\"Santa Fe, New Mexico: Volcano erupts candy over small car!\", X-=1, 106); \n textSize(20);\n text(\"Clip taken at 7:47 P.M. last night\", 45, 51);\n \n};",
+    "configVersion": 4,
+    "created": "2022-03-10T23:49:58.702118Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "5148560032055296"
+  },
+  "slug": "joke-news-episode-2",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 25,
+  "title": "JOKE NEWS Episode 2",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "JOKE NEWS Episode 2",
+  "upVoted": false,
+  "url": "/computer-programming/joke-news-episode-2/4896381586063360",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

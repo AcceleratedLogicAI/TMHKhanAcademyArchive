@@ -1,0 +1,60 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-17T15:04:28.750065Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4818952641265664",
+  "imagePath": "/computer-programming/among-us-bean/4818952641265664/6420701026140160.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3C_dnHCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// The Variables\nvar r = 0;\nvar g = 0;\nvar b = 0;\nvar x = 0;\nvar y = 0;\nvar ro = 0;\nvar bean = function(r, g, b, x, y, ro){\npushMatrix();\ntranslate(x, y);\nrotate(ro);\n// Shadowing\nnoStroke();\nfill(140, 140, 140);\nellipse(163, 164, 50, 30);\n// The Backpack\nstroke(0, 0, 0);\nstrokeWeight(2);\nfill(r, g, b);\nrect(170, 116, 20, 40, 50);\n// The Legs\nrect(143, 137, 15, 33, 100);\nrect(166, 137, 15, 30, 100);\n// The Body\nrect(143, 110, 38, 45, 224);\n// The Legs 2\nnoStroke();\nfill(r, g, b);\nrect(145, 137, 13, 33, 100);\nrect(166, 137, 13, 30, 100);\n// The Light part\nfill(r + 40, g + 40, b + 40);\nrect(147, 113, 30, 36, 30);\n// Glass\nfill(0, 255, 255);\nbezier(148, 130, 142, 114, 174, 114, 172, 126);\nfill(255, 255, 255);\nrect(154, 119, 8, 4, 20);\npopMatrix();\n};\n\n\nbean(20, 20, 20, 20, 20);\n// The Use button\nfill(255, 0, 0);\nstrokeWeight(3);\ntriangle(350, 350, 380, 350, 365, 385);\nfill(255, 255, 255);\ntriangle(350, 350, 380, 350, 365, 375);\n",
+    "configVersion": 4,
+    "created": "2021-07-14T16:56:17.982687Z",
+    "editorType": "ace_pjs",
+    "folds": [],
+    "id": "6420701026140160"
+  },
+  "slug": "among-us-bean",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "Among Us Bean",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Among Us Bean",
+  "upVoted": false,
+  "url": "/computer-programming/among-us-bean/4818952641265664",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}
