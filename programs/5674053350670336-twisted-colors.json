@@ -1,0 +1,177 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-01-05T16:21:36.462215Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_160653079463992085090428",
+    "kaid": "kaid_160653079463992085090428",
+    "nickname": "Liam K.",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/liamk.ka/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5674053350670336",
+  "imagePath": "/computer-programming/twisted-colors/5674053350670336/5167396568907776.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJ3z15CKCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\nPresenting: TWISTED COLORS, my somethingth game\n\n@Sub - https://www.khanacademy.org/computer-programming/liam-ks-sub-page/6652809926492160\n\n@BUGS - AUGH so many lol. Mostly just makes it hard to make levels lol. never gonna do that again. \n\n@Description - This is a platformer, with a twist!\n\n@Tips - tell me what you think in the T&T.\n\n@Leaderboard: top 5 scores only. Scores are based on lowest death counts. You MUST have a valid win code\n1) PiCeraDragonite - 1 death\n2) ulrimh1293 - 2 deaths\n3) MaSciEnHisArEcMu09 - 3 deaths\n4) TurnOffTheTV - 9 deaths\n5) Henry - 21 deaths\n**/\n\ncolorMode(HSB);\ntextAlign(CENTER,CENTER);\ntextFont(createFont('Georgia Bold'));\nrectMode(CENTER);\n\nvar keys = [];\nvar scene = 'menu';\n\nvar printed = false;\nvar printed2 = false;\n\nvar circLineCollide = function(cx,cy,cd,x1,y1,x2,y2){\n    var d = dist(x1,y1,x2,y2);\n    \n    var dot = ( ((cx-x1)*(x2-x1)) + ((cy-y1)*(y2-y1)) ) / pow(d,2);\n    \n    var closestX = x1 + (dot * (x2-x1));\n    var closestY = y1 + (dot * (y2-y1));\n    \n    var distanceToLine = dist(closestX,closestY,cx,cy);\n    var r = cd/2;\n    \n    if(distanceToLine <= r){\n        var X1 = min(x1,x2);\n        var X2 = max(x1,x2);\n        return(cx + r >= X1&&cx -r <= X2);\n\n    }   \n};\n\nvar trans = {\n    x:0,\n    to:null,\n    running:false\n};\n\nvar texts = ['A beginning','An introduction to Lava','I went down, down, down...','The staircase','An introduction to Trampolines','The Elevator','Downfall','Gotta find the portal','Lots o Tramps','Lava dodge','The Tower','A choice','So close, yet so far','Getting Closer','Over the Edge'];\nvar level = 0;\nvar levels = [\n    {\n        startX:50,\n        startY:50,\n        portalX:300,\n        portalY:170,\n        greyness: 20,\n        platforms:[\n            [0,200,300,200],    \n        ],\n        lava:[\n            [-500,600,500,600],[-500,600,-500,-500],[-500,-500,500,-500],[500,600,500,-500]\n        ],\n        tramps:[\n            \n        ]\n    },//level 1\n    {\n        startX:-200,\n        startY:50,\n        portalX:200,\n        portalY:-80,\n        greyness: 25,\n        platforms:[\n            [-200,200,0,200],[0,200,100,100],[100,50,200,-50]\n        ],\n        lava:[\n            [100,100,200,0],\n            [-500,600,500,600],[-500,600,-500,-500],[-500,-500,500,-500],[500,600,500,-500]\n        ],\n        tramps:[\n            \n        ]\n    },//level 2\n    {\n        startX:-200,\n        startY:50,\n        portalX:-200,\n        portalY:600,\n        greyness: 30,\n        platforms:[\n            [-300,200,0,200],\n        ],\n        lava:[\n           [-500,700,500,700],[-500,700,-500,-500],[-500,-500,500,-500],[500,700,500,-500]\n        ],\n        tramps:[\n            \n        ]\n    },//level 3\n    {\n        startX:-200,\n        startY:350,\n        portalX:100,\n        portalY:150,\n        greyness: 35,\n        platforms:[\n            [-300,400,-100,400],[-150,350,-50,350],[-100,300,0,300],[-50,250,50,250],[0,200,100,200]\n        ],\n        lava:[\n           [-500,700,500,700],[-500,700,-500,-500],[-500,-500,500,-500],[500,700,500,-500],[-100,400,100,200]\n        ], \n        tramps:[\n            \n        ]\n    },//level 4\n    {\n        startX:-150,\n        startY:300,\n        portalX:150,\n        portalY:450,\n        greyness: 40,\n        platforms:[\n            \n        ],\n        lava:[\n            [-500,700,500,700],[-500,700,-500,-500],[-500,-500,500,-500],[500,700,500,-500],\n        ],\n        tramps:[\n            [-100,400,-200,400],[100,400,0,400]\n        ]\n    },//level 5\n    {\n        startX:-150,\n        startY:300,\n        portalX:-350,\n        portalY:200,\n        greyness: 45,\n        platforms:[\n            \n        ],\n        lava:[\n            [-500,700,500,700],[-500,700,-500,-500],[-500,-500,500,-500],[500,700,500,-500],[100,100,0,400],[-300,100,-200,400]\n        ],\n        tramps:[\n            [0,400,-200,400],[50,250,-250,250],[100,100,-300,100]\n        ]\n    },//level 6\n    {\n        startX:0,\n        startY:-400,\n        portalX:-100,\n        portalY:200,\n        greyness: 55,\n        platforms:[\n            [-500,-350,100,-350],[100,-250,500,-250],[100,-100,0,-100],[200,200,300,200]\n        ],\n        lava:[\n            [-500,700,500,700],[-500,700,-500,-500],[-500,-500,500,-500],[500,700,500,-500],[-50,-200,50,-200],\n        ],\n        tramps:[\n           [0,-100,-50,-100],[200,-50,100,-50],[150,300,100,300],\n        ]\n    },//level 7\n    {\n        startX:0,\n        startY:-400,\n        portalX:-450,\n        portalY:550,\n        greyness: 65,\n        platforms:[\n            \n        ],\n        lava:[\n            [-500,700,500,700],[-500,700,-500,-500],[-500,-500,500,-500],[500,700,500,-500],\n        ],\n        tramps:[\n           \n        ]\n    },//level 8 \n    {\n        startX:0,\n        startY:400,\n        portalX:-350,\n        portalY:550,\n        greyness: 75,\n        platforms:[\n            \n        ],\n        lava:[\n            [-500,700,500,700],[-500,700,-500,-500],[-500,-500,500,-500],[500,700,500,-500],\n        ],\n        tramps:[\n           [25,450,-25,450],[100,350,50,350],[250,300,200,300],[250,200,200,200],[100,100,50,100],[-50,100,-100,100]\n        ]\n    },//level 9 \n    {\n        startX:0,\n        startY:-400,\n        portalX:0,\n        portalY:550,\n        greyness: 85,\n        platforms:[\n            \n        ],\n        lava:[\n            [-500,700,500,700],[-500,700,-500,-500],[-500,-500,500,-500],[500,700,500,-500],[-10,-200,10,-200],[-50,-100,50,-100],[-70,300,70,300]\n        ],\n        tramps:[\n           \n        ]\n    },//level 10\n    {\n        startX:0,\n        startY:400,\n        portalX: -450,\n        portalY:400,\n        greyness: 95,\n        platforms:[\n            [-50,450,50,450],\n            [-50,350,50,350],\n            [-50,250,50,250],\n            [-50,150,50,150],\n\n        ],\n        lava:[\n            [-500,700,500,700],[-500,700,-500,-500],[-500,-500,500,-500],[500,700,500,-500],\n        ],\n        tramps:[\n            [50,50,-50,50],\n        ]\n    },//level 11\n    {\n        startX:0,\n        startY:-400,\n        portalX:0,\n        portalY:250,\n        greyness: 105,\n        platforms:[\n            [-20,-350,20,-350],[20,-350,100,-300],[-100,-300,-20,-350],[0,600,450,600]\n        ],\n        lava:[\n            [-500,700,500,700],[-500,700,-500,-500],[-500,-500,500,-500],[500,700,500,-500],[-100,-250,-400,500],[100,-250,400,500]\n        ],\n        tramps:[\n            [100,500,0,500],[100,400,0,400]\n        ]\n    },//level 12\n    {\n        startX:-220,\n        startY:-400,\n        portalX:-400,\n        portalY:-400,\n        greyness: 125,\n        platforms:[\n            [-250,-350,450,-350],[-350,-500,-250,-350],\n        ],\n        lava:[\n            [-500,700,500,700],[-500,700,-500,-500],[-500,-500,500,-500],[500,700,500,-500],\n        ],\n        tramps:[\n           \n        ]\n    },//level 13\n    {\n        startX:0,\n        startY:-400,\n        portalX: -300,\n        portalY:400,\n        greyness: 145,\n        platforms:[\n            [-50,-350,50,-350],[-150,-350,0,-200],[50,-150,200,-150],[300,0,200,0],[200,150,100,150]\n        ],\n        lava:[\n            [-500,700,500,700],[-500,700,-500,-500],[-500,-500,500,-500],[500,700,500,-500],[0,-200,50,-150],[50,-350,150,-500],[-150,-350,-300,-500],\n        ],\n        tramps:[\n            [100,150,50,150]\n        ]\n    },//level 14\n    {\n        startX:-200,\n        startY:-400,\n        portalX: -200,\n        portalY:400,\n        greyness: 165,\n        platforms:[\n            [-250,-350,-150,-350],\n        ],\n        lava:[\n            [-500,700,500,700],[-500,700,-500,-500],[-500,-500,500,-500],[500,700,500,-500],[50,-280,-500,500],[180,-280,50,-280],[180,-280,-50,200],\n        ],\n        tramps:[\n            [50,-300,-50,-300],[450,350,250,350],[150,450,50,450],\n        ]\n    },//level 15\n];\nvar portal = {\n    x:300,\n    y:300,\n    d:function(){\n        pushMatrix();\n        \n        translate(this.x,this.y);\n        \n        rotate(frameCount*4);\n        noStroke();\n        fill(0);\n        ellipse(0,0,34,34);\n        strokeWeight(1);\n        for(var i = 0; i < 360;i++){\n            rotate(1);\n            stroke((i/255)*180%255,255,255);\n            \n            line(0,0,15,0);\n        }\n        popMatrix();\n    },\n};\n\n//{\ncolorMode(RGB);\nrectMode(CORNER);\n//{\nnoStroke();\nfor(var i = -200; i  < 400; i +=0.3){\n        fill(0, 34+i*2, 255);\n        rect(100,i+60,400,1);\n}\nvar LKimg = get(0, 0, 400, 400);\n\n//{\n\n// get the image\n\nbackground(255, 0);\nrect(105,100,30,10);\nrect(112,100,15,60);\nrect(105,150,55,10);\nquad(160,145,160,150,145,150,145,130);\nstroke(0);\nfill(255);\nstrokeWeight(1);\nquad(144,124,160,124,188,151,173,151);\nquad(154,125,164,130,188,109,173,109);\nstroke(255,0);\nrect(153,120,12,10);\nnoStroke();\nrect(165,150,30,10);\nrect(165,100,30,10);\nrect(145,100,15,25);\n\nvar masking = get(0, 0, 400, 400);\n//} mask\n//}//LK\nrectMode(CENTER);\ncolorMode(HSB);\nbackground(0);\nif(LKimg){\nLKimg.mask(masking);\n}\n\n//}//draw and mask the logo\n\nvar particles = [];\nvar particle = function(x,y,xv,yv,clr){\n    this.x = x;\n    this.y = y;\n    this.xv = xv;\n    this.yv = yv;\n    this.r = 0;\n    this.rSpeed = random(3,10);\n    this.fade = 180;\n    this.fadeSpeed = random(1,2);\n    this.clr = clr;\n};\nparticle.prototype.show = function(){\n    pushMatrix();\n    translate(this.x,this.y);\n    rotate(this.r);\n    translate(-this.x,-this.y);\n    if(this.clr === 0){\n        fill(this.clr,this.fade+70,this.fade);\n    }\n    if(this.clr === 255){\n        fill(0,0,this.fade);\n    }\n    noStroke();\n    rect(this.x,this.y,4,4);\n    popMatrix();\n    this.r+= this.rSpeed;\n    this.fade-= this.fadeSpeed;\n};\nparticle.prototype.move = function(){\n    this.x+=this.xv;\n    this.y+= this.yv;\n};\n\nvar player = function(x,y){\n    this.x = x;\n    this.y = y;\n    this.r = 0;\n    this.yv = 0;\n    this.xv =0;\n    this.colliding = false;\n    this.speed = 0;\n    this.facing = 'left';\n    this.rot = 0;\n    this.deathCount = 0;\n    this.lastColl = null;\n    this.tramp = false;\n};  \nplayer.prototype.show = function(){\n    pushMatrix();\n    translate(this.x-sin(this.r)*7,this.y-cos(this.r)*7);\n    rotate(this.rot);\n    translate(-this.x+sin(this.r)*7,-this.y+cos(this.r)*7);\n    noStroke();\n    fill(255, 0, 0);\n    ellipse(this.x-sin(this.r)*7,this.y-cos(this.r)*7,20,20);\n    pushMatrix();\n    translate(-sin(this.r)*7,-cos(this.r)*7);\n    stroke(255);\n    strokeWeight(2);\n    arc(this.x ,this.y,10,10,45,135);\n    noStroke();\n    fill(255);\n    ellipse(this.x-3,this.y-3,3,3);\n    ellipse(this.x+3,this.y-3,3,3);\n    this.rot+= this.speed;\n    popMatrix();\n    popMatrix();\n};\nplayer.prototype.move = function(){\n    this.py = this.y;\n    this.px = this.x;\n    if(keys[LEFT]||keys[65]){\n        this.r--;   \n    }\n    if(keys[RIGHT]||keys[68]){\n        this.r ++;   \n    }\n    if(level!==12){\n    this.r = constrain(this.r,-90,90);\n    }\n    if(!this.colliding&&!this.tramp){\n        if(this.yv < 8){\n            this.yv+=0.16;   \n        }\n        \n        if(this.xv > 0){\n            this.xv -= 0.01;   \n        }\n        if(this.xv < 0){\n            this.xv+= 0.01;   \n        }\n        this.y += cos(this.r)*this.yv;\n        this.x+= sin(this.r)*this.yv;\n        if(this.speed > 0){\n        this.y += cos(this.r+this.speed*20)*this.xv;\n        this.x+= sin(this.r+this.speed*20)*this.xv;\n        }\n        else{\n            this.y -= cos(this.r+this.speed*20)*this.xv;\n            this.x-= sin(this.r+this.speed*20)*this.xv;\n        }\n        if(this.xv >0&&this.lastColl === 'tramp'){\n            this.y += cos(this.r+this.speed*20)*this.xv;\n            this.x+= sin(this.r+this.speed*20)*this.xv;\n        }\n    }\n    if(this.tramp){\n        this.x += this.xv;\n        this.y += this.yv;\n        this.yv += 0.16;\n        if(this.xv > 0){\n            this.xv -= 0.01;   \n        }\n        if(this.xv >=-0.1 && this.xv <=0.1){\n            //this.yv = 5.32;\n            this.tramp = false; \n            this.colliding = false;\n            \n        }\n    }\n    \n\n};\nplayer.prototype.die = function(){\n    this.x = levels[level].startX;\n    this.y = levels[level].startY;\n    this.r = 0;\n    this.yv = 0;\n    this.xv = 0;\n    this.rot = 0;\n};\nplayer.prototype.collide = function(obj){\n    if(circLineCollide(this.x,this.y,30,obj.x1,obj.y1,obj.x2,obj.y2)){\n        if(obj.type === 'platform'){\n                var a = atan2(obj.y2 - obj.y1,obj.x2 - obj.x1);\n\n                this.colliding = true;\n                this.yv = 0;\n                this.xv = cos(a)*this.speed;\n                //this.yv = ;\n                this.x += this.xv;\n                this.y+= sin(a)*this.speed;\n                this.speed = sin(a+this.r)*5;\n                \n                if(keys[UP]||keys[87]){\n                    this.yv = -5; \n                    this.colliding = false;\n                }\n                this.lastColl = 'plat';\n                this.tramp = false;\n        }\n        if(obj.type === 'lava'){\n            this.die();\n            this.deathCount++;\n        }\n        if(obj.type === 'trampoline'){\n            this.tramp = true;\n            var a = atan2(obj.y2 - obj.y1,obj.x2 - obj.x1);\n            this.yv = cos(a - this.r)*7;\n            this.xv = sin(a - this.r)*7;\n            this.lastColl = 'tramp';\n        }\n    }\n};\nvar p = new player(levels[0].startX,levels[0].startY);\n\nvar platforms = [];\nvar platform = function(x1,y1,x2,y2,type){\n    this.x1 = x1;\n    this.y1 = y1;\n    this.x2 = x2;\n    this.y2 = y2;\n    this.type = type;\n    this.d = dist(x1,y1,x2,y2);\n    this.clrStart = random(0,255);\n};\nplatform.prototype.show = function(){\n    if(this.type === 'platform'){\n        stroke(0);\n        strokeWeight(17);\n        line(this.x1,this.y1,this.x2,this.y2);\n        strokeWeight(15);\n        //line(this.x1,this.y1,this.x2,this.y2);\n        var a = atan2(this.y2 - this.y1,this.x2 - this.x1);\n        for(var i = 0; i < dist(this.x1,this.y1,this.x2,this.y2);i++){\n            stroke(((i*2)+this.clrStart)%255,levels[level].greyness*1.5,levels[level].greyness*1.5);\n            point(this.x1 + cos(a) * i,this.y1 + sin(a) * i);\n        }\n    }\n    if(this.type === 'lava'){\n        stroke(0,255,255);\n        strokeWeight(17);\n        line(this.x1,this.y1,this.x2,this.y2);\n        if(frameCount%ceil(this.d/20) === 0){\n            var rand = random(0,1);\n            particles.push(new particle(lerp(this.x1,this.x2,rand),lerp(this.y1,this.y2,rand),0,-1,0));\n        }\n    }\n    if(this.type === 'trampoline'){\n        strokeWeight(17);\n        stroke(255);\n        line(this.x1,this.y1,this.x2,this.y2);\n        if(frameCount%ceil(this.d/20) === 0){\n            var rand = random(0,1);\n            particles.push(new particle(lerp(this.x1,this.x2,rand),lerp(this.y1,this.y2,rand),0,-1,255));\n        }\n    }\n    \n};\nvar drawLevel = function(){\n    platforms = [];\n    var l = levels[level];\n    p.die();\n    portal.x = l.portalX;\n    portal.y = l.portalY;\n    for(var i = 0; i < l.platforms.length;i++){\n        var pl = l.platforms[i];\n        platforms.push(new platform(pl[0],pl[1],pl[2],pl[3],'platform'));\n    }\n    for(var i = 0; i < l.lava.length;i++){\n        var pl = l.lava[i];\n        platforms.push(new platform(pl[0],pl[1],pl[2],pl[3],'lava'));\n    }\n    for(var i = 0; i < l.tramps.length;i++){\n        var pl = l.tramps[i];\n        platforms.push(new platform(pl[0],pl[1],pl[2],pl[3],'trampoline'));\n    }\n};\ndrawLevel();\n\nvar backdrop = function(){\n   \n    var g = levels[level].greyness;\n    if(scene!== 'play'){\n        g = 180;   \n    }\n    strokeWeight(150);\n    for(var i = 0; i < width*2; i+=150){\n        stroke((i/5.3)%255,g,g*2);\n        line(i+100,0,i - 600,700);\n    }\n    if(scene=== 'play'){\n        fill(255);\n        textSize(31);\n        text(texts[level],300,100);\n        textSize(15);\n        text('Deaths: ' + p.deathCount,60,30);\n        text('Level: '+ (level + 1),540,30);\n    }\n};\nvar title = function(txt,x,y,size){\n    fill(50);\n    textSize(size);\n    for(var i = 0; i < txt.length;i++){\n        text(txt[i],x+i*size/1.5,y+cos((frameCount+i*10)*4)*10);\n    }\n\n};\nvar button = function(x,y,d,txt,pg){\n    noFill();\n    if(dist(mouseX,mouseY,x,y) < d/1.8){\n        pushMatrix();\n        translate(x,y);\n        scale(1.1);\n        translate(-x,-y);\n        fill(50,30);\n        if(mouseIsPressed){\n            if(trans.x > 1200||trans.x <= 0){\n                trans.to = pg;\n                trans.running = true;\n                trans.x = 0;\n            }\n        }\n    }\n    stroke(50);\n    \n    strokeWeight(d/12);\n    ellipse(x,y,d,d);\n    textSize(d/4);\n    fill(50);\n    text(txt,x,y);\n    popMatrix();\n};\nvar transition = function(){\n    if(trans.running){\n        noStroke();\n        fill(50);\n        rect(trans.x - 300,300,600,600);\n        if(trans.x > 600){\n            scene = trans.to;   \n        }\n        if(trans.x > 1200){\n            trans.runninng = false;   \n        }\n        trans.x += 10;\n    }   \n};\nvar cornerlogo = function(){\n    pushMatrix();\n    translate(35,568);\n    rotate(cos(frameCount*5)*10);\n    translate(-35,-568);\n    fill(50);\n    noStroke();\n    ellipse(35,568,50,50);\n    image(LKimg,-20,520,150,150);\n    if(dist(35,568,mouseX,mouseY) < 25&&!printed2&&mouseIsPressed){\n        println('Sub here: https://www.khanacademy.org/computer-programming/liam-ks-sub-page/6652809926492160');\n        printed2 = true;\n    }\n    popMatrix();\n};\n\nvar play = function(){\n    background(0);\n    backdrop();\n    pushMatrix();\n    translate(300,300);\n    rotate(p.r);\n    //scale(0.3);\n    translate(-300,-300);\n    translate(-p.x+300,-p.y+300);\n    \n    p.move();\n    p.show();\n    \n    p.colliding = false;\n    portal.d();\n    for(var i = 0; i < platforms.length; i ++){ \n        p.collide(platforms[i]);\n        platforms[i].show();\n       \n    }\n    for(var i = particles.length-1;i>0;i--){\n        particles[i].show();\n        particles[i].move();\n        if(particles[i].fade < 50){\n            particles.splice(i,1);   \n        }\n    }\n    popMatrix();\n    if(dist(p.x,p.y,portal.x,portal.y) < 25){\n        if(level === 14){\n            trans.running = true;   \n            trans.x = 0;\n            trans.to = 'win';\n        }\n        else{\n            p.die();\n            level++;\n            drawLevel();\n        }\n    }\n    \n\n};\nvar win = function(){\n    backdrop();  \n    fill(50);\n    textSize(60);\n    title('You Win!',170,60,60);\n\n    \n    textSize(30);\n    text('Now go post in the Tips & Thanks\\nyour win code to be added!',300,200);\n    var dc = p.deathCount*100+134;\n    var code =  dc.toString(4);\n    \n    textSize(25);\n    text('Your win code: '+code+'\\nYou had '+ p.deathCount+' deaths!',300,470);\n\n    if(!printed){\n    println('Win Code: '+ code);\n    printed = true;\n    }\n    button(300,335,150,'Home','menu');\n};\nvar menu = function(){\n    backdrop();\n    fill(50);\n    textSize(60);\n    text('TWISTED COLORS',300,60);\n    title('A Platformer',135,120,45);\n    button(300,300,180,'Play','play');\n    button(150,450,130,'Story','story');\n    button(450,450,130,'How','how');\n};\nvar story = function(){\n    backdrop();\n    title('Story',210,60,60);\n    fill(50);\n    textSize(25);\n    text('You live in the land of black and white.\\nUntil one day you notice something in\\nthe corner of your eyes. Color!! Travel\\nthe realm of Twisted Colors to bring\\ncolor to the people of your land.',300,250);\n    button(300,470,130,'Home','menu');\n};\nvar how = function(){\n    backdrop();\n    title('Instructions',80,60,60);\n    fill(50);\n    textSize(25);\n    text('Its not very hard. Arrows/WASD to\\nmove. Avoid lava, use trampolines\\nas a boost. Get to the portal to\\n advance. But beware a                   ',300,250);\n    title('twist.',410,300,25);\n    button(300,470,130,'Home','menu');\n};\n\ndraw = function() {\n    switch(scene){\n        case 'play':   \n            play();\n        break;\n        case 'win':\n            win();\n        break;\n        case 'menu':\n            menu();\n        break;\n        case 'story':\n            story();\n        break;\n        case 'how':\n            how();\n        break;\n    }\n    cornerlogo();\n    transition();\n    \n    //background(255);\n};\nkeyPressed = function(){\n    keys[keyCode] = true;  \n};\nkeyReleased = function(){\n    keys[keyCode] = false;\n};\n\n\n//hola\n",
+    "configVersion": 4,
+    "created": "2021-01-09T23:16:05.361031Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        30,
+        47
+      ],
+      [
+        49,
+        53
+      ],
+      [
+        57,
+        303
+      ],
+      [
+        304,
+        325
+      ],
+      [
+        327,
+        369
+      ],
+      [
+        372,
+        382
+      ],
+      [
+        383,
+        399
+      ],
+      [
+        400,
+        403
+      ],
+      [
+        405,
+        418
+      ],
+      [
+        419,
+        439
+      ],
+      [
+        440,
+        494
+      ],
+      [
+        495,
+        502
+      ],
+      [
+        503,
+        535
+      ],
+      [
+        539,
+        547
+      ],
+      [
+        548,
+        580
+      ],
+      [
+        581,
+        599
+      ],
+      [
+        602,
+        621
+      ],
+      [
+        622,
+        629
+      ],
+      [
+        630,
+        654
+      ],
+      [
+        655,
+        668
+      ],
+      [
+        669,
+        683
+      ],
+      [
+        685,
+        727
+      ],
+      [
+        728,
+        748
+      ],
+      [
+        749,
+        758
+      ],
+      [
+        759,
+        766
+      ],
+      [
+        767,
+        775
+      ],
+      [
+        777,
+        799
+      ],
+      [
+        800,
+        802
+      ],
+      [
+        803,
+        805
+      ]
+    ],
+    "id": "5167396568907776"
+  },
+  "slug": "twisted-colors",
+  "spinoffCount": 2,
+  "sumVotesIncremented": 141,
+  "title": "Twisted Colors",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Twisted Colors",
+  "upVoted": false,
+  "url": "/computer-programming/twisted-colors/5674053350670336",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

@@ -1,0 +1,173 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-07T16:35:16.99801Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_125546068146291180258877",
+    "kaid": "kaid_125546068146291180258877",
+    "nickname": "Red Arrow ✝",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/Arrowhawk/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6694748121153536",
+  "imagePath": "/computer-programming/sisimus-collab-wip-2/6694748121153536/4788470037823488.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP2c6JryCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n/**\n\n@Collab_Members:\n 1. Red Arrow\n 2. Magma \n 3. Deeeep.io\n 4. Kai. H\n 5. Mila Sulthana\n \n@Goal:\nA runner game that goes through different areas (like desert, jungle, arctic, etc.) with different obstacles in each area.\n\n@Done:\n 1. Desert background (Red Arrow)\n 2. Basic game mechanics (Red Arrow)\n\n@To_Do:\n 1. Backgrounds:\n    a. jungle (Deeeep.io)\n    b. arctic\n    c. ocean\n    d. city\n 2. Obstacles\n 3. Improved character graphics\n 4. Title scene\n 5. how / credits scenes\n 6. death / restart scene\n\n\n\n*/\n\n//settings\nrectMode(CORNER);\ntextAlign(CENTER, CENTER);\nsmooth();\n\n//variables\nvar scene = \"play\";\nvar f = createFont(\"Arial black\");\nvar f2 = createFont(\"Verdana Italic\");\nvar clicked = false;\nvar keys = [];\nvar typed = [];\nvar vertices = [];\nvar obstacles = [];\nvar platform = 525;\nvar speed = 1;\nvar lines = [];\nvar bgX = 0;\nvar bgNum = 0;\nvar stX = 0;\n\n\n//page transitions\nvar trans = function(){\n    this.size = 600;\n    this.speed = -7;   \n    this.run = false;\n    this.goto = undefined;\n    \n    this.op = 0;\n    this.opSpeed = 10;\n};\ntrans.prototype.play = function(to){\n    this.run = true;\n    this.goto = to;\n};\ntrans.prototype.draw = function(){\n    \n\tnoStroke();\n\trectMode(CENTER);\n    if(this.run){\n        \n        //display\n        rectMode(CORNER);\n        noStroke();\n        fill(255, this.op);\n        rect(0, 0, 600, 600);\n\t\t\n\t\t\n\t\t//changes scene\n        if(this.op >= 255){\n            scene = this.goto;\n            this.opSpeed = -10;\n        }    \n        \n        this.op += this.opSpeed;\n        \n        //resets\n        if(this.op < 0){\n\t\t\tthis.run = false;\n\t\t\tthis.op = 0;\n\t\t\tthis.opSpeed = 10;\n        }\n    }  \n    rectMode(CORNER);\n}; \nvar transition = new trans();\n\n//random functions\nfunction gradient(col1, col2, y, h){\n    for(var i = 0; i < h; i++){\n        strokeWeight(2);\n        stroke(lerpColor(col1, col2, i/h));\n        line(0, i+y, width, i+y);\n    }\n}\nfunction sceneTrans(x){\n    pushMatrix();\n        translate(x, 0);\n        \n        for(var i = 0; i < 5; i++){\n            noStroke();\n            \n            fill(0, 150-(i*20));\n            rect(i*5-7, 0, 10, 600);\n            \n            fill(0, 150-(i*20));\n            rect(i*-5-7, 0, 10, 600);\n        }\n        \n        \n    popMatrix();  \n}\n\n//backgrounds\nfunction desertBG(x){\n    \n    pushMatrix();\n        translate(x, 0);\n        //sky\n        gradient(color(255, 255, 255), color(255, 238, 212), 0, 315);\n        \n        //layer 1 (from top)\n        noStroke();\n        fill(245, 214, 174);\n        beginShape();\n            vertex(215, 270);\n            vertex(258, 266);\n            vertex(262, 261);\n            vertex(265, 245);\n            vertex(265, 233);\n            vertex(269, 235);\n            vertex(272, 242);\n            vertex(273, 251);\n            vertex(274, 260);\n            vertex(278, 260);\n            vertex(281, 252);\n            vertex(284, 246);\n            vertex(291, 248);\n            vertex(292, 256);\n            vertex(299, 263);\n            vertex(314, 271);\n            vertex(323, 265);\n            vertex(326, 236);\n            vertex(328, 226);\n            vertex(338, 226);\n            vertex(341, 236);\n            vertex(342, 248);\n            vertex(339, 252);\n            vertex(343, 254);\n            vertex(344, 259);\n            vertex(349, 272);\n            vertex(347, 278);\n            vertex(365, 288);\n            vertex(365, 310);\n            vertex(215, 310);\n            vertex(215, 270);\n        endShape();\n        \n        //layer 2\n        fill(201, 132, 62);\n        beginShape();\n            vertex(0, 300);\n            vertex(25, 299);\n            vertex(54, 288);\n            vertex(68, 269);\n            vertex(70, 222);\n            vertex(71, 205);\n            vertex(82, 203);\n            vertex(88, 214);\n            vertex(96, 215);\n            vertex(99, 185);\n            vertex(102, 147);\n            vertex(108, 149);\n            vertex(109, 164);\n            vertex(117, 166);\n            vertex(119, 117);\n            vertex(127, 108);\n            vertex(154, 112);\n            vertex(153, 108);\n            vertex(176, 109);\n            vertex(188, 123);\n            vertex(189, 185);\n            vertex(196, 191);\n            vertex(197, 168);\n            vertex(201, 172);\n            vertex(202, 210);\n            vertex(212, 218);\n            vertex(213, 242);\n            vertex(224, 275);\n            vertex(249, 281);\n            vertex(320, 302);\n            vertex(348, 295);\n            vertex(374, 277);\n            vertex(417, 254);\n            vertex(418, 210);\n            vertex(420, 204);\n            vertex(426, 205);\n            vertex(427, 232);\n            vertex(432, 232);\n            vertex(440, 223);\n            vertex(440, 183);\n            vertex(448, 168);\n            vertex(447, 127);\n            vertex(447, 103);\n            vertex(455, 95);\n            vertex(457, 76);\n            vertex(464, 71);\n            vertex(493, 71);\n            vertex(494, 66);\n            vertex(524, 70);\n            vertex(527, 79);\n            vertex(531, 155);\n            vertex(527, 185);\n            vertex(535, 214);\n            vertex(538, 207);\n            vertex(540, 191);\n            vertex(544, 193);\n            vertex(549, 206);\n            vertex(551, 225);\n            vertex(557, 244);\n            vertex(560, 231);\n            vertex(565, 217);\n            vertex(573, 220);\n            vertex(574, 236);\n            vertex(577, 255);\n            vertex(585, 281);\n            vertex(600, 300);\n            vertex(600, 450);\n            vertex(0, 450);\n            vertex(0, 300);\n        endShape();\n        \n        //layer 3\n        noStroke();\n        fill(199, 100, 0);\n        beginShape();\n            vertex(0, 350);\n            vertex(57, 350);\n            vertex(78, 355);\n            vertex(120, 342);\n            vertex(125, 333);\n            vertex(146, 325);\n            vertex(169, 323);\n            vertex(175, 317);\n            vertex(180, 318);\n            vertex(185, 326);\n            vertex(198, 331);\n            vertex(225, 342);\n            vertex(296, 353);\n            vertex(312, 355);\n            vertex(307, 350);\n            vertex(313, 352);\n            vertex(311, 348);\n            vertex(316, 351);\n            vertex(320, 348);\n            vertex(320, 352);\n            vertex(326, 351);\n            vertex(323, 357);\n            vertex(341, 354);\n            vertex(347, 348);\n            vertex(358, 345);\n            vertex(373, 348);\n            vertex(396, 343);\n            vertex(403, 334);\n            vertex(426, 338);\n            vertex(440, 343);\n            vertex(451, 341);\n            vertex(467, 348);\n            vertex(502, 358);\n            vertex(517, 342);\n            vertex(526, 337);\n            vertex(536, 335);\n            vertex(533, 329);\n            vertex(538, 330);\n            vertex(538, 326);\n            vertex(542, 328);\n            vertex(547, 326);\n            vertex(547, 331);\n            vertex(552, 331);\n            vertex(543, 334);\n            vertex(552, 335);\n            vertex(562, 333);\n            vertex(566, 329);\n            vertex(572, 329);\n            vertex(575, 333);\n            vertex(586, 348);\n            vertex(600, 350);\n            vertex(600, 600);\n            vertex(0, 600);\n        endShape();\n        \n        //layer 4\n        fill(176, 74, 26);\n        beginShape();\n            vertex(0, 400);\n            vertex(34, 412);\n            vertex(63, 415);\n            vertex(76, 409);\n            vertex(78, 390);\n            vertex(72, 389);\n            vertex(74, 378);\n            vertex(79, 378);\n            vertex(81, 383);\n            vertex(85, 380);\n            vertex(85, 371);\n            vertex(91, 370);\n            vertex(90, 391);\n            vertex(86, 394);\n            vertex(86, 400);\n            vertex(87, 407);\n            vertex(101, 409);\n            vertex(135, 410);\n            vertex(143, 404);\n            vertex(157, 401);\n            vertex(171, 402);\n            vertex(175, 394);\n            vertex(191, 397);\n            vertex(226, 407);\n            vertex(228, 399);\n            vertex(244, 393);\n            vertex(259, 389);\n            vertex(260, 376);\n            vertex(255, 373);\n            vertex(255, 362);\n            vertex(258, 361);\n            vertex(261, 368);\n            vertex(264, 369);\n            vertex(265, 355);\n            vertex(269, 355);\n            vertex(268, 372);\n            vertex(272, 369);\n            vertex(271, 373);\n            vertex(267, 377);\n            vertex(266, 388);\n            vertex(279, 388);\n            vertex(294, 392);\n            vertex(340, 400);\n            vertex(374, 394);\n            vertex(410, 393);\n            vertex(412, 405);\n            vertex(425, 401);\n            vertex(462, 390);\n            vertex(490, 390);\n            vertex(499, 407);\n            vertex(529, 409);\n            vertex(554, 422);\n            vertex(549, 415);\n            vertex(557, 418);\n            vertex(558, 410);\n            vertex(561, 418);\n            vertex(570, 415);\n            vertex(563, 424);\n            vertex(571, 424);\n            vertex(600, 400);\n            vertex(600, 600);\n            vertex(0, 600);\n        endShape();\n    popMatrix();\n}\nfunction jungleBG(x){\n    \n    pushMatrix();\n        translate(x, 0);\n        \n        gradient(color(39, 184, 51), color(3, 92, 40), 0, 600);\n        fill(255, 100);\n        textFont(f, 40);\n        text(\"Jungle background\\nhere\", 300, 300);\n         \n    popMatrix();\n}\nfunction arcticBG(x){\n    \n    pushMatrix();\n        translate(x, 0);\n        \n        gradient(color(255, 255, 255), color(204, 247, 255), 0, 600);\n        fill(0, 100);\n        textFont(f, 40);\n        text(\"Arctic background\\nhere\", 300, 300);\n         \n    popMatrix();\n}\nfunction oceanBG(x){\n    \n    pushMatrix();\n        translate(x, 0);\n        \n        gradient(color(141, 163, 230), color(5, 0, 69), 0, 600);\n        fill(255, 100);\n        textFont(f, 40);\n        text(\"ocean background\\nhere\", 300, 300);\n         \n    popMatrix();\n}\nfunction cityBG(x){\n    \n    pushMatrix();\n        translate(x, 0);\n        \n        gradient(color(255, 255, 255), color(0, 0, 0), 0, 600);\n        fill(255, 100);\n        textFont(f, 40);\n        text(\"city background\\nhere\", 300, 300);\n         \n    popMatrix();\n}\nvar backgrounds = [\n    desertBG,\n    desertBG,\n    jungleBG,\n    jungleBG,\n    arcticBG,\n    arcticBG,\n    oceanBG,\n    oceanBG,\n    cityBG,\n    cityBG,\n    desertBG\n];\n\n//vertex functions\nvar Vertex = function(x, y){\n    this.x = x;\n    this.y = y;\n};\nVertex.prototype.display = function(){\n    vertex(this.x, this.y);\n};\n\n//player functions\nvar Player = function(x, y, width, height){\n    this.x = x;\n    this.y = y;\n    this.width = width;\n    this.height = height;\n    \n    this.grav = 0.23;\n    this.jumpHeight = 5;\n    this.jumping = false;\n    this.direction = \"right\";\n    \n    this.xVelocity = 0;\n    \n}; \nPlayer.prototype.moveX = function() {\n\tif (keys[RIGHT]) {\n\t\tthis.xVelocity = 3.5;\n\t\tthis.direction = \"right\";\n\t}\n    else if (keys[LEFT]){\n        this.xVelocity = -3.5;\n        this.direction = \"left\";\n    }\n    else {\n        this.xVelocity = 0;\n    }\n    \n    this.x += this.xVelocity;\n};\nPlayer.prototype.moveY = function() {\n\tif (keys[UP] && !this.jumping) {\n\t\tthis.jumping = this.jumpHeight;\n\t}\n    if (this.jumping) {\n        this.jumping -= this.grav;\n        this.y -= this.jumping;\n        if (this.y > platform) {\n            this.jumping = false;\n            this.y = platform;\n        }\n    }\n};\nPlayer.prototype.display = function() {\n    \n    this.x = constrain(this.x, 0, width-this.width);\n    \n    fill(92, 12, 12);\n    noStroke();\n    rect(this.x, this.y, this.width, this.height, 5);\n    stroke(0);            \n    if(this.direction === \"right\"){\n        stroke(255, 255, 255);\n        strokeWeight(6);\n        point(this.x+this.width-7, this.y+12);\n        stroke(0, 0, 0);\n        strokeWeight(4);\n        point(this.x+this.width-6, this.y+12);\n        \n        stroke(255, 255, 255);\n        strokeWeight(2);\n        line(this.x+this.width-8, this.y+22, this.x+this.width-2, this.y+22);\n    }\n    else if(this.direction === \"left\"){\n        stroke(255, 255, 255);\n        strokeWeight(6);\n        point(this.x+7, this.y+12);\n        stroke(0, 0, 0);\n        strokeWeight(4);\n        point(this.x+6, this.y+12);\n        \n        stroke(255, 255, 255);\n        strokeWeight(2);\n        line(this.x+8, this.y+22, this.x+1, this.y+22);\n    }\t\n};\nvar player  = new Player(100, platform, 35, 35);\n\n//obstacle functions\nvar Obstacle = function(x, y, width, height){\n    this.x = x;\n    this.y = y;\n    this.width = width;\n    this.height = height; \n};\nObstacle.prototype.display = function(){\n    noStroke();\n    fill(217, 217, 217);\n    rect(this.x, this.y, this.width, this.height);\n};\nObstacle.prototype.update = function(player, jmp){\n    this.x -= 3;\n    if(this.x <= -50){\n        this.x = random(650, 1050);\n    }\n};\nObstacle.prototype.collide = function(object){\n    // if (rectCollision(object, this)){\n    //     transition.play(\"death\");   \n    //     deathMessNum = 1;\n    // }\n};\nfor(var i = 0; i < 3; i++){\n    obstacles.push(new Obstacle(random(650, 800), 500, 35, 60));\n}\n\nvar Line = function(x, y, x2, y2){\n    this.x = x;\n    this.y = y;\n    this.x2 = x2;\n    this.y2 = y2;\n};\nLine.prototype.display = function(){\n    strokeWeight(2);\n    stroke(64, 64, 64);\n    line(this.x, this.y, this.x2, this.y2);\n};\nLine.prototype.update = function(){\n    this.x -= speed/5;\n    this.x2 -= speed/5;\n    \n    if(this.x <= -5){\n        this.x = 620-1; // 1 correction for speed\n    }\n    if(this.x2 <= -25){\n        this.x2 = 600-1;\n    }\n};\nfor(var i = 0; i < 125; i++){\n    lines.push(new Line(i*5-5, 563, i*5-25, 600));\n}\n\n//scenes\nfunction playScene(){\n    \n    // translate(100, 100);\n    // scale(0.6);\n    \n    background(255);  \n    backgrounds[bgNum](bgX);\n    backgrounds[bgNum+1](bgX+width);\n    \n    if(bgX <= -600){\n        bgNum += 1;\n        bgX = 0;\n    }\n    if(bgNum === backgrounds.length-1){\n        bgNum = 0;\n    }\n    \n    player.display();\n    player.moveY();\n    player.moveX();\n    \n    for(var i = 0; i < obstacles.length; i++){\n        obstacles[i].display();\n        obstacles[i].update();\n    }\n    \n    noStroke();\n    fill(50);\n    rect(0, platform+35, 600, 50);\n    \n    for(var i = 0; i < lines.length; i++){\n        lines[i].display();\n        lines[i].update();\n    }\n\n    sceneTrans(stX);\n    if(stX < -50){\n        stX = (width*2)-50;\n    }\n    \n    \n    bgX -= speed;\n    stX -= speed;\n    \n    // textFont(f, 30);\n    // fill(255, 0, 0);\n    // text(bgX, 200, 200);\n    // text(bgNum + \" / \" + backgrounds.length, 200, 243);\n    \n}\n\n\n//draw function\ndraw = function(){\n    \n    cursor(ARROW);\n    \n    switch(scene){\n        case \"play\":\n            playScene();\n        break;\n        \n    }   \n    \n    typed[keyCode] = false;\n    clicked = false;\n    textFont(f2, 10);\n    textAlign(CENTER, CENTER);\n    fill(255, 100);\n    text(this.__frameRate, 575, 590);\n    transition.draw();\n};\n\n\n//mouse / key functions\nfunction mouseClicked(){\n    clicked = true;\n}\nfunction keyPressed(){\n    keys[keyCode] = true;\n}\nfunction keyReleased(){\n    keys[keyCode] = false;\n    typed[keyCode] = true;\n}\n\n\n\n\n\n\n\n\n\n\n\n",
+    "configVersion": 4,
+    "created": "2021-06-12T12:08:16.256112Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        56,
+        64
+      ],
+      [
+        65,
+        68
+      ],
+      [
+        69,
+        98
+      ],
+      [
+        102,
+        108
+      ],
+      [
+        109,
+        125
+      ],
+      [
+        128,
+        372
+      ],
+      [
+        373,
+        384
+      ],
+      [
+        385,
+        396
+      ],
+      [
+        397,
+        408
+      ],
+      [
+        409,
+        420
+      ],
+      [
+        421,
+        433
+      ],
+      [
+        436,
+        439
+      ],
+      [
+        440,
+        442
+      ],
+      [
+        445,
+        458
+      ],
+      [
+        459,
+        473
+      ],
+      [
+        474,
+        486
+      ],
+      [
+        487,
+        519
+      ],
+      [
+        523,
+        528
+      ],
+      [
+        529,
+        533
+      ],
+      [
+        534,
+        539
+      ],
+      [
+        540,
+        545
+      ],
+      [
+        550,
+        555
+      ],
+      [
+        556,
+        560
+      ],
+      [
+        561,
+        571
+      ],
+      [
+        630,
+        648
+      ],
+      [
+        652,
+        654
+      ],
+      [
+        655,
+        657
+      ],
+      [
+        658,
+        661
+      ]
+    ],
+    "id": "4788470037823488"
+  },
+  "slug": "sisimus-collab-wip-2",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 6,
+  "title": "Sisimus Collab WIP #2",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Sisimus Collab WIP #2",
+  "upVoted": false,
+  "url": "/computer-programming/sisimus-collab-wip-2/6694748121153536",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

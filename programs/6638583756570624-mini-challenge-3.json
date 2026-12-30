@@ -1,0 +1,113 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-05T17:04:56.708116Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_932054068160588945196577",
+    "kaid": "kaid_932054068160588945196577",
+    "nickname": "Candle🕯️Light Studios",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/peter.lee.r2d2/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6638583756570624",
+  "imagePath": "/computer-programming/mini-challenge-3/6638583756570624/6448234094346240.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3Um7jlCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// A shooter game!\n// Made on June 5, 2021\nsmooth();\nframeRate(45);\nvar part = \"menu\"; // Scene var\n// Center and font adjustments\nrectMode(CENTER); \ntextFont(createFont(\"Times New Roman Italic\"), 35);\ntextAlign(CENTER, CENTER);\n// Smooth Keys\nvar keys = {};\nkeyPressed = function() {\n    keys[keyCode] = true;\n};\nkeyReleased = function() {\n    keys[keyCode] = false;\n};\nvar button = function(x, y, w, h, message) {\n    if (mouseX < x + w / 2 && mouseX > x - w / 2 && mouseY < y + h / 2 && mouseY > y - h / 2) {\n        fill(0, 0, 0);\n    } else {\n        fill(79, 79, 79);\n    }\n    textSize(20);\n    rect(x, y, w, h, 5);\n    fill(255, 255, 255);\n    text(message, x, y);\n    textSize(35);\n}; // Button function. x: x pos, y: y pos, w: width, h: height, message: what to put on button\nvar buttonclick = function(parts, x, y, w, h) {\n    return part === parts && mouseX < x + w / 2 && mouseX > x - w / 2 && mouseY < y + h / 2 && mouseY > y - h / 2;\n}; // Easier way for determining clicks\nvar bullets = [[0, -10, 0]]; // Bullet array 0 - x pos, 1 - y pos, 2 - angle, to determine where to go\nvar person = function(x, y, r, s, h) {\n    pushMatrix();\n    translate(x, y);\n    rotate(r - 90);\n    fill(199, 183, 10);\n    ellipse(0, 0, 20, 20);\n    fill(0, 0, 0);\n    if (s === \"n\") {\n        rect(0, 17, 3, 15);\n    } else {\n        rect(0, 15, 6, 12);\n    }\n    popMatrix();\n    rectMode(CORNER);\n    fill(209, 209, 209);\n    rect(x-25, y-20, 50, 5, 5);\n    fill(245, 0, 0);\n    rect(x-25, y-20, h * 5, 5, 5);\n    rectMode(CENTER);\n}; // Person function. x: x pos, y: y pos, r: rotation, s: select(as for the person you can switch from normal gun to machine gun), h: health\nvar px = 200; // Player x pos\nvar py = 200; // Player y pos\nvar pr = 0; // Player rotation\nvar ph = 0; // Player health\nvar gameover = false; // Is the game over?\nvar fire = false; // Should the player shoot?\nvar reload = 0; // Reload time\nvar collision = function(x1, y1, x2, y2, w, h) {\n    if (x1 > x2 - w / 2 && x1 < x2 + w / 2 && y1 > y2 - h / 2 - 5 && y1 < y2 - h / 2 + 5) {\n        return 0;\n    }\n    if (x1 > x2 - w / 2 && x1 < x2 + w / 2 && y1 > y2 + h / 2 - 5 && y1 < y2 + h / 2 + 5) {\n        return 1;\n    }\n    if (y1 > y2 - h / 2 && y1 < y2 + h / 2 && x1 > x2 - w / 2 - 5 && x1 < x2 - w / 2 + 5) {\n        return 2;\n    }\n    if (y1 > y2 - h / 2 && y1 < y2 + h / 2 && x1 > x2 + w / 2 - 5 && x1 < x2 + w / 2 + 5) {\n        return 3;\n    }\n}; // Collisions with objects. x1 & y1: positions of point, x2, y2, w, h, info of square\nvar state = \"n\"; // Determining if you are using normal or machine gun\nvar obullets = [[0, -10, 0]]; // Enemy bullet array 0 - x pos, 1 - y pos, 2 - angle\nvar opx = 200; // Opponent x pos\nvar opy = 300; // Opponent y pos\nvar opr = 0; // Opponent rotation\nvar oph = 0; // Opponent health\nvar ofire = false; // Does the opponent fire?\nvar oreload = 0; // Opponent reload\nvar operson = function(x, y, r, h) {\n    pushMatrix();\n    translate(x, y);\n    rotate(r - 90);\n    fill(41, 130, 219);\n    ellipse(0, 0, 20, 20);\n    fill(0, 0, 0);\n    rect(0, 17, 3, 15);\n    popMatrix();\n    rectMode(CORNER);\n    fill(209, 209, 209);\n    rect(x-25, y-20, 50, 5, 5);\n    fill(245, 0, 0);\n    rect(x-25, y-20, h * 5, 5, 5);\n    rectMode(CENTER);\n}; // Opponent\nvar move = \"arrow\"; // Use WASD or arrow keys?\nvar auto = false; // Auto-fire?\nvar menu = function() {\n    background(76, 96, 207);\n    text(\"Shooter\", 200, 120);\n    button(200, 238, 100, 50, \"Play\");\n    button(200, 306, 100, 50, \"How\");\n    mouseClicked = function() {\n        if (buttonclick(\"menu\", 200, 238, 100, 50)) {\n            part = \"play\";\n            px = 200;\n            py = 100;\n            pr = 0;\n            gameover = false;\n            fire = false;\n            reload = 0;\n            bullets = [[0, -10, 0]];\n            state = \"n\";\n        }\n        if (buttonclick(\"menu\", 200, 306, 100, 50)) {\n            part = \"how\";\n            px = 200;\n            py = 200;\n            pr = 0;\n            fire = false;\n            reload = 0;\n            bullets = [[0, -10, 0]];\n            state = \"n\";\n        }\n        if (buttonclick(\"menu\", 43, 252, 40, 60)) {\n            move = \"wasd\";\n        }\n        if (buttonclick(\"menu\", 103, 252, 40, 60)) {\n            move = \"arrow\";\n        }\n        if (buttonclick(\"menu\", 286, 252, 40, 60)) {\n            auto = true;\n        }\n        if (buttonclick(\"menu\", 352, 252, 40, 60)) {\n            auto = false;\n        }\n    };\n    textSize(25);\n    text(\"Autofire\", 322, 200);\n    text(\"Key controls\", 72, 200);\n    textSize(20);\n    text(\"WASD  Arrow\\n            keys\", 72, 307);\n    text(\"On        Off\", 318, 297);\n    button(43, 252, 40, 60);\n    button(103, 252, 40, 60);\n    button(286, 252, 40, 60);\n    button(352, 252, 40, 60);\n    if (auto) {\n        image(getImage(\"avatars/leaf-grey\"), 261, 225, 50, 60);\n    } else {\n        image(getImage(\"avatars/leaf-grey\"), 326, 225, 50, 60);\n    }\n    if (move === \"wasd\") {\n        image(getImage(\"avatars/leaf-grey\"), 19, 225, 50, 60);\n    } else {\n        image(getImage(\"avatars/leaf-grey\"), 80, 225, 50, 60);\n    }\n    textSize(30);\n}; // Menu\nvar play = function() {\n    background(255, 255, 255);\n    fill(143, 143, 143);\n    noStroke();\n    // Walls\n    rect(387.5, 200, 25, 400);\n    rect(12.5, 200, 25, 400);\n    rect(200, 387.5, 400, 25);\n    rect(200, 12.5, 400, 25);\n    rect(200, 200, 100, 100);\n    stroke(0, 0, 0);\n    // Moving\n    person(px, py, pr, state, ph);\n    operson(opx, opy, opr, oph);\n    opr = atan2(opx - px, py - opy) + 90;\n    // AI\n    if (dist(opx, opy, px, py) > 150) {\n        opx += sin(opr + 90) * 0.5;\n        opy -= cos(opr + 90) * 0.5;\n    } else if (dist(opx, opy, px, py) < 150) {\n        opx += sin(opr - 90) * 0.5;\n        opy -= cos(opr - 90) * 0.5;\n    }\n    pr = atan2(mouseX - px, py - mouseY) - 90;\n    // Keys\n    if (move === \"arrow\") {\n        if (keyIsPressed && keyCode === UP) {\n            py--;\n        }\n        if (keyIsPressed && keyCode === DOWN) {\n            py++;\n        }\n        if (keyIsPressed && keyCode === RIGHT) {\n            px++;\n        }\n        if (keyIsPressed && keyCode === LEFT) {\n            px--;\n        }\n    }\n    if (move === \"wasd\") {\n        if (keyIsPressed && key.toString() === \"w\") {\n            py--;\n        }\n        if (keyIsPressed && key.toString() === \"s\") {\n            py++;\n        }\n        if (keyIsPressed && key.toString() === \"d\") {\n            px++;\n        }\n        if (keyIsPressed && key.toString() === \"a\") {\n            px--;\n        }\n    }\n    keyPressed = function() {\n        if (key.toString() === \"m\") {\n            state = \"m\";\n        }\n        if (key.toString() === \"n\") {\n            state = \"n\";\n        }\n    };\n    // Bullets\n    if (fire) {\n        if (state === \"n\") {\n            bullets.push([px + sin(atan2(mouseX - px, py - mouseY)) * 20, py - cos(atan2(mouseX - px, py - mouseY)) * 20, atan2(mouseX - px, py - mouseY) - random(85, 95)]);\n        }\n        if (state === \"m\") {\n            bullets.push([px + sin(atan2(mouseX - px, py - mouseY)) * 20, py - cos(atan2(mouseX - px, py - mouseY)) * 20, atan2(mouseX - px, py - mouseY) - random(75, 105)]);\n        }\n        fire = false;\n    }\n    if (reload !== 0) {\n        reload--;\n    }\n    if (auto && gameover === false && fire === false && reload === 0) {\n        fire = true;\n        if (state === \"n\") {\n            reload = 50;\n        }\n        if (state === \"m\") {\n            reload = 15;\n        }\n    }\n    // Enemy bullet\n    if (ofire) {\n        obullets.push([opx + sin(opr + 90) * 20, opy - cos(opr + 90) * 20, opr + 90 - 90]);\n        ofire = false;\n    }\n    if (oreload !== 0) {\n        oreload--;\n    }\n    if (gameover === false && ofire === false && oreload === 0) {\n        ofire = true;\n        oreload = 50;\n    }\n    // Shooting\n    mouseClicked = function() {\n        if (gameover === false && fire === false && reload === 0 && auto === false) {\n            fire = true;\n            if (state === \"n\") {\n                reload = 50;\n            }\n            if (state === \"m\") {\n                reload = 15;\n            }\n        }\n    };\n    // Draw bullet\n    for (var db = 0; db < bullets.length; db++) {\n        fill(0, 0, 0);\n        ellipse(bullets[db][0], bullets[db][1], 5, 5);\n        bullets[db][0] += sin(bullets[db][2] + 90) * 3;\n        bullets[db][1] -= cos(bullets[db][2] + 90) * 3;\n        if (collision(bullets[db][0], bullets[db][1], 200, 200, 100, 100) === 0) {\n            bullets[db][0] = 0;\n            bullets[db][1] = -10;\n            bullets[db][2] = 0;\n        }\n        if (collision(bullets[db][0], bullets[db][1], 200, 200, 100, 100) === 1) {\n            bullets[db][0] = 0;\n            bullets[db][1] = -10;\n            bullets[db][2] = 0;\n        }\n        if (collision(bullets[db][0], bullets[db][1], 200, 200, 100, 100) === 2) {\n            bullets[db][0] = 0;\n            bullets[db][1] = -10;\n            bullets[db][2] = 0;\n        }\n        if (collision(bullets[db][0], bullets[db][1], 200, 200, 100, 100) === 3) {\n            bullets[db][0] = 0;\n            bullets[db][1] = -10;\n            bullets[db][2] = 0;\n        }\n        if (collision(bullets[db][0], bullets[db][1], 387.5, 200, 25, 400) === 2) {\n            bullets[db][0] = 0;\n            bullets[db][1] = -10;\n            bullets[db][2] = 0;\n        }\n        if (collision(bullets[db][0], bullets[db][1], 12.5, 200, 25, 400) === 3) {\n            bullets[db][0] = 0;\n            bullets[db][1] = -10;\n            bullets[db][2] = 0;\n        }\n        if (collision(bullets[db][0], bullets[db][1], 200, 387.5, 400, 25) === 0) {\n            bullets[db][0] = 0;\n            bullets[db][1] = -10;\n            bullets[db][2] = 0;\n        }\n        if (collision(bullets[db][0], bullets[db][1], 200, 12.5, 400, 25) === 1) {\n            bullets[db][0] = 0;\n            bullets[db][1] = -10;\n            bullets[db][2] = 0;\n        }\n        if (dist(opx, opy, bullets[db][0], bullets[db][1]) < 5) {\n            oph++;\n            bullets[db][0] = 0;\n            bullets[db][1] = -10;\n            bullets[db][2] = 0;\n        }\n    }\n    // Draw enemy bullet\n    for (var odb = 0; odb < obullets.length; odb++) {\n        fill(0, 0, 0);\n        ellipse(obullets[odb][0], obullets[odb][1], 5, 5);\n        obullets[odb][0] += sin(obullets[odb][2] + 90) * 3;\n        obullets[odb][1] -= cos(obullets[odb][2] + 90) * 3;\n        if (collision(obullets[odb][0], obullets[odb][1], 200, 200, 100, 100) === 0) {\n            obullets[odb][0] = 0;\n            obullets[odb][1] = -10;\n            obullets[odb][2] = 0;\n        }\n        if (collision(obullets[odb][0], obullets[odb][1], 200, 200, 100, 100) === 1) {\n            obullets[odb][0] = 0;\n            obullets[odb][1] = -10;\n            obullets[odb][2] = 0;\n        }\n        if (collision(obullets[odb][0], obullets[odb][1], 200, 200, 100, 100) === 2) {\n            obullets[odb][0] = 0;\n            obullets[odb][1] = -10;\n            obullets[odb][2] = 0;\n        }\n        if (collision(obullets[odb][0], obullets[odb][1], 200, 200, 100, 100) === 3) {\n            obullets[odb][0] = 0;\n            obullets[odb][1] = -10;\n            obullets[odb][2] = 0;\n        }\n        if (collision(obullets[odb][0], obullets[odb][1], 387.5, 200, 25, 400) === 2) {\n            obullets[odb][0] = 0;\n            obullets[odb][1] = -10;\n            obullets[odb][2] = 0;\n        }\n        if (collision(obullets[odb][0], obullets[odb][1], 12.5, 200, 25, 400) === 3) {\n            obullets[odb][0] = 0;\n            obullets[odb][1] = -10;\n            obullets[odb][2] = 0;\n        }\n        if (collision(obullets[odb][0], obullets[odb][1], 200, 387.5, 400, 25) === 0) {\n            obullets[odb][0] = 0;\n            obullets[odb][1] = -10;\n            obullets[odb][2] = 0;\n        }\n        if (collision(obullets[odb][0], obullets[odb][1], 200, 12.5, 400, 25) === 1) {\n            obullets[odb][0] = 0;\n            obullets[odb][1] = -10;\n            obullets[odb][2] = 0;\n        }\n        if (dist(px, py, obullets[odb][0], obullets[odb][1]) < 5) {\n            ph++;\n            obullets[odb][0] = 0;\n            obullets[odb][1] = -10;\n            obullets[odb][2] = 0;\n        }\n    }\n    // Wall collision - you\n    if (px >= 365) {\n        px = 364;\n    }\n    if (px <= 35) {\n        px = 36;\n    }\n    if (py >= 365) {\n        py = 364;\n    }\n    if (py <= 35) {\n        py = 36;\n    }\n    if (collision(px, py, 200, 200, 100, 100) === 0) {\n       py = 144;\n    }\n    if (collision(px, py, 200, 200, 100, 100) === 1) {\n        py = 255;\n    }\n    if (collision(px, py, 200, 200, 100, 100) === 2) {\n        px = 144;\n    }\n    if (collision(px, py, 200, 200, 100, 100) === 3) {\n        px = 255;\n    }\n    // Walls - opponent\n    if (opx >= 365) {\n        opx = 364;\n    }\n    if (opx <= 35) {\n        opx = 36;\n    }\n    if (opy >= 365) {\n        opy = 364;\n    }\n    if (opy <= 35) {\n        opy = 36;\n    }\n    if (collision(opx, opy, 200, 200, 100, 100) === 0) {\n       opy = 144;\n    }\n    if (collision(opx, opy, 200, 200, 100, 100) === 1) {\n        opy = 255;\n    }\n    if (collision(opx, opy, 200, 200, 100, 100) === 2) {\n        opx = 144;\n    }\n    if (collision(opx, opy, 200, 200, 100, 100) === 3) {\n        opx = 255;\n    }\n    if (ph === 10) {\n        part = \"lose\";\n        gameover = true;\n    }\n    if (oph === 10) {\n        part = \"win\";\n        gameover = true;\n    }\n}; // Play\nvar how = function() {\n    background(255, 255, 255);\n    fill(143, 143, 143);\n    noStroke();\n    rect(387.5, 200, 25, 400);\n    rect(12.5, 200, 25, 400);\n    rect(200, 387.5, 400, 25);\n    rect(200, 12.5, 400, 25);\n    stroke(0, 0, 0);\n    person(px, py, pr, state);\n    pr = atan2(mouseX - px, py - mouseY) - 90;\n    if (move === \"arrow\") {\n        if (keyIsPressed && keyCode === UP) {\n            py--;\n        }\n        if (keyIsPressed && keyCode === DOWN) {\n            py++;\n        }\n        if (keyIsPressed && keyCode === RIGHT) {\n            px++;\n        }\n        if (keyIsPressed && keyCode === LEFT) {\n            px--;\n        }\n    }\n    if (move === \"wasd\") {\n        if (keyIsPressed && key.toString() === \"w\") {\n            py--;\n        }\n        if (keyIsPressed && key.toString() === \"s\") {\n            py++;\n        }\n        if (keyIsPressed && key.toString() === \"d\") {\n            px++;\n        }\n        if (keyIsPressed && key.toString() === \"a\") {\n            px--;\n        }\n    }\n    keyPressed = function() {\n        if (key.toString() === \"m\") {\n            state = \"m\";\n        }\n        if (key.toString() === \"n\") {\n            state = \"n\";\n        }\n    };\n    // Bullets\n    if (fire) {\n        if (state === \"n\") {\n            bullets.push([px + sin(atan2(mouseX - px, py - mouseY)) * 20, py - cos(atan2(mouseX - px, py - mouseY)) * 20, atan2(mouseX - px, py - mouseY) - random(85, 95)]);\n        }\n        if (state === \"m\") {\n            bullets.push([px + sin(atan2(mouseX - px, py - mouseY)) * 20, py - cos(atan2(mouseX - px, py - mouseY)) * 20, atan2(mouseX - px, py - mouseY) - random(75, 105)]);\n        }\n        fire = false;\n    }\n    if (reload !== 0) {\n        reload--;\n    }\n    if (auto && fire === false && reload === 0) {\n        fire = true;\n        if (state === \"n\") {\n            reload = 50;\n        }\n        if (state === \"m\") {\n            reload = 15;\n        }\n    }\n    mouseClicked = function() {\n        if (fire === false && reload === 0 && auto === false) {\n            fire = true;\n            if (state === \"n\") {\n                reload = 50;\n            }\n            if (state === \"m\") {\n                reload = 15;\n            }\n        }\n        if (buttonclick(\"how\", 200, 350, 100, 50)) {\n            part = \"menu\";\n        }\n    };\n    // Draw bullet\n    for (var db = 0; db < bullets.length; db++) {\n        fill(0, 0, 0);\n        ellipse(bullets[db][0], bullets[db][1], 5, 5);\n        bullets[db][0] += sin(bullets[db][2] + 90) * 5;\n        bullets[db][1] -= cos(bullets[db][2] + 90) * 5;\n        if (collision(bullets[db][0], bullets[db][1], 387.5, 200, 25, 400) === 2) {\n            bullets[db][0] = 0;\n            bullets[db][1] = -10;\n            bullets[db][2] = 0;\n        }\n        if (collision(bullets[db][0], bullets[db][1], 12.5, 200, 25, 400) === 3) {\n            bullets[db][0] = 0;\n            bullets[db][1] = -10;\n            bullets[db][2] = 0;\n        }\n        if (collision(bullets[db][0], bullets[db][1], 200, 387.5, 400, 25) === 0) {\n            bullets[db][0] = 0;\n            bullets[db][1] = -10;\n            bullets[db][2] = 0;\n        }\n        if (collision(bullets[db][0], bullets[db][1], 200, 12.5, 400, 25) === 1) {\n            bullets[db][0] = 0;\n            bullets[db][1] = -10;\n            bullets[db][2] = 0;\n        }\n    }\n    // Walls\n    if (px >= 375) {\n        px = 374;\n    }\n    if (px <= 25) {\n        px = 26;\n    }\n    if (py >= 375) {\n        py = 374;\n    }\n    if (py <= 25) {\n        py = 26;\n    }\n    textSize(20);\n    if (move === \"arrow\") {\n        text(\"Arrow keys to move. Click to shoot\\nPress n for normal gun, m for machine\\ngun. Just a basic shooter game, you'll\\nfigure out the rest\", 200, 200);\n    } else {\n        text(\"WASD to move. Click to shoot\\nPress n for normal gun, m for machine\\ngun. Just a basic shooter game, you'll\\nfigure out the rest\", 200, 200);\n    }\n    textSize(30);\n    button(200, 350, 100, 50, \"Menu\");\n}; // How\nvar win = function() {\n    background(49, 90, 140);\n    text(\"Congrats! You win\\nRestart to play again\", 200, 200);\n}; // Win\nvar lose = function() {\n    background(235, 91, 91);\n    text(\"You lose....\\nRestart to play again\", 200, 200);\n}; // Lose\ndraw = function() {\n    if (part === \"menu\") {\n        menu();\n    } else if (part === \"play\") {\n        play();\n    } else if (part === \"how\") {\n        how();\n    } else if (part === \"win\") {\n        win();\n    } else if (part === \"lose\") {\n        lose();\n    }\n};",
+    "configVersion": 4,
+    "created": "2021-06-05T21:37:56.39377Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        11,
+        13
+      ],
+      [
+        14,
+        16
+      ],
+      [
+        17,
+        28
+      ],
+      [
+        29,
+        31
+      ],
+      [
+        33,
+        52
+      ],
+      [
+        60,
+        73
+      ],
+      [
+        82,
+        97
+      ],
+      [
+        100,
+        161
+      ],
+      [
+        162,
+        433
+      ],
+      [
+        434,
+        565
+      ],
+      [
+        566,
+        569
+      ],
+      [
+        570,
+        573
+      ],
+      [
+        574,
+        586
+      ]
+    ],
+    "id": "6448234094346240"
+  },
+  "slug": "mini-challenge-3",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 16,
+  "title": "Mini-challenge 3",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Mini-challenge 3",
+  "upVoted": false,
+  "url": "/computer-programming/mini-challenge-3/6638583756570624",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

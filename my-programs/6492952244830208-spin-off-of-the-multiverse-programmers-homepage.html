@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Spin-off of "The Multiverse Programmers' Homepage"</title>
+        <link rel="preconnect" href="https://fonts.gstatic.com">
+        <link href="https://fonts.googleapis.com/css2?family=Raleway&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic&display=swap" rel="stylesheet">
+        <style>
+            body {
+                background-color: #B7E8F7;
+                font-family: "Raleway";
+            }
+            h1 {
+                color: darkblue;
+                font-family: "Montserrat";
+                text-align: center;
+            }
+            p {
+                color: #23395D;
+                font-family: "Nanum Gothic", sans-serif;
+                text-align: center;
+            }
+            a img:hover {
+                transform: scale(1.05);
+            }
+            table {
+                color: blue;
+                text-align: center;
+                font-family: "Nanum Gothic", sans-serif;
+                margin-bottom: 20px;
+                width: 100%;
+            }
+            footer {
+                color: black;
+                text-align: center;
+                background-color: #0C9BF7;
+                border: 2px solid black;
+                padding: 20px;
+            }
+            footer a, td a, p a {
+                color: #200CED;
+                text-decoration: none;
+            }
+            footer a:hover, td a:hover, p a:hover {
+                color: #0034F0;
+                text-decoration: underline;
+            }
+            .button {
+                color: black;
+                background-color: #0C9BF7;
+                padding: 15px 35px;
+                text-align: center;
+                text-decoration: none;
+                display: inline-block;
+                font-size: 18px;
+                margin: 3px 0.25px;
+                transition-duration: 2.5s;
+                cursor: pointer;
+                border: 2px solid black;
+                border-radius: 4px;
+            }
+            .button:hover {
+                background-color: lightgrey;
+                color: white;
+            }
+            #member-table, th, td {
+                border: 1px solid navy;
+                padding: 5px 2px;
+            }
+            ::-webkit-scrollbar {
+                width: 10px;
+            }
+            ::-webkit-scrollbar-thumb {
+                border-radius: 3px;
+                height: 20%;
+                background: linear-gradient(to right, #0D90FD, #0D78FD);
+            }
+            ::-webkit-scrollbar-track {
+                background-color: silver;
+            }
+            ::-webkit-scrollbar-thumb:hover {
+                background: #1251FD;
+            }
+        </style>
+    </head>
+    <body>
+        <nav>
+            <a href="javascript:changePage(1);" class="button buttonHome" title="Home">Home</a>
+            <a href="javascript:changePage(2);" class="button buttonAbout" title="About">About &amp Joining</a>
+            <a href="javascript:changePage(3);" class="button buttonMembers" title="Members">Members</a>
+            <a href="javascript:changePage(4);" class="button buttonPrograms" title="Programs">Programs</a>
+        </nav>
+
+        <!--Home-->
+        <div class="page home">
+            <h1>Home</h1>
+            <p>We are the Multiverse Programmers! We strive to make you high quality programs. Subscribe to us by posting a period in the sub thread in the Tips and Thanks. If you have any advice to give us, please also post it in the Tips and Thanks. Thank you.</p>
+        </div>
+
+        <!--About-->
+        <div class="page about">
+            <h1>About and Joining</h1>
+            <p>We create a variety of programs including games, webpages, animations, and graphics! Right now we are working on a movie. To join, just fill up the form in the join thread in the tips and thanks.
+            </p>
+        </div>
+
+        <!--Members-->
+        <div class="page members">
+            <h1>Members</h1>
+            <table id="member-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Skills</th>
+                        <th>Subpage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><a href="https://www.khanacademy.org/profile/kaid_240100485233589936691755">The Multiverse Hero</a></td>
+                        <td>JS, a little Python & HTML</td>
+                        <td><a href="https://www.khanacademy.org/computer-programming/the-multiverse-heros-subpage/5288662081683456">here</a></td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.khanacademy.org/profile/kaid_1177318008761139575494728">Levvie Studios</a></td>
+                        <td>HTML, CSS, PJS</td>
+                        <td>None</td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.khanacademy.org/profile/kaid_931352858014271734232290/">Ejaf09</a></td>
+                        <td>PJS</td>
+                        <td><a href="https://www.khanacademy.org/computer-programming/-/4906422468296704">here</a></td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.khanacademy.org/profile/kaid_335279540512177885166674">Winter</a></td>
+                        <td>PJS, HTML, CSS, a little SQL</td>
+                        <td><a href="https://www.khanacademy.org/computer-programming/winters-subpage/6421448071004160">here</a></td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.khanacademy.org/profile/kaid_10422359258617248676144">Toby the Coder</a></td>
+                        <td>PJS, a little HTML</td>
+                        <td><a href = "https://www.khanacademy.org/computer-programming/tobythecoders-subpage/5347947114872832">here</a></td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.khanacademy.org/profile/kaid_927022898145531414795975/">Arcatroz</a></td>
+                        <td>PJS, HTML</td>
+                        <td><a href="https://www.khanacademy.org/computer-programming/my-sub-page/5471766025027584">here</a></td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.khanacademy.org/profile/kaid_211778402064551066503563">Ice Lily</a></td>
+                        <td></td>
+                        <td>None</td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.khanacademy.org/profile/SupremeNinjapanda2739/">
+SupremeNinjapanda2739 [Eye Stu]</a></td>
+                        <td>Helper, Tester</td>
+                        <td>None</td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.khanacademy.org/profile/kaid_3433542934432846948380280">Team Valor Leader (ty)
+</a></td>
+                        <td>JS, a little HTML &amp; CSS</td>
+                        <td><a href="https://www.khanacademy.org/computer-programming/fortnitekid-tys-html-subpage/6636386860351488">here</a></td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.khanacademy.org/profile/kaid_89301081136348592790217">Coyote Programming</a></td>
+                        <td></td>
+                        <td><a href="https://www.khanacademy.org/computer-programming/subpage/6358889199517696">here</a></td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.khanacademy.org/profile/kaid_682972421482671044758972">TDJ07</a></td>
+                        <td></td>
+                        <td><a href="https://www.khanacademy.org/computer-programming/tdj07s-sub-page/4598264449417216">here</a></td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.khanacademy.org/profile/kaid_970662591554324287392067">gameKnight_400</a></td>
+                        <td></td>
+                        <td>None</td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.khanacademy.org/profile/penguin343/">Penguin343</a></td>
+                        <td></td>
+                        <td>None</td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.khanacademy.org/profile/kaid_932054068160588945196577/">TheFriend101</a></td>
+                        <td>JS</td>
+                        <td>None</td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.khanacademy.org/profile/kaid_22066598582888909424832">Malycia | Peace</a></td>
+                        <td>HTML, CSS, SQL, a little PJS</td>
+                        <td><a href="https://www.khanacademy.org/computer-programming/my-subpage/5501866521083904">here</a></td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.khanacademy.org/profile/kaid_449303972470051469735703">Hypercube</a></td>
+                        <td>JS, HTML</td>
+                        <td><a href="https://www.khanacademy.org/computer-programming/sub-to-hypercube/6518254350057472">here</a></td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.khanacademy.org/profile/damota.marcods/">damota.marcods</a></td>
+                        <td>JS</td>
+                        <td><a href="https://www.khanacademy.org/computer-programming/sub-to-damotamarcods/4763079107100672">here</a></td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.khanacademy.org/profile/kaid_865511748773609136437695/">Gladiator Studios</a></td>
+                        <td>JS</td>
+                        <td><a href="https://www.khanacademy.org/computer-programming/my-old-sub-page/4668127880888320">here</a></td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.khanacademy.org/profile/kaid_215453015292931691257853">Ben Rivers</a></td>
+                        <td>Graphics, Rendering, UI, and Metaprogramming</td>
+                        <td>None</td>
+                    </tr>
+                                        <tr>
+                        <td><a href="https://www.khanacademy.org/profile/ProMoss84/">SupremeMoss84(Team Supreme)</a></td>
+                        <td></td>
+                        <td>None</td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.khanacademy.org/profile/kaid_1189700773470660770853651">anshumaanxnaidu</a></td>
+                        <td>PJS, HTML, and CSS</td>
+                        <td>None</td>
+                    </tr>
+                     <tr>
+                        <td><a href="https://www.khanacademy.org/profile/DatGamerAgain/">DatGamerAgain</a></td>
+                        <td>PJS, a little HTML</td>
+                        <td>None</td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.khanacademy.org/profile/kaid_1208299026262846329340718">WaterLord</a></td>
+                        <td></td>
+                        <td>None</td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.khanacademy.org/profile/kaid_219515371985424228650511">Cosmic</a></td>
+                        <td>JS, HTML, a little CSS</td>
+                        <td><a href="https://www.khanacademy.org/computer-programming/cosmics-subpage/5634668858130432">here</a></td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.khanacademy.org/profile/kaid_202761635288876462640585/">Flash Fire</a></td>
+                        <td></td>
+                        <td><a href="https://www.khanacademy.org/computer-programming/flash-fires-subpage/5533288566833152">here</a></td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.khanacademy.org/profile/MichaelActivecoder/">Michael Cribb</a></td>
+                        <td></td>
+                        <td>None</td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.khanacademy.org/profile/kaid_15164592535067529950896/">Dapickle6</a></td>
+                        <td>JS, python, and learning HTML</td>
+                        <td>None</td>
+                    </tr>
+                     <tr>
+                        <td><a href="https://www.khanacademy.org/profile/kaid_835983237968925326128217/">Summer Studios</a></td>
+                        <td></td>
+                        <td>None</td>
+                    </tr>
+                     <tr>
+                        <td><a href="https://www.khanacademy.org/profile/TheSerpent3/">The Serpent</a></td>
+                        <td></td>
+                        <td>None</td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.khanacademy.org/profile/kaid_81047926734476551074734">♡Bertha♡</a></td>
+                        <td>HTML, CSS, JS, and jQuery</td>
+                        <td><a href="https://www.khanacademy.org/computer-programming/new-subpage-sub-to-me/6695312587964416">here</a></td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.khanacademy.org/profile/kaid_333118404904081032576855">Xdefense00000</a></td>
+                        <td>JS, a little HTML</td>
+                        <td>none</td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.khanacademy.org/profile/CSSisnice/">Mr. Css</a></td>
+                        <td>JS, HTML</td>
+                        <td>none</td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.khanacademy.org/profile/kaid_1078378520650574901650073">1001programmer1001
+</a></td>
+                        <td></td>
+                        <td>none</td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.khanacademy.org/profile/kaid_68326874976193856102124">WishCore</a></td>
+                        <td>JS, a little HTML/CSS &amp; Python</td>
+                        <td><a href="https://www.khanacademy.org/computer-programming/sub-to-wishcore/5528461897056256">here</a></td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://www.khanacademy.org/profile/kaid_981833660525066608984561/">RandomLaffs</a></td>
+                        <td>A little HTML &amp; Java</td>
+                        <td><a href="https://www.khanacademy.org/computer-programming/new-subpage-sub-to-me/6695312587964416">here</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!--Programs-->
+        <div class="page programs">
+            <h1>Programs</h1>
+            <a href="https://www.khanacademy.org/computer-programming/the-zombie-survivor-2-game/4773294661648384"><img src="https://www.khanacademy.org/computer-programming/the-zombie-survivor-2-game/4773294661648384/latest.png" alt="The Zombie Survivor 2"></a>
+            <a href="https://www.khanacademy.org/computer-programming/road-rash/5173522883624960"><img src="https://www.khanacademy.org/computer-programming/road-rash/5173522883624960/latest.png" alt="Road Rash"></a>
+                        <a href="https://www.khanacademy.org/computer-programming/battlebots-arena-v11/6279643262304256"><img src="https://www.khanacademy.org/computer-programming/battlebots-arena-v11/6279643262304256/latest.png" alt="Battlebots Arena v1.1"></a>
+                        <a href="https://www.khanacademy.org/computer-programming/dashee-bird/5303195703132160"><img src="https://www.khanacademy.org/computer-programming/dashee-bird/5303195703132160/latest.png" alt="Dashee Bird"></a>
+                         <a href="https://www.khanacademy.org/computer-programming/graphic-sunset/4595440012967936?qa_expand_key=ag5zfmtoYW4tYWNhZGVteXI_CxIIVXNlckRhdGEiHGthaWRfMTA0MjIzNTkyNTg2MTcyNDg2NzYxNDQMCxIIRmVlZGJhY2sYgIC9nImH4gsM"><img src="https://www.khanacademy.org/computer-programming/graphic-sunset/4595440012967936/latest.png" alt="[Graphic]Sunset"></a>
+        </div>
+
+        <footer>Founded by: <a href="https://www.khanacademy.org/profile/kaid_240100485233589936691755">The Multiverse Hero</a><br>Homepage created by: <a href="https://www.khanacademy.org/profile/HTMLforthewin/">Winter</a> & <a href="https://www.khanacademy.org/profile/FireBreather65/">Malycia | Peace</a><br>2021-current<br>All rights reserved.</footer>
+
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
+        <script>
+            var page = document.getElementsByClassName('page')
+
+            function changePage(index) {
+            for(var i = 0; i < page.length; i++) {
+            page[i].style.display = 'none'
+            }
+            page[index-1].style.display = 'block'
+            window.scroll(0, 0)
+            }
+            changePage(1)
+        </script>
+    </body>
+</html>

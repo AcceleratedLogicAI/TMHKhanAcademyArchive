@@ -1,0 +1,101 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-05-25T03:40:30.719268Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_174620599098233073374167",
+    "kaid": "kaid_174620599098233073374167",
+    "nickname": "ÐoɠIovɛɼ",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/that1doglover/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-science/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4993152490979328",
+  "imagePath": "/computer-programming/new-program/4993152490979328/4841720064294912.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKPE7qfvCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n//AIGHT IM DONE. STAYED UP WAY TOO LATE FOR THIS.\n\n\n\n\n\n\n\n\n\n\n//yo mountaintop - should I make different skin variations? using the same colors for every zombie seems a bit repetitive ngl. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/**\n * \n * @TODO\n * \n * \n * @ZOMBIE_AND_ADDONS\n * \n * - Basic zombie @DONE\n * - Child zombie @DONE\n * - Self-destruct (bomb boi) @DONE\n * - Zombie that makes smaller zombie (piggyback) @DONE\n * - Shield zombie @DONE\n * - Shooter zombie (w/gun)\n * \n * @TURRETS (only picked a few to start with :P)\n * \n * - Normal turret\n * - Sniper turret\n * - Machine gun turret\n * - Flamethrower\n * - Cannon\n * - Freeze gun\n * \n * \n*/\nnoStroke();\n\nvar green1 = color(30, 158, 32);//zombie shadin color\nvar green2 = color(129, 227, 111);//zombie skin color\nvar zombeye = function(x, y, s, s2, type){\n    pushMatrix();\n    translate(x, y);\n    scale(s, s2);\n    \n    //eyes\n    if(type === 1){\n        fill(0, 0, 0);\n        beginShape();\n        vertex(8, 16);\n        bezierVertex(12, 18, 15, 16, 18, 15);\n        bezierVertex(24, 6, 5, 1, 7, 16);\n        endShape();\n        \n        fill(196, 0, 29);\n        ellipse(11, 11, 6, 6);\n    }\n    \n    if(type === 2){\n        fill(255, 255, 255);\n        beginShape();\n        vertex(8, 16);\n        bezierVertex(12, 18, 15, 16, 18, 15);\n        bezierVertex(24, 6, 5, 1, 7, 16);\n        endShape();\n    }\n    \n    \n    popMatrix();\n};//eye function\nvar body = function(x, y, s, s2){\n    pushMatrix();\n    translate(x, y);\n    scale(s, s2);\n    \n    //body\n    {\n        fill(green1);\n        ellipse(0, -2, 60, 57);\n        \n        fill(green2);\n        ellipse(0, 0, 50, 50);\n    }\n    \n    //hands\n    {\n        ellipse(-34, 22, 15, 17);\n        ellipse(34, 22, 15, 17);\n    }\n    \n    //eyes\n    {\n        zombeye(0, -4, 1, 1, 2);\n        zombeye(0, -4, -1, 1, 1);\n    }\n    \n    popMatrix();\n};//body function\n\n\n\nvar zombie = function(x, y, r, s, s2){\n    pushMatrix();\n    translate(x, y);\n    scale(s, s2);\n    rotate(r);\n    \n    //main body\n    body(0, 0);\n    \n    //scarring/face details\n    {\n        //bone\n        {\n            fill(232, 230, 211);\n            beginShape();\n            vertex(0, -30);\n            vertex(0, -13);\n            vertex(10, -2);\n            vertex(17, -2);\n            vertex(19, -9);\n            vertex(30, -2);\n            bezierVertex(34, -29, -1, -34, 0, -30);\n            endShape();\n        }\n        \n        //hole\n        {\n            fill(0, 0, 0);\n            beginShape();\n            vertex(0, -30);\n            vertex(5, -13);\n            vertex(10, -9);\n            vertex(17, -15);\n            vertex(25, -9);\n            vertex(30, -2);\n            bezierVertex(30, -29, -1, -34, 0, -30);\n            endShape();\n        }\n        \n        //ketchup\n        {\n            fill(186, 9, 9);\n            line(12, -11, 15, -3);\n            \n            beginShape();\n            vertex(9, -11);\n            vertex(13, -3);\n            bezierVertex(13, 14, 12, 11, 16, -16);\n            \n            endShape();\n        }\n        \n        //scars\n        {\n            fill(34, 148, 78);\n            beginShape();\n            vertex(-15, 23);\n            bezierVertex(-17, 13, 3, 12, -5, 13);\n            vertex(-13, 21);\n            endShape();\n            \n            beginShape();\n            vertex(-14, 24);\n            bezierVertex(-14, 21, 8, 12, -1, 17);\n            vertex(-10, 24);\n            endShape(); \n            \n            beginShape();\n            vertex(-21, -18);\n            bezierVertex(-27, -11, -7, -9, -5, -16);\n            vertex(-10, -6);\n            vertex(-5, -4);\n            vertex(-12, -3);\n            vertex(-8, -1);\n            bezierVertex(-22, 4, -19, -4, -27, 6);\n            endShape();\n            \n            {\n                fill(27, 112, 75);\n                pushMatrix();\n                translate(-8, 0);\n                scale(0.81);\n                \n                beginShape();\n                vertex(-21, -18);\n                bezierVertex(-27, -11, -7, -9, -5, -16);\n                vertex(-10, -6);\n                vertex(-5, -4);\n                vertex(-12, -3);\n                vertex(-8, -1);\n                bezierVertex(-22, 4, -19, -4, -27, 6);\n                endShape();\n                \n                popMatrix();\n            }\n        }\n    }\n    \n    \n    popMatrix();\n};\n\nvar childzombie = function(x, y, r){\n    pushMatrix();\n    translate(x, y);\n    rotate(r);\n    \n    //main body\n    {\n        pushMatrix();\n        translate(0, 0);\n        scale(0.65);\n        \n        //body\n        {\n            fill(green1);\n            ellipse(0, -2, 60, 57);\n            \n            fill(green2);\n            ellipse(0, 0, 50, 50);\n        }\n        \n        //hands\n        {\n            ellipse(-33, 26, 15, 17);\n            ellipse(38, 2, 15, 17);\n        }\n        \n        //eyes\n        {\n            zombeye(-4, -10, 1.25, 1.25, 1);\n            zombeye(1, -10, -1.25, 1.25, 1);\n        }\n        \n        popMatrix();\n    }\n    \n    //scars\n    {\n        fill(57, 176, 102);\n        ellipse(-10, -6, 5, 5);\n        ellipse(-7, -7, 5, 5);\n        ellipse(-10, 13, 5, 5);\n        ellipse(2, 15, 5, 5);\n        \n        fill(33, 156, 88);\n        triangle(11, -14, 3, -9, 17, -10);\n        triangle(5, -19, 0, -9, -3, -17);\n    }\n    \n    \n    popMatrix();\n};\n\nvar piggyback_zombie = function(x, y, r){\n    pushMatrix();\n    translate(x, y);\n    rotate(r);\n    \n    childzombie(0, -42, 0);\n    zombie(0, 0, 0, -1, 1);\n    zombeye(0, -4, -1, 1, 1);\n    zombeye(0.5, -48.5, -0.8, 0.8, 2);\n    \n    popMatrix();\n};\n\nvar bombyzombie = function(x, y, r){\n    pushMatrix();\n    translate(x, y);\n    rotate(r);\n    \n    //main body\n    body(0, 0);\n    \n    //scarring/face details\n    {\n        //recycling code cuz i'm lazy\n        pushMatrix();\n        rotate(179);\n        translate(0, 4);\n        \n        //bone\n        {\n            fill(232, 230, 211);\n            beginShape();\n            vertex(0, -30);\n            vertex(0, -16);\n            vertex(10, -13);\n            vertex(17, -14);\n            vertex(19, -17);\n            vertex(30, -2);\n            bezierVertex(34, -29, -1, -34, 0, -30);\n            endShape();\n        }\n        \n        //hole\n        {\n            fill(0, 0, 0);\n            beginShape();\n            vertex(0, -30);\n            vertex(5, -19);\n            vertex(10, -19);\n            vertex(17, -22);\n            vertex(25, -12);\n            vertex(30, -2);\n            bezierVertex(30, -29, -1, -34, 0, -30);\n            endShape();\n        }\n        \n        //scar\n        {\n            fill(67, 171, 60);\n            beginShape();\n            vertex(9, -11);\n            vertex(13, -3);\n            bezierVertex(13, 14, 12, 11, 16, -16);\n            endShape();\n        }\n        \n        popMatrix();\n    }\n    \n    //backpack w/bomb bc i thought that be creative\n    {\n        fill(122, 105, 65);\n        rect(-25, -29, 50, 20, 6);\n        \n        fill(189, 174, 134);\n        rect(-20, -31, 4, 24, 2);\n        rect(16, -31, 4, 24, 2);\n        \n        //hazard symbol\n        {\n            fill(0, 0, 0);\n            ellipse(0, -20, 25, 25);\n            \n            fill(251, 255, 0);\n            ellipse(0, -20, 23, 23);\n            \n            fill(0, 0, 0);\n            arc(0, -20, 19, 19, 0, 60);\n            arc(0, -20, 19, 19, 120, 180);\n            arc(0, -20, 19, 19, 240, 300);\n            \n            fill(251, 255, 0);\n            ellipse(0, -20, 7, 7);\n            \n            fill(0, 0, 0);\n            ellipse(0, -20, 3, 3);\n        }\n    }\n    \n    //dynamite :P\n    {\n        pushMatrix();\n        rotate(10);\n        \n        noFill();\n        strokeWeight(2);\n        stroke(156, 148, 127);\n        arc(41, 0, 10, 10, -180, -90);\n        arc(44, 3, 10, 5, -180, -90);\n        \n        noStroke();\n        fill(166, 8, 8);\n        rect(33, 0, 5, 21, 2);\n        \n        fill(207, 39, 39);\n        rect(36, 2, 5, 21, 2);\n        \n        popMatrix();\n    }\n    \n    zombeye(0, -4, -1, 1.0, 1);\n    \n    popMatrix();\n    \n};\n\nvar shieldzombie = function(x, y, r){\n    pushMatrix();\n    translate(x, y);\n    rotate(r);\n    \n    //main body\n    body(0, 0);\n    zombeye(0, -4, 1, 1, 2);\n    zombeye(0, -4, -1, 1, 2);\n    \n    //scarring/face details\n    {\n        //bone\n        {\n            fill(232, 230, 211);\n            beginShape();\n            vertex(-24, -22);\n            vertex(-13, -13);\n            vertex(-2, -11);\n            vertex(4, -23);\n            vertex(8, -29);\n            bezierVertex(-6, -30, -16, -30, -24, -20);\n            endShape();\n        }\n        \n        //hole\n        {\n            fill(0, 0, 0);\n            beginShape();\n            vertex(-17, -22);\n            vertex(-13, -16);\n            vertex(-2, -18);\n            vertex(-1, -23);\n            vertex(3, -31);\n            bezierVertex(-6, -30, -16, -30, -24, -20);\n            endShape();\n        }\n        \n        //ketchup\n        {\n            fill(186, 9, 9);\n            line(12, -11, 15, -3);\n            \n            beginShape();\n            vertex(18, -25);\n            vertex(17, -17);\n            vertex(19, -8);\n            vertex(23, -6);\n            vertex(26, 3);\n            vertex(28, -8);\n            endShape();\n        }\n        \n        //scars\n        {\n            fill(49, 148, 87);\n            beginShape();\n            vertex(-15, 23);\n            bezierVertex(-17, 13, 3, 12, -5, 13);\n            vertex(-10, 21);\n            endShape();\n            \n            beginShape();\n            vertex(-14, 24);\n            bezierVertex(-14, 21, 8, 12, -1, 17);\n            vertex(-5, 24);\n            endShape(); \n            \n            fill(67, 176, 109);\n            beginShape();\n            vertex(-27, -18);\n            bezierVertex(-27, 5, -7, -9, 4, -5);\n            vertex(-10, -3);\n            vertex(-12, -3);\n            vertex(-8, -1);\n            bezierVertex(-22, 4, -19, -4, -27, 6);\n            endShape();\n            \n        }\n    }\n    \n    //shield\n    {\n        fill(47, 192, 224, 50);\n        ellipse(0, 0, 100, 100);\n        \n        stroke(44, 167, 191, 70);\n        strokeWeight(3);\n        ellipse(0, 0, 90, 90);\n    }\n    \n    popMatrix();\n};\n\nvar pewpewboi = function(x, y, r){\n    pushMatrix();\n    translate(x, y);\n    rotate(r);\n    \n    //main body\n    body(0, 0);\n    \n    //scarring/face details\n    {\n        //bone\n        {\n            noStroke();\n            fill(232, 230, 211);\n            beginShape();\n            vertex(10, -30);\n            vertex(0, -13);\n            vertex(19, -9);\n            vertex(28, -11);\n            bezierVertex(27, -29, -1, -34, 10, -30);\n            endShape();\n        }\n        \n        //hole\n        {\n            fill(0, 0, 0);\n            beginShape();\n            vertex(13, -30);\n            vertex(4, -15);\n            vertex(14, -13);\n            vertex(27, -15);\n            bezierVertex(25, -20, 21, -27, 13, -30);\n            endShape();\n        }\n        \n        //ketchup\n        {\n            fill(186, 9, 9);\n            ellipse(-8, -20, 5, 5);\n            ellipse(-4, -24, 7, 7);\n        }\n        \n        //scars\n        {\n            fill(57, 143, 90);\n            beginShape();\n            vertex(9, 25);\n            vertex(4, 13);\n            vertex(15, 21);\n            endShape();\n            \n            beginShape();\n            vertex(9, 25);\n            vertex(-1, 17);\n            vertex(2, 25);\n            endShape(); \n            \n            beginShape();\n            vertex(-21, -18);\n            bezierVertex(-27, -17, -7, -14, -5, -7);\n            vertex(-10, -6);\n            vertex(-10, 1);\n            bezierVertex(-22, -6, -19, -7, -30, 6);\n            endShape();\n            \n        }\n    }\n    \n    //boom boom sticc\n    {\n        pushMatrix();\n        rotate(5);\n        \n        fill(79, 79, 79);\n        rect(30, 5, 30, 7);\n        rect(30, 5, 6, 16);\n        rect(37, -4, 4, 11);\n        rect(49, 1, 4, 11);\n        rect(37, 0, 29, 3);\n        popMatrix();\n    }\n    \n    popMatrix();\n};\n\nvar riflezombie = function(x, y, r){\n    pushMatrix();\n    translate(x, y);\n    rotate(r);\n    \n    //body\n    body(0, 0, -1, 1);\n    \n    //scarring/face details\n    {\n        //bone\n        {\n            fill(232, 230, 211);\n            beginShape();\n            vertex(-29, 8);\n            vertex(-5, -3);\n            vertex(3, 4);\n            vertex(-1, 16);\n            vertex(9, 19);\n            vertex(0, 28);\n            bezierVertex(8, 26, -15, 30, -25, 13);\n            endShape();\n        }\n        \n        //hole\n        {\n            fill(0, 0, 0);\n            beginShape();\n            vertex(-28, 9);\n            vertex(-8, 1);\n            vertex(-1, 4);\n            vertex(-7, 16);\n            vertex(3, 21);\n            vertex(-1, 27);\n            bezierVertex(8, 26, -15, 30, -25, 13);\n            endShape();\n        }\n        \n        //scars\n        {\n            fill(34, 148, 78);\n            beginShape();\n            vertex(18, -19);\n            vertex(8, -2);\n            vertex(14, -25);\n            endShape();\n            \n            beginShape();\n            vertex(15, -25);\n            vertex(3, -6);\n            vertex(5, -25);\n            endShape(); \n            /**\n            beginShape();\n            vertex(-21, -18);\n            bezierVertex(-27, -11, -7, -9, -5, -16);\n            vertex(-10, -6);\n            vertex(-5, -4);\n            vertex(-12, -3);\n            vertex(-8, -1);\n            bezierVertex(-22, 4, -19, -4, -27, 6);\n            endShape();\n            \n            {\n                fill(27, 112, 75);\n                pushMatrix();\n                translate(-8, 0);\n                scale(0.81);\n                \n                beginShape();\n                vertex(-21, -18);\n                bezierVertex(-27, -11, -7, -9, -5, -16);\n                vertex(-10, -6);\n                vertex(-5, -4);\n                vertex(-12, -3);\n                vertex(-8, -1);\n                bezierVertex(-22, 4, -19, -4, -27, 6);\n                endShape();\n                \n                popMatrix();\n            }*/\n            \n        }\n        \n    }\n    \n    //rifle\n    {\n        pushMatrix();\n        translate(1, 3);\n        scale(-1, 1);\n        rotate(-8);\n        \n        fill(59, 59, 59);\n        rect(-27, 11, 60, 5);\n        rect(-42, 19, 81, 5);\n        rect(-13, 23, 39, 5);\n        rect(-14, 11, 5, 12);\n        rect(16, 8, 5, 19);\n        \n        beginShape();\n        vertex(20, 28);\n        vertex(31, 22);\n        vertex(41, 40);\n        vertex(24, 42);\n        endShape();\n        \n        popMatrix();\n    }\n    \n    popMatrix();\n};\n\n\nzombie(106, 100, 0);\nchildzombie(223, 100, 0);\npiggyback_zombie(331, 100, 0);\nbombyzombie(459, 100, 0);\nshieldzombie(110, 250, 0);\npewpewboi(269, 250, 0);\nriflezombie(423, 250, 0);\n\n\n\n\n\n\n\n\n\n{\n\n//heeey... how ya doin?\n\n//well i'm doin just fine :D\n\n//i lied\n\n//im dying insideeeeee AAAAAAAAAAAAAAAA \n\n}",
+    "configVersion": 4,
+    "created": "2022-05-30T02:58:34.332107Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        71,
+        100
+      ],
+      [
+        101,
+        128
+      ],
+      [
+        132,
+        232
+      ],
+      [
+        234,
+        284
+      ],
+      [
+        286,
+        297
+      ],
+      [
+        299,
+        410
+      ],
+      [
+        412,
+        504
+      ],
+      [
+        506,
+        589
+      ],
+      [
+        591,
+        702
+      ],
+      [
+        721,
+        731
+      ]
+    ],
+    "id": "4841720064294912"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 5,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "x301707a0",
+    "kaLocale": "en",
+    "nodeSlug": "computer-science",
+    "relativeUrl": "/computing/computer-science",
+    "slug": "computer-science",
+    "translatedTitle": "Computer science theory"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/4993152490979328",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

@@ -1,0 +1,121 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-12T20:32:22.759196Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_51339589643237903664373",
+    "kaid": "kaid_51339589643237903664373",
+    "nickname": "Magma",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/MagmaProgramming/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5352338884608000",
+  "imagePath": "/computer-programming/skywing/5352338884608000/6246867376488448.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgL2PyP3ACQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/***************************************************\n * Skywing\n * ________________________________________________\n * \n * @About\n * Made by Magma on 5/12/2021-5/12/2021. \n * Requested by TAZmanianDEVIL96.\n * \n * @What\n * This is a dragon, for TAZmanianDEVIL96's Dragon Adventure Game. This is from Wings of Fire, and it is a SkyWing. I don't know why exactly the flowers are there, buuut... 🤷\n***************************************************/\n\nsmooth();\nrandom();\n\nvar colors = {\n    main: color(225, 50, 0),\n    secondary: color(250, 138, 40),\n    belly: color(245, 183, 90),\n    wing: color(217, 7, 7),\n    horn: color(252, 242, 207),\n    eye: color(7, 184, 34),\n    eye2: color(2, 117, 18)\n};\nvar body    = (function() {\n    background(0, 0);\n    noStroke();\n    beginShape();\n        curveVertex(63, 115);\n        curveVertex(76, 117);\n        curveVertex(87, 116);\n        curveVertex(103, 122);\n        curveVertex(121, 132);\n        curveVertex(129, 150);\n        curveVertex(132, 165);\n        curveVertex(128, 178);\n        curveVertex(119, 190);\n        curveVertex(119, 199);\n        curveVertex(134, 196);\n        curveVertex(146, 192);\n        curveVertex(198, 186);\n        curveVertex(233, 191);\n        curveVertex(278, 202);\n        curveVertex(332, 224);\n        curveVertex(352, 234);\n        curveVertex(386, 254);\n        curveVertex(420, 280);\n        curveVertex(444, 304);\n        curveVertex(448, 326);\n        curveVertex(456, 352);\n        curveVertex(449, 371);\n        curveVertex(432, 389);\n        curveVertex(414, 392);\n        curveVertex(377, 393);\n        curveVertex(356, 387);\n        curveVertex(336, 381);\n        curveVertex(328, 379);\n        curveVertex(296, 370);\n        curveVertex(280, 366);\n        curveVertex(264, 363);\n        curveVertex(256, 363);\n        curveVertex(245, 365);\n        curveVertex(243, 368);\n        curveVertex(240, 373);\n        curveVertex(246, 390);\n        curveVertex(246, 390);\n        curveVertex(238, 386);\n        curveVertex(233, 378);\n        curveVertex(232, 368);\n        curveVertex(238, 355);\n        curveVertex(257, 350);\n        curveVertex(272, 350);\n        curveVertex(289, 353);\n        curveVertex(347, 370);\n        curveVertex(380, 374);\n        curveVertex(404, 376);\n        curveVertex(419, 362);\n        curveVertex(423, 353);\n        curveVertex(425, 342);\n        curveVertex(421, 333);\n        curveVertex(412, 320);\n        curveVertex(394, 310);\n        curveVertex(373, 295);\n        curveVertex(354, 288);\n        curveVertex(329, 280);\n        curveVertex(317, 274);\n        curveVertex(307, 271);\n        curveVertex(283, 262);\n        curveVertex(276, 261);\n        curveVertex(257, 254);\n        curveVertex(235, 254);\n        curveVertex(206, 261);\n        curveVertex(180, 273);\n        curveVertex(165, 278);\n        curveVertex(142, 282);\n        curveVertex(118, 280);\n        curveVertex(97, 274);\n        curveVertex(92, 270);\n        curveVertex(77, 252);\n        curveVertex(70, 234);\n        curveVertex(68, 221);\n        curveVertex(68, 209);\n        curveVertex(79, 189);\n        curveVertex(86, 171);\n        curveVertex(84, 164);\n        curveVertex(78, 154);\n        curveVertex(69, 151);\n        curveVertex(67, 150);\n        curveVertex(59, 158);\n    endShape();\n    return get();\n}());\nvar outside = (function() {\n    background(colors.main);\n    fill(colors.secondary);\n    beginShape();\n        curveVertex(62, 118);\n        curveVertex(80, 123);\n        curveVertex(106, 131);\n        curveVertex(117, 144);\n        curveVertex(118, 165);\n        curveVertex(108, 180);\n        curveVertex(103, 197);\n        curveVertex(117, 208);\n        curveVertex(140, 208);\n        curveVertex(168, 203);\n        curveVertex(197, 202);\n        curveVertex(272, 215);\n        curveVertex(306, 226);\n        curveVertex(337, 237);\n        curveVertex(370, 256);\n        curveVertex(388, 266);\n        curveVertex(401, 278);\n        curveVertex(422, 294);\n        curveVertex(433, 312);\n        curveVertex(431, 338);\n        curveVertex(421, 354);\n        curveVertex(415, 367);\n        curveVertex(405, 374);\n        curveVertex(400, 376);\n        curveVertex(384, 372);\n        curveVertex(332, 354);\n        curveVertex(313, 351);\n        curveVertex(306, 320);\n        curveVertex(230, 359);\n        curveVertex(250, 355);\n        curveVertex(313, 367);\n        curveVertex(339, 374);\n        curveVertex(385, 386);\n        curveVertex(418, 382);\n        curveVertex(445, 358);\n        curveVertex(459, 332);\n        curveVertex(448, 310);\n        curveVertex(428, 271);\n        curveVertex(376, 106);\n        curveVertex(358, 68);\n        curveVertex(144, 44);\n        curveVertex(34, 48);\n        curveVertex(24, 106);\n    endShape();\n    return get();\n}());\nvar belly   = (function() {\n    background(0, 0);\n    fill(colors.belly);\n    beginShape();\n        curveVertex(48, 139);\n        curveVertex(70, 139);\n        curveVertex(74, 140);\n        curveVertex(96, 149);\n        curveVertex(103, 162);\n        curveVertex(94, 180);\n        curveVertex(85, 218);\n        curveVertex(93, 234);\n        curveVertex(125, 251);\n        curveVertex(159, 250);\n        curveVertex(185, 243);\n        curveVertex(217, 240);\n        curveVertex(248, 243);\n        curveVertex(269, 248);\n        curveVertex(302, 254);\n        curveVertex(326, 260);\n        curveVertex(364, 276);\n        curveVertex(380, 285);\n        curveVertex(405, 306);\n        curveVertex(420, 321);\n        curveVertex(426, 334);\n        curveVertex(423, 352);\n        curveVertex(422, 350);\n        curveVertex(400, 315);\n        curveVertex(336, 284);\n        curveVertex(288, 269);\n        curveVertex(260, 265);\n        curveVertex(232, 268);\n        curveVertex(198, 270);\n        curveVertex(153, 282);\n        curveVertex(125, 282);\n        curveVertex(96, 275);\n        curveVertex(82, 262);\n        curveVertex(68, 239);\n        curveVertex(66, 212);\n        curveVertex(70, 202);\n        curveVertex(77, 190);\n        curveVertex(81, 182);\n        curveVertex(81, 182);\n        curveVertex(84, 170);\n        curveVertex(80, 158);\n        curveVertex(75, 154);\n        curveVertex(67, 152);\n        curveVertex(63, 147);\n    endShape();\n    return get();\n}());\nvar wing1   = (function() {\n    background(0, 0);\n    fill(colors.wing);\n    beginShape();\n        curveVertex(139, 334);\n        curveVertex(139, 334);\n        curveVertex(191, 322);\n        curveVertex(276, 286);\n        curveVertex(320, 268);\n        curveVertex(370, 241);\n        curveVertex(404, 204);\n        curveVertex(449, 158);\n        curveVertex(473, 90);\n        curveVertex(490, 54);\n        curveVertex(491, 26);\n        curveVertex(484, 20);\n        curveVertex(481, 21);\n        curveVertex(485, 27);\n        curveVertex(486, 37);\n        curveVertex(481, 56);\n        curveVertex(473, 74);\n        curveVertex(453, 121);\n        curveVertex(442, 144);\n        curveVertex(390, 206);\n        curveVertex(352, 237);\n        curveVertex(298, 269);\n        curveVertex(245, 292);\n        curveVertex(139, 334);\n    endShape();\n    return get();\n}());\nvar wingIn  = (function() {\n    background(0, 0);\n    fill(colors.secondary);\n    beginShape();\n        curveVertex(258, 158);\n        curveVertex(258, 158);\n        curveVertex(265, 158);\n        curveVertex(276, 154);\n        curveVertex(288, 147);\n        curveVertex(298, 140);\n        curveVertex(304, 129);\n        curveVertex(304, 129);\n        curveVertex(308, 130);\n        curveVertex(321, 128);\n        curveVertex(331, 124);\n        curveVertex(342, 117);\n        curveVertex(343, 116);\n        curveVertex(384, 93);\n        curveVertex(421, 49);\n        curveVertex(438, 24);\n        curveVertex(438, 24);\n        curveVertex(464, 34);\n        curveVertex(489, 34);\n        curveVertex(481, 62);\n        curveVertex(466, 96);\n        curveVertex(453, 126);\n        curveVertex(442, 150);\n        curveVertex(427, 171);\n        curveVertex(404, 192);\n        curveVertex(380, 217);\n        curveVertex(365, 234);\n        curveVertex(340, 252);\n        curveVertex(322, 262);\n        curveVertex(304, 270);\n        curveVertex(286, 279);\n        curveVertex(274, 285);\n        curveVertex(252, 294);\n        curveVertex(232, 301);\n        curveVertex(216, 306);\n        curveVertex(202, 310);\n        curveVertex(182, 314);\n        curveVertex(176, 320);\n        curveVertex(168, 321);\n        curveVertex(174, 313);\n        curveVertex(179, 309);\n        curveVertex(187, 303);\n        curveVertex(191, 301);\n        curveVertex(196, 296);\n        curveVertex(203, 290);\n        curveVertex(216, 281);\n        curveVertex(227, 269);\n        curveVertex(234, 260);\n        curveVertex(242, 249);\n        curveVertex(247, 235);\n        curveVertex(252, 226);\n        curveVertex(255, 218);\n        curveVertex(256, 210);\n        curveVertex(257, 206);\n        curveVertex(257, 206);\n        curveVertex(257, 196);\n        curveVertex(259, 188);\n        curveVertex(261, 181);\n        curveVertex(262, 173);\n    endShape();\n    return get();\n}());\nvar wing    = (function() {\n    background(0, 0);\n    image(wingIn, 0, 0);\n    image(wing1, 0, 0);\n    pushMatrix();\n    translate(0, 40);\n    scale(0.9);\n    rotate(-5);\n    image(wing1, 0, 0);\n    popMatrix();\n    pushMatrix();\n    translate(50, 140);\n    scale(0.6);\n    rotate(-8);\n    image(wing1, 0, 0);\n    popMatrix();\n    pushMatrix();\n    translate(40, 180);\n    scale(0.55, 0.51);\n    rotate(-15);\n    image(wing1, 0, 0);\n    popMatrix();\n    pushMatrix();\n    translate(45, 205);\n    scale(0.45);\n    rotate(-15);\n    image(wing1, 0, 0);\n    popMatrix();\n    return get();\n}());\nvar horn    = (function() {\n    background(0, 0);\n    fill(colors.horn-40);\n    stroke(0, 30);\n    beginShape();\n        curveVertex(36, 125);\n        curveVertex(36, 125);\n        curveVertex(37, 119);\n        curveVertex(39, 114);\n        curveVertex(44, 111);\n        curveVertex(49, 108);\n        curveVertex(52, 105);\n        curveVertex(56, 101);\n        curveVertex(60, 96);\n        curveVertex(61, 93);\n        curveVertex(64, 89);\n        curveVertex(67, 86);\n        curveVertex(74, 82);\n        curveVertex(80, 79);\n        curveVertex(88, 78);\n        curveVertex(88, 78);\n        curveVertex(78, 85);\n        curveVertex(76, 89);\n        curveVertex(72, 93);\n        curveVertex(72, 95);\n        curveVertex(71, 102);\n        curveVertex(68, 107);\n        curveVertex(64, 109);\n        curveVertex(59, 112);\n        curveVertex(56, 114);\n        curveVertex(53, 116);\n        curveVertex(51, 119);\n        curveVertex(48, 126);\n    endShape();\n    noStroke();\n    return get();\n}());\nvar head    = (function() {\n    background(0, 0);\n    pushMatrix();\n    scale(0.9);\n    image(horn, 18, 18);\n    popMatrix();\n    image(horn, 0, 2);\n    fill(colors.wing);\n    beginShape();\n        curveVertex(74, 114);\n        curveVertex(74, 114);\n        curveVertex(79, 120);\n        curveVertex(78, 132);\n        curveVertex(76, 141);\n        curveVertex(70, 146);\n        curveVertex(64, 151);\n        curveVertex(56, 156);\n        curveVertex(44, 158);\n        curveVertex(37, 162);\n        curveVertex(35, 165);\n        curveVertex(33, 169);\n        curveVertex(32, 174);\n        curveVertex(31, 179);\n        curveVertex(27, 182);\n        curveVertex(20, 182);\n        curveVertex(16, 181);\n        curveVertex(13, 179);\n        curveVertex(11, 176);\n        curveVertex(7, 171);\n        curveVertex(9, 163);\n        curveVertex(14, 161);\n        curveVertex(19, 154);\n        curveVertex(21, 150);\n        curveVertex(22, 142);\n        curveVertex(24, 137);\n        curveVertex(28, 131);\n        curveVertex(36, 126);\n        curveVertex(37, 123);\n        curveVertex(50, 118);\n        curveVertex(59, 118);\n    endShape();\n    fill(colors.horn);\n    triangle(9, 165, 3, 162, 7, 172);\n    pushMatrix();\n    translate(28, 0);\n    rotate(10);\n    fill(colors.eye);\n    beginShape();\n        curveVertex(29, 148);\n        curveVertex(27, 149);\n        curveVertex(27, 140);\n        curveVertex(29, 137);\n        curveVertex(32, 134);\n        curveVertex(36, 133);\n        curveVertex(35, 137);\n        curveVertex(34, 140);\n        curveVertex(32, 143);\n        curveVertex(31, 145);\n    endShape();\n    fill(colors.eye2);\n    ellipse(31, 142, 4, 4);\n    popMatrix();\n    return get();\n}());\nvar feet1   = (function() {\n    background(0, 0);\n    fill(colors.wing);\n    beginShape();\n        curveVertex(102, 270);\n        curveVertex(95, 273);\n        curveVertex(99, 286);\n        curveVertex(96, 295);\n        curveVertex(91, 303);\n        curveVertex(86, 311);\n        curveVertex(86, 311);\n        curveVertex(82, 321);\n        curveVertex(80, 325);\n        curveVertex(77, 327);\n        curveVertex(75, 327);\n        curveVertex(71, 327);\n        curveVertex(68, 326);\n        curveVertex(67, 325);\n        curveVertex(66, 324);\n        curveVertex(63, 324);\n        curveVertex(60, 327);\n        curveVertex(57, 329);\n        curveVertex(55, 331);\n        curveVertex(53, 334);\n        curveVertex(58, 334);\n        curveVertex(66, 335);\n        curveVertex(73, 335);\n        curveVertex(80, 335);\n        curveVertex(84, 334);\n        curveVertex(89, 332);\n        curveVertex(93, 326);\n        curveVertex(98, 321);\n        curveVertex(104, 316);\n        curveVertex(108, 310);\n        curveVertex(114, 306);\n        curveVertex(118, 301);\n        curveVertex(122, 294);\n        curveVertex(127, 287);\n        curveVertex(135, 276);\n        curveVertex(135, 276);\n    endShape();\n    beginShape();\n        curveVertex(235, 286);\n        curveVertex(246, 292);\n        curveVertex(256, 297);\n        curveVertex(260, 298);\n        curveVertex(265, 301);\n        curveVertex(269, 302);\n        curveVertex(269, 303);\n        curveVertex(270, 309);\n        curveVertex(266, 317);\n        curveVertex(264, 321);\n        curveVertex(260, 326);\n        curveVertex(254, 324);\n        curveVertex(247, 324);\n        curveVertex(245, 330);\n        curveVertex(245, 333);\n        curveVertex(249, 334);\n        curveVertex(257, 335);\n        curveVertex(263, 334);\n        curveVertex(272, 334);\n        curveVertex(273, 334);\n        curveVertex(277, 330);\n        curveVertex(277, 322);\n        curveVertex(278, 318);\n        curveVertex(284, 308);\n        curveVertex(285, 304);\n        curveVertex(287, 298);\n        curveVertex(289, 296);\n        curveVertex(283, 294);\n        curveVertex(279, 294);\n        curveVertex(272, 289);\n        curveVertex(266, 283);\n        curveVertex(261, 281);\n    endShape();\n    return get();\n}());\nvar feet2   = (function() {\n    background(0, 0);\n    fill(lerpColor(colors.wing, colors.main, 0.6));\n    beginShape();\n        curveVertex(125, 274);\n        curveVertex(128, 286);\n        curveVertex(126, 295);\n        curveVertex(121, 302);\n        curveVertex(120, 310);\n        curveVertex(116, 315);\n        curveVertex(111, 326);\n        curveVertex(109, 330);\n        curveVertex(105, 332);\n        curveVertex(100, 332);\n        curveVertex(95, 330);\n        curveVertex(95, 330);\n        curveVertex(90, 331);\n        curveVertex(87, 335);\n        curveVertex(84, 338);\n        curveVertex(81, 341);\n        curveVertex(80, 345);\n        curveVertex(82, 347);\n        curveVertex(87, 347);\n        curveVertex(98, 349);\n        curveVertex(107, 349);\n        curveVertex(111, 348);\n        curveVertex(120, 345);\n        curveVertex(126, 338);\n        curveVertex(128, 329);\n        curveVertex(135, 322);\n        curveVertex(144, 314);\n        curveVertex(155, 301);\n        curveVertex(155, 289);\n        curveVertex(157, 279);\n        curveVertex(159, 274);\n        curveVertex(160, 265);\n        curveVertex(164, 250);\n        curveVertex(169, 238);\n        curveVertex(170, 231);\n        curveVertex(152, 225);\n        curveVertex(138, 230);\n        curveVertex(135, 235);\n        curveVertex(134, 246);\n        curveVertex(136, 257);\n        curveVertex(136, 267);\n        curveVertex(133, 274);\n    endShape();\n    beginShape();\n        curveVertex(259, 276);\n        curveVertex(274, 283);\n        curveVertex(285, 287);\n        curveVertex(296, 290);\n        curveVertex(304, 296);\n        curveVertex(305, 297);\n        curveVertex(308, 307);\n        curveVertex(310, 316);\n        curveVertex(310, 323);\n        curveVertex(310, 327);\n        curveVertex(310, 327);\n        curveVertex(305, 328);\n        curveVertex(298, 331);\n        curveVertex(293, 336);\n        curveVertex(291, 340);\n        curveVertex(291, 343);\n        curveVertex(291, 345);\n        curveVertex(296, 346);\n        curveVertex(306, 346);\n        curveVertex(313, 346);\n        curveVertex(320, 346);\n        curveVertex(327, 346);\n        curveVertex(332, 346);\n        curveVertex(333, 345);\n        curveVertex(336, 342);\n        curveVertex(335, 335);\n        curveVertex(333, 334);\n        curveVertex(331, 331);\n        curveVertex(329, 327);\n        curveVertex(327, 321);\n        curveVertex(326, 312);\n        curveVertex(325, 305);\n        curveVertex(324, 299);\n        curveVertex(323, 294);\n        curveVertex(324, 292);\n        curveVertex(326, 287);\n        curveVertex(324, 285);\n        curveVertex(321, 285);\n        curveVertex(316, 289);\n        curveVertex(314, 290);\n        curveVertex(309, 284);\n        curveVertex(306, 282);\n        curveVertex(300, 277);\n        curveVertex(295, 270);\n        curveVertex(284, 260);\n    endShape();\n    return get();\n}());\nvar skywing = (function() {\n    if (outside.mask) {\n        outside.mask(body);\n    }\n    background(0, 0);\n    image(feet1, 0, 0);\n    image(outside, 0, 0);\n    image(belly, 0, 0);\n    image(feet2, 0, 0);\n    image(wing, 0, 0);\n    image(head, 0, 0);\n    return get();\n}());\n\nvar stone   = (function() {\n    background(0, 0);\n    fill(173, 173, 173);\n    beginShape();\n        vertex(0, 322);\n        vertex(68, 324);\n        vertex(87, 320);\n        vertex(119, 318);\n        vertex(164, 299);\n        vertex(196, 306);\n        vertex(226, 307);\n        vertex(280, 301);\n        vertex(321, 310);\n        vertex(356, 326);\n        vertex(399, 349);\n        vertex(405, 348);\n        vertex(420, 343);\n        vertex(440, 340);\n        vertex(483, 345);\n        vertex(551, 346);\n        vertex(584, 339);\n        vertex(600, 339);\n        vertex(600, 400);\n        vertex(0, 400);\n    endShape();\n    return get();\n}());\nvar sun     = (function() {\n    background(0, 0);\n    for (var i = 0; i < 150; i++) {\n        fill(253, 255, 240, 20);\n        ellipse(0, 0, i, i);\n    }\n    return get();\n}());\nvar bushes  = (function() {\n    background(0, 0);\n    fill(17, 156, 5);\n    beginShape();\n        vertex(33, 354);\n        vertex(22, 326);\n        vertex(31, 330);\n        vertex(41, 310);\n        vertex(50, 325);\n        vertex(72, 306);\n        vertex(68, 329);\n        vertex(81, 327);\n        vertex(71, 354);\n    endShape();\n    fill(240, 122, 240);\n    beginShape();\n        vertex(44, 286);\n        vertex(38, 282);\n        vertex(38, 278);\n        vertex(39, 278);\n        vertex(41, 277);\n        vertex(43, 277);\n        vertex(44, 276);\n        vertex(47, 276);\n        vertex(47, 278);\n        vertex(47, 279);\n        vertex(51, 278);\n        vertex(51, 278);\n        vertex(51, 282);\n        vertex(49, 282);\n        vertex(48, 283);\n    endShape();\n    beginShape();\n        vertex(56, 290);\n        vertex(53, 288);\n        vertex(53, 286);\n        vertex(53, 285);\n        vertex(55, 284);\n        vertex(56, 286);\n        vertex(56, 285);\n        vertex(57, 284);\n        vertex(57, 284);\n        vertex(59, 285);\n        vertex(59, 286);\n        vertex(59, 287);\n        vertex(58, 289);\n    endShape();\n    stroke(17, 156, 5);\n    strokeWeight(3);\n    line(43, 329, 45, 284);\n    line(60, 324, 57, 290);\n    noStroke();\n    return get();\n}());\n\nbackground(115, 206, 255);\nimage(stone, 0, 0);\nimage(skywing, 40, 0);\nimage(sun, 0, 0);\nimage(bushes, 0, 0);\nvar graphic = get();\n\nif (keyCode === DOWN) {\n    image(graphic, -30, 0, 700, 400);\n}",
+    "configVersion": 4,
+    "created": "2021-05-13T01:42:47.98342Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        15,
+        23
+      ],
+      [
+        24,
+        111
+      ],
+      [
+        112,
+        161
+      ],
+      [
+        162,
+        212
+      ],
+      [
+        213,
+        243
+      ],
+      [
+        244,
+        309
+      ],
+      [
+        310,
+        339
+      ],
+      [
+        340,
+        376
+      ],
+      [
+        377,
+        440
+      ],
+      [
+        441,
+        517
+      ],
+      [
+        518,
+        613
+      ],
+      [
+        614,
+        626
+      ],
+      [
+        628,
+        654
+      ],
+      [
+        655,
+        662
+      ],
+      [
+        663,
+        716
+      ]
+    ],
+    "id": "6246867376488448"
+  },
+  "slug": "skywing",
+  "spinoffCount": 4,
+  "sumVotesIncremented": 135,
+  "title": "SkyWing",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "SkyWing",
+  "upVoted": false,
+  "url": "/computer-programming/skywing/5352338884608000",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

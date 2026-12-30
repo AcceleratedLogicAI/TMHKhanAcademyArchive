@@ -1,0 +1,130 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-11T17:44:44.800043Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_174146774543611492255686",
+    "kaid": "kaid_174146774543611492255686",
+    "nickname": "Akbaba©",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/akbaba/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4620794056851456",
+  "imagePath": "/computer-programming/bariol-a-remake/4620794056851456/6348139461525504.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNui59KaCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "The Exploding Colorboxes",
+    "url": "/computer-programming/the-exploding-colorboxes/5589723392720896"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/** Bariol pronounced bah-riol with an emphasis on the B\n * \n * Remake of an old game of mine (which sucked) :p\n * Check it out here:\n * https://www.khanacademy.org/cs/-/5589723392720896\n * \n * Pro tip: If a bariol suddenly spawns under you mouse, you gotta move out of the way quickly, otherwise you risk touching the wrong color.\n * \n * I'll keep updating leaderboard til 9/16\n * \n * @Credit =D\n *  Doctor137 - simplifying my mouse collision code and suggestions\n *  S.M.V - polishing suggestions\n**/\n\nsmooth();\nenableContextMenu();\nvar scene = \"Menu\";\nvar score = 0;\nvar timer = 0;\nvar lost = false;\nvar clicked = false;\nvar colors = [\n    color(39,174,96),//green\n    color(221,163,52),//orange\n    color(206,81,68),//red\n    color(41,128,185)//blue\n];\nvar pcolor = floor(random(colors.length));\nvar highscores = [\n    \"Cataclysmic C... - 48\",\n    \"TheDoughSmith - 41\",\n    \"Eli Petra - 35\",\n    \"3DA Games - 34\",\n    \"ctvruggink - 34\",\n    \"Swanky man - 31\",\n    \"Akbaba© - 31\",\n    \"Doctor137 - 28\",\n    \"riveraj28 - 28\",\n    \"Raven - 22\",\n];\n\n//To replace the `new` function\n/**@created_by MKaelin368 (KWC) (c) 2017**/\nvar construct = (0, function () {\n    var result = Object.create(this.prototype);\n    this.apply(result, arguments);\n    return result;\n});\n\nvar Bariol = (function() {\n    \n    Bariol = function(x,y) {\n        this.x = x;\n        this.y = y;\n        this.r = random(360);//rotation\n        this.rs = random(-3,3);//rotate speed\n        this.ss = random(80,130);//size max\n        this.s = 0;//size\n        this.sss = 0;//expand speed\n        this.speed = {x: random(-5,5), y: random(-5,5)};\n        this.touched = false;//sus\n        this.d = 0;//expanding\n        this.die = false;\n        this.pop = false;\n        this.p = 255;\n    };\n    \n    Bariol.prototype = {\n        \n        draw: function() {\n            pushMatrix();\n            translate(this.x,this.y);\n            rotate(this.r);\n            noStroke();\n            fill(colors[0], 255-this.d*25.5-this.p);\n            arc(this.d,this.d,this.s,this.s,0,90);//green bottom right\n            fill(colors[1], 255-this.d*25.5-this.p);\n            arc(this.d,-this.d,this.s,this.s,270,360);//orange\n            fill(colors[2], 255-this.d*25.5-this.p);\n            arc(-this.d,-this.d,this.s,this.s,180,270);//red\n            fill(colors[3], 255-this.d*25.5-this.p);\n            arc(-this.d,this.d,this.s,this.s,90,180);//blue\n            fill(0, 30-this.d*3);\n            pushMatrix();\n            for (var i = 0; i < 4; i ++) {\n                rotate(90);\n                arc(this.d,this.d,this.s,this.s,45,90);\n            }\n            popMatrix();\n            stroke(0, 0, 0, 255-this.d*25.5);\n            strokeWeight(1);\n            line(0,-this.s/2,0,this.s/2);\n            line(-this.s/2,0,this.s/2,0);\n            popMatrix();\n        },\n        \n        move: function() {\n            this.r += this.rs;\n            this.x += this.speed.x;\n            this.y += this.speed.y;\n            \n            if (this.s < this.ss) {\n                this.s += this.sss;\n                this.sss += 0.1;\n                if (this.rs > 0 && this.rs < 1) {\n                   this.rs = random(1,3);\n                } else if (this.rs < 0 && this.rs > -1) {\n                    this.rs = random(-3,-1);\n                }\n            } else if (!this.pop) {\n                this.pop = true;\n            }\n            if (this.p > 0) {\n                this.p-=(255-this.ss);\n            }\n            \n            if (this.r < 0) {\n                this.r = 360;\n            }\n            if (this.r > 360) {\n                this.r = 0;\n            }\n            \n            if (this.x-this.s/2<0) {\n                if (this.pop) {\n                    if (this.speed.y > 0) {\n                        this.rs = random(1,3);\n                    } else {\n                        this.rs = random(-3,-1);\n                    }\n                }\n                this.speed.x = random(1,5);\n            } else if (this.x+this.s/2>width) {\n                if (this.pop) {\n                    if (this.speed.y > 0) {\n                        this.rs = random(-3,-1);\n                    } else {\n                        this.rs = random(1,3);\n                    }\n                }\n                this.speed.x = random(-5,-1);\n            }\n            if (this.y-this.s/2<0) {\n                if (this.pop) {\n                    if (this.speed.x > 0) {\n                        this.rs = random(-3,-1);\n                    } else {\n                        this.rs = random(1,3);\n                    }\n                }\n                this.speed.y = random(1,5);\n            } else if (this.y+this.s/2>height) {\n                if (this.pop) {\n                    if (this.speed.x > 0) {\n                        this.rs = random(1,3);\n                    } else {\n                        this.rs = random(-3,-1);\n                    }\n                }\n                this.speed.y = random(-5,-1);\n            }\n            \n            if (this.touched) {\n                this.speed.x = 0;\n                this.speed.y = 0;\n                this.d++;\n                \n                if (this.d >= 10) {\n                    this.die = true;\n                }\n            }\n        }\n        \n    };\n    \n    return Bariol;\n})();\nvar bariols = [];\n\nvar Button = (function() {\n    \n    Button = function(x,y,t,c,to) {\n        this.x = x;\n        this.y = y;\n        this.t = t;\n        this.c = c;\n        this.expand = 0;\n        this.to = to;\n    };\n    \n    Button.prototype = {\n    \n        draw: function() {\n            pushMatrix();\n            translate(this.x,this.y);\n            textSize(44);\n            fill(this.c, this.expand*1.28);\n            noStroke();\n            rect(-this.expand*2+200,-30,this.expand*2,60);\n            fill(this.c);\n            stroke(255);\n            strokeWeight(5);\n            arc(200,0,60,60,-90,90);\n            //arc(-200,0,60,60,90,270);\n            line(-200,-30,200,-30);\n            line(-200,30,200,30);\n            fill(255, 255, 255);\n            textAlign(RIGHT,CENTER);\n            textFont(createFont(\"Segoe UI\"));\n            text(this.t,185,0);\n            popMatrix();\n        },\n        \n        move: function() {\n            if (mouseX>this.x-230&&mouseX<this.x+230 && mouseY>this.y-30 && mouseY<this.y+30) {\n                cursor(HAND);\n                this.expand = lerp(this.expand, 200, 0.09);\n                \n                if (clicked) {\n                    scene = this.to;\n                }\n            } else {\n                this.expand = lerp(this.expand, 0, 0.09);\n            }\n        }\n    \n    };\n    \n    return Button;\n})();\nvar buttons = [];\n{\nbuttons.push(construct.call(Button,200,322,\"Start\",colors[0],\"Game\"));\nbuttons.push(construct.call(Button,200,422,\"Instructions\",colors[2],\"Instructions\"));\nbuttons.push(construct.call(Button,200,522,\"Leaderboard\",colors[3],\"Leaderboard\"));\nvar backButton = construct.call(Button,200,522,\"Back\",colors[1],\"Menu\");\n}//buttons\n\nvar circleGraphic = function(x,y,s,r) {\n    pushMatrix();\n    translate(x,y);\n    rotate(r);\n    noStroke();\n    fill(colors[0], 255);\n    arc(0,0,s,s,0,90);//green bottom right\n    fill(colors[1], 255);\n    arc(0,0,s,s,270,360);//orange\n    fill(colors[2], 255);\n    arc(0,0,s,s,180,270);//red\n    fill(colors[3], 255);\n    arc(0,0,s,s,90,180);//blue\n    fill(0, 30);\n    pushMatrix();\n    for (var i = 0; i < 4; i ++) {\n        rotate(90);\n        arc(0,0,s,s,45,90);\n    }\n    popMatrix();\n    stroke(0, 0, 0, 255);\n    strokeWeight(1);\n    line(0,-s/2,0,s/2);\n    line(-s/2,0,s/2,0);\n    popMatrix();\n};\nvar bariol = function(x,y,s) {\n    noFill();\n    stroke(colors[1]);\n    strokeWeight(s);\n    pushMatrix();\n    translate(x,y);\n    \n    //B\n    line(0,0,0,85);\n    line(0,0,36,0);\n    line(0,40,36,40);\n    line(0,85,36,85);\n    arc(36,20,30,40,-90,90);\n    arc(36,62.5,39,45,-90,90);\n    \n    //A\n    bezier(82,38,91,25,125,27,123,49);\n    line(123,49,123,88);\n    strokeWeight(s-4);\n    line(92,58,123,58);\n    bezier(92,58,71,58,70,89,92,90);\n    bezier(92,59,76,62,78,85,92,88);\n    bezier(92,90,99,90,116,91,120,75);\n    bezier(92,88,99,88,107,90,115,83);\n    strokeWeight(s);\n    \n    //R\n    line(150,32,150,88);\n    point(175,31);\n    strokeWeight(s-4);\n    bezier(152,57,152,39,165,33,176,33);\n    bezier(158,40,167,34,165,30,175,29);\n    strokeWeight(s);\n    \n    //I\n    line(197,32,197,88);\n    strokeWeight(s+4);\n    point(197,5);\n    strokeWeight(s);\n    \n    //O\n    strokeWeight(s-2);\n    var n = [[1,1],[-1,1],[-1,-1],[1,-1]];\n    for (var i = 0; i < 4; i ++) {\n        pushMatrix();\n        translate(247,60);\n        scale(n[i][0],n[i][1]);\n        bezier(0,-30,24,-29,24,-6,24,0);\n        bezier(0,-30,27,-30,27,-6,27,0);\n        popMatrix();\n    }\n    strokeWeight(s);\n    \n    //L\n    line(297,-6,297,77);\n    bezier(297,77,297,89,308,88,308,88);\n    \n    popMatrix();\n};\nvar button = function(x,y,t,c) {\n    pushMatrix();\n    translate(x,y);\n    textSize(44);\n    var txt = t;\n    var tx = textWidth(txt);\n    fill(c);\n    if (mouseX>x-230&&mouseX<x+230 && mouseY>y-30 && mouseY<y+30) {\n        cursor(HAND);\n        noStroke();\n        rect(-200,-30,400,60);\n    }\n    fill(c);\n    stroke(255);\n    strokeWeight(5);\n    arc(200,0,60,60,-90,90);\n    //arc(-200,0,60,60,90,270);\n    line(-200,-30,200,-30);\n    line(-200,30,200,30);\n    fill(255, 255, 255);\n    text(txt,0,0);\n    popMatrix();\n};\n\nvar menu = function() {\n    cursor(ARROW);\n    bariol(30,150,16);\n    circleGraphic(415,192,100,90);\n    // circleGraphic(415,192,100,45);\n    // circleGraphic(277,210,75,0);\n    // circleGraphic(510,516,100,83);\n    // circleGraphic(540,411,85,120);\n    // circleGraphic(497,307,120,-23);\n    // circleGraphic(544,193,90,188);\n    for (var i in buttons) {\n        buttons[i].draw();\n        buttons[i].move();\n    }\n    score = 0;\n};\nvar instructions = function() {\n    cursor(ARROW);\n    textFont(createFont(\"Segoe UI Bold\"));\n    fill(colors[1]);\n    textAlign(LEFT,CENTER);\n    textSize(45);\n    text(\"Instructions\",30,75);\n    stroke(colors[1]);\n    line(0,100,400,100);\n    textFont(createFont(\"Segoe UI\"));\n    textSize(25);\n    text(\"Pop all the bariols by hitting the same colored\\nside as your mouse. Be careful not to hit the\\nwrong color or else you lose! The game will start\\nout a bit slow, but rest assured that it will get\\nvery hard the more bariols you pop. Note that\\nyou can't pop the bariols while they're spawning.\\n\\nIn order to be added to the leaderboard, make\\nsure to save a spin-off while on the loss screen,\\notherwise your highscore will NOT be added.\",30,300);\n    backButton.draw();\n    backButton.move();\n};\nvar leaderboard = function() {\n    cursor(ARROW);\n    textFont(createFont(\"Segoe UI Bold\"));\n    fill(colors[1]);\n    textAlign(LEFT,CENTER);\n    textSize(45);\n    text(\"Leaderboard\",30,75);\n    stroke(colors[1]);\n    line(0,100,400,100);\n    textFont(createFont(\"Segoe UI\"));\n    textSize(25);\n    for (var i in highscores) {\n        text((i*1+1) + \". \" + highscores[i],i<5?30:300,175+(i%5)*60);\n    }\n    backButton.draw();\n    backButton.move();\n};\nvar game = function() {\n    timer ++;\n    fill(255);\n    textFont(createFont(\"Segoe UI Bold\"));\n    textAlign(CENTER,CENTER);\n    textSize(80);\n    text(score,300,300);\n    for (var i = bariols.length-1; i >= 0; i --) {\n        var b = bariols[i];\n        b.draw();\n        b.move();\n        for (var e = i-1; e >= 0; e --) {\n            var ba = bariols[e];\n            if (dist(b.x,b.y,ba.x,ba.y) < b.s/2+ba.s/2 && !(b.touched || ba.touched)) {\n                \n                var col= construct.call(PVector,b.x-ba.x,b.y-ba.y);\n                constrain(col.x,-1,1);\n                b.speed.x = col.x/130*random(1,4);\n                ba.speed.x =-col.x/130*random(1,4);\n                b.speed.y = col.y/130*random(1,4);\n                ba.speed.y =-col.y/130*random(1,4);\n            }\n        }\n        \n        if (dist(mouseX,mouseY,b.x,b.y) <b.s/2+10 && !b.touched && b.pop) {\n            var a = atan2(b.x-mouseX,b.y-mouseY)+180;\n            var r = -b.r+360;\n            \n            \n            //BIG THANKS TO DOCTOR137 FOR SIMPLIFYING THIS\n            if(((a - r >= 0 ? a - r : a - r + 360) / 90 | 0) === pcolor) {\n                b.touched = true;\n                pcolor = floor(random(colors.length));\n                score ++;\n            } else { lost = true; }\n        }\n        \n        if (b.die) {\n            bariols.splice(i,1);\n        }\n    }\n    \n    if (score<3) {\n        if (timer%200 === 1) {\n            bariols.push(construct.call(Bariol,random(width),random(height)));\n        }\n    } else if (score<7) {\n        if (timer%150 === 1) {\n            bariols.push(construct.call(Bariol,random(width),random(height)));\n        }\n    } else if (score<15) {\n        if (timer%100 === 1) {\n            bariols.push(construct.call(Bariol,random(width),random(height)));\n        }\n    } else if (score<20) {\n        if (timer%75 === 1) {\n            bariols.push(construct.call(Bariol,random(width),random(height)));\n        }\n    } else if (score<25) {\n        if (timer%150 === 1) {\n            bariols.push(construct.call(Bariol,random(width),random(height)),construct.call(Bariol,random(width),random(height)));\n        }\n    } else {\n        if (timer%100 === 1) {\n            bariols.push(construct.call(Bariol,random(width),random(height)),construct.call(Bariol,random(width),random(height)));\n        }\n    }\n    \n    noStroke();\n    fill(colors[pcolor]);\n    ellipse(mouseX,mouseY,20,20);\n    fill(0, 30);\n    arc(mouseX,mouseY,20,20,-45,135);\n    cursor(\"none\");\n    \n    if (lost) {\n        scene = \"Lose\";\n    }\n};\nvar lose = function() {\n    cursor(ARROW);\n    textFont(createFont(\"Segoe UI Bold\"));\n    fill(colors[1]);\n    textAlign(LEFT,CENTER);\n    textSize(45);\n    text(\"Tsk tsk\",30,75);\n    stroke(colors[1]);\n    line(0,100,400,100);\n    textFont(createFont(\"Segoe UI\"));\n    textSize(25);\n    text(\"Looks like someone couldn't keep up with all the\\nbariols...\\n\\nYou only popped \"+score+\" bariols, which is honestly\\nsuper bad :P\\n\\nDon't give up though, maybe if you try a bit\\nharder next time you can reach the average score!\\n:)\",30,300);\n    backButton.draw();\n    backButton.move();\n    \n    lost = false;\n    bariols.splice(0,bariols.length);\n};\n\ndraw = function() {\n    background(51);\n    fill(255, 2);\n    noStroke();\n    for (var i = 0; i < 13; i++) {\n        ellipse(0,height/2,i*100,i*100);\n    }\n    switch(scene) {\n        case \"Menu\":\n            menu();\n        break;\n        case \"Instructions\":\n            instructions();\n        break;\n        case \"Leaderboard\":\n            leaderboard();\n        break;\n        case \"Game\":\n            game();\n        break;\n        case \"Lose\":\n            lose();\n        break;\n    }\n    clicked = false;\n};\n\nvar mouseClicked = function() {\n    clicked = true;\n};\n",
+    "configVersion": 0,
+    "created": "2024-09-14T11:58:28.239537Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        22,
+        27
+      ],
+      [
+        29,
+        40
+      ],
+      [
+        44,
+        48
+      ],
+      [
+        50,
+        177
+      ],
+      [
+        180,
+        230
+      ],
+      [
+        232,
+        237
+      ],
+      [
+        239,
+        264
+      ],
+      [
+        265,
+        323
+      ],
+      [
+        324,
+        346
+      ],
+      [
+        348,
+        363
+      ],
+      [
+        364,
+        378
+      ],
+      [
+        379,
+        395
+      ],
+      [
+        396,
+        474
+      ],
+      [
+        475,
+        492
+      ],
+      [
+        494,
+        519
+      ],
+      [
+        521,
+        523
+      ]
+    ],
+    "id": "6348139461525504"
+  },
+  "slug": "bariol-a-remake",
+  "spinoffCount": 7,
+  "sumVotesIncremented": 92,
+  "title": "Bariol - a remake",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Bariol - a remake",
+  "upVoted": false,
+  "url": "/computer-programming/bariol-a-remake/4620794056851456",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

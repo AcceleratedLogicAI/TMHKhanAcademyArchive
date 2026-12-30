@@ -1,0 +1,93 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-06-03T20:01:12.447241Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1168774361013512472344293",
+    "kaid": "kaid_1168774361013512472344293",
+    "nickname": "Classic Kid",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/classickid/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/webpage-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5951696732209152",
+  "imagePath": "/computer-programming/the-uka-riddle-homepage-joining-closed/5951696732209152/6055846461227008.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKOMlqHJCgw",
+  "newUrlPath": "/computer-programming/new/webpage",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "<!DOCTYPE html>\n\n<!-- \n\nWelcome to the offical annoucement page! I hope you enjoy this! I hope this isn't just a pipe dream. Help me make this the best riddle KA has ever seen!! \n\nLiterally a few KA legends are wanting in on this collab... I did not expect that... This will be the best KA Riddle ever!!!\n\nAlright guys, I feel like if I continue allowing people to join, too many people will wanna join lol, and it's gonna get REALLY hard to choose people, so very slowly I'm gonna start selecting people. You can still fill out the form, just know the more people sign the form, the less likely you will get selected cause... yeah, I'm having a hard time choosing and legends are filling out them... and yeah. Still haven't really decided how many people are gonna join, but it might be around 5-7 people. Please still fill out the form, just know the above might happen.\n\nOk, so closing has offically ended. This means that we will be working on the UKA Riddle and should come out soon (soon meaning in a month or 2, depending on how quick we think of riddles, anti-cheat systems etc.\n\n-->\n\n<html>\n<head>\n    <meta charset=\"utf-8\">\n    <title>The UKA Riddle Homepage! [Joining Closed]</title>\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n    <link href=\"https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap\" rel=\"stylesheet\">\n    <!--The Thumbnail Script 2.1.0 12/18/2023 by Bluebird@kaid_157624541333313939750668--><script src=\"https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js\"></script><script type>var r=600,s=document.documentElement.clientWidth;window.parent.html2canvas=t=>{try{html2canvas(document.body,{width:s,height:s,useCORS:!0,onclone:t=>t.getAnimations().forEach((t=>{try{t.finish()}catch{}}))}).then((t=>{var e=document.createElement(\"canvas\");e.width=r,e.height=r,e.getContext(\"2d\").drawImage(t,0,0,t.width,t.height,0,0,r,r),window.top.postMessage(e.toDataURL(),\"*\")})).catch((t=>{alert(\"Thumbnail Script Error: \"+t)}))}catch{window.top.postMessage(document.createElement(\"canvas\").toDataURL(),\"*\")}};</script>\n    \n    <style>\n        \n    *, *::before, *::after {\n        box-sizing: border-box;\n        font-family: 'Montserrat', sans-serif;\n    }    \n    \n    body {\n        margin: 0;\n        padding: 0;\n        overflow-x: hidden;\n    }\n    \n    p {\n        text-align: left;\n        margin: 2em;\n        line-height: 30px;\n    }\n    \n    footer {\n        background-color: #777;\n        color: white;\n        padding: 1.5rem;\n        text-align: center;\n    }\n    \n    h2 {\n        text-align: center;\n    }\n    \n    .header {\n        background-image: url(\"https://cdn.kastatic.org/third_party/javascript-khansrc/live-editor/build/images/landscapes/mountain_matterhorn.png\");\n        background-color: rgb(0, 0, 0, .3);\n        background-blend-mode: multiply;\n        background-size: cover;\n        background-position-x: 40%;\n        background-position-y: center;\n        padding: 30px;\n        height: 100vh;\n    }\n    \n    .nav-list {\n        display: flex;\n        justify-content: space-evenly;\n        align-items: center;\n        list-style: none;\n        transform: scale(0);\n        animation: big 500ms ease forwards 500ms;\n    }\n    \n    /*IDK, I just love the underline hover thingy. It's so cool!*/\n    .nav-list .list-item a {\n       position: relative;\n       color: white;\n       text-decoration: none;\n    }\n    \n    .nav-list .list-item a::after {\n        content: '';\n        position: absolute;\n        top: 25px;\n        left: 0;\n        background-color: white;\n        width: 100%;\n        height: 2px;\n        transform: scale(0);\n        transition: .3s ease;\n    }\n    \n    .nav-list .list-item a:hover::after {\n        transform: scale(1);\n    }\n    \n    .title {\n        color: rgb(255, 255, 255);\n        display: flex;\n        justify-content: center;\n        align-items: center;\n        flex-direction: column;\n        font-weight: bold;\n        min-height: 70%;\n        transform: translateX(-500px);\n        animation: translate-in 500ms ease forwards 1000ms;\n    }\n    \n    .arrow {\n        color: white;\n        font-size: 6em;\n        display: flex;\n        justify-content: center;\n        align-items: center;\n        transform: scale(0);\n        animation: arrow 400ms ease forwards 1.5s, up-and-down 1.5s linear alternate infinite 2s;\n        user-select: none;\n    }\n    \n    .sub-title {\n        text-align: center;\n        font-size: 2em;\n    }\n    \n    .special-txt {\n        text-align: center;\n        border: 1px solid #888;\n        padding: 1em;\n        margin: 2em;\n        border-radius: .3em;\n    }\n    \n    .btn {\n        background: none;\n        border: none;\n        outline: none;\n        background-color: hsl(185, 100%, 35%);\n        padding: .5rem 1rem;\n        border-radius: .3em;\n        color: white;\n        cursor: pointer;\n        transition: .3s ease;\n    }\n    \n    .btn:hover {\n        background-color: hsl(185, 100%, 20%);\n    }\n    \n    .scene {\n        margin: 1em;\n    }\n    \n    @keyframes big {\n        100% {\n            transform: scale(1);\n        }\n    }\n    \n    @keyframes translate-in {\n        100% {\n            transform: translateX(0);\n        }\n    }\n    \n    @keyframes arrow {\n        0% {\n            transform: scale(0);\n        }\n        100% {\n            transform: scale(1);\n        }\n    }\n    \n    @keyframes up-and-down {\n        50% {\n            transform: translateY(5px);\n        }\n        \n        100% {\n            transform: translateY(-5px);\n        }\n    }\n    \n    </style>\n    \n    \n</head>\n<body>\n    \n    <header class=\"header\">\n        \n        <nav class=\"nav\">\n            <ul class=\"nav-list\">\n                <li class=\"list-item\"><a href=\"javascript: changePage(0)\">Home</a></li>\n                <li class=\"list-item\"><a href=\"javascript: changePage(1)\">About</a></li>\n                <li class=\"list-item\"><a href=\"javascript: changePage(2)\">Join</a></li>\n                <li class=\"list-item\"><a href=\"javascript: changePage(3)\">FAQ</a></li>\n            </ul>\n        </nav>\n        \n        <div class=\"title\">\n            <h1>Ultimate KA Riddle</h1>\n            <h4>Hardest KA Riddle ever!</h4>\n        </div>\n        \n        <span class=\"arrow\">&#8595;</span>\n        \n    </header>\n    \n    <section class=\"scene\">\n    \n    <h1 class=\"sub-title\">Home</h1>\n    \n    <p class=\"special-txt\">Welcome to the Ultimate Riddle on KA (name to be determined soon). Explore around and see what this is all about!\n        <br><br><button onClick=\"javascript: changePage(1)\" class=\"btn\">About</button>\n    </p>\n    \n    </section>\n    \n    <section class=\"scene\">\n    \n    <h1 class=\"sub-title\">About</h1>  \n    \n    <p class=\"special-txt\">Alright, so what is this all about? How is this supposed to be fun? Basically, I wanna explain why I even thought of this and how it will work in more detail.</p>\n    \n    <h2>What is this about?</h2>\n    <p>So pretty much it all started when I found a random video on Mr. Beast's second channel. The video title was whoever won the riddle won $100,000. Sadly, I was 2 years late and when I tried to do the riddle myself (which just doing 5 steps was <em>crazy</em> hard), it turned out the link didn't work, so I did all of it for no reason. It made you do things like learn morse code, type 10 links (you couldn't even copy and paste), and more, but it was all for nothing. I couldn't get to step 6 cause the link to do it didn't work.<br><br>I was a little upset, but it gave me the best idea ever! (Lol, totally not the best idea, but sounds fun). I figured, why not make it myself? The video had you going to different videos, each video having a clue that would lead you to the next video, and even going to different websites and such. What if I did that one KA? Let me explain in further detail.<br><br>So what I'll do is have a starting program. This program will give you clues that will be useful later on in the steps, but I will also throw some useless ones to throw you off. This will be the first program everyone on the hotlist will see.<br><br>Then, what I was thinking is having a link that you can click on that'll send you to a secret program (IDK how to make it secret yet) and in that program will give you step 1. In this case, I'll just tell you that steps 1 and 2 are like the Mr. Beast challenge, where the first step is there's 10 links, and you have to choose the correct one. 9 are fake, 1 is the true one. Then I'll have a PJS program, which you can't just click on a link, you'll have to type each link out seperatley, which will eliminate the weak ones...<br><br>I think you see where this is going. Once you type in the correct link, it'll lead to another secret program, and so on. This'll go on for 26 steps.<br><br>I will give a great prize (IDK yet lol) to the first person who finds the 26th secret program. It won't be easy, as you have to go through tons of different things, maybe play games, and maybe learn morse code (who knows) and much more!<br><br>If you get selected to make programs, don't make any programs yet. Just go to the link I will send if you are selected :D</p>\n    \n    </section>\n    \n    <section class=\"scene\">\n    \n    <h1 class=\"sub-title\">How to Join</h1>   \n    \n    <p class=\"special-txt\">So anyone can technically join the riddle and compete, however, I am only asking for a few people to help me create this monster. So I will have a form you can fill out, and I will select only a few people.<br><br>Please do not get mad if you aren't selected. I don't want <em>everyone</em> to join cause then everyone will know the riddles.<br><br>If you are selected, then I will send you a link to a secret chat thread and only put in the thread something like \"Present\". The rest no one else can see. Alright, just answer these 5 things in the join thread I have in the T&T.</p>\n    \n    <ul>\n        <li>How long have you been a part of Khan Academy? I preferably want people who have on KA for quite some time cause they'll know what kinds of fun question riddles to add to this.</li><br>\n        <li>How experienced are you with coding? I need people who can make fun programs for people to play, and at least make them look good.</li><br>\n        <li>Would you like to make an HTML program, PJS, or SQL? Any one works.</li><br>\n        <li>Can you please send a link to your best project you think you did good on? This will help me determine how experienced you are. (If this technically counts as advertisement, then I'll get rid of this requirement). </li><br>\n        <li>Do you have the KA Extension? This is a must as you will need this to talk about this secretly without stalkers finding out about it.</li>\n    </ul>\n    \n    <p>Please know that if you are not selected, don't be mad or anything. Like I said before, I just don't want everyone to see the riddles.</p>\n    \n    </section>\n    \n    <section class=\"scene\">\n    \n    <h1 class=\"sub-title\">FAQ</h1> \n    \n    <p class=\"special-txt\">Here are some frequently asked questions.</p>\n    \n    <h2>When will this start?</h2>\n    <p>This will start when all the competitions on KA start to die down a bit so no one's doing too much. So IDK yet XD.</p>\n    \n    <h2>Are we allowed to team up with others to figure out the riddles?</h2>\n    <p>Yes, you are allowed to team up with other people and figure out the riddles together. However, you will have to decide who gets to be the one who says they found the 26th program because I will only be giving the prize to that person only. So if that person collabed and you guys worked together, then only that person gets the prize.</p>\n    \n    <h2>Who's allowed to join in this?</h2>\n    <p>Literally anyone can join this. You can start this late or on time when I release it. It doesn't matter! I couldn't do the Mr. Beast challenge cause I was too late, and I don't want that to be the case here. So join whenever you like, or just do it for fun :)</p>\n    \n    <h2>Is this a competition?</h2>\n    <p>Well, yes and no. This is a competition in which you will be competing with others to find the secret 26th program with everyone else, but also not really cause there's no judges or anything like that. I guess this is more of asking people if they would like to collab, and the riddle itself is just something that sounds really fun.</p>\n    \n    <p>If I missed any questions, then please let me know in the Questions tab below and I'll be sure to answer them!</p>\n    \n    </section>\n    \n    <footer>Created by Classic Kid | 2022</footer>\n    \n    <script>\n        var scenes = document.getElementsByClassName('scene');\n\n        function changePage(index) {\n            window.scroll(0, 0);\n            for (var i = 0; i < scenes.length; i++) {\n                scenes[i].style.display = 'none';\n                scenes[i].style.animation = 'trans 2s forwards';\n            }\n            scenes[index].style.display = 'block';\n        };\n        changePage(0);\n        \n        \n    </script>\n    \n    <!-- Credit to BlueBird - thumbnail save -->\n    <script src=\"https://cdn.jsdelivr.net/npm/html2canvas@1.0.0-rc.3/dist/html2canvas.min.js\"></script>\n    <script>\n      var save = function(){\n        html2canvas(document.body,{\n          allowTaint : false,\n          useCORS: true,\n          width: window.innerWidth,\n          height: document.documentElement.clientWidth\n        })\n        .then(function(canvas){\n          b64Img = canvas.toDataURL();\n            if(b64Img.length > 1033500){//\n            alert(\"Oh no, the thumbnail is to big!\\nTry making your webpage display size smaller.\");\n        } else {\n            window.top.postMessage(b64Img, \"https://www.khanacademy.org/\");\n        }});\n      };\n      var handleSave = function(e) {\n        if (JSON.parse(e.data).screenshot) {\n          setTimeout(function() {\n            console.log(\"Saving...\");\n            save();\n          }, 1000)\n        }\n      };\n      window.parent.savers = window.parent.savers || 0;\n      window.parent.addEventListener('message', handleSave);\n      window.parent.savers += 1;\n      for (window.parent.savers; window.parent.savers > 1; window.parent.savers -= 1) {\n        window.parent.removeEventListener('message', handleSave);\n      }\n  </script>\n    \n</body>\n</html>\n",
+    "configVersion": 0,
+    "created": "2023-12-21T00:17:36.932639Z",
+    "editorType": "webpage",
+    "folds": [
+      [
+        23,
+        183
+      ],
+      [
+        189,
+        207
+      ],
+      [
+        209,
+        217
+      ],
+      [
+        219,
+        228
+      ],
+      [
+        230,
+        246
+      ],
+      [
+        248,
+        268
+      ],
+      [
+        272,
+        286
+      ],
+      [
+        290,
+        320
+      ]
+    ],
+    "id": "6055846461227008"
+  },
+  "slug": "the-uka-riddle-homepage-joining-closed",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 42,
+  "title": "The UKA Riddle Homepage! [Joining Closed]",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "The UKA Riddle Homepage! [Joining Closed]",
+  "upVoted": false,
+  "url": "/computer-programming/the-uka-riddle-homepage-joining-closed/5951696732209152",
+  "userAuthoredContentType": "WEBPAGE",
+  "width": 400
+}

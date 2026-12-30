@@ -1,0 +1,154 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2023-09-07T12:38:53.712004Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5549213088530432",
+  "imagePath": "/computer-programming/spin-off-of-collab-idea-02/5549213088530432/5488706059026432.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgLPXrd_tCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "collab idea 1.0 and ready for release",
+    "url": "/computer-programming/collab-idea-10-and-ready-for-release/5305100434980864"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\n\n\n// candy list\nvar candies = [];\nvar candyNames = [\"Candy Corn\", \"Candied Apples\", \"Twizzlers\", \"Starburst\", \"Skittles\", \"M&M’s\", \"Hershey’s\", \"Snickers\", \"KitKat\"];\n\nvar candy = function(i) {\n    this.i = i;\n    this.name = candyNames[this.i];\n};\n\nfor (var i = 0; i < candyNames.length; i++) {\n    candies.push(new candy(i));\n}\n\n// I will need graphics for these candies. The picture of the candies will be small, but feel free to make them any size and I should be able to fit them in. Also the title scene needs work. It will be a halloween candy trading game. I have a lot of ideas, but not a lot of code yet. I will work on fixing that now.\n\n\n\n\n\n\n\n\n\n\nvar gameLengths = [30, 60, 90, 120, 150, 300, 500, 1000];\nvar gameLengthChoice = 2;\n\nvar startingDebts = [500, 1000, 2000, 5000];\nvar startingDebtChoice = 0;\n\n\n\nvar game = function() {\n    this.create = function() {\n        \n    };\n}; var chocMarket = new game();\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nvar rst = function() {\n    rectMode(CENTER);\n    textAlign(CENTER, CENTER);\n    noStroke();\n    textSize(12);\n}; rst();\nvar r = function(number1, number2) {\n    if (Array.isArray(number1)) {return number1[floor(random(number1.length))];\n    } else if (!number2) {number2 = number1; number1 = 0;}\n    return floor(random(number1, number2));\n};\nvar mW = function(x0, y0, x1, y1) {\n    return mouseX > x0 && mouseX < x1 && mouseY > y0 && mouseY < y1;\n};\nvar keys = [];\nkeyPressed = function() {\n    // println(keyCode);\n    keys[keyCode] = true;\n};\nkeyReleased = function() {\n    keys[keyCode] = false;\n};\n\nvar scene = [0, 1];\nvar progress = function(v0, v1) {scene[0] = v0; scene[1] = v1;};\nvar sceneTrans = function() {\n    this.changing = [false, 0, 10, 1];\n    this.changeTo = [0, 0];\n    this.change = function(sceneArray) {\n        if (!this.changing[0]) {\n            this.changeTo[0] = sceneArray[0];\n            this.changeTo[1] = sceneArray[1];\n            this.changing[0] = true;\n        }\n    };\n    this.draw = function() {\n        if (this.changing[0]) {\n            fill(0, 0, 0, this.changing[1]);\n            rect(width/2, height/2, width + 4, height + 4);\n        }\n    };\n    this.update = function() {\n        if (this.changing[0]) {\n            if (this.changing[3] === 1) {\n                this.changing[1] += this.changing[2];\n                if (this.changing[1] > 255) {\n                    this.changing[3] = 0;\n                    this.changing[2] *= -1;\n                    progress(this.changeTo[0], this.changeTo[1]);\n                }\n            } else if (this.changing[3] === 0) {\n                if (this.changing[1] > 0) {\n                    this.changing[1] += this.changing[2];\n                } else if (this.changing[1] <= 0) {\n                    this.changing[2] *= -1;\n                    this.changing[3] = 1;\n                    this.changing[0] = false;\n                    this.changing[1] = 0;\n                }\n            }\n        }\n    };\n    this.run = function() {\n        this.draw();\n        this.update();\n    };\n};\nvar sT = new sceneTrans();\n//progress(1, 1);\nvar notPair = function(v0, v1, arr01) {\n    for (var a = 0; a < arr01.length; a++) {\n        var temp0 = arr01[a][0] === v0;\n        var temp1 = arr01[a][1] === v1;\n        if (temp0 && temp1) {return true;}\n    }\n};\nvar all = function(arr) {\n    var temp = true;\n    for (var i = 0; i < arr.length; i++) {\n        if (!arr[i]) {\n            temp = false;\n        }\n    }\n    return temp;\n};\nvar logo = function() {\n    this.bgimg = 0;\n    this.timer = [0, 250];\n    //this.timer = [0, -1];\n    this.nums = [];\n    this.pos = [];\n    this.speeds = [];\n    this.sizes = [];\n    this.addNums = function() {\n        for (var i = 0; i < 16; i++) {\n            var temp = [i % 2, 145 + (i % 8) * 16, floor(random(127, 277))]; // 127 277\n            this.nums.push(temp[0]);\n            this.pos.push([temp[1], temp[2]]);\n            this.speeds.push(random(0.8, 1.5));\n            this.sizes.push(random(10, 16));\n        }\n    };this.addNums();\n    this.drawNums = function() {\n        textSize(14);\n        for (var i = 0; i < this.nums.length; i++) {\n            fill(11, 179, 11);\n            textSize(this.sizes[i]);\n            text(this.nums[i], this.pos[i][0], this.pos[i][1]);\n            this.pos[i][1] += this.speeds[i];\n            if (this.pos[i][1] >= 277) {\n                this.pos[i][1] = 127;\n                this.nums[i] = 1 - this.nums[i];\n                this.speeds[i] = random(0.8, 1.5);\n                this.sizes[i] = random(10, 16);\n            }\n        }\n    };\n    this.tree = function(x, y, s) {\n        pushMatrix();\n        translate(x, y);\n        scale(s || 1);\n        fill(145 - r(20), 107 + r(20), 19);\n        var lp = 50 + r(7);\n        quad(0, -24, 8, -24, 7, 43, 0, lp);\n        fill(130, 76, 2);\n        quad(0, -24, -8, -24, -7, 43, 0, lp);\n        fill(117, 71, 6);\n        rect(3, 0, 1, 13);\n        fill(87, 67, 39);\n        rect(4, 29, 1, 13);\n        \n        fill(201, 146, 70);\n        rect(-4, 6, 1, 13);\n        fill(82, 52, 9);\n        rect(-5, 36, 1, 10);\n        \n        for (var i = 0; i < 9; i++) {\n            for (var j = 0; j < 6; j++) {\n                var test = true;\n                if (notPair(i, j, [[0, 0], [1, 0], [0, 1], [8, 0], [7, 0], [8, 1]])) {\n                    test = false;\n                }\n                if (test) {\n                    fill(22, 171 + r(45), 54);\n                    rect(-15 + i * 4 + r(-2, 2), -50 + j * 5 + r(-1, 1), 5, 5);\n                }\n            }\n        }\n        popMatrix();\n    };\n    this.bg = function() {\n        if (this.bgimg === 0) {\n            for (var i = 0; i < 400; i++) {\n                fill(20, 198, 222);\n                fill(237 - i * 1.2, 188, 40 + i * 0.8);\n                rect(200, i, 400, 1);\n            }\n            fill(8, 143, 17);\n            rect(200, 320, 400, 200);\n            for (var i = 0; i < 200; i++) {\n                fill(0, 0, 0, 150 - i * 1);\n                rect(200, 218 + i, 400, 1);\n            }\n            for (var i = 0; i < 6; i++) {\n                for (var j = 0; j < 8; j++) {\n                this.tree(38 + i * 64 + r(-25, 25), 166 + j * 14, 0.8 + j * 0.20);\n            }}\n            \n            this.bgimg = get();\n        } else {\n            image(this.bgimg, 0, 0);\n            // any animation\n        }\n    };\n    this.drawMonitor = function() {\n        fill(0, 0, 0);\n            rect(200, 200, 150, 150);\n            \n            this.drawNums();\n            \n            noFill();\n            stroke(138, 138, 138);\n            strokeWeight(15);\n            rect(200, 200, 150, 150);\n            noStroke();\n            fill(48, 51, 49);\n            ellipse(273, 275, 13, 13);\n            strokeWeight(2);\n            stroke(41, 217, 82);\n            noFill();\n            ellipse(273, 275, 13, 13);\n            line(273, 275, 273, 271);\n    };\n    this.drawLogoTitle = function() {\n        var arr = [1, 0, 0, 1];\n            fill(0, 0, 0);\n            rect(200, 30, 200, 60);\n            textSize(15);\n            for (var i = 0; i < arr.length; i ++) {\n                fill(0, 225, 255);\n                if (arr[i] === 0) {fill(0, 255, 38);}\n                text(arr[i], 125 + i * 50, 31 + sin(5 * frameCount + i * 240) * 20);\n                text(arr[i], 125 + i * 50, 31 - sin(5 * frameCount + i * 240) * 20);\n            }\n            textSize(35);\n            \n            fill(201, 83, 201);\n            text(\"Programmer\", 200, 25);\n    };\n    \n    this.draw = function() {\n        this.drawMonitor();\n        this.drawLogoTitle();\n    };\n    this.update = function() {\n        if (this.timer[0] > this.timer[1]) {\n            progress(0, 1);\n            this.timer[0] = 0;\n        } else {\n            this.timer[0]++;\n        }\n    };\n    this.run = function() {\n        this.bg();\n        this.update();\n        this.draw();\n    };\n};\nvar logoRunner = new logo();\n\nvar buttons = [];\nvar button = function(s, position, txt, wH, oC) {\n    this.scene = s;\n    this.p = position;\n    this.textSize = txt[1];\n    this.buttonText = txt[0];\n    this.c1 = color(27, 108, 179);\n    this.c2 = color(14, 150, 105);\n    this.w = wH[0];\n    this.h = wH[1];\n    this.textColor = color(255, 255, 255);\n    this.mouseIn = function() {\n            var temps = [\n                (mouseX > this.p[0] - this.w /2),\n                (mouseX < this.p[0] + this.w /2),\n                (mouseY > this.p[1] - this.h /2),\n                (mouseY < this.p[1] + this.h /2),\n                ];\n            return all(temps);\n        };\n    this.draw = function() {\n        pushMatrix();\n        translate(this.p[0], this.p[1]);\n        fill(this.c1);\n        if (this.mouseIn()) {\n            fill(this.c2);\n        }\n        rect(0, 0, this.w, this.h);\n        fill(this.textColor);\n        textSize(this.textSize);\n        text(this.buttonText, 0, 0);\n        popMatrix();\n    };\n    this.run = function() {\n        this.draw();\n    };\n    this.onClick = oC;\n};\n\n\n\n\n\n\nvar scene00 = function() {\n    logoRunner.run();\n};\nvar scene01 = function() {\n    background(0, 5, 77);\n    fill(255, 0, 0);\n    textSize(30);\n    text(\"Title\", 200, 20);\n};\nbuttons.push(new button([0, 1], [200, 300], [\"Start\", 14], [60, 30], function() {\n    sT.change([1, 0]);\n}));\n\n\nvar addButtons = function() {\n    buttons.push(\n        new button([1, 0], [200, 300], [\"Next\", 14], [80, 40], \n        function() {sT.change([1, 1]);}));\n        \n    buttons.push(\n        new button([1, 1], [200, 300], [\"Next\", 14], [80, 40], \n        function() {\n            sT.change([2, 0]);\n            \n        }));\n    \n    \n    chocMarket.create();\n};\nvar gameMade = false;\nvar makeGame = function() {\n    if (!gameMade) {\n        addButtons();\n        gameMade = true;\n    }\n};\nvar drawGameLengths = function(x, y, wh) {\n    pushMatrix();\n    translate(x, y);\n    textSize(20);\n    fill(255, 255, 255);\n    text(\"Game Length - \" + gameLengths[gameLengthChoice], 100, 40);\n    stroke(0, 0, 0);\n    textSize(12);\n    for (var i = 0; i < gameLengths.length; i++) {\n        pushMatrix();\n        translate(i * wh, 0);\n        fill(255, 255, 255);\n        if (mouseX > x + i * wh - (wh/2) && mouseX < x + i * wh + wh/2) {\n            if (mouseY > y - wh/2 && mouseY < y + wh/2) {\n                if (gameLengthChoice !== i) {\n                    fill(196, 196, 196);\n                    if (mouseIsPressed) {\n                        gameLengthChoice = i;\n                    }\n                }\n            }\n        }\n        rect(0, 0, wh, wh);\n        fill(255, 0, 0);\n        text(gameLengths[i], 0, 0);\n        popMatrix();\n    }\n    popMatrix();\n};\n\nvar scene10 = function() {\n    \n    background(0, 0, 0);\n    drawGameLengths(100, 50, 30);\n};\n\nvar scene11 = function() {\n    background(0, 0, 0);\n    textSize(20);\n    fill(255, 255, 255);\n    text(\"Info\", 200, 50);\n};\n\nvar scene20 = function() {\n    \n};\nvar scene21 = function() {\n    \n};\n\nvar drawButtons = function() {\n    for (var i = 0; i < buttons.length; i++) {\n        if (buttons[i].scene[0] === scene[0] && buttons[i].scene[1] === scene[1]) {\n            buttons[i].run();\n        }\n    }\n};\ndraw = function() {\n    rst();\n    makeGame();\n    if (scene[0] === 0) {\n        if (scene[1] === 0) {\n            scene00();\n        } else if (scene[1] === 1) {\n            scene01();\n        }\n    } else if (scene[0] === 1) {\n        if (scene[1] === 0) {\n            scene10();\n        } else if (scene[1] === 1) {\n            scene11();\n        }\n    } else if (scene[0] === 2) {\n        if (scene[1] === 0) {\n            scene20();\n        } else if (scene[1] === 1) {\n            scene21();\n        }\n    }\n    \n    \n    drawButtons();\n    sT.run();\n};\n\n\n\nmouseClicked = function() {\n    for (var i = 0; i < buttons.length; i++) {\n        if (buttons[i].scene[0] === scene[0] && buttons[i].scene[1] === scene[1]) {\n            if (buttons[i].mouseIn()) {\n                buttons[i].onClick();\n            }\n        }\n    }\n};\n\n\n\n\nvar store = function(i) {\n    this.geti = function() {\n        \n    };\n};\n\nvar game = function() {\n    this.days = [0, gameLengths[gameLengthChoice]];\n    this.events = [0, 0];\n    this.stores = [];\n    this.addStore = function() {\n        \n        this.stores.push(new store(this.stores.length));\n    }; this.addStore();\n    this.planEventTomorrow = function() {\n        \n    };\n    this.nextDay = function() {\n        \n    };\n    this.create = function() {\n        \n    };\n}; var chocMarket = new game();\n\n\n\n\nvar overWrite = function() {\n    //scene[0] = 2;\n};overWrite();\n\n\n\n\n\n\n\n\n\n\n",
+    "configVersion": 0,
+    "created": "2023-09-07T12:38:53.360002Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        35,
+        39
+      ],
+      [
+        55,
+        60
+      ],
+      [
+        61,
+        65
+      ],
+      [
+        66,
+        68
+      ],
+      [
+        70,
+        73
+      ],
+      [
+        74,
+        76
+      ],
+      [
+        80,
+        121
+      ],
+      [
+        124,
+        130
+      ],
+      [
+        131,
+        139
+      ],
+      [
+        140,
+        282
+      ],
+      [
+        286,
+        322
+      ],
+      [
+        329,
+        331
+      ],
+      [
+        332,
+        337
+      ],
+      [
+        338,
+        340
+      ],
+      [
+        343,
+        357
+      ],
+      [
+        359,
+        364
+      ],
+      [
+        365,
+        393
+      ],
+      [
+        395,
+        399
+      ],
+      [
+        401,
+        406
+      ],
+      [
+        415,
+        421
+      ],
+      [
+        422,
+        448
+      ],
+      [
+        452,
+        460
+      ]
+    ],
+    "id": "5488706059026432"
+  },
+  "slug": "spin-off-of-collab-idea-02",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"collab idea 0.2\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"collab idea 0.2\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-collab-idea-02/5549213088530432",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

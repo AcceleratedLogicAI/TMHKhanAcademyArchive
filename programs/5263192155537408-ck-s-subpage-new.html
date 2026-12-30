@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+
+<!--Lol, this was hidden from the hotlist pretty quickly
+    Added in a dark mode feature!
+    
+    Added in a cool animation when the page loads. 
+    
+    I'm gonma redo this subpage again soon lol
+-->
+
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>CK's Subpage [NEW]</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300&family=Roboto+Slab:wght@300&display=swap" rel="stylesheet">
+    
+    <!--CSS stuff-->
+    <style>
+    
+    /*Something I learned makes life easier*/
+    *, *::before, *::after {
+        box-sizing: border-box;
+        font-family: 'Lato', sans-serif;
+        font-family: 'Roboto Slab', serif;
+        transition: 0.5s ease;
+    }
+    
+    :root {
+        --bc: rgb(255, 255, 255);
+        --pc: rgb(0, 0, 0);
+        --border-c: #4d8cf5;
+    }
+    
+    html, body {
+        margin: 0;
+        padding: 0;
+    }
+    
+    header {
+        background-color: rgba(0, 0, 0, .5);
+        background-image: url("https://cdn.kastatic.org/third_party/javascript-khansrc/live-editor/build/images/landscapes/beach-at-dusk.png");
+        background-blend-mode: multiply;
+        padding-bottom: 30px;
+    }
+    
+    nav {
+        text-align: center;
+        transform: scale(0);
+        animation: zoom-in 500ms ease forwards 500ms;
+    }
+    
+    nav ul {
+        margin: 0;
+        padding: 30px;
+    }
+    
+    nav li {
+        display: inline;
+        padding: 25px;
+    }
+    
+    nav li a {
+        position: relative;
+        color: white;
+        text-decoration: none;
+        text-transform: uppercase;
+    }
+
+    nav li a::before {
+        content: "";
+        width: 100%;
+        height: 2px;
+        background: white;
+        position: absolute;
+        margin-top: 5px;
+        top: 100%;
+        transform: scale(0);
+        transform-origin: center;
+        transition: .3s ease;
+    }
+    
+    nav li a:hover::before {
+        transform: scale(1);
+    }
+    
+    h5 {
+        color: white;
+        text-align: center;
+    }
+    
+    img {
+        border: 1px solid rgb(217, 217, 217);
+        border-radius: 4px;
+    }
+    
+    h2 {
+        color: var(--pc);
+        text-align: center;
+    }
+    
+    .title {
+        color: white;
+        font-size: 2.5em;
+        text-align: center;
+        padding-bottom: 50px;
+        transform: translateX(-700px);
+        animation: move-in 500ms ease forwards 700ms;
+    }
+    
+    .scene {
+        background-color: var(--bc);
+        margin: 0;
+        padding-top: 1px;
+    }
+    
+    .footer {
+        display: block;
+        background-color: #6f6f6f;
+        text-align: center;
+        margin-right: auto;
+        margin-left: auto;
+        padding-top: 10px;
+        padding-bottom: 20px;
+        margin: 0;
+    }
+    
+    .other-title {
+        text-align: center;
+        font-size: 2em;
+        color: var(--pc);
+    }
+    
+    .container {
+        max-width: 540px;
+        margin-inline: auto;
+        padding-bottom: 40px;
+    }
+    
+    .txt {
+        text-align: center;
+        border: 1px solid rgb(217, 217, 217);
+        border-radius: 4px;
+        padding: 30px;
+        font-weight: bold;
+        color: var(--pc);
+    }
+    
+    .btn {
+        margin: 10px;
+        text-transform: uppercase;
+        padding: 10px 30px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        text-align: center;
+        font-size: 15px;
+    }
+    
+    .btn.btn-about {
+        background-color: rgba(0, 0, 0, 0);
+        color: var(--pc);
+        border: 1px solid var(--border-c);
+        transition: 400ms ease;
+    }
+    
+    .btn.btn-projects {
+        background-color: rgba(0, 0, 0, 0);
+        color: var(--pc);
+        border: 1px solid var(--border-c);
+        transition: 400ms ease;
+    }
+    
+    .btn.btn-projects:hover {
+        color: white;
+        background-color: rgb(64, 64, 64);
+    }
+    
+    .btn.btn-about:hover {
+        color: white;
+        background-color: #4d8cf5;
+    }
+    
+    .dark-mode-btn {
+        position: fixed;
+        top: 195px;
+        right: 15px;
+        cursor: pointer;
+        border: none;
+        background-color: transparent;
+        font-size: 40px;
+        color: white;
+    }
+    
+    .project-box {
+        border: 1px solid rgb(217, 217, 217);
+        border-radius: 4px;
+    }
+    
+    .project {
+        display: inline-block;
+        max-width: 200px;
+        min-height: 296px;
+        margin-bottom: 40px;
+        margin-left: 50px;
+        margin-right: auto;
+    }
+    
+    .bigger {
+        transform: scale(1);
+        transition: 500ms ease;
+    }
+    
+    .bigger:hover {
+        transform: scale(1.1);
+    }
+    
+    .title-project {
+        color: var(--pc);
+        text-align: center;
+    }
+    
+    .dark-mode {
+        --bc: rgb(86, 86, 86);
+        --pc: rgb(255, 255, 255);
+        --border-c: rgb(0, 88, 117);
+    }
+    
+    @keyframes trans {
+        0% {
+            opacity: 0;
+        }
+        
+        100% {
+            opacity: 1;
+        }
+    }
+    
+    @keyframes zoom-in {
+        100% {
+            transform: scale(1);
+        }
+    }
+    
+    @keyframes move-in {
+        100% {
+            transform: translateX(0px);
+        }
+    }
+    
+    </style>
+        
+    </head>
+    <body>
+    
+    <!--Nav Bar-->
+    <header>
+
+        <nav>
+            <ul>
+                <li><a href="javascript: changePage(0)">Home</a></li>
+                <li><a href="javascript: changePage(1)">About</a></li>
+                <li><a href="javascript: changePage(2)">How</a></li>
+                <li><a href="javascript: changePage(3)">Projects</a></li>
+            </ul>
+            <button class="dark-mode-btn" onClick="toggleDarkMode()">&#9788;</button>
+        </nav>
+        
+        <h1 class="title">CK's Subpage</h1>
+        
+    </header>
+    
+    <!--Home Page-->
+    <section class="scene">
+        <h1 class="other-title">Home</h1>
+        
+        <div class="container">
+            <p class="txt">Welcome to my new and improved subpage! Go ahead and explore all that I have to offer!<br><br>
+                <button class="btn btn-about" onClick="javascript: changePage(1)">About</button>
+            </p>
+        </div>
+        
+    </section>
+    
+    <!--About Page-->
+    <section class="scene">
+        <h1 class="other-title">About</h1>
+        
+        <div class="container">
+            <p class="txt">Hello everyone! My name is Classic Kid (not my real name XD) and I'm a Christian.<br><br>I can't tell you <em>too</em> much about me (like my age and where I live) but I can tell you other things lol.<br><br>My favorite hobbies include coding (obviously), playing video games, practicing card magic, and learning songs on the piano. I am not that athletic and can only draw stick figures...<br><br>My strong subjects are math (I'm in Calc 2 right now) and writing, but I stink at science.<br><br>I joined KA about 5 years ago, but only for math. I then tried out the computer programming courses, and I've completed the Intro to JS and Intro to HTML and CSS. I am currently trying to learn Javascript. I thought I would never get noticed, but after some of my games, I started getting popularity. But for me, it's not about being popular, it's just coding for fun!<br><br>I realized that PJS isn't really something that's used in the real world, so I've decided to mainly learn HTML, CSS, and Javascript. After this, I plan to learn back-end development so I can become a full-stack developer. Although I'll mainly be making HTML projects here on KA, I will still make games using PJS since those can be fun :)</p>
+        </div>
+    </section>
+    
+    <!--How Page-->
+    <section class="scene">
+        <h1 class="other-title">How</h1>
+        
+        <div class="container">
+            <p class="txt">It's pretty simple actually. All you have to do is put a period in the comment I have in the Tips and Thanks. Just scroll down and find a comment that says "Sub here" or something like that lol. That's pretty much it for this page.<br><br>
+                <button class="btn btn-projects" onClick="javascript: changePage(3)">Projects</button>
+            </p>
+        </div>
+    </section>
+    
+    <!--Projects Page-->
+    <section class="scene">
+        <h1 class="other-title">Projects</h1>
+        <div class="container">
+            <p class="txt">These are some of my best projects that's gotten the most votes.</p>
+            <div class="project-box">
+                <h2>Games</h2>
+                <div class="project-row">
+                    <div class="project">
+                        <h4 class="title-project">The Tower of Memories |Game/Story|
+</h4>
+                        <div class="bigger">
+                            <a class="project-link" href="https://www.khanacademy.org/computer-programming/the-tower-of-memories-gamestory/4923825982226432">
+                                <img src="https://www.khanacademy.org/computer-programming/the-tower-of-memories-gamestory/4923825982226432/6092839123107840.png">
+                                </a>
+                            </div>
+                    </div>
+                    <div class="project">
+                        <h4 class="title-project">Brain Test 2</h4>
+                        <div class="bigger">
+                            <a class="project-link" href="https://www.khanacademy.org/computer-programming/brain-test-2/4739175916978176">
+                                <img src="https://www.khanacademy.org/computer-programming/brain-test-2/4739175916978176/6443940006805504.png">
+                                </a>
+                            </div>
+                    </div>
+                    <div class="project">
+                        <h4 class="title-project">Brain Test |Game|</h4>
+                        <div class="bigger">
+                            <a class="project-link" href="https://www.khanacademy.org/computer-programming/brain-test-game/6279388815114240">
+                                <img src="https://www.khanacademy.org/computer-programming/brain-test-game/6279388815114240/4593326552203264.png">
+                                </a>
+                            </div>
+                    </div>
+                    <div class="project">
+                        <h4 class="title-project">The Quest to Save Rocko (Part 1)
+</h4>
+                        <div class="bigger">
+                            <a class="project-link" href="https://www.khanacademy.org/computer-programming/the-quest-to-save-rocko-part-1/5040807185186816">
+                                <img src="https://www.khanacademy.org/computer-programming/the-quest-to-save-rocko-part-1/5040807185186816/6064794098958336.png">
+                                </a>
+                            </div>
+                    </div>
+                    <div class="project">
+                        <h4 class="title-project">Grounded! The Game
+</h4>
+                        <div class="bigger">
+                            <a class="project-link" href="https://www.khanacademy.org/computer-programming/grounded-the-game/6398639719333888">
+                                <img src="https://www.khanacademy.org/computer-programming/grounded-the-game/6398639719333888/4882144929529856.png">
+                                </a>
+                            </div>
+                    </div>
+                    <div class="project">
+                        <h4 class="title-project">Bob Dash! |Game| (Demo)
+
+</h4>
+                        <div class="bigger">
+                            <a class="project-link" href="https://www.khanacademy.org/computer-programming/bob-dash-game-demo/5062946861563904">
+                                <img src="https://www.khanacademy.org/computer-programming/bob-dash-game-demo/5062946861563904/6322053702696960.png">
+                                </a>
+                            </div>
+                    </div>
+                </div>
+                <h2>Tutorials</h2>
+                <div class="project">
+                        <h4 class="title-project">How to Make Dark Mode [Tutorial]
+
+</h4>
+                        <div class="bigger">
+                            <a class="project-link" href="https://www.khanacademy.org/computer-programming/how-to-make-dark-mode-tutorial/4958820205805568">
+                                <img src="https://www.khanacademy.org/computer-programming/how-to-make-dark-mode-tutorial/4958820205805568/5751450615365632.png">
+                                </a>
+                            </div>
+                    </div>
+                    <div class="project">
+                        <h4 class="title-project">Button Tutorial
+
+</h4>
+                        <div class="bigger">
+                            <a class="project-link" href="https://www.khanacademy.org/computer-programming/button-tutorial/4774736926949376">
+                                <img src="https://www.khanacademy.org/computer-programming/button-tutorial/4774736926949376/6108059829878784.png">
+                                </a>
+                            </div>
+                    </div>
+                    <div class="project">
+                        <h4 class="title-project">How to Make Fancy Buttons [Tutorial]
+
+
+</h4>
+                        <div class="bigger">
+                            <a class="project-link" href="https://www.khanacademy.org/computer-programming/how-to-make-fancy-buttons-tutorial/4983170527084544">
+                                <img src="https://www.khanacademy.org/computer-programming/how-to-make-fancy-buttons-tutorial/4983170527084544/5436849902272512.png">
+                                </a>
+                            </div>
+                    </div>
+                    <div class="project">
+                        <h4 class="title-project">Another Button Tutorial
+
+
+</h4>
+                        <div class="bigger">
+                            <a class="project-link" href="https://www.khanacademy.org/computer-programming/another-button-tutorial/4990766090633216">
+                                <img src="https://www.khanacademy.org/computer-programming/another-button-tutorial/4990766090633216/4832134242189312.png">
+                                </a>
+                            </div>
+                    </div>
+                    <h2>Bob Series (Cause why not?)</h2>
+                    <div class="project">
+                        <h4 class="title-project">Really Funny Animation thing
+
+
+
+</h4>
+                        <div class="bigger">
+                            <a class="project-link" href="https://www.khanacademy.org/computer-programming/really-funny-animation-thing/4968683152687104">
+                                <img src="https://www.khanacademy.org/computer-programming/really-funny-animation-thing/4968683152687104/5540253348708352.png">
+                                </a>
+                            </div>
+                    </div>
+                    <div class="project">
+                        <h4 class="title-project">Bob's Returns...
+
+
+</h4>
+                        <div class="bigger">
+                            <a class="project-link" href="https://www.khanacademy.org/computer-programming/bob-returns/6411349289943040">
+                                <img src="https://www.khanacademy.org/computer-programming/bob-returns/6411349289943040/5599605923594240.png">
+                                </a>
+                            </div>
+                    </div>
+                    <div class="project">
+                        <h4 class="title-project">Bob's New Car!
+
+</h4>
+                        <div class="bigger">
+                            <a class="project-link" href="https://www.khanacademy.org/computer-programming/bobs-new-car/5560389958057984">
+                                <img src="https://www.khanacademy.org/computer-programming/bobs-new-car/5560389958057984/6644627063128064.png">
+                                </a>
+                            </div>
+                    </div>
+            </div>
+        </div>
+    </section>
+    
+    <!--The footer-->
+    <footer class="footer">
+        <h5>© 2022 | Created by Classic Kid.</h5>
+    </footer>
+    
+    </body>
+    
+    <!--Some Javascript for switching pages-->
+    <script>
+        var scenes = document.getElementsByClassName('scene');
+
+        function changePage(index) {
+            window.scroll(0, 0);
+            for (var i = 0; i < scenes.length; i++) {
+                scenes[i].style.display = 'none';
+                scenes[i].style.animation = 'trans 2s forwards';
+            }
+            scenes[index].style.display = 'block';
+        };
+        changePage(0);
+        
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+        }
+    </script>
+    
+    <!-- Credit to BlueBird - thumbnail save -->
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.0.0-rc.3/dist/html2canvas.min.js"></script>
+    <script>
+      var save = function(){
+        html2canvas(document.body,{
+          allowTaint : false,
+          useCORS: true,
+          width: window.innerWidth,
+          height: document.documentElement.clientWidth
+        })
+        .then(function(canvas){
+          b64Img = canvas.toDataURL();
+            if(b64Img.length > 1033500){//
+            alert("Oh no, the thumbnail is to big!\nTry making your webpage display size smaller.");
+        } else {
+            window.top.postMessage(b64Img, "https://www.khanacademy.org/");
+        }});
+      };
+      var handleSave = function(e) {
+        if (JSON.parse(e.data).screenshot) {
+          setTimeout(function() {
+            console.log("Saving...");
+            save();
+          }, 1000)
+        }
+      };
+      window.parent.savers = window.parent.savers || 0;
+      window.parent.addEventListener('message', handleSave);
+      window.parent.savers += 1;
+      for (window.parent.savers; window.parent.savers > 1; window.parent.savers -= 1) {
+        window.parent.removeEventListener('message', handleSave);
+      }
+  </script>
+</html>
+
+
+
+
+
+
+
+

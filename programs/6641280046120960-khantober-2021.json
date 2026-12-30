@@ -1,0 +1,125 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-09-21T13:38:09.140767Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_910220310264858588057640",
+    "kaid": "kaid_910220310264858588057640",
+    "nickname": "Chester Banks",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/chesterbanks/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6641280046120960",
+  "imagePath": "/computer-programming/khantober-2021/6641280046120960/6011664499523584.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIOQ2IbmCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n * Challenging you to...\n * Khantober 2021: 31 Days of Smashing Programming!\n * Chester Banks\n * \n * Khantober starts on October 1st, you have until then to join! To join, just comment below in the T&T!\n * \n * What is Khantober?\n    + Khantober is a challenge, not a competition. If you accept the challenge of Khantober, you will:\n    + Try to make a quality program every week of October.\n    + You will be placed on a day of the week (tell me if you have a preference). On that day, you will release your weekly program.\n    + You can subscribe to the Program of the Day - I will be choosing what I think is the best program of the day and posting it on there!\n    + Your name will be put on the Challengers section for all to see!\n    \n * Hope you join, see you then!\n*/\n\n// List of challengers\nvar CHALLENGERS = 'Gray Wolf, Levi F., CtmGamer, Jar-Jar Binks, Red Arrow, Daniel T, Aussie Audra, JSCoder, BirdySparrowCatcher, Corin Fist, 21262, Wapman1, Apex, TheNerdThatDoesCoolStuff, StormyHugo426, Jack S. Gilbert, MrSarcastic, Midnight Studios, Indigo Horse, Virtuosa, Pippin 24, pompano, Ace, Caige, Cubic Coding, Delver Dwarf, ice to meet you, Cake and Cookies, littlewhinging, Flower Petals, Virtuosa, xacer, Kunal Sharma, rubix, Tator (Liquidstar), The_Black_Panther, The Creeper, The Blob, Mojo1000, Prisha B., LL892 The Cool Dude, Liam K., AEYandell, CowboysFan Creations, Programming King, Sabertooth, Parker Mills, hi, Corporal Captain Winston, Samwise, NL, Sar Simpson, Lil Tyler, Iron Programming, Lucy van Pelt, Rnbean, Jamesman, Beplo!? Studios, mirielle, Amy the Astral Puppy, Magma, Lig\\'hitining Studios, Dr. Winston, Timothy Kostenko Productions, LameName, AquA217, Omay, SP, Sax Man, Hypercube, elizabeth, Josiah Westendorf, Canada Goose, Doglover, TheFireDragos, batman, Stew Studios, Winter, mastermind, Ken Taylor, Abyss, CyberWolf, Electric Dolphin, Noah H, LP the Code Guy, Dexter, d0x, Powerledge, Fade, Platinum Programming, BigBrainNogginNolej, No Name, Agent X, The Lich King, Captain Argon, The Paradox, Dat, Leaf, SpencerKuan, Baconator, Repeat, Amy the Astral Puppy, TDJ, HJKD, Dancing Corndog, Cheshire Cat, Kruxe, Maverick, stuff, Ibraheem Ahmed, JOSEPHISREBELLING, SapphireProgrammer, Coder\\'s Digest 911, The no-sock guy, Multiverse, Lavender Dreams, Chromedog, tristandcronk, Chicken Nug Nug, LilFoxCoder, Kevin K., Super Mario, Kendra Walters, KREIG, Rake Nightfur, Casey, Doctor137, FifthStateOfMatter, Rick Astley, The Blue Pineapple, Deeep, TMH, Triumvirate Softworks, Evan :], - D u s k -, MrCode, Quinn Hardbrook, Ze Red Barron, timo time12, Mindque Blast, lily, The Haunted Ghost House, PT, Squared Studios, PiCera, SomeRandomUsername, Viper, Sam Zachary, TheDreamGirl, TheDoughSmith, ElenaMks, Dark Owl'.split(', ').sort();\n\n/** Setup */\n// Mouse object\nvar mouse = {\n    state: 'default',\n    clicked: false,\n};\n\n// Scene variable\nvar scene = 'Menu';\n\n// Transition\nvar trans = {\n    next: '',\n    x: 350,\n    active: false,\n    takingSnapshot: true,\n    snapshots: [],\n\n    run: function(){\n        mouse.state = 'wait';\n        \n        // take a screenshot with get() in one frame using the trans.takingSnapshot boolean\n        if(trans.takingSnapshot){\n            trans.snapshots[0] = get(0, 0, width / 2, height);\n            trans.snapshots[1] = get(width / 2, 0, width / 2, height);\n            trans.takingSnapshot = false;\n        }\n        \n        image(trans.snapshots[0], -350 + trans.x, 0);\n        image(trans.snapshots[1], 650 - trans.x, 0);\n        trans.x /= 1.1;\n        \n        if(trans.x < 40){\n            trans.x = 350;\n            trans.takingSnapshot = true;\n            trans.active = false;\n        }\n        \n        scene = trans.next;\n    },\n};\n\n// Text & font settings\nrectMode(CENTER);\ntextAlign(CENTER, CENTER);\nvar fonts = {\n    main: createFont('Futura'),\n    title: createFont('Futura Bold'),\n    i: createFont('Futura Italic'),\n};\n\n/** Graphics functions */\n// Title graphic\nvar my2021 = function(x, y, sz, c){\n    pushMatrix();\n    translate(x, y);\n    scale(sz / 150);\n    \n    if(c){\n        colorMode(HSB);\n        fill(frameCount % 255, 255, 255);\n    }\n    beginShape();\n    vertex(-104, 29);\n    vertex(-170, 31);\n    bezierVertex(-138, 11, -124, 4, -113, -12);\n    bezierVertex(-105, -41, -112, -60, -127, -63);\n    bezierVertex(-142, -70, -190, -67, -202, -57);\n    bezierVertex(-211, -41, -207, -25, -206, -18);\n    vertex(-177, -22);\n    bezierVertex(-179, -26, -183, -32, -176, -38);\n    bezierVertex(-166, -42, -152, -40, -147, -38);\n    bezierVertex(-135, -31, -143, -14, -147, -11);\n    bezierVertex(-175, 9, -183, 11, -203, 23);\n    vertex(-198, 76);\n    vertex(-106, 72);\n    endShape(CLOSE);\n    \n    // 0\n    if(c){ fill((frameCount + 63) % 255, 255, 255); }\n    beginShape();\n    vertex(-20, -42);\n    vertex(-2, -59);\n    bezierVertex(-45, -70, -84, -51, -84, -44);\n    bezierVertex(-96, 32, -83, 63, -64, 73);\n    bezierVertex(-36, 80, -1, 78, 16, 53);\n    bezierVertex(24, 33, 22, 6, 21, -39);\n    bezierVertex(13, -52, 1, -57, -2, -59);\n    vertex(-20, -42);\n    bezierVertex(-11, -39, -8, 41, -21, 54);\n    bezierVertex(-34, 60, -39, 59, -50, 58);\n    bezierVertex(-60, 54, -61, -7, -55, -36);\n    bezierVertex(-36, -49, -18, -44, -20, -42);\n    endShape(CLOSE);\n    \n    // 2\n    if(c){ fill((frameCount + 63 + 63) % 255, 255, 255); }\n    pushMatrix();\n    translate(245, 0);\n    beginShape();\n    vertex(-104, 29);\n    vertex(-170, 31);\n    bezierVertex(-138, 11, -124, 4, -113, -12);\n    bezierVertex(-105, -41, -112, -60, -127, -63);\n    bezierVertex(-142, -70, -190, -67, -202, -57);\n    bezierVertex(-211, -41, -207, -25, -206, -18);\n    vertex(-177, -22);\n    bezierVertex(-179, -26, -183, -32, -176, -38);\n    bezierVertex(-166, -42, -152, -40, -147, -38);\n    bezierVertex(-135, -31, -143, -14, -147, -11);\n    bezierVertex(-175, 9, -183, 11, -203, 23);\n    vertex(-198, 76);\n    vertex(-106, 72);\n    endShape(CLOSE);\n    popMatrix();\n    \n    // 1\n    if(c){ fill((frameCount + 63 + 63 + 63) % 255, 255, 255); }\n    beginShape();\n    vertex(209, 70);\n    vertex(201, -62);\n    vertex(163, -60);\n    bezierVertex(162, -28, 157, -28, 157, -28);\n    vertex(171, -26);\n    vertex(167, 68);\n    endShape(CLOSE);\n    popMatrix();\n    colorMode(RGB);\n};\n\n// Text spacing functions\nString.prototype.spaceOut = function(space){\n    var arr = this.split(\"\");\n    var newString = \"\";\n    \n    for(var i = 0; i < arr.length; i++){\n        newString += arr[i];\n        if(i < arr.length - 1){\n            if(arr[i] !== '\\n' && arr[i + 1] !== '\\n'){\n                for(var j = 0; j < (space || 1); j ++){\n                    newString += \" \";\n                }\n            }\n        }\n    }\n    \n    return newString;\n};\nvar spaceText = function(txt, x, y, space){\n    pushMatrix();\n    translate(x + textWidth(\"H\") - (textWidth(\"H\") + (space * (txt.length-1)) / 2), y);\n    for(var i = 0; i < txt.length; i ++){\n        text(txt[i], 0, 0);\n        translate(space, 0);\n    }\n    popMatrix();\n};\n\n// Leaf graphic - I coded my own so I could do any color\nvar leaf = function(x, y, xSz, ySz, rot, color){\n    pushMatrix();\n    translate(x, y);\n    rotate(rot);\n    scale(xSz, ySz);\n    noStroke();\n    fill(color);\n    beginShape();\n    vertex(-124, 120);\n    bezierVertex(-179, -23, -54, -139, 117, -152);\n    bezierVertex(142, -16, 61, 160, -102, 138);\n    bezierVertex(-91, 120, 106, -134, -124, 120);\n    endShape();\n    popMatrix();\n};\n\n// Falling leaf constructor/prototype/array\nvar Leaf = function(x, y, sz){\n    this.x = x || random(width);\n    this.y = y ||random(-50, -100);\n    this.rot = random(360);\n    this.xSz = sz || random(0.05, 0.3);\n    this.ySz = this.xSz;\n    \n    this.possibleColors = [\n        color(31, 54, 207),\n        color(128, 31, 207),\n        color(192, 31, 207),\n        color(31, 131, 207),\n        color(31, 181, 207),\n    ];\n    this.color = this.possibleColors[floor(random(this.possibleColors.length))];\n    \n    this.follow = {trans: 0};\n};\nLeaf.prototype.draw = function() {\n     leaf(this.follow.x, this.follow.y, this.follow.xSz, this.follow.ySz, this.follow.rot, color(red(this.color), green(this.color), blue(this.color), this.follow.trans));\n    \n    leaf(this.x, this.y, this.xSz, this.ySz, this.rot, this.color);\n    \n    this.xSz = sin(this.x + frameCount) * 0.2;\n    this.rot += this.xSz * 20;\n    this.y += this.ySz * 30;\n    \n    this.follow.trans /= 1.1;\n    if(this.follow.trans < 5){\n        this.follow.x = this.x;\n        this.follow.y = this.y;\n        this.follow.xSz = this.xSz;\n        this.follow.ySz = this.ySz;\n        this.follow.rot = this.rot;\n        this.follow.trans = 255;\n    }\n};\nvar Leaves = [];\n\n// Background function\nvar bg = function(){\n    background(34, 34, 38);\n    \n    stroke(255, 255, 255, 30);\n    for(var i = 0; i < 1200; i += 55){\n        line(0, i, i, 0);\n        line(i - 600, 0, i, 600);\n    }\n    \n    rectMode(CENTER);\n    for(var i = 3; i < 620; i += 55){\n        for(var j = -30; j < 600; j += 55){\n            pushMatrix();\n            translate(i, j);\n            rotate(45);\n            noStroke();\n            (fill)(255, sin(i-j+frameCount * 3) * 20 -100 + noise(i / 30, j / 20)*220);\n            rect(0, 0, 30, 30);\n            rect(0, 40, 30, 30);\n            popMatrix();\n        }\n    }\n    \n    if(frameCount % 5 === 0){\n        Leaves.push(new Leaf());\n    }\n    \n    for(var i = Leaves.length - 1; i >= 0; i --){\n        Leaves[i].draw();\n        if(Leaves[i].y > 700){\n            Leaves.splice(i, 1);\n        }\n    }\n};\n\n/** User experience */\n// Buttons\nvar Button = function(txt, x, y, nxt){\n    this.txt = txt;\n    this.x = x;\n    this.y = y;\n    this.sz = 22;\n    this.nxt = nxt;\n    \n    this.space = 25;\n};\nButton.prototype.draw = function() {\n    pushMatrix();\n    translate(this.x, this.y);\n    textSize(this.sz);\n    fill(255);\n    if(mouseY > this.y - 20 && mouseY < this.y + 20 && mouseX > this.x - ((textWidth(\"H\") / 2) + (this.space * (this.txt.length-1)) / 2) && \n        mouseX < this.x + ((textWidth(\"H\") / 2) + (this.space * (this.txt.length-1)) / 2)){\n        mouse.state = 'pointer';\n        this.space += (40 - this.space) / 2;\n        this.sz += (28 - this.sz) / 2;\n        if(mouse.clicked){\n            trans.active = true;\n            trans.next = this.nxt;\n        }\n    } else {\n        this.space += (25 - this.space) / 2;\n        this.sz += (22 - this.sz) / 2;\n    }\n    spaceText(this.txt, 0, 0, this.space);\n    \n    popMatrix();\n};\nvar Buttons = {\n    about: new Button(\"ABOUT\", 300, 475, \"About\"),\n    challengers: new Button(\"CHALLENGERS\", 300, 525, \"Challengers\"),\n    back: new Button(\"BACK TO MENU\", 300, 550, \"Menu\")\n};\n\n// Helper variables\nvar challengersX = 0;\n\n// Menu scene\nvar Menu = function(){\n    this.line1 = 400;\n    this.line2 = 600;\n    this.line3 = 600;\n    this.line4 = 400;\n    this.boxSz = 1;\n    this.allY = 74;\n    this.buttonsY = 179;\n    this.sz = 1;\n    this.snap = false;\n};\nMenu.prototype.draw = function() {\n    pushMatrix();\n    translate(300, 300);\n    scale(this.sz);\n    rotate(this.sz * 360);\n    translate(-300, -300);\n    \n    pushMatrix();\n    translate(0, -74 + this.allY);\n    \n    if(keyIsPressed && key.toString() === 'a'){\n        this.snap = true;\n    }\n    \n    if(this.snap){\n        fill(255);\n        //triangle(0, 70, 897, 68, 0, 161);\n        \n        //triangle(-126, 683, 960, 500, 600, 687);\n        \n        translate(-62, 90);\n        scale(1.07);\n        rotate(-8);\n    }\n    \n    noStroke();\n    fill(0, 0, 0, 150);\n    my2021(309 - this.line3, 329, 150, 0);\n    fill(255);\n    my2021(300 - this.line3, 316, 150);\n    \n    textFont(fonts.main, 47);\n    fill(255, 255, 255);\n    text(\"KHANTOBER\".spaceOut(1), 300 + this.line2, 213);\n    \n    textSize(18);\n    text(\"CHALLENGING YOU TO\".spaceOut(2), 300, 174 - this.line1);\n    textSize(20);\n    text(\"31 DAYS OF SMASHING PROGRAMMING\", 300, 429 + this.line4);\n    \n    pushMatrix();\n    translate(300, 300);\n    scale(1 - this.boxSz);\n    rectMode(CENTER);\n    noFill();\n    strokeWeight(10);\n    stroke(255, 255, 255, 120);\n    rect(0, 0, 483, 341, 50);\n    strokeWeight(2);\n    rect(0, 0, 503, 362, 60);\n    popMatrix();\n    popMatrix();\n    \n    \n    if(!this.snap){\n        pushMatrix();\n        translate(0, this.buttonsY);\n        Buttons.about.draw();\n        Buttons.challengers.draw();\n        popMatrix();\n    }\n    popMatrix();\n    \n    this.line1 /= 1.2;\n    if(this.line1 < 10){ this.line2 /= 1.2; }\n    if(this.line2 < 10){ this.line3 /= 1.2; }\n    if(this.line3 < 10){ this.line4 /= 1.2; }\n    if(this.line4 < 10){ this.boxSz /= 1.2; }\n    if(this.boxSz < 0.001){ this.allY /= 1.2; }\n    if(this.allY < 10){ this.buttonsY /= 1.2; }\n    \n    if(trans.active){\n        /*this.sz /= 1.2;\n        if(this.sz < 0.01){\n            scene = trans.next;\n            trans.active = false;\n        }*/\n    } else {\n        this.line1 /= 1.2;\n        if(this.line1 < 10){ this.line2 /= 1.2; }\n        if(this.line2 < 10){ this.line3 /= 1.2; }\n        if(this.line3 < 10){ this.line4 /= 1.2; }\n        if(this.line4 < 10){ this.boxSz /= 1.2; }\n        if(this.boxSz < 0.001){ this.allY /= 1.2; }\n        if(this.allY < 10){ this.buttonsY /= 1.2; }\n    }\n};\nvar menu = new Menu();\n\ndraw = function() {\n    // Draw background\n    bg();\n    \n    /** Scenes */\n    if(scene === \"Menu\"){\n        menu.draw();\n    }\n    if(scene === \"About\"){\n        fill(255);\n        textSize(55);\n        text('ABOUT', 300, 70);\n        textSize(18);\n        text('+ Khantober is a challenge, not a competition. If you accept the challenge of Khantober, you will:\\n\\n+ Try to make a quality program every week of October.\\n\\n+ You will be placed on a day of the week (tell me if you have a preference). On that day, you will release your weekly program.\\n\\n+ You can subscribe to the Program of the Day - I will be choosing what I think is the best program of the day and posting it on there!\\n\\n+ Your name will be put on the Challengers section for all to see!', 50, 50, 500, 500);\n        \n        Buttons.back.draw();\n    }\n    if(scene === \"Challengers\"){\n        fill(255);\n        textFont(fonts.title, 45);\n        text('C H A L L E N G E R S', 300, 53);\n        \n        textAlign(LEFT, TOP);\n        textFont(fonts.main, 13);\n        pushMatrix();\n        translate(challengersX, 0);\n        for(var i = 0; i < CHALLENGERS.length; i++){\n            pushMatrix();\n            translate(floor(i / 21) * 178, -440 * floor(i / 21));\n            text((i + 1) + ' ✦ ' + CHALLENGERS[i], 40, 90 + i * 21);\n            popMatrix();\n        }\n        popMatrix();\n        textAlign(CENTER, CENTER);\n        \n        if(challengersX > -(floor(CHALLENGERS.length / 21) * 140)){\n            rectMode(CORNER);\n            fill(0, 0, 0, 70);\n            rect(560, 0, 40, 600);\n            fill(255);\n            textSize(30);\n            text('>', 583, 300);\n        }\n        \n        if(challengersX < -5){\n            fill(0, 0, 0, 70);\n            rect(0, 0, 40, 600);\n            fill(255);\n            textSize(30);\n            text('<', 17, 300);\n        }\n        \n        if(mouseX > 560 && challengersX > -(floor(CHALLENGERS.length / 21) * 140)){\n            challengersX -= 5;\n        }\n        if(mouseX < 40 && challengersX < 0){\n            challengersX += 5;\n        }\n        \n        fill(255);\n        textSize(20);\n        //text('None yet!', 300, 300);\n        \n        Buttons.back.draw();\n    }\n    \n    /** Mouse & transition properties */\n    // Set cursor\n    cursor(mouse.state);\n    \n    // Run transition if it is active\n    if(trans.active){\n        trans.run();\n    }\n    \n    // Reset mouse properties\n    mouse.clicked = false;\n    mouse.state = 'default';\n};\n\n/** Processing functions */\nmouseClicked = function(){\n    mouse.clicked = true;\n};\n",
+    "configVersion": 4,
+    "created": "2021-09-28T19:43:00.211641Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        31,
+        60
+      ],
+      [
+        65,
+        69
+      ],
+      [
+        73,
+        148
+      ],
+      [
+        151,
+        167
+      ],
+      [
+        168,
+        176
+      ],
+      [
+        179,
+        193
+      ],
+      [
+        196,
+        213
+      ],
+      [
+        214,
+        232
+      ],
+      [
+        236,
+        269
+      ],
+      [
+        273,
+        281
+      ],
+      [
+        282,
+        303
+      ],
+      [
+        304,
+        308
+      ],
+      [
+        314,
+        324
+      ],
+      [
+        325,
+        411
+      ],
+      [
+        419,
+        421
+      ],
+      [
+        422,
+        430
+      ]
+    ],
+    "id": "6011664499523584"
+  },
+  "slug": "khantober-2021",
+  "spinoffCount": 7,
+  "sumVotesIncremented": 198,
+  "title": "Khantober 2021",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Khantober 2021",
+  "upVoted": false,
+  "url": "/computer-programming/khantober-2021/6641280046120960",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

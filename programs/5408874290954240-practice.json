@@ -1,0 +1,121 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-08-15T18:35:55.177144Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1078378520650574901650073",
+    "kaid": "kaid_1078378520650574901650073",
+    "nickname": "1001programmer1001",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/programmer1001/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5408874290954240",
+  "imagePath": "/computer-programming/practice/5408874290954240/6176617961308160.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP31-urNCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "rectMode(CENTER);\ntextAlign(CENTER, CENTER);\n{\n    var scenes = [\"title\", \"game\", \"upgrades\", \"battle\", \"victory\"];\n    var scene = 1;\n    var i,t;\nvar r = function(number1, number2) {\n    if (Array.isArray(number1)) {return number1[floor(random(number1.length))];\n    } else if (!number2) {number2 = number1;number1 = 0;}\n    return floor(random(number1, number2));\n};\nvar mouseWithin = function(x0, y0, x1, y1) {\n    return mouseX > x0 && mouseX < x1 && mouseY > y0 && mouseY < y1;\n};\nvar keys = [];\nkeyReleased = function() {\n    keys[keyCode] = false;\n};\nkeyPressed = function() {\n    // println(keyCode);\n    keys[keyCode] = true;\n};\n}\n\nvar allTradeGoods = [];\n{\nvar good = function(Name, id) {\n    this.name = Name;\n    this.id = id;\n    this.qty = 0;\n};\nallTradeGoods.push(new good(\"Wood\", 0));\nallTradeGoods.push(new good(\"Metal\", 1));\nallTradeGoods.push(new good(\"Grass\", 2));\nallTradeGoods.push(new good(\"Crystal\", 3));\nallTradeGoods.push(new good(\"Rocks\", 4));\n\nallTradeGoods.push(new good(\"Plank\", 5));\nallTradeGoods.push(new good(\"Tools\", 6));\nallTradeGoods.push(new good(\"Cloth\", 7));\nallTradeGoods.push(new good(\"Quartz\", 8));\nallTradeGoods.push(new good(\"Stone\", 9));\n}\n\nvar gainGood = function(name, qty) {\n    for (var i = 0; i < allTradeGoods.length; i++) {\n        t = allTradeGoods[i];\n        if (t.name === name) {\n            t.qty += qty;\n        }\n    }\n};\n\nvar actionList = [\"Rest\"];\nvar actionChoice = 0;\nvar previousAction = 0;\nvar energy = [2.0, 5.0, 0.01, 0.0]; // current, max, rest, auto\nvar gold = [0, 10, 0, 0.01]; // current max auto work\n\nvar woodCuttingRate = 0.05; // rates add a 0 for real game\nvar metalGatherRate = 0.05;\nvar grassGatherRate = 0.05;\nvar crystalGatherRate = 0.05;\nvar rockGatherRate = 0.05;\n\nvar plankRatio = [0.05, 0.01]; // ratios\nvar toolRatio = [0.05, 0.01];\nvar clothRatio = [0.05, 0.01];\nvar quartzRatio = [0.05, 0.01];\nvar stoneRatio = [0.05, 0.01];\n\n\nvar actionButtons = [];\n{\nvar actionButton = function(p, id) {\n    this.x = p[0];\n    this.y = p[1];\n    this.w = 70;\n    this.w2 = this.w/2;\n    this.h = 20;\n    this.h2 = this.h/2;\n    this.id = id;\n    this.textName = \"\";\n    this.selected = false;\n    this.unlocked = false;\n    this.unlocked = true;\n    this.mouseIn = function() {\n        return this.unlocked && mouseWithin(this.x - this.w2, this.y - this.h2, this.x + this.w2, this.y + this.h2);\n    };\n    this.draw = function() {\n        pushMatrix();\n        translate(this.x, this.y);\n        fill(255, 255, 255);\n        if (this.mouseIn()) {fill(240, 79, 143);}\n        if (actionChoice === this.id) {\n            fill(20, 217, 66);\n        }\n        rect(0, 0, 70, 20);\n        fill(0, 0, 0);\n        textSize(10);\n        text(this.textName, 0, 0);\n        popMatrix();\n    };\n    this.run = function() {\n        if (this.unlocked) {\n            this.draw();\n        }\n    };\n    this.getId = function() {\n        if (this.id === 0) {\n            this.textName = \"Rest\";\n            this.unlocked = true;\n        } else if (this.id === 1) {\n            this.textName = \"Work\";\n            this.unlocked = true;\n        } else if (this.id === 2) {\n            this.textName = \"Gather Wood\";\n        } else if (this.id === 3) {\n            this.textName = \"Gather Metal\";\n        } else if (this.id === 4) {\n            this.textName = \"Gather Grass\";\n        } else if (this.id === 5) {\n            this.textName = \"Gather Crystal\";\n        } else if (this.id === 6) {\n            this.textName = \"Gather Rocks\";\n        } else if (this.id === 7) {\n            this.textName = \"Make Planks\";\n        } else if (this.id === 8) {\n            this.textName = \"Make Tools\";\n        } else if (this.id === 9) {\n            this.textName = \"Make Cloth\";\n        } else if (this.id === 10) {\n            this.textName = \"Make Quartz\";\n        } else if (this.id === 11) {\n            this.textName = \"Make Stone\";\n        }\n    };this.getId();\n};\n\nvar rest = new actionButton([59, 20], 0);\nvar work = new actionButton([59, 40], 1);\nvar gatherWood = new actionButton([59, 60], 2);\nvar gatherMetal = new actionButton([59, 80], 3);\nvar gatherGrass = new actionButton([59, 100], 4);\nvar gatherCrystal = new actionButton([59, 120], 5);\nvar gatherRocks = new actionButton([59, 140], 6);\nvar makePlanks = new actionButton([129, 60], 7);\nvar makeTools = new actionButton([129, 80], 8);\nvar makeCloth = new actionButton([129, 100], 9);\nvar makeStone = new actionButton([129, 120], 10);\nvar makeQuartz = new actionButton([129, 140], 11);\n\nactionButtons.push(rest);\nactionButtons.push(work);\nactionButtons.push(gatherWood);\nactionButtons.push(gatherMetal);\nactionButtons.push(gatherGrass);\nactionButtons.push(gatherCrystal);\nactionButtons.push(gatherRocks);\nactionButtons.push(makePlanks);\nactionButtons.push(makeTools);\nactionButtons.push(makeCloth);\nactionButtons.push(makeStone);\nactionButtons.push(makeQuartz);\n}\n\nvar drawActionButtons = function() {\n    actionButtons.forEach(function(a) {a.run();});\n};\nvar runAction = function() {\n    gold[0] += gold[2];\n    \n    if (actionChoice === 1) {\n        // working\n        if (energy[0] > 0) {\n            energy[0] -= 0.01;\n            gold[0] += gold[3];\n        } else {\n            previousAction = 1;\n            actionChoice = 0;\n        }\n    } else if (actionChoice === 2) {\n        // gathering wood\n        if (energy[0] > 0) {\n            energy[0] -= 0.01;\n            allTradeGoods[0].qty += woodCuttingRate;\n        } else {\n            previousAction = 2;\n            actionChoice = 0;\n        }\n    } else if (actionChoice === 3) {\n        // gathering metal\n        if (energy[0] > 0) {\n            energy[0] -= 0.01;\n            allTradeGoods[1].qty += metalGatherRate;\n        } else {\n            previousAction = 3;\n            actionChoice = 0;\n        }\n    } else if (actionChoice === 4) {\n        // gathering grass\n        if (energy[0] > 0) {\n            energy[0] -= 0.01;\n            allTradeGoods[2].qty += grassGatherRate;\n        } else {\n            previousAction = 4;\n            actionChoice = 0;\n        }\n    } else if (actionChoice === 5) {\n        // gathering crystal\n        if (energy[0] > 0) {\n            energy[0] -= 0.01;\n            allTradeGoods[3].qty += crystalGatherRate;\n        } else {\n            previousAction = 5;\n            actionChoice = 0;\n        }\n    } else if (actionChoice === 6) {\n        // gathering rocks\n        if (energy[0] > 0) {\n            energy[0] -= 0.01;\n            allTradeGoods[4].qty += rockGatherRate;\n        } else {\n            previousAction = 6;\n            actionChoice = 0;\n        }\n    } else if (actionChoice === 7) {\n        // making wood into planks\n        if (energy[0] > 0 && allTradeGoods[0].qty > plankRatio[0]) {\n            energy[0] -= 0.01;\n            allTradeGoods[5].qty += plankRatio[1];\n            allTradeGoods[0].qty -= plankRatio[0];\n        } else {\n            previousAction = 7;\n            actionChoice = 0;\n        }\n    } else if (actionChoice === 8) {\n        // making metal into tools\n        if (energy[0] > 0 && allTradeGoods[1].qty > toolRatio[0]) {\n            energy[0] -= 0.01;\n            allTradeGoods[6].qty += toolRatio[1];\n            allTradeGoods[1].qty -= toolRatio[0];\n        } else {\n            previousAction = 8;\n            actionChoice = 0;\n        }\n        \n    } else if (actionChoice === 9) {\n        // making grass into cloth\n        if (energy[0] > 0 && allTradeGoods[2].qty > clothRatio[0]) {\n            energy[0] -= 0.01;\n            allTradeGoods[7].qty += clothRatio[1];\n            allTradeGoods[2].qty -= clothRatio[0];\n        } else {\n            previousAction = 9;\n            actionChoice = 0;\n        }\n    } else if (actionChoice === 10) {\n        // making crystal into quartz\n        if (energy[0] > 0 && allTradeGoods[3].qty > quartzRatio[0]) {\n            energy[0] -= 0.01;\n            allTradeGoods[8].qty += quartzRatio[1];\n            allTradeGoods[3].qty -= quartzRatio[0];\n        } else {\n            previousAction = 10;\n            actionChoice = 0;\n        }\n    } else if (actionChoice === 11) {\n        // making rocks into stone\n        if (energy[0] > 0 && allTradeGoods[4].qty > stoneRatio[0]) {\n            energy[0] -= 0.01;\n            allTradeGoods[9].qty += stoneRatio[1];\n            allTradeGoods[4].qty -= stoneRatio[0];\n        } else {\n            previousAction = 11;\n            actionChoice = 0;\n        }\n    }\n    \n    \n    \n    if (gold[0] > gold[1]) {\n        gold[0] = gold[1];\n    }\n};\nvar runEnergyBar = function(x, y) {\n    pushMatrix();\n    translate(x, y);\n    rectMode(CORNER);\n    fill(255, 255, 255);\n    rect(0, 0, 100, 10);\n    fill(250, 233, 47);\n    rect(0, 0, (energy[0] / energy[1]) * 100, 10);\n    rectMode(CENTER);\n    popMatrix();\n    \n    if (energy[0] <= energy[1]) {\n        energy[0] += energy[3];\n        if (actionChoice === 0) {\n            energy[0] += energy[2];\n        }\n    }\n    if (energy[0] > energy[1]) {\n        energy[0] = energy[1];\n    }\n    \n    \n};\nvar runGoods = function(x, y) {\n    pushMatrix();\n    translate(x, y);\n    fill(255, 255, 255);\n    rect(0, 0, 100, 180);\n    textAlign(RIGHT, CENTER);\n    fill(0, 0, 0);\n    textSize(12);\n    text(\"Gold: \" + floor(gold[0]) + \" / \" + gold[1], 46, 80);\n    for (var i = 0; i < allTradeGoods.length; i++) {\n        if (allTradeGoods[i].qty !== 0) {\n            t = allTradeGoods[i];\n            text(t.name + \" / \" + floor(t.qty), 46, 65 - i * 15);\n        }\n    }\n    textAlign(CENTER, CENTER);\n    \n    popMatrix();\n    \n    \n    \n    \n};\nvar drawUpgradeButton = function() {\n    this.x = 49; this.y = 377;\n    this.w = 50; this.h = 30;\n    this.mouseIn = function() {\n        return mouseX > this.x - this.w/2 && mouseX < this.x + this.w/2 && \n        mouseY > this.y - this.h/2 && mouseY < this.y + this.h/2;\n    };\n    this.draw = function() {\n        pushMatrix();\n        translate(this.x, this.y);\n        fill(255, 255, 255);\n        if (this.mouseIn()) {\n            if (mouseIsPressed) {\n                scene = 2;\n            }\n            fill(31, 219, 31);\n        }\n        rect(0, 0, this.w, this.h);\n        fill(0, 0, 0);\n        text(\"Upgrades\", 0, 0);\n        popMatrix();\n    };\n    this.run = function() {\n        this.draw();\n    };\n};\nvar ugb = new drawUpgradeButton();\nvar drawWarButton = function() {\n    this.x = 245; this.y = 377;\n    this.w = 50; this.h = 30;\n    this.mouseIn = function() {\n        return mouseX > this.x - this.w/2 && mouseX < this.x + this.w/2 && \n        mouseY > this.y - this.h/2 && mouseY < this.y + this.h/2;\n    };\n    this.draw = function() {\n        pushMatrix();\n        translate(this.x, this.y);\n        fill(255, 255, 255);\n        if (this.mouseIn()) {\n            if (mouseIsPressed) {\n                scene = 3;\n            }\n            fill(224, 85, 85);\n        }\n        rect(0, 0, this.w, this.h);\n        fill(0, 0, 0);\n        text(\"War\", 0, 0);\n        popMatrix();\n    };\n    this.run = function() {\n        this.draw();\n    };\n};\nvar wb = new drawWarButton();\n\n\n\n\n\n\n\n\nvar gameUpgrades = [];\n\n\n\n\nvar goldMaxUpgrade = function() {\n    this.p = [30, 30];\n    this.dead = false;\n    this.level = 0;\n    this.wh = [20, 20];\n    \n    this.upgradeTimer = [0, 50];\n    \n    this.mouseIn = function() {\n        return mouseX > this.p[0] - this.wh[0] && mouseX < this.p[0] + this.wh[0] && \n        \n        mouseY > this.p[1] - this.wh[1] && mouseY < this.p[1] + this.wh[1];\n    };\n    this.checkCost = function() {\n        switch(this.level) {\n            case 0: return gold[0] >= 5;\n            case 1: return gold[0] > 20;\n        }\n        return false;\n    };\n    this.levelUp = function() {\n        if (this.level === 0) {\n            gold[0] -= 5;\n            gold[1] += 15;\n        } else if (this.level === 1) {\n            gold[0] -= 20;\n            gold[1] += 50;\n        }\n        \n        this.level++;\n        if (this.level === 2) {\n            this.dead = true;\n        }\n    };\n    this.upgradeClick = function() {\n        this.upgradeTimer[0] = this.upgradeTimer[1];\n        if (this.checkCost()) {\n            this.levelUp();\n        }\n    };\n    this.runUpgradeTimer = function() {\n        if (this.upgradeTimer[0] > 0) {\n            this.upgradeTimer[0]--;\n            if (this.upgradeTimer[0] < 0) {\n                this.upgradeTimer[0] = 0;\n            }\n        }\n    };\n    this.tt = function() {\n        if (this.mouseIn()) {\n            pushMatrix();\n            translate(250, 325);\n                fill(184, 184, 184);\n                rect(0, 0, 100, 150);\n                fill(0, 0, 0);\n                if (this.level === 0) {\n                    text(\"Cost : 5 gold\\nIncrease gold max by 15.\", -40, -60, 80, 120);\n                } else if (this.level === 1) {\n                    text(\"Cost : 20 gold\\nIncrease gold max by 50.\", -40, -60, 80, 120);\n                }\n            popMatrix();\n        }\n    };\n    this.draw = function() {\n        rectMode(CENTER);\n        stroke(0, 0, 0);\n        this.runUpgradeTimer();\n        pushMatrix();\n        translate(this.p[0], this.p[1]);\n        fill(255, 255, 255);\n        if (this.mouseIn()&& this.upgradeTimer[0] === 0) {\n            fill(189, 189, 189);\n            if (mouseIsPressed && this.upgradeTimer[0] === 0) {\n                this.upgradeClick();\n            }\n        }\n        rect(0, 0, this.wh[0] * 2, this.wh[1] * 2);\n        fill(0, 0, 0);\n        text(\"Gold Pouch\", -15, -20, 30, 40);\n        popMatrix();\n        this.tt();\n    };\n    this.run = function() {\n        this.draw();\n    };\n};\nvar gmu = new goldMaxUpgrade();\n\ngameUpgrades.push(gmu);\n\n\n\n// 0  pouch\n// 1  axe\n// 3  pickaxe\n// 5  scythe\n// 7  crystal harvester\n// 9  stone harvester\n// 2  work upgrade for gold\n// 4  wood upgrade\n// 6  metal upgrade\n// 8  grass upgrade\n// 10  crystal upgrade\n// 11  rock upgrade\n\n\n// next upgrade unlocks \n\n// 12 planks\n// 13 planks ratio upgrade 0\n// 14 planks ratio upgrade 1\n\n// 15 tools unlock\n// 16 tools ratio upgrade 0\n// 17 tools ratio upgrade 1\n\n// 18 cloth unlock\n// 19 cloth ratio upgrade 0\n// 20 cloth ratio upgrade 1\n\n// 21 quartz unlock\n// 22 quartz ratio upgrade 0\n// 23 quartz ratio upgrade 1\n\n// 24 stone unlock\n// 25 stone ratio upgrade 0\n// 26 stone ratio upgrade 1\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nvar titleScene = function() {\n    \n};\nvar gameScene = function() {\n    background(120, 113, 120);\n    runEnergyBar(290, 20);\n    runGoods(344, 302);\n    runAction();\n    drawActionButtons();\n    ugb.run();\n    wb.run();\n};\nvar upgradeScene = function() {\n    background(255, 255, 255);\n    fill(255, 255, 255);\n    rect(150, 200, 300, 400);\n    \n    textSize(14);\n    fill(255, 0, 0);\n    text(\"Upgrades\", 146, 200);\n    textAlign(LEFT, CENTER);\n    text(\"Gold\", 305, 340);\n    textAlign(RIGHT, CENTER);\n    text(floor(gold[0]), 395, 340);\n    for (var i = 0; i < allTradeGoods.length; i++) {\n        if (allTradeGoods[i].qty !== 0) {\n        textAlign(LEFT, CENTER);\n        text(allTradeGoods[i].name, 305, 310 - i * 30);\n        textAlign(RIGHT, CENTER);\n        text(floor(allTradeGoods[i].qty), 395, 310 - i * 30);\n        }\n    }\n    textAlign(CENTER, CENTER);\n    \n    fill(255, 255, 255);\n    if (mouseX > 300 && mouseY > 360) {\n        if (mouseIsPressed) {\n            scene = 1;\n        }\n        fill(255, 0, 0);\n    }\n    rect(350, 380, 99, 40);\n    fill(0, 0, 0);\n    text(\"Back\", 353, 381);\n    textSize(12);\n    for (var i = gameUpgrades.length-1; i >= 0; i--) {\n        gameUpgrades[i].run();\n        if (gameUpgrades[i].dead) {\n            \n        }\n    }\n};\nvar battleScene = function() {\n    background(255, 255, 255);\n    fill(255, 0, 0);\n    textSize(14);\n    text(\"Battle\", 200, 200);\n};\nvar victoryScene = function() {\n    \n};\n\ndraw = function() {\n    switch(scene) {\n        case 0: titleScene(); break;\n        case 1: gameScene(); break;\n        case 2: upgradeScene(); break;\n        case 3: battleScene();break;\n        case 4: victoryScene(); break;\n    }\n    \n};\n\n\nmouseClicked = function() {\n    if (scene === 1) {\n        actionButtons.forEach(function(a) {if (a.mouseIn()) {actionChoice = a.id;}});\n    }\n};\n\n\n\n\n\n\n\n\n",
+    "configVersion": 4,
+    "created": "2021-09-04T23:15:02.249305Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        2,
+        22
+      ],
+      [
+        25,
+        42
+      ],
+      [
+        44,
+        51
+      ],
+      [
+        73,
+        164
+      ],
+      [
+        166,
+        168
+      ],
+      [
+        169,
+        284
+      ],
+      [
+        285,
+        307
+      ],
+      [
+        308,
+        330
+      ],
+      [
+        331,
+        356
+      ],
+      [
+        358,
+        383
+      ],
+      [
+        398,
+        483
+      ],
+      [
+        539,
+        541
+      ],
+      [
+        542,
+        550
+      ],
+      [
+        551,
+        590
+      ],
+      [
+        591,
+        596
+      ]
+    ],
+    "id": "6176617961308160"
+  },
+  "slug": "practice",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 2,
+  "title": "Practice",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Practice",
+  "upVoted": false,
+  "url": "/computer-programming/practice/5408874290954240",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

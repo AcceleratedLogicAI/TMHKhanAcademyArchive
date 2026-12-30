@@ -1,0 +1,129 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2026-09-27T16:49:29.452624Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_3680069068067095472276648",
+    "kaid": "kaid_3680069068067095472276648",
+    "nickname": "ريان رشيد#KeepKhanSocial",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/HelloThisIsMyUserName/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4745457279811584",
+  "imagePath": "/computer-programming/animated-intro-for-littlemonkey-612/4745457279811584/4895911393476608.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNf7_f62CAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/*****************************************************************\\\n  \nTHE GAME WAS MADE BY LITTLEMONKEY612 :     \nhttps://www.khanacademy.org/computer-programming/i/5591728548855808\n\nGo to line 117 to paste your variables and pre-functions\n\nThen go to line 185 to paste everything INSIDE of your draw loop\n  \n\\*****************************************************************/\nfunction pixelize(m, p, x, y, w, h) {\n    pushMatrix();\n    w = w || h; h = h || w;\n    for (var j = 0; j < m.length; j++) {\n    for (var i = 0, c; i < m[j].length; i++) {c = p[m[j][i]];\n    if (c) { fill(c); noStroke(); rect(x + i*w, y + j*h, w, h); }\n}}popMatrix();}\n\nvar logoColors={\n    \"a\": color(255,255,255),\n    \"b\": color(0,0,0),\n    \"c\": color(255,255,0),\n    \"d\": color(128,255,0),\n    \"e\": color(255,191,0),\n    \"f\": color(0,255,0),\n    \"g\": color(255,165,0),\n    \"h\": color(219,126,59),\n    \"i\": color(0,128,128),\n    \"j\": color(227,66,52),\n    \"k\": color(253,223,199),\n    \"l\": color(149,72,41),\n    \"m\": color(238,183,138),\n    \"n\": color(222,126,155),\n    \"o\": color(0,0,255),\n    \"p\": color(127,0,255),\n    \"q\": color(255,0,0),\n    \"r\": color(128,0,128)\n};\n\nvar logoBitmap=[\n    \"                    aaaaaaaaaa\",\n    \"                 aaabbbbbbbbbbaaa\",\n    \"              aaabbbccccccccccbbbaaa\",\n    \"            aabbbddcccccccccccceebbbaa\",\n    \"           abbddddcccccccccccccceeeebba\",\n    \"          abbddddddccccccccccccceeeeebba\",\n    \"        aabddddddddcccccccccccceeeeeeeebaa\",\n    \"       abbddddddddddccccccccccceeeeeeeeebba\",\n    \"      abbddddddddddddcccccccccceeeeeeeeeebba\",\n    \"      abfddddddddddddccccccccceeeeeeeeeeeeba\",\n    \"     abffffffdddddddddccccccccceeeeeeeeegggba\",\n    \"    abffffffffddddddddccccccccceeeeeeeegggggba\",\n    \"   abbfffffffffdddddddccbccccceeeeeeeeegggggbba\",\n    \"   abfffffffffffdddddbcbhbbbcceeeeeeeeeggggggba\",\n    \"  abffffffffffffddddbhbhhbhbceeeeeeeeeggggggggba\",\n    \"  abfffffffffffffddddbhhhhhbbbbeeeeeegggggggggba\",\n    \"  abfffiffffffffffdbbhhhhhhhhhhbeeeeegggggggggba\",\n    \" abfffiiffffffffffbhhhhhhhhhhhhhbeeeeggggggggggba\",\n    \" abiiiiiiifffffffbhhhhhhhhhhhhhhhbeegggggggggggba\",\n    \" abiiiiiiifffffibhhhhhhhhhhhhhhhhhbgggggggggggjba\",\n    \"abiiiiiiiibbbbibhhhhhhhhhhhhhhhhhhhbggggggggggjjba\",\n    \"abiiiiiiibhhhhbbhhhhbbbbhhbbbbbhhhhbjbbbjgggggjjba\",\n    \"abiiiiiiibhhkkkbhhhbkkkkbbkkkkkbhhhbbhhhbjjggjjjba\",\n    \"abiiiiiiibhkhllbhhbkkkkkkkkkkkkkbhhbkkkhbjjjjjjjba\",\n    \"abiiiiiiibhkhhlbhhbkkkkkkkkkkkkkbhhbhlkhbjjjjjjjba\",\n    \"abiiiiiiibhhkkkbhhbkkkkkkkkkkkkkbhhblkkhbjjjjjjjba\",\n    \"abiiiiiiiibhhhbblhbkkkbkkkkkbkkkbhhbbhhbjjjjjjjjba\",\n    \"abiiiiiiiiibbbiblhbmnnkkkbkkknnbhhlbjbbjjjjjjjjjba\",\n    \"abiiiiiiiiiiiiopblhbnnkbkkkkknnbllbjjjjjjjjjjjjjba\",\n    \"abiiiioooooooobbbblbmmblbmmmmkmbbbqqqjjjjjjjjjjjba\",\n    \" abiiiooooooobhhllbbbbbcbbbbbbbbqqqqqqjjjjjjjjjba\",\n    \" abiioooooooobhhblbpblbccbblllbqqqqqqqqjjjjjqjjba\",\n    \" aboooooooooobhbpbhbhhhbccbbhhhbqqqqqqqqjjqqqqqba\",\n    \"  abooooooooopbbpbhpbbbhbccebhbnqqqqqqqqqqqqqqba\",\n    \"  aboooooooooopppbhbhhhhhbbbbbbbnqqqqqqqqqqqqqba\",\n    \"  abooooooooooopppbhhhhhhhhhhhhbnqqqqqqqqqqqqqba\",\n    \"   aboooooopppppppblllbbbbbllllbnnnnqqqqqqqqqba\",\n    \"   abboooopppppppprbbbrrrrrbbbbnnnnnqqqqqqqqbba\",\n    \"    aboooopppppppprrrrrrrrrrrrnnnnnnqqqqqqqqba\",\n    \"     aboooppppppppprrrrrrrrrrnnnnnnnqqnqqqqba\",\n    \"      aboopppppppppprrrrrrrrrnnnnnnnnnnnqqba\",\n    \"      abbopppppppppprrrrrrrrrnnnnnnnnnnnnbba\",\n    \"       abbpppppppppprrrrrrrrrnnnnnnnnnnnbba\",\n    \"        aabpppppppprrrrrrrrrnnnnnnnnnnnbaa\",\n    \"          abbpppppprrrrrrrrrnnnnnnnnnbba\",\n    \"           abbppppprrrrrrrrrnnnnnnnnbba\",\n    \"            aabbbpprrrrrrrrrrrnnnbbbaa\",\n    \"              aaabbbrrrrrrrrrrbbbaaa\",\n    \"                 aaabbbbbbbbbbaaa\",\n    \"                    aaaaaaaaaa\"\n];\n\nvar _i = 1 ;\nvar _v = 1 ;\nvar _o = 0 ;\nvar _y = 0 ;\nvar _t = 0 ;\nvar _s = 10;\nvar _m = 1 ;\n\nbackground(0,0,0,0);\n\npixelize(logoBitmap,logoColors,0,0,8);\n\nvar Pic = get(0,0,400,400);\n\nfill(12, 71, 0);\n\ntextFont(createFont(\"comic sans ms\"),40);\n\ntext(\"Little Monkey 612\", 30, 380);\n\ntextSize(41);fill(0, 255, 0);\n\ntext(\"Little Monkey 612\", 25, 376);\n\ntextSize(60);\n\nvar Logo = get(0,0,400,400);\n\n/** PASTE BEFORE DRAW FUNCTION VARIABLES IN HERE  🡆 {\n**/\nvar enemyDirection = 1;\nvar lives = 3;\nvar score = 0;\nvar screenWidth = 400;\nvar screenHeight = 400;\nvar gameState = \"menu\";\nvar lastShotTime = 600;\nvar canShoot = true;\nvar scores = [];\nvar bulletXs = [];\nvar bulletYs = [];\nvar enemyXs = [];\nvar enemyYs = [];\nvar enemyBulletXs = [];\nvar enemyBulletYs = [];\nfor (var i = 0; i < 5; i++) {\n    enemyXs.push(i * 60 + 20); // Spaces them out\n    enemyYs.push(-40);         // All start just above the screen\n}\nvar shipx = 180;\nkeyPressed = function() {\n    if (keyCode === LEFT) { shipx -= 15; } if (keyCode === RIGHT) { shipx += 15; }\n\n    // If the key pressed is the space bar AND canShoot is true\n        // Add a bullet to bulletXs and bulletYs\n        // Set canShoot to false\n    if (keyCode === 32 && canShoot ) {\n        lastShotTime = millis();\n        canShoot = false;\n        bulletXs.push(shipx + 20);\n        bulletYs.push(343);\n    }\n};\nvar starXs = [];\nvar starYs = [];\nfor (var i = 0; i < 50; i++) {\n    starXs.push(random(0, screenWidth));\n    starYs.push(random(0, screenHeight));\n}\n/**\n} 🡄 HERE**/\n\ndraw = function() {//Intro Animation\n\n    background(0,222,150);\n\nif(_t<150){\n    image(Logo,200-_i/2,200-_i/2,_i,_i);\n}\n_v += 1; _i += _v; _t ++;\n\nif (_i > 400&&_t<500) {\n    _i = 400;_v *= -0.5;\n}\n\nif (_i < 400 && _v > 0&&_t<500){\n    _v += 0.1;\n    \n}\n\nif (_t>350&&_t<500){\n    _y-=10;\n    \n}\n\nif(_t>150){\n/************** \\\n🡇Paste Game here🡇\n\\***************/\n\nif (gameState === \"menu\")             {\nfill(0,0,0);\nrect(0,0,400,400);\ntextSize(78);\nfill(255, 255 * abs(sin(frameCount * 0.3)), 255 * abs(sin(frameCount * 5.1))); // Flashy red/white\ntext(\"Galaga\", 78, 120);\n\ntextSize(32);\nfill(255);\ntext(\"Play\", 170, 200);\ntext(\"How\", 170, 263);\ntext(\"Leaderboard\", 119, 332);\n}\n\nelse if (gameState === \"how\")         {\n    background(0, 0, 0);\n    fill(255);\n    textSize(32);\n    text(\"How to Play\", 110, 80);\n    textSize(18);\n    text(\"Use arrow keys to move.\", 80, 140);\n    text(\"Press space to shoot.\", 100, 170);\n    text(\"Don't let enemies reach the bottom!\", 40, 200);\n    text(\"Don't get shot three times!\", 82,226);\n    text(\"Click 'Menu' to go back.\", 100, 260);\n    // Draw a Menu button\n    fill(255);\n    textSize(24);\n    text(\"Menu\", 159, 330);\n    return;\n}\n\nelse if (gameState === \"leaderboard\") {\n    background(0, 0, 0);\n    fill(255);\n    textSize(32);\n    text(\"Leaderboard\", 110, 80);\n\n    // Show your score (for now)\n    textSize(20);\n    text(\"LittleMonkey612: \" + 150, 113, 162);\n    text(\"CheatCode Studios(); \" + 93, 98, 261);\n    text(\"Isabel: \" + 114,165,197);\n    text(\"Ellie: \" + 243, 171, 128);\n    text(\"DragonCode8: \" + 96, 137, 227);\n\n    // Draw a Menu button\n    fill(255);\n    textSize(24);\n    text(\"Menu\", 175, 330);\n    return;\n}\n\nelse if (gameState === \"gameover\")    {\n    background(0);\n    fill(255, 0, 0);\n    textSize(50);\n    text(\"Game Over\", 80, 200);\n    textSize(30);\n    fill(255);\n    text(\"Score: \" + score, 150, 250);\n\n    // Draw Menu button\n    fill(50, 50, 255);\n    fill(255);\n    textSize(24);\n    text(\"Menu\", 175, 330);\n\n    return;\n}\n\nelse if (gameState === \"game\")        {\nvar hitEdge = false;\nfor (var i = 0; i < bulletXs.length; i++) {\n    for (var j = 0; j < enemyXs.length; j++) {\nif (\n    bulletXs[i] > enemyXs[j] &&\n    bulletXs[i] < enemyXs[j] + 32 &&\n    bulletYs[i] > enemyYs[j] &&\n    bulletYs[i] < enemyYs[j] + 11\n) {\n    enemyYs[j] = -40;\n    enemyXs[j] = random(0, screenWidth - 32);\n    score = score + 3;\n\n         bulletXs.splice(i, 1);\n            bulletYs.splice(i, 1);\n            break; // Stop checking other enemies for this bullet\n        }\n    }\n}\n    background(0, 0, 0);\n    fill(255);\n    textSize(20);\n    text(\"Score: \" + score, 10, 30);\n    for (var i = 0; i < starXs.length; i++) {\n    fill(255, 255, 255);\n    noStroke();\n    ellipse(starXs[i], starYs[i], 2, 2);\n}\nfor (var i = 0; i < enemyXs.length; i++) {\n    if (enemyXs[i] <= 0 || enemyXs[i] >= screenWidth - 32) {\n        enemyDirection = -enemyDirection;\n        break; // Only reverse once per frame!\n    }\n}\nfor (var i = 0; i < enemyXs.length; i++) {\n     \n    // Body\n    fill(255, 255, 255);\n    rect(enemyXs[i], enemyYs[i], 32, 11);\n\n// Engines\nfill(0, 38, 255);\nrect(enemyXs[i], enemyYs[i], 8, -5);\nrect(enemyXs[i] + 24, enemyYs[i], 8, -5);\n\n// Nose (triangle)\nvar centerX = enemyXs[i] + 16;\nvar baseY = enemyYs[i] + 11;\ntriangle(\n    centerX, baseY + 17,\n    enemyXs[i], baseY,\n    enemyXs[i] + 32, baseY\n);\n\n// Cockpit\nfill(0, 255, 136);\nellipse(enemyXs[i] + 16, enemyYs[i] + 7, 9, 8);\n    // Move enemy down\nenemyYs[i] = enemyYs[i] + 0.2;\nenemyXs[i] = enemyXs[i] + enemyDirection * 0.5;\n if (random(1) < 0.005) {\n     enemyBulletXs.push(enemyXs[i] + 16); // Center of enemy\n     enemyBulletYs.push(enemyYs[i] + 11); // Bottom of enemy\n }\nif (enemyBulletYs[i] > screenHeight) { enemyBulletXs.splice(i, 1); enemyBulletYs.splice(i, 1); i--;}\n\n\n\n\n      // Game over checks go here!\n   if (enemyYs[i] + 11 >= screenHeight) {\n    gameState = \"gameover\";\n}\n\n \n\n\n\n         \n    }\n    fill(255, 0, 0);\n    triangle(shipx + 20, 349, shipx, 365, shipx + 40, 366); // Nose\n    fill(255, 255, 255);\n    rect(shipx, 370 - 7, 40, 10); // Body\n    fill(255, 165, 0);\n    rect(shipx + 6,378,3,4,1);\n    fill(255, 165, 0);\n    rect(shipx + 30,378,3,4,1);\n    fill(255, 165, 0);\n    rect(shipx + -5,378,3,4,1);\n    fill(255, 165, 0);\n    rect(shipx + 41,378,3,4,1);\n    fill(255, 0, 0);\n    rect(shipx - 7, 368, 7, 5); // Left wing\n    fill(255, 0, 0);\n    rect(shipx + 40, 368, 7, 5); // Right wing\n    triangle(shipx - 7, 368, shipx, 360, shipx, 368);\n    triangle(shipx + 47, 368, shipx + 40, 360, shipx + 40, 368);\n    fill(0, 0, 255);\n    ellipse(shipx + 20,358,7,6);\n    fill(79, 69, 79);\n    rect(shipx + 28,373,6,5,1);\n    fill(79, 69, 79);\n    rect(shipx + 4,373,6,5,1);\n    fill(79, 69, 79);\n    rect(shipx + 40,373,6,5,1);\n    fill(79, 69, 79);\n    rect(shipx + -7,373,6,5,1); \nif (shipx < 0) {\n       shipx = 0;\n   }\nif (shipx > screenWidth - 40) { // 40 is your ship's width\n       shipx = screenWidth - 40;\n   }\nfor (var i = 0; i < bulletXs.length; i++) {\n    fill(255, 0, 0);\n    rect(bulletXs[i], bulletYs[i], 5, 7);\n    bulletYs[i] = bulletYs[i] - 5;\n}\nif (!canShoot && millis() - lastShotTime > 600) {\n    canShoot = true;\n} \nfor (var i = 0; i < enemyBulletXs.length; i++) {\n    fill(0, 255, 0); // Green bullets, maybe?\n     rect(enemyBulletXs[i], enemyBulletYs[i], 5, 10);\n     enemyBulletYs[i] += 4; // Move bullet down\n     \n     if (\n    enemyBulletYs[i] > 363 && // top of ship body\n    enemyBulletYs[i] < 373 && // bottom of ship body\n    enemyBulletXs[i] > shipx &&\n    enemyBulletXs[i] < shipx + 40\n) {\n    lives--;\nenemyBulletXs.splice(i, 1);\nenemyBulletYs.splice(i, 1);\ni--; // Adjust index after removal\n\nif (lives <= 0) {\n    gameState = \"gameover\";\n}\n}\n}\n}\n\nmousePressed = function()             {\n\n    if (gameState === \"menu\") {\n        if (mouseX > 170 && mouseX < 250 &&\n            mouseY > 180 && mouseY < 220) {\n            gameState = \"game\";\n            // Reset game variables here:\n            score = 0;\n            lives = 3;\n            bulletXs = [];\n            bulletYs = [];\n            enemyBulletXs = [];\n            enemyBulletYs = [];\n            enemyXs = [];\n            enemyYs = [];\n            for (var i = 0; i < 5; i++) {\n                enemyXs.push(i * 60 + 20);\n                enemyYs.push(-40);\n            }\n        }\n        // Leaderboard button (adjust x/y if needed)\nif (mouseX > 119 && mouseX < 299 &&\n    mouseY > 300 && mouseY < 340) {\n    gameState = \"leaderboard\";\n}\n\n    }\n if (gameState === \"gameover\") {\n        if (mouseX > 150 && mouseX < 250 &&\n            mouseY > 300 && mouseY < 340) {\n            gameState = \"menu\";\n            // Optional: Reset variables here if you want a fresh start\n        }\n    }\n    if (gameState === \"menu\") {\n    // Play button code...\n    if (mouseX > 170 && mouseX < 250 &&\n        mouseY > 240 && mouseY < 270) { // Adjust as needed for your button size\n        gameState = \"how\";\n    }\n}\nif (gameState === \"how\") {\n    if (mouseX > 150 && mouseX < 250 &&\n        mouseY > 300 && mouseY < 340) {\n        gameState = \"menu\";\n    }\n}\nif (gameState === \"leaderboard\") {\n    if (mouseX > 150 && mouseX < 250 &&\n        mouseY > 300 && mouseY < 340) {\n        gameState = \"menu\";\n    }\n}\n};\n\n/************** \\\n⬆Paste Game here⬆\n\\***************/\n\n/**You can move this image inside of the menu game state**/\n        image(Pic,0,350-(_m-1)*48,50*_m,50*_m);\n        /**if you want it only in the menu **/\n\nmouseClicked = function() {\n    if (mouseX>0&&mouseX<50*_m&&mouseY>350-(_m-1)*48&&mouseY<350+(50*_m)){\n    println(\"https://www.khanacademy.org/computer-programming/sub-page/5770413992165376\");\n}\n};\n}\n\nif (mouseX>0&&mouseX<50*_m&&mouseY>350-(_m-1)*48&&mouseY<350+(50*_m)&&_m<=2){\n    _m+=0.1;\n}\n\nif(((mouseX>50*_m&&mouseX<400&&mouseY>350-(_m-1)*48&&mouseY<400)||(mouseX>0&&mouseX<400&&mouseY>0&&mouseY<350-(_m-1)*48))&&_m>1){\n    _m-=0.1;\n}\n\nif (_t>100&&_t<500){\n    _o+=_s;\n    fill(55,55,55,_o);\n    rect(0,0,400,_y+400);\n}\n\nif (_o>255&&_t<500){\n    textFont(createFont(\"comic sans ms\"),60);\n    _s=1;\n    fill(0, 184, 113,_o-300);\n    text(\"PRESENTS...\", 20, _y+220);\n}\n};",
+    "configVersion": 0,
+    "created": "2026-09-28T17:42:17.971513Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        18,
+        37
+      ],
+      [
+        39,
+        90
+      ],
+      [
+        120,
+        162
+      ],
+      [
+        173,
+        175
+      ],
+      [
+        177,
+        180
+      ],
+      [
+        182,
+        185
+      ],
+      [
+        192,
+        204
+      ],
+      [
+        206,
+        222
+      ],
+      [
+        224,
+        243
+      ],
+      [
+        245,
+        261
+      ],
+      [
+        263,
+        407
+      ],
+      [
+        409,
+        462
+      ],
+      [
+        472,
+        476
+      ],
+      [
+        479,
+        481
+      ],
+      [
+        483,
+        485
+      ],
+      [
+        487,
+        491
+      ],
+      [
+        493,
+        498
+      ]
+    ],
+    "id": "4895911393476608"
+  },
+  "slug": "animated-intro-for-littlemonkey-612",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 20,
+  "title": "ANIMATED INTRO for LittleMonkey 612",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "ANIMATED INTRO for LittleMonkey 612",
+  "upVoted": false,
+  "url": "/computer-programming/animated-intro-for-littlemonkey-612/4745457279811584",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

@@ -1,0 +1,113 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-10-06T15:57:17.924833Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1078378520650574901650073",
+    "kaid": "kaid_1078378520650574901650073",
+    "nickname": "1001programmer1001",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/programmer1001/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4834229290057728",
+  "imagePath": "/computer-programming/odd-one-out/4834229290057728/6468260467425280.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgOO8y5bLCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "// Find the different one and click it! Click directly on it for a point. If you miss it there is no punishment, you just get a new puzzle.\n\n\nvar r = function(v0, v1) {\n    if (!v1) {v1 = v0; v0 = 0;}\n    return floor(random(v0, v1));\n};\nvar mW = function(x0, y0, x1, y1) {\n    return mouseX >= x0 && mouseY >= y0 && mouseX <= x1 && mouseY <= y1;\n};\n\nvar scenes = [\"Title\", \"Menu\", \"Game\", \"Results\"];\nvar scene = 0;\n\n{\nvar superText = function(message, x, y, r) {\n    pushMatrix();\n    translate(x, y);\n    rotate(r);\n    text(message, 0, 0);\n    popMatrix();\n};\nvar gridSizes = [5, 10, 20];\nvar difficulties = [\"Easy\", \"Medium\", \"Hard\"];\nvar difficulty = 1;\nvar timer = [0, 62, 0, true];\nvar correct = 0;\nvar grid = [];\nvar originalDifferences = [[\"0\", \"O\"], [\"l\", \"1\"], [\"M\", \"N\"], [\"b\", \"d\"], [\"a\", \"e\"], [\"S\", \"5\"], [\"A\", \"V\"], [\"D\", \"B\"], [\"8\", \"9\"], [\"B\", \"P\"], [\"R\", \"P\"], [\"E\", \"F\"], [\"Z\", \"2\"], [\"Q\", \"O\"], [\"1\", \"L\"], [\"4\", \"A\"]];\nvar differences = [[\"0\", \"O\"], [\"l\", \"1\"], [\"M\", \"N\"], [\"b\", \"d\"], [\"a\", \"e\"], [\"S\", \"5\"], [\"A\", \"V\"], [\"D\", \"B\"], [\"8\", \"9\"], [\"B\", \"P\"], [\"R\", \"P\"], [\"E\", \"F\"], [\"Z\", \"2\"], [\"Q\", \"O\"], [\"1\", \"L\"], [\"4\", \"A\"]];\nvar differentChoice = r(differences.length);\nvar space = function(i, j) {\n    this.i = i;\n    this.j = j;\n    this.sizes = [[25, 25], [25, 25], [14, 14]];\n    this.wh = this.sizes[difficulty];\n    this.hwh = [this.wh[0]/2, this.wh[1]/2];\n    this.xborder = 10;\n    this.yborder = 10;\n    this.x = this.xborder + this.wh[0] + this.i * this.wh[0];\n    this.y = this.yborder + this.wh[1] + this.j * this.wh[1];\n    this.different = false;\n    this.cheat = false;\n    this.mouseIn = function() {\n        return mouseX > this.x - this.hwh[0] && mouseY > this.y - this.hwh[1] && mouseX < this.x + this.hwh[0] && mouseY < this.y + this.hwh[1];\n    };\n    this.textLetter = function() {\n        textSize(14);\n        var temp = [0, 0];\n        temp[0] = differences[differentChoice][0];\n        temp[1] = differences[differentChoice][1];\n        fill(9, 44, 125);\n        if (this.different) {\n            text(temp[1], 0, 0);\n        } else {\n            text(temp[0], 0, 0);\n        }\n        \n    };\n    this.draw = function() {\n        pushMatrix();\n        translate(this.x, this.y);\n        fill(48, 227, 255);\n        if (this.mouseIn()) {\n            fill(187, 114, 252);\n        }\n        if (this.cheat) {\n            if (this.different) {\n                fill(255, 0, 0);\n            }\n        }\n        rect(0, 0, this.wh[0], this.wh[1]);\n        \n        this.textLetter();\n        popMatrix();\n    };\n    this.run = function() {\n        this.draw();\n    };\n};\n}\n{\nvar makeGrid = function() {\n    grid = [];\n    for (var i = 0; i < gridSizes[difficulty]; i++) {\n        var temp = [];\n        for (var j = 0; j < gridSizes[difficulty]; j++) {\n            temp.push(new space(i, j));\n        }\n        grid.push(temp);\n    }\n};\nvar makePuzzle = function() {\n    makeGrid();\n    var temp = [r(grid.length), r(grid.length)];\n    grid[temp[0]][temp[1]].different = true;\n    differentChoice = r(differences.length);\n};\nvar startGame = function() {\n    makePuzzle();\n    timer[0] = 0;\n    correct = 0;\n};startGame();\n\nvar drawScore = function() {\n    pushMatrix();\n    translate(157, 352);\n    fill(4, 0, 255);\n    stroke(0, 191, 255);\n    strokeWeight(9);\n    rect(0, 0, 280, 80, 8);\n    fill(0, 251, 255);\n    textSize(40);\n    textAlign(LEFT, CENTER);\n    text(\"Score\", -130, 0);\n    \n    textAlign(RIGHT, CENTER);\n    text(correct, 130, 0);\n    textAlign(CENTER, CENTER);\n    textSize(14);\n    popMatrix();\n};\nvar drawTimer = function() {\n    pushMatrix();\n    translate(353, 52);\n    fill(4, 0, 255);\n    stroke(0, 191, 255);\n    strokeWeight(7);\n    rect(0, 0, 60, 60, 8);\n    fill(0, 255, 115);\n    textSize(12);\n    textAlign(CENTER, CENTER);\n    text(\"TIMER\", 0, -12);\n    var temp = timer[1] - timer[0] - 1;\n    textAlign(CENTER, CENTER);\n    text(temp, 0, 14);\n    textAlign(CENTER, CENTER);\n    textSize(14);\n    popMatrix();\n};\nvar updateTimer = function() {\n    if (timer[2] !== second()) {\n        timer[0]++;\n    }\n    if (timer[0] >= timer[1]) {\n        // times up\n        scene = 3;\n    }\n    timer[2] = second();\n};\nvar runTimer = function() {\n    drawTimer();\n    if (!timer[3]) {\n        updateTimer();\n    }\n};\nvar drawPause = function() {\n    pushMatrix();\n    translate(353, 225);\n    fill(4, 0, 255);\n    stroke(0, 191, 255);\n    strokeWeight(7);\n    rect(0, 0, 60, 60, 8);\n    fill(0, 255, 115);\n    noStroke();\n    rect(-7, 0, 6, 30, 8);\n    rect(7, 0, 6, 30, 8);\n    fill(0, 0, 0);\n    textSize(14);\n    text(\"PAUSE\", 0, 50);\n    \n    popMatrix();\n};\nvar runSpaces = function() {\n    for (var i = 0; i < grid.length; i++) {\n        for (var j = 0; j < grid[i].length; j++) {\n            grid[i][j].run();\n        }\n    }\n};\n\nvar checkIfCorrect = function() {\n    for (var i = 0; i < grid.length; i++) {\n        for (var j = 0; j < grid[i].length; j++) {\n            if (grid[i][j].mouseIn()) {\n                if (grid[i][j].different) {\n                    correct++;\n                }\n            }\n        }\n    }\n    makePuzzle();\n};\nvar displayPaused = function() {\n    pushMatrix();\n    translate(147, 155);\n    rotate(-45);\n    scale(1 + sin(frameCount * 10) * 0.05);\n    stroke(0, 17, 255);\n    fill(0, 251, 255);\n    rect(0, 0, 250, 100, 6);\n    fill(0, 140, 255);\n    textSize(50);\n    text(\"PAUSED\", 0, 0);\n    textSize(14);\n    popMatrix();\n};\nvar drawEyes = function() {\n    pushMatrix();\n    translate(318, 80);\n    fill(255, 255, 255);\n    stroke(112, 98, 112);\n    ellipse(-26, 0, 50, 50);\n    ellipse(7, 0, 50, 50);\n    fill(0, 0, 0);\n    ellipse(-38, 10, 20, 20);\n    ellipse(-7, 13, 20, 20);\n    popMatrix();\n    noStroke();\n};\nvar drawDifficulty = function() {\n    \n    pushMatrix();\n    translate(200, 64);\n    fill(110, 193, 245);\n    rect(0, 0, 70, 50);\n    fill(172, 118, 247);\n    rect(0, -43, 70, 25);\n    fill(12, 153, 31);\n    rect(52, 0, 30, 50);\n    fill(16, 230, 191);\n    rect(-52, 0, 30, 50);\n    fill(0, 0, 0);\n    text(difficulties[difficulty], 0, 0);\n    \n    text(\"Difficulty\", 0, -45);\n    popMatrix();\n};\nvar drawDifferences = function() {\n    \n    for (var i = 0; i < differences.length; i++) {\n        fill(255, 255, 255);\n        rect(350, 20 + i * 20, 10, 10);\n        \n        fill(0);\n        text(differences[i], 376, 20 + i * 20);\n    }\n};\nvar resetGame = function() {\n    timer[0] = 0;\n    correct = 0;\n};\n}\n\nvar titleScene = function() {\n    noStroke();\n    fill(47, 206, 224);\n    rect(200, 200, 400, 400);\n    fill(14, 7, 143);\n    rect(200, 200, 360, 360, 8);\n    \n    fill(232, 235, 26);\n    textSize(50);\n    superText(\"ODD\", 137, 110, -20);\n    fill(39, 207, 196);\n    superText(\"ODD\", 135, 112, -20);\n    \n    \n    fill(39, 207, 196);\n    textSize(129);\n    superText(\"1\", 205, 85, -4);\n    \n    fill(232, 235, 26);\n    superText(\"1\", 202, 90, -4);\n    \n    \n    fill(232, 235, 26);\n    textSize(67);\n    superText(\"OUT\", 135, 177, -20);\n    fill(39, 207, 196);\n    superText(\"OUT\", 133, 180, -20);\n    \n    pushMatrix();\n    translate(226, 381);\n    rotate(19);\n    scale(2.68, 2.08);\n    fill(255, 255, 255);\n    rect(0, 0, 100, 100);\n    fill(0, 0, 0);\n    textSize(14);\n    for (var i = 0; i < 7; i++) {\n        for (var j = 0; j < 6; j++) {\n            if (i !== 0 || j !== 0) {\n                text(\"l\", -40 + i * 12, -30 + j * 14);\n            }\n        }\n    }\n    text(\"1\", -40, -30);\n    popMatrix();\n    \n    drawEyes();\n    // border\n    fill(47, 206, 224);\n    rect(200, 395, 400, 31);\n    \n    rect(395, 200, 31, 400);\n    \n    fill(255, 217, 0);\n    textSize(21);\n    superText(\"Click To\", 306, 158);\n    superText(\"Start\", 306, 200, sin(frameCount * 1.00) * 15);\n    \n};\n\nvar drawmenuBg = function() {\n    for (var i = 0; i < 50; i++) {\n        for (var j = 0; j < 50; j++) {\n            fill(0, 251 - i * 2, 255 - j * 3);\n            rect(398 - i * 8, 1 + j * 8, 8, 8);\n        }\n    }\n};\nvar menuScene = function() {\n    drawmenuBg();\n    textSize(14);\n    fill(255, 255, 255);\n    rect(350, 360, 80, 50);\n    fill(22, 201, 123);\n    rect(160, 333, 80, 50);\n    fill(75, 242, 172);\n    rect(165, 330, 80, 50);\n    \n    fill(0, 0, 0);\n    text(\"Start\", 350, 360);\n    text(\"RESET LIST\", 165, 330);\n    drawDifferences();\n    drawDifficulty();\n    \n    text(\"Select a difficulty level\", 183, 127);\n    \n    text(\"Any differences too hard on your eyes?\\nRemove a few here and keep your favorites.\", 164, 188);\n    \n    text(\"Remove too many?\\nReset the list below.\", 165, 243);\n    \n    text(\"→\", 315 + sin(frameCount * 8) * 8, 180);\n    text(\"↑\", 195, 105 - sin(frameCount * 8) * 4);\n    text(\"↓\", 165, 280 - sin(frameCount * 8) * 4);\n    \n};\nvar gameScene = function() {\n    background(0, 119, 255);\n    if (!timer[3]) {runSpaces();} else {displayPaused();}\n    drawScore();\n    runTimer();\n    drawPause();\n};\nvar cpuText = function(m, x, y, s) {\n    if (!s) {s=1;}\n    pushMatrix();\n    translate(x, y);\n    scale(s);\n    fill(14, 242, 37);\n    for (var i = 0; i < 10; i++) {\n        fill(16, 100 + i * 12, 2);\n        textSize(20);\n        text(m, 0 + i * 0.5, 0 + i * 0.5);\n    }\n    popMatrix();\n};\n\nvar highScores = [\n    [\"Denisons5\", 45, \"PROMISE\", 42, \"SP\", 41],\n    [\"ChickenFarmer\", 20, \"PandaProgram\", 19],\n    [\"Ahsȯka Tano\", 13, \"CHUM\", 11]\n    ];\nvar dancingSneks = function() {\n    this.rotatedX = function(x, y, z, theta) {\n        return x * cos(theta) - z * sin(theta);\n    };\n    {\n    this.off = [181, 126];\n    \n    this.scl = 7;\n    \n    this.p = [0.1, 0, 0];\n    \n    this.d = [0, 0, 0, 0.01];\n    \n    this.a = 10;\n    this.b = 28;\n    this.c = 8/3;\n\n    this.points = [];\n\n    this.angle = 0;\n    this.rotateSpeed = 0.20;\n    this.hasBG = floor(random(0, 2));\n    }\n    this.drawSnek = function(v) {\n    beginShape();\n    for (var i = 0; i < this.points.length; i++) {\n        stroke((frameCount * v[0]) % 255, 255, 255);\n        vertex(this.rotatedX(this.points[i][v[1]], this.points[i][v[2]], this.points[i][v[3]], this.angle%360)*this.scl + this.off[0], this.points[i][v[4]]*this.scl + this.off[1]);\n    }\n    endShape();\n    };\n    \n    this.draw = function() {\n        if (this.hasBG) {\n            fill(frameCount * 0.02, 255, 255, 3);\n            rect(0, 0, width, height);\n        }\n    \n        this.drawSnek([3, 1, 1, 2, 1]);\n        \n        this.drawSnek([3, 1, 2, 1, 0]);\n        \n        this.drawSnek([2, 0, 1, 0, 2]);\n        \n        this.drawSnek([2, 2, 0, 1, 2]);\n        \n        this.drawSnek([1, 2, 2, 2, 0]);\n        \n        this.drawSnek([1, 1, 1, 1, 0]);\n    };\n    \n    this.update = function() {\n        for (var j = 0; j < 2; j++) {\n            this.d[0] = (this.a * (this.p[1] - this.p[0])) * this.d[3];\n            this.d[1] = (this.p[0] * (this.b - this.p[2]) - this.p[1]) * this.d[3];\n            this.d[2] = (this.p[0] * this.p[1] - this.c * this.p[2]) * this.d[3];\n            this.p[0] += this.d[0];\n            this.p[1] += this.d[1];\n            this.p[2] += this.d[2];\n            if (this.points.length < 300) {\n                this.points.push([this.p[0], this.p[1], this.p[2]]);\n            } else {\n                this.points.push([this.p[0], this.p[1], this.p[2]]);\n                this.points.splice(0, 1);\n            }\n        }\n        this.angle += this.rotateSpeed;\n    };\n    \n    this.run = function() {\n        noFill();\n        colorMode(HSB);\n        strokeWeight(2);\n        this.draw();\n        this.update();\n        colorMode(RGB);\n        stroke(0, 0, 0);\n    };\n};\nvar ds = new dancingSneks();\nvar drawHighScores = function() {\n    pushMatrix();\n    translate(200, 155);\n    fill(3, 89, 7, 180);\n    rect(0, 0, 372, 131);\n    \n    fill(29, 237, 36, 180);\n    rect(0, 0, 130, 131);\n    textSize(14);\n    fill(25, 255, 94);\n    text(\"EASY\", -122, -46);\n    text(highScores[0][0] + \" \" + highScores[0][1], -122, -9);\n    text(highScores[0][2] + \" \" + highScores[0][3], -122, 29);\n    \n    fill(0, 115, 25);\n    text(\"MEDIUM\", 0, -46);\n    text(highScores[1][0] + \" \" + highScores[1][1], -0, -9);\n    text(highScores[1][2] + \" \" + highScores[1][3], -0, 29);\n    \n    fill(25, 255, 94);\n    text(\"HARD\", 122, -46);\n    text(highScores[2][0] + \" \" + highScores[2][1], 122, -9);\n    text(highScores[2][2] + \" \" + highScores[2][3], 122, 29);\n    \n    popMatrix();\n};\n\nvar resultsScene = function() {\n    fill(0, 0, 0, 3);\n    rect(200, 200, 401, 401);\n    ds.run();\n    \n    cpuText(\"Your Score\\n\" + correct, 200, 36, 1.3);\n    \n    \n    \n    drawHighScores();\n    \n    \n    \n    \n    fill(3, 89, 7);\n    rect(60, 365, 90, 40);\n    fill(4, 255, 0);\n    text(\"Reset\", 60, 365);\n};\n\ndraw = function() {\n    rectMode(CENTER);\n    textAlign(CENTER, CENTER);\n    noStroke();\n    \n    if (scene === 0) {\n        titleScene();\n    } else if (scene === 1) {\n        menuScene();\n    } else if (scene === 2) {\n        gameScene();\n    } else if (scene === 3) {\n        resultsScene();\n    }\n};\n\nmouseClicked = function() {\n    //println(mouseX + \" / \" + mouseY);\n    if (scene === 0) {\n        scene = 1;\n    } else if (scene === 1) {\n        // menu buttons\n        if (mW(310, 335, 385, 385)) {\n            scene = 2;\n        } else if (mW(130, 40, 163, 90)) {\n            if (difficulty > 0) {\n                difficulty--;\n            }\n        } else if (mW(236, 40, 268, 90)) {\n            if (difficulty < 2) {\n                difficulty++;\n            }\n        } else if (mW(125, 305, 206, 355)) {\n            \n            differences = [];\n            for (var i = 0; i < originalDifferences.length; i++) {\n                differences.push(originalDifferences[i]);\n            }\n        } else {\n            for (var i = differences.length - 1; i >= 0;  i--) {\n                if (mW(345, 15 + i * 20, 355, 25 + i * 20)) {\n                    if (differences.length > 7) {\n                        differences.splice(i, 1);\n                    }\n                }\n            }\n        }\n    } else if (scene === 2) {\n        if (mW(320, 195, 380, 250)) {\n            timer[3] = !timer[3];\n        }\n        checkIfCorrect();\n    } else if (scene === 3) {\n        if (mW(15, 345, 100, 385)) {\n            resetGame();\n            scene = 0;\n        }\n    }\n};\n\n\n\n\n\n",
+    "configVersion": 0,
+    "created": "2026-03-22T21:51:54.226668Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        3,
+        6
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        14,
+        80
+      ],
+      [
+        81,
+        252
+      ],
+      [
+        254,
+        312
+      ],
+      [
+        314,
+        321
+      ],
+      [
+        322,
+        348
+      ],
+      [
+        349,
+        355
+      ],
+      [
+        356,
+        368
+      ],
+      [
+        375,
+        453
+      ],
+      [
+        482,
+        500
+      ],
+      [
+        502,
+        516
+      ],
+      [
+        518,
+        560
+      ]
+    ],
+    "id": "6468260467425280"
+  },
+  "slug": "odd-one-out",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 31,
+  "title": "Odd One Out",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Odd One Out",
+  "upVoted": false,
+  "url": "/computer-programming/odd-one-out/4834229290057728",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

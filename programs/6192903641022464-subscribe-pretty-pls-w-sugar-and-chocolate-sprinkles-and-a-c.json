@@ -1,0 +1,185 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-04T17:24:35.091103Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_7615172111979300259760122",
+    "kaid": "kaid_7615172111979300259760122",
+    "nickname": "WESTY METZY",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/WESTYMETZY/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": true,
+  "id": "6192903641022464",
+  "imagePath": "/computer-programming/subscribe-pretty-pls-w-sugar-and-chocolate-sprinkles-and-a-cherry-on-top-lol/6192903641022464/5050790072926208.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJvtm42ACww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var initialize;\n//vars{\n\nvar scene = 'menu';\nvar keys = [];\nvar clicked = false;\nvar pressed = false;\n\n//my projects scene\nvar scroll = 0;\nvar searching = false;\nvar myprojects = [\n    \n    //search engine\n    {\n        name: 'Search Engine',\n        link: 'https://www.khanacademy.org/cs/i/5403009540866048'\n    },\n    \n    //fast particles\n    {\n        name: 'Fast Particles',\n        link: 'https://www.khanacademy.org/cs/i/4910610647531520'\n    },\n    \n    //infinivive 0.2\n    {\n        name: 'Infinivive 0.2',\n        link: 'https://www.khanacademy.org/cs/i/6312246594158592'\n    },\n    \n    //infinivive beta version 0.1\n    {\n        name: 'Infinivive Beta Version 0.1',\n        link: 'https://www.khanacademy.org/computer-programming/infinivive-beta-version-01/5985232045654016'\n    },\n    \n    //guardians of the galaxy yaka arrow interactive\n    {\n        name: 'Guardians of the Galaxy Yaka Arrow Interactive',\n        link: 'https://www.khanacademy.org/computer-programming/guardians-of-the-galaxy-yaka-arrow-interactive/4586486959357952'\n    },\n    \n    //lights\n    {\n        name: 'Lights',\n        link: 'https://www.khanacademy.org/computer-programming/lights/6043487438553088'\n    },\n    \n    //metashapes\n    {\n        name: 'Metashapes',\n        link: 'https://www.khanacademy.org/computer-programming/metashapes/4799181288554496'\n    },\n    \n    //line to line collision\n    {\n        name: 'Line to Line Collision',\n        link: 'https://www.khanacademy.org/computer-programming/line-to-line-collision-test/4620309033041920'\n    },\n    \n    //random maze generator\n    {\n        name: 'Random Maze Generator',\n        link: 'https://www.khanacademy.org/computer-programming/random-maze-generator/6178717481746432'\n    },\n    \n    //screen recording\n    {\n        name: 'Screen Recording',\n        link: 'https://www.khanacademy.org/computer-programming/screen-recording/6745678196424704'\n    },\n    \n    //3d world\n    {\n        name: '3D World',\n        link: 'https://www.khanacademy.org/computer-programming/3d-world-with-phisicskinda-and-particles/5139478497378304'\n    },\n    \n    //brawl stars\n    {\n        name: 'Brawl Stars',\n        link: 'https://www.khanacademy.org/computer-programming/brawl-stars/4941695775588352'\n    },\n    \n    //west.js 1.1\n    {\n        name: 'West.js 1.1',\n        link: 'https://www.khanacademy.org/computer-programming/westjs-11/4608257159774208'\n    },\n    \n    //bang\n    {\n        name: 'Bang',\n        link: 'https://www.khanacademy.org/computer-programming/bang/6599683521822720'\n    },\n    \n    //fast distortion thingy\n    {\n        name: 'Fast Distortion Thingy',\n        link: 'https://www.khanacademy.org/computer-programming/fast-distortion-thingy/4733879599677440'\n    },\n    \n    //fireworks\n    {\n        name: 'Fireworks',\n        link: 'https://www.khanacademy.org/computer-programming/fireworks/4775264730136576'\n    },\n    \n    //trailblazer\n    {\n        name: 'Trailblazer',\n        link: 'https://www.khanacademy.org/computer-programming/trailblazergame/5247976489533440'\n    },\n    \n    //space is key evolved\n    {\n        name: 'Space is Key Evolved',\n        link: 'https://www.khanacademy.org/computer-programming/space-is-key-evolved/6631477533130752'\n    },\n    \n    //khanstagram\n    {\n        name: 'Khanstagram',\n        link: 'https://www.khanacademy.org/computer-programming/khanstagram/4864397645365248'\n    },\n    \n    //down to earth\n    {\n        name: 'Down to Earth',\n        link: 'https://www.khanacademy.org/computer-programming/down-to-earth/6033775813378048'\n    },\n    \n    //no signal\n    {\n        name: 'No Signal',\n        link: 'https://www.khanacademy.org/computer-programming/no-signal/5256400020357120'\n    },\n    \n    //eat\n    {\n        name: 'EAT',\n        link: 'https://www.khanacademy.org/computer-programming/eat-provember-2023/5815796030554112'\n    },\n    \n    //dodge the tnt\n    {\n        name: 'Dodge the TNT',\n        link: 'https://www.khanacademy.org/computer-programming/dodge-the-tnt/5818117199282176'\n    },\n    \n    //pixel shooter khan\n    {\n        name: 'Pixel Shooter Khan',\n        link: 'https://www.khanacademy.org/computer-programming/pixel-shooter-khan/5683039988793344'\n    },\n    \n    //infinivive 0.3\n    {\n        name: 'Infinivive 0.3',\n        link: 'https://www.khanacademy.org/computer-programming/infinivive-03/5827295680315392'\n    },\n    \n    //Special Dots\n    {\n        name: 'Special Dots',\n        link: 'https://www.khanacademy.org/computer-programming/special-dots/5372443768569856'\n    },\n    //Special Dots\n    {\n        name: 'DUNGEON OF DOOM',\n        link: 'https://www.khanacademy.org/computer-programming/-/6409295892496384'\n    },\n];\nvar myProjNames = [];\nfor(var i = 0; i < myprojects.length; i ++){\n    myProjNames.push(myprojects[i].name.toLowerCase());\n}\n\n//}\n\n//background img{\nbackground(255, 0, 0, 0);\nvar f = createFont('Comic Sans MS');\ntextFont(f);\nfor(var i = 0; i < 600; i += 3){\n    for(var j = 0; j < height; j += 3){\n        stroke(i/2 + 50, j/2 + 50, 105);\n        strokeWeight(5);\n        point(i, j);\n    }\n}\nvar bkg = get();\nvar top = get(0, 0, width, 200);\n//}\n\n//clicking, keys, and buttons{\n//interaction{\n\nmousePressed = function(){\n    clicked = true;\n    pressed = true;\n};\nmouseReleased = function(){\n    pressed = false;\n};\n\n//}\n\nvar rectButton = function(x, y, w, h, func, tex, textCol){\n    if(mouseX >= x && mouseX <= x + w && mouseY >= y && mouseY <= y + h){\n        w += 10;\n        h += 10;\n        x -= 5;\n        y -= 5;\n        cursor('pointer');\n        scroll = 0;\n        if(clicked){\n            initialize();\n            func();\n        }\n    }\n    rect(x, y, w, h, 10);\n    fill(textCol);\n    textAlign(CENTER, CENTER);\n    textSize(w/tex.length*1.9);\n    text(tex, x + w/2, y + h/2);\n};\n//}\n\n//typing (credit to bob lyon){\nvar myString;       /* The editable input string */\nvar cursorBefore;   /* Where the next input character goes */\nvar committed;       /* True means no more editing; we're done! */\n\n/*\n * Draw myString with a flushing cursor at the edit\n * insertion/deletion position.\n */\nvar renderMyString = function() {\n    var cursor = (committed) ? \"\" :\n        ((frameCount % 20 < 10) ? \"|\" : \" \");\n    var preCursor = myString.substr(0, cursorBefore);\n    var postCursor = myString.substr(cursorBefore);\n    fill(255, 255, 255);\n    textSize(30);\n    textAlign(LEFT, TOP);\n    text(preCursor + cursor + postCursor, 104, 147, 360, 180);\n};\n\n/* The user typed another key. Deal with it. */\nvar handleKeyStroke = function() {\n    var preCursor, postCursor;\n    switch (keyCode) {\n        case LEFT:  /* char insert/delete position moves left */\n            if (cursorBefore > 0) {\n                cursorBefore--;\n            }\n            break;\n        case RIGHT:  /* char insert/delete position moves right */\n            if (cursorBefore < myString.length) {\n                cursorBefore++;\n            }\n            break;\n        case DELETE:\n            /* Fall through */\n        case BACKSPACE:  /* Remove one character from the string */\n            if (cursorBefore > 0) {\n                preCursor = myString.substr(0, cursorBefore - 1);\n                postCursor = myString.substr(cursorBefore);\n                myString = preCursor + postCursor;\n                cursorBefore--;\n            }\n            break;\n        case ENTER:\n            /* Fall through */\n        case RETURN:  /* The string is completed */\n            committed = true;\n            break;\n        case CONTROL:\n            /* Fall through */\n        case UP:\n            /* Fall through */\n        case DOWN:\n            /* Fall through */\n        case SHIFT:\n            /* Fall through */\n        case 20:    /* Caps Lock */\n           break;  /* the key stroke is ignored */\n        default:\n            /* append another character onto the string */\n            preCursor = myString.substr(0, cursorBefore);\n            postCursor = myString.substr(cursorBefore);\n            myString = preCursor + str(key) + postCursor;\n            cursorBefore++;\n    }\n};\n\n/* Called whenever a keyborad button is released */\nvar keyReleased = function(e) {\n    if (e !== undefined && e.keyCode !== undefined) {\n        keyCode = e.keyCode;\n        if ((keyCode === 46) || (keyCode === 8) || (e.ctrlKey && keyCode === LEFT)) {\n            keyCode = DELETE;\n        }\n    }\n    if (! committed) {\n        handleKeyStroke();\n    }\n    \n    keys[keyCode] = false;\n};\n\n/* (Re)Set the global variables on (Re)start. */\nvar initialize = function() {\n    myString = \"\";\n    cursorBefore = 0;\n    committed = false;\n};\n\ninitialize();\n//}\n\n//searching using my amazing search engine{\nvar search = function(searchTxt, outputs){\n    \n    //change everything to lowercase\n    searchTxt = searchTxt.toLowerCase();\n    \n    //the answer to the search\n    var output = '';\n    \n    //how good each possible answer is\n    var outputAnsVals = [];\n    \n    for(var i = 0; i < outputs.length; i ++){\n        \n        //current index for the search text\n        var st = 0;\n        \n        //get it ready to take a value for the next output\n        outputAnsVals.push();\n        \n        for(var j = 0; j < outputs[i].length; j ++){\n            \n            //if you search an exact word then it must show that word\n            if(searchTxt === outputs[i]){\n                outputAnsVals[i] = Infinity;\n                break;\n            }\n            \n            //when done, do done stuff\n            if(searchTxt[st] === undefined){\n                outputAnsVals[i] = st;\n                break;\n            }\n            \n            //move along\n            if(outputs[i][j] === searchTxt[st]){\n                st ++;\n            }\n            else{\n                //if you run out of searchTxt in the current word then stop and do done stuff\n                if(st !== 0 || i === outputs[i].length - 1){\n                    outputAnsVals[i] = st;\n                    break;\n                }\n            }\n            \n        }\n        \n    }\n    \n    //best index\n    var bestInd = 0;\n    \n    //best value (used to sort)\n    var bestVal = 0;\n    \n    //find best answer using the values for how good each possible answer is\n    for(var i = 0; i < outputAnsVals.length; i ++){\n        if(outputAnsVals[i] > bestVal){\n            bestInd = i;\n            bestVal = outputAnsVals[i];\n            \n            \n        }\n    }\n    \n    //me want short vars\n    var best = bestInd;\n    \n    //set the out put to the best output\n    output = outputs[best];\n    \n    if(bestVal === 0){\n        return 'No match';\n    }\n    \n    //return it\n    return output;\n    \n};\n//}\n\ndraw = function() {\n    cursor('');\n    image(bkg, 0, 0);\n    if(scene === 'menu'){\n        fill(255, 255, 255);\n        textAlign(CENTER, CENTER);\n        textSize(50);\n        text('Sub 2 Westy', 300, 50);\n        fill(255, 0, 149);\n        stroke(255, 255, 255);\n        rectButton(100, 200, 400, 100, function(){scene = 'how';}, 'how too pley', color(255));\n    \n        fill(255, 0, 149);\n        stroke(255, 255, 255);\n        rectButton(100, 331, 400, 100, function(){scene = 'my projects';}, 'things i maeked', color(255));\n        \n        fill(255, 0, 149);\n        stroke(255, 255, 255);\n        rectButton(100, 465, 400, 100, function(){println('Redacted do to guardians lol I understand though.');}, 'things i my subs maeked', color(255));\n        pushMatrix();\n        translate(99, 463);\n        rotate(12);\n        fill(255, 230, 0);\n        noStroke();\n        rect(0, 0, 412, 20, 20);\n        fill(0);\n        translate(65, 10);\n        textSize(15);\n        text('REDACTED', 0, 0);\n        translate(115, 0);\n        text('REDACTED', 0, 0);\n        translate(115, 0);\n        text('REDACTED', 0, 0);\n        translate(115, 0);\n        text('REDA', -22, 0);\n        popMatrix();\n        \n    }\n    else if(scene === 'how'){\n        fill(255, 255, 255);\n        textAlign(CENTER, CENTER);\n        textSize(66);\n        text('How too pley', 300, 50);\n        textSize(20);\n        textAlign(LEFT, TOP);\n        text('    Post a period in the sub thread where it says to in the T&T. Then post that you subbed and a program you want featured on my subpage in the sub count thread so I can count my subscribers.', 76, 163, 400, 100000);\n        textAlign(CENTER, CENTER);\n        fill(0, 191, 255);\n        stroke(255, 255, 255);\n        rectButton(100, 370, 400, 100, function(){scene = 'menu';}, 'bak too menue', color(255));\n    }\n    else if(scene === 'my projects'){\n        \n        var curlink = '';\n        var printLink = function(){\n            println(curlink);\n        };\n        if(!searching){\n            //scrolling\n            if(keys[UP]){\n                scroll += 8;\n            }\n            if(keys[DOWN]){\n                scroll -= 8;\n            }\n            //scroll = constrain(scroll, -5700, 300);\n            for(var i = 0; i < myprojects.length; i ++){\n                curlink = myprojects[i].link;\n                fill(255, 255, 255);\n                stroke(251, 255, 0);\n                rectButton(100, i*250 + scroll, 400, 200, printLink, myprojects[i].name, color(255, 0, 0));\n            }\n        }\n        image(top, 0, 0);\n        fill(255, 255, 255);\n        textAlign(CENTER, CENTER);\n        textSize(66);\n        text('My Projects', 300, 50);\n        textSize(30);\n        text('(Arrow keys to scroll)', 300, 117);\n        //search bar art\n        pushMatrix();\n        translate(0, 50);\n        fill(92, 92, 92);\n        stroke(0, 170, 255);\n        rect(20, 94, 525, 50);\n        strokeWeight(2);\n        translate(10, 10);\n        ellipse(44, 107, 15, 15);\n        line(49, 112, 59, 122);\n        strokeWeight(1);\n        popMatrix();\n        renderMyString();\n        if(myString !== ''){\n            searching = true;\n        }\n        else{\n            searching = false;\n        }\n        if(searching){\n            var name = search(myString, myProjNames);\n            curlink = myprojects[myProjNames.indexOf(name)].link;\n            fill(255, 255, 255);\n            stroke(251, 255, 0);\n            rectButton(100, 250, 400, 200, printLink, myprojects[myProjNames.indexOf(name)].name, color(255, 0, 0));\n        }\n        fill(255, 255, 255);\n        stroke(251, 255, 0);\n        rectButton(10, 558, 53, 31, function(){scene = 'menu';}, 'Back', color(255, 0, 0));\n    }\n    \n    clicked = false;\n};\n\nkeyPressed = function(){\n    keys[keyCode] = true;\n};\n\n\n",
+    "configVersion": 0,
+    "created": "2025-04-16T00:49:47.913544Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        14,
+        17
+      ],
+      [
+        20,
+        23
+      ],
+      [
+        26,
+        29
+      ],
+      [
+        32,
+        35
+      ],
+      [
+        38,
+        41
+      ],
+      [
+        44,
+        47
+      ],
+      [
+        50,
+        53
+      ],
+      [
+        56,
+        59
+      ],
+      [
+        62,
+        65
+      ],
+      [
+        68,
+        71
+      ],
+      [
+        74,
+        77
+      ],
+      [
+        80,
+        83
+      ],
+      [
+        86,
+        89
+      ],
+      [
+        92,
+        95
+      ],
+      [
+        98,
+        101
+      ],
+      [
+        104,
+        107
+      ],
+      [
+        110,
+        113
+      ],
+      [
+        116,
+        119
+      ],
+      [
+        122,
+        125
+      ],
+      [
+        128,
+        131
+      ],
+      [
+        134,
+        137
+      ],
+      [
+        140,
+        143
+      ],
+      [
+        146,
+        149
+      ],
+      [
+        152,
+        155
+      ],
+      [
+        158,
+        161
+      ],
+      [
+        164,
+        167
+      ],
+      [
+        175,
+        177
+      ],
+      [
+        181,
+        194
+      ],
+      [
+        196,
+        228
+      ],
+      [
+        230,
+        321
+      ],
+      [
+        323,
+        403
+      ]
+    ],
+    "id": "5050790072926208"
+  },
+  "slug": "subscribe-pretty-pls-w-sugar-and-chocolate-sprinkles-and-a-cherry-on-top-lol",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 14,
+  "title": "Subscribe pretty pls w/ sugar and chocolate sprinkles and a cherry on top lol",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Subscribe pretty pls w/ sugar and chocolate sprinkles and a cherry on top lol",
+  "upVoted": false,
+  "url": "/computer-programming/subscribe-pretty-pls-w-sugar-and-chocolate-sprinkles-and-a-cherry-on-top-lol/6192903641022464",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

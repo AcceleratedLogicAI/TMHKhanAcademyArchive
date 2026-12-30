@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html>
+<head>
+<!--This code is taken from debugranger-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Spin-off of "Multiplayer Arena"</title>
+
+<style>
+* { box-sizing: border-box; }
+html, body, #wrapper { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body { background: #0b1120; color: #eef5ff; font-family: Arial, Helvetica, sans-serif; }
+#wrapper { display: flex; align-items: center; justify-content: center; padding: 6px; }
+#game { width: 100%; max-width: 900px; height: 100%; max-height: 680px; display: flex; flex-direction: column; position: relative; overflow: hidden; background: #111b2b; border: 1px solid #30435b; border-radius: 12px; }
+#bar { height: 42px; flex: 0 0 42px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; background: #15253a; border-bottom: 1px solid #30435b; font-size: 12px; }
+#brand { color: #69e0bb; font-weight: bold; letter-spacing: 2px; font-size: 15px; }
+#status { color: #b8c8da; margin-left: 8px; }
+#hp { color: #ffd166; font-weight: bold; }
+#stats { color: #d9e5f4; }
+#arena { position: relative; flex: 1; min-height: 0; background: #192b24; }
+#field { display: block; width: 100%; height: 100%; cursor: crosshair; }
+#roster { position: absolute; top: 8px; right: 8px; width: 130px; max-height: 125px; padding: 7px 9px; overflow: hidden; color: #eaf1fa; background: rgba(5,12,18,.78); border: 1px solid rgba(255,255,255,.2); border-radius: 7px; font-size: 11px; pointer-events: none; }
+#rosterTitle { color: #69e0bb; font-weight: bold; margin-bottom: 4px; letter-spacing: 1px; }
+.rosterLine { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 2px 0; }
+#toast { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); padding: 6px 12px; color: white; background: rgba(0,0,0,.78); border-radius: 20px; font-size: 12px; opacity: 0; pointer-events: none; }
+#join { position: absolute; z-index: 3; inset: 0; display: flex; justify-content: center; align-items: center; padding: 14px; background: rgba(5,10,16,.76); }
+#card { width: 100%; max-width: 340px; padding: 18px; text-align: center; background: #132238; border: 1px solid #48617b; border-radius: 12px; }
+#card h1 { margin: 0; color: #69e0bb; font-size: 29px; letter-spacing: 3px; }
+#card p { margin: 5px 0 13px; color: #c0cede; font-size: 13px; }
+#name { width: 100%; padding: 10px; color: white; background: #0b1522; border: 1px solid #526982; border-radius: 7px; font-size: 15px; }
+#joinButton { width: 100%; margin-top: 8px; padding: 10px; color: #092019; background: #69e0bb; border: 0; border-radius: 7px; font-size: 15px; font-weight: bold; cursor: pointer; }
+#instructions { margin-top: 12px; color: #a6b6c9; font-size: 11px; line-height: 1.5; }
+#footer { height: 27px; flex: 0 0 27px; display: flex; justify-content: space-between; align-items: center; padding: 0 10px; color: #8295ab; font-size: 10px; }
+</style>
+</head>
+<body>
+<div id="wrapper">
+  <div id="game" tabindex="0">
+    <div id="bar"><div><span id="brand">ARENA</span><span id="status">Enter a name to join</span></div><div id="stats"><span id="hp">HP 100</span> &nbsp; <span id="kills">KOs 0</span> &nbsp; <span id="online">1 online</span></div></div>
+    <div id="arena">
+      <canvas id="field" width="900" height="600"></canvas>
+      <div id="roster"><div id="rosterTitle">PLAYERS</div><div id="rosterList"></div></div>
+      <div id="toast"></div>
+      <div id="join"><div id="card"><h1>ARENA</h1><p>Top-down multiplayer shooter</p><input id="name" type="text" maxlength="20" autocomplete="off" placeholder="Your name"><button id="joinButton">Enter Arena</button><div id="instructions"><b>WASD</b> move · <b>Mouse</b> aim<br><b>Hold click or Space</b> to fire<br>Keep the relay popup open while playing.</div></div></div>
+    </div>
+    <div id="footer"><span>Dodge, survive, score knockouts</span><span>WASD · CLICK / SPACE</span></div>
+  </div>
+</div>
+
+<script>var canvas = document.getElementById("field");
+var ctx = canvas.getContext("2d");
+var game = document.getElementById("game");
+var joinBox = document.getElementById("join");
+var nameInput = document.getElementById("name");
+var statusBox = document.getElementById("status");
+var hpBox = document.getElementById("hp");
+var killsBox = document.getElementById("kills");
+var onlineBox = document.getElementById("online");
+var rosterBox = document.getElementById("rosterList");
+var toastBox = document.getElementById("toast");
+var W = 900;
+var H = 600;
+var localDev = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+var RELAY = localDev ? "./p2pRelay.html" : "https://baird101.github.io/RelayWork/p2pRelay.html";
+var RELAY_ORIGIN = localDev ? location.origin : "https://baird101.github.io";
+var currentRoom = "main";
+var signalWindow = null;
+var relayReady = false;
+var joined = false;
+var myName = "";
+var local = { id: "", x: 450, y: 300, angle: 0, hp: 100, kills: 0, color: "#69e0bb" };
+var remotes = [];
+var bullets = [];
+var lobbyUsers = [];
+var walls = [{x:145,y:105,w:120,h:34},{x:635,y:105,w:120,h:34},{x:145,y:461,w:120,h:34},{x:635,y:461,w:120,h:34},{x:350,y:220,w:70,h:48},{x:480,y:332,w:70,h:48},{x:410,y:90,w:80,h:30},{x:410,y:480,w:80,h:30}];
+var colors = ["#69e0bb", "#79b8ff", "#ff8996", "#ffd166", "#c4a1ff", "#ff9b5c", "#83e06b"];
+var keys = {};
+var mouse = { x: 650, y: 300 };
+var firing = false;
+var fireWait = 0;
+var sendWait = 0;
+var shotNumber = 0;
+var invulnerable = 0;
+var deadUntil = 0;
+var lastTime = 0;
+var uiWait = 0;
+function clamp(n, low, high) {
+  return Math.max(low, Math.min(high, n));
+}
+function colorFor(id) {
+  var first = String(id || "a").charCodeAt(0);
+  return colors[first % colors.length];
+}
+function showMessage(text) {
+  toastBox.textContent = text;
+  toastBox.style.opacity = "1";
+  setTimeout(function () { toastBox.style.opacity = "0"; }, 1500);
+}
+function setStatus(text, connected) {
+  statusBox.textContent = text;
+  if (connected) { statusBox.style.color = "#78e2a7"; }
+  else { statusBox.style.color = "#b8c8da"; }
+}
+function getRemote(id) {
+  for (var i = 0; i < remotes.length; i++) {
+    if (remotes[i].id === id) { return remotes[i]; }
+  }
+  return null;
+}
+function removeRemote(id) {
+  for (var i = remotes.length - 1; i >= 0; i--) {
+    if (remotes[i].id === id) { remotes.splice(i, 1); }
+  }
+}
+function blocked(x, y, radius) {
+  if (x < radius || y < radius || x > W - radius || y > H - radius) { return true; }
+  for (var i = 0; i < walls.length; i++) {
+    var wall = walls[i];
+    var px = clamp(x, wall.x, wall.x + wall.w);
+    var py = clamp(y, wall.y, wall.y + wall.h);
+    var dx = x - px;
+    var dy = y - py;
+    if (dx * dx + dy * dy < radius * radius) { return true; }
+  }
+  return false;
+}
+function moveLocal(dx, dy) {
+  if (!blocked(local.x + dx, local.y, 17)) { local.x += dx; }
+  if (!blocked(local.x, local.y + dy, 17)) { local.y += dy; }
+}
+function spawnPoint() {
+  for (var i = 0; i < 80; i++) {
+    var x = 50 + Math.random() * (W - 100);
+    var y = 50 + Math.random() * (H - 100);
+    if (!blocked(x, y, 25)) { return {x:x, y:y}; }
+  }
+  return {x:450, y:300};
+}
+function updateUI() {
+  hpBox.textContent = "HP " + local.hp;
+  killsBox.textContent = "KOs " + local.kills;
+  rosterBox.textContent = "";
+  var count = joined ? 1 : 0;
+  if (joined) { addRosterLine("● " + myName, local.color); }
+  for (var i = 0; i < remotes.length; i++) {
+    count++;
+    addRosterLine("• " + remotes[i].name, remotes[i].color);
+  }
+  if (lobbyUsers.length > count) { count = lobbyUsers.length; }
+  if (count < 1) { count = 1; }
+  onlineBox.textContent = count + " online";
+}
+function addRosterLine(text, color) {
+  var row = document.createElement("div");
+  row.className = "rosterLine";
+  row.style.color = color;
+  row.textContent = text;
+  rosterBox.appendChild(row);
+}
+function postRelay(message) {
+  if (relayReady && signalWindow && !signalWindow.closed) {
+    signalWindow.postMessage(message, RELAY_ORIGIN);
+  }
+}
+function sendName() {
+  postRelay({type:"set_name", room:currentRoom, name:myName});
+}
+function sendPacket(packet) {
+  postRelay({type:"chat_send", room:currentRoom, name:myName, senderId:local.id, text:"ARENA|" + JSON.stringify(packet), timestamp:Date.now()});
+}
+function openRelay(action) {
+  var url = RELAY + "?action=" + encodeURIComponent(action) + "&room=" + encodeURIComponent(currentRoom);
+  signalWindow = window.open(url, "arena-relay", "width=420,height=320");
+  if (!signalWindow) {
+    setStatus("Popup blocked", false);
+    showMessage("Allow popups for this page, then reload.");
+    return false;
+  }
+  return true;
+}
+function closeRelay() {
+  if (signalWindow && !signalWindow.closed) {
+    try { signalWindow.close(); } catch (error) { }
+  }
+  signalWindow = null;
+  relayReady = false;
+}
+function updateLobby(users) {
+  lobbyUsers = users || [];
+  for (var i = remotes.length - 1; i >= 0; i--) {
+    var found = false;
+    for (var j = 0; j < lobbyUsers.length; j++) {
+      if (lobbyUsers[j].peerId === remotes[i].id) { found = true; }
+    }
+    if (lobbyUsers.length && !found) { remotes.splice(i, 1); }
+  }
+  updateUI();
+}
+function receivePacket(msg) {
+  if (!msg || msg.senderId === local.id || typeof msg.text !== "string") { return; }
+  if (msg.text.indexOf("ARENA|") !== 0) { return; }
+  var packet;
+  try { packet = JSON.parse(msg.text.slice(6)); } catch (error) { return; }
+  if (!packet || !packet.kind) { return; }
+  var id = msg.senderId || "";
+  if (packet.kind === "state" && id) {
+    var player = getRemote(id);
+    if (!player) {
+      player = {id:id, x:450, y:300, tx:450, ty:300, angle:0, ta:0, hp:100, kills:0, color:colorFor(id)};
+      remotes.push(player);
+    }
+    player.name = String(msg.name || player.name || "Player").slice(0, 20);
+    player.tx = clamp(Number(packet.x) || 0, 20, W - 20);
+    player.ty = clamp(Number(packet.y) || 0, 20, H - 20);
+    player.ta = Number(packet.angle) || 0;
+    player.hp = clamp(Number(packet.hp), 0, 100);
+    player.kills = Number(packet.kills) || 0;
+    player.last = Date.now();
+  }
+  if (packet.kind === "shot" && id) {
+    var foundShot = false;
+    for (var s = 0; s < bullets.length; s++) {
+      if (bullets[s].id === packet.id) { foundShot = true; }
+    }
+    if (!foundShot) {
+      var angle = Number(packet.angle) || 0;
+      bullets.push({id:packet.id, owner:id, x:Number(packet.x)||0, y:Number(packet.y)||0, vx:Math.cos(angle)*520, vy:Math.sin(angle)*520, life:1.6, color:colorFor(id)});
+    }
+  }
+  if (packet.kind === "hit") {
+    var victim = getRemote(packet.target);
+    if (victim) { victim.hp = clamp(Number(packet.hp), 0, 100); }
+    for (var b = bullets.length - 1; b >= 0; b--) {
+      if (bullets[b].id === packet.bullet) { bullets.splice(b, 1); }
+    }
+    if (packet.dead && packet.killer === local.id) { local.kills++; showMessage("Knockout!"); }
+  }
+  if (packet.kind === "respawn" && id) {
+    var respawned = getRemote(id);
+    if (respawned) {
+      respawned.tx = Number(packet.x) || 450;
+      respawned.ty = Number(packet.y) || 300;
+      respawned.hp = 100;
+    }
+  }
+}
+window.addEventListener("message", function (event) {
+  if (!signalWindow || event.source !== signalWindow || event.origin !== RELAY_ORIGIN) { return; }
+  var msg = event.data || {};
+  if (msg.type === "relay_event" && msg.peerEvent === "user_list") { updateLobby(msg.users || []); return; }
+  if (msg.room && msg.room !== currentRoom) { return; }
+  if (msg.type === "relay_event" && msg.peerEvent === "lobby_exists") {
+    setStatus("Arena found — joining…", false);
+    closeRelay();
+    setTimeout(function () { openRelay("join"); }, 300);
+    return;
+  }
+  if (msg.type === "relay_event" && (msg.peerEvent === "room_created" || msg.peerEvent === "connected")) {
+    relayReady = true;
+    local.id = msg.peerId || "";
+    local.color = colorFor(local.id);
+    setStatus("Connected", true);
+    sendName();
+    sendPacket({kind:"state", x:local.x, y:local.y, angle:local.angle, hp:local.hp, kills:local.kills});
+    showMessage("Connected to the arena.");
+    return;
+  }
+  if (msg.type === "relay_event" && msg.peerEvent === "user_joined") { showMessage((msg.name || "A player") + " joined."); return; }
+  if (msg.type === "relay_event" && msg.peerEvent === "user_left") { removeRemote(msg.peerId); updateUI(); return; }
+  if (msg.type === "relay_event" && msg.peerEvent === "host_left") { setStatus("Host left — rejoin to start a new arena.", false); relayReady = false; return; }
+  if (msg.type === "relay_event" && msg.peerEvent === "error") { setStatus("Relay error", false); showMessage(msg.detail || "Relay error"); return; }
+  if (msg.type === "chat") { receivePacket(msg); }
+});
+function shoot() {
+  if (!joined || fireWait > 0) { return; }
+  var shotId = (local.id || "local") + ":" + Date.now() + ":" + shotNumber;
+  shotNumber++;
+  var x = local.x + Math.cos(local.angle) * 24;
+  var y = local.y + Math.sin(local.angle) * 24;
+  bullets.push({id:shotId, owner:local.id, x:x, y:y, vx:Math.cos(local.angle)*520, vy:Math.sin(local.angle)*520, life:1.6, color:local.color});
+  sendPacket({kind:"shot", id:shotId, x:x, y:y, angle:local.angle});
+  fireWait = 0.24;
+}
+function hitMe(bullet) {
+  var now = Date.now();
+  if (now < invulnerable || now < deadUntil) { return; }
+  local.hp = Math.max(0, local.hp - 25);
+  var dead = local.hp === 0;
+  invulnerable = now + (dead ? 1500 : 550);
+  sendPacket({kind:"hit", target:local.id, hp:local.hp, bullet:bullet.id, killer:bullet.owner, dead:dead});
+  if (dead) {
+    showMessage("Knocked out — respawning…");
+    deadUntil = now + 1500;
+    setTimeout(function () {
+      var spot = spawnPoint();
+      local.x = spot.x;
+      local.y = spot.y;
+      local.hp = 100;
+      deadUntil = 0;
+      invulnerable = Date.now() + 900;
+      sendPacket({kind:"respawn", x:local.x, y:local.y});
+      updateUI();
+    }, 1500);
+  } else { showMessage("Hit!"); }
+}
+function update(dt) {
+  fireWait = Math.max(0, fireWait - dt);
+  sendWait -= dt;
+  uiWait -= dt;
+  var dx = 0;
+  var dy = 0;
+  if (joined) {
+    if (keys.w || keys.ArrowUp) { dy--; }
+    if (keys.s || keys.ArrowDown) { dy++; }
+    if (keys.a || keys.ArrowLeft) { dx--; }
+    if (keys.d || keys.ArrowRight) { dx++; }
+  }
+  var len = Math.sqrt(dx * dx + dy * dy);
+  if (len === 0) { len = 1; }
+  moveLocal(dx / len * 230 * dt, dy / len * 230 * dt);
+  local.angle = Math.atan2(mouse.y - local.y, mouse.x - local.x);
+  if (firing) { shoot(); }
+  for (var r = remotes.length - 1; r >= 0; r--) {
+    var player = remotes[r];
+    if (Date.now() - (player.last || 0) > 12000) { remotes.splice(r, 1); continue; }
+    player.x += (player.tx - player.x) * Math.min(1, dt * 12);
+    player.y += (player.ty - player.y) * Math.min(1, dt * 12);
+    var difference = Math.atan2(Math.sin(player.ta - player.angle), Math.cos(player.ta - player.angle));
+    player.angle += difference * Math.min(1, dt * 12);
+  }
+  for (var i = bullets.length - 1; i >= 0; i--) {
+    var bullet = bullets[i];
+    bullet.x += bullet.vx * dt;
+    bullet.y += bullet.vy * dt;
+    bullet.life -= dt;
+    if (bullet.life <= 0 || blocked(bullet.x, bullet.y, 4)) { bullets.splice(i, 1); continue; }
+    var bx = bullet.x - local.x;
+    var by = bullet.y - local.y;
+    if (bullet.owner && bullet.owner !== local.id && Math.sqrt(bx * bx + by * by) < 21) { hitMe(bullet); bullets.splice(i, 1); }
+  }
+  if (relayReady && joined && sendWait <= 0) {
+    sendPacket({kind:"state", x:local.x, y:local.y, angle:local.angle, hp:local.hp, kills:local.kills});
+    sendWait = 0.12;
+  }
+  if (uiWait <= 0) { updateUI(); uiWait = 0.25; }
+}
+function drawPlayer(player, isLocal) {
+  if (player.hp <= 0) { return; }
+  var now = Date.now();
+  ctx.save();
+  if (isLocal && now < invulnerable && Math.floor(now / 100) % 2 === 0) { ctx.globalAlpha = 0.45; }
+  ctx.translate(player.x, player.y);
+  ctx.rotate(player.angle || 0);
+  ctx.lineCap = "round";
+  ctx.strokeStyle = "#0c141c";
+  ctx.lineWidth = 9;
+  ctx.beginPath(); ctx.moveTo(2,0); ctx.lineTo(29,0); ctx.stroke();
+  ctx.strokeStyle = player.color;
+  ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(4,0); ctx.lineTo(28,0); ctx.stroke();
+  ctx.restore();
+  ctx.save();
+  if (isLocal && now < invulnerable && Math.floor(now / 100) % 2 === 0) { ctx.globalAlpha = 0.45; }
+  ctx.beginPath(); ctx.fillStyle = player.color; ctx.arc(player.x, player.y, 15, 0, Math.PI * 2); ctx.fill();
+  ctx.lineWidth = isLocal ? 3 : 2;
+  ctx.strokeStyle = isLocal ? "#ffffff" : "#0a1118";
+  ctx.stroke();
+  ctx.fillStyle = "rgba(0,0,0,.55)"; ctx.fillRect(player.x - 23, player.y - 30, 46, 5);
+  if (player.hp > 50) { ctx.fillStyle = "#7ce6a8"; }
+  else if (player.hp > 25) { ctx.fillStyle = "#ffd166"; }
+  else { ctx.fillStyle = "#ff6576"; }
+  ctx.fillRect(player.x - 23, player.y - 30, 46 * clamp(player.hp, 0, 100) / 100, 5);
+  ctx.font = "bold 13px Arial"; ctx.textAlign = "center"; ctx.textBaseline = "bottom"; ctx.fillStyle = "#f3f7fc";
+  if (isLocal) { ctx.fillText(myName, player.x, player.y - 34); }
+  else { ctx.fillText(player.name, player.x, player.y - 34); }
+  ctx.restore();
+}
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = "#192b24"; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = "rgba(190,230,200,.07)"; ctx.lineWidth = 1;
+  for (var x = 0; x <= W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (var y = 0; y <= H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  ctx.strokeStyle = "#5ca887"; ctx.lineWidth = 5; ctx.strokeRect(3, 3, W - 6, H - 6);
+  for (var i = 0; i < walls.length; i++) {
+    var wall = walls[i];
+    ctx.fillStyle = "#33483e"; ctx.fillRect(wall.x, wall.y, wall.w, wall.h);
+    ctx.fillStyle = "rgba(255,255,255,.08)"; ctx.fillRect(wall.x + 4, wall.y + 4, wall.w - 8, 5);
+    ctx.strokeStyle = "#536d5e"; ctx.lineWidth = 2; ctx.strokeRect(wall.x + 1, wall.y + 1, wall.w - 2, wall.h - 2);
+  }
+  for (var b = 0; b < bullets.length; b++) {
+    ctx.beginPath(); ctx.fillStyle = bullets[b].color; ctx.shadowColor = bullets[b].color; ctx.shadowBlur = 10;
+    ctx.arc(bullets[b].x, bullets[b].y, 5, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+  }
+  for (var r = 0; r < remotes.length; r++) { drawPlayer(remotes[r], false); }
+  drawPlayer(local, true);
+}
+function setMouse(event) {
+  var rect = canvas.getBoundingClientRect();
+  mouse.x = (event.clientX - rect.left) / rect.width * W;
+  mouse.y = (event.clientY - rect.top) / rect.height * H;
+}
+canvas.addEventListener("mousemove", setMouse);
+canvas.addEventListener("mousedown", function (event) { setMouse(event); firing = true; game.focus(); event.preventDefault(); });
+window.addEventListener("mouseup", function () { firing = false; });
+window.addEventListener("keydown", function (event) {
+  if (event.target === nameInput) { return; }
+  var key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+  if (["w","a","s","d","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].indexOf(key) >= 0) { event.preventDefault(); }
+  keys[key] = true;
+  if (key === " ") { firing = true; }
+});
+window.addEventListener("keyup", function (event) {
+  var key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+  keys[key] = false;
+  if (key === " ") { firing = false; }
+});
+window.addEventListener("blur", function () { keys = {}; firing = false; });
+function enterArena() {
+  var name = nameInput.value.trim();
+  if (!name || joined) { if (!name) { nameInput.focus(); } return; }
+  joined = true;
+  myName = name.slice(0, 20);
+  local.color = colorFor(myName);
+  var spot = spawnPoint();
+  local.x = spot.x; local.y = spot.y;
+  joinBox.style.display = "none";
+  setStatus("Connecting...", false);
+  game.focus();
+  updateUI();
+  openRelay("create");
+}
+document.getElementById("joinButton").addEventListener("click", enterArena);
+nameInput.addEventListener("keydown", function (event) { if (event.key === "Enter") { enterArena(); } });
+function frame(time) {
+  var dt = Math.min(0.05, Math.max(0, (time - lastTime) / 1000 || 0));
+  lastTime = time;
+  update(dt);
+  draw();
+  requestAnimationFrame(frame);
+}
+updateUI();
+draw();
+requestAnimationFrame(frame);</script></body>
+</html>

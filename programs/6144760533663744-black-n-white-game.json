@@ -1,0 +1,133 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-09-21T13:29:03.397902Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_847345921523275843149970",
+    "kaid": "kaid_847345921523275843149970",
+    "nickname": "lemon",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/lemon.dev/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6144760533663744",
+  "imagePath": "/computer-programming/black-n-white-game/6144760533663744/5266442959634432.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgNvmiJT1Cgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n\nBLACK 'N' WHITE\nProject started Sept. 14th, 2024\nBased off of a game from 2 years ago\n\n@CREDITS\nFeedback and testing - Duke @SethCochran11 and ASBackup @ASBackup\n\n@SUBSCRIBE\nWant more content like this? Subscribe to me!\nhttps://www.khanacademy.org/computer-programming/lemon-hub-subpage/5979716894244864\n\n@LEADERBOARD\nSPIN-OFF PROOF IS NEEDED\n\n1. nilan - 10000\n2. BearKirb314 - 9600\n3. Panda15 - 8350\n4. WAHOO-Allwen - 4750\n5. Ace Rogers - 4450\n6. -A--I- - 3300\n7. cwalsh1223 - 3450\n8. Lemon Games - 1500\n8. Pineapples - 1500\n9. Unknown - ?\n10. Unknown - ?\n\n@CATALOG\n\n9/14 -\nStarted project. Basic setup, variables, and player functions.\n9/15 -\nCreated start page.\nFinished player shadow\nAdded cursor\n9/18 -\nAdded bullets\nAdded gun\nAdded enemies\nAdded player shooting\n9/19 -\nAdded enemy shooting\nAdded player health bar\nAdded messages\nAdded transitions\n9/21 -\nAdded dead screen\nRELEASED!\n9/22 -\nAdded loop protector (@dkareh)\n\n**/\n\n\n\n// SETUP \\\\\nsmooth();\nsize(600, 600, P2D);\nnoStroke();\nvar push = pushMatrix;\nvar pop = popMatrix;\n\n// Credit to Daniel @dkareh\n(function(){return this;})().LoopProtector.prototype.leave = function(){};\n\n// Credit to Vexcess (@VXS)\nvar PJSCodeInjector, Reflect = sq.constructor(\"return Reflect\")();PJSCodeInjector.applyInstance = function (o) {return function () {return Reflect.construct(o, arguments);};};\n\n// FONTS \\\\\nvar font = createFont(\"Arial Black\");\ntextFont(font);\ntextAlign(3, 3);\n\n// VARIABLES \\\\\nvar scene = 'home';\n\nvar clicked = false;\nvar shaking = false;\n\nvar keys = {};\nvar mouse = {};\nvar customCursor = {\n    outer: 40,\n    inner: 15,\n    run: function(){\n        cursor(\"none\");\n        pushStyle();\n        strokeWeight(customCursor.inner);\n        stroke(0);\n        point(mouseX, mouseY);\n        \n        strokeWeight(6);\n        fill(0, 0, 0, 0);\n        ellipse(mouseX, mouseY, customCursor.outer, customCursor.outer);\n        \n        if (mouseIsPressed){\n            customCursor.inner = lerp(customCursor.inner, 10, 0.1);\n            customCursor.outer = lerp(customCursor.outer, 30, 0.1);\n        } else {\n            customCursor.inner = lerp(customCursor.inner, 15, 0.1);\n            customCursor.outer = lerp(customCursor.outer, 40, 0.1);\n        }\n        \n        popStyle();\n    },\n};\n\nvar bullets = [];\nvar enemies = [];\nvar particles = [];\nvar positions = ['left', 'top', 'right'];\nvar messages = [\n    {\n        txt: \"Use WASD or arrow keys to move\",\n        y: height/2,\n    },\n    {\n        txt: \"Aim with your mouse,\\nand click to shoot!\",\n        y: height*1.5,\n    },\n    {\n        txt: \"Shoot the enemies\",\n        y: height*2,\n    },\n    {\n        txt: \"Good Luck!\",\n        y: height*2.5,\n    }\n];\n\nvar kills = 0;\nvar time = 0;\nvar maxEnemies = 3;\nvar msgY = 0;\nvar score = 0;\n\n// INTRO VARIABLES \\\\\nvar fonts = [\n    createFont(\"monospace\"),\n    createFont(\"Verdana Italic\")\n];\ntextAlign(3, 3);\n\nvar x1 = -400;\nvar y1 = 800;\nvar introX = 0;\nvar skipped = false;\n\n// MATRIX \\\\\nvar matrix = [];\nvar Matrix = function(){\n    this.x = random(0, width - 20);\n    this.y = random(-600, height);\n    this.alpha = random(0, 255);\n    this.num = round(random(0, 1));\n    \n    this.run = function(){\n        fill(255, 255, 255, this.alpha);\n        textSize(35);\n        text(this.num, this.x, this.y);\n        \n        this.alpha -= 3;\n        \n        if (this.alpha <= 0){\n            this.alpha = 255;\n            this.y += random(20, 40);\n            this.x += random(-40, 40);\n        }\n        if (this.x > width){\n            this.x = random(0, width - 20);\n        }\n        if (this.y > height){\n            this.y = random(-100, 0);\n        }\n    };\n};\n\n// TRANSITIONING \\\\\nvar transition = {\n    x: width/2,\n    img: get(),\n    capture: function(){\n        this.img = get(0, 0, width, height);\n    },\n    run: function(){\n        \n        imageMode(CENTER);\n        image(this.img, this.x, height/2, width, height);\n        this.x = lerp(this.x, -width/2, 0.1);\n        \n    },\n};\n\n// USER EVENTS \\\\\nmouseReleased = function() {\n    clicked = true;\n    mouse[mouseButton] = true;\n};\nkeyPressed = function() {\n    keys[String(key).toLowerCase()] = true;\n    keys[String(keyCode).toLowerCase()] = true;\n};\nkeyReleased = function() {\n    delete keys[String(key).toLowerCase()];\n    delete keys[String(keyCode).toLowerCase()];\n};\n\n// RANDOMIZER \\\\\nfunction randomize(arr){\n    return arr[Math.round(Math.random(0, arr.length)*arr.length)];\n}\n\n// COLLISIONS \\\\\nfunction circCirc(c1, c2){\n    return dist(c1.x, c1.y, c2.x, c2.y) <= c1.r/2 + c2.r/2;\n}\n\n// BACKGROUND \\\\\nvar Background = (function(){\n    background(255);\n    \n    pushStyle();\n    for (var i = 0; i < height; i ++){\n        var clr1 = color(140, 140, 140);\n        var clr2 = color(194, 194, 194);\n        \n        stroke(lerpColor(clr1, clr2, i/height));\n        line(0, i, width, i);\n    }\n    popStyle();\n    \n    return get(0, 0, 600, 600);\n})();\n\n// THUMBNAIL \\\\\nvar Thumbnail = (function(){\n    background(255);\n    \n    fill(0);\n    \n    rect(0, height/2, width, height/2);\n    textSize(130);\n    text(\"BLACK\", width/2, height/4);\n    text(\"'N'\", width/2, height/2);\n    \n    push();\n            \n        // Body\n        fill(0);\n        ellipse(300, -20, 200, 200);\n            \n        // Eyes\n        pushStyle();\n        stroke(255);\n        strokeWeight(25);\n        line(270, 30, 270, -20);\n        line(330, 30, 330, -20);\n        \n        popStyle();\n    pop();\n    \n    var black = get(0, 0, 600, 300);\n    \n    fill(255);\n    text(\"WHITE\", width/2, height - height/4);\n    text(\"'N'\", width/2, height/2);\n    \n    push();\n            \n        // Body\n        fill(255);\n        ellipse(300, 620, 200, 200);\n            \n        // Eyes\n        pushStyle();\n        stroke(0);\n        strokeWeight(25);\n        line(270, 570, 270, 620);\n        line(330, 570, 330, 620);\n        \n        popStyle();\n    pop();\n    \n    var white = get(0, 300, 600, 300);\n    \n    background(255);\n    image(black, 0, 0);\n    image(white, 0, 300);\n    \n    \n    return get();\n})();\n\n// PARTICLES \\\\\nfunction Particle(x, y){\n    this.x = x;\n    this.y = y;\n    this.v = {\n        x: random(-3, 3),\n        y: random(-3, 3),\n    };\n    this.alpha = 255;\n    this.dead = false;\n    \n    this.run = function() {\n        this.x += this.v.x;\n        this.y += this.v.y;\n        this.alpha -= 5;\n        \n        pushStyle();\n        \n            strokeWeight(5);\n            stroke(0, 0, 0, this.alpha);\n            point(this.x, this.y);\n        \n        popStyle();\n        \n        if (this.x < 0 || this.x > width ||\n            this.y < 0 || this.y > height ||\n            this.alpha < 0){\n                this.dead = true;\n            }\n    };    \n}\n\n// BULLETS \\\\\nfunction Bullet(x, y, angle){\n    this.x = x;\n    this.y = y;\n    this.r = 20;\n    this.angle = angle;\n    this.dead = false;\n    \n    this.run = function() {\n        push();\n        translate(this.x, this.y);\n        rotate(this.angle);\n            pushStyle();\n                stroke(0);\n                strokeWeight(this.r);\n                point(0, 0);\n            popStyle();\n        pop();\n        \n        this.x += cos(this.angle) * 5;\n        this.y += sin(this.angle) * 5;\n        \n        if (this.dead){\n            for (var i = 0; i < 8; i ++){\n                particles.push(new Particle(this.x, this.y));\n            }\n        }\n    };\n}\n\n// PLAYER \\\\\nfunction Player(x, y){\n    this.x = x;\n    this.y = y;\n    this.r = 90;\n    this.angle = 0;\n    this.shootAngle = 0;\n    this.splats = [];\n    \n    this.health = 100;\n    this.dead = false;\n    \n    this.v = {\n        x: 0,\n        y: 0,\n    };\n    this.grav = 0.3;\n    this.jumping = false;\n    \n    this.draw = function() {\n        // Aim\n        this.shootAngle = atan2(mouseY - this.y, mouseX - this.x);\n\n        // Shadow\n        fill(150, 150, 150, 100);\n        ellipse(this.x, 556, this.r+(this.y/10)-50, this.r/4);\n        \n        push();\n        translate(this.x, this.y);\n        rotate(this.angle);\n            \n            // Body\n            fill(255);\n            ellipse(0, 0, this.r, this.r);\n            \n            // Eyes\n            pushStyle();\n                stroke(0);\n                strokeWeight(10);\n                line(-15, 10, -15, -10);\n                line(15, 10, 15, -10);\n                \n            popStyle();\n            \n            \n        pop();\n        push();\n        translate(this.x, this.y);\n        rotate(this.shootAngle);\n            pushStyle();\n                // Gun\n                stroke(255);\n                strokeWeight(20);\n                \n                line(60, 0,100, 0);\n            popStyle();\n        \n        pop();\n        \n        pushStyle();\n            // Health Bar\n            fill(255, 0, 0);\n            strokeWeight(20);\n            rect(this.x-51, this.y-75, 100, 20, 50);\n            \n            fill(0, 255, 0);\n            rect(this.x-51, this.y-75, this.health, 20, 50);\n        popStyle();\n    };\n    this.move = function() {\n        this.x = constrain(this.x, this.r/2, width - this.r/2);\n        \n        // X Movement {\n        if (keys.d || keys[RIGHT]){\n            this.angle += 5;\n            this.v.x = 5;\n        } else if (keys.a || keys[LEFT]){\n            this.angle += -5;\n            this.v.x = -5;\n        } else {\n            this.v.x = 0;\n            this.angle = lerp(this.angle, round(this.angle/180)*180, 0.1);\n        }\n        this.x += this.v.x;\n        // }\n        // Y Movement {\n        if ((keys.w || keys[UP]) & !this.jumping){\n            this.v.y = -10;\n            this.jumping = true;\n        }\n        if ((keys.s || keys[DOWN]) & this.jumping){\n            this.grav = 1.3;\n        } else {\n            this.grav = 0.3;\n        }\n        this.y += this.v.y;\n        this.v.y += this.grav;\n        \n        if (this.y >= 510){\n            this.jumping = false;\n            this.y = 510;\n            this.vy = 0;\n        }\n        // }\n        for (var i = bullets.length; i --;){\n            if (circCirc(this, bullets[i])){\n                this.health -= 10;\n                bullets[i].dead = true;\n            }\n        }\n        this.shoot();\n        \n        // Heal\n        if (time % 100 === 50 && this.health < 100){\n            this.health += 2;\n        }\n        this.health = constrain(this.health, 0, 100);\n        \n        // Die\n        if (this.health <= 0){\n            transition.x = width/2;\n            transition.capture();\n            this.dead = true;\n            scene = 'dead';\n        }\n    };\n    this.shoot = function(){\n        if (mouse[LEFT]){\n            bullets.push(new Bullet(this.x + cos(this.shootAngle)*100, this.y + sin(this.shootAngle)*100, this.shootAngle));\n        }\n    };\n    this.run = function() {\n        this.draw();\n        this.move();\n    };\n}\nvar player = new Player(width/2, 510);\n\n// ENEMIES \\\\\nfunction Enemy(position){\n    this.setX = 0;\n    this.setY = 0;\n    this.r = 90;\n    this.angle = 0;\n    this.reload = 70;\n    \n    this.pos = position;\n    this.canSpawn = false;\n    this.health = 100;\n    this.dead = false;\n    \n    switch (this.pos) {\n        case 'left':\n            this.setX = 0;\n            this.setY = random(45, 500);\n        break;\n        case 'right':\n            this.setX = 690;\n            this.setY = random(45, 500);\n        break;\n        case 'top':\n            this.setX = random(45, 600);\n            this.setY = 0;\n        break;\n    }\n\n    this.x = this.setX - this.r/2;\n    this.y = this.setY - this.r/2;\n    \n    this.draw = function() {\n        fill(0);\n        push();\n        translate(this.x, this.y);\n            \n            // Body\n            fill(0);\n            ellipse(0, 0, this.r, this.r);\n            \n            // Eyes\n            pushStyle();\n                stroke(255);\n                strokeWeight(10);\n                line(-15, 10, -15, -10);\n                line(15, 10, 15, -10);\n            popStyle();\n            \n        rotate(this.angle);\n            // Gun\n            pushStyle();\n                stroke(0);\n                strokeWeight(20);\n                \n                line(60, 0,  100, 0);\n            popStyle();\n        pop();\n        \n        if (this.pos === 'top'){\n            pushStyle();\n                // Health Bar\n                fill(255, 0, 0);\n                strokeWeight(20);\n                rect(this.x-51, this.y+35, 100, 20, 50);\n                \n                fill(0, 255, 0);\n                rect(this.x-51, this.y+35, this.health, 20, 50);\n            popStyle();\n        } else {\n            \n            // Health Bar\n            fill(255, 0, 0);\n            strokeWeight(20);\n            rect(this.x + (this.pos === 'right' ? -65 : 65), this.y - 45, 20, 100, 50);\n            \n            fill(0, 255, 0);\n            rect(this.x + (this.pos === 'right' ? -65 : 65), this.y - 45 + (100 - this.health), 20, this.health, 50);\n        }\n        \n    };\n    this.move = function() {\n        this.angle = atan2(player.y - this.y, player.x - this.x);\n        \n        if (this.pos === 'left'){\n            this.x = lerp(this.x, 10, 0.1);\n        } else if (this.pos === 'top'){\n            this.y = lerp(this.y, 7, 0.1);\n        } else if (this.pos === 'right'){\n            this.x = lerp(this.x, 590, 0.1);\n        }\n        \n        for (var i = bullets.length; i --;){\n            if (circCirc(this, bullets[i])){\n                this.health -= 20;\n                bullets[i].dead = true;\n            }\n        }\n        \n        if (this.health <= 0){ // KILL THEM\n            score += 50;\n            this.dead = true;\n        }\n        if (this.x < 0){\n            this.x = 45;\n        }\n        \n        this.shoot();\n        \n    };\n    this.shoot = function() {\n        if (this.reload <= 0){\n            bullets.push(new Bullet(this.x + cos(this.angle)*100, this.y + sin(this.angle)*100, this.angle));\n            this.reload = 70;\n        }\n        this.reload --;\n    };\n    this.run = function() {\n        this.draw();\n        this.move();\n    };\n}\n\n// INTRO \\\\\nfunction intro(){\n    push();\n        pushStyle();\n        translate(introX, 0);\n        \n        // BACKGROUND \\\\\n        for (var i = 0; i < width; i ++){\n            var color1 = color(255, 247, 0);\n            var color2 = color(255, 183, 0);\n            \n            stroke(lerpColor(color1, color2, i/height));\n            line(i, 0, i, height);\n        }\n        \n        // MATRIX \\\\\n        textFont(fonts[0]);\n        for (var i = 0; i < 300; i ++){\n            matrix.push(new Matrix());\n            matrix[i].run();\n        }\n        \n        // ANIMATIONS \\\\\n        x1 = lerp(x1, width/2, 0.1);\n        y1 = lerp(y1, height/2 + 100, 0.1);\n        \n        if (frameCount > 220 || skipped){\n            introX = lerp(introX, -800, 0.05);\n            if (introX < -590){\n                matrix = [];\n            }\n        }\n        \n        if (frameCount < 250){\n            // MAIN TEXT \\\\\n            fill(255);\n            textFont(fonts[1]);\n            textSize(228);\n            text(\"LG\", x1, height/2 - 50);\n            \n            textSize(66);\n            text(\"Presents...\", width/2, y1);\n            \n            if (clicked){\n                skipped = true;\n            }\n        }\n        popStyle();\n    pop();\n}\n\n// DRAW \\\\\nvar scenes = {\n    home: function(){\n        fill(0);\n        textSize(100);\n        text(\"BLACK\", width/2, 100);\n        \n        fill(135, 132, 135);\n        text(\"'N'\", width/2, 200);\n        \n        fill(255);\n        text(\"WHITE\", width/2, height/2);\n        \n        fill(255, 255, 255, 150+sin(frameCount*5)*50);\n        textSize(30);\n        text(\"Click Anywhere To Start\", width/2, 450);\n        \n        if (clicked & frameCount > 200){\n            transition.capture();\n            scene = 'game';\n        }\n    },\n    game: function(){\n        // GROUND \\\\\n        fill(255);\n        rect(0, 545, width, height);\n        \n        // Run enemy functions\n        for (var e = enemies.length; e --;){\n            enemies[e].run();\n            \n            if (enemies[e].dead){\n                enemies.splice(e, 1);\n            }\n        }\n        \n        // Run particle functions\n        for (var p = particles.length; p --;){\n            particles[p].run();\n            \n            if (particles[p].dead){\n                particles.splice(p, 1);\n            }\n        }\n        \n        // Run bullet functions\n        for (var b = bullets.length; b --;){\n            var bullet = bullets[b];\n            bullet.run();\n            \n            if (bullet.dead){\n                bullets.splice(b, 1);\n            }\n            // Delete bullets\n            if (bullet.x < 0 || bullet.x > width + bullet.r ||\n                bullet.y < 0 || bullet.y > 500 + bullet.r*2){\n                    bullet.dead = true;\n                }\n        }\n        \n        // Play messages\n        for (var i in messages){\n            \n            fill(255, 255, 255, 200);\n            textSize(30);\n            text(messages[i].txt, width/2, messages[i].y);\n            \n            if (time > 200){\n                messages[0].y = lerp(messages[0].y, -370, 0.01);\n                messages[1].y = lerp(messages[1].y, 300, 0.01);\n            }\n            if (time > 400){\n                messages[1].y = lerp(messages[1].y, -370, 0.01);\n                messages[2].y = lerp(messages[2].y, 300, 0.01);\n            }\n            if (time > 600){\n                messages[2].y = lerp(messages[2].y, -370, 0.01);\n                messages[3].y = lerp(messages[3].y, 300, 0.01);\n            }\n            if (time > 800){\n                messages[3].y = lerp(messages[1].y, -370, 0.01);\n            }\n        }\n        \n        // Run player functions\n        player.run();\n        \n        // Adjust number of eneimes based on time\n        if (enemies.length < maxEnemies & time > 600){\n            if (time % 180 === 90){\n                enemies.push(new Enemy(randomize(positions)));\n            }\n        }\n        \n        // Increase score over time\n        if (time > 600 & time % 1000 === 1000){\n            score += 100;\n        }\n        \n        // Display game info\n        fill(0);\n        textSize(25);\n        text(\"SCORE: \" + score, 90, 570);\n        \n        pushStyle();\n            textSize(25);\n            text(\"HP: \" + player.health, 510, 570);\n        popStyle();\n        \n        transition.run();\n        \n        time ++;\n    },\n    dead: function(){\n        fill(255);\n        textSize(80);\n        text(\"lol u died\", width/2, 100);\n        textSize(20);\n        text(\"but you got a score of \" + score + \"\\n... that's good... i guess...\", width/2, 203);\n        \n        pushMatrix();\n        rectMode(CENTER);\n        translate(width/2, height/2 + 100);\n        rotate(13);\n        \n        fill(255);\n        rect(0, 0, 250, 250, 10);\n        \n        image(transition.img, 0, 0, 200, 200);\n        \n        popMatrix();\n        \n        transition.run();\n        \n        fill(255, 255, 255, 150+sin(frameCount*5)*50);\n        textSize(30);\n        text(\"Click Here To Restart\", width/2, 570);\n        \n        if (clicked && mouseY > 560){\n            Program.restart(); // Inefficient, i know\n        }\n    },\n};\ndraw = function() {\n    background(199, 199, 199);\n    imageMode(CENTER);\n    image(Background, width/2, height/2, width, height);\n    \n    scenes[scene]();\n    \n    resetMatrix();\n    \n    customCursor.run();\n        \n    intro();\n    \n    if (keys['`']){\n        image(Thumbnail, width/2, height/2, width, height);\n    }\n    \n    mouse[mouseButton] = false;\n    \n};",
+    "configVersion": 0,
+    "created": "2024-09-24T20:42:31.790359Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        82,
+        106
+      ],
+      [
+        112,
+        129
+      ],
+      [
+        151,
+        176
+      ],
+      [
+        179,
+        192
+      ],
+      [
+        195,
+        198
+      ],
+      [
+        199,
+        202
+      ],
+      [
+        203,
+        206
+      ],
+      [
+        209,
+        211
+      ],
+      [
+        214,
+        216
+      ],
+      [
+        219,
+        233
+      ],
+      [
+        236,
+        292
+      ],
+      [
+        295,
+        324
+      ],
+      [
+        327,
+        354
+      ],
+      [
+        357,
+        491
+      ],
+      [
+        495,
+        614
+      ],
+      [
+        617,
+        665
+      ],
+      [
+        668,
+        809
+      ],
+      [
+        810,
+        829
+      ]
+    ],
+    "id": "5266442959634432"
+  },
+  "slug": "black-n-white-game",
+  "spinoffCount": 4,
+  "sumVotesIncremented": 61,
+  "title": "Black 'n' White [GAME]",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Black 'n' White [GAME]",
+  "upVoted": false,
+  "url": "/computer-programming/black-n-white-game/6144760533663744",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

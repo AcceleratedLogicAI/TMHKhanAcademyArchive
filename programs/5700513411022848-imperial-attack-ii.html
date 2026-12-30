@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+
+<!--
+
+Credits:
+- Menu and graphics by StrikingJedi.
+- Shooting functionality and star drawing by Joey Scarpa.
+- Program exported to HTML using the KA Project Exporter by @MushyAvocado
+https://www.khanacademy.org/computer-programming/ka-project-exporter/5195486791385088
+
+-->
+
+
+
+<html>
+    <head>
+    	<meta charset="utf-8">
+    	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    	<title>Imperial Attack II</title>
+    	<link href="style.css" rel="stylesheet" type="text/css" />
+    	<style>
+            :root {
+            	--background-color: #000000;
+            }
+            
+            html, body, #wrapper {
+            	overflow: hidden;
+            	width: 100%;
+                height: 100%;
+            	margin: 0px;
+            	padding: 0px;
+                width: calc(100% + 1px);
+            }
+            
+            body {
+                background-color: var(--background-color);
+            }
+            
+            
+            canvas {
+            	width: fit-content;
+            	height: fit-content;
+            }
+            
+            canvas:focus {
+            	outline: none;
+            }
+            
+            /* Automatically fits to the remaining height and centers the canvas it contains */
+            #wrapper {
+            	padding: 0px;
+            	margin: 0px;
+            	display: flex;
+            	justify-content: center;
+            	align-items: center;
+            	width: 100%;
+            }
+        </style>    	
+    </head>
+    
+    <body id="wrapper">
+        <!-- Canvases with a class of "sketch" are applied to the program in the order importPJS() is called. -->
+        <canvas class="sketch"></canvas>
+    	<!-- Load the PJS library -->
+    	<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/Khan/processing-js@master/processing.js"></script>
+    	<!-- The exporter script must be loaded before the program script -->
+    	<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/Mushy-Avocado/KA-exporter@main/exporter.js"></script>
+    	<!-- Run Khan Academy program and import PJS -->
+    	<script src="sketch.js"></script>
+    	<script>
+    	    
+    	    function program() {
+    	        
+    	        title("Imperial Attack II");
+    	        size(400, 600);
+    	    	
+    	    	
+    	    	var tday;
+    	    	var days;
+    	    	var thour;
+    	    	var hours;
+    	    	var tmin;
+    	    	var mins;
+    	    	var tsec;
+    	    	var secs;
+    	    	
+    	    	// Menu functionality
+    	    	var scene = 0;
+    	    	// General layout
+    	    	var graphicsX = 200;
+    	    	var buttonY = 250;
+    	    	var fighterY = 540;
+    	    	var titleSize = 40;
+    	    	var headingSize = 25;
+    	    	var bodySize = 16;
+    	    	var title = createFont("Impact");
+    	    	var font = createFont("monospace");
+    	    	
+    	    	// Game
+    	    	var lose = false;
+    	    	// Key movement
+    	    	var keys = [];
+    	    	// Shooting functionality
+    	    	var lsx = false;
+    	    	var bulletSpeed =5;
+    	    	var bullets=[]; 
+    	    	var targets=[]; 
+    	    	var targetNUM = 5000; 
+    	    	var maxTargets = 3; 
+    	    	var score = 0;
+    	    	var targetMotion = 0.5;
+    	    	var rX; var rY;
+    	    	// Star functionality
+    	    	var starX = [];
+    	    	var starY = [];
+    	    	var starX2 = [];
+    	    	var starY2 = [];
+    	    	// Enemy position
+    	    	var xPos = 360;
+    	    	var yPos = 390;
+    	    	var x = xPos;
+    	    	var z = 330;
+    	    	var z2 = yPos;
+    	    	var x3 = 220;
+    	    	
+    	    	
+    	    	
+    	    	// Shooting functionality (Joey Scarpa)
+    	    	keyPressed = function(){
+    	    	    keys[keyCode]=true;
+    	    	}; 
+    	    	keyReleased = function(){
+    	    	    keys[keyCode]=false;
+    	    	};
+    	    	var updateBullets = function(b){
+    	    	     if(lose === false){
+    	    	    for (var i = 0; i < b.length; i += 1){
+    	    	      
+    	    	        if(b[i].y < -400){ 
+    	    	            b.splice(i, 1);
+    	    	          
+    	    	        }
+    	    	        else{
+    	    	            b[i].y -= bulletSpeed; 
+    	    	        }
+    	    	    }
+    	    	     }
+    	    	};
+    	    	var updateTargetsY = function(b){
+    	    	    for (var i = 0; i < b.length; i += 1){
+    	    	       
+    	    	        if(b[i].y > 600){ 
+    	    	            b.splice(i, 1); 
+    	    	             fill(255, 0, 0);
+    	    	             lose = true;
+    	    	    
+    	    	        }
+    	    	            
+    	    	             
+    	    	             
+    	    	    
+    	    	    
+    	    	    else{
+    	    	            b[i].y += targetMotion; 
+    	    	        }
+    	    	    }
+    	    	};
+    	    	var createTarget = function(){
+    	    	    
+    	    	    rX =  random(50, 350); 
+    	    	    rY = random(0, 0);
+    	    	   
+    	    	    targets.push({
+    	    	        x:rX,
+    	    	        y:rY,
+    	    	        width: 20,
+    	    	        height: 20
+    	    	    });
+    	    	};
+    	    	var updateTargets = function(b){
+    	    	    if (bullets.length){
+    	    	       
+    	    	        for (var i = 0; i < b.length; i++){
+    	    	            
+    	    	            for (var j = 0; j < bullets.length; j++){
+    	    	            if (bullets[j].x > (b[i].x - (b[i].width / 2)) && 
+    	    	            bullets[j].x < (b[i].x  + b[i].width ) && 
+    	    	            bullets[j].y > b[i].y  - (b[i].height / 2) && 
+    	    	            bullets[j].y < (b[i].y  + b[i].height) ){
+    	    	                    score++;
+    	    	                    targetNUM--;
+    	    	                    playSound(getSound("retro/boom2"));
+    	    	                        b.splice(i, 1);
+    	    	                        break;
+    	    	               
+    	    	                }
+    	    	                           
+    	    	            }
+    	    	        }
+    	    	    }
+    	    	};
+    	    	var drawTargets = function(b){
+    	    	   
+    	    	    for (var i = 0; i < b.length; i++){ 
+    	    	    fill(66, 65, 66);
+    	    	    stroke(60, 60, 60);
+    	    	    ellipse(b[i].x, b[i].y, b[i].width, b[i].height);
+    	    	    
+    	    	    
+    	    	    line(b[i].x, b[i].y, b[i].x+20,b[i].y);
+    	    	    line(b[i].x, b[i].y, b[i].x-20,b[i].y); 
+    	    	    rect(b[i].x+15, b[i].y-10, 5,20);
+    	    	    rect(b[i].x-20, b[i].y-10, 5,20);
+    	    	    }
+    	    	};
+    	    	var drawBullets = function(b){
+    	    	    
+    	    	    if(lose === false){
+    	    	        strokeWeight (1);
+    	    	        stroke(255, 0, 0);
+    	    	        fill(255, 255, 0);  
+    	    	        
+    	    	        for (var i = 0; i < b.length; i += 1){
+    	    	        fill(255, 0,0);
+    	    	        ellipse(b[i].x, b[i].y, 1, 10);
+    	    	        }
+    	    	        
+    	    	    }
+    	    	};
+    	    	
+    	    	// Star drawing (Joey Scarpa)
+    	    	for (var i = 0; i < 60; i++) {
+    	    	    starX.push(random(0,height));
+    	    	    starY.push(random(0, height));
+    	    	}
+    	    	for (var i = 0; i < 60; i++) {
+    	    	    starX2.push(random(0,height));
+    	    	    starY2.push(random(0, height));
+    	    	}
+    	    	var stars = function() {
+    	    	    for (var i = 0; i < starX.length; i++) {
+    	    	        noStroke();
+    	    	        fill(255, 255, 255);
+    	    	        ellipse(starX[i], starY[i], 2, 2);
+    	    	        
+    	    	        if (starY[i] > 400) {
+    	    	            starY[i] = -20;
+    	    	            starX[i] = random(0,width);
+    	    	        }
+    	    	    }
+    	    	    for (var i = 0; i < starX2.length; i++) {
+    	    	        noStroke();
+    	    	        fill(255, 255, 255);
+    	    	        ellipse(starX2[i], starY2[i], 1, 1);
+    	    	        
+    	    	        
+    	    	    }
+    	    	};
+    	    	
+    	    	// Button functionality
+    	    	var button = function(y, buttonText, sceneChange, buttonWidth) {
+    	    	    
+    	    	    rectMode(CENTER);
+    	    	    fill(255);
+    	    	    rect(graphicsX, y, buttonWidth, 30, 7);
+    	    	    fill(0, 0, 255);
+    	    	    textAlign(CENTER, CENTER);
+    	    	    textFont(font, 17);
+    	    	    text(buttonText, graphicsX, y);
+    	    	    
+    	    	    if (mouseX > graphicsX-buttonWidth/2 && mouseX < graphicsX+buttonWidth/2 & mouseY > y-15 && mouseY < y+15) {
+    	    	        
+    	    	    fill(0, 94, 255);
+    	    	    rect(graphicsX, y, buttonWidth, 30, 7);
+    	    	    fill(255);
+    	    	    text(buttonText, graphicsX, y);
+    	    	    
+    	    	    
+    	    	    }
+    	    	    
+    	    	    if (mouseIsPressed && mouseX > graphicsX-125 && mouseX < graphicsX+125 & mouseY > y-15 && mouseY < y+15) {
+    	    	        
+    	    	        scene = sceneChange;
+    	    	        
+    	    	    }
+    	    	    
+    	    	    rectMode(LEFT);
+    	    	    
+    	    	};
+    	    	
+    	    	
+    	    	
+    	    	// Scenes
+    	    	var menu = function() {
+    	    	
+    	    	    noStroke();
+    	    	    background(0);
+    	    	    rectMode(LEFT);
+    	    	    textAlign(CENTER, CENTER);
+    	    	    
+    	    	    fill(0, 0, 255);
+    	    	    textFont(title, titleSize);
+    	    	    text("Imperial Attack II", 200, 100); // Title
+    	    	    
+    	    	    button(buttonY, "Play", 1, 250);
+    	    	    button(buttonY+45, "Mission", 2, 250);
+    	    	    button(buttonY+90, "Leaderboard", 3, 250);
+    	    	    
+    	    	    // X-wing fighter
+    	    	    fill(255, 0, 0);
+    	    	    triangle(graphicsX, fighterY-25, graphicsX-5, fighterY, graphicsX+5, fighterY); // Front tip
+    	    	    fill(0, 0, 0);
+    	    	    triangle(graphicsX, fighterY-25, graphicsX-5, fighterY-15, graphicsX+5, fighterY-15); // Rounds fighter tip
+    	    	    fill(255);
+    	    	    rect(graphicsX-20, fighterY+30, 40, 5); // Wings
+    	    	    fill(255, 0, 0);
+    	    	    rect(graphicsX-5, fighterY, 10, 35); // Body
+    	    	    fill(84, 77, 77, 170);
+    	    	    rectMode(CENTER);
+    	    	    rect(graphicsX, fighterY+25, 7, 20, 2); // Cockpit
+    	    	    fill(255);
+    	    	    stroke(255, 255, 255);
+    	    	    line(graphicsX-20, fighterY+35, graphicsX-20, fighterY+20); // left front gun
+    	    	    line(graphicsX+20, fighterY+35, graphicsX+20, fighterY+20); // right front gun
+    	    	    fill(255, 0, 0);
+    	    	    noStroke();
+    	    	    fill(156, 142, 142);
+    	    	    rect(graphicsX+7, fighterY+30, 5, 20, 3); // Right engine
+    	    	    rect(graphicsX-7, fighterY+30, 5, 20, 3); // Left engine
+    	    	    fill(255, 111, 0);
+    	    	    triangle(graphicsX-7, random(fighterY+45, fighterY+50), graphicsX-4, fighterY+40, graphicsX-9, fighterY+40); // Left engine orange flame
+    	    	    triangle(graphicsX+7, random(fighterY+45, fighterY+50), graphicsX+10, fighterY+40, graphicsX+5, fighterY+40); // Right engine orange flame
+    	    	    fill(255, 213, 0);
+    	    	    triangle(graphicsX-7, random(fighterY+42, fighterY+44), graphicsX-5, fighterY+40, graphicsX-8, fighterY+40); // Left engine yellow flame
+    	    	    triangle(graphicsX+7, random(fighterY+42, fighterY+44), graphicsX+9, fighterY+40, graphicsX+6, fighterY+40); // Right engine yellow flame
+    	    	    
+    	    	};
+    	    	var play = function(){
+    	    	        
+    	    	        background(0, 0, 0);
+    	    	        rectMode(LEFT);
+    	    	        
+    	    	        mousePressed = function(){ 
+    	    	            
+    	    	            if (scene === 1) {
+    	    	                
+    	    	                bullets.push({  
+    	    	                x:mouseX-20,
+    	    	                y:580
+    	    	            });
+    	    	                bullets.push({  
+    	    	                x:mouseX+20,
+    	    	                y:580
+    	    	            });
+    	    	                playSound(getSound("retro/laser1"));
+    	    	                
+    	    	            }
+    	    	            
+    	    	        };
+    	    	        
+    	    	        
+    	    	        if (targetNUM > 0){
+    	    	            updateBullets(bullets);
+    	    	            updateTargets(targets);
+    	    	            updateTargetsY(targets);
+    	    	        
+    	    	        }
+    	    	            
+    	    	            drawBullets(bullets);
+    	    	            if (targetNUM > 0){
+    	    	              
+    	    	                if (targetNUM > 1){ 
+    	    	                    if (targets.length < maxTargets){
+    	    	                    createTarget();
+    	    	                    }
+    	    	                }
+    	    	            
+    	    	                    
+    	    	            } else {
+    	    	            fill (255, 0, 0); 
+    	    	            textFont(font, 52);
+    	    	            text("YOU WIN!", 96, 200);
+    	    	          
+    	    	        }
+    	    	        
+    	    	        drawTargets(targets);
+    	    	        noStroke(); 
+    	    	        fill(100, 0, 200);
+    	    	        
+    	    	        // Fighter
+    	    	        fill(255, 0, 0);
+    	    	        triangle(mouseX, fighterY-25, mouseX-5, fighterY, mouseX+5, fighterY); // Front tip
+    	    	        fill(0, 0, 0);
+    	    	        triangle(mouseX, fighterY-25, mouseX-5, fighterY-15, mouseX+5, fighterY-15); // Rounds fighter tip
+    	    	        noStroke();
+    	    	        fill(255);
+    	    	        rect(mouseX-20, fighterY+30, 40, 5); // Wings
+    	    	        fill(255, 0, 0);
+    	    	        rect(mouseX-5, fighterY, 10, 35); // Body
+    	    	        fill(84, 77, 77, 170);
+    	    	        rect(mouseX-3, fighterY+15, 7, 20, 2); // Cockpit
+    	    	        noStroke();
+    	    	        fill(156, 142, 142);
+    	    	        rect(mouseX+5, fighterY+20, 5, 20, 3); // Right engine
+    	    	        rect(mouseX-9, fighterY+20, 5, 20, 3); // Left engine
+    	    	        fill(255);
+    	    	        stroke(255, 255, 255);
+    	    	        line(mouseX-20, fighterY+35, mouseX-20, fighterY+20); // left front gun
+    	    	        line(mouseX+20, fighterY+35, mouseX+20, fighterY+20); // right front gun
+    	    	        noStroke();
+    	    	        fill(255, 111, 0);
+    	    	        triangle(mouseX-7, random(fighterY+45, fighterY+50), mouseX-4, fighterY+40, mouseX-9, fighterY+40); // Left engine flame
+    	    	        triangle(mouseX+7, random(fighterY+45, fighterY+50), mouseX+10, fighterY+40, mouseX+5, fighterY+40); // Right engine flame
+    	    	        fill(255, 213, 0);
+    	    	    triangle(mouseX-7, random(fighterY+42, fighterY+44), mouseX-5, fighterY+40, mouseX-8, fighterY+40); // Left engine yellow flame
+    	    	    triangle(mouseX+7, random(fighterY+42, fighterY+44), mouseX+9, fighterY+40, mouseX+6, fighterY+40); // Right engine yellow flame
+    	    	        
+    	    	        fill(0, 0, 0);
+    	    	        
+    	    	        stars(); 
+    	    	        textFont(font, 20);
+    	    	        fill(255, 0, 0);
+    	    	        
+    	    	        var deathStarY = 40;
+    	    	        
+    	    	        // Death star
+    	    	        strokeWeight(2);
+    	    	        fill(59, 57, 59);
+    	    	        stroke(35, 35, 35);
+    	    	        ellipse(graphicsX, deathStarY, 60, 60); // Main body
+    	    	        fill(0);
+    	    	        noFill();
+    	    	        arc(graphicsX, deathStarY-3, 60, 33, 0, 180); // Center line
+    	    	        fill(80, 80, 80);
+    	    	        strokeWeight(1);
+    	    	        stroke(46, 44, 44);
+    	    	        ellipse(graphicsX+8, deathStarY-8, 17, 17); // Reactor
+    	    	        
+    	    	        // Score
+    	    	        fill(255, 0, 0);
+    	    	        textAlign(LEFT, LEFT);
+    	    	        text("Score:", 18, 40);
+    	    	        text(score, 93, 40);
+    	    	        
+    	    	        // To switch to key controls instead of mouse
+    	    	        /*
+    	    	        if (keys[LEFT] || keys[65]) {
+    	    	            
+    	    	            xPos -= 6;
+    	    	
+    	    	        }
+    	    	        if (keys[RIGHT] || keys[68]) {
+    	    	        xPos += 6;
+    	    	        
+    	    	        } 
+    	    	        if (keys[UP] || keys[87]) {
+    	    	            
+    	    	            yPos -= 6;
+    	    	        }
+    	    	        if (keys[DOWN] || keys[83]) {
+    	    	            
+    	    	            yPos += 6;
+    	    	        }
+    	    	        */
+    	    	        
+    	    	        if (score >= 50) {
+    	    	        targetMotion = score/60;
+    	    	        } else if (score > 0 && score < 100) {
+    	    	            targetMotion= 0.5;
+    	    	            
+    	    	        }
+    	    	        if (lose === true) {
+    	    	            
+    	    	            background(25, 52, 140);
+    	    	            // background(0, 149, 255);
+    	    	            fill(255);
+    	    	            textSize(titleSize);
+    	    	            textAlign(CENTER, CENTER);
+    	    	            text("Mission Failed", 200, 258);
+    	    	            textSize(bodySize+4);
+    	    	            text("Score: " + score, 200, 320);
+    	    	            if (score > 130) {
+    	    	                textSize(bodySize);
+    	    	                text("Congratulations! You qualify for\nthe leaderboard! Post your\nscore in the T&T.", 200, 420);
+    	    	            }
+    	    	            targetMotion = 0;
+    	    	            
+    	    	            if(lsx === false){
+    	    	                playSound(getSound("retro/whistle1"));
+    	    	                lsx = true;
+    	    	                
+    	    	            }
+    	    	              
+    	    	          
+    	    	            
+    	    	        }
+    	    	            
+    	    	        };
+    	    	var mission = function() {
+    	    	    
+    	    	    rectMode(LEFT);
+    	    	    background(0);
+    	    	    textAlign(CENTER, CENTER);
+    	    	    textFont(title, headingSize);
+    	    	    fill(255);
+    	    	    text("Mission", 200, 100);
+    	    	    textFont(font, bodySize);
+    	    	    text("You are the Rebel alliance's most\nskilled pilot. The empire has\ndiscovered the wherabouts of our\nheadquarters, and, as commander of\nRed Squadron, you must hold off the\nenemy until the fleet can mobilize.\nIf an Imperial fighter gets past\nyou, you will have failed your\nmission. Use the mouse to manouver\nyour fighter and press it to fire.", 200, 300);
+    	    	    
+    	    	    button(buttonY+320, "Menu", 0, 250);
+    	    	    
+    	    	};
+    	    	var leaderboard = function() {
+    	    	    
+    	    	    textAlign(CENTER, CENTER);
+    	    	    background(0);
+    	    	    rectMode(LEFT);
+    	    	    textSize(headingSize);
+    	    	    fill(255);
+    	    	    textFont(title, headingSize);
+    	    	    text("Leaderboard", 200, 100);
+    	    	    textFont(font, bodySize);
+    	    	    textAlign(TOP, CENTER);
+    	    	    text("1. Bristlefrost: 427\n2. Duke: 355\n3. ASBackup: 347\n4. The Brown Boogler: 342\n5. StrikingJedi: 189\n6. STARGAZZER: 162", 80, 280);
+    	    	    button(buttonY+320, "Menu", 0, 250);
+    	    	    
+    	    	};
+    	    	
+    	    	
+    	    	
+    	    	draw = function() {
+    	    	    
+    	    	    if (scene === 0) {
+    	    	        
+    	    	        menu();
+    	    	        
+    	    	    }
+    	    	    
+    	    	    if (scene === 1) {
+    	    	        
+    	    	        play();
+    	    	        
+    	    	    }
+    	    	    
+    	    	    if (scene === 2) {
+    	    	        
+    	    	        mission();
+    	    	        
+    	    	    }
+    	    	    
+    	    	    if (scene === 3) {
+    	    	        leaderboard();
+    	    	    }
+    	    	    
+    	    	};
+    	    	
+    	    }
+    	    
+    	    runPJS(program);
+    	    
+    		
+    		</script>
+    </body>
+</html>

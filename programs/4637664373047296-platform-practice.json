@@ -1,0 +1,137 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2017-10-04T03:26:05.56018Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1078378520650574901650073",
+    "kaid": "kaid_1078378520650574901650073",
+    "nickname": "1001programmer1001",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/programmer1001/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4637664373047296",
+  "imagePath": "/computer-programming/platform-practice/4637664373047296/6514311305543680.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKyM5r2eCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "\nvar roomNumber = 0;\nvar scene = 5; // scene 5 is the game and scene6 is the menu\nvar menuToggle = function() {\n    if (scene === 5) {\n        scene = 6;\n    } else {\n        scene = 5;\n    }\n};\n//Key Functions\n{\nvar keys = [];\n\n\nvar keyReleased = function() {\n    keys[keyCode] = false;\n};\n}\n\n//collision detection function\nvar collide = function(obj1, obj2) {\n    if (obj1.x < obj2.x + obj2.w && obj1.x + obj1.w > obj2.x &&           obj1.y < obj2.y + obj2.h && obj1.y + obj1.h > obj2.y) {\n        return true; //collision is true\n    }    \n};\n\nvar blocks = []; //array for pushing blocks\n\n//Player OOC\n{\n    \n    \n    \nvar Player = function(x, y, w, h) {\n    this.x = x; \n    this.y = y;\n    this.w = w;\n    this.h = h;\n    this.dir = 0; // what direction is the player facing\n    this.moving = [false, 0, 0, 5]; // is the player moving, what frame the player is drawn at, the countdown timer between frames, where the countdown resets to\n    this.money = 0; // amount of zenny\n    this.velx = 0; // velocity of x and y\n    this.vely = 0;\n    this.shots = []; // holds the shots fired by mega man\n    this.firingRate = [0, 25]; // fires on [0] = 0 then counts down from [1]\n    this.shotSpeed = 6; // how fast the buster bullets move\n    this.teleportingIn = true;\n    this.moveSpeed = 2.0; // how fast mega man is\n    this.falling = false; // keeps track if megaman is falling\n    this.gravity = 0.80; // strength of gravity\n    this.jumpForce = -20;\n};\n\nvar you = new Player(300, 0, 30, 55);\nPlayer.prototype.keyCheck = function() {\n    if (keys[UP] && !this.falling) {\n        this.vely = this.jumpForce;\n        this.falling = true;\n        if (this.gravity > 0.25) {\n            this.gravity -= 0.1;\n        }\n        if (this.jumpForce > -10) {\n            this.jumpForce -= 0.1;\n        }\n    } // jump\n    \n    if (keys[LEFT]) {\n        this.dir = 1; // change direction\n        this.moving[0] = true; // moving is true\n        this.velx = -this.moveSpeed; // move left\n        if (this.moveSpeed < 7) {\n            this.moveSpeed += 0.002;\n        }\n    }                   \n    if (keys[RIGHT]) {\n        this.dir = 0;\n        this.moving[0] = true;\n        this.velx = this.moveSpeed;\n        if (this.moveSpeed < 7) {\n            this.moveSpeed += 0.002;\n        }\n    }\n};\nPlayer.prototype.update = function() {\n    if (this.firingRate[0] > 0) {\n        this.firingRate[0] --;\n    } // counts down the time between shots\n    \n    this.keyCheck(); // check for keys moving the player\n    \n    if (this.moving[0]) { // if you are moving go between frames\n        if (this.moving[2] < 0) {\n            this.moving[2] = this.moving[3];\n            if (this.moving[1] === 0) {\n                this.moving[1] = 1;\n            } else {\n                this.moving[1] = 0;\n            }\n        } else {\n            this.moving[2] --;\n        }\n    }\n    //failsafe\n    if (!keys[RIGHT] && !keys[LEFT]) { // if you aren't moving\n        this.velx = 0;\n        this.moving[0] = false;\n    }\n\n    //moves player\n    this.x += this.velx;\n    //APPLY COLLISION WITH X POS\n    this.applyCollision(this.velx, 0);\n    \n    this.falling = true;\n    this.y += this.vely;\n    //APPLY COLLISION WITH Y POS\n    this.applyCollision(0, this.vely);\n    this.vely += this.gravity;\n    \n    // makes player on the screen stop at exactly 0 and 570\n    this.x = constrain(this.x, 0, 600 - this.w);\n    if (this.x === 570) { // if 570 changes rooms to the next one and start the player one pixel in\n        if (roomNumber < 10) {\n            this.x = 1;\n            roomNumber++;\n        }\n    }\n    if (this.x === 0) {\n        if (roomNumber > 0) {\n            this.x = 569;\n            roomNumber--;\n        }\n    }\n    \n};\n\nPlayer.prototype.applyCollision = function(velx, vely) {\n    for (var i = 0; i < blocks.length; i++) {\n        if (blocks[i].roomNumber === roomNumber) {\n        if (collide(this, blocks[i])) {\n            if(blocks[i].type === \"B\"){\n                if(vely > 0){\n                    this.vely = 0;\n                    this.falling = false;\n                    if (this.teleportingIn) {\n                        this.teleportingIn = false;\n                    }\n                    this.y = blocks[i].y - this.h;\n                }   \n                if(vely < 0){\n                    this.vely=0;\n                    this.falling = true;\n                    this.y = blocks[i].y + blocks[i].h;\n                }\n                if(velx<0){\n                    this.velx = 0;\n                    this.x = blocks[i].x + blocks[i].w;\n                }\n                if(velx > 0 ){\n                    this.velx = 0;\n                    this.x = blocks[i].x - this.w;\n                }\n            }\n            \n            if(blocks[i].type === \"C\" && blocks[i].mY === 0){\n                this.money += 10;\n                blocks[i].mY = 700;\n            }\n        }\n        }\n    }\n};\n\nPlayer.prototype.Shots = function(direction) {\n    this.x = you.x;\n    this.y = you.y;\n    this.w = 5;\n    this.h = 5;\n    this.vel = 0;\n    this.bulletScene = roomNumber;\n    this.dead = false;\n    if (direction) {\n        this.vel = -you.shotSpeed;\n        this.posX = you.x + 0;\n        this.posY = you.y + 25;\n    } else {\n        this.vel = you.shotSpeed;\n        this.posX = you.x + 30;\n        this.posY = you.y + 25;\n    }\n    this.x = this.posX;\n    this.y = this.posY;\n    this.draw = function() {\n        fill(255, 0, 0);\n        ellipse(this.posX, this.posY, this.w, this.h);\n    };\n    this.update = function() {\n        this.posX += this.vel;\n        if (this.bulletScene !== roomNumber) {\n            this.dead = true;\n        }\n        if (this.posX < 0 || this.posX > width + 20) {\n            this.dead = true;\n        }\n        for (var i = 0; i < blocks.length; i++) {\n            if (blocks[i].roomNumber === roomNumber) {\n                if (this.posX < blocks[i].x + blocks[i].w && \n                    this.posX + this.w > blocks[i].x && \n                    this.posY < blocks[i].y + blocks[i].h && \n                    this.posY + this.h > blocks[i].y) {\n                if(blocks[i].type === \"B\"){\n                        this.dead = true;\n                    }\n                }\n            }\n        }\n    };\n    this.run = function() {\n        this.draw();\n        this.update();\n    };\n};\n\nPlayer.prototype.allBullets = function() {\n    for (var i = 0; i < this.shots.length; i++) {\n        you.shots[i].run();\n    }\n    for (var i = 0; i < this.shots.length; i++) {\n        if (you.shots[i].dead === true) {\n            you.shots.splice(i, 1);\n        }\n    }\n};\n\n\nvar playerFaceRightNoMoving = function() {\n    noStroke();\n    pushMatrix();\n    translate(0, 0);\n    fill(255, 0, 0, 0);\n    rect(0, 0, 30, 55);\n    fill(0, 7, 102);\n    ellipse(19, 49, 14, 8);\n    fill(29, 222, 206);\n    ellipse(15, 25, 10, 30);\n    ellipse(20, 25, 20, 5);\n    ellipse(15, 44, 5, 18);\n    fill(0, 7, 102);\n    ellipse(15, 10, 20, 20);\n    ellipse(15, 35, 7, 10);\n    fill(230, 184, 138);\n    ellipse(20.0, 8.4, 10, 6);\n    ellipse(22.8, 11.2, 5, 10);\n    ellipse(19.2, 12.3, 11, 13);\n    ellipse(15.9, 14.8, 13, 11);\n    fill(255, 255, 255);\n    ellipse(21.5, 11.6, 4, 6);\n    fill(0, 0, 0);\n    ellipse(22.1, 11.6, 1, 2);\n    \n    fill(128, 128, 128);\n    ellipse(14.4, 10.0, 6, 6);\n    fill(255, 0, 0);\n    ellipse(14.4, 10.0, 4, 4);\n    fill(128, 128, 128);\n    ellipse(14.4, 10.0, 3, 3);\n    fill(29, 222, 206);\n    ellipse(17, 45, 5, 18);\n    fill(0, 7, 102);\n    ellipse(20, 51, 14, 8);\n    rect(23.9, 21, 6.4, 8);\n    popMatrix();\n};\nvar playerFaceLeftNoMoving = function() {\n    noStroke();\n    pushMatrix();\n    scale(-1, 1);\n    translate(-30, 0);\n    fill(255, 0, 0, 0);\n    rect(0, 0, 30, 55);\n    fill(0, 7, 102);\n    ellipse(19, 49, 14, 8);\n    fill(29, 222, 206);\n    ellipse(15, 25, 10, 30);\n    ellipse(20, 25, 20, 5);\n    ellipse(15, 44, 5, 18);\n    fill(0, 7, 102);\n    ellipse(15, 10, 20, 20);\n    ellipse(15, 35, 7, 10);\n    fill(230, 184, 138);\n    ellipse(20.0, 8.4, 10, 6);\n    ellipse(22.8, 11.2, 5, 10);\n    ellipse(19.2, 12.3, 11, 13);\n    ellipse(15.9, 14.8, 13, 11);\n    fill(255, 255, 255);\n    ellipse(21.5, 11.6, 4, 6);\n    fill(0, 0, 0);\n    ellipse(22.1, 11.6, 1, 2);\n    \n    fill(128, 128, 128);\n    ellipse(14.4, 10.0, 6, 6);\n    fill(255, 0, 0);\n    ellipse(14.4, 10.0, 4, 4);\n    fill(128, 128, 128);\n    ellipse(14.4, 10.0, 3, 3);\n    fill(29, 222, 206);\n    ellipse(17, 45, 5, 18);\n    fill(0, 7, 102);\n    ellipse(20, 51, 14, 8);\n    rect(23.9, 21, 6.4, 8);\n    popMatrix();\n};\nvar playerFaceRightMoving0 = function() {\n    noStroke();\n    pushMatrix();\n    translate(0, 0);\n    fill(255, 0, 0, 0);\n    rect(0, 0, 30, 55);\n    \n    fill(29, 222, 206);\n    ellipse(15, 25, 10, 30);\n    ellipse(20, 25, 20, 5);\n    \n    fill(29, 222, 206);\n    ellipse(11, 44, 5, 18);\n    fill(0, 7, 102);\n    ellipse(15, 50, 14, 8);\n    \n    fill(0, 7, 102);\n    ellipse(15, 10, 20, 20);\n    ellipse(15, 35, 7, 10);\n    fill(230, 184, 138);\n    ellipse(20.0, 8.4, 10, 6);\n    ellipse(22.8, 11.2, 5, 10);\n    ellipse(19.2, 12.3, 11, 13);\n    ellipse(15.9, 14.8, 13, 11);\n    fill(255, 255, 255);\n    ellipse(21.5, 11.6, 4, 6);\n    fill(0, 0, 0);\n    ellipse(22.1, 11.6, 1, 2);\n    fill(128, 128, 128);\n    ellipse(14.4, 10.0, 6, 6);\n    fill(255, 0, 0);\n    ellipse(14.4, 10.0, 4, 4);\n    fill(128, 128, 128);\n    ellipse(14.4, 10.0, 3, 3);\n    \n    fill(29, 222, 206);\n    ellipse(18, 45, 5, 18);\n    fill(0, 7, 102);\n    ellipse(21, 51, 14, 8);\n    \n    fill(0, 7, 102);\n    rect(23.9, 21, 6.4, 8);\n    popMatrix();\n};\n\nvar playerFaceRightMoving1 = function() {\n    noStroke();\n    pushMatrix();\n    translate(0, 0);\n    fill(255, 0, 0, 0);\n    rect(0, 0, 30, 55);\n    \n    fill(29, 222, 206);\n    ellipse(15, 25, 10, 30);\n    ellipse(20, 25, 20, 5);\n    \n    fill(29, 222, 206);\n    ellipse(18, 44, 5, 18);\n    fill(0, 7, 102);\n    ellipse(22, 50, 14, 8);\n    \n    fill(0, 7, 102);\n    ellipse(15, 10, 20, 20);\n    ellipse(15, 35, 7, 10);\n    fill(230, 184, 138);\n    ellipse(20.0, 8.4, 10, 6);\n    ellipse(22.8, 11.2, 5, 10);\n    ellipse(19.2, 12.3, 11, 13);\n    ellipse(15.9, 14.8, 13, 11);\n    fill(255, 255, 255);\n    ellipse(21.5, 11.6, 4, 6);\n    fill(0, 0, 0);\n    ellipse(22.1, 11.6, 1, 2);\n    fill(128, 128, 128);\n    ellipse(14.4, 10.0, 6, 6);\n    fill(255, 0, 0);\n    ellipse(14.4, 10.0, 4, 4);\n    fill(128, 128, 128);\n    ellipse(14.4, 10.0, 3, 3);\n    \n    fill(29, 222, 206);\n    ellipse(12, 45, 5, 18);\n    fill(0, 7, 102);\n    ellipse(16, 51, 14, 8);\n    \n    fill(0, 7, 102);\n    rect(23.9, 21, 6.4, 8);\n    popMatrix();\n};\nvar playerFaceLeftMoving0 = function() {\n    noStroke();\n    pushMatrix();\n    translate(30, 0);\n    scale(-1, 1);\n    fill(255, 0, 0, 0);\n    rect(0, 0, 30, 55);\n    \n    fill(29, 222, 206);\n    ellipse(15, 25, 10, 30);\n    ellipse(20, 25, 20, 5);\n    \n    fill(29, 222, 206);\n    ellipse(11, 44, 5, 18);\n    fill(0, 7, 102);\n    ellipse(15, 50, 14, 8);\n    \n    fill(0, 7, 102);\n    ellipse(15, 10, 20, 20);\n    ellipse(15, 35, 7, 10);\n    fill(230, 184, 138);\n    ellipse(20.0, 8.4, 10, 6);\n    ellipse(22.8, 11.2, 5, 10);\n    ellipse(19.2, 12.3, 11, 13);\n    ellipse(15.9, 14.8, 13, 11);\n    fill(255, 255, 255);\n    ellipse(21.5, 11.6, 4, 6);\n    fill(0, 0, 0);\n    ellipse(22.1, 11.6, 1, 2);\n    fill(128, 128, 128);\n    ellipse(14.4, 10.0, 6, 6);\n    fill(255, 0, 0);\n    ellipse(14.4, 10.0, 4, 4);\n    fill(128, 128, 128);\n    ellipse(14.4, 10.0, 3, 3);\n    \n    fill(29, 222, 206);\n    ellipse(18, 45, 5, 18);\n    fill(0, 7, 102);\n    ellipse(21, 51, 14, 8);\n    \n    fill(0, 7, 102);\n    rect(23.9, 21, 6.4, 8);\n    popMatrix();\n};\nvar playerFaceLeftMoving1 = function() {\n    noStroke();\n    pushMatrix();\n    translate(30, 0);\n    scale(-1, 1);\n    fill(255, 0, 0, 0);\n    rect(0, 0, 30, 55);\n    \n    fill(29, 222, 206);\n    ellipse(15, 25, 10, 30);\n    ellipse(20, 25, 20, 5);\n    \n    fill(29, 222, 206);\n    ellipse(18, 44, 5, 18);\n    fill(0, 7, 102);\n    ellipse(22, 50, 14, 8);\n    \n    fill(0, 7, 102);\n    ellipse(15, 10, 20, 20);\n    ellipse(15, 35, 7, 10);\n    fill(230, 184, 138);\n    ellipse(20.0, 8.4, 10, 6);\n    ellipse(22.8, 11.2, 5, 10);\n    ellipse(19.2, 12.3, 11, 13);\n    ellipse(15.9, 14.8, 13, 11);\n    fill(255, 255, 255);\n    ellipse(21.5, 11.6, 4, 6);\n    fill(0, 0, 0);\n    ellipse(22.1, 11.6, 1, 2);\n    fill(128, 128, 128);\n    ellipse(14.4, 10.0, 6, 6);\n    fill(255, 0, 0);\n    ellipse(14.4, 10.0, 4, 4);\n    fill(128, 128, 128);\n    ellipse(14.4, 10.0, 3, 3);\n    \n    fill(29, 222, 206);\n    ellipse(12, 45, 5, 18);\n    fill(0, 7, 102);\n    ellipse(16, 51, 14, 8);\n    \n    fill(0, 7, 102);\n    rect(23.9, 21, 6.4, 8);\n    popMatrix();\n};\n\nvar playerImgs = [playerFaceRightNoMoving, playerFaceRightMoving0, playerFaceRightMoving1, playerFaceLeftNoMoving, playerFaceLeftMoving0, playerFaceLeftMoving1];\nPlayer.prototype.draw = function() {\n    noStroke();\n    pushMatrix();\n    translate(this.x, this.y);\n    scale(1);\n    \n    fill(203, 212, 34, 0);\n    rect(0, 0, this.w, this.h);\n    if (this.teleportingIn) {\n        for (var i = 0; i < 5; i++) {\n            fill(4, 0, 255);\n            rect(random(10), random(33), random(5), random(10,30));\n            fill(70, 146, 184);\n            rect(random(10), random(33), random(5), random(10,30));\n        }\n        \n    }\n    if (!this.teleportingIn) {\n    if (this.dir === 0) {\n        if (this.moving[0] === false) {\n            playerFaceRightNoMoving();\n            //playerImgs[0]();\n        } else if (this.moving[0] === true) {\n            if (this.moving[1] === 0) {\n                playerFaceRightMoving0();\n                //playerImgs[1]();\n            } else if (this.moving[1] === 1) {\n                playerFaceRightMoving1();\n                //playerImgs[2]();\n            }\n        }\n    } else if (this.dir === 1) {\n        // facing left\n        \n        if (this.moving[0] === false) {\n            playerFaceLeftNoMoving();\n            //playerImgs[3]();\n        } else if (this.moving[0] === true) {\n            if (this.moving[1] === 0) {\n                playerFaceLeftMoving0();\n                //playerImgs[4]();\n            } else if (this.moving[1] === 1) {\n                playerFaceLeftMoving1();\n                //playerImgs[5]();\n            }\n        }\n    }\n    }\n    popMatrix();\n};\nPlayer.prototype.run = function() {\n    this.draw();\n    this.update();\n    this.allBullets();\n};\n}\n\n//Block Object\n{\nvar Block = function(x, y, w, h, type, roomNumber) {\n    //these must stay the same\n    this.x = x;\n    this.y = y;\n    this.w = w;\n    this.h = h;\n    this.mY = 0;\n    this.roomNumber = roomNumber;\n    this.type = type;\n};\nBlock.prototype.run = function() {\n    //draw the blocks\n    noStroke();\n    \n    //Ground (\"B\" = Block)\n    if(this.type === \"B\"){\n        fill(145, 97, 0);\n        rect(this.x, this.y, this.w, this.h);\n        fill(74, 156, 36);\n        rect(this.x, this.y + 0, this.w, this.h * 0.3);\n        fill(57, 120, 28);\n        rect(this.x, this.y + 0, this.w, this.h * 0.17);\n    }\n    \n    //Coin\n    if(this.type === \"C\"){\n        fill(255, 225, 0);\n        ellipse(this.x, this.mY + this.y, this.w, this.h);\n        fill(0, 0, 0);\n        textAlign(CENTER, CENTER);\n        text(\"$\", this.x, this.y + this.mY);\n    }\n    \n};\n}\n\n\n\n//drawBlocks Function\n{\nvar drawBlocks = function() {\n    //change x, y, size, and color for each block if you want\n    \n    blocks.push(new Block(75, 340, 130, 40, \"B\", 0));\n    blocks.push(new Block(103, 70, 15, 18, \"C\", 0));\n    for (var i = 0; i < 4; i++) {\n        blocks.push(new Block(0, 570, width, 30, \"B\", i));\n    }\n};\n\ndrawBlocks(); //apply the block drawings\n}\n\nmouseClicked = function() {\n    if (scene === 6) {\n        // work with the menu\n    }\n};\nvar scene5 = function() {\n    background(42, 140, 43);\n    if (scene === 5) {\n        you.run(); //run player\n    }\n    for (var i = 0; i < blocks.length; i++) {\n        if (blocks[i].roomNumber === roomNumber) {\n            blocks[i].run(); //run blocks\n        }\n    }\n};\n\nvar scene6 = function() {\n    fill(10, 255, 247, 150);\n    rect(0, 0, width, height);\n    \n    noFill();\n    stroke(0, 26, 255);\n    strokeWeight(10);\n    rect(5, 5, width - 10, height - 10, 8);\n    fill(255, 0, 0);\n    text(\"Zenny : \" + you.money, 100, 20);\n    \n};\n\n\n\n\n\n\n\nvar keyCheck = function() {\n    if (keyCode === 81) {\n        menuToggle();\n    }\n    if (keyCode === 32) {\n        if (you.firingRate[0] === 0) {\n            you.shots.push(new you.Shots(you.dir));\n            you.firingRate[0] = you.firingRate[1];\n        }\n    }\n};\nvar keyPressed = function() {\n    keys[keyCode] = true;\n    //println(keyCode);\n    keyCheck();\n    \n    \n};\n\n\n\nvar draw = function() {\n    if (scene === 5) {\n        scene5();\n    }\n    if (scene === 6) {\n        scene5();\n        you.draw();\n        scene6();\n    }\n};\n",
+    "configVersion": 0,
+    "created": "2024-01-27T08:13:00.132077Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        3,
+        9
+      ],
+      [
+        11,
+        18
+      ],
+      [
+        21,
+        25
+      ],
+      [
+        55,
+        83
+      ],
+      [
+        84,
+        135
+      ],
+      [
+        138,
+        171
+      ],
+      [
+        174,
+        222
+      ],
+      [
+        224,
+        233
+      ],
+      [
+        236,
+        273
+      ],
+      [
+        274,
+        312
+      ],
+      [
+        313,
+        356
+      ],
+      [
+        358,
+        401
+      ],
+      [
+        402,
+        446
+      ],
+      [
+        447,
+        491
+      ],
+      [
+        494,
+        543
+      ],
+      [
+        544,
+        548
+      ],
+      [
+        553,
+        562
+      ],
+      [
+        563,
+        586
+      ],
+      [
+        623,
+        634
+      ]
+    ],
+    "id": "6514311305543680"
+  },
+  "slug": "platform-practice",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 5,
+  "title": "Platform practice",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Platform practice",
+  "upVoted": false,
+  "url": "/computer-programming/platform-practice/4637664373047296",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

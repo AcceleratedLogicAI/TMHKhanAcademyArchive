@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Spin-off of "Spark's Tutoring Page"</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: black;
+            color: #00FF00;
+            font-family: 'Courier New', Courier, monospace, Comic sans MS;
+        }
+        #sidebar {
+            width: 100px;
+            background-color: black;
+            padding: 50px;
+            box-shadow: 2px 0px 5px #00FF00;
+            position: fixed;
+            top: 0;
+            left: -220px; /* Hide sidebar initially */
+            bottom: 0;
+            z-index: 1;
+            transition: left 0.9s; /* Animation for showing/hiding */
+        }
+        #sidebar button {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            background-color: black;
+            color: #00FF00;
+            border: 1px solid #00FF00;
+            cursor: pointer;
+            text-align: left;
+        }
+        #sidebar button:hover {
+            background-color: #00FF00;
+            color: black;
+        }
+        #toggleButton {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            padding: 10px;
+            background-color: black;
+            color: #00FF00;
+            border: 1px solid #00FF00;
+            cursor: pointer;
+            z-index: 2; /* Ensure menu button is above sidebar */
+        }
+        #content {
+            margin-left: 20px;
+            padding: 10px;
+            overflow-y: auto;
+            height: 100vh;
+            width: calc(100% - 20px);
+        }
+        .screen {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        .screen.active {
+            display: block;
+        }
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+    <div id="sidebar">
+        <button onclick="showScreen('home')">      Homepage</button>
+        <button onclick="showScreen('classMembers')">Class Members</button>
+        <button onclick="showScreen('teacher')">Meet your Tutors</button>
+        <button onclick="showScreen('about')">About</button>
+        <button onclick="showScreen('howToJoin')">How to Join</button>
+        <button onclick="showScreen('signUp')">Sign Up to be a Tutor</button> <!-- Sign Up Button -->
+    </div>
+    <button id="toggleButton" onclick="toggleSidebar()">Menu</button>
+    <div id="content">
+        <div id="home" class="screen active">
+            <h1>Spark Tutoring</h1>
+            <p>Inspiring young coders in the KACP community.<br><br> We teach a wide variety of topics such as:<br> Math, Science, History, P.JS, Html, CSS, Computer Science, etc. <br><br>Webpage made by SparkyGreen<br><br> Hit the menu button to explore the page. <br><br>Either sign up to be a student or a teacher in the threads below.</p>
+        </div>
+        <div id="classMembers" class="screen">
+            <h1>Class Members</h1>
+            
+            <h2>Hyrule Coder:</h2>
+            
+            <p>
+            <br>
+            Skill Level: Beginner
+
+            <br><br>
+            Being tutored for:<br><br>
+            P.JS and HTML <br><br>  
+            
+            </p>
+            
+            <h2>Arden Dragon:</h2>
+            <br>
+            
+            <p>
+            Skill Level: Beginner/Intermediate 
+            <br><br>
+            Being tutored for:<br><br> HTML, PJS, and Math</p>
+            
+            <h2>B0az0n#Midsane:</h2>
+            <br>
+            
+            <p>
+            Skill Level: Beginner 
+            <br><br>
+            Being tutored for:<br><br>
+            
+            HTML
+            </p>
+                
+               <br><br> Has trouble with animations. 
+                
+               <h2>Cookie</h2>
+               <br>
+               <p>
+                
+                Skill level: Beginner/Intermediate
+                <br><br>
+                
+                Being tutored for: Processing.js
+                
+                <br><br>
+                
+                Has trouble with: Making good and effiecient graphics
+                
+                
+            </p>
+            
+            <h2>Falling Dragon:</h2>
+            <br>
+            
+            <p>
+            Skill Level: Beginner 
+            <br><br>
+            Being tutored for:<br><br>
+            
+            Processing.js</p>
+            
+            <h2>-Dipper98-</h2>
+            
+            <p>
+            <br><br>
+Skill level: Intermidiate/Advanced<br><br>
+
+Being tutored for:<br><br>GLSL/WebGL/HTML
+
+ <h2>Duke</h2>
+ 
+ <p> Name: Duke
+
+<br><br>
+
+    Skill level: Intermidiate
+    <br><br>
+    
+    Being tutored for: Webpages and math.
+    <br><br>
+    
+    Things they have trouble with: <br><br>Some Algebra 2. And for webpages. 
+    
+    
+    
+    </p>
+</p>
+
+<h2>Westy Mesty</h2>
+
+<p>
+ <br><br>   
+    
+ Skill level: Intermidiate/Advanced
+ <br><br>
+ Being tutored for:<br><br> Math
+<br>
+Needs help with:<br><br> Calculus
+<br><br>
+(Also, a tutor)
+
+
+</p>
+
+<h2>Brianny</h2>
+
+<p>
+ <br><br>   
+    
+ Skill level: Beginner
+ <br><br>
+ Being tutored for:<br><br> PJS
+<br>
+Needs help with:<br><br> N/A
+<br><br>
+
+
+
+</p>
+
+<h2>Ragav157</h2>
+
+<p>
+ <br><br>   
+    
+ Skill level: Beginner
+ <br><br>
+ Being tutored for:<br><br> HTML
+<br>
+Needs help with:<br><br> Everything
+<br><br>
+
+
+
+</p>
+
+
+<h2>Toaster</h2>
+
+<p>
+ <br><br>   
+    
+ Skill level: Beginner
+ <br><br>
+ Being tutored for:<br><br> HTML and PJS
+<br>
+Needs help with:<br><br> Everything
+<br><br>
+
+
+
+</p>
+
+
+
+        </div>
+        
+        
+        <div id="teacher" class="screen">
+            <h1>Meet your Tutors:
+           
+            </h1>
+            <h2>InsaniSpark:</h2>
+            <p> <br><br>
+
+            InsaniSpark is a very experienced web developer and P.JS specialist only still alive because of the will to teach, coffee, and sleep deprivation with a side of too many friends, collabs, and programs to make for TCO <br><br>Occupation: Main PJS/HTML/CSS/SQL/PYTHON Tutor and Leader<br><br>Status: Level 6 <br><br> Availablity: 64 hours a week <br><br>(Retired from direct tutoring for a while)
+        
+                
+            </p>
+            
+   
+            
+           <h2>AstorSpark:</h2> 
+            
+          <p> <br><br> A mysterious programmer who just joined...I wonder who that could be...she teaches P.JS and HTML and is surprisingly experienced for only being here for a few hours...<br><br>Occupation: Main PJS/HTML Tutor <br><br>Status: Level 5 <br><br> Availablity: 24 hours a week</p>  
+     
+          <h2>Ace Rogers:</h2> 
+            
+          <p> <br><br> A very experienced programmer that taught SparkyGreen a lot of what she knows<br><br>Occupation: Co-founder of Spark Studios and Main PJS Tutor/Homework grader <br><br>Status: Level 5 <br><br> Availablity: 72-90 hours a week
+              
+           <br> <br>Ace's Reviews: 
+           <br><br>Falling Dragon said:<br><br> "I really found the tutoring by Ace Rogers helpful in my ongoing process to becoming a graphic designer. This tutoring page allows great programmers to come together and help people out."
+              
+              
+          </p>
+          
+                     <h2>ChickenFarmer2009:</h2>
+          
+          <p> <br><br> He teaches p.js and is a bit of a specialist in gradients, animations, and can teach basic HTML<br><br>Occupation:  Co-founder of Spark Studios and Main PJS tutor/Homework grader<br><br>Status: Level 5 <br><br> Availablity: 3-4 hours a week 
+        
+              
+          </p>
+          
+
+          
+    
+          <h2>Bearkirb:</h2>
+          
+          <p> Birbkirb has been coding for around 2 years now, and has five programs with 100+ votes. I have personally seen their programs as...rather professional.
+<br><br>Able to teach Javascript, specifically 3D rendering, physics, and other complex systems. <br><br>Occupation: Secondary PJS tutor<br><br>Status: Level 4 <br><br> Availablity: 100 hours a week<br><br> (I don't believe that...but if it's true, they might get the fifth main tutor position.)
+        
+              
+          </p>  
+          
+         <h2>Shadow Panther:</h2>
+          
+          <p> 
+          
+          They've been coding for somewhere between 2-3 years now, and They've done pretty well overall in coding. They recently learned masking and a couple of other PJS tricks, like (rect), and many more.<br> They've also figured out how to make the entire canvas look darker with a black rect being drawn to cover everything on the canvas and then changing the transparency value in the fill color of the rect to make it look darker or lighter.
+          
+<br><br> They can teach PJS, mostly with graphics, animations and for loops.
+<br><br>Occupation: Backup PJS tutor
+
+
+Backup tutor<br><br>Status: Level 3 <br><br> Availablity: 8-12 hours a week <br> 
+(Busy with TCO)
+        
+              
+          </p>   
+          
+     
+          <h2>LJE:</h2>
+          
+          <p> One of my recommended Tutors:<br><br>Very experienced Graphic designer. Can teach PJS and help with BesierVertex based programs. Loves helping people, very sweet and kind for slower learning students. Loves putting a smile at the end of every sentence.<br><br>Occupation: Backup Graphic Design tutor<br><br>Status: Level 3 <br><br> Availablity: 2-4 hours a week 
+          </p>
+     
+          
+          <h2>Duke</h2>
+          
+          <p> 
+          
+          Duke can teach P.JS, HTML, and CSS pretty well.<br><br>Occupation: P.JS, HTML, and CSS Backup tutor<br><br> Status: Level 3 <br><br> Availablity: 1-2  hours a week
+        
+          </p> 
+      
+          <h2>WESTY METZY</h2>
+          
+          <p> 
+          
+          They have lots of experience in collisions, particles, game making, movement, trigonometry, bots, math, simulations, animations, some with Neural networks (Their coding one now), have been coding for about 2 years, and have completed all of the KA PJS courses.<br><br>Occupation: Secondary PJS tutor<br><br> Status: Level 4 <br><br> Availablity: Pretty much all day 
+    
+          </p>
+   
+         <h2>Noah H.</h2>
+          
+          <p> 
+          can assist with:
+- Computer Science (general coding methods or 3D graphics or web development)<BR>
+- Complex Mathematics (I've done Calc I & II, Linear Algebra, Differential Equations, and most of Calc III)<BR>
+- Physics (I've done mechanical physics as well as electricity and magnetism).<BR>
+- 3D Printing (I have a small off-brand 3D printer (not really sure what company made it, ha), as well as a more powerful Klipper-based 3D printer (can print up to 500mm/s), and so I have experience in debugging and improving print quality, slicing, and some 3D modeling in Fusion 360)
+          <br><br>Occupation: Backup Computer Science tutor<br><br> Status: Level 3 <br><br> Availablity: 5-6 hours <br> )Their timing isn't very reliable, but sweet jesus they know a lot...they will be a backup tutor until further notice.)  
+      
+      <br><br> Noah's Reviews: <br><br>
+      Falling Dragon:<br>
+      Noah H. is an awesome tutor. He is very patient when he is tutoring and is incredibly helpful. <br><br>
+      Arden Dragon:<br>
+      Noah H. is very good at Calculus. His problems are quite good.
+          </p> 
+    
+           <h2>NightwavesStudios</h2>
+          
+          <p> 
+          They can teach Intermediate HTML / CSS / Javascript/Beginner ReactJS/Advanced Vue.js. (also know Intermediate MicroPython & Java)
+
+          <br><br>Occupation: Backup tutor<br><br> Status: Level 3 <br><br> Availablity:  All the time during the summer. Depends on Work/Study Focus During School Year.<br>  
+        
+          </p> 
+            
+            </div>
+       
+        <div id="about" class="screen">
+            <h2>About</h2>
+            <p>Here at Spark Tutoring we teach HTML, Processing.js, and even SQL if you ask for it. <br><br> We are determined to power the future coders of the KACP Community with the necessary tools to thrive while using proper guidelines and rules to better all their projects.<br><br> Here we do not tolerate plagiarizing other people's projects. And if you get caught doing it you will not be tutored any longer.<br><br> Thank you and get ready for the learning experience of a lifetime.</p>
+        </div>
+        <div id="howToJoin" class="screen">
+            <h2>How to Join</h2>
+            <p>
+                Sign up in the joining thread and then enter the classroom thread when ready. <br><br>   
+                Fill out this form and enter it into the joining thread:<br><br>
+                Name:<br><br>
+                P.js or Html tutoring?:<br><br>
+                Things I have trouble with:<br><br>
+                Anything else to address?:<br><br>
+            </p>
+        </div>
+        <div id="signUp" class="screen"> <!-- Sign Up Screen -->
+            <h2>Sign Up to be a tutor:</h2>
+            <p>
+                Please fill out the form below to apply as a tutor:<br><br>
+                Name:<br><br>
+                Subjects you can teach:<br><br>
+                Your experience:<br><br>
+                Why do you want to be a tutor?:<br><br>
+                Availability:<br><br>
+                Other Information:<br><br>
+            </p>
+        </div>
+    </div>
+    <canvas id="canvas"></canvas>
+    <script>
+        // Setup canvas
+        var canvas = document.getElementById('canvas');
+        var ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        // Matrix background
+        var columns = Math.floor(canvas.width / 20);
+        var drops = [];
+        var matrix = "0101010101010101";
+
+        for (var x = 0; x < columns; x++) {
+            drops[x] = 1;
+        }
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = '#00FF00';
+            ctx.font = '20px Courier';
+
+            for (var i = 0; i < drops.length; i++) {
+                var text = matrix.charAt(Math.floor(Math.random() * matrix.length));
+                ctx.fillText(text, i * 20, drops[i] * 20);
+                ctx.fillStyle = '#00FF00';
+                ctx.fillText(text, i * 20, drops[i] * 20);
+                if (drops[i] * 20 > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                
+                
+                drops[i]++;
+            }
+        }
+
+        // Draw function
+        function draw() {
+            drawMatrix();
+            requestAnimationFrame(draw);
+        }
+
+        draw();
+
+        // Show screen function
+        function showScreen(screenId) {
+            var screens = document.getElementsByClassName('screen');
+            for (var i = 0; i < screens.length; i++) {
+                screens[i].classList.remove('active');
+            }
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        // Toggle sidebar visibility
+        function toggleSidebar() {
+            var sidebar = document.getElementById('sidebar');
+            if (sidebar.style.left === '-220px') {
+                sidebar.style.left = '0';
+            } else {
+                sidebar.style.left = '-220px';
+            }
+        }
+
+        // Scroll with arrow keys
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowDown') {
+                window.scrollBy({ top: window.innerHeight, behavior: 'smooth' });
+            } else if (event.key === 'ArrowUp') {
+                window.scrollBy({ top: -window.innerHeight, behavior: 'smooth' });
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
+<!-->
+
+
+Fill out this form and enter it into the joining thread:
+
+
+    
+    Name:
+    
+    P.js or Html tutoring?:
+    
+    Things I have trouble with:
+    
+
+    Anything else to address?:
+    
+    
+</!-->

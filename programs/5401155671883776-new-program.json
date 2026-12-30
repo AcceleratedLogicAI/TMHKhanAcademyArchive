@@ -1,0 +1,149 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2017-09-20T07:20:35.69325Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1078378520650574901650073",
+    "kaid": "kaid_1078378520650574901650073",
+    "nickname": "1001programmer1001",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/programmer1001/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5401155671883776",
+  "imagePath": "/computer-programming/new-program/5401155671883776/5900557074087936.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgMzpqIrMCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var scene = 3;\ntextAlign(CENTER, CENTER);\nrectMode(CENTER);\n\nvar plr = [30, 20, 30, 30, 5];\nvar dir = [0, 0];\nvar speed = 3; // speed of player\n\n{ // superShapes\n// superText(\"test\", 200, 200, 50, 0, 0, -5);\n// superA(200, 220, 20, 20, 0, 180, 0);\n// superR(200, 200, 20, 20, 0);\n// superE(200, 200, 20, 20, 0);\n// superRT(200, 200, 20, 20, 0);\n// superT(200, 200, 20, 20, 0);\n\nvar superText=function(message, textX, textY, textS, textR, pointX, pointY, showdot) {\n    pushMatrix();\n    translate(textX, textY);\n    rotate(textR);\n    textSize(textS);\n    text(message, pointX, pointY);\n    if (showdot && showdot === 1) {\n        noStroke();\n        fill(255, 0, 0);\n        ellipse(pointX - pointX, pointY - pointY, 5, 5);\n        noFill();\n    }\n    popMatrix();\n};\nvar superRT = function(triX, triY, triW, triH, triR, pointX, pointY, showdot) {\n    if (!pointX && !pointY) {\n        pointX = 0;\n        pointY = 0;\n    }\n    pushMatrix();\n    translate(triX, triY);\n    rotate(triR);\n    triangle(pointX, pointY, \n    pointX, pointY - triH, \n    pointX + triW, pointY);\n    \n    if (showdot && showdot === 1) {\n        fill(255, 0, 0);\n        ellipse(pointX - pointX, pointY - pointY, 5, 5);\n    }\n    popMatrix();\n};\nvar superT = function(triX, triY, triW, triH, triR, pointX, pointY, showdot) {\n    if (!pointX && !pointY) {\n        pointX = 0;\n        pointY = 0;\n    }\n    pushMatrix();\n    translate(triX, triY);\n    rotate(triR);\n    triangle(pointX, pointY - triH, pointX + triW / 2 , \n            pointY + triH / 2, pointX -(triW / 2), \n            pointY + triH / 2);\n            \n    if (showdot && showdot === 1) {\n        fill(255, 0, 0);\n        ellipse(pointX - pointX, pointY - pointY, 5, 5);\n    }\n    popMatrix();\n};\nvar superE = function(cirX, cirY, cirW, cirH, cirRot, pointX, pointY, showdot) {\n    if (!pointX && !pointY) {\n        pointX = 0;\n        pointY = 0;\n    }\n    pushMatrix(); \n    translate(cirX, cirY); \n    rotate(cirRot);\n    ellipse(pointX, pointY, cirW, cirH);\n    if (showdot && showdot === 1) {\n        fill(255, 0, 0);\n        ellipse(pointX - pointX, pointY - pointY, 5, 5);\n        noFill();\n    }\n    popMatrix();\n};\nvar superR = function(recX, recY, recW, recH, recRot, pointX, pointY, curve, showdot) {\n    if (!pointX && !pointY) {\n        pointX = 0;\n        pointY = 0;\n    }\n    if (!curve) {\n        curve = 0;\n    }\n    pushMatrix(); \n    translate(recX, recY); \n    rotate(recRot);\n    rect(pointX, pointY, recW, recH, curve);\n    if (showdot && showdot === 1) {\n        fill(255, 0, 0);\n        ellipse(pointX - pointX, pointY - pointY, 5, 5);\n    }\n    popMatrix();\n    \n};\nvar superA=function(arcX,arcY,arcW,arcH,arcA1,arcA2,arcRot,pointX,pointY,showdot) {\n    if (!pointX && !pointY) {\n        pointX = 0;\n        pointY = 0;\n    }\n    pushMatrix(); \n    translate(arcX, arcY); \n    rotate(arcRot);\n    arc(pointX, pointY, arcW, arcH, arcA1, arcA2);\n    if (showdot && showdot === 1) {\n        fill(255, 0, 0);\n        ellipse(pointX - pointX, pointY - pointY, 5, 5);\n    }\n    popMatrix();\n};\n} // superShapes\n{ // fireflies\nvar firefly = function(X, Y) {\n    this.position = new PVector (X, Y);\n    this.size = random(4, 6);\n    this.velocity = new PVector (random(-1, 1), random(-1, 1));\n    this.timer = random(0, 30);\n    this.timerMax = random(30, 70);\n    this.r = random(60, 80);\n    this.g = random(50, 255);\n    this.b = random(0, 0);\n};\nfirefly.prototype.display = function() {\n    for (var i = 0; i < 8; i++) {\n        fill(this.r, this.g, this.b, 25);\n        ellipse(this.position.x, this.position.y, this.size + i * 4, this.size + i * 4);\n    }\n    \n    \n    \n    fill(this.r, this.g, this.b, 250);\n    ellipse(this.position.x + this.velocity.x * 3, this.position.y + this.velocity.y * 3, this.size + -3, this.size + -3);\n    \n    fill(this.r, this.g, this.b);\n    ellipse(this.position.x, this.position.y, this.size , this.size);\n    \n    \n};\nfirefly.prototype.update = function() {\n    if (this.timer > this.timerMax) {\n        this.r = random(75, 100);\n        this.g = random(100, 255);\n        this.timer = 0;\n    } else {\n        this.timer+=random(0.01, 2);\n    }\n    \n    if (this.timer> this.timerMax) {\n        this.velocity.x = random(-0.5, 0.5);\n        this.velocity.y = random(-0.5, 0.5);\n    }\n    \n    if (this.position.x > width - 175) {\n        this.velocity.x = -1;\n    }\n    if (this.position.x < 175) {\n        this.velocity.x = 1;\n    }\n    this.position.x += this.velocity.x;\n    \n    if (this.position.y > height - 250) {\n        this.velocity.y = -1;\n    }\n    if (this.position.y < 150) {\n        this.velocity.y = 1;\n    }\n    this.position.y += this.velocity.y;\n};\nvar fireFlies = [];\nvar firefliesBack = [];\nfor (var fireflyNumber = 0; fireflyNumber < 60; fireflyNumber++) {\n    fireFlies.push(new firefly(random(50, width - 50), random(50, height - 50)));\n    firefliesBack.push(new firefly(random(50, width - 50), random(50, height - 50)));\n}\n\nvar drawFireflies = function() {\n    for (var i = 0; i < fireFlies.length; i++) {\n        fireFlies[i].display();\n        fireFlies[i].update();\n    }\n};\n} // fireflies\n{ // close clouds\nvar cloud = function() {\n    this.MMHeight = [25, 100]; // minMaxHeight\n    this.MMVel = 0.2;\n    this.MMWid = [40, 90];\n    this.MMHei = [12, 20];\n    \n    \n    this.position = new PVector(random(25, width - 25), \n    random(this.MMHeight[0], this.MMHeight[1])); // 25 50\n    \n    this.velocity = new PVector(random(-this.MMVel, this.MMVel), 0);\n    \n    this.xRand1 = floor(random(-29, -6));\n    this.xRand2 = floor(random(6, 29));\n    this.w = random(this.MMWid[0], this.MMWid[1]);\n    this.h = random(this.MMHei[0], this.MMHei[0]);\n    this.direction = floor(random(1, 3));\n    this.thick = floor(random(50, 150));\n};\ncloud.prototype.display = function() {\n    noStroke();\n    fill(255, 255, 255, this.thick);\n    ellipse(this.position.x, this.position.y, this.w, this.h);\n    ellipse(this.position.x + this.xRand1, this.position.y + 7, this.w + 9, this.h - 3);\n    ellipse(this.position.x + this.xRand2, this.position.y + 3, this.w - 24, this.h - 9);\n};\ncloud.prototype.update = function() {\n    if (this.velocity.x < 0.09 && this.velocity.x > -0.09) {\n        this.velocity.x = 0.1;\n    }\n    if (this.position.x < -105 || this.position.x > 705) {\n        this.position.y = random(this.MMHeight[0], this.MMHeight[1]);\n        this.velocity = new PVector(random(-this.MMVel, this.MMVel), 0);\n        this.xRand1 = floor(random(-29, -6));\n        this.xRand2 = floor(random(6, 29));\n        this.w = random(this.MMWid[0], this.MMWid[1]);\n        this.h = random(this.MMHei[0], this.MMHei[0]);\n        this.direction = floor(random(1, 3));\n        this.thick = floor(random(50, 150));\n        \n        if (this.direction === 1) {\n            this.position.x = 700;\n            this.velocity.x = -0.2;\n        }\n        if (this.direction === 2) {\n            this.position.x = -100;\n            this.velocity.x = 0.2;\n        }\n    }\n    this.position.x += this.velocity.x;\n};\n\nvar Allclouds = [];\nfor (var cloudNumber = 0; cloudNumber < floor(random( 7, 30)); cloudNumber++) {\n    Allclouds.push(new cloud());\n}\nvar drawClouds = function() {\n    for (var j = 0; j < Allclouds.length; j++) {\n        Allclouds[j].display();\n        Allclouds[j].update();\n    }\n};\n\n} // clouds\n{ // stars\nvar starx = [];\nvar stary = [];\nvar starColor = [];\nvar starSize = [];\nvar flicker = [];\nvar rotated = [];\nfor (var starNumber = 0; starNumber < 610; starNumber++) {\n    starx.push(random(5, width - 5));\n    stary.push(random(5, height - 5));\n    starColor.push(color(random(0, 255), random(0, 255), random(0, 255)));\n    starSize.push(random(0.5, 2));\n    flicker.push(floor(random(0, 100)));\n    rotated.push(floor(random(0, 360)));\n}\nvar drawStars = function() {\n    noStroke();\n    for (var i = 0; i < starx.length; i++) {\n        if (rotated[i] > 360) {\n            rotated[i] = 0;\n        }\n        rotated[i]+= 0.2;\n        if (flicker[i] === 0) {\n            starColor[i] = color(random(0, 255), random(0, 255), random(0, 255));\n        }\n        flicker[i] = floor(random(0, 100));\n        fill(starColor[i]);\n        pushMatrix();\n        translate(starx[i], stary[i]);\n        rotate(rotated[i]);\n        ellipse(13, 6, starSize[i], starSize[i]);\n        popMatrix();\n    }\n};\n} // stars\n\n{ // keyboard Interactions\nvar keyInput = [];\nkeyPressed = function(){keyInput[keyCode] = true;};\nkeyReleased = function(){keyInput[keyCode] = false;};\nvar keyCheck = function() {\n    if (keyInput[RIGHT]) {\n    \n    } \n    if (keyInput[LEFT]) {\n        \n    } \n    if (keyInput[UP]) {\n        \n    } \n    if (keyInput[DOWN]) {\n        \n    } \n};\n} // Keyboard Functions\nkeyCheck();\n\n{\n    var forEach = function(Array) {var l = Array.length;for (var i = 0; i < l; i++) {\n        Array[i].run();\n    }\n};\n} // forEach\n\n\n\n{\n    var logo = function() {\n        this.arr = [0, 255, 1, 0];\n        this.draw = function() {\n            fill(0, 0, 0, this.arr[0]);\n            textSize(80);\n            text(\"Team\\nOmega\", width/2, -50 + height/2);\n            fill(13, 168, 49, this.arr[0]);\n            text(\"Team\\nOmega\", 2 + width/2, - 50 + 2 + height/2);\n        };\n        this.update = function() {\n            if (this.arr[0] < this.arr[1]) {\n                this.arr[0] += this.arr[2];\n            }\n        };\n        this.run = function() {\n            this.draw();\n            this.update();\n        };\n    };\n    var Logo = new logo();\n    var scene0 = function() {\n        background(4, 14, 69);\n        drawStars();\n        drawClouds();\n        for (var i = 0; i < firefliesBack.length; i++) {\n            firefliesBack[i].display();\n            firefliesBack[i].update();\n        }\n        Logo.run();\n        drawFireflies();\n        \n        if (Logo.arr[0] >= Logo.arr[1]) {\n        if (Logo.arr[3] < 255) {\n                fill(0, 0, 0, Logo.arr[3]);\n                rect(width/2, height/2, width, height);\n                Logo.arr[3] += 5;\n            } else {\n                scene = 1;\n            }\n        }\n    };\n    \n    \n    \nvar levelFunction = function() {\n    this.levelColors = [color(43, 149, 230), color(214, 43, 214)];\n    this.level = 0;\n    this.walls = [];\n    this.numberValue = 0;\n    this.playerSpawn = [200, 200];\n    this.spawningPoints = [];\n    \n    this.setPlayer = function(x, y) {\n        this.playerSpawn[0] = x;\n        this.playerSpawn[1] = y;\n        plr[0] = x;\n        plr[1] = y;\n    };\n    this.addWall = function(arr) {\n        this.walls.push(arr);\n    };\n    this.startOfLevels = function() {\n        this.numberValue = 0;\n        this.walls.push([0, -20, 110, 30]);\n        this.walls.push([200, -20, 190, 30]);\n        this.walls.push([490, -20, 110, 30]);\n        this.walls.push([0, 591, 110, 30]);\n        this.walls.push([200, 591, 190, 30]);\n        this.walls.push([490, 591, 110, 30]);\n        this.walls.push([-40, 10, 50, 115]);\n        this.walls.push([-40, 200, 50, 195]);\n        this.walls.push([-40, 490, 50, 115]);\n        this.walls.push([590, 10, 50, 115]);\n        this.walls.push([590, 200, 50, 195]);\n        this.walls.push([590, 490, 50, 115]);\n    };\n    \n    this.level0 = function() {\n        this.addWall([50, 75, 140, 20]);\n        this.addWall([410, 75, 140, 20]);\n        this.addWall([290, 110, 20, 130]);\n        this.addWall([110, 300, 390, 20]);\n        this.addWall([80, 110, 100, 50]);\n        this.addWall([420, 110, 100, 50]);\n        for (var i = 0; i < 3; i++) {\n            this.addWall([150 + i * 30, 325 + i * 25, 305 - i * 60, 20]);\n            this.addWall([80 + i * 30, 410 + i * 30, 20, 20]);\n            this.addWall([510 - i * 30, 410 + i * 30, 20, 20]);\n        }\n        \n        this.setPlayer(30, 20);\n        \n    };\n        \n    this.makeLevel = function() {\n        this.walls = [];\n        this.startOfLevels();\n        \n        switch(this.level) {\n            case 0: this.level0(); break;\n        }\n    };\n    this.makeLevel();\n        \n        \n    this.drawWalls = function() {\n        background(0, 0, 0);\n        rectMode(CORNER);\n        noStroke();\n        fill(this.levelColors[this.level]);\n        for (var w=this.walls.length; w--;){\n            rect.apply(null, this.walls[w]);\n        }\n        rectMode(CENTER);\n    };\n        \n    this.draw = function() {\n        this.drawWalls();\n    };\n        \n    this.update = function() {\n        this.sleep = \"Good Idea\";\n    };\n    this.run = function() {\n        this.draw();\n        this.update();\n    };\n};\nvar board = new levelFunction();\n\n\n\n\n\nvar drawPlayer = function(){\n    pushMatrix();\n    translate(plr[0], plr[1]);\n    rectMode(CORNER);\n    stroke(0);\n    fill(128, 0, 192);\n    rect(0, 0, plr[2], plr[3], plr[4]);\n    rectMode(CENTER);\n    popMatrix();\n};\n\n\n\n\n// ****    GAME LOGIC\n\nvar intersectRect = function(a, b){\n    // returns rectangle intersect  [l, t, w, h]    \n    var lft = (a[0] > b[0]) ? a[0] : b[0];\n    var top = (a[1] > b[1]) ? a[1] : b[1];\n    var rgt = ((a[0]+a[2]) < (b[0]+b[2])) ? a[0]+a[2] : b[0]+b[2];\n    var btm = ((a[1]+a[3]) < (b[1]+b[3])) ? a[1]+a[3] : b[1]+b[3];\n    if (lft<rgt && top<btm){\n        return [lft, top, rgt-lft, btm-top];\n    }\n};\n\nvar plrMove = function(){\n    // next move position\n    var nxt = [plr[0]+dir[0], plr[1]+dir[1], plr[2], plr[3]];\n    var usr = [dir[0], dir[1]];\n    // test each wall\n    for (var w=board.walls.length - 1; w >= 0;  w--){\n\n        var wal = board.walls[w];\n        var mov = intersectRect(nxt, wal);\n\n        // if next move intersects wall (move plr to wall)\n        if (mov){\n            // left-right check\n            if (mov[2] < mov[3]){\n                // left side ?\n                if (mov[0] === wal[0]){\n                    plr[0] = wal[0] - plr[2];\n                // else right    \n                }else{\n                    plr[0] = wal[0] + wal[2];\n                }\n                // stop L/R move\n                usr[0] = 0;\n            // up-down check\n            }else if (mov[2] > mov[3]){\n                // top side ? \n                if (mov[1] === wal[1]){\n                    plr[1] = wal[1] - plr[3];\n                // else bottom\n                }else{\n                    plr[1] = wal[1] + wal[3];\n                }\n                // stop U/D move\n                usr[1] = 0;\n            // exactly diagonal\n            }else{\n                // stop diagonal move\n                if (mov[2]>speed || mov[3]>speed){\n                    usr[0]=-usr[0];\n                    usr[1]=-usr[1];\n                }\n                \n            }\n        }\n    }\n    // do move\n    plr[0] += usr[0];\n    plr[1] += usr[1];\n    if (plr[0] < -plr[2]) {plr[0] = width;}\n    else if (plr[0] > width + plr[2]) {plr[0] = -plr[2]/2;}\n    \n    if (plr[1] < -plr[3]) {plr[1] = height;}\n    else if (plr[1] > height + plr[3]) {plr[1] = -plr[3]/2;}\n    \n};\nvar countDown = [300];\ncountDown[0] = 0; // remove this\nvar treat = function(p, t) {\n    this.p = p;\n    this.t = t;\n    this.types = [\"Digit\"];\n    this.typePoints = [100];\n    this.growth = [0, 20, 1];\n    this.points = false;\n    this.dead = false;\n    this.digit = 0;\n    this.onContact = function() {\n        \n    };\n    if (this.t === 0) {\n        this.digit = board.numberValue;\n        this.onContact = function() {this.points = true;};\n    }\n    this.addPoints = function() {\n        this.dead = true;\n    };\n    this.drawPoints = function() {\n        fill(255, 255, 255, 270 - this.growth[0] / this.growth[1] * 255);\n        textSize(15);\n        text(this.typePoints[this.t], 0, 0 - this.growth[0]);\n        \n        for (var i = 0; i < 8; i++) {\n            pushMatrix();\n            translate(0, 0 - this.growth[0]);\n            rotate(45 * i);\n            rect(20 + this.growth[0], 0, \n            10 - this.growth[0] * 0.5, 2);\n            popMatrix();\n        }\n        if (this.growth[0] < this.growth[1]) {\n            this.growth[0] += this.growth[2];\n        } else {\n            this.addPoints();\n        }\n        \n    };\n    this.type0Draw = function() {\n        fill(255, 255, 255);\n        rect(0, 0, 30, 30);\n        fill(255, 0, 0);\n        textSize(15);\n        text(this.digit, 0, 0);\n    };\n    this.type1Draw = function() {\n        \n    };\n    \n    this.draw = function() {\n        pushMatrix();\n        translate(p[0], p[1]);\n        if (this.points === false) {\n            if (this.t === 0) {this.type0Draw();}\n            else if (this.t === 1) {this.type0Draw();}\n        } else {\n            this.drawPoints();\n        }\n        popMatrix();\n    };\n    this.update = function() {\n        if (this.points === false) {\n        if (dist(this.p[0], this.p[1], plr[0], plr[1]) < 50) {\n            this.onContact();\n        }\n        }\n    };\n    this.run = function() {\n        this.draw ();\n        this.update();\n    };\n};\nvar goodies = function() {\n    this.basket = [];\n    this.addTreat = function(p, t) {\n        this.basket.push(new treat(p, t));\n    };\n    this.addTreat([100, 200], 0);\n    this.run = function() {\n        for (var i = this.basket.length-1; i >= 0; i--) {\n            this.basket[i].run();\n            if (this.basket[i].dead) {this.basket.splice(i,1);}\n        }\n    };\n};\n//var treats = new goodies();\n\nvar drawGame = function(){\n    \n    if (countDown[0] <= 0) {\n        \n    \n    plrMove();\n    board.draw();\n    \n    drawPlayer();\n    } else {\n        \n        countDown[0]--;\n        board.draw();\n        drawPlayer();\n        fill(0, 0, 0, 140);\n        rect(width * 0.5, height * 0.5, width, height);\n        fill(255, 0, 0);\n        textSize(70);\n        text(floor((countDown[0] + 100)/100), width/2, height/2);\n    }\n};\n\n// ****    INPUT EVENTS\n\nvar keyPressed = function(){\n    if (scene === 0) {\n        \n    } else if (scene === 1) {\n        if (keyCode === ENTER || keyCode === RETURN) {\n            scene = 2;\n        }\n    } else if (scene === 2) {\n        if (keyCode === UP) {\n            scene = 3;\n        }\n    } else if (scene === 3) {\n        switch (keyCode){\n        case UP : dir[1] = -speed; break;\n        case DOWN : dir[1] = speed; break;\n        case LEFT : dir[0] = -speed; break;\n        case RIGHT : dir[0] = speed;\n        }\n    }\n};\n    \nvar keyReleased = function(){\n    switch (keyCode){\n    case LEFT : \n    case RIGHT : dir[0] = 0; break;\n    case UP : \n    case DOWN : dir[1] = 0; break;\n    }\n};\n\n\n// ****    ANIMATION\n    var fadeIn = 255;\n    var scene1 = function() {\n        background(0, 225, 255);\n        fill(255, 0, 0);\n        textSize(80);\n        text(\"Title\", width/2, 50);\n        if (fadeIn > 0) {\n            fill(0, 0, 0, fadeIn);\n            rect(width/2, height/2, width, height);\n            fadeIn--;\n        }\n    };\n    var scene2 = function() {\n        background(0, 0, 0);\n        \n        \n    };\n    var scene3 = function() {\n        background(255, 0, 0);\n        drawGame();\n    };\n} // all scenes\n\ndraw = function() {\n    if (scene === 0) {scene0();}\n    if (scene === 1) {scene1();}\n    if (scene === 2) {scene2();}\n    if (scene === 3) {scene3();}\n};\n\n\n\n\n\n\n\n\n\n\n",
+    "configVersion": 4,
+    "created": "2021-12-08T07:21:55.468901Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        8,
+        116
+      ],
+      [
+        117,
+        187
+      ],
+      [
+        188,
+        252
+      ],
+      [
+        253,
+        287
+      ],
+      [
+        289,
+        307
+      ],
+      [
+        310,
+        315
+      ],
+      [
+        320,
+        338
+      ],
+      [
+        340,
+        360
+      ],
+      [
+        372,
+        377
+      ],
+      [
+        378,
+        380
+      ],
+      [
+        381,
+        395
+      ],
+      [
+        404,
+        408
+      ],
+      [
+        414,
+        421
+      ],
+      [
+        425,
+        434
+      ],
+      [
+        470,
+        479
+      ],
+      [
+        481,
+        535
+      ],
+      [
+        550,
+        553
+      ],
+      [
+        554,
+        556
+      ],
+      [
+        557,
+        576
+      ],
+      [
+        577,
+        583
+      ],
+      [
+        650,
+        669
+      ],
+      [
+        671,
+        678
+      ]
+    ],
+    "id": "5900557074087936"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "New Program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New Program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/5401155671883776",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

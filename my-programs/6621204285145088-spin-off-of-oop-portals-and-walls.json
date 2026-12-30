@@ -1,0 +1,90 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-08T15:07:36.836041Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6621204285145088",
+  "imagePath": "/computer-programming/spin-off-of-oop-portals-and-walls/6621204285145088/5028711076642816.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJuLtL7hCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "OOP Portals and Walls",
+    "url": "/computer-programming/oop-portals-and-walls/4726807708745728"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//there is another commented out version at the bottom that turns the player into a class\nvar keys = {\n    UP: false,\n    DOWN: false,\n    LEFT: false,\n    RIGHT: false,\n};\nvar VERTICAL ='vertical';\nvar HORIZONTAL = 'horizontal';\nvar player = {\n    x: 373,\n    y: 24,\n    prevX: 200,\n    prevY: 100,\n    width: 25,\n    height: 25,\n    color: color(255),\n    speed: 4\n};\nfunction Portal(orientation, width, portal1x, portal1y, portal2x, portal2y) {\n    this.portals = [\n        {\n            x: portal1x,\n            y: portal1y,\n        },\n        {\n            x: portal2x,\n            y: portal2y,\n        }\n    ];\n    this.width = width;\n    this.orientation = orientation;\n    \n    this.draw = function() {\n        strokeWeight(10);\n        switch(this.orientation) {\n            case VERTICAL: \n                for(var j = 0; j < this.portals.length; j ++) {\n                    var portal = this.portals[j];\n                    switch(j) {\n                        case 0: stroke(255, 0, 0); break;\n                        case 1: stroke(0, 0, 255); break;\n                    }\n                    line(portal.x, portal.y - this.width / 2, portal.x, portal.y + this.width / 2);\n                }\n                break;\n            case HORIZONTAL: \n                for(var j = 0; j < this.portals.length; j ++) {\n                    var portal = this.portals[j];\n                    switch(j) {\n                        case 0: stroke(255, 0, 0); break;\n                        case 1: stroke(0, 0, 255); break;\n                    }\n                    line(portal.x - this.width / 2, portal.y, portal.x + this.width / 2, portal.y );\n                }\n                break;\n        }\n    };\n    this.teleport = function() {\n        switch(this.orientation) {\n            case VERTICAL: \n                for(var j = 0; j < this.portals.length; j ++) {\n                    var portal = this.portals[j];\n                    var otherPortal;\n                    if(j === 0) {\n                        otherPortal = 1;\n                    }else {\n                        otherPortal = 0;\n                    }\n                    if(player.y >= portal.y - this.width / 2 &&\n                    player.y <= portal.y + this.width / 2) {\n                        var distance = dist(player.x, 0, portal.x, 0);\n\n                        if(player.prevX >= portal.x && player.x < portal.x &&\n                        dist(player.prevX, 0, player.x, 0) <= player.speed) {\n                            player.y = this.portals[otherPortal].y - (portal.y - player.y);\n                            player.x = this.portals[otherPortal].x - distance;\n                            \n                        }else if(player.prevX <= portal.x && player.x > portal.x &&\n                         dist(player.prevX, 0, player.x, 0) <= player.speed) {\n                            player.y = this.portals[otherPortal].y - (portal.y - player.y);\n                            player.x = this.portals[otherPortal].x + distance;\n                        }\n                    }\n                }\n                break;\n            case HORIZONTAL: \n                for(var j = 0; j < this.portals.length; j ++) {\n                    var portal = this.portals[j];\n                    var otherPortal;\n                    if(j === 0) {\n                        otherPortal = 1;\n                    }else {\n                        otherPortal = 0;\n                    }\n                    if(player.x >= portal.x - this.width / 2 &&\n                    player.x <= portal.x + this.width / 2) {\n                        var distance = dist(0, player.y, 0, portal.y);\n\n                        if(player.prevY >= portal.y && player.y < portal.y &&\n                        dist(player.prevY, 0, player.y, 0) <= player.speed) {\n                            player.x = this.portals[otherPortal].x - (portal.x - player.x);\n                            player.y = this.portals[otherPortal].y - distance;\n                            \n                        }else if(player.prevY <= portal.y && player.y > portal.y &&\n                         dist(player.prevY, 0, player.y, 0) <= player.speed) {\n                            player.x = this.portals[otherPortal].x - (portal.x - player.x);\n                            player.y = this.portals[otherPortal].y + distance;\n                        }\n                    }\n                }\n                break;\n        }\n    };\n}\nvar portals = [\n    //new Portal(VERTICAL, 100, 100, 200, 300, 200),\n    //new Portal(HORIZONTAL, 100, 200, 100, 200, 300),\n    new Portal(VERTICAL, 200, 400, 100, 0, 300),\n    new Portal(VERTICAL, 200, 0, 100, 400, 300),\n    new Portal(HORIZONTAL, 200, 100, 0, 300, 400),\n    new Portal(HORIZONTAL, 200, 100, 400, 300, 0),\n    //new Portal(HORIZONTAL, 200, 200, 100, 200, 200),\n    \n];\n\nfunction Wall(x, y, width, height, Wallcolor) {\n    this.x = x;\n    this.y = y;\n    this.width = width;\n    this.height = height;\n    this.color = Wallcolor || color(0);\n    \n    this.draw = function() {\n        fill(this.color);\n        stroke(0);\n        strokeWeight(1);\n        rectMode(CENTER);\n        rect(this.x, this.y, this.width, this.height);\n    };\n    \n    this.handleCollision = function() {\n        if(player.x > this.x - (this.width + player.width) / 2 && \n        player.x < this.x + (this.width + player.width) / 2 &&\n        player.y > this.y - (this.height + player.height) / 2 && \n        player.y < this.y + (this.height + player.height) / 2) {\n            if(keys.UP) {\n                player.y = this.y + (this.height + player.height) / 2;\n            }else if(keys.DOWN) {\n                player.y = this.y - (this.height + player.height) / 2;\n            }else if(keys.LEFT) {\n                player.x = this.x + (this.width + player.width) / 2;\n            }else if(keys.RIGHT) {\n                player.x = this.x - (this.width + player.width) / 2;\n            }\n        }\n    };\n}\nvar walls = [\n    new Wall(318, 54, 147, -5),\n    new Wall(283, 288, 64, -5),\n];\n\nfunction drawPlayer() {\n    fill(player.color);\n    stroke(0);\n    strokeWeight(1);\n    rect(player.x, player.y, player.width, player.height);\n}\n\nfunction movePlayer() {\n    if(keys.UP) {\n        player.prevY = player.y;\n        player.y -= player.speed;\n    }else if(keys.DOWN) {\n        player.prevY = player.y;\n        player.y += player.speed;\n    }else if(keys.LEFT) {\n        player.prevX = player.x;\n        player.x -= player.speed;\n    }else if(keys.RIGHT) {\n        player.prevX = player.x;\n        player.x += player.speed;\n    }\n    //player.x = constrain(player.x, player.width / 2, width - player.width / 2);\n    //player.y = constrain(player.y, player.height / 2, height - player.height / 2);\n}\n\ndraw = function() {\n    background(255);\n    movePlayer();\n    for(var i = 0; i < Math.max(walls.length, portals.length); i ++) {\n        if(i < walls.length) {\n            walls[i].draw();\n            walls[i].handleCollision();\n        }\n        if(i < portals.length) {\n            portals[i].draw();\n            portals[i].teleport();\n            \n        }\n    }\n    drawPlayer();\n};\n\nfunction keyPressed() {\n    switch(keyCode) {\n        case UP: keys.UP = true; break;\n        case DOWN: keys.DOWN = true; break;\n        case LEFT: keys.LEFT = true; break;\n        case RIGHT: keys.RIGHT = true; break;\n    }\n}\n\nfunction keyReleased() {\n    switch(keyCode) {\n        case UP: keys.UP = false; break;\n        case DOWN: keys.DOWN = false; break;\n        case LEFT: keys.LEFT = false; break;\n        case RIGHT: keys.RIGHT = false; break;\n    }\n}\n\n/*var keys = {\n    UP: false,\n    DOWN: false,\n    LEFT: false,\n    RIGHT: false,\n};\nvar VERTICAL ='vertical';\nvar HORIZONTAL = 'horizontal';\nfunction Player(x, y, width, height, playerColor, speed) {\n    this.x = x;\n    this.y = y;\n    this.prevX = this.x;\n    this.prevY = this.y;\n    this.width = width;\n    this.height = height;\n    this.playerColor = playerColor;\n    this.speed = speed;\n    \n    this.draw = function() {\n        fill(this.color);\n        stroke(0);\n        strokeWeight(1);\n        rect(this.x, this.y, this.width, this.height);\n    };\n    this.move = function() {\n        if (keys.UP) {\n            this.prevY = this.y;\n            this.y -= this.speed;\n        } else if (keys.DOWN) {\n            this.prevY = this.y;\n            this.y += this.speed;\n        } else if (keys.LEFT) {\n            this.prevX = this.x;\n            this.x -= this.speed;\n        } else if (keys.RIGHT) {\n            this.prevX = this.x;\n            this.x += this.speed;\n        }\n        //this.x = constrain(this.x, this.width / 2, width - this.width / 2);\n        //this.y = constrain(this.y, this.height / 2, height - this.height / 2);\n    };\n}\nvar player = new Player(200, 100, 35, 35, color(255), 4);\n\nfunction Portal(orientation, width, portal1x, portal1y, portal2x, portal2y) {\n    this.portals = [\n        {\n            x: portal1x,\n            y: portal1y,\n        },\n        {\n            x: portal2x,\n            y: portal2y,\n        }\n    ];\n    this.width = width;\n    this.orientation = orientation;\n    \n    this.draw = function() {\n        strokeWeight(10);\n        switch(this.orientation) {\n            case VERTICAL: \n                for(var j = 0; j < this.portals.length; j ++) {\n                    var portal = this.portals[j];\n                    switch(j) {\n                        case 0: stroke(255, 0, 0); break;\n                        case 1: stroke(0, 0, 255); break;\n                    }\n                    line(portal.x, portal.y - this.width / 2, portal.x, portal.y + this.width / 2);\n                }\n                break;\n            case HORIZONTAL: \n                for(var j = 0; j < this.portals.length; j ++) {\n                    var portal = this.portals[j];\n                    switch(j) {\n                        case 0: stroke(255, 0, 0); break;\n                        case 1: stroke(0, 0, 255); break;\n                    }\n                    line(portal.x - this.width / 2, portal.y, portal.x + this.width / 2, portal.y );\n                }\n                break;\n        }\n    };\n    this.teleport = function() {\n        switch(this.orientation) {\n            case VERTICAL: \n                for(var j = 0; j < this.portals.length; j ++) {\n                    var portal = this.portals[j];\n                    var otherPortal;\n                    if(j === 0) {\n                        otherPortal = 1;\n                    }else {\n                        otherPortal = 0;\n                    }\n                    if(player.y >= portal.y - this.width / 2 &&\n                    player.y <= portal.y + this.width / 2) {\n                        var distance = dist(player.x, 0, portal.x, 0);\n\n                        if(player.prevX >= portal.x && player.x < portal.x &&\n                        dist(player.prevX, 0, player.x, 0) <= player.speed) {\n                            player.y = this.portals[otherPortal].y - (portal.y - player.y);\n                            player.x = this.portals[otherPortal].x - distance;\n                            \n                        }else if(player.prevX <= portal.x && player.x > portal.x &&\n                         dist(player.prevX, 0, player.x, 0) <= player.speed) {\n                            player.y = this.portals[otherPortal].y - (portal.y - player.y);\n                            player.x = this.portals[otherPortal].x + distance;\n                        }\n                    }\n                }\n                break;\n            case HORIZONTAL: \n                for(var j = 0; j < this.portals.length; j ++) {\n                    var portal = this.portals[j];\n                    var otherPortal;\n                    if(j === 0) {\n                        otherPortal = 1;\n                    }else {\n                        otherPortal = 0;\n                    }\n                    if(player.x >= portal.x - this.width / 2 &&\n                    player.x <= portal.x + this.width / 2) {\n                        var distance = dist(0, player.y, 0, portal.y);\n\n                        if(player.prevY >= portal.y && player.y < portal.y &&\n                        dist(player.prevY, 0, player.y, 0) <= player.speed) {\n                            player.x = this.portals[otherPortal].x - (portal.x - player.x);\n                            player.y = this.portals[otherPortal].y - distance;\n                            \n                        }else if(player.prevY <= portal.y && player.y > portal.y &&\n                         dist(player.prevY, 0, player.y, 0) <= player.speed) {\n                            player.x = this.portals[otherPortal].x - (portal.x - player.x);\n                            player.y = this.portals[otherPortal].y + distance;\n                        }\n                    }\n                }\n                break;\n        }\n    };\n}\nvar portals = [\n    //new Portal(VERTICAL, 100, 100, 200, 300, 200),\n    //new Portal(HORIZONTAL, 100, 200, 100, 200, 300),\n    new Portal(VERTICAL, 200, 400, 100, 0, 300),\n    new Portal(VERTICAL, 200, 0, 100, 400, 300),\n    new Portal(HORIZONTAL, 200, 100, 0, 300, 400),\n    new Portal(HORIZONTAL, 200, 100, 400, 300, 0),\n    //new Portal(HORIZONTAL, 200, 200, 100, 200, 200),\n    \n];\n\nfunction Wall(x, y, width, height, Wallcolor) {\n    this.x = x;\n    this.y = y;\n    this.width = width;\n    this.height = height;\n    this.color = Wallcolor || color(0);\n    \n    this.draw = function() {\n        fill(this.color);\n        stroke(0);\n        strokeWeight(1);\n        rectMode(CENTER);\n        rect(this.x, this.y, this.width, this.height);\n    };\n    \n    this.handleCollision = function() {\n        if(player.x > this.x - (this.width + player.width) / 2 && \n        player.x < this.x + (this.width + player.width) / 2 &&\n        player.y > this.y - (this.height + player.height) / 2 && \n        player.y < this.y + (this.height + player.height) / 2) {\n            if(keys.UP) {\n                player.y = this.y + (this.height + player.height) / 2;\n            }else if(keys.DOWN) {\n                player.y = this.y - (this.height + player.height) / 2;\n            }else if(keys.LEFT) {\n                player.x = this.x + (this.width + player.width) / 2;\n            }else if(keys.RIGHT) {\n                player.x = this.x - (this.width + player.width) / 2;\n            }\n        }\n    };\n}\nvar walls = [\n    new Wall(200, 170, 50, 50, color(0, 0, 255)),\n    new Wall(200, 288, 50, 50),\n    new Wall(340, 200, 50, 200, color(255, 0, 0))\n];\n\ndraw = function() {\n    background(255);\n    player.move();\n    for(var i = 0; i < Math.max(walls.length, portals.length); i ++) {\n        if(i < walls.length) {\n        walls[i].draw();\n        walls[i].handleCollision();\n        }\n        if(i < portals.length) {\n            portals[i].draw();\n            portals[i].teleport();\n        }\n    }\n    player.draw();\n};\n\nfunction keyPressed() {\n    switch(keyCode) {\n        case UP: keys.UP = true; break;\n        case DOWN: keys.DOWN = true; break;\n        case LEFT: keys.LEFT = true; break;\n        case RIGHT: keys.RIGHT = true; break;\n    }\n}\n\nfunction keyReleased() {\n    switch(keyCode) {\n        case UP: keys.UP = false; break;\n        case DOWN: keys.DOWN = false; break;\n        case LEFT: keys.LEFT = false; break;\n        case RIGHT: keys.RIGHT = false; break;\n    }\n}*/\n",
+    "configVersion": 4,
+    "created": "2024-08-08T15:26:49.774758Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        9,
+        18
+      ],
+      [
+        19,
+        114
+      ],
+      [
+        126,
+        157
+      ],
+      [
+        163,
+        168
+      ],
+      [
+        170,
+        186
+      ],
+      [
+        223,
+        444
+      ]
+    ],
+    "id": "5028711076642816"
+  },
+  "slug": "spin-off-of-oop-portals-and-walls",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "Spin-off of \"OOP Portals and Walls\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"OOP Portals and Walls\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-oop-portals-and-walls/6621204285145088",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

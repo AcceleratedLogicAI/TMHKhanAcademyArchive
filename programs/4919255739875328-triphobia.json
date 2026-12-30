@@ -1,0 +1,133 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-05-11T15:14:10.902354Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_586462947303148885005354",
+    "kaid": "kaid_586462947303148885005354",
+    "nickname": "I_am_Groot",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/Grootisdabest123/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "4919255739875328",
+  "imagePath": "/computer-programming/triphobia/4919255739875328/6514715747368960.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgL3Xl8HeCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/* We will look at the fear of the number 3, triphobia. I was pretty bored, so I searched up phobias of random stuff, and I found this. There were some weird ones too, like fear of ducks (anatidaephobia), fear of long words (hippopotomonstrosesquipedaliophobia), and fear of peanut butter sticking to the roof of your mouth (arachibutyrophobia). Well, enjoy! */\n\n// I feel the phobia name of the fear of long words is quite ironic.\n\nvar menu = 0;\n\nvar start = function() {\n    textFont(createFont(\"Comic Sans MS\"));\n    fill(0);\n    textSize(28);\n    text(\"Triphobia: Fear of Number 3.\", 7, 99);\n    textSize(20);\n    text(\"Why People are Afraid of It\", 54, 156);\n    text(\"[ Click to Start]\", 115, 350);\n    image(getImage(\"space/3\"), 152, 195);\n};\nvar menu1 = function() {\n    background(255, 255, 255);\n    textSize(19);\n    text(\"Triskaphobia, or triphobia, is a fear of the \\nnumber 3. Many of you are probably \\nwondering, Huh? How's THAT a phobia? \\nWell, let me tell you my hypothesis.\\n\\nIt all starts innocently enough, when a dad\\nor mom tells a kid to do something, but the\\nkid doesn't do it.\", 3, 85);\n    text(\"[Click to continue]\", 120, 377);\n};\nvar menu2 = function() {\n    strokeWeight(2);\n    background(255, 255, 255);\n    line(111111, 0, 0, 273);\n    fill(255, 255, 255);\n    ellipse(263, 256, 50, 50);\n    fill(0);\n    ellipse(259, 256, 5, 5);\n    ellipse(277, 256, 5, 5);\n    ellipse(267, 271, 3, 3);\n    fill(255, 255, 255);\n    line(245, 273, 211, 338);\n    line(212, 335, 195, 380);\n    line(212, 338, 204, 388);\n    line(166, 374, 195, 380);\n    line(175, 383, 204, 388);\n    line(235, 293, 261, 325);\n    line(235, 294, 246, 325);\n    line(263, 349, 246, 325);\n    line(277, 340, 261, 325);\n    quad(258, 360, 265, 326, 281, 328, 275, 355);\n    fill(0);\n    ellipse(256, 355, 10, 10);\n    ellipse(262, 328, 10, 10);\n    \n    fill(255, 255, 255);\n    ellipse(94, 74, 50, 50);\n    fill(0);\n    ellipse(89, 74, 5, 5);\n    ellipse(109, 74, 5, 5);\n    ellipse(94, 89, 13, 5);\n    line(97, 99, 95, 206);\n    line(111, 260, 95, 206);\n    line(84, 261, 95, 206);\n    line(111, 261, 108, 313);\n    line(84, 261, 85, 315);\n    line(119, 313, 108, 313);\n    line(71, 313, 85, 315);\n    line(97, 113, 71, 219);\n    line(97, 115, 123, 219);\n    line(158, 65, 128, 83);\n    textSize(15);\n    text(\"Please stop playing with your toys \\nand do your math homework.\", 162, 59);\n};\nvar menu3 = function() {\n    background(255, 255, 255);\n    strokeWeight(2);\n    background(255, 255, 255);\n    line(111111, 0, 0, 273);\n    fill(255, 255, 255);\n    ellipse(263, 256, 50, 50);\n    fill(0);\n    ellipse(259, 256, 5, 5);\n    ellipse(277, 256, 5, 5);\n    ellipse(267, 271, 3, 3);\n    fill(255, 255, 255);\n    line(245, 273, 211, 338);\n    line(212, 335, 195, 380);\n    line(212, 338, 204, 388);\n    line(166, 374, 195, 380);\n    line(175, 383, 204, 388);\n    line(235, 293, 261, 325);\n    line(235, 294, 246, 325);\n    line(263, 349, 246, 325);\n    line(277, 340, 261, 325);\n    quad(258, 360, 265, 326, 281, 328, 275, 355);\n    fill(0);\n    ellipse(256, 355, 10, 10);\n    ellipse(262, 328, 10, 10);\n    \n    fill(255, 255, 255);\n    ellipse(94, 74, 50, 50);\n    fill(0);\n    ellipse(89, 74, 5, 5);\n    ellipse(109, 74, 5, 5);\n    ellipse(94, 89, 13, 5);\n    line(97, 99, 95, 206);\n    line(111, 260, 95, 206);\n    line(84, 261, 95, 206);\n    line(111, 261, 108, 313);\n    line(84, 261, 85, 315);\n    line(119, 313, 108, 313);\n    line(71, 313, 85, 315);\n    line(97, 113, 71, 219);\n    line(97, 115, 123, 219);\n    line(158, 65, 128, 83);\n    line(84, 62, 93, 68);\n    textSize(15);\n    text(\"Groot, stop playing with your toys \\nand do your math homework!\", 162, 59);\n};\nvar menu4 = function() {\n    background(255, 255, 255);\n    strokeWeight(2);\n    background(255, 255, 255);\n    line(111111, 0, 0, 273);\n    fill(255, 255, 255);\n    ellipse(263, 256, 50, 50);\n    fill(0);\n    ellipse(259, 256, 5, 5);\n    ellipse(277, 256, 5, 5);\n    ellipse(267, 271, 3, 3);\n    fill(255, 255, 255);\n    line(245, 273, 211, 338);\n    line(212, 335, 195, 380);\n    line(212, 338, 204, 388);\n    line(166, 374, 195, 380);\n    line(175, 383, 204, 388);\n    line(235, 293, 261, 325);\n    line(235, 294, 246, 325);\n    line(263, 349, 246, 325);\n    line(277, 340, 261, 325);\n    quad(258, 360, 265, 326, 281, 328, 275, 355);\n    fill(0);\n    ellipse(256, 355, 10, 10);\n    ellipse(262, 328, 10, 10);\n    \n    fill(255, 255, 255);\n    ellipse(94, 74, 50, 50);\n    fill(0);\n    ellipse(89, 74, 5, 5);\n    ellipse(109, 74, 5, 5);\n    ellipse(94, 89, 13, 5);\n    line(97, 99, 95, 206);\n    line(111, 260, 95, 206);\n    line(84, 261, 95, 206);\n    line(111, 261, 108, 313);\n    line(84, 261, 85, 315);\n    line(119, 313, 108, 313);\n    line(71, 313, 85, 315);\n    line(95, 152, 10, 109);\n    line(95, 150, 181, 97);\n    line(158, 65, 129, 82);\n    line(84, 61, 94, 73);\n    line(111, 62, 103, 73);\n    textSize(15);\n    text(\"Groot, did you hear what I said?!\\nPut the toy down this instant!!!\", 162,      59);\n};\nvar menu5 = function() {\n    background(255, 255, 255);\n    strokeWeight(2);\n    background(255, 255, 255);\n    line(111111, 0, 0, 273);\n    fill(255, 255, 255);\n    ellipse(263, 256, 50, 50);\n    fill(0);\n    ellipse(259, 256, 5, 5);\n    ellipse(277, 256, 5, 5);\n    ellipse(267, 271, 3, 3);\n    fill(255, 255, 255);\n    line(245, 273, 211, 338);\n    line(212, 335, 195, 380);\n    line(212, 338, 204, 388);\n    line(166, 374, 195, 380);\n    line(175, 383, 204, 388);\n    line(235, 293, 261, 325);\n    line(235, 294, 246, 325);\n    line(263, 349, 246, 325);\n    line(277, 340, 261, 325);\n    quad(258, 360, 265, 326, 281, 328, 275, 355);\n    fill(0);\n    ellipse(256, 355, 10, 10);\n    ellipse(262, 328, 10, 10);\n    \n    fill(255, 255, 255);\n    ellipse(94, 74, 50, 50);\n    fill(0);\n    ellipse(89, 74, 10, 10);\n    ellipse(109, 74, 10, 10);\n    ellipse(94, 89, 13, 14);\n    line(97, 99, 95, 206);\n    line(111, 260, 95, 206);\n    line(84, 261, 95, 206);\n    line(111, 261, 108, 313);\n    line(84, 261, 85, 315);\n    line(119, 313, 108, 313);\n    line(71, 313, 85, 316);\n    line(95, 152, 48, 111);\n    line(95, 150, 181, 191);\n    strokeWeight(5);\n    line(85, 61, 95, 76);\n    line(111, 62, 104, 73);\n    strokeWeight(2);\n    line(158, 65, 128, 82);\n    textSize(15);\n    text(\"DO IT NOW OR I'LL THROW\\nAWAY THE TOY!!!!!\", 162, 59);\n};\nvar menu6 = function() {\n    background(255, 255, 255);\n    textSize(20);\n    text(\"And, nothing happens. The kid just ignores\\nthe parent, or even defies them. So, don't\\nask me where, people started using this\\ntactic:\", 2, 113);\n    text(\"[Click to Continue]\", 109, 367);\n};\nvar menu7 = function() {\n    background(255, 255, 255);\n    background(255, 255, 255);\n    strokeWeight(2);\n    background(255, 255, 255);\n    line(111111, 0, 0, 273);\n    fill(255, 255, 255);\n    ellipse(263, 256, 50, 50);\n    fill(0);\n    ellipse(259, 256, 5, 5);\n    ellipse(277, 256, 5, 5);\n    ellipse(267, 271, 3, 3);\n    fill(255, 255, 255);\n    line(245, 273, 211, 338);\n    line(212, 335, 195, 380);\n    line(212, 338, 204, 388);\n    line(166, 374, 195, 380);\n    line(175, 383, 204, 388);\n    line(235, 293, 261, 325);\n    line(235, 294, 246, 325);\n    line(263, 349, 246, 325);\n    line(277, 340, 261, 325);\n    quad(258, 360, 265, 326, 281, 328, 275, 355);\n    fill(0);\n    ellipse(256, 355, 10, 10);\n    ellipse(262, 328, 10, 10);\n    \n    fill(255, 255, 255);\n    ellipse(94, 74, 50, 50);\n    fill(0);\n    ellipse(89, 74, 5, 5);\n    ellipse(109, 74, 5, 5);\n    ellipse(94, 89, 13, 5);\n    line(97, 99, 95, 206);\n    line(111, 260, 95, 206);\n    line(84, 261, 95, 206);\n    line(111, 261, 108, 313);\n    line(84, 261, 85, 315);\n    line(119, 313, 108, 313);\n    line(71, 313, 85, 315);\n    line(97, 113, 71, 219);\n    line(97, 115, 123, 219);\n    line(158, 65, 124, 83);\n    line(111, 62, 103, 73);\n    line(84, 62, 93, 71);\n    textSize(15);\n    text(\"Ok! I'm gonna count to 3, and if \\nyou don't go do your homework\\nafter I count to 3, you're gonna\\nregret it.\", 162, 59);\n};\nvar menu8 = function() {\n    background(255, 255, 255);\n    strokeWeight(2);\n    background(255, 255, 255);\n    line(111111, 0, 0, 273);\n    fill(255, 255, 255);\n    ellipse(262, 256, 50, 50);\n    fill(0);\n    ellipse(250, 246, 5, 5);\n    ellipse(265, 249, 5, 5);\n    line(251, 266, 262, 266);\n    fill(255, 255, 255);\n    line(245, 273, 211, 338);\n    line(212, 335, 195, 380);\n    line(212, 338, 204, 388);\n    line(166, 374, 195, 380);\n    line(175, 383, 204, 388);\n    line(235, 293, 261, 325);\n    line(235, 294, 246, 325);\n    line(263, 349, 246, 325);\n    line(277, 340, 261, 325);\n    quad(258, 360, 265, 326, 281, 328, 275, 355);\n    fill(0);\n    ellipse(256, 355, 10, 10);\n    ellipse(262, 328, 10, 10);\n    \n    fill(255, 255, 255);\n    ellipse(94, 74, 50, 50);\n    fill(0);\n    ellipse(89, 74, 5, 5);\n    ellipse(109, 74, 5, 5);\n    ellipse(94, 89, 13, 5);\n    line(97, 99, 95, 206);\n    line(111, 260, 95, 206);\n    line(84, 261, 95, 206);\n    line(111, 261, 108, 313);\n    line(84, 261, 85, 315);\n    line(119, 313, 108, 313);\n    line(71, 313, 85, 315);\n    line(97, 113, 71, 219);\n    line(97, 115, 123, 219);\n    line(158, 65, 124, 83);\n    line(111, 62, 103, 73);\n    line(84, 62, 93, 71);\n    textSize(15);\n    text(\"1...\", 169, 63);\n};\nvar menu9 = function() {\n    background(255, 255, 255);\n    strokeWeight(2);\n    background(255, 255, 255);\n    line(111111, 0, 0, 273);\n    fill(255, 255, 255);\n    ellipse(262, 256, 50, 50);\n    fill(0);\n    ellipse(250, 246, 5, 5);\n    ellipse(265, 249, 5, 5);\n    line(251, 266, 262, 266);\n    fill(255, 255, 255);\n    line(245, 273, 211, 338);\n    line(212, 335, 195, 380);\n    line(212, 338, 204, 388);\n    line(166, 374, 195, 380);\n    line(175, 383, 204, 388);\n    line(235, 293, 261, 325);\n    line(235, 294, 246, 325);\n    line(263, 349, 246, 325);\n    line(277, 340, 261, 325);\n    quad(258, 360, 265, 326, 281, 328, 275, 355);\n    fill(0);\n    ellipse(256, 355, 10, 10);\n    ellipse(262, 328, 10, 10);\n    textSize(15);\n    text(\"?\", 257, 222);\n    \n    fill(255, 255, 255);\n    ellipse(94, 74, 50, 50);\n    fill(0);\n    ellipse(89, 74, 5, 5);\n    ellipse(109, 74, 5, 5);\n    ellipse(94, 89, 13, 5);\n    line(97, 99, 95, 206);\n    line(111, 260, 95, 206);\n    line(84, 261, 95, 206);\n    line(111, 261, 108, 313);\n    line(84, 261, 85, 315);\n    line(119, 313, 108, 313);\n    line(71, 313, 85, 315);\n    line(97, 113, 71, 219);\n    line(97, 115, 123, 219);\n    line(158, 65, 124, 83);\n    line(111, 62, 103, 73);\n    line(84, 62, 93, 71);\n    textSize(15);\n    text(\"2...\", 169, 63);\n};\nvar menu10 = function() {\n    background(255, 255, 255);\n    textSize(20);\n    text(\"The kid just sits there, thinking, what is\\nmy dad/mom doing? Then, the parent says\\n3. Uh oh. The parent moves to the kid, and\\nspanks him hard or actually throws away a\\ntoy or two. The child is probably crying. :( \\nI won't add a picture to this, because it's\\ntoo heartbreaking.\\n\\nAfter that, something like this happens:\", 1, 75);\n    text(\"[Click to continue]\", 110, 358);\n};\nvar menu11 = function() {\n    background(255, 255, 255);\n    strokeWeight(2);\n    background(255, 255, 255);\n    line(111111, 0, 0, 273);\n    fill(255, 255, 255);\n    ellipse(304, 212, 50, 50);\n    ellipse(316, 205, 15, 15);\n    ellipse(300, 208, 15, 15);\n    \n    fill(0);\n    ellipse(321, 205, 5, 5);\n    ellipse(304, 208, 5, 5);\n    ellipse(307, 225, 15, 10);\n    fill(255, 255, 255);\n    fill(255, 255, 255);\n    line(304, 239, 282, 325);\n    line(300, 256, 237, 187);\n    line(300, 256, 379, 191);\n    line(283, 326, 297, 351);\n    line(283, 326, 260, 354);\n    line(297, 351, 284, 377);\n    line(225, 333, 258, 353);\n    line(352, 158, 333, 201);\n    textSize(20);\n    fill(0);\n    text(\"AAAAAHH!\", 286, 151);\n    \n    fill(255, 255, 255);\n    ellipse(94, 74, 50, 50);\n    fill(0);\n    ellipse(89, 74, 5, 5);\n    ellipse(109, 74, 5, 5);\n    ellipse(94, 89, 13, 5);\n    line(97, 99, 95, 206);\n    line(111, 260, 95, 206);\n    line(84, 261, 95, 206);\n    line(111, 261, 108, 313);\n    line(84, 261, 85, 315);\n    line(119, 313, 108, 313);\n    line(71, 313, 85, 315);\n    line(95, 152, 10, 109);\n    line(95, 150, 181, 97);\n    line(158, 65, 129, 82);\n    line(84, 61, 94, 73);\n    line(111, 62, 103, 73);\n    textSize(15);\n    text(\"OK FINAL WARNING! 1... 2...\", 169, 63);\n};\nvar menu12 = function() {\n    background(255, 255, 255);\n    textSize(20);\n    text(\"All this might go on and on, until the kid\\ngoes to college with that threat signal \\nimprinted in his brain. The kid might start\\nshaking when the teacher says, \\\"3 types \\nof muscle tissues.\\\" Because the kid got \\nhit when his/her parents said \\\"3\\\".\", 4, 117);\n    text(\"[Click to Continue]\", 109, 367);\n};\nvar menu13 = function() {\n    background(255, 255, 255);\n    textSize(20);\n    text(\"So, triphobia is born.\", 87, 183);\n    text(\"[Click to Continue]\", 109, 367);\n};\nvar menu14 = function() {\n    background(255, 255, 255);\n    textSize(20);\n    text(\"This is my hypothesis. I hope you liked \\nthis unnecessary digression of this phobia.\", 3, 183);\n    text(\"THE END\", 160, 367);\n};\nvar menu15 = function() {\nbackground(255, 255, 255);\n};\n\nstart();\nvar mouseClicked = function() {\n  menu ++;  \n  if (menu >= 16) {\n    start();\n    menu = 0;\n  }\n};\ndraw = function() {\n    switch (menu) {\n        case 1:\n            menu1();\n        break;\n        \n        case 2:\n            menu2();\n        break;\n        \n        case 3:\n            menu3();\n        break;\n        \n        case 4:\n            menu4();\n        break;\n        \n        case 5:\n            menu5();\n        break;\n        \n        case 6:\n            menu6();\n        break;\n        \n        case 7:\n            menu7();\n        break;\n        \n        case 8:\n            menu8();\n        break;\n        \n        case 9:\n            menu9();\n        break;\n        \n        case 10:\n            menu10();\n        break;\n        \n        case 11:\n            menu11();\n        break;\n        \n        case 12:\n            menu12();\n        break;\n        \n        case 13:\n            menu13();\n        break;\n        \n        case 14:\n            menu14();\n        break;\n        \n        case 15:\n            menu15();\n        break;\n    }\n};\n",
+    "configVersion": 4,
+    "created": "2021-05-14T15:07:59.706798Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        6,
+        15
+      ],
+      [
+        16,
+        21
+      ],
+      [
+        22,
+        65
+      ],
+      [
+        66,
+        111
+      ],
+      [
+        112,
+        158
+      ],
+      [
+        159,
+        207
+      ],
+      [
+        208,
+        213
+      ],
+      [
+        214,
+        261
+      ],
+      [
+        262,
+        308
+      ],
+      [
+        309,
+        357
+      ],
+      [
+        358,
+        363
+      ],
+      [
+        364,
+        412
+      ],
+      [
+        413,
+        418
+      ],
+      [
+        419,
+        424
+      ],
+      [
+        425,
+        430
+      ],
+      [
+        431,
+        433
+      ],
+      [
+        436,
+        442
+      ],
+      [
+        443,
+        505
+      ]
+    ],
+    "id": "6514715747368960"
+  },
+  "slug": "triphobia",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 281,
+  "title": "Triphobia",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Triphobia",
+  "upVoted": false,
+  "url": "/computer-programming/triphobia/4919255739875328",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

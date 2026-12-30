@@ -1,0 +1,141 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-07-06T01:48:52.891947Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5900675234316288",
+  "imagePath": "/computer-programming/new-program/5900675234316288/5803210917199872.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJuaoNS9Cgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**Started 7/5/24 \n Finished 7/8/24\n Released 7/8/24\nMy Subpage\nhttps://www.khanacademy.org/computer-programming/subpage-for-the-multiverse-hero/4953095865843712\nObsta07's Subpage\nhttps://www.khanacademy.org/computer-programming/sub-to-obsta07/6295863248863232\n1001Programmer1001's Subpage\nhttps://www.khanacademy.org/computer-programming/1001-subscription-page/6604971018600448**/\n// Variables and Setup\nsize(600, 600, P3D);\nvar t = createFont(\"bauhaus 93\");\nvar iWas1 = 255;\nvar iWas2 = 255;\nvar iWas3 = 255;\nvar iWas4 = 0;\nvar iWas5 = 255;\nvar sword = function(x, y, s, r){  // Sword\n       noStroke();\npushMatrix();\nrotate(r);\nscale(s);\n// Blade\nfill(161, 161, 161);\ntranslate(x, y);\nquad(0, 0, 0, 100, 10, 100, 10, 10);\n// Base\nfill(0, 0, 0);\nrect(0, 100, 10, 50);\n\npopMatrix();};\nvar colorTurn = 0;\nvar textEnlarge = -10;\nvar infTurn = -900;\nvar bean = function(r, g, b, x, y, ro){\npushMatrix();\ntranslate(x, y);\nrotate(ro);\n// Shadowing\nnoStroke();\nfill(140, 140, 140);\nellipse(163, 164, 50, 30);\n// The Backpack\nstroke(0, 0, 0);\nstrokeWeight(2);\nfill(r, g, b);\nrect(170, 116, 20, 40, 50);\n// The Legs\nrect(143, 137, 15, 33, 100);\nrect(166, 137, 15, 30, 100);\n// The Body\nrect(143, 110, 38, 45, 224);\n// The Legs 2\nnoStroke();\nfill(r, g, b);\nrect(145, 137, 13, 33, 100);\nrect(166, 137, 13, 30, 100);\n// The Light part\nfill(r + 40, g + 40, b + 40);\nrect(147, 113, 30, 36, 30);\n// Glass\nfill(0, 255, 255);\nbezier(148, 130, 142, 114, 174, 114, 172, 126);\nfill(255, 255, 255);\nrect(154, 119, 8, 4, 20);\npopMatrix();\n};\nvar bean1 = function(x, y, flip, r, g, b){\n// The Body\npushMatrix();\ntranslate(x, y);\nscale(flip, 1);\n// Body\nfill(r, g, b); // put in the vars here\nstroke(0, 0, 0);\nstrokeWeight(5);\nrect(0, 0, 40, 60, 20);\n// Feet\nfill(r - 30, g - 30, b - 30); // Put in 30 Darker var\nrect(0, 40, 15, 40, 20);\nrect(25, 40, 15, 40, 20);\n/**The Over**/\n// Body\nnoStroke();\nfill(r, g, b); // put in the vars here\nrect(0, 0, 40, 60, 20);\n// Feet\nfill(r - 30, g - 30, b -30); // Put in 30 Darker var\nrect(0, 40, 15, 40, 20);\nrect(25, 40, 15, 40, 20);\n// Shading\nrect(10, 5, 30, 55, 20);\n// Glass\nstroke(0, 0, 0);\nfill(0, 113, 148);\nrect(10, 10, 40, 20, 20);\nfill(115, 222, 255);\nnoStroke();\nrect(20, 12.5, 30, 10, 20);\nfill(255, 255, 255);\nrect(30, 12.5, 15, 5, 20);\npopMatrix();};\nvar stelly = function(x, y, s){noStroke();\npushMatrix();\ntranslate(x, y);\nscale(s);\n// Star\nfill(174, 211, 217);\nquad(0, 0, -50, 20, 0, 40, 50, 20);\ntriangle(-25, 20, 0, -25, 25, 20);\ntriangle(-25, 20, -25, 70, 20, 20);\ntriangle(-25, 20, 25, 70, 20, 20);\n// Eyes\nfill(255, 255, 255);\nellipse(-10, 20, 15, 15);\nellipse(10, 20, 15, 15);\n// Pupils\nfill(0, 0, 0);\narc(17, 20, 11, 12.5, 100, 260);\narc(-3, 20, 11, 12.5, 100, 260);\n// Lines\nstroke(3, 82, 135);\nstrokeWeight(2);\nnoFill();\narc(-10, 50, 46, 20, -125, -12);\narc(-10, 55, 37, 20, -136, -73);\narc(-15, 61, 37, 20, -118, -74);\narc(-10, 65, 37, 20, -136, -100);\nline(-20, 63, -24, 59);\nline(-24, 63, -16, 59);\narc(14, 50, 17, 10, -160, -22);\narc(18, 56, 14, 10, -160, -47);\narc(17, 53, 18, 10, -160, -47);\npopMatrix();\n};\nvar handSwing = 10;\nvar handSwingPlus = 0;\nvar footSwing = 100;\nvar footSwingPlus = 0;\nvar stickX = 0;\nvar grenadeY = -160;\nvar explosionV = 0;\nvar time = 500;\nvar timePlus = 0;\nvar framerRate = 100;\nvar paused = false; // If you want to pause it\nvar textX = 0;\nvar eyeSlit = 0;\nvar parachuteY = 0;\nvar thumbnail = true;\nframeRate(framerRate);\nvar stickManWalking = function(x, y){\n    pushStyle();\n    // Stick-Man\n    pushMatrix();\n    translate(x + stickX, y);\n    // Head\n    noFill();\n    stroke(0, 0, 0);\n    strokeWeight(5);\n    ellipse(0, 0, 20, 20);\n    // Eye\n    point(5, -2.5);\n    // Mouth\n    line(0, 10, 0, 30);\n    // Hand\n    translate(0, 10);\n    rotate(handSwing - 10);\n    stroke(7, 7, 7);\n    line(0, 0, 0, 25);\n    stroke(0, 0, 0);\n    popMatrix();\n    pushMatrix();\n    translate(stickX, 10 + y);\n    rotate(-handSwing);\n    line(0, 0, 0, 25);\n    \n    popMatrix();\n    // Feet\n    pushMatrix();\n    translate(x + stickX, y + 30);\n    rotate(footSwing);\n    line(0, 0, 0, 25);\n    popMatrix();\n    // Feet\n    pushMatrix();\n    translate(x + stickX, y + 30);\n    rotate(-footSwing);\n    line(0, 0, 0, 25);\n    popMatrix();\n    \n    // Hand Animation\n    if (handSwing > -10){\n        handSwingPlus = 2;\n    }\n    \n    if (handSwing <= -45){\n        handSwingPlus = -2;\n    }\n    handSwing -= handSwingPlus;\n    // Foot Animation\n    if (footSwing > 20){\n        footSwingPlus = 2;\n    }\n    \n    if (footSwing <= -45){\n        footSwingPlus = -2;\n    }\n    footSwing -= footSwingPlus;\n    stickX += 1;\n    \n    popStyle();\n    };\nvar tree = function(x, y, s){\n    pushMatrix();\n    translate(x, y);\n    scale(s);\n    // Trunk\n    fill(171, 48, 48);\n    rect(0, 0, 30, 100);\n    // Top\n    fill(0, 173, 52);\n    triangle(-20, 0, 50, 0, 10, -100);\n    popMatrix();\n    };\nvar textX2 = 0;\nvar subtitleBox = function(x, y, w, h, t){\n    textX2 += 0.1;\n    noStroke();\n    // Subtitle Box\nfill(0, 0, 0, 130);\nrect(x, y, w, h);\n// Text\nfill(255, 255, 255);\ntextSize(20);\ntext(t.substring(0, textX2), x + 10, y + 20);\n\n};\nvar fireX = 10;\nvar fire = function(x, y, s){\n    // Fire\n    pushMatrix();\n    noStroke();\n    translate(x, y);\n    scale(s);\n    fill(255, 64, 64);\n    triangle(fireX, 0, 0, 20, 20, 20);\n    fill(255, 136, 0);\n    triangle(fireX, 5, 5, 20, 15, 20);\n    fill(255, 230, 0);\n    triangle(fireX, 10, 15, 20, 10, 20);\n    fireX += 0.5;\n    if (fireX >= 15){\n        fireX = 5;\n    }\n    popMatrix();};\nvar stickMan = function(x, y, scene, color, r, g, b, t){ \n// Stick Man\nnoFill();\n// Coloring\nswitch (color){\n    case \"black\":\n    stroke(0);\n    break;\n    case \"white\":\n    stroke(255, 255, 255);\n    break;\n    case \"red\":\n    stroke(255, 0, 0);\n    break;\n    case \"blue\":\n    stroke(0, 0, 255);\n    break;\n    case \"green\":\n    stroke(0, 255, 0);\n    break;\n    case \"blue-green\":\n    stroke(0, 255, 255);\n    break;\n    case \"custom\":\n    stroke(r, g, b, t);\n    break;\n}\n\nstrokeWeight(5);\npushMatrix();\ntranslate(x, y);\nswitch (scene){\n    case 1:{\n// Head\nellipse(0, 0, 30, 30);\n// Back, Which is 50 pixels down\nline(0, 15, 0, 50);\n// Right-hand Leg 30 pixels down, 20 pixels right\nline(20, 80, 0, 50);\n// Left-hand Leg 30 pixels down, 20 pixels left\nline(-20, 80, 0, 50);\n// Right-hand Hand 20 pixels down, 30 right\nline(30, 40, 0, 20);\n// Left-hand Hand 20 pixels down, 30 left\nline(-30, 40, 0, 20);\npopMatrix();}\nbreak;\n    case 2:\n// Head\nellipse(0, 0, 30, 30);\n// Back, Which is 50 pixels down\nline(0, 15, 0, 50);\n// Right-hand Leg 30 pixels down, 20 pixels right\nline(20, 80, 0, 50);\n// Left-hand Leg 30 pixels down, 20 pixels left\nline(-20, 80, 0, 50);\n// Right-Hand Hand 0 pixels down, 30 right\nline(30, 20, 0, 20);\n// Left-hand Hand 20 pixels down, 30 left\nline(-30, 40, 0, 20);\npopMatrix();\nbreak;\ncase 3:\n// Head\nellipse(0, 0, 30, 30);\n// Back, Which is 50 pixels down\nline(0, 15, 0, 50);\n// Right-hand Leg 30 pixels down, 20 pixels right\nline(20, 80, 0, 50);\n// Left-hand Leg 30 pixels down, 20 pixels left\nline(-20, 80, 0, 50);\n// Right-Hand Hand 20 pixels down, 30 right\nline(30, 40, 0, 20);\n// Left-hand Hand 0 pixels down, 30 left\nline(-30, 20, 0, 20);\npopMatrix();\nbreak;\ncase 4:\n// Head\nellipse(0, 0, 30, 30);\n// Back, Which is 50 pixels down\nline(0, 15, 0, 50);\n// Right-hand Leg 30 pixels down, 20 pixels right\nline(20, 80, 0, 50);\n// Left-hand Leg 30 pixels down, 20 pixels left\nline(-20, 80, 0, 50);\n// Right-Hand Hand 20 pixels down, 30 right\nline(30, 20, 0, 20);\n// Left-hand Hand 0 pixels down, 30 left\nline(-30, 20, 0, 20);\npopMatrix();\nbreak;\ncase 5:\n// Head\nellipse(0, 0, 30, 30);\n// Back, Which is 50 pixels down\nline(0, 15, 0, 50);\n// Right-hand Leg 30 pixels down, 20 pixels right\nline(20, 80, 0, 50);\n// Left-hand Leg 30 pixels down, 20 pixels left\nline(-20, 80, 0, 50);\n// Right-Hand Hand 15 pixels down, 30 right\nline(30, 15, 0, 20);\n// Left-hand Hand 0 pixels down, 30 left\nline(-30, 20, 0, 20);\npopMatrix();\nbreak;\n}\n};\nnoStroke();    \ntextFont(createFont(\"Roboto Medium\"));\n// Draw Function\ndraw = function() {\nmouseReleased = function(){\nthumbnail = false;\n};\n    if (thumbnail === true){\n        // Background\n        background(0, 200, 255);\n        noStroke();\n       // Title\n       fill(0, 0, 0);\n       textSize(100);\n       var t = createFont(\"bauhaus 93\");\n       textFont(t);\n       text(\"I WAS....\\nMy Life Story\", 5, 100);\n       // Grass\n       fill(47, 255, 0);\n       rect(0, 300, 600, 300);\n       tree(50, 375, 1);\n       // Blue Leaf\n       image(getImage(\"avatars/leaf-blue\"), 435, 160, 100, 100);\n       // Fire\n       fire(181, 496, 3);\n       // Amongi\n       bean(255, 107, 20, 240, 309);\n       bean1(294, 436, 1, 89, 20, 200);\n       // Stickman\n       stickMan(140, 400, 2, 'black');\n       // Sword\n       sword(577, 556, 0.5, 18);\n       // Multzinity Logo\n       pushMatrix();\n       // Stelly\n       stelly(475, 325, 1);\n       // Click\n       textSize(20);\n       text(\"Click to Continue\", 225, 575);\ntranslate(-83, 124);\nscale(1);\npopMatrix();\n\n\n    }\n    if (thumbnail === false){\n    // timer goes tick\n    if (paused === false){\n    time += timePlus;}\n    // Original scene\n    background(255, 255, 255);\n    // Text\n    fill(0, 0, 0);\n    textSize(20);\n    text(\"This Video is the story of my life on KA, starting from 8 years ago, \\n                     and ending when I release this video.\\n\\n\\n\\n\\n\\n                                      Click to Continue\".substring(0, textX), 10, 20);\n    textX += 0.3;\n    if (mouseIsPressed){\n        timePlus = 1;\n    }\n    // Logo\n    if (time >= -500 && time <= 0){}\n    if (time >= 0 && time <= 400){\n        // Background\n        background(255, 255, 255);\n        pushMatrix();\n        scale(4);\n        translate(-212.5, -212.5);\n       // M\nnoStroke();\ncolorTurn -= 3;\nfill(255 + colorTurn, 0 + colorTurn, 0 + colorTurn);\nrect(250, 250, 40, 10);\nfill(0 + colorTurn, 255 + colorTurn, 0 + colorTurn);\nrect(290, 250, 40, 10);\nfill(0 + colorTurn, 0 + colorTurn, 255 + colorTurn);\nrect(250, 260, 10, 40);\nfill(255 + colorTurn, 255 + colorTurn, 0 + colorTurn);\nrect(285, 260, 10, 40);\nfill(0 + colorTurn, 255 + colorTurn, 255 + colorTurn);\nrect(320, 260, 10, 40);\n// Infinity\nnoFill();\nstroke(0, 0, 0);\nstrokeWeight(3);\narc(272.5, 235, 32.5, 20, 0, 0 + infTurn);\narc(307.5, 235, 32.5, 20, 0, 0 + infTurn);\ninfTurn += 9;\n// Text\ntextEnlarge += 0.5;\nif (textEnlarge >= 10){\n    textEnlarge -= 0.5;\n}\nfill(0, 0, 0);\ntextSize(10 + textEnlarge);\ntext(\"Multzinity\", 248, 315);\npopMatrix();\n    }\n    if (time >= 400 && time <= 1100){ \n    // Background\n    background(0, 200, 255);\n    noStroke();\n     // Clouds\n    fill(255, 255, 255);\n    ellipse(120, 50, 200, 40);\n    ellipse(290, 115, 100, 20);\n    // Grass\n    fill(0, 255, 26);\n    rect(0, 200, width, height);\n    // Trees\n    tree(429, 151, 1);\n    // Stickman\n    stickManWalking(0, 200);\n    // More trees\n    tree(200, 215, 1.5);\n    // People\n    image(getImage(\"avatars/avatar-team\"), 100, 300);\n    stickMan(100, 250, 3, 'black');\n    stickMan(350, 200, 5, 'red');\n    stickMan(450, 300, 1, 'blue');\n    stickMan(250, 500, 2, 'blue-green');\n    stickMan(150, 450, 4, 'red');\n    // Subtitle\n    subtitleBox(55, 500, 500, 30, \"Were you there during the golden age of KA(2015-16)?\");\n    }\n    if (time >= 1100 && time <= 1400){\n        background(255, 255, 255);\n        noStroke();\ntextSize(100);\nfill(0, 0, 0, iWas1);\ntext(\"I was\", 190, 300);\niWas1--;\n    } // I was\n    if (time >= 1400 && time <= 2000){ \n        pushMatrix();\n        scale(0.5);\n        translate(20, 20);\n    // Background\n    background(255, 255, 255);\n    noStroke();\n     // Clouds\n    fill(255, 255, 255);\n    ellipse(120, 50, 200, 40);\n    ellipse(290, 115, 100, 20);\n    // Grass\n    fill(0, 255, 26);\n    rect(0, 200, width, 100000000, height);\n    // Trees\n    tree(429, 151, 1);\n    // More trees\n    tree(200, 215, 1.5);\n    // People\n    image(getImage(\"avatars/avatar-team\"), 100, 300);\n    stickMan(100, 250, 3, 'black');\n    stickMan(350, 200, 5, 'red');\n    stickMan(450, 300, 1, 'blue');\n    stickMan(250, 500, 2, 'blue-green');\n    stickMan(150, 450, 4, 'red');\n    popMatrix();\n    // Subtitle\n    subtitleBox(55, 500, 500, 30, \"I saw it from a distance because I had a child account.\");\n    }\n    if (time >= 2000 && time <= 2500){ \n        pushMatrix();\n        scale(0.1);\n        translate(1849, 20);\n    // Background\n    background(255, 255, 255);\n    noStroke();\n     // Clouds\n    fill(255, 255, 255);\n    ellipse(120, 50, 200, 40);\n    ellipse(290, 115, 100, 20);\n    // Grass\n    fill(0, 255, 26);\n    rect(0, 200, width, 1000, height);\n    // Trees\n    tree(429, 151, 1);\n    // More trees\n    tree(200, 215, 1.5);\n    // People\n    image(getImage(\"avatars/avatar-team\"), 100, 300);\n    stickMan(100, 250, 3, 'black');\n    stickMan(350, 200, 5, 'red');\n    stickMan(450, 300, 1, 'blue');\n    stickMan(250, 500, 2, 'blue-green');\n    stickMan(150, 450, 4, 'red');\n    popMatrix();\n    // Subtitle\n    subtitleBox(55, 500, 500, 30, \"I always dreamed of being there.\");\n    }\n    if (time >= 2500 && time <= 2800){ \n        pushMatrix();\n        scale(0.1);\n        translate(1849, 20);\n    // Background\n    background(255, 255, 255);\n    noStroke();\n     // Clouds\n    fill(255, 255, 255);\n    ellipse(120, 50, 200, 40);\n    ellipse(290, 115, 100, 20);\n    // Grass\n    fill(0, 255, 26);\n    rect(0, 200, width, 1000, height);\n    // Trees\n    tree(429, 151, 1);\n    // More trees\n    tree(200, 215, 1.5);\n    // People\n    image(getImage(\"avatars/avatar-team\"), 100, 300);\n    stickMan(100, 250, 3, 'black');\n    stickMan(350, 200, 5, 'red');\n    stickMan(450, 300, 1, 'blue');\n    stickMan(250, 500, 2, 'blue-green');\n    stickMan(150, 450, 4, 'red');\n    popMatrix();\n    // Subtitle\n    subtitleBox(55, 500, 500, 30, \"Until One day...\");\n    }\n    if (time >= 2800 && time <= 3100){\n        background(255, 255, 255);\n        noStroke();\ntextSize(100);\nfill(0, 0, 0, iWas2);\ntext(\"I was\", 190, 300);\niWas2--;\n    } // I was\n    if (time >= 3100 && time <= 3500){\n        background(255, 255, 255);\n        noStroke();\n        stickMan(300, 300, 1, 'black');\n        for (var i1 = 0; i1 < 600; i1 += 60){\n        for(var i = 0; i < 600; i += 100){\nstickMan(0 + i1, 0 + i, 1, 'black');}\n}\nsubtitleBox(200, 550, 200, 30, \"I made a team, until\");\n    } \n    if (time >= 3500 && time <= 4000){\n        background(255, 255, 255);\n        noStroke();\n        stickMan(300, 300, 1, 'black');\n    \ntextSize(100);\nfill(0, 0, 0, iWas3);\ntext(\"They all Left\", 20, 200);\niWas3--;\n    } \n    if (time >= 4000 && time <= 4500){\n        background(255, 255, 255);\n        noStroke();\n        stickMan(300, 300, 1, 'black');\n    \ntextSize(100);\nfill(255, 255, 255, iWas4);\nrect(0, 0, 600, 600);\niWas4++;\nfill(0, 0, 0, iWas5);\ntext(\"And I did, too\", 5, 200);\niWas5--;\n    } \n    if (time >= 4500 && time <= 5000){\n        background(255, 255, 255);\n        noStroke();\n    \ntextSize(35);\nfill(255, 255, 255);\nfill(0, 0, 0);\ntext(\"I left and made a Youtube channel\\ncalled Multzinity \", 5, 200);\n // Background\n      \n        pushMatrix();\n        scale(2);\n        translate(-150, -50);\n       // M\nnoStroke();\ncolorTurn -= 3;\nfill(255 + colorTurn, 0 + colorTurn, 0 + colorTurn);\nrect(250, 250, 40, 10);\nfill(0 + colorTurn, 255 + colorTurn, 0 + colorTurn);\nrect(290, 250, 40, 10);\nfill(0 + colorTurn, 0 + colorTurn, 255 + colorTurn);\nrect(250, 260, 10, 40);\nfill(255 + colorTurn, 255 + colorTurn, 0 + colorTurn);\nrect(285, 260, 10, 40);\nfill(0 + colorTurn, 255 + colorTurn, 255 + colorTurn);\nrect(320, 260, 10, 40);\n// Infinity\nnoFill();\nstroke(0, 0, 0);\nstrokeWeight(3);\narc(272.5, 235, 32.5, 20, 0, 0 + infTurn);\narc(307.5, 235, 32.5, 20, 0, 0 + infTurn);\ninfTurn += 9;\n// Text\ntextEnlarge += 0.5;\nif (textEnlarge >= 10){\n    textEnlarge -= 0.5;\n}\nfill(0, 0, 0);\ntextSize(10 + textEnlarge);\ntext(\"Multzinity\", 248, 315);\npopMatrix();\n    \n    }\n    if (time >= 5000 && time <= 5500){\n        background(255, 255, 255);\n        noStroke();\n    \ntextSize(35);\nfill(255, 255, 255);\nfill(0, 0, 0);\ntext(\"To Fix my mistake, I'm making a team\\nwith my friends Obsta07 and\\n1001Programmer1001.\", 5, 200);\n    } \n    if (time >= 5500 && time <= 6000){\n        background(255, 255, 255);\n        noStroke();\n    \ntextSize(35);\nfill(255, 255, 255);\nfill(0, 0, 0);\ntext(\"Subscribe to get details on it soon.\", 5, 200);\n    } \n}\n};\n\n// Longest Program Yet!!",
+    "configVersion": 0,
+    "created": "2024-07-08T16:13:05.636306Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        17,
+        30
+      ],
+      [
+        34,
+        66
+      ],
+      [
+        67,
+        101
+      ],
+      [
+        102,
+        134
+      ],
+      [
+        151,
+        212
+      ],
+      [
+        213,
+        224
+      ],
+      [
+        226,
+        237
+      ],
+      [
+        239,
+        255
+      ],
+      [
+        256,
+        364
+      ],
+      [
+        412,
+        413
+      ],
+      [
+        462,
+        488
+      ],
+      [
+        489,
+        496
+      ],
+      [
+        497,
+        525
+      ],
+      [
+        526,
+        554
+      ],
+      [
+        555,
+        583
+      ],
+      [
+        592,
+        601
+      ],
+      [
+        602,
+        611
+      ],
+      [
+        612,
+        624
+      ],
+      [
+        625,
+        668
+      ],
+      [
+        669,
+        677
+      ]
+    ],
+    "id": "5803210917199872"
+  },
+  "slug": "new-program",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 1,
+  "title": "New program",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "New program",
+  "upVoted": false,
+  "url": "/computer-programming/new-program/5900675234316288",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

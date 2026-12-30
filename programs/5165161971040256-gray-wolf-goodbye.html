@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+
+<!--
+
+It seems only fitting that my final program on Khan Academy is a snowman, given that the very first program I created here over 10 years ago was also a snowman. It's a little bittersweet to end this journey right where it began.
+
+I want to say a huge thank you to everyone who has supported me over the years. I've had the privilege of meeting so many amazing, talented and wonderful people through this community, and I'll truly miss you all.
+
+Thank you for the conversations, the laughs, the inspiration, the competitions, and all the wonderful memories. It's been an incredible journey and one I'll always treasure.
+
+I hope you all continue to create, explore, learn, and pursue your dreams and aspirations, wherever life takes you.
+
+If you'd like to stay in touch or see what I'm creating these days, you can find me over on CodePen, where I spend most of my time developing games.
+
+It's sad to say goodbye, but I'm incredibly grateful that I got to be part of such a special community.
+
+Wishing you all the very best for the future.
+
+Take care, keep coding, and never stop creating! ❤️
+
+Gray Wolf (Grant Jenkins)
+
+-->
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="author" content="Grant Jenkins" />
+  <title>Gray Wolf - Goodbye</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&amp;family=Nunito:wght@700;800&amp;family=Pacifico&amp;display=swap" />
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      height: 100vh;
+      background: #11529E;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    h1 {
+      position: absolute;
+      top: 0;
+      padding: 2.8vh 0 4vh;
+      pointer-events: none;
+      background: linear-gradient(#102a5733, #102a5733 72%, transparent);
+      width: 100%;
+      margin: 0;
+      text-align: center;
+      color: #fff9ea;
+      font: 800 min(4.5vh, 8vw)/1.2 "Nunito", system-ui, sans-serif;
+      text-shadow: 0 0.35vh 0 #263d7d, 0 0 1vh #183565;
+    }
+
+    span {
+      display: block;
+      font: min(11.5vh, 21vw)/1.2 "Pacifico", "Brush Script MT", cursive;
+      margin-bottom: 1.25vh;
+    }
+
+    span::before, span::after {
+      content: "✦";
+      color: #ffdf96;
+      font: 0.38em "Segoe UI Symbol", sans-serif;
+      vertical-align: 0.35em;
+      margin: 0 0.65em;
+    }
+
+    footer {
+      position: absolute;
+      bottom: 1.2vh;
+      width: 100%;
+      text-align: center;
+      font: 700 min(5.6vh, 10vw)/1 "Caveat", "Segoe Print", cursive;
+      color: #203f70;
+      text-shadow: 0 1px 3px white;
+      pointer-events: none;
+    }
+
+    small {
+      display: block;
+      margin-top: 0.6vh;
+      font: 700 min(2.9vh, 5vw)/1.15 "Nunito", system-ui, sans-serif;
+      letter-spacing: 0.035em;
+      color: #435a79;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="scene" aria-label="A smiling snowman waving goodbye in the falling snow"></canvas>
+  <h1 aria-label="Thanks for all your support"><span>Thanks</span> for all your support</h1>
+  <footer>
+    Gray Wolf signing out
+    <small>↔ Drag to rotate</small>
+  </footer>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module">
+    import * as THREE from "three";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+    const canvas = document.querySelector("#scene");
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      alpha: true,
+      preserveDrawingBuffer: true
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x11529E);
+    scene.fog = new THREE.Fog(0xd5e4fa, 11, 22);
+    const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 50);
+    camera.position.set(0, 2.7, 9.8);
+
+    const controls = new OrbitControls(camera, canvas);
+    controls.target.set(0, 2.7, 0);
+    controls.enablePan = false;
+    controls.enableDamping = true;
+    controls.minDistance = 9.2;
+    controls.maxDistance = 12;
+    controls.minPolarAngle = 1.34;
+    controls.maxPolarAngle = 1.69;
+    controls.update();
+    controls.saveState();
+    canvas.addEventListener("dblclick", () => controls.reset());
+
+    scene.add(new THREE.HemisphereLight(0xc6deff, 0x96b4f0, 1.75));
+
+    const sun = new THREE.DirectionalLight(0xffe2c5, 2.35);
+    sun.position.set(-6, 7, 4);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.camera.left = sun.shadow.camera.bottom = -10;
+    sun.shadow.camera.right = sun.shadow.camera.top = 10;
+    sun.shadow.camera.updateProjectionMatrix();
+    sun.shadow.normalBias = 0.015;
+    sun.shadow.radius = 4;
+    scene.add(sun);
+
+    const rim = new THREE.DirectionalLight(0xffe3c6, 2.3);
+    rim.position.set(-3, 1, -5);
+    scene.add(rim);
+
+    const dots = new Uint8Array(256 * 256);
+    for (let i = 0; i < dots.length; i++) {
+      dots[i] = Math.random() * 255;
+    }
+    const grain = new THREE.DataTexture(dots, 256, 256, THREE.RedFormat);
+    grain.magFilter = THREE.LinearFilter;
+    grain.minFilter = THREE.LinearMipmapLinearFilter;
+    grain.generateMipmaps = true;
+    grain.needsUpdate = true;
+
+    const snow = new THREE.MeshStandardMaterial({ color: 0xf8fcff, bumpMap: grain, bumpScale: 0.24 });
+    const coal = new THREE.MeshStandardMaterial({ color: 0x202038, roughness: 0.35 });
+    const felt = new THREE.MeshStandardMaterial({ color: 0x252438, bumpMap: grain, bumpScale: 0.12 });
+    const red = new THREE.MeshStandardMaterial({ color: 0xde2039, bumpMap: grain, bumpScale: 0.15 });
+    const cream = new THREE.MeshStandardMaterial({ color: 0xffefd0 });
+    const wood = new THREE.MeshStandardMaterial({ color: 0x693b32 });
+    const pink = new THREE.MeshStandardMaterial({ color: 0xff9c99 });
+    const ball = new THREE.SphereGeometry(1, 48, 32);
+
+    const base = new THREE.Mesh(ball, snow);
+    base.scale.set(1.18, 1.03, 1.1);
+    base.position.y = 0.81;
+    scene.add(base);
+
+    const upperBody = new THREE.Group();
+    upperBody.position.y = 1.12;
+    upperBody.scale.setScalar(0.78);
+    scene.add(upperBody);
+
+    const body = new THREE.Mesh(ball, snow);
+    body.scale.set(1.18, 1.12, 1.04);
+    body.position.y = 0.98;
+    upperBody.add(body);
+
+    const head = new THREE.Group();
+    head.position.y = 2.73;
+    head.rotation.y = 0.24;
+    upperBody.add(head);
+
+    const face = new THREE.Mesh(ball, snow);
+    face.scale.set(0.92, 0.86, 0.89);
+    head.add(face);
+
+    const eyes = new THREE.Group();
+    eyes.position.y = 0.07;
+    head.add(eyes);
+
+    for (const side of [-1, 1]) {
+      const eye = new THREE.Mesh(ball, coal);
+      eye.scale.set(0.096, 0.125, 0.075);
+      eye.position.set(side * 0.32, 0, 0.83);
+      eyes.add(eye);
+
+      const glint = new THREE.Mesh(ball, snow);
+      glint.scale.setScalar(0.027);
+      glint.position.set(eye.position.x - 0.024, 0.045, 0.898);
+      eyes.add(glint);
+
+      const cheek = new THREE.Mesh(ball, pink);
+      cheek.scale.set(0.14, 0.082, 0.035);
+      cheek.position.set(side * 0.53, -0.13, 0.712);
+      cheek.rotation.y = side * 0.62;
+      head.add(cheek);
+    }
+
+    const carrot = new THREE.Mesh(
+      new THREE.ConeGeometry(0.135, 0.54, 32),
+      new THREE.MeshStandardMaterial({ color: 0xff781e })
+    );
+    carrot.rotation.x = Math.PI / 2;
+    carrot.position.set(0, -0.06, 1.12);
+    head.add(carrot);
+
+    for (let i = -3; i <= 3; i++) {
+      const pebble = new THREE.Mesh(ball, coal);
+      pebble.scale.setScalar(0.044);
+      pebble.position.set(i * 0.117, -0.365 + i * i * 0.014, 0.805 - i * i * 0.003);
+      head.add(pebble);
+    }
+
+    const hat = new THREE.Group();
+    hat.position.set(-0.06, 0.55, 0);
+    hat.rotation.z = 0.1;
+    head.add(hat);
+
+    const brim = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 0.105, 64), felt);
+    hat.add(brim);
+
+    const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.61, 0.86, 64), felt);
+    crown.position.y = 0.47;
+    hat.add(crown);
+
+    const ribbon = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.63, 0.2, 64), red);
+    ribbon.position.y = 0.19;
+    hat.add(ribbon);
+
+    const hatSnow = new THREE.Mesh(ball, snow);
+    hatSnow.scale.set(0.7, 0.095, 0.7);
+    hatSnow.position.y = 0.9;
+    hat.add(hatSnow);
+
+    const green = new THREE.MeshStandardMaterial({ color: 0x23af73 });
+    for (const angle of [0.15, 0.9, 1.65]) {
+      const leaf = new THREE.Mesh(ball, green);
+      leaf.scale.set(0.09, 0.23, 0.045);
+      leaf.rotation.z = angle;
+      leaf.position.set(-0.48 - 0.17 * Math.sin(angle), 0.23 + 0.17 * Math.cos(angle), 0.53);
+      hat.add(leaf);
+    }
+
+    for (const [x, y] of [[-0.56, 0.21], [-0.42, 0.2], [-0.49, 0.32]]) {
+      const berry = new THREE.Mesh(ball, red);
+      berry.scale.setScalar(0.085);
+      berry.position.set(x, y, 0.61);
+      hat.add(berry);
+    }
+
+    const scarf = new THREE.Mesh(new THREE.TorusGeometry(0.706, 0.202, 24, 64), red);
+    scarf.rotation.x = Math.PI / 2;
+    scarf.rotation.y = -0.06;
+    scarf.position.y = 1.99;
+    upperBody.add(scarf);
+
+    const tail = new THREE.Group();
+    tail.position.set(-0.43, 1.96, 0.69);
+    tail.rotation.x = -0.26;
+    upperBody.add(tail);
+
+    const fabric = new THREE.Mesh(new THREE.CapsuleGeometry(0.175, 0.71, 12, 32), red);
+    fabric.scale.z = 0.6;
+    fabric.position.y = -0.45;
+    tail.add(fabric);
+
+    for (const y of [-0.63, -0.75]) {
+      const stripe = new THREE.Mesh(new THREE.CylinderGeometry(0.178, 0.178, 0.055, 32), cream);
+      stripe.scale.z = 0.6;
+      stripe.position.y = y;
+      tail.add(stripe);
+    }
+
+    for (const x of [-0.12, -0.04, 0.04, 0.12]) {
+      const tassel = new THREE.Mesh(new THREE.CapsuleGeometry(0.029, 0.19), red);
+      tassel.position.set(x, -0.99, 0);
+      tail.add(tassel);
+    }
+
+    for (const [y, z] of [[1.45, 0.94], [1.13, 1.02], [0.81, 1.02]]) {
+      const button = new THREE.Mesh(ball, coal);
+      button.scale.setScalar(0.096);
+      button.position.set(0.04, y, z);
+      upperBody.add(button);
+    }
+
+    const rightStick = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.08, 0.88), wood);
+    rightStick.position.set(1.12, 1.74, 0);
+    rightStick.rotation.z = -1.03;
+    upperBody.add(rightStick);
+
+    const leftStick = rightStick.clone();
+    leftStick.position.set(-1.17, 1.46, 0);
+    leftStick.rotation.z = -1.25;
+    upperBody.add(leftStick);
+
+    const wavingArm = new THREE.Group();
+    wavingArm.position.set(1.48, 1.95, 0);
+    upperBody.add(wavingArm);
+
+    const forearm = new THREE.Mesh(new THREE.CapsuleGeometry(0.065, 0.64), wood);
+    forearm.position.y = 0.32;
+    wavingArm.add(forearm);
+
+    const mitten = new THREE.Group();
+    mitten.position.y = 0.63;
+    wavingArm.add(mitten);
+
+    const palm = new THREE.Mesh(ball, red);
+    palm.scale.set(0.255, 0.33, 0.18);
+    palm.position.y = 0.27;
+    mitten.add(palm);
+
+    const thumb = new THREE.Mesh(ball, red);
+    thumb.scale.set(0.115, 0.19, 0.12);
+    thumb.position.set(-0.255, 0.2, 0.035);
+    thumb.rotation.z = 0.57;
+    mitten.add(thumb);
+
+    const cuff = new THREE.Mesh(ball, cream);
+    cuff.scale.set(0.24, 0.112, 0.2);
+    mitten.add(cuff);
+
+    for (const angle of [0, Math.PI / 3, -Math.PI / 3]) {
+      const stitch = new THREE.Mesh(new THREE.CapsuleGeometry(0.018, 0.22), cream);
+      stitch.position.set(0, 0.3, 0.18);
+      stitch.rotation.z = angle;
+      mitten.add(stitch);
+    }
+
+    const restingArm = wavingArm.clone();
+    restingArm.position.set(-1.58, 1.32, 0);
+    restingArm.rotation.z = 2.77;
+    upperBody.add(restingArm);
+
+    for (const [x, y] of [[1.42, 0.16], [1.83, 0.16], [1.63, 0.5]]) {
+      const snowball = new THREE.Mesh(ball, snow);
+      snowball.scale.setScalar(0.21);
+      snowball.position.set(x, y, 0.4);
+      scene.add(snowball);
+    }
+
+    scene.traverse(function (object) {
+      if (object.isMesh) {
+        object.castShadow = true;
+        object.receiveShadow = true;
+      }
+    });
+
+    const ground = new THREE.Mesh(new THREE.CircleGeometry(10, 96), snow);
+    ground.rotation.x = -Math.PI / 2;
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    const tree = new THREE.Group();
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.17, 3.5, 10), wood);
+    trunk.position.y = 1.75;
+    trunk.castShadow = true;
+    tree.add(trunk);
+
+    const pine = new THREE.MeshStandardMaterial({ color: 0x164a43 });
+    const branch = new THREE.ConeGeometry(1, 1, 10);
+    branch.translate(0, 0.5, 0);
+
+    const boughs = new THREE.InstancedMesh(branch, pine, 90);
+    boughs.castShadow = true;
+    const caps = new THREE.InstancedMesh(branch, snow, 90);
+    const twig = new THREE.Object3D();
+    twig.rotation.order = "YXZ";
+
+    for (let i = 0; i < 90; i++) {
+      const height = i / 90;
+      const length = (1.18 - height) * (0.92 + Math.random() * 0.24);
+      twig.position.y = 1.35 + height * 2.35;
+      twig.rotation.y = i * 2.4;
+      twig.rotation.x = 2.18 - height * 1.22 + Math.random() * 0.17;
+      twig.scale.set(0.33 * length, length, 0.23 * length);
+      twig.updateMatrix();
+      boughs.setMatrixAt(i, twig.matrix);
+
+      twig.position.y += 0.12 * length;
+      twig.scale.multiplyScalar(0.93);
+      twig.updateMatrix();
+      caps.setMatrixAt(i, twig.matrix);
+    }
+    tree.add(boughs, caps);
+
+    const treetop = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.42, 8), snow);
+    treetop.position.y = 3.73;
+    tree.add(treetop);
+
+    const mound = new THREE.Mesh(ball, snow);
+    mound.scale.set(0.62, 0.13, 0.55);
+    tree.add(mound);
+
+    const bank = new THREE.Mesh(new THREE.TorusGeometry(10, 2.6, 20, 64), snow);
+    bank.rotation.x = Math.PI / 2;
+    bank.scale.z = 0.32;
+    bank.position.y = -0.22;
+    scene.add(bank);
+
+    const forest = new THREE.Group();
+    scene.add(forest);
+    for (let i = 0; i < 24; i++) {
+      if (i >= 11 && i <= 13) continue;
+      const angle = i * Math.PI / 12;
+      const distance = 5.8 + 0.76 * (i % 3);
+      const fir = tree.clone();
+      fir.position.set(Math.sin(angle) * distance, 0, Math.cos(angle) * distance);
+      fir.scale.setScalar(0.91 + 0.23 * Math.sin(i * 1.7));
+      forest.add(fir);
+    }
+
+    const snowflake = document.createElement("canvas");
+    snowflake.width = snowflake.height = 128;
+    const pen = snowflake.getContext("2d");
+    pen.translate(64, 64);
+    pen.strokeStyle = "white";
+    pen.lineWidth = 9;
+    pen.lineCap = "round";
+    pen.lineJoin = "round";
+
+    for (let arm = 0; arm < 6; arm++) {
+      pen.moveTo(0, 0);
+      pen.lineTo(0, -57);
+      pen.moveTo(-15, -45);
+      pen.lineTo(0, -30);
+      pen.lineTo(15, -45);
+      pen.rotate(Math.PI / 3);
+    }
+    pen.stroke();
+
+    const flakeTexture = new THREE.CanvasTexture(snowflake);
+    const flakes = [];
+    for (let i = 0; i < 250; i++) {
+      const flake = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: flakeTexture,
+        opacity: 0.62,
+        depthWrite: false
+      }));
+      flake.scale.setScalar(0.11 + Math.random() * 0.15);
+      flake.position.y = Math.random() * 10;
+      flake.userData = {
+        startX: Math.random() * 10 - 5,
+        startZ: Math.random() * 10 - 5,
+        fallSpeed: 0.32 + Math.random() * 0.4,
+        swaySpeed: 0.5 + Math.random() * 1.2,
+        swayWidth: 0.08 + Math.random() * 0.24,
+        spin: Math.random() - 0.5,
+        phase: Math.random() * Math.PI * 2
+      };
+      scene.add(flake);
+      flakes.push(flake);
+    }
+
+    function resize() {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.zoom = Math.min(0.92, camera.aspect / 0.64);
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight, false);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    let previousTime = 0;
+    renderer.setAnimationLoop(function (milliseconds) {
+      const time = milliseconds / 1000;
+      const elapsed = Math.min(time - previousTime, 0.1);
+      previousTime = time;
+      controls.update();
+
+      for (const fir of forest.children) {
+        fir.visible = fir.position.dot(camera.position) < 0;
+      }
+
+      wavingArm.rotation.z = -0.24 + 0.42 * Math.sin(time * 4);
+      mitten.rotation.z = 0.24 * Math.sin(time * 4 - 0.7);
+      head.rotation.z = 0.08 + 0.055 * Math.sin(time * 2);
+      tail.rotation.z = -0.29 + 0.055 * Math.sin(time * 2.5);
+
+      eyes.scale.y = time % 4 > 3.86 ? 0.12 : 1;
+
+      for (const flake of flakes) {
+        const motion = flake.userData;
+        const angle = time * motion.swaySpeed + motion.phase;
+        flake.material.rotation = motion.phase + time * motion.spin;
+        flake.position.x = motion.startX + Math.sin(angle) * motion.swayWidth;
+        flake.position.z = motion.startZ + Math.cos(angle) * motion.swayWidth;
+        flake.position.y -= elapsed * motion.fallSpeed;
+
+        if (flake.position.y < 0) {
+          flake.position.y += 10;
+          motion.startX = Math.random() * 10 - 5;
+          motion.startZ = Math.random() * 10 - 5;
+        }
+      }
+
+      renderer.render(scene, camera);
+    });
+  </script>
+</body>
+</html>

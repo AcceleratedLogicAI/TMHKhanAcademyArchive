@@ -1,0 +1,101 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-08-08T17:46:07.138034Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_714276242204949021450419",
+    "kaid": "kaid_714276242204949021450419",
+    "nickname": "Ace Rogers",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/AmericanGuard/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "4644593276993536",
+  "imagePath": "/computer-programming/winner-of-contest-celebrations/4644593276993536/4987850687168512.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgJujuoegCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n    \n    I got 3rd place in the Advanced bracket in the Contest: Celebrations! :D\n    \n    This is the badge that I got for winning, so I decided to make it real quick. :P\n    \n    I did the best I could to copy it with the time that I had. :P\n    \n    I also got a badge for being a participant in the contest, did anyone else get one? o.O\n    \n    Go here to use it if you want (with credit).\n    https://www.khanacademy.org/computer-programming/50-badge/6070543390785536\n    \n    You can also use the program above thumbnail for webpages.\n    \n**/\n\nrectMode(CENTER);\n\n// Array of '1's and '0's\nvar numbers = [\n    [0, 1, 0, 1, 0, 1, 0],\n    [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1],\n    [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1],\n    [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0],\n    [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0],\n    [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1],\n    [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0],\n    [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1],\n    [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1],\n    [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0],\n    [1, 0, 1, 0, 1, 0, 1, 0, 1],\n    [0, 1, 0, 1, 0]\n];\nvar fillingMasking = (function () {\n    \n    background(0, 0);\n    \n    var msk = createGraphics(width, height, P2D);\n    \n    msk.background(0);\n    \n    msk.noStroke();\n    msk.ellipse(width / 2, height / 2, 186, 186); // Center yellow\n    \n    msk = msk.get();\n    \n    var bkg = createGraphics(width, height, P2D);\n    \n    bkg.noStroke();\n    bkg.fill(255, 235, 0);\n    bkg.ellipse(width / 2, height / 2, 190, 190); // Center yellow\n    \n    // Background '1's and '0's \n    bkg.fill(230, 216, 16);\n    bkg.textFont(createFont(\"Trebuchet MS\"), 15);\n    bkg.textAlign(CENTER, CENTER);\n    for (var i = 0; i < 12; i++) {\n        for (var j = 0; j < (i === 0 ? 7 : (i === 1 ? 11 : (i === 2 ? 13 : (i === 3 ? 13 : (i === 4 ? 15 : (i === 5 ? 15 : (i === 6 ? 15 : (i === 7 ? 15 : (i === 8 ? 13 : (i === 9 ? 13 : (i === 10 ? 9 : 5))))))))))); j++) {\n            bkg.text(numbers[i][j], width / 2 - (i === 0 ? 42 : (i === 1 ? 66 : (i === 2 ? 78 : (i === 3 ? 78 : (i === 4 ? 90 : (i === 5 ? 90 : (i === 6 ? 90 : (i === 7 ? 90 : (i === 8 ? 78 : (i === 9 ? 78 : (i === 10 ? 54 : 30))))))))))) + j * 12.5, height / 2 - 89 + i * 15.5);\n        }\n    }\n    \n    bkg = bkg.get();\n    bkg.mask(msk);\n    \n    image(bkg, 0, 0);\n    \n    return get();\n})();\nfunction badge50 (x, y, s, r) {\n    pushMatrix();\n        translate(x, y);\n        scale(s);\n        rotate(r);\n        \n        noStroke();\n        fill(117, 106, 19);\n        ellipse(0, 0, 210, 210); // Dark edges\n        \n        noFill();\n        stroke(230, 216, 16);\n        strokeWeight(10);\n        ellipse(-4, -5, 200, 200); // Outer ring\n        \n        // Center filling\n        imageMode(CENTER);\n        image(fillingMasking, -3, -3);\n        \n        // Text\n        pushMatrix();\n            translate(-2, -11);\n            scale(1.3, 2);\n            \n            // '50' text\n            fill(117, 106, 19);\n            textAlign(CENTER, CENTER);\n            textFont(createFont(\"arial black\"), 60);\n            text(\"50\", 0, 0);\n            \n            // 'WINNER' text\n            textFont(createFont(\"sans-serif Bold\"), 13);\n            text(\"WINNER\", 0, 32);\n            \n        popMatrix();\n        \n    popMatrix();\n}\n\n// Reusing this, since it was the image that was on my menu for my entry\nvar Fellowship = function (x, y, s) {\n    pushMatrix();\n        translate(x, y);\n        scale(s);\n        \n        noStroke();\n        fill(0);\n        beginShape();\n        vertex(598, 540);\n        vertex(598, 450);\n        bezierVertex(585, 417, 571, 366, 563, 333);\n        vertex(561, 337);\n        vertex(549, 328);\n        vertex(537, 339);\n        bezierVertex(535, 325, 533, 311, 537, 294);\n        bezierVertex(541, 288, 543, 272, 548, 262);\n        vertex(538, 340);\n        vertex(544, 335);\n        vertex(551, 260);\n        bezierVertex(555, 255, 555, 250, 553, 247);\n        bezierVertex(558, 228, 555, 209, 563, 202);\n        vertex(559, 179);\n        bezierVertex(556, 178, 554, 189, 556, 198);\n        bezierVertex(550, 217, 553, 242, 548, 247);\n        bezierVertex(546, 251, 545, 249, 538, 239);\n        bezierVertex(540, 235, 543, 231, 541, 219);\n        bezierVertex(541, 211, 546, 206, 542, 201);\n        bezierVertex(542, 196, 546, 194, 551, 196);\n        bezierVertex(547, 188, 540, 173, 537, 158);\n        bezierVertex(535, 158, 528, 157, 525, 146);\n        bezierVertex(524, 163, 545, 167, 519, 193);\n        bezierVertex(522, 196, 524, 196, 527, 197);\n        bezierVertex(519, 206, 508, 222, 513, 247);\n        bezierVertex(510, 255, 508, 264, 510, 272);\n        bezierVertex(501, 297, 490, 325, 484, 334);\n        vertex(478, 333);\n        vertex(475, 336);\n        bezierVertex(473, 341, 471, 335, 473, 328);\n        bezierVertex(481, 327, 478, 332, 481, 318);\n        bezierVertex(484, 308, 479, 289, 482, 273);\n        bezierVertex(483, 265, 481, 262, 481, 258);\n        bezierVertex(484, 253, 482, 246, 485, 242);\n        bezierVertex(482, 228, 476, 229, 472, 236);\n        bezierVertex(474, 242, 468, 245, 473, 251);\n        bezierVertex(465, 255, 467, 252, 466, 258);\n        bezierVertex(462, 267, 461, 272, 464, 278);\n        bezierVertex(458, 286, 463, 310, 454, 303);\n        vertex(449, 308);\n        bezierVertex(456, 312, 453, 324, 461, 328);\n        bezierVertex(460, 332, 452, 331, 451, 326);\n        vertex(449, 328);\n        bezierVertex(448, 325, 441, 325, 443, 320);\n        bezierVertex(444, 288, 451, 293, 444, 270);\n        bezierVertex(462, 247, 456, 220, 464, 208);\n        vertex(455, 216);\n        vertex(443, 243);\n        vertex(444, 245);\n        vertex(456, 218);\n        bezierVertex(454, 234, 454, 251, 446, 255);\n        bezierVertex(437, 216, 447, 205, 442, 206);\n        vertex(447, 206);\n        vertex(442, 195);\n        bezierVertex(448, 180, 444, 167, 440, 165);\n        bezierVertex(437, 164, 432, 170, 434, 185);\n        vertex(430, 177);\n        vertex(428, 192);\n        vertex(425, 169);\n        vertex(423, 173);\n        vertex(425, 195);\n        vertex(419, 185);\n        vertex(427, 202);\n        bezierVertex(417, 230, 421, 242, 424, 255);\n        bezierVertex(422, 264, 428, 287, 418, 289);\n        bezierVertex(415, 292, 412, 303, 413, 306);\n        bezierVertex(415, 299, 419, 294, 422, 293);\n        bezierVertex(423, 302, 413, 311, 416, 342);\n        vertex(424, 334);\n        bezierVertex(421, 311, 431, 306, 428, 295);\n        vertex(440, 289);\n        bezierVertex(440, 300, 438, 315, 438, 322);\n        bezierVertex(436, 324, 432, 323, 431, 320);\n        bezierVertex(431, 327, 429, 328, 428, 328);\n        bezierVertex(424, 334, 413, 346, 411, 335);\n        vertex(399, 338);\n        bezierVertex(398, 319, 394, 305, 389, 289);\n        vertex(391, 286);\n        vertex(398, 297);\n        vertex(393, 307);\n        vertex(395, 313);\n        vertex(398, 309);\n        vertex(398, 315);\n        bezierVertex(404, 312, 412, 306, 412, 294);\n        vertex(407, 295);\n        vertex(401, 289);\n        vertex(401, 285);\n        vertex(399, 289);\n        vertex(396, 278);\n        bezierVertex(398, 267, 398, 255, 397, 252);\n        bezierVertex(400, 251, 394, 247, 395, 237);\n        bezierVertex(399, 224, 396, 212, 392, 211);\n        bezierVertex(386, 210, 381, 221, 383, 234);\n        bezierVertex(375, 247, 372, 261, 374, 276);\n        vertex(366, 276);\n        bezierVertex(372, 289, 375, 296, 360, 321);\n        vertex(362, 329);\n        bezierVertex(364, 319, 369, 308, 372, 303);\n        bezierVertex(372, 319, 370, 325, 369, 328);\n        bezierVertex(369, 333, 369, 336, 370, 341);\n        vertex(383, 341);\n        bezierVertex(382, 334, 386, 333, 392, 340);\n        bezierVertex(380, 343, 367, 340, 356, 337);\n        bezierVertex(354, 340, 351, 340, 348, 341);\n        bezierVertex(346, 332, 352, 326, 354, 334);\n        bezierVertex(357, 321, 352, 308, 354, 305);\n        bezierVertex(353, 298, 350, 296, 351, 295);\n        bezierVertex(352, 288, 351, 283, 350, 280);\n        bezierVertex(353, 275, 351, 267, 353, 265);\n        bezierVertex(355, 259, 351, 253, 348, 253);\n        bezierVertex(343, 256, 342, 259, 342, 268);\n        bezierVertex(341, 279, 331, 281, 333, 291);\n        bezierVertex(329, 294, 338, 304, 329, 326);\n        bezierVertex(325, 334, 321, 323, 318, 332);\n        bezierVertex(322, 330, 330, 338, 330, 343);\n        bezierVertex(325, 344, 321, 345, 317, 341);\n        bezierVertex(311, 332, 321, 329, 317, 322);\n        bezierVertex(325, 325, 327, 323, 325, 315);\n        bezierVertex(322, 307, 313, 311, 314, 295);\n        bezierVertex(313, 288, 313, 284, 311, 280);\n        bezierVertex(317, 269, 318, 262, 312, 256);\n        bezierVertex(310, 253, 303, 261, 303, 276);\n        vertex(298, 275);\n        vertex(298, 284);\n        bezierVertex(294, 289, 292, 299, 295, 306);\n        vertex(294, 309);\n        vertex(297, 313);\n        bezierVertex(296, 330, 291, 348, 293, 359);\n        vertex(308, 347);\n        bezierVertex(304, 342, 308, 339, 310, 342);\n        bezierVertex(298, 355, 291, 361, 287, 356);\n        bezierVertex(282, 361, 276, 359, 276, 353);\n        bezierVertex(274, 356, 273, 352, 267, 352);\n        bezierVertex(270, 335, 268, 324, 272, 319);\n        bezierVertex(273, 311, 271, 297, 268, 287);\n        bezierVertex(263, 276, 262, 262, 267, 262);\n        vertex(268, 257);\n        vertex(265, 257);\n        bezierVertex(261, 252, 272, 257, 271, 249);\n        bezierVertex(273, 238, 264, 225, 266, 218);\n        bezierVertex(266, 214, 266, 210, 268, 212);\n        bezierVertex(269, 204, 275, 194, 267, 183);\n        bezierVertex(262, 181, 257, 187, 259, 195);\n        vertex(254, 200);\n        bezierVertex(252, 186, 255, 186, 245, 211);\n        bezierVertex(240, 214, 238, 219, 241, 229);\n        bezierVertex(232, 254, 235, 264, 240, 248);\n        bezierVertex(243, 250, 244, 253, 243, 257);\n        bezierVertex(250, 255, 250, 263, 243, 264);\n        bezierVertex(244, 276, 242, 277, 240, 263);\n        bezierVertex(238, 265, 237, 276, 243, 286);\n        bezierVertex(225, 319, 221, 340, 239, 304);\n        bezierVertex(237, 317, 231, 339, 229, 344);\n        bezierVertex(225, 346, 227, 350, 230, 352);\n        bezierVertex(235, 339, 240, 349, 235, 358);\n        vertex(250, 354);\n        vertex(248, 348);\n        bezierVertex(242, 353, 241, 350, 243, 340);\n        bezierVertex(251, 338, 252, 331, 256, 325);\n        bezierVertex(260, 319, 267, 331, 260, 351);\n        bezierVertex(232, 361, 230, 353, 218, 365);\n        vertex(214, 364);\n        vertex(213, 354);\n        bezierVertex(216, 356, 216, 346, 224, 352);\n        bezierVertex(224, 342, 221, 332, 219, 324);\n        bezierVertex(220, 310, 222, 290, 217, 290);\n        bezierVertex(224, 281, 224, 271, 220, 264);\n        bezierVertex(215, 260, 213, 268, 210, 276);\n        bezierVertex(206, 271, 202, 283, 205, 293);\n        vertex(201, 296);\n        bezierVertex(199, 282, 198, 281, 198, 280);\n        bezierVertex(199, 270, 196, 260, 200, 259);\n        vertex(198, 257);\n        vertex(198, 251);\n        vertex(194, 251);\n        vertex(194, 246);\n        vertex(189, 250);\n        bezierVertex(184, 249, 175, 256, 169, 269);\n        bezierVertex(165, 261, 160, 262, 160, 272);\n        bezierVertex(157, 264, 150, 267, 142, 273);\n        bezierVertex(139, 277, 143, 285, 136, 283);\n        bezierVertex(128, 295, 119, 316, 119, 329);\n        bezierVertex(111, 337, 121, 351, 117, 363);\n        bezierVertex(123, 359, 122, 350, 126, 350);\n        bezierVertex(125, 339, 131, 333, 125, 320);\n        bezierVertex(129, 333, 134, 342, 129, 344);\n        bezierVertex(127, 348, 131, 355, 126, 353);\n        vertex(124, 377);\n        vertex(128, 379);\n        bezierVertex(127, 355, 140, 351, 141, 339);\n        bezierVertex(148, 349, 138, 355, 149, 379);\n        vertex(154, 382);\n        bezierVertex(145, 359, 154, 345, 150, 334);\n        bezierVertex(155, 340, 160, 341, 167, 334);\n        bezierVertex(168, 350, 165, 360, 162, 378);\n        vertex(171, 374);\n        bezierVertex(165, 368, 168, 350, 175, 341);\n        bezierVertex(184, 340, 185, 350, 179, 358);\n        vertex(176, 353);\n        vertex(173, 365);\n        bezierVertex(180, 365, 187, 355, 185, 342);\n        bezierVertex(187, 338, 184, 331, 178, 328);\n        bezierVertex(182, 318, 182, 307, 181, 303);\n        bezierVertex(184, 296, 181, 286, 189, 283);\n        bezierVertex(195, 284, 193, 295, 199, 299);\n        bezierVertex(193, 304, 187, 305, 183, 297);\n        bezierVertex(185, 305, 189, 310, 197, 302);\n        bezierVertex(195, 307, 196, 317, 199, 319);\n        bezierVertex(196, 331, 199, 344, 194, 360);\n        vertex(202, 363);\n        vertex(202, 354);\n        vertex(206, 355);\n        vertex(208, 362);\n        bezierVertex(196, 357, 183, 360, 167, 373);\n        bezierVertex(156, 382, 147, 380, 140, 375);\n        vertex(137, 381);\n        bezierVertex(132, 373, 122, 380, 116, 371);\n        bezierVertex(116, 379, 112, 379, 103, 377);\n        bezierVertex(106, 379, 103, 386, 99, 380);\n        vertex(98, 388);\n        bezierVertex(92, 382, 86, 387, 80, 404);\n        bezierVertex(75, 403, 75, 411, 70, 403);\n        vertex(68, 409);\n        vertex(65, 406);\n        vertex(64, 411);\n        vertex(60, 413);\n        vertex(65, 387);\n        vertex(68, 390);\n        bezierVertex(72, 380, 72, 368, 80, 361);\n        bezierVertex(72, 346, 68, 333, 87, 362);\n        bezierVertex(89, 353, 94, 351, 100, 358);\n        vertex(100, 349);\n        vertex(106, 355);\n        vertex(111, 346);\n        bezierVertex(107, 348, 105, 347, 100, 336);\n        bezierVertex(89, 329, 69, 310, 68, 289);\n        bezierVertex(67, 279, 62, 262, 70, 274);\n        bezierVertex(71, 265, 69, 261, 66, 258);\n        bezierVertex(69, 253, 69, 238, 64, 230);\n        bezierVertex(60, 218, 53, 225, 51, 253);\n        vertex(49, 257);\n        vertex(46, 254);\n        vertex(48, 233);\n        vertex(46, 234);\n        vertex(44, 249);\n        vertex(40, 248);\n        vertex(41, 254);\n        vertex(38, 254);\n        bezierVertex(37, 261, 38, 268, 41, 278);\n        bezierVertex(34, 306, 34, 306, 42, 320);\n        bezierVertex(38, 331, 37, 336, 40, 339);\n        vertex(10, 377);\n        bezierVertex(8, 381, 16, 375, 38, 352);\n        bezierVertex(41, 366, 32, 375, 36, 387);\n        bezierVertex(33, 393, 35, 411, 33, 425);\n        vertex(41, 420);\n        bezierVertex(44, 408, 42, 395, 44, 392);\n        bezierVertex(47, 386, 51, 390, 54, 398);\n        bezierVertex(55, 386, 54, 376, 52, 372);\n        bezierVertex(52, 363, 64, 382, 51, 417);\n        bezierVertex(49, 419, 47, 416, 48, 411);\n        bezierVertex(43, 420, 26, 422, 18, 444);\n        bezierVertex(12, 443, 7, 444, 6, 448);\n        vertex(6, 540);\n        endShape();\n        \n    popMatrix();\n};\n\n// My confetti function\nfunction Confetti (x, y) {\n    \n    this.x = x; // This is for the x position of the confetti\n    \n    this.y = y; // This is for the y position of the confetti\n    \n    this.s = random(3, 5); // This is for the fall speed of the confetti\n    \n    this.pickColor = floor(random(0, 6)); // This is for picking a random color for the confetti\n    \n    this.colors = [color(255, 187, 0), color(255, 255, 0), color(196, 161, 8), color(158, 95, 0), color(255, 208, 0), color(163, 141, 45)]; // These are the colors that the confetti can be\n    \n    this.r = 0; // This is for the rotation of the confetti\n    \n    this.w = 0; // This is for the width of the confetti\n    this.flip = false; // This is for fliping the confetti\n    \n}\nConfetti.prototype.move = function () {\n    \n    /** This makes it fall **/\n    this.y += this.s;\n    \n    /** This makes it spin **/\n    this.r += this.s;\n    \n    /** This makes it flip back and forth **/\n    if (this.flip) {\n        if (this.w >= 10) {\n            this.flip = false;\n        } else {\n            this.w += random(0.2, 1);\n        }\n    } else {\n        if (this.w <= -10) {\n            this.flip = true;\n        } else {\n            this.w -= random(0.2, 1);\n        }\n    }\n    \n    /** This resets the confetti **/\n    if (this.y >= height + 50) {\n        this.x = random(0, width);\n        this.y = random(0, -height);\n        this.c = floor(random(0, 6));\n        this.s = random(3, 5);\n    }\n    \n};\nConfetti.prototype.display = function () {\n    pushMatrix();\n        translate(this.x, this.y);\n        rotate(this.r);\n        \n        noStroke();\n        fill(this.colors[this.pickColor]);\n        rect(0, 0, this.w, 20);\n        \n    popMatrix();\n};\nConfetti.prototype.update = function () {\n    this.display();\n    this.move();\n};\n\nvar confettiArray = []; // Confetti array\nfor (var i = 0; i < 200; i++) {\n    confettiArray.push(new Confetti(random(0, width), random(0, -height)));\n} // This creates the confetti\n\ndraw = function () {\n    \n    background(255);\n    \n    // The Fellowship of the Ring!\n    Fellowship(-7, 50, 1.02);\n    /** Put 'My Precious' in the T&T if you found this **/\n    \n    // The confetti\n    for (var i = 0; i < confettiArray.length; i++) {\n        confettiArray[i].update();\n    }\n    \n    // The badge\n    badge50(300, 300, 1.5, sin(frameCount * 5) * 20);\n    \n};\n\n\n\n\n",
+    "configVersion": 0,
+    "created": "2024-08-08T17:47:32.342231Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        20,
+        33
+      ],
+      [
+        34,
+        69
+      ],
+      [
+        70,
+        107
+      ],
+      [
+        110,
+        385
+      ],
+      [
+        388,
+        405
+      ],
+      [
+        406,
+        437
+      ],
+      [
+        438,
+        448
+      ],
+      [
+        449,
+        452
+      ],
+      [
+        455,
+        457
+      ],
+      [
+        459,
+        475
+      ]
+    ],
+    "id": "4987850687168512"
+  },
+  "slug": "winner-of-contest-celebrations",
+  "spinoffCount": 1,
+  "sumVotesIncremented": 36,
+  "title": "Winner of Contest: Celebrations!",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Winner of Contest: Celebrations!",
+  "upVoted": false,
+  "url": "/computer-programming/winner-of-contest-celebrations/4644593276993536",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

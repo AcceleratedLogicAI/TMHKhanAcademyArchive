@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Enhanced FPS Game with Upgrade Shop</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      width: 100%;
+      height: 100%;
+      background: #000;
+    }
+    #renderCanvas {
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: none;
+    }
+    .overlay {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      z-index: 100;
+    }
+    .overlay button {
+      margin-top: 5px;
+      padding: 5px 10px;
+      font-size: 16px;
+    }
+    #healthBar {
+      width: 300px;
+      height: 25px;
+      background: #400;
+      border: 2px solid #f00;
+      margin-top: 10px;
+    }
+    #healthBarInner {
+      height: 100%;
+      width: 100%;
+      background: #0f0;
+    }
+    #ammoCount, #money {
+      font-size: 20px;
+      margin-top: 10px;
+    }
+    #pauseOverlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      font-size: 48px;
+      color: #fff;
+      z-index: 200;
+      display: none;
+    }
+    #upgradeShopContainer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 300;
+      display: none;
+    }
+  </style>
+  <!-- Include p5.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
+</head>
+<body>
+  <canvas id="renderCanvas"></canvas>
+  <div class="overlay">
+    <div id="score">Score: 0</div>
+    <div id="ammoCount">Ammo: 30</div>
+    <div id="money">Money: $0</div>
+    <div id="healthBar">
+      <div id="healthBarInner"></div>
+    </div>
+    <button id="saveButton">Save Game</button>
+    <button id="loadButton">Load Game</button>
+    <button id="openShopButton">Open Shop</button>
+  </div>
+  <div id="pauseOverlay">Paused</div>
+
+  <!-- Upgrade Shop using p5.js -->
+  <div id="upgradeShopContainer"></div>
+
+  <!-- Babylon.js and Cannon.js -->
+  <script src="https://cdn.babylonjs.com/babylon.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cannon.js/0.6.2/cannon.min.js"></script>
+
+  <script>
+    // Global variables
+    const canvas = document.getElementById("renderCanvas");
+    const engine = new BABYLON.Engine(canvas, true);
+    let scene;
+    let collisionObjects = [];
+    let player, camera, minimapCamera;
+    let inputMap = {};
+    let bullets = [];
+    let enemies = [];
+    let score = 0;
+    let health = 100;
+    let maxHealth = 100;
+    let ammo = 30;
+    let maxAmmo = 30;
+    let canShoot = true;
+    let weaponType = "normal"; // or "rapid"
+    let jumpCount = 0;
+    const maxJumps = 2;
+    let isPaused = false;
+    let money = 10000;
+    let damage = 20; // Base damage
+    let rapidFireUnlocked = false;
+    let enemySpeedMultiplier = 1;
+    let lastDifficultyIncreaseTime = Date.now();
+
+    // Arrays for enemies and obstacles positions
+    const enemyPositions = [
+      new BABYLON.Vector3(50, 2, 50),
+      new BABYLON.Vector3(-50, 2, -50),
+      new BABYLON.Vector3(100, 2, -100),
+      new BABYLON.Vector3(75, 2, -75),
+      new BABYLON.Vector3(-100, 2, 100),
+      // Add more positions as needed
+    ];
+
+    const obstaclesData = [
+      { position: new BABYLON.Vector3(30, 10, 30), size: { height: 20, width: 20, depth: 20 } },
+      { position: new BABYLON.Vector3(-30, 15, -40), size: { height: 30, width: 25, depth: 25 } },
+      { position: new BABYLON.Vector3(60, 12, -20), size: { height: 24, width: 15, depth: 15 } },
+      { position: new BABYLON.Vector3(-80, 8, 60), size: { height: 16, width: 10, depth: 10 } },
+      // Add more obstacles as needed
+    ];
+
+    // Enemy AI variables
+    const playerDetectionRange = 100;
+    const enemyAttackRange = 30;
+
+    // Create scene function
+    function createScene() {
+      const scene = new BABYLON.Scene(engine);
+      scene.clearColor = new BABYLON.Color4(0, 0, 0, 1);
+      // Enable physics
+      scene.enablePhysics(new BABYLON.Vector3(0, -9.81, 0), new BABYLON.CannonJSPlugin());
+
+      // Lighting
+      const dirLight = new BABYLON.DirectionalLight("dirLight", new BABYLON.Vector3(-0.5, -1, -0.5), scene);
+      dirLight.position = new BABYLON.Vector3(50, 100, 50);
+      dirLight.intensity = 1.0;
+
+      const shadowGenerator = new BABYLON.ShadowGenerator(2048, dirLight);
+      shadowGenerator.useBlurExponentialShadowMap = true;
+      shadowGenerator.blurKernel = 32;
+
+      // Skybox
+      const skybox = BABYLON.MeshBuilder.CreateBox("skyBox", { size: 1000.0 }, scene);
+      const skyboxMaterial = new BABYLON.StandardMaterial("skyBoxMaterial", scene);
+      skyboxMaterial.backFaceCulling = false;
+      skyboxMaterial.disableLighting = true;
+      skyboxMaterial.diffuseColor = new BABYLON.Color3(0, 0, 0);
+      skyboxMaterial.specularColor = new BABYLON.Color3(0, 0, 0);
+      skyboxMaterial.reflectionTexture = new BABYLON.CubeTexture("https://playground.babylonjs.com/textures/skybox", scene);
+      skyboxMaterial.reflectionTexture.coordinatesMode = BABYLON.Texture.SKYBOX_MODE;
+      skybox.material = skyboxMaterial;
+
+      // Ground
+      const ground = BABYLON.MeshBuilder.CreateGround("ground", { width: 500, height: 500 }, scene);
+      ground.physicsImpostor = new BABYLON.PhysicsImpostor(ground, BABYLON.PhysicsImpostor.BoxImpostor, { mass: 0, restitution: 0.1 }, scene);
+      ground.checkCollisions = true;
+      collisionObjects.push(ground);
+
+      // Player
+      player = BABYLON.MeshBuilder.CreateBox("player", { height: 2, width: 1, depth: 1 }, scene);
+      player.position = new BABYLON.Vector3(0, 2, 0);
+      player.physicsImpostor = new BABYLON.PhysicsImpostor(player, BABYLON.PhysicsImpostor.BoxImpostor, { mass: 1, restitution: 0, friction: 0.5 }, scene);
+      player.checkCollisions = true;
+      player.receiveShadows = true;
+      shadowGenerator.addShadowCaster(player);
+
+      const playerMaterial = new BABYLON.StandardMaterial("playerMat", scene);
+      playerMaterial.diffuseColor = new BABYLON.Color3(0, 0, 1);
+      player.material = playerMaterial;
+
+      // Camera
+      camera = new BABYLON.UniversalCamera("camera", new BABYLON.Vector3(0, 2, 0), scene);
+      camera.attachControl(canvas, true);
+      camera.inertia = 0.1;
+      camera.angularSensibility = 500;
+      camera.checkCollisions = true;
+      camera.applyGravity = false;
+      camera.ellipsoid = new BABYLON.Vector3(1, 1, 1);
+
+      scene.registerBeforeRender(() => {
+        camera.position = player.position.add(new BABYLON.Vector3(0, 1.5, 0));
+      });
+
+      // Mini-map camera
+      minimapCamera = new BABYLON.FreeCamera("minimapCamera", new BABYLON.Vector3(0, 200, 0), scene);
+      minimapCamera.mode = BABYLON.Camera.ORTHOGRAPHIC_CAMERA;
+      minimapCamera.orthoLeft = -250;
+      minimapCamera.orthoRight = 250;
+      minimapCamera.orthoTop = 250;
+      minimapCamera.orthoBottom = -250;
+      minimapCamera.rotation = new BABYLON.Vector3(Math.PI / 2, 0, 0);
+      minimapCamera.viewport = new BABYLON.Viewport(0.75, 0.75, 0.25, 0.25);
+
+      scene.activeCameras = [camera, minimapCamera];
+
+      // Pointer lock
+      canvas.requestPointerLock = canvas.requestPointerLock || canvas.msRequestPointerLock || canvas.mozRequestPointerLock || canvas.webkitRequestPointerLock;
+      canvas.onclick = function () {
+        canvas.requestPointerLock();
+      };
+      let isPointerLocked = false;
+      document.addEventListener("pointerlockchange", () => {
+        if (document.pointerLockElement === canvas) {
+          isPointerLocked = true;
+          document.addEventListener("mousemove", updateCameraRotation, false);
+        } else {
+          isPointerLocked = false;
+          document.removeEventListener("mousemove", updateCameraRotation, false);
+        }
+      }, false);
+
+      function updateCameraRotation(event) {
+        const movementX = event.movementX || 0;
+        const movementY = event.movementY || 0;
+        camera.rotation.y -= movementX * 0.001;
+        camera.rotation.x -= movementY * 0.001;
+        camera.rotation.x = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, camera.rotation.x));
+      }
+
+      // Sync player rotation with camera direction
+      scene.registerBeforeRender(() => {
+        player.rotation.y = camera.rotation.y;
+      });
+
+      // Environment
+      createEnvironmentStructures(scene);
+
+      // Enemies
+      spawnEnemies(scene);
+
+      // Keyboard input
+      inputMap = {};
+      scene.actionManager = new BABYLON.ActionManager(scene);
+      scene.actionManager.registerAction(new BABYLON.ExecuteCodeAction(BABYLON.ActionManager.OnKeyDownTrigger, function(evt) {
+        inputMap[evt.sourceEvent.key.toLowerCase()] = true;
+        // Toggle pause with "p"
+        if(evt.sourceEvent.key.toLowerCase() === "p"){
+          isPaused = !isPaused;
+          document.getElementById("pauseOverlay").style.display = isPaused ? "flex" : "none";
+        }
+      }));
+      scene.actionManager.registerAction(new BABYLON.ExecuteCodeAction(BABYLON.ActionManager.OnKeyUpTrigger, function(evt) {
+        inputMap[evt.sourceEvent.key.toLowerCase()] = false;
+      }));
+
+      // Mouse input for shooting
+      scene.onPointerDown = function (evt) {
+        if (evt.button === 0 && isPointerLocked && !isPaused) {
+          shoot(scene);
+        }
+      };
+
+      return scene;
+    }
+
+    // Create environment structures from predefined data
+    function createEnvironmentStructures(scene) {
+      obstaclesData.forEach((data, index) => {
+        const building = BABYLON.MeshBuilder.CreateBox("building" + index, {
+          height: data.size.height,
+          width: data.size.width,
+          depth: data.size.depth
+        }, scene);
+        building.position = data.position.clone();
+        building.physicsImpostor = new BABYLON.PhysicsImpostor(building, BABYLON.PhysicsImpostor.BoxImpostor, { mass: 0 }, scene);
+        building.checkCollisions = true;
+        const mat = new BABYLON.StandardMaterial("buildingMat" + index, scene);
+        mat.diffuseColor = new BABYLON.Color3(Math.random() * 0.5, Math.random() * 0.5, Math.random() * 0.5);
+        building.material = mat;
+        collisionObjects.push(building);
+      });
+    }
+
+    // Spawn enemies from predefined positions with advanced AI
+    function spawnEnemies(scene) {
+      enemyPositions.forEach((pos, index) => {
+        const enemy = BABYLON.MeshBuilder.CreateSphere("enemy" + index, { diameter: 2 }, scene);
+        enemy.position = pos.clone();
+        enemy.physicsImpostor = new BABYLON.PhysicsImpostor(enemy, BABYLON.PhysicsImpostor.SphereImpostor, { mass: 1, restitution: 0 }, scene);
+        enemy.checkCollisions = true;
+        const mat = new BABYLON.StandardMaterial("enemyMat" + index, scene);
+        mat.diffuseColor = new BABYLON.Color3(1, 0, 0);
+        enemy.material = mat;
+        enemy.isAlive = true;
+        enemy.health = 100; // Enemy health
+        enemy.speed = 0.05; // Base speed
+
+        enemies.push(enemy);
+      });
+    }
+
+    // Enemy AI behavior
+    // Enemy AI behavior to enable flying
+function enemyAI(enemy) {
+  if (!enemy.isAlive) return;
+  const directionToPlayer = player.position.subtract(enemy.position);
+  const distanceToPlayer = directionToPlayer.length();
+
+  if (distanceToPlayer < playerDetectionRange) {
+    // If player is close, enemy moves towards player
+    const moveDirection = directionToPlayer.normalize();
+    enemy.physicsImpostor.setLinearVelocity(new BABYLON.Vector3(
+      moveDirection.x * enemy.speed * enemySpeedMultiplier * 100,
+      moveDirection.y * enemy.speed * enemySpeedMultiplier * 100, // Enable vertical movement
+      moveDirection.z * enemy.speed * enemySpeedMultiplier * 100
+    ));
+
+    // Enemy faces the player
+    enemy.rotation.y = Math.atan2(moveDirection.x, moveDirection.z);
+
+    // Attack if within range
+    if (distanceToPlayer < enemyAttackRange) {
+      enemyShoot(enemy, scene);
+    }
+  } else {
+    // Idle or patrol behavior
+    enemy.physicsImpostor.setLinearVelocity(BABYLON.Vector3.Zero());
+  }
+}
+
+
+    // Enemy shooting function
+    function enemyShoot(enemy, scene) {
+      if (enemy.lastShootTime && Date.now() - enemy.lastShootTime < 2000) return; // Shoot every 2 seconds
+      enemy.lastShootTime = Date.now();
+
+      const bullet = BABYLON.MeshBuilder.CreateSphere("enemyBullet", { diameter: 0.5 }, scene);
+      bullet.position = enemy.position.clone();
+      bullet.position.y += 1;
+      const bulletMat = new BABYLON.StandardMaterial("enemyBulletMat", scene);
+      bulletMat.diffuseColor = new BABYLON.Color3(1, 0, 0);
+      bullet.material = bulletMat;
+      bullet.physicsImpostor = new BABYLON.PhysicsImpostor(bullet, BABYLON.PhysicsImpostor.SphereImpostor, { mass: 0.1, restitution: 0 }, scene);
+      let direction = player.position.subtract(enemy.position);
+      direction.y += 1;
+      const accuracy = 0.05; // More accurate
+      direction.x += (Math.random() - 0.5) * accuracy;
+      direction.y += (Math.random() - 0.5) * accuracy;
+      direction.z += (Math.random() - 0.5) * accuracy;
+      bullet.physicsImpostor.setLinearVelocity(direction.normalize().scale(50)); // Faster bullets
+      setTimeout(() => bullet.dispose(), 4000);
+    }
+
+    // Player shooting function with increased force
+    function shoot(scene) {
+      if (!canShoot || isPaused || ammo <= 0) return;
+      canShoot = false;
+      ammo--;
+      document.getElementById("ammoCount").innerText = "Ammo: " + ammo + " / " + maxAmmo;
+
+      const bullet = BABYLON.MeshBuilder.CreateSphere("bullet", { diameter: 0.3 }, scene);
+      bullet.position = player.position.clone();
+      bullet.position.y += 1.5;
+      const bulletMat = new BABYLON.StandardMaterial("bulletMat", scene);
+      bulletMat.diffuseColor = new BABYLON.Color3(1, 1, 0);
+      bullet.material = bulletMat;
+      bullet.physicsImpostor = new BABYLON.PhysicsImpostor(bullet, BABYLON.PhysicsImpostor.SphereImpostor, { mass: 0.1, restitution: 0 }, scene);
+
+      // Adjusted forward vector to include vertical rotation
+      const forward = new BABYLON.Vector3(
+        Math.sin(camera.rotation.y) * Math.cos(camera.rotation.x),
+        Math.sin(-camera.rotation.x),
+        Math.cos(camera.rotation.y) * Math.cos(camera.rotation.x)
+      ).normalize();
+      bullet.physicsImpostor.setLinearVelocity(forward.scale(100)); // Increased bullet speed
+
+      bullets.push(bullet);
+      setTimeout(() => {
+        if (bullet) bullet.dispose();
+        const index = bullets.indexOf(bullet);
+        if (index > -1) bullets.splice(index, 1);
+      }, 4000);
+      setTimeout(() => { canShoot = true; }, weaponType === "rapid" ? 100 : 300);
+
+      // Automatic reload if ammo is zero
+      if(ammo <= 0) {
+        setTimeout(() => {
+          ammo = maxAmmo;
+          document.getElementById("ammoCount").innerText = "Ammo: " + ammo + " / " + maxAmmo;
+        }, 2000); // 2 seconds reload time
+      }
+    }
+
+    // Create explosion particle effect
+    function createExplosion(position, scene) {
+      const particleSystem = new BABYLON.ParticleSystem("particles", 2000, scene);
+      particleSystem.particleTexture = new BABYLON.Texture("https://www.babylonjs-playground.com/textures/flare.png", scene);
+      particleSystem.emitter = position.clone();
+      particleSystem.minEmitBox = new BABYLON.Vector3(-1, -1, -1);
+      particleSystem.maxEmitBox = new BABYLON.Vector3(1, 1, 1);
+      particleSystem.color1 = new BABYLON.Color4(1, 0.5, 0, 1.0);
+      particleSystem.color2 = new BABYLON.Color4(1, 0, 0, 1.0);
+      particleSystem.minSize = 0.1;
+      particleSystem.maxSize = 0.5;
+      particleSystem.minLifeTime = 0.2;
+      particleSystem.maxLifeTime = 0.5;
+      particleSystem.emitRate = 1000;
+      particleSystem.blendMode = BABYLON.ParticleSystem.BLENDMODE_ONEONE;
+      particleSystem.gravity = new BABYLON.Vector3(0, -9.81, 0);
+      particleSystem.direction1 = new BABYLON.Vector3(-1, 1, -1);
+      particleSystem.direction2 = new BABYLON.Vector3(1, 1, 1);
+      particleSystem.minAngularSpeed = 0;
+      particleSystem.maxAngularSpeed = Math.PI;
+      particleSystem.targetStopDuration = 0.1;
+      particleSystem.disposeOnStop = true;
+      particleSystem.start();
+      setTimeout(() => particleSystem.stop(), 100);
+    }
+
+    // Main render loop
+    scene = createScene();
+    engine.runRenderLoop(function() {
+      scene.render();
+      if(isPaused) return;
+
+      // Increase enemy difficulty over time
+      if(Date.now() - lastDifficultyIncreaseTime > 30000){
+        enemySpeedMultiplier += 0.1;
+        lastDifficultyIncreaseTime = Date.now();
+      }
+
+      // Player movement
+      let movementVector = BABYLON.Vector3.Zero();
+      const moveSpeed = inputMap["shift"] ? 12 : 7;
+      if(inputMap["w"] || inputMap["arrowup"]) movementVector.z += 1;
+      if(inputMap["s"] || inputMap["arrowdown"]) movementVector.z -= 1;
+      if(inputMap["d"] || inputMap["arrowright"]) movementVector.x -= 1;
+      if(inputMap["a"] || inputMap["arrowleft"]) movementVector.x += 1;
+      movementVector = movementVector.normalize();
+      const forward = new BABYLON.Vector3(Math.sin(camera.rotation.y), 0, Math.cos(camera.rotation.y));
+      const right = new BABYLON.Vector3(-forward.z, 0, forward.x);
+      const move = forward.scale(movementVector.z).add(right.scale(movementVector.x));
+      const currentVelocity = player.physicsImpostor.getLinearVelocity();
+      player.physicsImpostor.setLinearVelocity(new BABYLON.Vector3(move.x * moveSpeed, currentVelocity.y, move.z * moveSpeed));
+
+      // Jumping (Double Jump)
+      if((inputMap[" "] || inputMap["space"]) && jumpCount < maxJumps){
+        const impulse = new BABYLON.Vector3(0, 10, 0);
+        player.physicsImpostor.applyImpulse(impulse, player.getAbsolutePosition());
+        jumpCount++;
+        inputMap[" "] = false;
+        inputMap["space"] = false;
+      }
+      // Reset jump if on ground
+      const ray = new BABYLON.Ray(player.position, new BABYLON.Vector3(0, -1, 0), 1.1);
+      const pick = scene.pickWithRay(ray, (mesh) => collisionObjects.indexOf(mesh) !== -1);
+      if(pick.hit) jumpCount = 0;
+
+      // Bullet collisions with enemies
+      bullets.forEach(bullet => {
+        enemies.forEach(enemy => {
+          if(enemy.isAlive && bullet.intersectsMesh(enemy, false)){
+            createExplosion(enemy.position, scene);
+            enemy.health -= damage;
+            if(enemy.health <= 0){
+              enemy.isAlive = false;
+              enemy.dispose();
+              // Reward player with money
+              money += 50;
+              document.getElementById("money").innerText = "Money: $" + money;
+              score += 100;
+              document.getElementById("score").innerText = "Score: " + score;
+            }
+            bullet.dispose();
+            const index = bullets.indexOf(bullet);
+            if(index > -1) bullets.splice(index, 1);
+          }
+        });
+      });
+
+      // Enemy bullet collisions with player
+      scene.meshes.forEach(mesh => {
+        if(mesh.name.startsWith("enemyBullet") && mesh.intersectsMesh(player, false)){
+          mesh.dispose();
+          health -= 10;
+          if(health <= 0){
+            health = 0;
+            document.getElementById("healthBarInner").style.width = "0%";
+            alert("You have been defeated! Game Over!");
+            engine.stopRenderLoop();
+          } else {
+            document.getElementById("healthBarInner").style.width = (health / maxHealth * 100) + "%";
+          }
+        }
+      });
+
+      // Enemy AI
+      enemies.forEach(enemy => {
+        enemyAI(enemy);
+      });
+    });
+
+    window.addEventListener("resize", () => engine.resize());
+
+    // Upgrade Shop Functionality using p5.js
+    let upgradeShopCanvas;
+    function openUpgradeShop() {
+      isPaused = true;
+      document.getElementById("pauseOverlay").style.display = "flex";
+      document.getElementById("upgradeShopContainer").style.display = "block";
+      upgradeShopCanvas = new p5(upgradeShop, 'upgradeShopContainer');
+    }
+
+    function closeUpgradeShop() {
+      isPaused = false;
+      document.getElementById("pauseOverlay").style.display = "none";
+      document.getElementById("upgradeShopContainer").style.display = "none";
+      upgradeShopCanvas.remove();
+    }
+
+    document.getElementById("openShopButton").addEventListener("click", openUpgradeShop);
+
+    // p5.js Upgrade Shop Sketch
+    const upgradeShop = (sketch) => {
+      sketch.setup = () => {
+        sketch.createCanvas(window.innerWidth, window.innerHeight);
+        sketch.background(0, 0, 0, 200);
+
+        sketch.textSize(36);
+        sketch.fill(255);
+        sketch.textAlign(sketch.CENTER);
+        sketch.text("Upgrade Shop", sketch.width / 2, 80);
+
+        // Buttons for upgrades
+        createUpgradeButton("Increase Max Health (+20) - $100", sketch.width / 2, 150, "health", 100);
+        createUpgradeButton("Increase Damage (+10) - $150", sketch.width / 2, 220, "damage", 150);
+        createUpgradeButton("Increase Ammo Capacity (+10) - $50", sketch.width / 2, 290, "ammo", 50);
+        if (!rapidFireUnlocked) {
+          createUpgradeButton("Unlock Rapid Fire Mode - $200", sketch.width / 2, 360, "rapidFire", 200);
+        } else {
+          sketch.fill(100);
+          sketch.text("Rapid Fire Mode Unlocked", sketch.width / 2, 360);
+        }
+
+        // Close Shop Button
+        const closeButton = sketch.createButton("Close Shop");
+        closeButton.position(sketch.width / 2 - 60, sketch.height - 100);
+        closeButton.mousePressed(closeUpgradeShop);
+        closeButton.style('font-size', '20px');
+        closeButton.style('padding', '10px 20px');
+      };
+
+      sketch.draw = () => {
+        // Empty draw loop needed for p5.js
+      };
+
+      function createUpgradeButton(text, x, y, upgradeType, cost) {
+        const button = sketch.createButton(text);
+        button.position(x - 200, y - 20);
+        button.size(400, 40);
+        button.mousePressed(() => purchaseUpgrade(upgradeType, cost));
+        button.style('font-size', '20px');
+      }
+
+      function purchaseUpgrade(upgradeType, cost) {
+        if (money >= cost) {
+          switch (upgradeType) {
+            case "health":
+              maxHealth += 20;
+              health = maxHealth;
+              document.getElementById("healthBarInner").style.width = "100%";
+              break;
+            case "damage":
+              damage += 10;
+              break;
+            case "ammo":
+              maxAmmo += 10;
+              ammo = maxAmmo;
+              document.getElementById("ammoCount").innerText = "Ammo: " + ammo + " / " + maxAmmo;
+              break;
+            case "rapidFire":
+              weaponType = "rapid";
+              rapidFireUnlocked = true;
+              break;
+            default:
+              break;
+          }
+          money -= cost;
+          document.getElementById("money").innerText = "Money: $" + money;
+          alert("Upgrade purchased!");
+          closeUpgradeShop();
+        } else {
+          alert("Not enough money!");
+        }
+      }
+    };
+
+    // Save and Load Game (Optional)
+    document.getElementById("saveButton").addEventListener("click", () => {
+      // Implement save functionality if needed
+      alert("Save functionality not implemented.");
+    });
+    document.getElementById("loadButton").addEventListener("click", () => {
+      // Implement load functionality if needed
+      alert("Load functionality not implemented.");
+    });
+  </script>
+</body>
+</html>

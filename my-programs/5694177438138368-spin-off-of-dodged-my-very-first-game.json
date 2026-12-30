@@ -1,0 +1,142 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2017-07-24T21:40:57.15126Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "5694177438138368",
+  "imagePath": "/computer-programming/spin-off-of-dodged-my-very-first-game/5694177438138368/5629499534213120.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgPT7r9qOCgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "Dodged [MY VERY FIRST GAME]",
+    "url": "/computer-programming/dodged-my-very-first-game/4713167028289536"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/**\n* @SUBSCRIBE TO ME HERE: goo.gl/aRAZv8\n*           \n* @NOTICE This is my very first game. \n*         Created on 7/19/2017 \n*         Finished on 7/21/2017\n*         Personal Best: 141\n* \n*         WOW! 2nd on the HOTLIST!!?? Thanks for the support... I hope I can finally get           1000 Kelvin. Also, I might make a sequel to this that will include                      improvements and additions to what this game has.\n* \n* @Credits: Chester Banks' game tutorials\n* \n* @TODO: Make another game\n*       \n* @Finished: Game\n*/\n\nvar Highscores = [\n    ['StellarAudentes', 147],\n    \n    ['𝓡𝔢𝔡𝔄𝔯𝔯𝔯𝔬𝔴', 140],\n    \n    ['Kendra Sorenson', 119],\n    \n    ['🌹💎ℰνєя💎🌹', 166],\n    \n    ['Yellow jacket studios', 158],\n    \n    ['GryffindorLab', 128],\n    \n    ['KasCode™', 100],\n    \n    ['Moonlight', 92],\n    \n    ['David Coleman', 121],\n    \n    ['sophiechen71115', 127],\n    \n    ['Deepinder Mann', 123],\n    \n    ['Thēphāntømprøgrāmmēr', 197],\n    \n    ['Photonic Symmetry', 152],\n    \n    ['Austin W.', 130],\n    \n    ['🏹FιяєNιηנα🐎', 165],\n    \n    ['THE BOOK GENIUS AND WRITER', 135],\n    \n    ['CyberProgramer', 129],\n    \n    ['Hip-Pearl.06', 201],\n    \n    ['GeniusKidUSA', 115],\n    \n    ['TBD', 0],\n    \n    ['TBD', 0],\n    \n    ['TBD', 0],\n    \n    ['TBD', 0],\n    \n    ['TBD', 0],\n    \n    ['TBD', 0],\n    ];\n\nvar score = 0;\nvar highscore = 0;\n\n{var textsize = 25, topScore = 0, orderedScores = Highscores;\nvar sorter = function() {\n    for (var a = 1; a < orderedScores.length; a++) \n    {\n        if (orderedScores[a][1] > orderedScores[a - 1][1]) \n        {\n            var saveScore = orderedScores[a];\n            orderedScores[a] = orderedScores[a - 1];\n            orderedScores[a - 1] = saveScore;\n        }\n    }\n};}//Highscores variables\n\nvar system = {\n    scene: 'logo',\n};\n\nvar mouse = {\n    clicked: false,\n    overButton: false,\n};\n\nmouseReleased = function(){ mouse.clicked = true; };\n\nvar Button = function(x, y, size, txt, nxt){\n    this.x = x;\n    this.y = y;\n    this.size = size;\n    textAlign(CENTER,CENTER);\n    if(dist(mouseX,mouseY,x,y) < size/2) {\n        mouse.overButton = true;\n        stroke(28, 28, 28);\n        strokeWeight(3);\n        noFill();\n        ellipse(x, y, size + 5, size + 5);\n        fill(163, 163, 163, 50);\n        ellipse(x, y, size + 5, size + 5);\n        fill(28);\n        textSize(size/4);\n        text(txt,x,y);\n        if(mouse.clicked){\n            system.scene = nxt;\n            mouse.clicked = false;\n        }} \n        else {\n        stroke(28, 28, 28);\n        strokeWeight(3);\n        noFill();\n        ellipse(x,y,size,size);\n        fill(28);\n        textSize(size/4.5);\n        text(txt,x,y);\n        \n    }\n    if (mouse.overButton){cursor(HAND);}\n    //else if(!mouse.overButton){cursor(ARROW);}\n};\n\nvar textY = 150;  \n\nvar keys = [];\n\nkeyPressed = function(){\n    keys[keyCode] = true;\n};\n\nkeyReleased = function(){\n    keys[keyCode] = false;\n};\n\n{var opacity = -100;\n\nvar speed = 15;\n\nvar timer = 0;\n\nvar x = 25;\nvar y = -500;}//Logo Variables\n\nvar logo = function(x, y, s) {\n    pushMatrix();\n    translate(x,y);\n    scale(s/10);\n    noStroke();\n    fill(255, 255, 255);\n    strokeCap(SQUARE);\n    noFill();\n    stroke(255, 255, 255);\n    strokeWeight(20);\n    //R\n    arc(95,145,40,40,270,450);\n    noStroke();\n    fill(255, 255, 255);\n    quad(95,135, 95,115, 35,115, 58,135);\n    triangle(72,155, 95,175, 95,155);\n    quad(113,200, 88,200, 35,155, 60,155);\n    //E\n    rect(145,120,80,15);\n    rect(145,150,80,15);\n    rect(145,180,80,15);\n    //B\n    noFill();\n    stroke(255, 255, 255);\n    strokeWeight(20);\n    arc(297,140,30,30,270,450);\n    arc(297,175,40,30,270,450);\n    noStroke();\n    fill(255, 255, 255);\n    quad(297,135, 297,115, 235,115, 259,135);\n    rect(258,145,40,25);\n    triangle(245,155, 259,171, 259,144);\n    quad(298,200, 297,180, 259,180, 235,200);\n    //O\n    noFill();\n    stroke(255, 255, 255);\n    strokeWeight(20);\n    ellipse(380,159,70,70);\n    //R\n    arc(490,145,40,40,270,450);\n    noStroke();\n    fill(255, 255, 255);\n    quad(490,135, 490,115, 430,115, 455,135);\n    triangle(467,155, 490,175, 490,155);\n    quad(505,200, 480,200, 430,155, 455,155);\n    //N\n    quad(570,200, 550,200, 550,140, 570,140);\n    quad(580,135, 580,115, 560,115, 530,134);\n    quad(620,220, 620,180, 580,115, 570,134);\n    quad(640,200, 620,220, 620,110, 640,110);\n    \n    popMatrix();\n};\n\nvar menu_background = function() {\n    for(var i = 0; i < 50; i++){\n        fill(200 + i);\n        noStroke();\n        ellipse(200, 250, 650-i*10, 650-i*10);\n}\n\n    return get(0, 0, 400, 400);\n};\n\nvar menu_screen = function() {\n    menu_background();\n    \n    textSize(50);\n    fill(0, 0, 0, 80);\n    text(\"Dodged\", 202, 102);\n    fill(28, 28, 28);\n    text(\"Dodged\", 200, 100);\n    \n    beginShape();\n    vertex(110,60);\n    vertex(75,60);\n    vertex(75,145);\n    vertex(110,145);\n    vertex(110,140);\n    vertex(80,140);\n    vertex(80,65);\n    vertex(110,65);\n    endShape();\n    \n    beginShape();\n    vertex(290,60);\n    vertex(325,60);\n    vertex(325,145);\n    vertex(290,145);\n    vertex(290,140);\n    vertex(320,140);\n    vertex(320,65);\n    vertex(290,65);\n    endShape();\n    \n    Button(100, 250, 50, \"How\", 'how');\n    Button(200, 250, 75, \"Play\", 'play');\n    Button(300, 250, 50, \"Scores\", 'scores');\n    \n};\n\nvar how_screen = function() {\n    menu_background();\n    \n    textSize(50);\n    fill(0, 0, 0, 80);\n    text(\"How\", 202, 77);\n    fill(28, 28, 28);\n    text(\"How\", 200, 75);\n    \n    textSize(20);\n    text(\"Dodged is a simple dodging game where\\nyou want to survive the longest without\\nbeing hit by any spikes. Beware: spikes\\n will fall faster the longer you live.\\nUse the arrow keys to navigate\\n throughout the game.\", 200, 200);\n    \n    Button(50, 350, 50, \"Back\", 'menu');\n    \n};\n\nvar scores_screen = function() {\n    menu_background();\n    \n    sorter();\n    \n    textSize(20);\n    for (var a = topScore; a < 25; a++) {\n        fill(28, 28, 28);\n        text(\"\" + (a + 1) + \". \" + orderedScores[a][0] + \"  -  \" + orderedScores[a][1], 200, textY + a * 1.2  * textsize);\n                }\n    \n    noStroke();\n    fill(222, 222, 222);\n    rect(0, 0, 400, 115);\n\n    textSize(50);\n    fill(0, 0, 0, 80);\n    text(\"Highscores\", 202, 47);\n    fill(28, 28, 28);\n    text(\"Highscores\", 200, 45);\n    \n    textSize(15);\n    text(\"Scroll with arrow keys\", 200, 90);\n    \n    Button(50, 350, 50, \"Back\", 'menu');\n    \n    //Up scroll\n    if(keys[UP] && textY < 150){\n    \n    textY += 6;\n    }\n    //Down scroll\n    if(keys[DOWN] && textY > -350){\n    \n    textY -= 6;\n    }\n\n};\n\nvar Player = function(){\n    this.x = 200;\n    this.y = 360;\n    this.sz = 45;\n    this.direction = 'center';\n    this.jumping = false;\n    \n    this.xvel = 0;\n    this.yvel = 0;\n    this.speed = 5;\n};\n\nPlayer.prototype.draw = function() {\n    noStroke();\n\n    if(keys[RIGHT]) {\n        this.xvel += 5;\n        this.direction = 'right';\n    }\n    if(keys[LEFT]) {\n        this.xvel -= 5;\n        this.direction = 'left';\n    }\n    if(!keys[LEFT] && !keys[RIGHT]){\n        this.xvel /= 1.3;\n        this.direction = 'center';\n    }\n    if ((keys[UP]) && !this.jumping) {\n        this.yvel -= 10;\n        this.direction = 'up';\n        this.jumping = true;\n    }\n    \n    if (this.direction === 'center') {\n        fill(28, 28, 28);\n        rectMode(CENTER);\n        (rect)(this.x, this.y, this.sz - 5, this.sz - 5, 5, 5, 5, 5);\n        fill(255, 255, 255);\n        rect(this.x - 5, this.y, 5, 15);\n        rect(this.x + 5, this.y, 5, 15);\n    }\n    else if (this.direction === 'left') {\n        fill(28, 28, 28);\n        rectMode(CENTER);\n        (rect)(this.x, this.y, this.sz - 5, this.sz - 5, 5, 0, 5, 0);\n        fill(255, 255, 255);\n        rect(this.x - 10, this.y, 5, 15);\n        rect(this.x, this.y, 5, 15);\n    }\n    else if (this.direction === 'right') {\n        fill(28, 28, 28);\n        rectMode(CENTER);\n        (rect)(this.x, this.y, this.sz - 5, this.sz - 5, 0, 5, 0, 5);\n        fill(255, 255, 255);\n        rect(this.x, this.y, 5, 15);\n        rect(this.x + 10, this.y, 5, 15);\n    }\n    else if (this.direction === 'up') {\n        fill(28, 28, 28);\n        rectMode(CENTER);\n        (rect)(this.x, this.y, this.sz - 5, this.sz - 5, 5, 5, 5, 5);\n        fill(255, 255, 255);\n        rect(this.x - 5, this.y - 5, 5, 15);\n        rect(this.x + 5, this.y - 5, 5, 15);\n    }\n    \n    rectMode(LEFT);\n    \n    if(this.xvel > this.speed) {\n        this.xvel = this.speed;\n    }\n    if(this.xvel < -this.speed) {\n        this.xvel = -this.speed;\n    }\n    \n    this.jumping = true;\n    this.y += this.yvel;\n    this.yvel += 0.5;\n    this.x += this.xvel;\n    \n    if (this.y >= 360 && this.yvel > 0) {\n        this.jumping = false;\n        this.yvel = 0;\n        this.y = 360;\n    }\n    \n    this.x = constrain(this.x, (this.sz / 2), width - (this.sz / 2));\n    \n};\n\nvar player = new Player();\n\nvar spikes = [];\n\nvar spike = function(){\n    this.x = random(width); \n    this.y = -50; \n    this.sz = 32;\n};\n\nvar rot = 10;\nvar speed = 3;\n\nspike.prototype.draw = function() {\n    \n    for(var i = 0; i < 5; i++){\n    pushMatrix();\n    translate(this.x, this.y);\n    rotate(i*575 - rot);\n    fill(255, 255, 255);\n    stroke(28, 28, 28);\n    strokeWeight(2);\n    triangle(6, 4, -6, 4, -1, 17);\n    popMatrix();\n}\n    fill(28, 28, 28);\n    ellipse(this.x, this.y, 15, 15);\n    \n    noFill();\n    noStroke();\n    ellipse(this.x, this.y, this.sz, this.sz);\n    \n    rot--;\n    \n    if(frameCount % 30 === 0){ \n            speed = speed + 0.01;\n    }\n    \n    this.y += speed; \n    \n};\n\nvar collide = function(obj1, obj2){\n        \n    if(dist(obj1.x, obj1.y, obj2.x, obj2.y) <= (obj1.sz / 2) + (obj2.sz / 2)){\n        return true; \n            }\n};\n\ndraw = function() {\n    background(255, 255, 255);\n    cursor(ARROW);\n    \n    if(system.scene === 'logo') {\n        background(36, 36, 36);\n        \n        logo(x, y + 100, 5);\n    \n        textFont(createFont(\"Trebuchet MS\"));\n        \n        fill(255, 255, 255, opacity);\n        textSize(15);\n        textAlign(CENTER);\n        text(\"G r a p h i c s R e b o r n\", 200, 250);\n        \n        textSize(11);\n        fill(255, 255, 255, opacity - 100);\n        text(\"P r e s e n t s . . .\", 200, 285);\n        \n        y  =  y / 1.1;\n        \n           if (timer >= 450){\n                system.scene = 'menu';   \n           }\n        timer++;\n        opacity++;\n    }\n    if(system.scene === 'menu') {\n        menu_screen();  \n        score = 0;\n        speed = 3;\n        player = new Player();\n        for(var i = 0; i < 50; i++){\n        spikes.splice(i, 1);\n        }\n    }\n    if(system.scene === 'how') {\n        how_screen(); \n        score = score;\n    }\n    if(system.scene === 'scores') {\n        scores_screen();\n        score = score;\n    }\n    if(system.scene === 'play') {\n        \n        menu_background();\n        player.draw(0, 0, width / 2, 10);\n    \n        if(frameCount % 30 === 0){ \n            spikes.push(new spike());\n    }\n    \n        for(var i in spikes){\n            spikes[i].draw(); \n            if(spikes[i].y > 600){ \n                spikes.splice(i, 1);\n        }\n        \n        if(collide(player, spikes[i])){\n            \n            system.scene = 'death';   \n\n        }\n    }\n        \n        noStroke();\n        fill(255, 255, 255, 100);\n        rect(0, 0, 400, 60);\n        Button(360, 30, 40, \"Quit\", 'menu');\n        textSize(20);\n        textAlign(LEFT);\n        text(\"Score: \" + score, 20, 35);\n        \n        noStroke();\n        fill(125, 125, 125);\n        rect(0, 380, 400, 20);\n        fill(82, 82, 82);\n        rect(0, 380, 400, 5);\n        \n        if(frameCount % 40 === 0){\n            score++;\n        }\n        \n    }\n    \n    if(system.scene === 'death') {\n        menu_background();\n        fill(28, 28, 28);\n        textAlign(CENTER,CENTER);\n        textSize(100);\n        text(\"DEATH\", 200, 200);\n        filter(BLUR, 2);\n        \n        fill(247, 247, 247);\n        stroke(28, 28, 28);\n        ellipse(150, 300, 40, 40);\n        fill(28, 28, 28);\n        textSize(10);\n        text(\"Retry\", 150, 300);\n        \n        if (mouseX >= 130 && mouseX <= 170 && mouseY >= 280 && mouseY <= 320){\n            cursor(HAND);\n            fill(235, 235, 235);\n            stroke(28, 28, 28);\n            ellipse(150, 300, 45, 45);\n            fill(28, 28, 28);\n            textSize(10.5);\n            text(\"Retry\", 150, 300);\n            \n            if (mouse.clicked){\n                    mouse.clicked = false;\n                    system.scene = 'play';\n                    score = 0;\n                    speed = 3;\n            }\n            \n        }\n        \n        Button(250, 300, 40, \"Menu\", 'menu');\n        \n        if(score > highscore){\n            highscore = score;\n        }\n        \n        player = new Player();\n        \n        for(var i in spikes){\n                spikes.splice(i, 1);\n        }\n        \n        textSize(50);\n        text(\"Score: \" + score, 200, 75);\n        textSize(30);\n        text(\"Best: \" + highscore, 200, 120);\n        \n        textSize(18);\n        text(\"Spin-off as proof to get onto the Highscores list\", 200, 365);\n\n    }\n    \n    mouse.clicked = false;\n    mouse.overButton = false;\n    \n};",
+    "configVersion": 4,
+    "created": "2017-07-24T21:40:57.17437Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        17,
+        67
+      ],
+      [
+        72,
+        83
+      ],
+      [
+        85,
+        87
+      ],
+      [
+        89,
+        92
+      ],
+      [
+        96,
+        128
+      ],
+      [
+        134,
+        136
+      ],
+      [
+        138,
+        140
+      ],
+      [
+        142,
+        149
+      ],
+      [
+        151,
+        203
+      ],
+      [
+        205,
+        213
+      ],
+      [
+        215,
+        250
+      ],
+      [
+        252,
+        266
+      ],
+      [
+        268,
+        305
+      ],
+      [
+        307,
+        317
+      ],
+      [
+        319,
+        395
+      ],
+      [
+        401,
+        405
+      ],
+      [
+        410,
+        437
+      ],
+      [
+        439,
+        444
+      ],
+      [
+        446,
+        591
+      ]
+    ],
+    "id": "5629499534213120"
+  },
+  "slug": "spin-off-of-dodged-my-very-first-game",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 2,
+  "title": "Spin-off of \"Dodged [MY VERY FIRST GAME]\"",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Spin-off of \"Dodged [MY VERY FIRST GAME]\"",
+  "upVoted": false,
+  "url": "/computer-programming/spin-off-of-dodged-my-very-first-game/5694177438138368",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

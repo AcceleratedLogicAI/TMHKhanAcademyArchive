@@ -1,0 +1,93 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-11-17T17:27:31.414507Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_101904269317089495055459",
+    "kaid": "kaid_101904269317089495055459",
+    "nickname": "nl",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/tr4shc0der/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": true,
+  "id": "4837917417586688",
+  "imagePath": "/computer-programming/sopiubsdorb-to-nl/4837917417586688/4824549280825344.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIPp9oHMCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//news{\nvar nwz = 0;\n/*\nnews template(add to the top not the end of the array you dingbat, i know you boutta forget so im reminding you)\n    {\n        msg : '[project description/message]',\n        lnk : '[project name]:[project link]',\n    },\n\n*/\nvar news = [    {\n        msg : 'was bored and figured i\\'d like to make a graphic so heres a simpler one that isnt too complicated but still is a little complicated.',\n        lnk : 'View here: https://www.khanacademy.org/computer-programming/luxe/5691094651748352',\n    },{\n        msg : 'watched the chainsaw man movie and i loved it. i\\'ve been meaning to do a csm graphic for a while and now i finally got around to it!',\n        lnk : 'Chainsaw Man Graphic: https://www.khanacademy.org/computer-programming/-/4598675580502016',\n    },\n    {\n        msg : 'sketch style graphic!',\n        lnk : 'https://www.khanacademy.org/computer-programming/that-look-u-get-when-ur-fries-are-perfect/5764363909185536',\n    },\n        {\n        msg : 'updated my vertex tool and it works pretty well now! multiple shapes, undo, etc!',\n        lnk : 'tool: https://www.khanacademy.org/computer-programming/graphics-tool-20/6120789162704896',\n    },\n    {\n        msg : 'did a powerfantasy graphic for week 2 of khantober 2025! didnt turn out quite like i wanted but i enjoyed making it and i didnt use the reference almost at all!',\n        lnk : 'not malicious link:https://www.khanacademy.org/computer-programming/not-malicious-link/5042150975324160',\n    },\n    {\n        msg : 'Week one entry to Khantober 2025 lets gooooo!!!!\\n\\nalso updated my subpage with some cool facts on the home page!',\n        lnk : 'Aquarium Graphic:khanacademy.org/computer-programming/-/6064884517814272',\n    },\n    {\n        msg : 'Yashiro Nene from Toilet Bound Hanako-kun!\\nonly managed to complete the top half of the graphic before i got tired of it but it looks good imo',\n        lnk : 'Yashiro Nene:khanacademy.org/computer-programming/abs/6353530206666752',\n    },\n    {\n        msg : 'Released a graphic from one of my favorite animes! spent a minute on this so hopefully its good!',\n        lnk : 'Roshidere:khanacademy.org/computer-programming/roshidere/4916539460009984?width=900&editor=no',\n    },\n    {\n        msg : 'Released Redline. I\\'ve always loved drifting(irl and games) so i figured i\\'d make a drifting game/sim. tried not to slack in graphics or gameplay so hopefully its a good project lol',\n        lnk : 'R E D L I N E:https://www.khanacademy.org/computer-programming/r-e-d-l-i-n-e/5523592115765248',\n    },\n    {\n        msg : 'dropped AniSort v1(BETA) as a ded thread exclusive. just a small update on how that project is going.\\nprogram will be deleted upon full release so the link will be invalid then',\n        lnk : 'AniSort v1(BETA):https://www.khanacademy.org/computer-programming/anisortv1beta/6577675299831808',\n    },\n{\n\t\tmsg: 'first new release for this version of the subpage and also third entry for TCO 2025. its a clicker game and its actually trash but its a lot of lines sooooooo.......',\n\t\tlnk: 'Well, Yes: https://www.khanacademy.org/computer-programming/link/6352575426314240',\n\t},\n\t{\n\t\tmsg: 'first news post with this format, ill just link all of my favorite projects that ive made and hopefully keep up with new releases. if anybody is down to remind me whenever i drop then id be eternally greatful.\\n\\nanyways hopefully yalls like the update!!!',\n\t\tlnk: 'self portrait: https://www.khanacademy.org/computer-programming/link/6501521394024448\\nWisper & Hush: https://www.khanacademy.org/computer-programming/link/5752973438337024\\nI want to know what \"I Love You\" means: https://www.khanacademy.org/computer-programming/link/5359805809147904',\n\t},\n];\n//}\n\n//setup{\nvar scene = 'intro';\nvar intro = [-500, -500];\ntextAlign(CENTER, CENTER);\nimageMode(CENTER);\nrectMode(CENTER);\ntextFont(createFont('Arial Black'));\nvar clicked;\nvar msgs = ['13,000+ total votes!!!', '35+ projects with\\n100+ votes!!!','MVP of TCO 2025!!!','#Midsane OG','200+ Subscribers!!!','9+ years on KA!!!','Bookworm!!!','Does anybody even read these?','Have you found the easter egg?','supiubsdorb means subscribe','La suscripción es para NL!','Alms for the poor'];\nvar msg = floor(random(msgs.length));\n//}\n\n//logo{\nbackground(0, 0, 0);\nnoStroke();\nfill(255, 255, 255);\nbeginShape();\nvertex(146, 196);\nbezierVertex(146, 196, 185, 172, 259, 184);\nbezierVertex(260, 187, 260, 187, 261, 184);\nbezierVertex(264, 178, 280, 171, 292, 174);\nbezierVertex(299, 174, 296, 181, 292, 186);\nbezierVertex(284, 196, 279, 204, 276, 206);\nbezierVertex(274, 195, 264, 194, 263, 194);\nbezierVertex(266, 203, 262, 206, 262, 206);\nbezierVertex(267, 202, 266, 197, 266, 197);\nbezierVertex(268, 196, 274, 202, 275, 210);\nbezierVertex(280, 207, 282, 204, 285, 198);\nbezierVertex(285, 208, 276, 217, 272, 222);\nbezierVertex(266, 224, 264, 224, 261, 221);\nbezierVertex(260, 225, 253, 232, 243, 233);\nbezierVertex(217, 240, 191, 235, 185, 239);\nbezierVertex(176, 239, 176, 239, 166, 229);\nbezierVertex(161, 237, 158, 237, 153, 237);\nbezierVertex(148, 236, 141, 232, 133, 221);\nbezierVertex(140, 226, 140, 226, 140, 225);\nbezierVertex(140, 219, 141, 208, 144, 204);\nbezierVertex(146, 211, 148, 213, 150, 213);\nbezierVertex(153, 212, 152, 206, 154, 206);\nbezierVertex(150, 208, 150, 212, 150, 212);\nbezierVertex(148, 211, 144, 204, 145, 198);\nbezierVertex(140, 203, 136, 209, 139, 223);\nbezierVertex(135, 222, 122, 209, 116, 200);\nbezierVertex(116, 192, 129, 194, 147, 195);\nbezierVertex(146, 189, 146, 189, 146, 189);\nbezierVertex(137, 192, 108, 189, 92, 181);\nbezierVertex(82, 175, 73, 168, 73, 158);\nbezierVertex(77, 158, 79, 158, 80, 160);\nbezierVertex(80, 152, 73, 149, 69, 154);\nbezierVertex(64, 164, 64, 168, 68, 176);\nbezierVertex(68, 171, 69, 165, 71, 164);\nbezierVertex(74, 173, 101, 200, 117, 213);\nbezierVertex(126, 224, 152, 248, 171, 242);\nbezierVertex(187, 241, 225, 238, 255, 235);\nbezierVertex(269, 234, 270, 228, 284, 214);\nbezierVertex(296, 197, 318, 180, 338, 128);\nbezierVertex(340, 134, 340, 137, 340, 137);\nbezierVertex(345, 131, 344, 121, 340, 118);\nbezierVertex(328, 120, 323, 130, 323, 134);\nbezierVertex(331, 128, 334, 127, 336, 127);\nbezierVertex(331, 139, 309, 156, 288, 167);\nbezierVertex(264, 177, 254, 179, 242, 178);\nbezierVertex(232, 176, 190, 174, 164, 184);\nbezierVertex(154, 186, 148, 188, 144, 190);\nendShape();\nbeginShape();\nvertex(188, 212);\nbezierVertex(188, 212, 220, 215, 236, 207);\nbezierVertex(212, 212, 191, 212, 188, 212);\nendShape();\nbeginShape();\nvertex(191, 164);\nbezierVertex(191, 164, 210, 156, 224, 164);\nbezierVertex(209, 154, 196, 159, 191, 165);\nendShape();\nbeginShape();\nvertex(161, 280);\nbezierVertex(161, 280, 176, 290, 191, 281);\nbezierVertex(201, 275, 229, 271, 242, 275);\nbezierVertex(252, 277, 254, 275, 262, 260);\nbezierVertex(253, 274, 248, 276, 237, 272);\nbezierVertex(222, 270, 193, 275, 180, 283);\nbezierVertex(176, 284, 172, 284, 160, 280);\nendShape();\nfill(0, 0, 0);\nbeginShape();\nvertex(299, 188);\nbezierVertex(299, 188, 315, 176, 319, 164);\nbezierVertex(309, 161, 301, 163, 299, 171);\nbezierVertex(296, 174, 302, 183, 297, 188);\nendShape();\nvar logo_img = get();\nbackground(255, 255, 255);\nnoStroke();\nfill(0, 0, 0);\nbeginShape();\nvertex(146, 196);\nbezierVertex(146, 196, 185, 172, 259, 184);\nbezierVertex(260, 187, 260, 187, 261, 184);\nbezierVertex(264, 178, 280, 171, 292, 174);\nbezierVertex(299, 174, 296, 181, 292, 186);\nbezierVertex(284, 196, 279, 204, 276, 206);\nbezierVertex(274, 195, 264, 194, 263, 194);\nbezierVertex(266, 203, 262, 206, 262, 206);\nbezierVertex(267, 202, 266, 197, 266, 197);\nbezierVertex(268, 196, 274, 202, 275, 210);\nbezierVertex(280, 207, 282, 204, 285, 198);\nbezierVertex(285, 208, 276, 217, 272, 222);\nbezierVertex(266, 224, 264, 224, 261, 221);\nbezierVertex(260, 225, 253, 232, 243, 233);\nbezierVertex(217, 240, 191, 235, 185, 239);\nbezierVertex(176, 239, 176, 239, 166, 229);\nbezierVertex(161, 237, 158, 237, 153, 237);\nbezierVertex(148, 236, 141, 232, 133, 221);\nbezierVertex(140, 226, 140, 226, 140, 225);\nbezierVertex(140, 219, 141, 208, 144, 204);\nbezierVertex(146, 211, 148, 213, 150, 213);\nbezierVertex(153, 212, 152, 206, 154, 206);\nbezierVertex(150, 208, 150, 212, 150, 212);\nbezierVertex(148, 211, 144, 204, 145, 198);\nbezierVertex(140, 203, 136, 209, 139, 223);\nbezierVertex(135, 222, 122, 209, 116, 200);\nbezierVertex(116, 192, 129, 194, 147, 195);\nbezierVertex(146, 189, 146, 189, 146, 189);\nbezierVertex(137, 192, 108, 189, 92, 181);\nbezierVertex(82, 175, 73, 168, 73, 158);\nbezierVertex(77, 158, 79, 158, 80, 160);\nbezierVertex(80, 152, 73, 149, 69, 154);\nbezierVertex(64, 164, 64, 168, 68, 176);\nbezierVertex(68, 171, 69, 165, 71, 164);\nbezierVertex(74, 173, 101, 200, 117, 213);\nbezierVertex(126, 224, 152, 248, 171, 242);\nbezierVertex(187, 241, 225, 238, 255, 235);\nbezierVertex(269, 234, 270, 228, 284, 214);\nbezierVertex(296, 197, 318, 180, 338, 128);\nbezierVertex(340, 134, 340, 137, 340, 137);\nbezierVertex(345, 131, 344, 121, 340, 118);\nbezierVertex(328, 120, 323, 130, 323, 134);\nbezierVertex(331, 128, 334, 127, 336, 127);\nbezierVertex(331, 139, 309, 156, 288, 167);\nbezierVertex(264, 177, 254, 179, 242, 178);\nbezierVertex(232, 176, 190, 174, 164, 184);\nbezierVertex(154, 186, 148, 188, 144, 190);\nendShape();\nbeginShape();\nvertex(188, 212);\nbezierVertex(188, 212, 220, 215, 236, 207);\nbezierVertex(212, 212, 191, 212, 188, 212);\nendShape();\nbeginShape();\nvertex(191, 164);\nbezierVertex(191, 164, 210, 156, 224, 164);\nbezierVertex(209, 154, 196, 159, 191, 165);\nendShape();\nbeginShape();\nvertex(161, 280);\nbezierVertex(161, 280, 176, 290, 191, 281);\nbezierVertex(201, 275, 229, 271, 242, 275);\nbezierVertex(252, 277, 254, 275, 262, 260);\nbezierVertex(253, 274, 248, 276, 237, 272);\nbezierVertex(222, 270, 193, 275, 180, 283);\nbezierVertex(176, 284, 172, 284, 160, 280);\nendShape();\nfill(255, 255, 255);\nbeginShape();\nvertex(299, 188);\nbezierVertex(299, 188, 315, 176, 319, 164);\nbezierVertex(309, 161, 301, 163, 299, 171);\nbezierVertex(296, 174, 302, 183, 297, 188);\nendShape();\nbeginShape();\nvertex(118, 208);\nbezierVertex(118, 208, 108, 204, 102, 191);\nbezierVertex(104, 188, 117, 192, 115, 197);\nbezierVertex(115, 201, 118, 204, 118, 208);\nendShape();\nvar logo_img2 = get();\nbackground(0);\nfill(255);\ntextSize(255);\ntextAlign(CENTER, CENTER);\ntext('NL', 200, 200);\nvar logo_img3 = get();\nif (logo_img2) {\n\tlogo_img2.mask(logo_img3);\n}\nbackground(0);\nimage(logo_img, 300, 200);\nimage(logo_img2, 300, 200);\nvar logo = get(0, 100, 400, 200);\n//}\n\n//transition stuff{\nvar tran = {\n\tprog: 400,\n\tsc2: scene,\n\tx: -300,\n\tr: 0,\n\tlunchbreak: false,\n\tlimage: get()\n};\n\nfunction transition(sc) {\n\ttran.prog = 0;\n\ttran.sc2 = sc;\n\ttran.x = -300;\n\ttran.r = 0;\n\ttran.lunchbreak = true;\n}\n//}\n\n//QOL{\nfunction dif(a, b) {\n\treturn abs(a - b);\n}\n//}\n\n//buttons{\nfunction button(txt, x, y, w, h, sc, a) {\n\tvar hover = 0;\n\tif (dif(mouseX, x) < w / 2 && dif(mouseY, y) < h / 2) {\n\t\thover = 5;\n\t\tif (clicked) {\n\t\t\tif(a){\n\t\t\t    println('wanna collab? i suck at collabs but i mean hit me up and i\\'ll do my best');\n\t\t\t}else{\n\t\t\t    msg = floor(random(msgs.length));\n                transition(sc);\n\t\t\t}\n\t\t}\n\t}\n\tif(!a){\n\tstrokeWeight(2);\n\tstroke(200);\n\tfill(0, 0, 0);\n\trect(x, y, w + hover, h + hover, 5);\n\tfill(255, 255, 255);\n\ttextSize(15);\n\ttext(txt, x, y);\n\t}\n}\n\nfunction lrbutton(lr, x, y, w) {\n\tvar hover = 0;\n\tif (dif(mouseX, x) < w / 2 && dif(mouseY, y) < 15) {\n\t\thover = 5;\n\t\tif (clicked) {\n\t\t\tswitch (lr) {\n\t\t\t\tcase 'left':\n\t\t\t\t\tif (nwz > 0) {\n\t\t\t\t\t\tnwz--;\n\t\t\t\t\t}\n\t\t\t\t\tbreak;\n\t\t\t\tcase 'right':\n\t\t\t\t\tif (nwz < news.length - 1) {\n\t\t\t\t\t\tnwz++;\n\t\t\t\t\t}\n\t\t\t\t\tbreak;\n\t\t\t\tcase 'gl':\n\t\t\t\t\tprintln(news[nwz].lnk);\n\t\t\t\t\tbreak;\n\t\t\t}\n\t\t}\n\t}\n\tstrokeWeight(2);\n\tstroke(200);\n\tfill(0, 0, 0);\n\trect(x, y, w + hover, 30 + hover, 5);\n\tfill(255, 255, 255);\n\ttextSize(15);\n\tswitch (lr) {\n\t\tcase 'left':\n\t\t\ttext('<', x, y);\n\t\t\tbreak;\n\t\tcase 'right':\n\t\t\ttext('>', x, y);\n\t\t\tbreak;\n\t\tcase 'gl':\n\t\t\ttext('get link', x, y);\n\t\t\tbreak;\n\t}\n}\n//}\n\nfunction draw() {\n\tswitch (scene) {\n\t\tcase 'intro':\n\t\t\tbackground(0);\n\t\t\timage(logo, intro[0], 200);\n\t\t\ttextSize(50);\n\t\t\tfill(255);\n\t\t\ttext('PRESENTS', intro[1], 200);\n\t\t\tif (frameCount < 100) {\n\t\t\t\tintro[0] = lerp(intro[0], 300, 0.2);\n\t\t\t} else if (frameCount > 100 && frameCount < 200) {\n\t\t\t\tintro[1] = lerp(intro[1], 300, 0.2);\n\t\t\t\tintro[0] = lerp(intro[0], 1300, 0.2);\n\t\t\t} else if (frameCount > 200) {\n\t\t\t\tintro[1] = lerp(intro[1], 1300, 0.2);\n\t\t\t\tif (frameCount === 201) {\n\t\t\t\t\ttransition('home');\n\t\t\t\t}\n\t\t\t}\n\t\t\tbreak;\n\t\tcase 'home':\n\t\t\tbackground(0);\n\t\t\timage(logo, 200, 150);\n\t\t\ttextSize(25);\n\t\t\tfill(255);\n\t\t\ttext('\\'s\\nsupiubsdorb page', 400, 249);\n\t\t\ttextSize(20);\n\t\t\tfill(255);\n\t\t\tpushMatrix();\n\t\t\ttranslate(441, 111);\n\t\t\trotate(-25);\n\t\t\tscale(sin(frameCount * 2) / 20 + 0.8);\n\t\t\ttext(msgs[msg], 0, 0);\n\t\t\tpopMatrix();\n\t\t\tbutton('About', 300, 350, 100, 20, 'about');\n\t\t\tbutton('How', 100, 350, 100, 20, 'how');\n\t\t\tbutton('News', 500, 350, 100, 20, 'news');\n\t\t\tbutton('ee', 500, 50, 100, 20, 'ee', true);\n\t\t\tbreak;\n\t\tcase 'about':\n\t\t\tbackground(0);\n\t\t\tfill(255);\n\t\t\ttextSize(40);\n\t\t\ttext('About', 300, 50);\n\t\t\ttextSize(15);\n\t\t\ttext('i am nl.\\nsubscribe.\\n\\n\\noh, i do games and graphics sometimes.\\n\\n\\n@hyun.wastaken on ig\\n@nlisbroke on X\\n@hyunwastaken on disc\\n', 25, 0, 550, 400);\n\t\t\tbutton('Back', 100, 365, 100, 20, 'home');\n\t\t\tbreak;\n\t\tcase 'how':\n\t\t\tbackground(0);\n\t\t\tfill(255);\n\t\t\ttextSize(40);\n\t\t\ttext('How', 300, 50);\n\t\t\ttextSize(15);\n\t\t\ttext('basically u go down into the t&t and find the comment that says sub here. should be pinned.\\nnext u gonna comment a period or anything LESS than 3 characters in that thread. anything more than 3 characters will spam all my subbers and you shall become notorious.\\n\\nyou can do the same with my \\'ded thread\\' if u want to keep up with smaller updates like small projects, ideas, and questions i may have for yalls.', 25, 0, 550, 400);\n\t\t\tbutton('Back', 100, 365, 100, 20, 'home');\n\t\t\tbreak;\n\t\tcase 'news':\n\t\t\tbackground(0);\n\t\t\tfill(255);\n\t\t\ttextSize(40);\n\t\t\ttext('About', 300, 50);\n\t\t\ttextSize(15);\n\t\t\ttext(news[nwz].msg, 25, 0, 550, 400);\n\t\t\tbutton('Back', 100, 365, 100, 20, 'home');\n\t\t\tlrbutton('left', 220, 365, 30);\n\t\t\tlrbutton('right', 380, 365, 30);\n\t\t\tlrbutton('gl', 300, 345, 80);\n\t\t\ttext(nwz + 1 + '/' + news.length, 300, 375);\n\t\t\tbreak;\n\t}\n\tif (tran.lunchbreak) {\n\t\ttran.limage = get();\n\t}\n\ttran.prog++;\n\tif (tran.prog < 25) {\n\t\ttran.x = lerp(tran.x, 300, 0.2);\n\t} else if (tran.prog > 25 && tran.prog < 50) {\n\t\ttran.r = lerp(tran.r, 360, 0.2);\n\t\tscene = tran.sc2;\n\t\tnwz = 0;\n\t} else if (tran.prog > 50) {\n\t\ttran.x = lerp(tran.x, -300, 0.15);\n\t\ttran.r = 0;\n\t}\n\tpushMatrix();\n\ttranslate(tran.x, 200);\n\tnoStroke();\n\tfill(0);\n\trect(0, 0, 602, 402);\n\trotate(tran.r);\n\timage(logo, 0, 0);\n\tif (tran.prog < 25) {\n\t\timage(tran.limage, 600, 0);\n\t}\n\tpopMatrix();\n\tclicked = false;\n}\n\nfunction mouseClicked() {\n\tclicked = true;\n}\nrandom();\n\n/*\ni wanna collab with:\nnoname\nlyra\nbean\nduke\nkatite\nbristlefrost(to spite papples)\n\nreasons to not collab:\ni procrastinate\ni procrastinate\ni procrastinate\ni procrastinate\ni procrastinate\ni procrastinate\ni procrastinate\ni procrastinate\ni procrastinate\ni procrastinate\ni procrastinate\ni procrastinate\ni procrastinate\ni procrastinate\n*/\n",
+    "configVersion": 0,
+    "created": "2026-07-04T13:00:28.656261Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        0,
+        58
+      ],
+      [
+        60,
+        70
+      ],
+      [
+        72,
+        250
+      ],
+      [
+        252,
+        269
+      ],
+      [
+        271,
+        275
+      ],
+      [
+        277,
+        342
+      ],
+      [
+        344,
+        441
+      ],
+      [
+        443,
+        445
+      ]
+    ],
+    "id": "4824549280825344"
+  },
+  "slug": "sopiubsdorb-to-nl",
+  "spinoffCount": 4,
+  "sumVotesIncremented": 322,
+  "title": "sopiubsdorb to nl",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "sopiubsdorb to nl",
+  "upVoted": false,
+  "url": "/computer-programming/sopiubsdorb-to-nl/4837917417586688",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

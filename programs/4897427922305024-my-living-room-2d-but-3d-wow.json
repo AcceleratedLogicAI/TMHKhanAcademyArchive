@@ -1,0 +1,105 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-10T20:44:10.153463Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_6137073592662588829612688",
+    "kaid": "kaid_6137073592662588829612688",
+    "nickname": "🐔ƬHƎ CHICKƎӤ LOƦD🐔",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/kayla5507/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 500,
+  "hideFromHotlist": false,
+  "id": "4897427922305024",
+  "imagePath": "/computer-programming/my-living-room-2d-but-3d-wow/4897427922305024/5159640318820352.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3c9MXZCAw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/** \n\n  Do you want to request somthing? Go to this WoF request page!\n  https://www.khanacademy.org/computer-programming/wart/5513201201397760\n  \n  Or do you wanna see more of my content? Go here and enjoy chickens!\n  https://www.khanacademy.org/computer-programming/chickens/5144637580197888\n\n\n**/\n//Reflection was by acceident. :\\\nvar couchs = function() {\nstrokeWeight(2.5);\n// legs\n{\npushMatrix();\ntranslate(200,-67);\nstroke(31, 31, 31);\nfill(54, 54, 54);\nbeginShape();\nvertex(112, 200);\nvertex(117, 202);\nvertex(120, 200);\nvertex(123, 185);\nvertex(109, 185);\nendShape();\npopMatrix();\npushMatrix();\ntranslate(-10,-70);\nstroke(31, 31, 31);\nfill(54, 54, 54);\nbeginShape();\nvertex(112, 200);\nvertex(117, 202);\nvertex(120, 200);\nvertex(123, 185);\nvertex(109, 185);\nendShape();\npopMatrix();\n}\n\n// top\n{\npushMatrix();\nstroke(138, 28, 28);\nfill(194, 74, 74);\nbeginShape();\ncurveVertex(0, 40);\ncurveVertex(199, 11);\ncurveVertex(328, 25);\ncurveVertex(328, 92);\ncurveVertex(203, 95);\ncurveVertex(20, 53);\nendShape();\nbeginShape();\ncurveVertex(0, 40);\ncurveVertex(200, 12);\ncurveVertex(84, 24);\ncurveVertex(93, 86);\ncurveVertex(205, 94);\ncurveVertex(20, 53);\nendShape();\npopMatrix();\n}\n// bottom\n{\npushMatrix();\ntranslate(0, 61);\nscale(1, 0.6);\nbeginShape();\ncurveVertex(0, 40);\ncurveVertex(200, 12);\ncurveVertex(84, 24);\ncurveVertex(93, 86);\ncurveVertex(205, 94);\ncurveVertex(20, 53);\nendShape();\nbeginShape();\ncurveVertex(0, 40);\ncurveVertex(199, 11);\ncurveVertex(328, 25);\ncurveVertex(328, 92);\ncurveVertex(203, 95);\ncurveVertex(20, 53);\nendShape();\npopMatrix();\n}\n\n// side left\n{\npushMatrix();\ntranslate(110, 130);\nrotate(180);\nscale(0.15, 0.8);\nbeginShape();\ncurveVertex(0, 40);\ncurveVertex(200, 12);\ncurveVertex(84, 24);\ncurveVertex(93, 86);\ncurveVertex(211, 94);\ncurveVertex(20, 53);\nendShape();\nbeginShape();\ncurveVertex(0, 40);\ncurveVertex(199, 11);\ncurveVertex(328, 25);\ncurveVertex(328, 92);\ncurveVertex(203, 95);\ncurveVertex(20, 53);\nendShape();\npopMatrix();\n}\n\n//side right\n{\npushMatrix();\ntranslate(370, 130);\nrotate(180);\nscale(0.15, 0.8);\nbeginShape();\ncurveVertex(0, 40);\ncurveVertex(200, 12);\ncurveVertex(84, 24);\ncurveVertex(93, 86);\ncurveVertex(206, 93);\ncurveVertex(20, 53);\nendShape();\nbeginShape();\ncurveVertex(0, 40);\ncurveVertex(199, 11);\ncurveVertex(328, 25);\ncurveVertex(328, 92);\ncurveVertex(203, 95);\ncurveVertex(20, 53);\nendShape();\npopMatrix();\n}\n\n//lighting\n{\n    \n    pushMatrix();\n    noStroke();\n    fill(255, 255, 255, 35);\n    beginShape();\n    curveVertex(161, 91);\n    curveVertex(70, 48);\n    curveVertex(72, 66);\n    curveVertex(0, -45);\n    endShape();\n    popMatrix();\n    \n    pushMatrix();\n    beginShape();\n    curveVertex(0, 40);\n    curveVertex(199, 11);\n    curveVertex(328, 92);\n    curveVertex(205, 95);\n    curveVertex(20, 53);\n    endShape();\n    beginShape();\n    curveVertex(0, 40);\n    curveVertex(199, 12);\n    curveVertex(84, 24);\n    curveVertex(93, 86);\n    curveVertex(205, 94);\n    curveVertex(20, 53);\n    endShape();\n    popMatrix();\n    \n}\n\n};\nvar modern_lamp = function() {\n    //legs\n {\n     stroke(148, 89, 50);\n   pushMatrix();\n beginShape();\n scale(0.9);\n translate(15,64);\n   rotate(345);\n fill(135, 84, 76);\n vertex(130,300);\n vertex(200,60);\n vertex(208,65);\n vertex(140, 305); \n vertex(129, 300);\n endShape();\n popMatrix();\n \n pushMatrix();\n beginShape();\n fill(156, 94, 84);\n vertex(130,300);\n vertex(200,60);\n vertex(208,65);\n vertex(140, 305); \n vertex(129, 300);\n endShape();\n popMatrix();  \n pushMatrix();\n beginShape();\n translate(5,2);\n fill(156, 94, 84);\n vertex(130,300);\n vertex(200,60);\n vertex(208,65);\n vertex(140, 305); \n vertex(129, 300);\n endShape();\n popMatrix();  \n pushMatrix();\n beginShape();\n translate(-6,115);\n   rotate(330);\n fill(156, 94, 84);\n vertex(130,300);\n vertex(200,60);\n vertex(208,65);\n vertex(140, 305); \n vertex(129, 300);\n endShape();\n popMatrix();\n  pushMatrix();\n beginShape();\n translate(0,115);\n   rotate(330);\n  fill(130, 78, 70);\n vertex(130,300);\n vertex(200,60);\n vertex(208,65);\n vertex(140, 305); \n vertex(129, 300);\n endShape();\n popMatrix();\n \n } \n   //lamp top\n {\n     stroke(92, 54, 14);\n pushMatrix();\n fill(235, 200, 103);\n beginShape();\n vertex(150,16);\n vertex(152,53);\n vertex(149,75);\n vertex(160,80);\n vertex(181,84);\n vertex(204,85);\n vertex(223,85);\n vertex(237,82);\n vertex(249,78);\n vertex(250,75);\n vertex(248,45);\n vertex(251,18);\n vertex(240,12);\n vertex(226,9);\n vertex(204,8);\n vertex(184,8);\n vertex(164,12);\n vertex(150,16);\n vertex(150,20);\n endShape();\n popMatrix();\n \n \n  pushMatrix();\nfill(255, 216, 107);\n beginShape();\n vertex(150,16);\n vertex(152,53);\n vertex(149,75);\n vertex(160,80);\n vertex(181,84);\n vertex(204,85);\n vertex(223,85);\n vertex(237,82);\n endShape();\n popMatrix();\n \n   pushMatrix();\n   noStroke();\nfill(240, 204, 105);\n beginShape();\n vertex(150,16);\n vertex(152,53);\n vertex(204,85);\n vertex(223,85);\n vertex(237,82);\n endShape();\n popMatrix();\n  pushMatrix();\n noFill();\n strokeWeight(1.5);\n stroke(94, 52, 7);\n //fill(255, 0, 0);\n arc(200, 20, 100, 20, 0, 180);\n arc(200, 21, 100, 20, 210, 331);\n arc(200, 75, 100, 20, 0, 180);\n ellipse(200, 18, 101, 20);\n popMatrix();\n }\n   // lighting\n {\n     pushMatrix();\n beginShape();\n noStroke();\n translate(-6,22);\n fill(255, 255, 255, 45);\n vertex(130,300);\n vertex(200,60);\n vertex(208,65);\n vertex(129, 300);\n endShape();\n popMatrix();  \n \n  pushMatrix();\n beginShape();\n translate(2,132);\n   rotate(330);\n vertex(130,300);\n vertex(200,60);\n vertex(208,65);\n\n vertex(129, 300);\n endShape();\n popMatrix();\n }\n};\nvar pillow1 = function() {\nnoFill();\n// pillow outline\n{\nfill(45, 143, 145);\nstroke(37, 115, 103);\nstrokeWeight(1.5);\npushMatrix();\nbeginShape();\ncurveVertex(242,20);\ncurveVertex(293,136);\ncurveVertex(313,150);\ncurveVertex(300,16);\ncurveVertex(260,17);\ncurveVertex(186,10);\ncurveVertex(152,17);\ncurveVertex(152,150);\ncurveVertex(182,151);\ncurveVertex(284,148);\ncurveVertex(298,139);\nendShape(CLOSE);\npopMatrix();\n}\n// detail\n{\nnoFill();\nstroke(203, 230, 51);\nstrokeWeight(3);\n\npushMatrix();\nbeginShape();\ncurveVertex(182,451);\ncurveVertex(284,148);\ncurveVertex(242,139);\ncurveVertex(196,91);\ncurveVertex(155,157);\ncurveVertex(196,62);\ncurveVertex(226,145);\ncurveVertex(253,139);\ncurveVertex(312,150);\ncurveVertex(281,124);\nendShape(CLOSE);\npopMatrix();\n\npushMatrix();\nbeginShape();\ncurveVertex(253,139);\ncurveVertex(179,150);\ncurveVertex(253,87);\ncurveVertex(281,122);\nendShape(CLOSE);\npopMatrix();\n}\n\n//lighting\n{\nnoStroke();\nfill(255,255,255,50);\n    pushMatrix();\nbeginShape();\ncurveVertex(300,16);\ncurveVertex(260,17);\ncurveVertex(186,10);\ncurveVertex(152,17);\ncurveVertex(152,150);\ncurveVertex(182,50);\nendShape(CLOSE);\npopMatrix();\n}\n};\nvar pillow2 = function() {\n// outline\n{\nfill(230, 201, 163);\nstroke(196, 172, 141);\nstrokeWeight(1.5);\npushMatrix();\nbeginShape();\ncurveVertex(242,20);\ncurveVertex(293,136);\ncurveVertex(313,150);\ncurveVertex(300,16);\ncurveVertex(260,17);\ncurveVertex(186,10);\ncurveVertex(152,17);\ncurveVertex(152,150);\ncurveVertex(182,151);\ncurveVertex(284,148);\ncurveVertex(298,139);\nendShape(CLOSE);\npopMatrix();\n}\n// detail\n{\n    noFill();\n      strokeWeight(5);\n    pushMatrix();\n    translate(-50,0);\n    stroke(44, 148, 9,150);\n    beginShape();\n    vertex(301,72);\n    bezierVertex(319, 200, 276 ,137, 273, 77);\n    endShape();\n    popMatrix();\n    \n    pushMatrix();\n    //rotate(20);\n    translate(-76,54);\n    rotate(-10);\n    strokeWeight(5);\n    beginShape();\n    vertex(301,72);\n    bezierVertex(319, 200, 276 ,137, 273, 77);\n    endShape();\n    popMatrix();\n    \n        pushMatrix();\n    //rotate(20);\n    translate(-10,-50);\n    rotate(10);\n    beginShape();\n    vertex(301,72);\n    bezierVertex(319, 200, 276 ,137, 273, 77);\n    endShape();\n    popMatrix();\n    \n            pushMatrix();\n    beginShape();\n    translate(-50,-50);\n    vertex(301,198);\n    bezierVertex(319, 100, 212 ,-2, 222, 128);\n    endShape();\n    popMatrix();\n    \n    noStroke();\n    fill(255, 61, 61);\n    ellipse(176, 70, 50, 53);\n    fill(230, 201, 163);\n    ellipse(176, 70, 10, 10);\n    ellipse(200, 70, 10, 10);\n   // fill(230, 201, 163,200);\n    ellipse(176, 45, 10, 5);\n    //fill(230, 201, 163);\n    ellipse(152, 70, 5, 10);\n    ellipse(176, 96, 10, 10);\n    ellipse(194, 89, 10, 10);\n    ellipse(194, 52, 10, 10);\n    ellipse(158, 89, 10, 10);\n    ellipse(159, 52, 10, 10);\n    strokeWeight(2);\n    \n    \n}\n// lighting\n{\nnoStroke();\nfill(255,255,255,50);\n    pushMatrix();\nbeginShape();\ncurveVertex(300,16);\ncurveVertex(260,17);\ncurveVertex(186,10);\ncurveVertex(152,17);\ncurveVertex(152,150);\ncurveVertex(182,50);\nendShape(CLOSE);\npopMatrix();\n}\n};\nvar ottoman = function() {\n //legs \n{\npushMatrix();\ntranslate(200,-96);\nstroke(31, 31, 31);\nfill(54, 54, 54);\nbeginShape();\nvertex(112, 200);\nvertex(117, 202);\nvertex(120, 200);\nvertex(123, 185);\nvertex(109, 185);\nendShape();\npopMatrix();\npushMatrix();\ntranslate(-3,-96);\nstroke(31, 31, 31);\nfill(54, 54, 54);\nbeginShape();\nvertex(112, 200);\nvertex(117, 202);\nvertex(120, 200);\nvertex(123, 185);\nvertex(109, 185);\nendShape();\npopMatrix();\n}\n\n// ottoman\n{\n\nfill(45, 143, 145);\nstroke(37, 115, 103);\npushMatrix();\nbeginShape();\ncurveVertex(0, 40);\ncurveVertex(199, 11);\ncurveVertex(328, 25);\ncurveVertex(328, 92);\ncurveVertex(203, 95);\ncurveVertex(20, 53);\nendShape();\nbeginShape();\ncurveVertex(0, 40);\ncurveVertex(200, 12);\ncurveVertex(84, 24);\ncurveVertex(93, 86);\ncurveVertex(205, 94);\ncurveVertex(20, 53);\nendShape();\npopMatrix();\n}\n\n//lighting\n{\n    pushMatrix();\nnoStroke();\nfill(255, 255, 255,50);\nbeginShape();\ncurveVertex(0, 40);\ncurveVertex(295, 16);\ncurveVertex(209, 12);\ncurveVertex(84, 24);\ncurveVertex(93, 86);\ncurveVertex(205, 94);\nendShape();\npopMatrix();\n}\n\nstroke(31, 31, 31);\nfill(46, 46, 46);\nellipse(114, 20, 20, 5);\nellipse(182, 20, 20, 5);\nellipse(242, 20, 20, 5);\nellipse(155, 14, 20, 5);\nellipse(217, 14, 20, 5);\nellipse(264, 14, 20, 5);\n};\nvar floorandbackgorund = function () {\nvar SYD = function () {\n    noStroke();\n    fill(255, 255, 255);\npushMatrix();\nbeginShape();\nvertex(58,200);\nvertex(275,171);\nvertex(439,269);\nvertex(157,327);\nendShape(CLOSE);\npopMatrix();\n};\nvar SYDmask = function () {\n    var lerping = [];\n    lerping[0] = color(179, 124, 75);\n    lerping[400] = color(41, 16, 4);\n    for(var i = 1; i <= 400; i ++){\n        lerping[i] = lerpColor(lerping[0], lerping[400], i/400);\n    }\n    for(var d = 0; d <= 400; d++){\n        stroke(lerping[d]);\n        line(0, d, 600, d);\n    }\n};\n\n    SYDmask();\n    var fillmask = get(0, 0, 600, 600);\n    background(0, 0, 0);\n    SYD();\n    var masking = get(0, 0, 600, 600);\n    fillmask.mask(masking);\n\nvar finishmask = function (x, y, w, h) {\n        background(215, 200, 160);\n    image(fillmask, x, y, w, h);\n};\nfinishmask(0, 0, 600, 600);\n};\nvar tiger_my_cat = function() {\n    noStroke();\n fill(255, 119, 0);\n beginShape();\n vertex(269,302);\n vertex(266,314);\n vertex(263,325);\n vertex(267,334);\n vertex(276,332);\n vertex(279,329);\n vertex(270,347);\n vertex(285,335);\n vertex(283,351);\n vertex(294,338);\n vertex(293,346);\n vertex(303,333);\n vertex(310,345);\n vertex(309,323);\n vertex(347,323);\n vertex(343,311);\n vertex(318,314);\n vertex(300,305);\n vertex(287,314);\n vertex(281,301);\n vertex(279,307);\n vertex(273,308);\n endShape();\n strokeWeight(1);\n stroke(0, 0, 0);\n//Tiger sketched out\nline(274, 313, 270, 302);\nline(270, 302, 267, 315);\nline(266, 316, 264, 325);\nline(264, 326, 268, 333);\nline(277, 333, 267, 335);\nline(276, 332, 288, 321);\nline(288, 321, 282, 301);\nline(280, 308, 281, 301);\nline(280, 311, 276, 314);\nline(283, 323, 302, 321);\nline(281, 328, 301, 335);\nline(265, 324, 251, 318);\nline(261, 327, 242, 332);\nline(268, 320, 268, 320);\nline(279, 321, 279, 321);\nline(260, 327, 266, 325);\nline(286, 316, 299, 306);\nline(307, 309, 299, 305);\nline(304, 308, 318, 315);\nline(319, 315, 342, 311);\nline(344, 311, 348, 323);\nline(348, 323, 325, 324);\nline(309, 323, 309, 346);\nline(309, 346, 302, 328);\nline(302, 328, 283, 352);\nline(283, 352, 288, 328);\nline(286, 331, 280, 330);\nline(280, 329, 270, 348);\nline(271, 347, 284, 336);\nline(295, 337, 293, 348);\nline(293, 348, 302, 334);\nline(309, 322, 326, 322);\nline(339, 314, 334, 320);\nline(334, 320, 332, 313);\nline(301, 307, 301, 313);\nline(301, 313, 308, 311);\nline(290, 313, 290, 317);\nline(291, 317, 294, 310);\nline(317, 314, 314, 318);\nline(314, 318, 322, 316);\nline(269, 328, 270, 328);\nline(270, 325, 270, 326);\n\n//reflection POWER!!!!!!! ノ(*￣０￣)ノ\n{\nstrokeWeight(1);\n}\n//\n};\nvar mocha_my_cat = function() {\n    noStroke();\n fill(41, 41, 41);\n beginShape();\n vertex(269,302);\n vertex(266,314);\n vertex(263,325);\n vertex(267,334);\n vertex(276,332);\n vertex(279,329);\n vertex(270,347);\n vertex(285,335);\n vertex(283,351);\n vertex(294,338);\n vertex(293,346);\n vertex(303,333);\n vertex(310,345);\n vertex(309,323);\n vertex(347,323);\n vertex(343,311);\n vertex(318,314);\n vertex(300,305);\n vertex(287,314);\n vertex(281,301);\n vertex(279,307);\n vertex(273,308);\n endShape();\n strokeWeight(1);\n stroke(0, 0, 0);\n//Tiger sketched out\nline(274, 313, 270, 302);\nline(270, 302, 267, 315);\nline(266, 316, 264, 325);\nline(264, 326, 268, 333);\nline(277, 333, 267, 335);\nline(276, 332, 288, 321);\nline(288, 321, 282, 301);\nline(280, 308, 281, 301);\nline(280, 311, 276, 314);\nline(283, 323, 302, 321);\nline(281, 328, 301, 335);\nline(265, 324, 251, 318);\nline(261, 327, 242, 332);\nline(268, 320, 268, 320);\nline(279, 321, 279, 321);\nline(260, 327, 266, 325);\nline(286, 316, 299, 306);\nline(307, 309, 299, 305);\nline(304, 308, 318, 315);\nline(319, 315, 342, 311);\nline(344, 311, 348, 323);\nline(348, 323, 325, 324);\nline(309, 323, 309, 346);\nline(309, 346, 302, 328);\nline(302, 328, 283, 352);\nline(283, 352, 288, 328);\nline(286, 331, 280, 330);\nline(280, 329, 270, 348);\nline(271, 347, 284, 336);\nline(295, 337, 293, 348);\nline(293, 348, 302, 334);\nline(309, 322, 326, 322);\nline(339, 314, 334, 320);\nline(334, 320, 332, 313);\nline(301, 307, 301, 313);\nline(301, 313, 308, 311);\nline(290, 313, 290, 317);\nline(291, 317, 294, 310);\nline(317, 314, 314, 318);\nline(314, 318, 322, 316);\nline(269, 328, 270, 328);\nline(270, 325, 270, 326);\n\n//reflection POWER!!!!!!! ノ(*￣０￣)ノ\n{\nstrokeWeight(1);\n}\n//\n};\nvar display_everything = function() {\npushMatrix();\nscale(1.4,0.7);\ntranslate(-47,264);\nnew floorandbackgorund();\npopMatrix();\n\npushMatrix();\nscale(0.5);\ntranslate(537, 516);\nnew modern_lamp();\npopMatrix();\n\npushMatrix();\nscale(0.7,0.8);\nrotate(-1);\ntranslate(83, 399);\nnew couchs();\npopMatrix();\n\npushMatrix();\nscale(0.5,0.8);\ntranslate(756, 397);\nrotate(5);\nnew couchs();\npopMatrix();\n\npushMatrix();\nscale(0.4,0.8);\ntranslate(74, 400);\nrotate(6);\nnew couchs();\npopMatrix();\n\npushMatrix();\nscale(0.3);\ntranslate(634, 1110);\nnew pillow2();\npopMatrix();\n\npushMatrix();\nscale(0.27,0.3);\ntranslate(620, 1117);\nrotate(2);\nnew pillow1();\npopMatrix();\n\npushMatrix();\nscale(0.2,0.3);\ntranslate(2375, 1158);\nrotate(10);\nnew pillow2();\ntranslate(-50, -29);\nrotate(10);\nnew pillow1();\npopMatrix();\n\npushMatrix();\nscale(0.65);\ntranslate(242, 573);\nnew ottoman();\npopMatrix();\n\npushMatrix();\nscale(0.7);\ntranslate(28, 116);\nnew tiger_my_cat();\n//translate(28, 116);\n//new tiger_my_cat();\npopMatrix();\n\npushMatrix();\nscale(0.65);\ntranslate(226, 246);\nnew mocha_my_cat();\npopMatrix();\n};\ndraw = function() {\n    display_everything();\n};",
+    "configVersion": 4,
+    "created": "2021-06-11T20:43:41.33354Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        0,
+        9
+      ],
+      [
+        11,
+        172
+      ],
+      [
+        173,
+        329
+      ],
+      [
+        330,
+        399
+      ],
+      [
+        400,
+        498
+      ],
+      [
+        499,
+        577
+      ],
+      [
+        578,
+        616
+      ],
+      [
+        617,
+        695
+      ],
+      [
+        696,
+        774
+      ],
+      [
+        775,
+        851
+      ],
+      [
+        852,
+        854
+      ]
+    ],
+    "id": "5159640318820352"
+  },
+  "slug": "my-living-room-2d-but-3d-wow",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 49,
+  "title": "My Living Room (2D but 3D) WOW",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "My Living Room (2D but 3D) WOW",
+  "upVoted": false,
+  "url": "/computer-programming/my-living-room-2d-but-3d-wow/4897427922305024",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

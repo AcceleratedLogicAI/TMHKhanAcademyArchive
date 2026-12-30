@@ -1,0 +1,129 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2024-12-10T20:36:14.91987Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1078378520650574901650073",
+    "kaid": "kaid_1078378520650574901650073",
+    "nickname": "1001programmer1001",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/programmer1001/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 400,
+  "hideFromHotlist": false,
+  "id": "6188948781973504",
+  "imagePath": "/computer-programming/wizard-hat-challenge/6188948781973504/4773694692835328.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgLvtjpr_Cgw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "textAlign(CENTER, CENTER);\nrectMode(CENTER);\n\n{\nvar scrambleThePuzzleForPostGameWinners = false;\nvar showConnections = true;\nvar lws = function(p0, p1, segments) {\n    \n    this.point0 = p0;\n    this.point1 = p1;\n    this.numberOfSegments = segments;\n    this.currentSegment = 0;\n    this.firing = false;\n    this.shorten = 1.00;\n    this.lineGrowthChanger = [0.0, 1.0, 0.1];\n    this.lineSegmentsCalculated = [];\n    \n    this.calculateSegments = function() {\n        for (var i = 0; i < this.numberOfSegments; i++) {\n            var x0 = lerp(this.point0[0], this.point1[0], i/this.numberOfSegments);\n            var y0 = lerp(this.point0[1], this.point1[1], i/this.numberOfSegments);\n            var x1 = lerp(this.point0[0], this.point1[0], (this.shorten+i)/this.numberOfSegments);\n            var y1 = lerp(this.point0[1], this.point1[1], (this.shorten+i)/this.numberOfSegments);\n            \n            this.lineSegmentsCalculated.push([x0, y0, x1, y1]);\n        }\n    }; \n    this.calculateSegments();\n    \n    this.changingLength = true;\n    \n    this.drawInit = function() {\n        var t = this.lineSegmentsCalculated[this.currentSegment];\n        var t2 = lerp(t[2], t[0], 1 - this.lineGrowthChanger[0]);\n        var t3 = lerp(t[3], t[1], 1 - this.lineGrowthChanger[0]);\n        line(t[0], t[1], t2, t3);\n        if (this.lineGrowthChanger[1] !== 1.0) {\n            this.lineGrowthChanger[1] = 1.0;\n        }\n        if (this.lineGrowthChanger[0] < 1) {\n            this.lineGrowthChanger[0] += this.lineGrowthChanger[2];\n        }\n    };\n    \n    this.drawOmega = function() {\n        var t = this.lineSegmentsCalculated[this.currentSegment];\n        var t2 = lerp(t[2], t[0], this.lineGrowthChanger[1]);\n        var t3 = lerp(t[3], t[1], this.lineGrowthChanger[1]);\n        \n        line(t2, t3, t[2], t[3]);\n        if (this.lineGrowthChanger[0] !== 0) {\n            this.lineGrowthChanger[0] = 0;\n        }\n        if (this.lineGrowthChanger[1] > 0) {\n            this.lineGrowthChanger[1] -= this.lineGrowthChanger[2];\n        }\n    };\n    \n    this.drawSegment = function() {\n        var t = this.lineSegmentsCalculated[this.currentSegment];\n        line(t[0], t[1], t[2], t[3]);\n    };\n    \n    \n    this.draw = function() {\n        if (this.changingLength) {\n            if (this.currentSegment === 0) {\n                this.drawInit();\n            } else if (this.currentSegment === this.numberOfSegments-1) {\n                this.drawOmega();\n            } else {\n                this.drawSegment();\n            }\n        } else {\n            this.drawSegment();\n        }\n    };\n    \n    this.update = function() {\n        if (this.firing) {\n            if (frameCount % 3 === 0) {\n                this.currentSegment++;\n                if (this.currentSegment > this.numberOfSegments-1) {\n                    this.currentSegment = 0;\n                    this.firing = false;\n                }\n            }\n        }\n    };\n    this.run = function() {\n        \n        if (this.firing) {\n            stroke(251, 255, 0);\n            this.draw();\n            this.update();\n        }\n    };\n};\n\nvar scene = 0;\nvar page = [0, 3];\nvar moveList = [];\nvar toggles = [];\nvar winCheck = function() {};\n\nvar toggle = function(p, iArr) {\n    this.p = p;\n    this.i = iArr[0];\n    this.neighbors = [];\n    this.trueNeighbors = [];\n    this.toggled = false;\n    this.r = 10;\n    this.lineSegments = [];\n    this.shineNeighbors = function() {\n        for (var i = 0; i < this.lineSegments.length; i++) {\n            this.lineSegments[i].firing = true;\n        }\n    };\n    this.mw = function() {\n        return dist(mouseX, mouseY, this.p[0], this.p[1]) < this.r;\n    };\n    this.getNeighbors = function() {\n        for (var i = 1; i < iArr.length; i++) {\n            this.neighbors.push(iArr[i]);\n            this.trueNeighbors.push(toggles[iArr[i]]);\n            this.lineSegments.push(new lws(this.p, toggles[iArr[i]].p, 6));\n        }\n    };\n    this.onClick = function() {\n        moveList.push(this.i);\n        this.toggled = !this.toggled;\n        this.shineNeighbors();\n        for (var i = 0; i < this.trueNeighbors.length; i++) {\n            this.trueNeighbors[i].toggled = !this.trueNeighbors[i].toggled;\n        }\n        winCheck();\n    };\n    this.onClickShuffle = function() {\n        this.toggled = !this.toggled;\n        for (var i = 0; i < this.trueNeighbors.length; i++) {\n            this.trueNeighbors[i].toggled = !this.trueNeighbors[i].toggled;\n        }\n    };\n    this.draw = function() {\n        pushMatrix();\n        translate(this.p[0], this.p[1]);\n        noStroke();\n        fill(255, 0, 0);\n        if (this.toggled) {\n            fill(16, 204, 82);\n        }\n        ellipse(0, 0, this.r * 2, this.r * 2);\n        textSize(10);\n        fill(0, 0, 0);\n        text(this.i, 0, 0);\n        popMatrix();\n    };\n    this.drawNeighborConnects = function() {\n        if (this.neighbors.length === 0) {\n            this.getNeighbors();\n        }\n        stroke(255, 255, 255);\n        for (var i = 0; i < this.neighbors.length; i++) {\n            if (showConnections) {\n                var t = this.trueNeighbors[i].p;\n                line(this.p[0], this.p[1], t[0], t[1]);\n            }\n        }\n        strokeWeight(3);\n        for (var i = 0; i < this.lineSegments.length; i++) {\n            this.lineSegments[i].run();\n        }\n        strokeWeight(1);\n    };\n    this.run = function() {\n        this.draw();\n    };\n};\n\nvar addToggle = function(p, iArr) {\n    toggles.push(new toggle(p, iArr));\n};\n\nvar addToggleHat = function() {\naddToggle([200, 50], [0, 1, 2]);\n\naddToggle([175, 100], [1, 0, 2, 3, 4]);\naddToggle([225, 100], [2, 0, 1, 4, 5]);\n\naddToggle([150, 150], [3, 1, 4, 6, 7]);\naddToggle([200, 150], [4, 1, 2, 3, 5, 7, 8]);\naddToggle([250, 150], [5, 2, 4, 8, 9]);\n\naddToggle([125, 200], [6, 3, 7]);\naddToggle([175, 200], [7, 3, 4, 6, 8]);\naddToggle([225, 200], [8, 4, 5, 7, 9]);\naddToggle([275, 200], [9, 8, 5]);\n};\naddToggleHat();\n\nvar toggleList = [0, 1, 3, 7, 9];\nfor (var i = 0; i < toggleList.length; i++) {\n    toggles[toggleList[i]].toggled = true;\n}\n\nvar shuffle = function() {\n    for (var i = 0; i < 100; i++) {\n        var chosen = floor(random(toggles.length));\n        toggles[chosen].onClickShuffle();\n        \n    }\n};\nif (scrambleThePuzzleForPostGameWinners) {\n    shuffle();\n}\nvar drawToggles = function() {\n    textSize(14);\n    for (var i in toggles) {\n        toggles[i].drawNeighborConnects();\n    }\n    for (var i in toggles) {\n        toggles[i].run();\n    }\n    \n    \n};\n\n\nwinCheck = function() {\n    for (var i = 0; i < toggles.length; i++) {\n        if (!toggles[i].toggled) {\n            return false;\n        }\n    }\n    scene = 2;\n    var temp = \"\";\n    temp += \"moveList [\";\n    temp += moveList;\n    temp += \"]\";\n    println(temp);\n};\n\nvar oC = [color(48, 48, 48), color(201, 201, 201), color(12, 212, 26)];\nvar sText = function(t, x, y) {\n    var temp = page[0] % 2;\n    fill(oC[temp]);\n    text(t, 20 + x, 20 + y, width - 40, height - 40);\n    \n    fill(oC[2]);\n    text(t, 21 + x, 22 + y, width - 40, height - 40);\n    \n};\n\nvar page0 = function() {\n        noStroke();\n        for (var i = 0; i < 200; i++) {\n            fill(i);\n            rect(200, 1 + i * 2, 402, 2);\n        }\n        textSize(30);\n        sText(\"Wizard Hat\\nChallenge\", 0, -167);\n        \n        textSize(16);\n        sText('You sit alone in a simple, warm, dark tavern. You look around the room and notice many kind patrons here. An older man with a long beard walks into the tavern. As he looks around the room also, he sees you and quickly makes his way towards you.\\n\\n \"What a grand fine night to spend with scholared company.\" he says, sitting down besides you. Looking him over, you notice he has a very odd and unique pointed hat. A deep blue hat with stars upon it. Mesmerized you watch as it seems to almost shimmer and move on its own.', 0, 21);\n        if (frameCount > 750 && frameCount % 30 < 15) {\n            textSize(10);\n            text(\"Click When\\nDone Reading\", 354, 30);\n        }\n};\nvar page1 = function() {\n        textSize(16);\n        sText('\"Allow me to be direct. I am a traveling wizard and I often make a bit of coin on the side by challenging bright young minds like yourself. You see, This hat here is of a magical variety, and as you press in upon one area, it reverses the folds of the areas connected to it. It sounds a bit complicated, but I assure you it is quite simple once you get the hang of it.\\n\\nI want you to press my hat just properly to toggle all the areas green. Remember as you press on certain areas you will affect other parts of the hat. Pass the puzzle with the least number of moves and you will be credited upon the hats history of puzzle solvers extraordinaire.\"', 0, 2);\n        \n};\nvar page2 = function() {\n    \n        \n        textSize(16);\n        sText('As you take the hat in your hands, you begin to inspect it closely. \"This looks like a fun challenge\" you think. You begin to wonder the least amount of moves needed to solve the hat properly\\n\\nLooking at you, the wizard says, \"When you solve the puzzle, your move history will be given from the hat. Remember to include it in your comments if you wish to make it onto the puzzle solvers historical wall. Good luck and above all have fun learning.\"', 0, 0);\n        \n};\n\nvar page2Slide = [0, 3];\nvar bg0 = 0;\n\nvar historyList = function() {\n    this.fullList = [];\n    this.shortList = [];\n    \n    this.addPlayerToList = function(name, moveArr) {\n        this.fullList.push([name, moveArr.length, moveArr]);\n    };\n    this.addAllPlayersToList = function() {\n        // this.addPlayerToList(\"The Wizard\", [1,2,5,7,8]);\n        \n        this.addPlayerToList(\"The Multiverse Hero\", [4,6,4,4,9,9,0,0,0,3,9,8,0,7,8,5,4,3,5,6,2,5,3,0,1,5,8,6,0,1,0,2,2,9,6,1,0,5,3]);\n        this.addPlayerToList(\"Timeless Canyon\", [7,2,5,1,8]);\n        \n        this.addPlayerToList(\"Cody The Coder\", [5,7,4,2,8,4,1]);\n        this.addPlayerToList(\"Jayce B.\", [5,2,1,8,5,7,5]);\n        this.addPlayerToList(\"Orange Octopus\", [4,6,1,2,5,4,7,6,8]);\n        \n    };\n    this.addAllPlayersToList();\n    \n    this.makeShortList = function() {\n        \n        this.fullList.sort(function(a, b) {return a[1] - b[1];});\n        \n        var temp = min(7, this.fullList.length);\n        \n        for (var i = 0; i < temp; i++) {\n            this.shortList.push(this.fullList[i]);\n        }\n        \n    };this.makeShortList();\n    this.draw = function() {\n        textSize(20);\n        fill(255, 255, 255);\n        for (var i = 0; i < this.shortList.length; i++) {\n            var t = this.shortList[i];\n            pushMatrix();\n            translate(0, 500 + i * 28);\n            textAlign(LEFT, CENTER);\n            text(t[0], -180, 0);\n            textAlign(RIGHT, CENTER);\n            text(t[1] + \" moves\", 180, 0);\n            textAlign(CENTER, CENTER);\n            \n            popMatrix();\n        }\n        \n    };\n    this.run = function() {\n        this.draw();\n    };\n    \n};\nvar winners = new historyList();\nvar drawTitleAndHat = function() {\n    if (bg0 === 0) {\n    textSize(30);\n    sText(\"Wizard Hat Challenge\", 0, 35);\n    fill(17, 0, 255);\n    triangle(100, 215, 200, 11, 300, 215);\n    \n    \n    fill(255, 255, 255);\n    for (var i = 0; i < 11; i++) { // 20\n        for (var j = 0; j < 6; j++) {\n        var maximum = 0 + i * 7.8;\n        var starSize = random(0.5, 4);\n        var amt = random(0, maximum);\n        if (floor(random(2)) < 0.5) {\n            amt *= -1;\n        }\n        ellipse(200 + amt, 46 + i * 13.8 + random(-4, 4), starSize, starSize);\n        }\n    }\n    \n    fill(17, 15, 150);\n    quad(100, 215, 117, 180, 282, 180, 300, 215);\n    \n    \n    \n    bg0 = get();\n    } else {\n        image(bg0, 0, 0);\n    }\n};\nvar drawMoveList = function() {\n    textSize(10);\n    fill(255, 0, 0);\n    text(\"Move List \" + moveList, 30, 136, width - 60, height - 60);\n};\n}\n\ndraw = function() {\n    if (scene === 0) {\n        var temp = page[0] % 2;\n        if (temp === 0) {\n            background(oC[1]);\n        } else if (temp === 1) {\n            background(oC[0]);\n        }\n        if (page[0] === 0) {\n            page0();\n        } else if (page[0] === 1) {\n            page1();\n        } else if (page[0] === 2) {\n            page2();\n        }\n    }\n    pushMatrix();\n    translate(0, page2Slide[0]);\n    if (scene >= 1) {\n        background(255, 255, 255);\n        \n        drawTitleAndHat();\n        drawToggles();\n        drawMoveList();\n    }\n    if (scene === 2) {\n        fill(255, 0, 0);\n        textSize(30);\n        text(\"Congratulations\", 200, 280);\n        if (page2Slide[0] > -400) {\n            page2Slide[0] -= page2Slide[1];\n        }\n    }\n    textSize(14);\n    fill(0, 0, 0);\n    rect(200, 600, 400, 400);\n    pushMatrix();\n    translate(200, 20);\n    fill(255, 79, 255);\n    textSize(30);\n    text(\"Puzzle Solvers Historical Wall\", 0, 430);\n    fill(255, 255, 255);\n    winners.run();\n    \n    popMatrix();\n    \n    popMatrix();\n};\n\nmouseClicked = function() {\n    if (scene === 1) {\n    for (var i in toggles) {\n        if (toggles[i].mw()) {\n            toggles[i].onClick();\n        }\n    }\n    \n    } else if (scene === 0) {\n        page[0]++;\n        if (page[0] >= page[1]) {\n            scene = 1;\n        }\n    }\n};\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+    "configVersion": 0,
+    "created": "2024-12-13T01:23:05.245055Z",
+    "editorType": "pjs",
+    "folds": [
+      [
+        6,
+        97
+      ],
+      [
+        105,
+        177
+      ],
+      [
+        179,
+        181
+      ],
+      [
+        183,
+        197
+      ],
+      [
+        201,
+        203
+      ],
+      [
+        205,
+        211
+      ],
+      [
+        212,
+        214
+      ],
+      [
+        215,
+        225
+      ],
+      [
+        228,
+        240
+      ],
+      [
+        243,
+        251
+      ],
+      [
+        253,
+        268
+      ],
+      [
+        269,
+        273
+      ],
+      [
+        274,
+        280
+      ],
+      [
+        339,
+        369
+      ],
+      [
+        370,
+        374
+      ],
+      [
+        377,
+        424
+      ],
+      [
+        426,
+        440
+      ]
+    ],
+    "id": "4773694692835328"
+  },
+  "slug": "wizard-hat-challenge",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 12,
+  "title": "Wizard Hat Challenge",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Wizard Hat Challenge",
+  "upVoted": false,
+  "url": "/computer-programming/wizard-hat-challenge/6188948781973504",
+  "userAuthoredContentType": "PJS",
+  "width": 400
+}

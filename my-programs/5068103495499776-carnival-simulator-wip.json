@@ -1,0 +1,110 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2022-05-31T01:49:07.533431Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_523988888981336150053758",
+    "kaid": "kaid_523988888981336150053758",
+    "nickname": "​🇹​​🇲​​🇭​",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/mohidmirza/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5068103495499776",
+  "imagePath": "/computer-programming/carnival-simulator-wip/5068103495499776/4960316425814016.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgKPknK2ACQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": {
+    "__typename": "OriginProgram",
+    "deleted": false,
+    "translatedTitle": "The Multiverse Comics #1: Task Trouble",
+    "url": "/computer-programming/the-multiverse-comics-1-task-trouble/5817578348822528"
+  },
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "var speed = 120; // Use this if you want to adjust the speed of the game\n/**\nNote: charY - colY = the top\ncharY = the bottom\n5/30/22\n____________LOG_____________\nDay 1: Nothing\nDay 2: Made Title Screen, How Screen, The Parking Lot, and Basic Game\n\n_____________________________\n\nAlso, please subscribe for more programs\nhttps://www.khanacademy.org/computer-programming/subpage-for-the-multiverse-hero/4953095865843712**/\n// Vars and Setup\ntextFont(createFont(\"Comic Sans MS\")); // The Font\nframeRate(speed);\nvar ferrisWheelRotate = 0;\nvar scene = 1;\nvar charX = 100;\nvar charY = 100; \nvar health = 10;\nvar ableUp = true;\nvar colX = 100;\nvar colY = 100;\nvar colW = 20;\nvar colH = 20;\nvar blonk = 100;\nvar tonk = 0;\nvar conk = 0;\n// Functions\nvar Direction_Arrow = function(x, y, dir){\n// Arrow Up\npushMatrix();\ntranslate(x, y);\nif (dir === \"up\"){\n    rotate(0);\n}\nif (dir === \"down\"){\n    rotate(180);\n}\nif (dir === \"right\"){\n    rotate(90);\n}\nif (dir === \"left\"){\n    rotate(270);\n}\nstroke(0, 0, 0);\nstrokeWeight(3);\n// Base\nline(0, 0, 0, 20);\n// Left\nline(0, 0, -5, 5);\n// Right\nline(0, 0, 5, 5);\npopMatrix();\n};\nvar portal = function(colX, colY, seeo){\n    fill(255, 255, 255, 100);\n        rect(colX, colY, colW, colH);\n    // Top\n    if (charY >= colY - colH && charY <= colY - colH + 1 && charX >= colX - colW && charX <= colX  + colW){\n        scene = seeo;\n    }\n    // Bottom\n    if (charY <= colY + colH && charY >= colY + colH - 1 && charX >= colX - colW && charX <= colX  + colW){\n        scene = seeo;\n    }\n    // Left\n    if (charX >= colX - colW && charX <= colX - colW + 1 && charY >= colY - colH && charY <= colY + colH){\n        scene = seeo;\n    }\n    // Right\n    if (charX <= colX + colW && charX >= colX + colW - 1 && charY >= colY - colH && charY <= colY + colH){\n        scene = seeo;\n    }\n    };\nvar col = function(colX, colY){\n    fill(0, 0, 0);\n        rect(colX, colY, colW, colH);\n    // Top\n    if (charY >= colY - colH && charY <= colY - colH + 1 && charX >= colX - colW && charX <= colX  + colW){\n        charY = colY - colH;\n    }\n    // Bottom\n    if (charY <= colY + colH && charY >= colY + colH - 1 && charX >= colX - colW && charX <= colX  + colW){\n        charY = colY + colH;\n    }\n    // Left\n    if (charX >= colX - colW && charX <= colX - colW + 1 && charY >= colY - colH && charY <= colY + colH){\n        charX = colX - colW;\n    }\n    // Right\n    if (charX <= colX + colW && charX >= colX + colW - 1 && charY >= colY - colH && charY <= colY + colH){\n        charX = colX + colW;\n    }\n    };\nvar Nbtn = function(btn1x, btn1y, btn1w, btn1h, sceno, texto, sizeText, r, g, b, a, tr, tg, tb){\n    noStroke();\n    fill(r, g, b, a);\n    rect(btn1x, btn1y, btn1w, btn1h);\n    \n    if (mouseIsPressed && mouseX >= btn1x && mouseX <= btn1x + btn1w && mouseY <= btn1y + btn1h && mouseY >= btn1y){\nscene = sceno;   \n}\n// Text\ntextSize(sizeText);\nfill(tr, tg, tb);\ntext(texto, btn1x, btn1y + 50);\n};\nvar Tent = function(x, y, col){\npushMatrix();\ntranslate(x, y);\n// Base\nnoStroke();\n// Top\nif (col === \"red\"){\nfill(255, 0, 0);}\nif (col === \"blue\"){\nfill(0, 0, 255);}\nif (col === \"green\"){\nfill(0, 255, 0);}\nif (col === \"teal\"){\nfill(0, 255, 255);}\nif (col === \"purple\"){\nfill(255, 0, 255);}\n\ntriangle(0, 0, 120, 0, 60, -62);\nrect(0, 0, 20, 100);\nrect(100, 0, 20, 100);\nrect(0, 0, 100, 20);\n\n// The Top of the Curtains\nfill(161, 161, 161);\narc(20, 20, 20, 50, 0, 90);\narc(100, 20, 20, 50, -270, -180);\n// Triangles\ntriangle(20, 100, 50, 100, 20, 40);\nstroke(0, 0, 0);\nstrokeWeight(2.5);\nline(20, 40, 30, 97.5);\nline(20, 40, 40, 97.5);\n\npushMatrix();\nscale(-1, 1);\ntranslate(-120, 0);\nnoStroke();\ntriangle(20, 100, 50, 100, 20, 40);\nstroke(0, 0, 0);\nstrokeWeight(2.5);\nline(20, 40, 30, 97.5);\nline(20, 40, 40, 97.5);\npopMatrix();\n\n// Beads?\nfill(255, 234, 117);\nellipse(22.5, 42.5, 5, 5);\nellipse(97.5, 42.5, 5, 5);\n\npopMatrix();\n};\n// Draw Function\ndraw = function() {\n    if (scene === 1){\n        // Background\nbackground(99, 255, 239);\n// Clouds\nnoStroke();\nfill(255, 255, 255);\nellipse(500, 90, 100, 50);\nellipse(305, 200, 150, 75);\npushMatrix();\ntranslate(-100, 0);\n{/* Ferris Wheel */\n// Base\nfill(255, 0, 0);\nrect(500, 580, 50, 20);\ntriangle(500, 580, 550, 580, 525, 400);\nstroke(0, 0, 0);\n\n// Wheel Place\nstrokeWeight(5);\nnoFill();\nellipse(525, 405, 300, 300);\npushMatrix();\n\ntranslate(525, 405);\nrotate(ferrisWheelRotate);\nferrisWheelRotate +=0.5;\n// Spokes?\nstrokeWeight(2);\n// Horizontal\nline(0, 0, -150, 0);\nline(0, 0, 150, 0);\n// Vertical\nline(0, 0, 0, 150);\nline(0, 0, 0, -150);\n// Negative Diagonal\nline(0, 0, -75, -125);\nline(0, 0, 75, 125);\n// Postive Diagonal\nline(0, 0, -75, 125);\nline(0, 0, 75, -125);\npopMatrix();\n// Point\nfill(158, 158, 158);\nellipse(525, 405, 10, 10);\npopMatrix();}\n        // Play Button\n        Nbtn(width/2 - 200, height/2, 100, 100, \"main\", \" Play\", 40, 200, 200, 0, 0, 0, 0, 0);\n        \n// Play Button\n        Nbtn(width/2 - 200, height/2 + 100, 100, 100, \"how\", \" How\", 40, 200, 200, 0, 0, 0, 0, 0);\n// Text\nfill(0);\ntextSize(50);\ntext(\"Carnival\\nSimulator\", 200, 100);\n    }\n    if (scene === \"how\"){\n        // Background\n        background(255, 255, 255);\n        // Text\n        text(\"Use the arrow keys to move around the virtual carnival.\", 20, 20);\n        //Back Button\n        Nbtn(550, 500, 50, 60, 1, \"Back\", 20, 0, 0, 0, 0, 0, 0, 0);\n    }\n   if (scene === \"main\"){\n    background(145, 255, 120);\n    noStroke();\n    // Char Stuff\n    fill(255, 255, 255);\n    rect(charX, charY, colW, colH);\n    if (keyIsPressed && keyCode === UP){\n        charY = charY - 1;\n    }\n    if (keyIsPressed && keyCode === LEFT){ \n        charX = charX - 1;\n    }\n    if (keyIsPressed && keyCode === RIGHT){\n        charX = charX + 1;\n    }\n    if (keyIsPressed && keyCode === DOWN){\n        charY = charY + 1;\n    }\n    // Top And Bottom\n    for (var i = 0; i <= 600; i = i + 20){\n    portal(i, -20, \"Tents\");}\n    for (var i = 0; i <= 600; i = i + 20){\n    portal(i, 600, \"The Parking Lot\");}\n    // Left And Right\n    for (var i = 0; i <= 600; i = i + 20){\n    portal(-20, i, \"Food Stands\");}\n  for (var i = 0; i <= 600; i = i + 20){\n    portal(600, i, \"Ferris Wheel\");}\n\n    // Arrows\nDirection_Arrow(width/2, 20, \"up\");\nDirection_Arrow(580, height/2, \"right\");\nDirection_Arrow(width/2, 580, \"down\");\nDirection_Arrow(20, height/2, \"left\");\n// Text\nfill(255, 255, 255);\ntextSize(20);\ntext(\"Tents\", width/2 - 20, 75);\ntext(\"The Parking Lot\", width/2 - 60, 525);\ntext(\"Ferris Wheel\", 400, height/2);\ntext(\"Food Stand\", 50, height/2);\n   }\n   if (scene === \"Tents\"){\n    background(198, 250, 185);\n    noStroke();\n    // Char Stuff\n    fill(255, 255, 255);\n    rect(charX, charY, colW, colH);\n    if (keyIsPressed && keyCode === UP){\n        charY = charY - 1;\n    }\n    if (keyIsPressed && keyCode === LEFT){ \n        charX = charX - 1;\n    }\n    if (keyIsPressed && keyCode === RIGHT){\n        charX = charX + 1;\n    }\n    if (keyIsPressed && keyCode === DOWN){\n        charY = charY + 1;\n    }\n    // Top And Bottom\n    for (var i = 0; i <= 600; i = i + 20){\n    col(i, -20);}\n    for (var i = 0; i <= 600; i = i + 20){\n    portal(i, 540, \"main\");}\n    // Left And Right\n    for (var i = 0; i <= 600; i = i + 20){\n    col(-20, i);}\n  for (var i = 0; i <= 600; i = i + 20){\n    col(600, i);\n  }\n    // Cols for tents\n    //1\n  col(200, 100);\n  col(180, 100);\n  col(200, 120);\n  col(180, 120);\n  col(220, 120);\n  col(220, 100);\n  col(240, 120);\n  col(240, 100);\n  col(260, 120);\n  col(260, 100);\n  col(260, 80);\n  col(260, 60);\n  col(240, 80);\n  col(240, 60);\n  col(220, 80);\n  col(220, 60);\n  col(200, 80);\n  col(200, 60);\n  col(180, 80);\n  col(180, 60);\n  //2\n  pushMatrix();\n  translate(200, 200);\n  col(200, 100);\n  col(180, 100);\n  col(200, 120);\n  col(180, 120);\n  col(220, 120);\n  col(220, 100);\n  col(240, 120);\n  col(240, 100);\n  col(260, 120);\n  col(260, 100);\n  col(260, 80);\n  col(260, 60);\n  col(240, 80);\n  col(240, 60);\n  col(220, 80);\n  col(220, 60);\n  col(200, 80);\n  col(200, 60);\n  col(180, 80);\n  col(180, 60);\n  popMatrix();\n    //3\n  pushMatrix();\n  translate(0, 300);\n  col(200, 100);\n  col(180, 100);\n  col(200, 120);\n  col(180, 120);\n  col(220, 120);\n  col(220, 100);\n  col(240, 120);\n  col(240, 100);\n  col(260, 120);\n  col(260, 100);\n  col(260, 80);\n  col(260, 60);\n  col(240, 80);\n  col(240, 60);\n  col(220, 80);\n  col(220, 60);\n  col(200, 80);\n  col(200, 60);\n  col(180, 80);\n  col(180, 60);\n  popMatrix();\n  //Tents\n  Tent(165, 40, \"red\");\nTent(365, 240, \"green\");\n  Tent(165, 340, \"blue\");\n\n    // Arrows\nDirection_Arrow(width/2, 580, \"down\");\n// Text\nfill(255, 255, 255);\ntextSize(20);\n\ntext(\"Main\", width/2 - 60, 525);\n\n   }\n   if (scene === \"The Parking Lot\"){\n    background(145, 145, 145);\n    noStroke();\n    // Char Stuff\n    \n    if (keyIsPressed && keyCode === UP){\n        charY = charY - 1;\n    }\n    \n    if (keyIsPressed && keyCode === LEFT){ \n        charX = charX - 1;\n    }\n    if (keyIsPressed && keyCode === RIGHT){\n        charX = charX + 1;\n    }\n    if (keyIsPressed && keyCode === DOWN){\n        charY = charY + 1;\n    }\n    // Top And Bottom\n    for (var i = 0; i <= 600; i = i + 20){\n    portal(i, 20, \"main\");}\n    for (var i = 0; i <= 600; i = i + 20){\n    col(i, 600);}\n    // Left And Right\n    for (var i = 0; i <= 600; i = i + 20){\n    col(-20, i);}\n  for (var i = 0; i <= 600; i = i + 20){\n    col(600, i);}\n    // Arrows\nDirection_Arrow(width/2, 20, \"up\");\n// Text\nfill(255, 255, 255);\ntextSize(20);\ntext(\"Main\", width/2 - 20, 75);\n/* Lines */\n// Big Lines\nstroke(0, 0, 0);\nstrokeWeight(10);\nline(150, 200, 150, 550);\nline(450, 200, 450, 550);\n// Small Lines on the Left\nstrokeWeight(5);\nline(100, 300, 200, 300);\nline(100, 450, 200, 450);\n// Small Lines on the Right\nstrokeWeight(5);\nline(400, 300, 500, 300);\nline(400, 450, 500, 450);\n// Car Collisions, Starting from top right\n//1\nnoStroke();\ncol(100, 200);\ncol(100, 220);\ncol(100, 240);\n//2\nnoStroke();\ncol(175, 330);\ncol(175, 350);\ncol(175, 370);\n//2\nnoStroke();\ncol(475, 330);\ncol(475, 350);\ncol(475, 370);\n// Car 1\nfill(255, 255, 255);\nrect(100, 200, 20, 60);\nfill(153, 255, 245);\narc(120, 230, 10, 20, 90, 270);\narc(100, 230, 10, 20, 270, 450);\nrect(100, 200, 20, 10);\n// Car 2\npushMatrix();\ntranslate(75, 130);\nfill(255, 0, 0);\nrect(100, 200, 20, 60);\nfill(153, 255, 245);\narc(120, 230, 10, 20, 90, 270);\narc(100, 230, 10, 20, 270, 450);\nrect(100, 200, 20, 10);\npopMatrix();\npushMatrix();\ntranslate(375, 130);\nfill(0, 255, 85);\nrect(100, 200, 20, 60);\nfill(153, 255, 245);\narc(120, 230, 10, 20, 90, 270);\narc(100, 230, 10, 20, 270, 450);\nrect(100, 200, 20, 10);\npopMatrix();\n// Char\nfill(255, 255, 255);\n    rect(charX, charY, colW, colH);\n   }\n   if (scene === \"Ferris Wheel\"){\n    background(145, 255, 120);\n    noStroke();\n    // Char Stuff\n    fill(255, 255, 255);\n    rect(charX, charY, colW, colH);\n    if (keyIsPressed && keyCode === UP){\n        charY = charY - 1;\n    }\n    if (keyIsPressed && keyCode === LEFT){ \n        charX = charX - 1;\n    }\n    if (keyIsPressed && keyCode === RIGHT){\n        charX = charX + 1;\n    }\n    if (keyIsPressed && keyCode === DOWN){\n        charY = charY + 1;\n    }\n    // Top And Bottom\n    for (var i = 0; i <= 600; i = i + 20){\n    col(i, -20);}\n    for (var i = 0; i <= 600; i = i + 20){\n    col(i, 600);}\n    // Left And Right\n    for (var i = 0; i <= 600; i = i + 20){\n    portal(20, i, \"main\");}\n  for (var i = 0; i <= 600; i = i + 20){\n    col(600, i);}\n    // Arrows\nDirection_Arrow(20, height/2, \"left\");\n// Text\nfill(255, 255, 255);\ntextSize(20);\ntext(\"Main\", 50, height/2);\n\n// Col\ncol(300, 377.5);\ncol(320, 377.5);\npushMatrix();\ntranslate(-210, -200);\n/* Ferris Wheel */\n// Base\nfill(255, 0, 0);\nrect(500, 580, 50, 20);\ntriangle(500, 580, 550, 580, 525, 400);\nstroke(0, 0, 0);\n// Wheel Place\nstrokeWeight(5);\nnoFill();\nellipse(525, 405, 300, 300);\npushMatrix();\ntranslate(525, 405);\nrotate(ferrisWheelRotate);\nferrisWheelRotate +=0.5;\n// Spokes?\nstrokeWeight(2);\n// Horizontal\nline(0, 0, -150, 0);\nline(0, 0, 150, 0);\n// Vertical\nline(0, 0, 0, 150);\nline(0, 0, 0, -150);\n// Negative Diagonal\nline(0, 0, -75, -125);\nline(0, 0, 75, 125);\n// Postive Diagonal\nline(0, 0, -75, 125);\nline(0, 0, 75, -125);\npopMatrix();\n// Point\nfill(158, 158, 158);\nellipse(525, 405, 10, 10);\npopMatrix();\n\n   }\n   if (scene === \"Food Stands\"){\n    background(145, 255, 120);\n    noStroke();\n    // Char Stuff\n    fill(255, 255, 255);\n    rect(charX, charY, colW, colH);\n    if (keyIsPressed && keyCode === UP){\n        charY = charY - 1;\n    }\n    if (keyIsPressed && keyCode === LEFT){ \n        charX = charX - 1;\n    }\n    if (keyIsPressed && keyCode === RIGHT){\n        charX = charX + 1;\n    }\n    if (keyIsPressed && keyCode === DOWN){\n        charY = charY + 1;\n    }\n    // Top And Bottom\n    for (var i = 0; i <= 600; i = i + 20){\n    col(i, -20);}\n    for (var i = 0; i <= 600; i = i + 20){\n    col(i, 600);}\n    // Left And Right\n    for (var i = 0; i <= 600; i = i + 20){\n    col(-20, i);}\n  for (var i = 0; i <= 600; i = i + 20){\n    portal(560, i, \"main\");}\n    // Bench Cols\n    for (var i = 100; i <= 500; i = i + 20){\n    col(i, 500);}\n    for (var i = 100; i <= 500; i = i + 20){\n    col(i, 520);}\n    // Bench\n    fill(120, 0, 0);\n    rect(100, 500, 420, 40);\n    // Food Stand Cols\n     for (var i = 100; i <= 480; i = i + 20){\n    col(i, 260);}\n    for (var i = 100; i <= 480; i = i + 20){\n    col(i, 280);}\n     for (var i = 100; i <= 480; i = i + 20){\n    col(i, 300);}\n\n    // Arrows\nDirection_Arrow(580, height/2, \"right\");\npushMatrix();\ntranslate(100, 250);\n// Base\nnoStroke();\nfill(0, 0, 0);\nrect(0, 0, 400, 50);\n// Pillars\nrect(0, 0, 20, -100);\nrect(380, 0, 20, -100);\n// Ceiling\ntriangle(0, -100, 200, -200, 400, -100);\n// Burger in the Front\n// You found the Easter Egg, Put \"Hey TMH, really liked this simulation.\" I'll reply, \"Thanks, subscribe if you want some more projects like this.\" You'll reply, \"COOKIE MONSTER!\" Then you'll subscribe. Easy, Right?\n// First Bun\nfill(255, 200, 0);\narc(200, -150, 50, 40, -180, 0);\n// Tomato\nfill(255, 46, 46);\nrect(175, -150, 50, 10);\n// Patty\nfill(148, 0, 0);\nrect(175, -140, 50, 10);\n// Second Bun\nfill(255, 200, 0);\narc(200, -130, 50, -30, -180, 0);\npopMatrix();\n// Text\nfill(255, 255, 255);\ntextSize(20);\ntext(\"Main\", 500, height/2);\n   }\n};\n",
+    "configVersion": 4,
+    "created": "2022-05-31T23:08:06.724327Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        30,
+        55
+      ],
+      [
+        56,
+        75
+      ],
+      [
+        76,
+        95
+      ],
+      [
+        96,
+        108
+      ],
+      [
+        109,
+        159
+      ],
+      [
+        162,
+        216
+      ],
+      [
+        217,
+        224
+      ],
+      [
+        225,
+        266
+      ],
+      [
+        267,
+        379
+      ],
+      [
+        380,
+        473
+      ],
+      [
+        474,
+        548
+      ]
+    ],
+    "id": "4960316425814016"
+  },
+  "slug": "carnival-simulator-wip",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 5,
+  "title": "Carnival Simulator [WIP]",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "Carnival Simulator [WIP]",
+  "upVoted": false,
+  "url": "/computer-programming/carnival-simulator-wip/5068103495499776",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}

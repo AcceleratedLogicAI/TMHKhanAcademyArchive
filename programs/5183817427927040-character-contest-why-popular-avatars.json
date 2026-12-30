@@ -1,0 +1,93 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-06-17T18:31:38.06511Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_1172711673134691260881313",
+    "kaid": "kaid_1172711673134691260881313",
+    "nickname": "CУБΞЯЩФLF",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "COACH"
+    },
+    "profileRoot": "/profile/TonyF4ever/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "5183817427927040",
+  "imagePath": "/computer-programming/character-contest-why-popular-avatars/5183817427927040/6709263411920896.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgP3i-NSaCQw",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "/*\n\nPLEASE FILL OUT FORM:\n\nName of the Character:\nName of Creator:\n(optional) Description of Character:\nI have been coding for __ months.\nI've completed __% of Intro to JS\n\n*/\n\n//------------------------DELETE ALL LINES BELOW THIS LINE---------------------------------------\n\n/**\n\nCONTEST: Why Popular Avatars?\n\nDEADLINE: July 1st, 2021\n\nHey guys! Go and read through the project, then come back.\n\nWelcome back! Here are the basic guidelines to follow when creating your entry:\n\nGENERAL RULES {\n\n1. All Entries must be appropriate, following the KA guidelines.\n2. All Entries do not have to be spin-offs, but should be posted in the Entry Thread below.\n3. I will have the authority to disqualify ANYONE if any inappropriate behavior regarding your entries is seen by me.\n4. I won't be accepting any judges besides myself.\n5. Contestants are allowed to submit multiple entries, but must be submitted in one comment in the entry thread to reduce spam. Note that only one of your entries (the best one in my opinion) will be judged and given an award (if it wins)\n6. You are allowed to use characters you have created before this contest. HOWEVER, note that you'll have a less likely chance of winning.\n7. Only Entries that have the complete form filled out will be considered valid.\n8. Have fun! (woah corney rule)\n}\n\nOPTIONAL RULES/GUIDELINES {\n\n1. Your character doesn't HAVE to represent yourself. It could be any fictional character.\n2. Your character doesn't have to be a good guy! It could team up with Sisimus or even just try to defeat anything in it's path, despite sides! Just don't be upset if your character is a bad guy and It loses in battle.\n3. I would appreciate a description of your character to understand it better and think of plots easier.\n}\n\nPRIZES {\n\n1st place: \n\nHaving their character featured in the Contest Results Program & the third Why Popular Avatars? Program.\n\nA Free sub by your's truly (I'll think of something else if I'm already subbed.)\n\nA shoutout to your subpage (Or Profile if you don't have a subpage) on the Contest Results Program.\n\n2nd Place:\n\nHaving their character featured in the Contest Results Program Program.\n\nA Free sub by your's truly (I'll think of something else if I'm already subbed.)\n\nA shoutout to your subpage (Or Profile if you don't have a subpage) on the Contest Results Program.\n\n3rd Place:\n\nHaving their character featured in the Contest Results Program Program.\n\nA choice of the following two:\n\nA Free sub by your's truly (I'll think of something else if I'm already subbed.)\n\nA shoutout to your subpage (Or Profile if you don't have a subpage) on the Contest Results Program.\n}\n\nLINKS {\n    #1: https://www.khanacademy.org/computer-programming/why-popular-avatars/4789211336491008\n    \n    #2: https://www.khanacademy.org/computer-programming/why-popular-avatars-my-adventure-as-an-avatar/5345877949366272\n    \n    #3 Sneak peak: https://www.khanacademy.org/computer-programming/sneak-peak-why-popular-avatars-a-way-home/5106872913707008\n}\n\nThank you for considering participating! If you have any questions, please ask me.\n\n**/\n\nvar c = [ color(28, 28, 28), color(56, 56, 56), color(41, 41, 41) ];\nvar feet = function(x, y, s) {\n    pushMatrix();\n    translate(x, y);\n    scale(s);\n    rotate(0);\n    //fill(255, 0, 0);\n\n    beginShape();\n    vertex(259, 340);\n    vertex(258, 348);\n    vertex(266, 352);\n    vertex(239, 350);\n    vertex(239, 349);\n    vertex(250, 340);\n    vertex(250, 340);\n    vertex(255, 327);\n    vertex(288, 326);\n    vertex(292, 344);\n    vertex(298, 348);\n    vertex(274, 349);\n    vertex(277, 344);\n    vertex(276, 341);\n    vertex(260, 339);\n    endShape();\n    popMatrix();\n\n};\nvar BM = function(x, y, s) {\n    noStroke();\n\n    pushMatrix();\n    translate(x, y);\n    scale(s);\n\n    fill(c[0]);\n    pushMatrix();\n    translate(-7, -3);\n    scale(1);\n    pushMatrix();\n    translate(0, 0);\n    beginShape();\n    vertex(179, 58);\n    bezierVertex(97, 128, 152, 211, 176, 243);\n    bezierVertex(3, 169, 91, 95, 179, 58);\n    endShape();\n    popMatrix();\n\n    pushMatrix();\n    translate(441, 304);\n    scale(-1);\n    beginShape();\n    vertex(179, 58);\n    bezierVertex(97, 128, 152, 211, 176, 243);\n    bezierVertex(3, 169, 91, 95, 179, 58);\n    endShape();\n    popMatrix();\n\n    pushMatrix();\n    scale(2.2);\n    translate(-179, -164);\n    /**beginShape();\n    vertex(347, 244);\n    vertex(311, 229);\n    vertex(298, 194);\n    vertex(279, 225);\n    vertex(272, 224);\n    vertex(259, 200);\n    vertex(245, 226);\n    vertex(186, 258);\n    vertex(182, 326);\n    vertex(251, 349);\n    vertex(267, 367);\n    vertex(274, 374);\n    vertex(287, 355);\n    vertex(366, 330);\n    vertex(367, 247);\n    vertex(346, 244);\n    endShape();\n    **/\n    beginShape();\n    vertex(330, 254);\n    vertex(241, 254);\n    vertex(233, 215);\n    vertex(336, 220);\n    vertex(328, 253);\n    endShape();\n    popMatrix();\n    popMatrix();\n\n    fill(c[2]);\n\n    pushMatrix();\n    translate(0, 0);\n    beginShape();\n    vertex(179, 58);\n    bezierVertex(97, 128, 152, 211, 176, 243);\n    bezierVertex(3, 169, 91, 95, 179, 58);\n    endShape();\n    popMatrix();\n\n    pushMatrix();\n    translate(441, 304);\n    scale(-1);\n    beginShape();\n    vertex(179, 58);\n    bezierVertex(97, 128, 152, 211, 176, 243);\n    bezierVertex(3, 169, 91, 95, 179, 58);\n    endShape();\n    popMatrix();\n\n    pushMatrix();\n    scale(2.2);\n    translate(-177, -164);\n    /**beginShape();\n    vertex(347, 244);\n    vertex(311, 229);\n    vertex(298, 194);\n    vertex(279, 225);\n    vertex(272, 224);\n    vertex(259, 200);\n    vertex(245, 226);\n    vertex(186, 258);\n    vertex(182, 326);\n    vertex(251, 349);\n    vertex(267, 367);\n    vertex(274, 374);\n    vertex(287, 355);\n    vertex(366, 330);\n    vertex(367, 247);\n    vertex(346, 244);\n    endShape();\n    **/\n    beginShape();\n    vertex(330, 254);\n    vertex(241, 254);\n    vertex(233, 215);\n    vertex(336, 220);\n    vertex(328, 253);\n    endShape();\n    popMatrix();\n\n    popMatrix();\n\n};\nvar Sisimus = function(x, y, s) {\n    pushMatrix();\n    translate(x, y);\n    scale(s);\n    //wing shading\n\n    BM(-27, 53, 0.34);\n    BM(-7, 91, 0.25);\n    BM(21, 64, 0.27);\n    BM(16, 91, 0.25);\n    pushMatrix();\n    fill(c[0]);\n    translate(41, 54);\n    scale(1);\n\n    pushMatrix();\n    translate(0, 30);\n    scale(1);\n    pushMatrix(); {\n        translate(-9, -83);\n        scale(0.25);\n        rotate(0);\n        fill(c[0]);\n        beginShape();\n        vertex(129, 76);\n        bezierVertex(271, 72, 272, 200, 245, 264);\n        bezierVertex(243, 243, 148, 141, 129, 76);\n        endShape();\n    }\n    popMatrix();\n\n    pushMatrix(); {\n        translate(-95, -94);\n        scale(0.3);\n        rotate(0);\n        fill(c[0]);\n        beginShape();\n        vertex(344, 81);\n        bezierVertex(322, 124, 349, 155, 245, 264);\n        bezierVertex(243, 243, 168, 142, 344, 81);\n        endShape();\n    }\n    popMatrix();\n\n    pushMatrix(); {\n        translate(-62, -84);\n        scale(0.2);\n        rotate(0);\n        fill(c[2]);\n        beginShape();\n        vertex(344, 81);\n        bezierVertex(322, 124, 349, 155, 245, 264);\n        bezierVertex(243, 243, 168, 142, 344, 81);\n        endShape();\n    }\n    popMatrix();\n\n    pushMatrix(); {\n        translate(-2, -78);\n        scale(0.2);\n        rotate(0);\n        fill(c[1]);\n        beginShape();\n        vertex(129, 76);\n        bezierVertex(271, 72, 272, 200, 245, 264);\n        bezierVertex(243, 243, 148, 141, 129, 76);\n        endShape();\n    }\n    popMatrix();\n    popMatrix();\n    noStroke();\n\n    //back ear\n\n    //outer part of the body (darker part)\n    fill(c[0]);\n    ellipse(18, 20, 80, 75);\n\n    //inner part of the body (lighter part)\n    fill(c[1]);\n    ellipse(21, 20, 73, 75);\n\n    //inner part of the front ear (closest to the screen)\n    fill(c[0]);\n\n    ellipse(16, 72, 50, 60);\n    //outer part of the front ear\n    fill(c[1]);\n    ellipse(19, 69, 50, 60);\n\n    //wing\n\n    //wing... arm?\n    fill(c[0]);\n\n    //the dark of the eye\n    fill(0);\n    ellipse(14, 8, 10, 10);\n    ellipse(43, 10, 8, 8);\n\n    //the light part of the eye\n    fill(255);\n    ellipse(16, 6, 3, 3);\n    ellipse(44, 8, 2.5, 2.5);\n    fill(c[0]);\n    feet(-258, -240, 1);\n    fill(c[1]);\n    feet(-258, -244, 1.01);\n    fill(c[1]);\n    ellipse(15, 19, 20, 20);\n    ellipse(41, 21, 20, 20);\n    popMatrix();\n\n    popMatrix();\n};\nvar BEx = function(x, y, s) {\npushMatrix();\nstrokeWeight(1);\ntranslate(x, y);\nscale(s);\npushMatrix();\nstroke(0, 0, 0);\nfill(0, 0, 0);\nellipse(259, 302, 76, 70);\nbeginShape();\ncurveVertex(243, 331);\ncurveVertex(243, 331);\ncurveVertex(241, 347);\ncurveVertex(236, 411);\ncurveVertex(249, 427);\ncurveVertex(276, 427);\ncurveVertex(288, 417);\ncurveVertex(291, 388);\ncurveVertex(288, 347);\ncurveVertex(280, 323);\ncurveVertex(272, 321);\ncurveVertex(243, 332);\nendShape();\nbeginShape();\ncurveVertex(240, 417);\ncurveVertex(240, 417);\ncurveVertex(225, 430);\ncurveVertex(232, 438);\ncurveVertex(249, 435);\ncurveVertex(262, 417);\ncurveVertex(243, 417);\nendShape();\nbeginShape();\ncurveVertex(262, 425);\ncurveVertex(262, 425);\ncurveVertex(257, 438);\ncurveVertex(260, 446);\ncurveVertex(272, 444);\ncurveVertex(278, 420);\ncurveVertex(267, 427);\nendShape();\nfill(255, 0, 0);\nbeginShape();\ncurveVertex(265, 297);\ncurveVertex(265, 297);\ncurveVertex(286, 294);\ncurveVertex(286, 299);\ncurveVertex(281, 308);\ncurveVertex(270, 307);\ncurveVertex(268, 300);\nendShape();\nbeginShape();\ncurveVertex(233, 299);\ncurveVertex(233, 299);\ncurveVertex(249, 300);\ncurveVertex(246, 308);\ncurveVertex(233, 313);\ncurveVertex(228, 299);\ncurveVertex(248, 299);\nendShape();\nfill(0, 0, 0);\nbeginShape();\ncurveVertex(302, 348);\ncurveVertex(302, 348);\ncurveVertex(302, 358);\ncurveVertex(310, 364);\ncurveVertex(321, 358);\ncurveVertex(326, 345);\ncurveVertex(318, 342);\ncurveVertex(315, 334);\ncurveVertex(304, 342);\ncurveVertex(302, 355);\ncurveVertex(308, 363);\nendShape();\nbeginShape();\ncurveVertex(222, 355);\ncurveVertex(222, 355);\ncurveVertex(222, 366);\ncurveVertex(219, 376);\ncurveVertex(209, 371);\ncurveVertex(204, 358);\ncurveVertex(220, 352);\nendShape();\nbeginShape();\ncurveVertex(220, 363);\ncurveVertex(220, 363);\nendShape();\npopMatrix();\npopMatrix();\nnoStroke();\n};\nvar sapling = function(x, y, s, r){\n    pushMatrix();\n    translate(x, y);\n    scale(s);\n    rotate(r);\n    pushMatrix();\n    rotate(100);\n    fill(10, 10, 10);\n        beginShape();\n            vertex(34, -58);\n            bezierVertex(24, -45, 25, -35, 24, -31);\n            bezierVertex(29, -1, 15, -1, 5, 5);\n            bezierVertex(-4, 9, -7, 8, -10, 14);\n            vertex(-11, 20);\n            vertex(-14, -5);\n            vertex(14, -45);\n        endShape();\n        fill(140, 37, 158);\n    beginShape();\n            vertex(0, -25);\n            bezierVertex(20, -45, 22, -35, 23, -33);\n            bezierVertex(28, -1, 18, -3, 7, 4);\n            bezierVertex(-5, 12, -7, 5, -5, -9);\n            bezierVertex(-8, -25, -25, 5, 0, -25);\n        endShape();\n        fill(3, 3, 3);\n        beginShape();\n            vertex(-12, 15);\n            bezierVertex(-27, -11, -6, -33, -5, -56);\n            bezierVertex(11, -48, 12, -48, 34, -59);\n            bezierVertex(21, -48, -8, -23, -10, 16);\n        endShape();\n    popMatrix();\n    stroke(0);\n    strokeWeight(10);\n    line(-18, 0, -12, 20);\n    line(-10, 44, -12, 20);\n    line(-28, 0, -32, 20);\n    line(-31, 46, -32, 20);\n    line(-28, -14, -60, 16);\n    noStroke();\n    ellipse(-24, -15, 40, 40);\n    fill(250, 15, 246);\n    ellipse(-37, -17, 7, 7);\n    ellipse(-23, -17, 7, 7);\n    popMatrix();\n};\nvar clicked = false;\nvar scene = 0;\nvar page = 0;\nvar talking = function(message, lineY){\n        fill(255);\n        textSize(25);\n        text(message, 300, 400);\n        line(300, 410 + lineY, 360, 510);\n        if(clicked){\n            if(page <= 6){\n            page++;\n            } else {\n                page = 0;\n                scene = 0;\n            }\n        }\n        clicked = false;\n};\ndraw = function(){\n    pushMatrix();\n    scale(0.860, 0.860);\n    background(25);\n    textAlign(CENTER, CENTER);\n    textFont(createFont(\"Trebuchet MS Bold\"));\n    fill(255);\n    if(scene===0){\n        textSize(20);\n        for(var i = -5; i < 820; i += 108){\n            for(var j = -5; j < 750; j += 106){\n                image(getImage(\"avatars/leaf-yellow\"), i, j, width/11, height/11);\n            }\n        }\n        textSize(50);\n        fill(255);\n        text(\"Contest:\", 350, 50);\n        pushMatrix();\n        translate(350, 350);\n        scale(1.8);\n        textSize(20);\n        image(getImage(\"creatures/Winston\"), -86, -118, 45, 45);\n        fill(255);\n        text(\"Why\", -118, -140);\n        text(\"Popular\", 15, -140);\n        textSize(101);\n        text(\"Av tars\", -29, -112);\n        pushMatrix();\n        textSize(130);\n        translate(163, -111);\n        rotate(13);\n        text(\"?\", 0, 0);\n        popMatrix();\n        popMatrix();\n        fill(242, 197, 63, 150);\n        for(var i = 0; i <= 300; i += 50){\n        ellipse(350, 350, i, i);\n        }\n        BEx(340, 0);\n        pushMatrix();\n        rotate(20);\n        image(getImage(\"avatars/leafers-ultimate\"), 550, 224, 150, 150);\n        popMatrix();\n        pushMatrix();\n        rotate(-20);\n        Sisimus(0, 450);\n        popMatrix();\n        pushMatrix();\n        scale(-1, 1);\n        sapling(-100, 350, 1.5);\n        popMatrix();\n        fill(255);\n        textSize(30);\n        text(\"Have YOUR CHARACTER featured in the next and\\nFINAL 'Why Popular Avatars?' Adventure!\", 350, 600);\n        textSize(20);\n        text(\"~ Click to read on ~\", 350, 670);\n        text(\"BEx's character,\\nBlank Expression\", 600, 394);\n        text(\"My character,\\nNameless\", 100, 394);\n        text(\"DEADLINE: July 1st, 2021\", 350, 20);\n        image(getImage(\"avatars/questionmark\"), 275, 280, 150, 150);\n        text(\"Your Character!?\", 350, 394);\n        if(clicked){\n            scene++;\n        }\n        clicked = false;\n    }\n    if(scene===1){\n        stroke(255);\n        strokeWeight(4);\n        image(getImage(\"avatars/leafers-ultimate\"), 350, 504, 150, 150);\n        if(page===0){\n        talking(\"Hi there!\\n(click to continue)\", 30);\n        }\n        if(page===1){\n        talking(\"It's Me, CyberWolf.\", 30);\n        }\n        if(page===2){\n        talking(\"If you're utterly confused about\\nthis project, go view the first two\\n'Why Popular Avatars?' Projects.\\nLinks are in the comments.\", 50);\n        }\n        if(page===3){\n        talking(\"So anyway, I was developing the\\nStory for the third (technically second)\\nsequel to 'Why Popular Avatars?', and\\ndecided I wanted one more character\\nfor it.\", 60);\n        }\n        if(page===4){\n        talking(\"But who would I add? Old Spice Man?\\nMr. Pink? What am I, a weirdo!?\\n(Apologies, VECCESS + KWC)\", 40);\n        }\n        if(page===5){\n        talking(\"So I decided to give you guys (the viewers)\\nto create your own characters to compete\\nfor a spot in the 'Why Popular Avatars'\\nchronicles.\", 50);\n        }\n        if(page===6){\n        talking(\"All Rules and boring stuff are in\\nthe code. Why? Becuz I'm Lazy.\", 40);\n        }\n        if(page===7){\n        talking(\"Anyway, there's an entry template,\\nso just fill that out and start coding!\\nGood Luck!\", 40);\n        }\n    }\n    clicked = false;\n    popMatrix();\n};\nmouseClicked = function(){\n    clicked = true;\n};\n",
+    "configVersion": 4,
+    "created": "2021-06-18T14:18:38.238038Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        85,
+        111
+      ],
+      [
+        112,
+        228
+      ],
+      [
+        229,
+        343
+      ],
+      [
+        344,
+        434
+      ],
+      [
+        435,
+        481
+      ],
+      [
+        485,
+        499
+      ],
+      [
+        500,
+        597
+      ],
+      [
+        598,
+        600
+      ]
+    ],
+    "id": "6709263411920896"
+  },
+  "slug": "character-contest-why-popular-avatars",
+  "spinoffCount": 17,
+  "sumVotesIncremented": 80,
+  "title": "[CHARACTER CONTEST] Why Popular Avatars?",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "[CHARACTER CONTEST] Why Popular Avatars?",
+  "upVoted": false,
+  "url": "/computer-programming/character-contest-why-popular-avatars/5183817427927040",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}
