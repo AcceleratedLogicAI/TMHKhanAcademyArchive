@@ -1,0 +1,65 @@
+{
+  "__typename": "Program",
+  "byChild": false,
+  "category": null,
+  "created": "2021-12-20T12:14:52.765022Z",
+  "creatorProfile": {
+    "__typename": "User",
+    "id": "kaid_444393368263265950743090",
+    "kaid": "kaid_444393368263265950743090",
+    "nickname": "Darth Pastry",
+    "profile": {
+      "__typename": "Profile",
+      "accessLevel": "PUBLIC"
+    },
+    "profileRoot": "/profile/AFpants17/"
+  },
+  "deleted": null,
+  "description": "",
+  "docsUrlPath": "/computer-programming/pjs-documentation",
+  "flaggedBy": null,
+  "flaggedByUser": false,
+  "flags": null,
+  "height": 600,
+  "hideFromHotlist": false,
+  "id": "6535028114767872",
+  "imagePath": "/computer-programming/a-conversation-with-death-updated-re-release/6535028114767872/6287701181513728.png",
+  "isOwner": false,
+  "isProjectOrFork": false,
+  "key": "ag5zfmtoYW4tYWNhZGVteXIXCxIKU2NyYXRjaHBhZBiAgIPrrPLNCww",
+  "newUrlPath": "/computer-programming/new/pjs",
+  "originScratchpad": null,
+  "restrictPosting": false,
+  "revision": {
+    "__typename": "ProgramRevision",
+    "code": "//This is very different from my usual\n/**\ndeath: Hello, child.\n\nAlice: Why did you take Grandma?\n\ndeath: Sit down, young child.\n\nAlice: Why? Are you here for me too?\n\ndeath: No, you have a full life ahead of you, a bright future.\n\nAlice: Why are you here then?\n\ndeath: to reassure you.\n\nAlice: Will you tell me why you took her?\n\ndeath: That is why I am here.\n\nAlice: Go on then, I'm listening.\n\ndeath: She was... very sick. Sometimes death is a mercy.\n\nAlice: I thought you made her sick so you could take her.\n\ndeath: No, humans are imperfect, sickness is all their own. I only take people when they suffer.\n\nAlice: Couldn't you have made her better?\n\ndeath: No, I can only take people. Many times I wish I could have healed them. Do you understand?\n\nAlice: So... she wouldn't have gotten better? Ever?\n\ndeath: No, she would have gotten worse and worse. No one could help her.\n\nAlice: Is she... is she happy now?\n\ndeath: Happy and healthy, child.\n\nMother: Alice... Alice wake up...\n\nAlice: Oh Mother, I just had a... dream.\n*/\n\n\n//Code\n{\n    background(69, 69, 69);\n    \n    stroke(0, 0, 0, 8);\n    \n    line(0, 10, 600, 10);\n    \n    line(0, 20, 600, 20);\n    \n    line(0, 30, 600, 30);\n    \n    line(0, 40, 600, 40);\n    \n    line(0, 50, 600, 50);\n    \n    line(0, 60, 600, 60);\n    \n    line(0, 235, 600, 235);\n    \n    line(0, 245, 600, 245);\n    \n    line(0, 255, 600, 255);\n    \n    line(0, 265, 600, 265);\n    \n    line(0, 275, 600, 275);\n    \n    line(0, 285, 600, 285);\n    \n    line(0, 295, 600, 295);\n    \n    line(0, 305, 600, 305);\n    \n    line(0, 315, 600, 315);\n    \n    line(0, 325, 600, 325);\n    \n    line(0, 335, 600, 335);\n    \n    line(0, 345, 600, 345);\n    \n    line(0, 355, 600, 355);\n    \n    line(0, 365, 600, 365);\n    \n    line(0, 375, 600, 375);\n    \n    line(0, 385, 600, 385);\n    \n    line(0, 395, 600, 395);\n    \n    noStroke();\n    \n    fill(0, 0, 0, 10);\n    \n    text(\"We fear death, for ourselves, for those we love. Why do we fear death? Perhaps it is the unknown. Perhaps\\nwe fear death for ourselves because we don't know where we will go or what will happen to us. Of course we \\nfear death for our family and friends. We fear that we will never see them again, or perhaps that they will go\\nsomewhere terrible where will be unable to reach them. Perhaps we only fear death because we were taught\\nto fear it. Does that mean we could unlearn a fear of death? Some say death is part of life, others say it is the\\nend of it. And still, there are others who say it is only the beginning of something else. Of another life. Of a\\nmore wonderful life. Everyone has an opinion on death. Who is right and who is wrong? How many are right?\\nWhat would happen if we didn't fear death? Perhaps we would become reckless, but fear of death is not the\\nsame as fear of injury. Would the world be a better or worse place if we could fear natural death without fear?\\nIs it really possible? Perhaps if you believe certain things it is, but string faith in anything is hard to find and so\\nmuch harder to keep. If only it were easy to believe something, never doubt, and to guide others to believe the\\nsame. Then perhaps it would be hard to find fear of death. Imagine that!\", 11, 72);\n    \n    fill(0, 0, 0);\n    \n    //Code for hood\n    beginShape();\n    vertex(12,533);\n    vertex(377,533);\n    vertex(285, 294);\n    vertex(229,236);\n    vertex(4, 267);\n    vertex(45,328);\n    vertex(31,352);\n    endShape();\n    \n    fill(153, 3, 3);\n    \n    textSize(40);\n    \n    //Text\n    text(\"I'm not who you\\n think I am\\n  I am not as cruel\\n   as you believe\\n    What if death...\\n     could be ....\\n      something not \\n       as bad as you \\n        think?\\n         Why must I\\n          be the villian\\n           in your \\n             history?\",262,33);  \n    \n}\n\n\n",
+    "configVersion": 4,
+    "created": "2021-12-20T12:15:46.370626Z",
+    "editorType": "ace_pjs",
+    "folds": [
+      [
+        47,
+        124
+      ]
+    ],
+    "id": "6287701181513728"
+  },
+  "slug": "a-conversation-with-death-updated-re-release",
+  "spinoffCount": 0,
+  "sumVotesIncremented": 16,
+  "title": "A Conversation With Death [Updated Re-Release]",
+  "topic": {
+    "__typename": "Topic",
+    "contentId": "xffde7c31",
+    "kaLocale": "en",
+    "nodeSlug": "computer-programming",
+    "relativeUrl": "/computing/computer-programming",
+    "slug": "computer-programming",
+    "translatedTitle": "Computer programming - JavaScript and the web"
+  },
+  "translatedTitle": "A Conversation With Death [Updated Re-Release]",
+  "upVoted": false,
+  "url": "/computer-programming/a-conversation-with-death-updated-re-release/6535028114767872",
+  "userAuthoredContentType": "PJS",
+  "width": 600
+}
