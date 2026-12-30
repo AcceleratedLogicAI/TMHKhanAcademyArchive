@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<!-- INFO
+    started: 4/26/2022
+    finished: 9/13/2022
+
+Sub Page: https://www.khanacademy.org/computer-programming/cobras-sub-page/4713962679451648
+Use this link to use it properly: https://www.khanacademy.org/computer-programming/khanvas-graphics-making-program/6011998980063232?width=820&height=800
+
+as you can tell, this program was created with html/css. This is because This program requires anti-aliasing (smoothing out jagged edges) disabled for technicall reasons
+
+I left my intro off this program on purpose. That's because this program will crash frequently. I didn't want anything extra to make it worse. That's also why the UI is so bare
+
+Also ignore the Undertale reference on line 101
+-->
+
+<!-- HOW TO USE
+This program has two different modes: select mode and edit mode. You can tell which one you're in by looking at the bottom left. Select mode allows you to select shapes, and edit mode lets you edit the selected shape.
+
+Left click to select shapes and verticies, and to move verticies.
+Right click to add a vertex (note that the system for adding a vertex isn't perfect so be patient with it)
+Hold shift and use the scroll wheel to zoom (you need to hold shift so it won't scroll the page instead). You can look in the bottom left corner to see how much you've zoomed in
+Hold down the middle mouse button and drag to pan
+
+Buttons:
+    add custom shape: adds a custom shape to the canvas
+    add ellipse: adds an ellipse to the canvas
+    add rectangle: adds a rectangle to the canvas
+    delete shape: deletes selected shape from the canvas
+    close/open shape: closes or opens the shape (as in `endShape(CLOSE);`)
+    add/remove fill color: adds or removes the fill color on selected shape
+    add/remove stroke color: adds or removes the stroke color on selected shape
+    add/remove stroke weight: adds or removes the stroke thickness on selected shape
+
+    export graphic: prints the js code to copy and paste to a Khan Academy project
+    save project: prints an object to paste into `saveFiles` (line 102) so you can save your project for later
+    toggle edit mode: toggles between edit mode and select mode
+    toggle beizer: toggles the bezier handles on the selected vertex
+    toggle circle: toggles between the shape being a circle or ellipse (assuming you're selecting an ellipse shape)
+    toggle square: toggles between the shape being a square or rectangle (assuming you're selecting a rectangle shape)
+    reset zoom: resets the zoom 
+
+Shortcuts:
+    e: toggles between edit mode and select mode
+    b: toggles the bezier handles on the selected vertex
+    del: deletes selected shape from the canvas, or deletes the selected vertex if in edit mode
+-->
+
+<!--READ THIS IF YOU WANT TO UNDERSTAND THE CODE
+ * lowercase `p` stands for "project" when it's a variable, and "point" when it's a property of a `customShape` object
+ * capital `P` stands for println
+ * `c` stands for code, and `sh` stands for shape
+ * `p.shape` stores the data for the shapes, `p.colors` stores the data for the colors, and `p.code` stores the order in which the shapes and colors will be placed. The reason the colors and shapes are separated from the code is to get easier access to the shapes and colors.
+-->
+
+<!--VSC-->
+<html> 
+ <head>
+    <title>Khanvas (graphics making program)</title> 
+    <style>
+      html {
+        overflow: hidden;
+        padding: 0px;
+        border: 0px;
+        margin: 0px;
+      }
+      canvas{
+        image-rendering: pixelated;
+        padding: 0px;
+        border: 0px;
+        margin: 0px;
+      }
+      p{
+        padding: 0px;
+        border: 0px;
+        margin: 0px;
+      }
+      body{
+          overflow: hidden;
+        padding: 0px;
+        border: 0px;
+        margin: 0px;
+      }
+      #sizeError{
+          display: none;
+      }
+    </style>
+</head>
+ <body>
+    <canvas id = "can"></canvas>
+    <div id = "sizeError">
+        <img src = "https://cdn.kastatic.org/third_party/javascript-khansrc/live-editor/build/images/creatures/OhNoes.png">
+        <p>Oh Noes! You need to make the size of this program 820x800! (it needs to be 20px wider for the scroll bar)</p>
+        <p>Copy and paste this link into the search bar: https://www.khanacademy.org/computer-programming/khanvas-html/5217472895041536?height=800&width=820</p>
+    </div>
+ </body> 
+ <script src="https://cdn.jsdelivr.net/gh/Khan/processing-js@master/processing.js"></script>
+ <script>
+ var sketchProc = function(processingInstance) {
+     with (processingInstance) {
+
+var determination = random()*10 < 1; //Ignore this Undertale reference (the little white dog will know if you touch it)
+var saveFiles = [ //array to store save files in. See the `currentFile` variable to change which file is being loaded in
+{
+    name: "",
+    shapes: [{t: "cust", p: [[96, 411], [307, 598], [501, 422], [506, 190], [300, 5], [100, 191]], s: {close: true}}, {t: "rect", x: 276, y: 288, w: 56, h: 207}, {t: "cust", p: [[359, 223, 336, 249, 316, 269], [305, 159, 320, 182, 337, 204], [244, 138, 308, 98, 289, 143], [282, 265, 266, 251, 232, 210]], s: {close: true}}, {t: "cust", p: [[403, 247, 481, 248, 479, 333], [442, 470, 357, 479, 357, 373]], s: {close: true}}, {t: "cust", p: [[187, 480, 253, 484, 253, 359], [194, 271, 136, 255, 139, 364]], s: {close: true}}],
+    colors: [-16718684, -1],
+    code: ["t 0 f 0", "h 0", "t 1 f f", "h 1", "h 2", "h 3", "h 4"],
+}
+],
+currentFile = 0, //current File being loaded in. False if new project
+settings = {
+    theme: {
+        light: { //the light theme. I might add other color themes, but for now there's only light
+            colors: {
+                back: color(255), //background
+                text: color(0), //text color
+                stroke: color(0), //stroke color
+                button: color(0), //button color. Also is for the handle on slider controls 
+                slider: color(230), //slider controls
+                handle: color(0), //vertex color (for when you go into edit mode)
+                handleStroke: color(255),
+                selectHandle: color(255, 255, 0), //for when you select a vertex
+                center: color(0, 0, 255), //center of selected objects
+                selectShape: color(255, 255, 0, 120) //for when you select a shape
+            },
+            fonts: {
+                main: createFont("arial") //main font for everything
+            },
+            numbers: {
+                mainWeight: 1 //stroke weight of most objects
+            }
+        },
+        active: "light"
+    },
+    keymaps: { //Shortcuts are represented like this: First digit represents ctrl, second is shift, third is alt, and the rest is the button (digits 4, 5, and 6 three represent the code, and the last represents if it was on the keyboard or on the mouse. k for keyboard and m for mouse). For example. ctrl+` would be "100192k" (because the keyCode for ` is 192) and shift+left click would be "010037b" (because `mouseButton` for left click is 37)
+        default: {
+            select: "000037m",
+            toggleEdit: "000069k",
+            addVert: "000039m",
+            delVert: "000127k",
+            delShape: "000127k",
+            toggleBezier: "000066k"
+        },
+        custom: {},
+        active: "default"
+    },
+    canvas: {
+        w: 600, //width
+        h: 600  //height
+    },
+    export: {
+        styleOrder: ["fill", "stroke", "strokeWeight"], //what order the fill, stroke, strokeWeight, and textFont commands will export in
+        println: true, //If true, will print with `println()`. If false, will print to the console (with console.log())
+        noFill: false,  //If true, uses "noFill();" instead of "fill(0, 0, 0, 0);". Applies to stroke
+        graySimplify: true, //If true, will simplify gray colors from "fill(r, g, b)" to "fill(r)"
+        round: true, //If true, will round every value to the nearest integer
+    },
+    offline: false, //if you're using this program offline via an html file on your computer
+    debug: false //debug mode
+};
+
+{
+console.log("starting program")
+size(800, 800);
+frameRate(30);
+background(255);
+noSmooth();
+//use strict
+}//setup
+{
+    var p = { //short for "project". Not to be confused with "P", which is my version of the `println` function (see print management)
+        shapes: [],
+        editMode: false, 
+        selected: [], //list of objects selected
+        colors: [],
+        code: [],
+        trans: {
+            scale: 1,
+            pScale: 1,
+            pos: new PVector(0, 0)
+        },
+        exportT: "" //text generated to save/export project
+    },
+    canvasRender = {
+        back: null, //for edit mode to render objects behind the shape being edited
+        front: null, //for edit mode to render objects in front of the shape being edited
+        full: null, //for rendering the canvas when not in edit mode
+        ID: null, //for selecting to determine which shape the user selected (0 means nothing was selected, and any other value is the shape's ID +1)
+    
+        edge: null //for edit mode to be able to select vertecies (0 means nothing was selected, and any other value is one of the edges verticies +1)
+    },
+    currentTheme = {
+        colors: {},
+        fonts: {},
+        numbers: {}
+    }, //copy of the currently active theme
+    currentMap = {
+        
+    }; //copy of the currently active keymap
+    
+    var themeItems = ["colors", "fonts", "numbers"],
+    tempLen = themeItems.length; //temporary variable for loops that use the `.length` property of arrarys
+    for(var i = 0; i < tempLen; i ++){ //for every item in the currently active theme, set the value in `currentTheme` to the corresponding value settings.theme.*insert active theme name*
+        for(var c in settings.theme[settings.theme.active][themeItems[i]]){
+            currentTheme[themeItems[i]][c] = settings.theme[settings.theme.active][themeItems[i]][c];
+        }
+    }
+    
+    for(var k in settings.keymaps[settings.keymaps.active]){
+        currentMap[k] = settings.keymaps[settings.keymaps.active][k];
+    }
+    
+    fill(currentTheme.colors.back);
+    stroke(currentTheme.colors.stroke);
+    rect(0, 0, settings.canvas.w, settings.canvas.h);
+    canvasRender.back = get(0, 0, settings.canvas.w, settings.canvas.h);
+    canvasRender.front = get(0, 0, settings.canvas.w, settings.canvas.h);
+    canvasRender.full = get(0, 0, settings.canvas.w, settings.canvas.h);
+    
+    background(0);
+    canvasRender.ID = get(0, 0, settings.canvas.w, settings.canvas.h);
+    background(255);
+    
+    //{
+    //---------------------------------------------------------KEYBOARD/MOUSE FUNCTIONALITY
+    var Cursor = "", //variable for update the `cursor` variable
+    prevPressed = false, //if the mouse was pressed in the previous frame
+    pressed = function(){ //form of mousePressed that will only be true the exact moment you press the mouse
+        return !prevPressed && __mousePressed;
+    },
+    canSMouseX = 0, //when the canvas is being scaled, a replacement for mouseX and mouseY
+    canSMouseY = 0,
+    prevKeyCode = 0, //previous state for keyCode
+    KeyPressed = false, //form of keyIsPressed that will only be true the exact frame you pressed the key
+    keys = [], //array of keys being pressed
+    shortcut = "000000", //when you're doing a shortcut, what that shortcut is. First digit represents ctrl, second is shift, third is alt, and the rest is the button (digits 4, 5, and 6 represent the code, and the last represents if it was on the keyboard or on the mouse. k for keyboard and m for mouse). For example. ctrl+` would be "100192k" (because the keyCode for ` is 192) and shift+left click would be "010037b" (because `mouseButton` for left click is 37)
+    prevShortcut = "000000", //"shortcut" on the previous frame
+    visShortcut = "000000", //used to display the shortcut on the screen
+    
+    //---------------------------------------------------------CANVAS
+    tempCol = color(0),
+    startUpdate = true, //whether or not the canvas should be updated
+    curFill = color(0). //value used for the selection overlay
+    curStroke = color(0), //value used for the selection overlay
+    curStrokeW = 0, //value used for the selection overlay
+    
+    //---------------------------------------------------------SCENE
+    scene = "main", //active scene name
+    
+    //---------------------------------------------------------TIME
+    Sec = function(tme){ //the seconds since the time variable has been reset
+        return (millis() - tme)/1000;
+    },
+    saveCheckTimer = millis(), //miliseconds since the user had the cursor over the canvas. set to -1 when over canvas
+    
+    //---------------------------------------------------------MISCELLANEOUS
+     /**
+     * This function constructs an
+     * instance of its binding.
+     * @created_by MKaelin368 (KWC) (c) 2017
+     */
+    new_ = (0, function () {
+      var result = Object.create(this.prototype);
+      this.apply(result, arguments);
+      return result;
+    }),
+
+    selectedDrag = ""; //A string representing which draggable setting is being used. The computer doesn't think you're dragging anymore when the cursor is outside the draggable setting, which is why this string is needed
+    //}just background variables, nothing special
+    
+    console.log("variables set");
+}//variables
+{
+var customShape = function(points, s){ //shaeps that use "beginShape()" and "endShape()"
+    this.type = "custom"; //to easily tell what type of object this is
+    this.points = points;
+    this.active = -1; //active vertex
+    this.handle = ""; //if it's one of the bezier handles, or the main point. "h1" or "h2" for one of the handles, and "p" for the main point
+    this.shape = -1; //where this custom shape is used in `p.code`
+
+    this.tempPoint1 = new_.call(PVector, 0, 0); //used to display bezier curves
+    this.tempPoint2 = new_.call(PVector, 0, 0);
+    this.offset1 = new_.call(PVector, 0, 0); //offsets for the bezier curve handles so the handles can move when you move the main point
+    this.offset2 = new_.call(PVector, 0, 0);
+
+    if(s){
+        this.shapeMode = s.shapeMode? s.shapeMode: null;
+        this.close = s.close? s.close: false;
+    }else{
+        this.shapeMode = null;
+        this.close = false;
+    }
+};
+customShape.prototype.draw = function(){
+    if(this.shapeMode !== null){
+        beginShape(this.shapeMode);
+    }else{
+        beginShape();
+    }
+    
+    var pointLen = this.points.length; //I would use `tempLen`, but that was causing problems so I had to make a new variable
+    vertex(this.points[0].p.x, this.points[0].p.y);
+    for(var v = 1; v < pointLen; v ++){
+        if(this.points[(v-1+pointLen)%pointLen].h1 !== undefined){
+            this.tempPoint1.set(this.points[(v-1+pointLen)%pointLen].h1.x, this.points[(v-1+pointLen)%pointLen].h1.y);
+        }else{
+            this.tempPoint1.set(this.points[(v-1+pointLen)%pointLen].p.x*2/3 + this.points[v].p.x/3, this.points[(v-1+pointLen)%pointLen].p.y*2/3 + this.points[v].p.y/3); //a third way between this point and the next point
+        }
+
+        if(this.points[v].h2 !== undefined){
+            this.tempPoint2.set(this.points[v].h2.x, this.points[v].h2.y);
+        }else{
+            this.tempPoint2.set(this.points[(v-1+pointLen)%pointLen].p.x/3 + this.points[v].p.x*2/3, this.points[(v-1+pointLen)%pointLen].p.y/3 + this.points[v].p.y*2/3); //two thirds of a way between this point and the next point
+        }
+
+        bezierVertex(this.tempPoint1.x, this.tempPoint1.y, this.tempPoint2.x, this.tempPoint2.y, this.points[v].p.x, this.points[v].p.y);
+    }
+    if(this.close){
+        if(this.points[pointLen-1].h1 !== undefined){
+            this.tempPoint1.set(this.points[pointLen-1].h1.x, this.points[pointLen-1].h1.y);
+        }else{
+            this.tempPoint1.set(this.points[pointLen-1].p.x*2/3 + this.points[0].p.x/3, this.points[pointLen-1].p.y*2/3 + this.points[0].p.y/3); //a third way between this point and the next point
+        }
+
+        if(this.points[0].h2 !== undefined){
+            this.tempPoint2.set(this.points[0].h2.x, this.points[0].h2.y);
+        }else{
+            this.tempPoint2.set(this.points[pointLen-1].p.x/3 + this.points[0].p.x*2/3, this.points[pointLen-1].p.y/3 + this.points[0].p.y*2/3); //two thirds of a way between this point and the next point
+        }
+
+        bezierVertex(this.tempPoint1.x, this.tempPoint1.y, this.tempPoint2.x, this.tempPoint2.y, this.points[0].p.x, this.points[0].p.y);
+    }
+    
+    endShape();
+};
+customShape.prototype.handles = function(){
+    if(pressed() && mouseX < settings.canvas.w && mouseY < settings.canvas.h){
+        this.active = -1;
+        this.handle = "";
+    }
+    
+    var handleLen = this.points.length; //I would use `tempLen`, but that was causing problems so I had to make a new variable
+    for(var v = 0; v < handleLen; v ++){
+        if(mouseX < settings.canvas.w && mouseY < settings.canvas.h){
+            if(dist(canSMouseX, canSMouseY, this.points[v].p.x, this.points[v].p.y) < 2.5 + 7.5/p.trans.scale){
+                Cursor = "pointer";
+                if(pressed()){
+                    this.active = v;
+                    this.handle = "p";
+
+                    if(this.points[v].h1 !== undefined){
+                        this.offset1.set(this.points[v].h1.x, this.points[v].h1.y);
+                        this.offset1.sub(this.points[v].p.x, this.points[v].p.y);
+                    }
+
+                    if(this.points[v].h2 !== undefined){
+                        this.offset2.set(this.points[v].h2.x, this.points[v].h2.y);
+                        this.offset2.sub(this.points[v].p.x, this.points[v].p.y);
+                    }
+                }
+            }else if(this.points[v].h1 !== undefined && dist(canSMouseX, canSMouseY, this.points[v].h1.x, this.points[v].h1.y) < 2.5 + 7.5/p.trans.scale){
+                Cursor = "pointer";
+                if(pressed()){
+                    this.active = v;
+                    this.handle = "h1";
+                }
+            }else if(this.points[v].h2 !== undefined && dist(canSMouseX, canSMouseY, this.points[v].h2.x, this.points[v].h2.y) < 2.5 + 7.5/p.trans.scale){
+                Cursor = "pointer";
+                if(pressed()){
+                    this.active = v;
+                    this.handle = "h2";
+                }
+            }
+        }
+
+        stroke(0);
+        strokeWeight(1/2+ 1/(2*p.trans.scale));
+        if(this.points[v].h1 !== undefined){
+            line(this.points[v].h1.x, this.points[v].h1.y, this.points[v].p.x, this.points[v].p.y);
+        }
+        if(this.points[v].h2 !== undefined){
+            line(this.points[v].h2.x, this.points[v].h2.y, this.points[v].p.x, this.points[v].p.y);
+        }
+
+        if(this.active === v && this.handle === "p"){
+            stroke(currentTheme.colors.stroke);
+            fill(currentTheme.colors.selectHandle);
+        }else{
+            stroke(currentTheme.colors.handleStroke);
+            fill(currentTheme.colors.handle);
+        }
+        ellipse(this.points[v].p.x, this.points[v].p.y, 5/2+ 5/(2*p.trans.scale), 5/2+ 5/(2*p.trans.scale));
+
+
+        if(this.points[v].h1 !== undefined){
+            if(this.active === v && this.handle === "h1"){
+                stroke(currentTheme.colors.stroke);
+                fill(currentTheme.colors.selectHandle);
+            }else{
+                stroke(currentTheme.colors.handleStroke);
+                fill(currentTheme.colors.handle);
+            }
+
+            ellipse(this.points[v].h1.x, this.points[v].h1.y, 5/2+ 5/(2*p.trans.scale), 5/2+ 5/(2*p.trans.scale));
+        }
+        if(this.points[v].h2 !== undefined){
+            if(this.active === v && this.handle === "h2"){
+                stroke(currentTheme.colors.stroke);
+                fill(currentTheme.colors.selectHandle);
+            }else{
+                stroke(currentTheme.colors.handleStroke);
+                fill(currentTheme.colors.handle);
+            }
+
+            ellipse(this.points[v].h2.x, this.points[v].h2.y, 5/2+ 5/(2*p.trans.scale), 5/2+ 5/(2*p.trans.scale));
+        }
+    }
+
+    if(__mousePressed && mouseButton !== CENTER && this.active !== -1  && this.handle !== "" && selectedDrag === "" && mouseX < settings.canvas.w && mouseY < settings.canvas.h){
+        this.points[this.active][this.handle].x = constrain(canSMouseX, 0, settings.canvas.w);
+        this.points[this.active][this.handle].y = constrain(canSMouseY, 0, settings.canvas.h);
+
+        if(this.handle === "p"){ //change the bezier handles so they move with the main point
+            if(this.points[this.active].h1 !== undefined){
+                this.points[this.active].h1.x = this.points[this.active].p.x + this.offset1.x;
+                this.points[this.active].h1.y = this.points[this.active].p.y + this.offset1.y;
+            }
+
+            if(this.points[this.active].h2 !== undefined){
+                this.points[this.active].h2.x = this.points[this.active].p.x + this.offset2.x;
+                this.points[this.active].h2.y = this.points[this.active].p.y + this.offset2.y;
+            }
+        }
+
+        startUpdate = true;
+    }
+};
+customShape.prototype.exportG = function(){ //G for graphic
+    if(this.shapeMode !== null){
+        p.exportT += "beginShape(" + this.shapeMode + ");\n";
+    }else{
+        p.exportT += "beginShape();\n";
+    }
+    
+    var pointLen = this.points.length;
+    p.exportT += "vertex(" + this.points[0].p.x + ", " + this.points[0].p.y + ");\n";
+    for(var v = 1; v < pointLen; v ++){
+        if(this.points[(v-1+pointLen)%pointLen].h1 === undefined && this.points[v].h2 === undefined){
+            p.exportT += "vertex(" + this.points[v].p.x + ", " + this.points[v].p.y + ");\n";
+        }else{
+            if(this.points[(v-1+pointLen)%pointLen].h1 !== undefined){
+                this.tempPoint1.set(this.points[(v-1+pointLen)%pointLen].h1.x, this.points[(v-1+pointLen)%pointLen].h1.y);
+            }else{
+                this.tempPoint1.set(this.points[(v-1+pointLen)%pointLen].p.x*2/3 + this.points[v].p.x/3, this.points[(v-1+pointLen)%pointLen].p.y*2/3 + this.points[v].p.y/3); //a third way between this point and the next point
+            }
+    
+            if(this.points[v].h2 !== undefined){
+                this.tempPoint2.set(this.points[v].h2.x, this.points[v].h2.y);
+            }else{
+                this.tempPoint2.set(this.points[(v-1+pointLen)%pointLen].p.x/3 + this.points[v].p.x*2/3, this.points[(v-1+pointLen)%pointLen].p.y/3 + this.points[v].p.y*2/3); //two thirds of a way between this point and the next point
+            }
+            
+            p.exportT += "bezierVertex(" + round(this.tempPoint1.x) + ", " + round(this.tempPoint1.y) + ", " + round(this.tempPoint2.x) + ", " + round(this.tempPoint2.y) + ", " + this.points[v].p.x + ", " + this.points[v].p.y + ");\n";
+        }
+    }
+    
+    if(this.close){
+        if(this.points[pointLen-1].h1 !== undefined || this.points[0].h2 !== undefined){
+            if(this.points[pointLen-1].h1 !== undefined){
+                this.tempPoint1.set(this.points[pointLen-1].h1.x, this.points[pointLen-1].h1.y);
+            }else{
+                this.tempPoint1.set(this.points[pointLen-1].p.x*2/3 + this.points[0].p.x/3, this.points[pointLen-1].p.y*2/3 + this.points[0].p.y/3); //a third way between this point and the next point
+            }
+
+            if(this.points[0].h2 !== undefined){
+                this.tempPoint2.set(this.points[0].h2.x, this.points[0].h2.y);
+            }else{
+                this.tempPoint2.set(this.points[pointLen-1].p.x/3 + this.points[0].p.x*2/3, this.points[pointLen-1].p.y/3 + this.points[0].p.y*2/3); //two thirds of a way between this point and the next point
+            }
+
+            p.exportT += "bezierVertex(" + round(this.tempPoint1.x) + ", " + round(this.tempPoint1.y) + ", " + round(this.tempPoint2.x) + ", " + round(this.tempPoint2.y) + ", " + this.points[0].p.x + ", " + this.points[0].p.y + ");\n";
+            p.exportT += "endShape();\n\n";
+        }else{
+            p.exportT += "endShape(CLOSE);\n\n";
+        }
+    }else{
+        p.exportT += "endShape();\n\n";
+    }
+};
+customShape.prototype.exportGCtx = function(){ //G for graphic
+    p.exportT += "ctx.beginPath();\n";
+    
+    var pointLen = this.points.length;
+    p.exportT += "ctx.moveTo(" + this.points[0].p.x + ", " + this.points[0].p.y + ");\n";
+    for(var v = 1; v < pointLen; v ++){
+        if(this.points[(v-1+pointLen)%pointLen].h1 === undefined && this.points[v].h2 === undefined){
+            p.exportT += "ctx.lineTo(" + this.points[v].p.x + ", " + this.points[v].p.y + ");\n";
+        }else{
+            if(this.points[(v-1+pointLen)%pointLen].h1 !== undefined){
+                this.tempPoint1.set(this.points[(v-1+pointLen)%pointLen].h1.x, this.points[(v-1+pointLen)%pointLen].h1.y);
+            }else{
+                this.tempPoint1.set(this.points[(v-1+pointLen)%pointLen].p.x*2/3 + this.points[v].p.x/3, this.points[(v-1+pointLen)%pointLen].p.y*2/3 + this.points[v].p.y/3); //a third way between this point and the next point
+            }
+    
+            if(this.points[v].h2 !== undefined){
+                this.tempPoint2.set(this.points[v].h2.x, this.points[v].h2.y);
+            }else{
+                this.tempPoint2.set(this.points[(v-1+pointLen)%pointLen].p.x/3 + this.points[v].p.x*2/3, this.points[(v-1+pointLen)%pointLen].p.y/3 + this.points[v].p.y*2/3); //two thirds of a way between this point and the next point
+            }
+            
+            p.exportT += "ctx.bezierCurveTo(" + round(this.tempPoint1.x) + ", " + round(this.tempPoint1.y) + ", " + round(this.tempPoint2.x) + ", " + round(this.tempPoint2.y) + ", " + this.points[v].p.x + ", " + this.points[v].p.y + ");\n";
+        }
+    }
+    
+    if(this.close){
+        if(this.points[pointLen-1].h1 !== undefined || this.points[0].h2 !== undefined){
+            if(this.points[pointLen-1].h1 !== undefined){
+                this.tempPoint1.set(this.points[pointLen-1].h1.x, this.points[pointLen-1].h1.y);
+            }else{
+                this.tempPoint1.set(this.points[pointLen-1].p.x*2/3 + this.points[0].p.x/3, this.points[pointLen-1].p.y*2/3 + this.points[0].p.y/3); //a third way between this point and the next point
+            }
+
+            if(this.points[0].h2 !== undefined){
+                this.tempPoint2.set(this.points[0].h2.x, this.points[0].h2.y);
+            }else{
+                this.tempPoint2.set(this.points[pointLen-1].p.x/3 + this.points[0].p.x*2/3, this.points[pointLen-1].p.y/3 + this.points[0].p.y*2/3); //two thirds of a way between this point and the next point
+            }
+
+            p.exportT += "ctx.bezierCurveTo(" + round(this.tempPoint1.x) + ", " + round(this.tempPoint1.y) + ", " + round(this.tempPoint2.x) + ", " + round(this.tempPoint2.y) + ", " + this.points[0].p.x + ", " + this.points[0].p.y + ");\n";
+            p.exportT += "ctx.stroke();\nctx.fill();\n\n";
+        }else{
+            p.exportT += "ctx.stroke();\nctx.fill();\n\n";
+        }
+    }else{
+        p.exportT += "ctx.stroke();\nctx.fill();\n\n";
+    }
+};
+customShape.prototype.exportP = function(){ //P for project
+    var pointLen = this.points.length;
+    p.exportT += "{t: \"cust\", p: [";
+    for(var v = 0; v < pointLen; v ++){
+        if(this.points[v].h1 === undefined && this.points[v].h2 === undefined){
+            p.exportT += "[" + this.points[v].p.x + ", " + this.points[v].p.y + "]";
+        }else{
+            if(this.points[v].h1 !== undefined){
+                this.tempPoint1.set(this.points[v].h1.x, this.points[v].h1.y);
+            }else{
+                this.tempPoint1.set(this.points[v].p.x*2/3 + this.points[(v+1)%pointLen].p.x/3, this.points[v].p.y*2/3 + this.points[(v+1)%pointLen].p.y/3); //a third way between this point and the next point
+            }
+    
+            if(this.points[v].h2 !== undefined){
+                this.tempPoint2.set(this.points[v].h2.x, this.points[v].h2.y);
+            }else{
+                this.tempPoint2.set(this.points[(v-1+pointLen)%pointLen].p.x/3 + this.points[v].p.x*2/3, this.points[(v-1+pointLen)%pointLen].p.y/3 + this.points[v].p.y*2/3); //two thirds of a way between this point and the next point
+            }
+
+            p.exportT += "[" + round(this.tempPoint1.x) + ", " + round(this.tempPoint1.y) + ", " + this.points[v].p.x + ", " + this.points[v].p.y + ", " + round(this.tempPoint2.x) + ", " + round(this.tempPoint2.y) + "]";
+        }
+
+        if(v < pointLen-1){p.exportT += ", ";}
+    }
+    p.exportT += "]";
+
+    if(this.close){
+        p.exportT += ", s: {close: true}";
+    }
+
+    p.exportT += "}";
+};
+
+var rectShape = function(x, y, w, h){
+    this.type = "rect";
+    this.pos = new_.call(PVector, x, y);
+    this.size = {w: w, h: h};
+    this.active = ""; //which of the two handles are active
+    
+    this.square = false;
+};
+rectShape.prototype.draw = function(){
+    rect(this.pos.x, this.pos.y, this.size.w, this.size.h);
+};
+rectShape.prototype.handles = function(){
+    if(pressed() && mouseX < settings.canvas.w && mouseY < settings.canvas.h){
+        this.active = "";
+    }
+
+    if(dist(canSMouseX, canSMouseY, this.pos.x, this.pos.y) < 2.5 + 7.5/p.trans.scale){
+        Cursor = "pointer";
+        if(pressed()){
+            this.active = "pos";
+        }
+    }
+    if(dist(canSMouseX, canSMouseY, this.pos.x + this.size.w, this.pos.y + this.size.h) < 2.5 + 7.5/p.trans.scale){
+        Cursor = "pointer";
+        if(pressed()){
+            this.active = "size";
+        }
+    }
+
+    strokeWeight(1/2+ 1/(2*p.trans.scale));
+    if(this.active === "pos"){
+        stroke(currentTheme.colors.stroke);
+        fill(currentTheme.colors.selectHandle);
+    }else{
+        stroke(currentTheme.colors.handleStroke);
+        fill(currentTheme.colors.handle);
+    }
+    ellipse(this.pos.x, this.pos.y, 5/2+ 5/(2*p.trans.scale), 5/2+ 5/(2*p.trans.scale));
+
+    if(this.active === "size"){
+        stroke(currentTheme.colors.stroke);
+        fill(currentTheme.colors.selectHandle);
+    }else{
+        stroke(currentTheme.colors.handleStroke);
+        fill(currentTheme.colors.handle);
+    }
+    ellipse(this.pos.x + this.size.w, this.pos.y + this.size.h, 5/2+ 5/(2*p.trans.scale), 5/2+ 5/(2*p.trans.scale));
+
+    if(__mousePressed && mouseButton !== CENTER && this.active !== "" && selectedDrag === "" && mouseX < settings.canvas.w && mouseY < settings.canvas.h){
+        if(this.active === "pos"){
+            this.pos.set(canSMouseX, canSMouseY);
+        }
+        if(this.active === "size"){
+            this.size.w = canSMouseX - this.pos.x;
+            this.size.h = this.square? canSMouseX - this.pos.x: canSMouseY - this.pos.y;
+        }
+
+        startUpdate = true;
+    }
+};
+rectShape.prototype.exportG = function(){
+    p.exportT += "rect(" + this.pos.x + ", " + this.pos.y + ", " + this.size.w + ", " + this.size.h + ");\n";
+};
+rectShape.prototype.exportGCtx = function(){
+    p.exportT += "ctx.fillRect(" + this.pos.x + ", " + this.pos.y + ", " + this.size.w + ", " + this.size.h + ");\n";
+    p.exportT += "ctx.strokeRect(" + this.pos.x + ", " + this.pos.y + ", " + this.size.w + ", " + this.size.h + ");\n";
+};
+rectShape.prototype.exportP = function(){
+    p.exportT += "{t: \"rect\", x: " + this.pos.x + ", y: " + this.pos.y + ", w: " + this.size.w;
+    if(!this.square){
+        p.exportT += ", h: " + this.size.h;
+    }
+    p.exportT += "}";
+};
+
+var ellipseShape = function(x, y, w, h){
+    this.type = "ellipse";
+    this.pos = new_.call(PVector, x, y);
+    this.size = {w: w, h: h};
+    this.active = ""; //which of the two handles are active
+
+    this.circle = false;
+};
+ellipseShape.prototype.draw = function(){
+    ellipse(this.pos.x, this.pos.y, abs(this.size.w), abs(this.size.h));
+};
+ellipseShape.prototype.handles = function(){
+    if(pressed() && mouseX < settings.canvas.w && mouseY < settings.canvas.h){
+        this.active = "";
+    }
+
+    if(dist(canSMouseX, canSMouseY, this.pos.x, this.pos.y) < 2.5 + 7.5/p.trans.scale){
+        Cursor = "pointer";
+        if(pressed()){
+            this.active = "cen";
+        }
+    }
+    if(dist(canSMouseX, canSMouseY, this.pos.x + this.size.w/2, this.pos.y) < 2.5 + 7.5/p.trans.scale){
+        Cursor = "pointer";
+        if(pressed()){
+            this.active = "width";
+        }
+    }
+    if(dist(canSMouseX, canSMouseY, this.pos.x, this.pos.y + this.size.h/2) < 2.5 + 7.5/p.trans.scale){
+        Cursor = "pointer";
+        if(pressed()){
+            this.active = "height";
+        }
+    }
+
+    strokeWeight(1/2+ 1/(2*p.trans.scale));
+    if(this.active === "cen"){
+        stroke(currentTheme.colors.stroke);
+        fill(currentTheme.colors.selectHandle);
+    }else{
+        stroke(currentTheme.colors.handleStroke);
+        fill(currentTheme.colors.handle);
+    }
+    ellipse(this.pos.x, this.pos.y, 5/2+ 5/(2*p.trans.scale), 5/2+ 5/(2*p.trans.scale));
+
+    if(this.active === "width"){
+        stroke(currentTheme.colors.stroke);
+        fill(currentTheme.colors.selectHandle);
+    }else{
+        stroke(currentTheme.colors.handleStroke);
+        fill(currentTheme.colors.handle);
+    }
+    ellipse(this.pos.x + this.size.w/2, this.pos.y, 5/2+ 5/(2*p.trans.scale), 5/2+ 5/(2*p.trans.scale));
+
+    if(this.active === "height"){
+        stroke(currentTheme.colors.stroke);
+        fill(currentTheme.colors.selectHandle);
+    }else{
+        stroke(currentTheme.colors.handleStroke);
+        fill(currentTheme.colors.handle);
+    }
+    ellipse(this.pos.x, this.pos.y + this.size.h/2, 5/2+ 5/(2*p.trans.scale), 5/2+ 5/(2*p.trans.scale));
+
+    if(__mousePressed && mouseButton !== CENTER && this.active !== "" && selectedDrag === "" && mouseX < settings.canvas.w && mouseY < settings.canvas.h){
+        if(this.active === "cen"){
+            this.pos.set(canSMouseX, canSMouseY);
+        }
+        if(this.active === "width"){
+            this.size.w = 2*(canSMouseX - this.pos.x);
+            if(this.circle){
+                this.size.h = 2*(canSMouseX - this.pos.x);
+            }
+        }
+        if(this.active === "height"){
+            this.size.h = 2*(canSMouseY - this.pos.y);
+            if(this.circle){
+                this.size.w = 2*(canSMouseY - this.pos.y);
+            }
+        }
+
+        startUpdate = true;
+    }
+};
+ellipseShape.prototype.exportG = function(){
+    p.exportT += "ellipse(" + this.pos.x + ", " + this.pos.y + ", " + this.size.w + ", " + this.size.h + ");\n";
+};
+ellipseShape.prototype.exportGCtx = function(){
+    p.exportT += "ctx.Ellipse(" + this.pos.x + ", " + this.pos.y + ", " + Math.round(this.size.w/2) + ", " + Math.round(this.size.h/2) + ");\n";
+};
+ellipseShape.prototype.exportP = function(){
+    p.exportT += "{t: \"ellipse\", x: " + this.pos.x + ", y: " + this.pos.y + ", w: " + this.size.w;
+    if(!this.circle){
+        p.exportT += ", h: " + this.size.h;
+    }
+    p.exportT += "}";
+};
+console.log("shapes management made");
+}//shapes management
+{
+var input = function(x, y, v){
+    this.x = x;
+    this.y = y;
+    this.v = v;
+};
+input.prototype.isPressed = function(hold){
+    return mouseX > this.x && mouseX < this.x + this.width
+    && mouseY > this.y && mouseY < this.y + this.height
+    && (hold? __mousePressed: pressed());
+};
+
+var button = function(x, y, v){
+    input.call(this, x, y, v);
+    textSize(16);
+    this.width = textWidth(v) + 10;
+    this.height = 30;
+    this.ani = 0; //animation
+};
+button.prototype = Object.create(input.prototype);
+button.prototype.draw = function(fun){
+    if(mouseX > this.x && mouseX < this.x + this.width
+    && mouseY > this.y && mouseY < this.y + this.height){
+        Cursor = "pointer";
+    }
+    
+    //println(this.ani);
+    stroke(0);
+    fill(255);
+    strokeWeight(1);
+    rect(this.x, this.y, this.width, this.height);
+    textSize(16);
+    textAlign(CENTER, CENTER);
+    fill(0);
+    text(this.v, this.x + this.width/2, this.y + this.height/2);
+    
+    if(this.isPressed()){
+        if(typeof fun === "string"){
+            scene = fun;
+        }if(typeof fun === "function"){
+            fun();
+        }
+    }
+};
+
+console.log("input management made");
+}//input management
+{
+var addCustShape = new_.call(button, 605, 0, "add custom shape"),
+addEllipse = new_.call(button, 605, 40, "add ellipse"),
+addRect = new_.call(button, 605, 80, "add rectangle"),
+delShape = new_.call(button, 605, 120, "delete shape"),
+toggleClose = new_.call(button, 605, 160, "close/open shape"),
+addFill = new_.call(button, 605, 200, "add fill color"),
+remFill = new_.call(button, 605, 200, "remove fill color"),
+addStroke = new_.call(button, 605, 240, "add stroke color"),
+remStroke = new_.call(button, 605, 240, "remove stroke color"),
+addStrokeW = new_.call(button, 605, 280, "add stroke weight"),
+remStrokeW = new_.call(button, 605, 280, "remove stroke weight"),
+
+resetZoom = new_.call(button, 120, 685, "reset zoom"),
+
+saveProject = new_.call(button, 5, 605, "save project"),
+exportGraphic = new_.call(button, 5, 645, "export graphic"),
+exportGraphicCtx = new_.call(button, 5, 685, "export graphic ctx"),
+
+toggleBezier = new_.call(button, 120, 605, "toggle bezier"),
+toggleEdit = new_.call(button, 120, 645, "toggle edit mode"),
+
+toggleSquare = new_.call(button, 120, 605, "toggle square"),
+toggleCircle = new_.call(button, 120, 605, "toggle circle");
+
+console.log("inputs made");
+}//my inputs
+{
+var updateCan = function(){ //updates canvas
+    fill(currentTheme.colors.back);
+    noStroke();
+    strokeWeight(currentTheme.numbers.mainWeight);
+    rect(0, 0, settings.canvas.w, settings.canvas.h);
+    strokeWeight(1);
+    stroke(0);
+
+    fill(255);
+    tempLen = p.code.length;
+    for(var s = 0; s < tempLen; s ++){
+        switch(p.code[s].type){
+            case "shape":
+                p.shapes[p.code[s].ID].draw();
+            break;
+            case "style":
+                if(typeof p.code[s].fill !== "boolean"){
+                    fill(p.colors[p.code[s].fill], alpha(p.colors[p.code[s].fill])); //putting the alpha in separately because it acts weird when you don't
+                }
+                if(typeof p.code[s].stroke !== "boolean"){
+                    stroke(p.colors[p.code[s].stroke], alpha(p.colors[p.code[s].stroke]));
+                }
+                if(typeof p.code[s].strokeWeight !== "boolean"){
+                    if(p.code[s].strokeWeight > 0){
+                        strokeWeight(p.code[s].strokeWeight);
+                    }else{
+                        noStroke();
+                    }
+                }
+            break;
+            default:
+                println("ERROR: p.code[" + s + "].type unrecognized");
+        }
+    }
+    canvasRender.full = get(0, 0, settings.canvas.w, settings.canvas.h);
+},
+updateCache = function(){ //updates `canvasRender`
+    stroke(0); //ID
+    fill(0);
+    strokeWeight(1);
+    rect(0, 0, settings.canvas.w, settings.canvas.h);
+    strokeWeight(1);
+    
+    tempLen = p.code.length;
+    var tempStrokeW = 1;
+    for(var s = 0; s < tempLen; s ++){
+        if(p.code[s].type === "style" && typeof p.code[s].strokeWeight !== "boolean"){
+            tempStrokeW = p.code[s].strokeWeight;
+            if(tempStrokeW > 0){
+                strokeWeight(p.code[s].strokeWeight);
+            }else{
+                noStroke();
+            }
+        }
+        if(p.code[s].type === "shape"){
+            fill(s+1);
+            if(tempStrokeW > 0){
+                stroke(s+1);
+            }
+            p.shapes[p.code[s].ID].draw();
+        }
+    }
+    canvasRender.ID = get(0, 0, settings.canvas.w, settings.canvas.h);
+    
+    updateCan();
+},
+updateShape = function(){ //updates `p.shapes[i].shape`
+    tempLen = p.code.length;
+    for(var s = 0; s < tempLen; s ++){
+        if(p.code[s].type === "shape"){
+            p.shapes[p.code[s].ID].shape = s;
+        }
+    }
+},
+updateID = function(){ //updates `p.code[i].ID` for shapes
+    tempLen = p.shapes.length;
+    for(var s = 0; s < tempLen; s ++){
+        p.code[p.shapes[s].shape].ID = s;
+    }
+},
+updateEdge = function(){
+    stroke(0);
+    fill(0);
+    strokeWeight(1);
+    rect(0, 0, settings.canvas.w, settings.canvas.h);
+    
+    strokeCap(SQUARE); //this is so the curves won't overlap so much
+    strokeWeight(60);
+    noFill();
+    for(var c = p.selected[0].c; c >= 0; c --){ //find the style block that's changing the strokeWeight of the selected shape, if any
+        if(typeof p.code[c].strokeWeight === "number"){
+            strokeWeight(p.code[c].strokeWeight);
+            break;
+        }
+    }
+
+    var points = p.shapes[p.selected[0].sh].points,
+    tempPoint1 = new_.call(PVector, 0, 0),
+    tempPoint2 = new_.call(PVector, 0, 0);
+    tempLen = points.length;
+    for(var v = (p.shapes[p.selected[0].sh].close? 0: 1); v < tempLen; v ++){
+        if(points[(v-1+tempLen)%tempLen].h1 !== undefined){
+            tempPoint1.set(points[(v-1+tempLen)%tempLen].h1.x, points[(v-1+tempLen)%tempLen].h1.y);
+        }else{
+            tempPoint1.set(points[(v-1+tempLen)%tempLen].p.x*2/3 + points[v].p.x/3, points[(v-1+tempLen)%tempLen].p.y*2/3 + points[v].p.y/3); //a third way between this point and the next point
+        }
+
+        if(points[v].h2 !== undefined){
+            tempPoint2.set(points[v].h2.x, points[v].h2.y);
+        }else{
+            tempPoint2.set(points[(v-1+tempLen)%tempLen].p.x/3 + points[v].p.x*2/3, points[(v-1+tempLen)%tempLen].p.y/3 + points[v].p.y*2/3); //two thirds of a way between this point and the next point
+        }
+
+        stroke(v+1);
+        bezier(points[(v-1+tempLen)%tempLen].p.x, points[(v-1+tempLen)%tempLen].p.y, tempPoint1.x, tempPoint1.y, tempPoint2.x, tempPoint2.y, points[v].p.x, points[v].p.y);
+    }
+    strokeCap(ROUND);
+    canvasRender.edge = get(0, 0, settings.canvas.w, settings.canvas.h);
+}
+
+delShapeOpr = function(){
+    if(!p.editMode && p.selected.length > 0){
+        p.code.splice(p.selected[0].c, 1);
+        updateShape();
+        p.shapes.splice(p.selected[0].sh, 1);
+        updateID();
+        p.selected = [];
+        startUpdate = true;
+    }
+},
+addFillOpr = function(){
+    if(p.selected.length > 0){
+        p.colors.push(color(255, 0, 0));
+        if(p.selected[0].c > 0){
+            if(p.code[p.selected[0].c-1].type !== "style"){
+                p.code.splice(p.selected[0].c, 0, { //add the new color before the selected shape 
+                    type: "style",
+                    fill: false,
+                    stroke: false,
+                    strokeWeight: false
+                });
+                p.selected[0].c ++;
+            }
+        }else{
+            p.code.splice(p.selected[0].c, 0, { //add the new color before the selected shape 
+                type: "style",
+                fill: false,
+                stroke: false,
+                strokeWeight: false
+            });
+            p.selected[0].c ++;
+        }
+        updateShape();
+        p.code[p.selected[0].c-1].fill = p.colors.length-1;
+        startUpdate = true;
+    }
+},
+remFillOpr = function(){
+    if(p.selected.length > 0){
+        if(p.selected[0].c > 0 && p.code[p.selected[0].c-1].type === "style"){ //if the line of code behind the selected shape is a style block
+            p.code[p.selected[0].c-1].fill = false;
+            if(p.code[p.selected[0].c-1].stroke === false && p.code[p.selected[0].c-1].strokeWeight === false){
+                p.code.splice(p.selected[0].c-1, 1);
+                p.selected[0].c --;
+            }
+            updateShape();
+            startUpdate = true;
+        }
+    }
+},
+addStrokeOpr = function(){
+    if(p.selected.length > 0){
+        p.colors.push(color(255, 0, 0));
+        if(p.selected[0].c > 0){
+            if(p.code[p.selected[0].c-1].type !== "style"){
+                p.code.splice(p.selected[0].c, 0, { //add the new color before the selected shape 
+                    type: "style",
+                    fill: false,
+                    stroke: false,
+                    strokeWeight: false
+                });
+                p.selected[0].c ++;
+            }
+        }else{
+            p.code.splice(p.selected[0].c, 0, { //add the new color before the selected shape 
+                type: "style",
+                fill: false,
+                stroke: false,
+                strokeWeight: false
+            });
+            p.selected[0].c ++;
+        }
+        updateShape();
+        p.code[p.selected[0].c-1].stroke = p.colors.length-1;
+        startUpdate = true;
+    }
+},
+remStrokeOpr = function(){
+    if(p.selected.length > 0){
+        if(p.selected[0].c > 0 && p.code[p.selected[0].c-1].type === "style"){ //if the line of code behind the selected shape is a style block
+                p.code[p.selected[0].c-1].stroke = false;
+                if(p.code[p.selected[0].c-1].fill === false && p.code[p.selected[0].c-1].strokeWeight === false){
+                    p.code.splice(p.selected[0].c-1, 1);
+                    p.selected[0].c --;
+                }
+                updateShape();
+                startUpdate = true;
+        }
+    }
+},
+addStrokeWOpr = function(){
+    if(p.selected.length > 0){
+        if(p.selected[0].c > 0){
+            if(p.code[p.selected[0].c-1].type !== "style"){
+                p.code.splice(p.selected[0].c, 0, { //add the new color before the selected shape 
+                    type: "style",
+                    fill: false,
+                    stroke: false,
+                    strokeWeight: false
+                });
+                p.selected[0].c ++;
+            }
+        }else{
+            p.code.splice(p.selected[0].c, 0, { //add the new color before the selected shape 
+                type: "style",
+                fill: false,
+                stroke: false,
+                strokeWeight: false
+            });
+            p.selected[0].c ++;
+        }
+        updateShape();
+        p.code[p.selected[0].c-1].strokeWeight = 1;
+        startUpdate = true;
+    }
+},
+remStrokeWOpr = function(){
+    if(p.selected.length > 0){
+        if(p.selected[0].c > 0 && p.code[p.selected[0].c-1].type === "style"){ //if the line of code behind the selected shape is a style block
+            p.code[p.selected[0].c-1].strokeWeight = false;
+            if(p.code[p.selected[0].c-1].fill === false && p.code[p.selected[0].c-1].stroke === false){
+                p.code.splice(p.selected[0].c-1, 1);
+                p.selected[0].c --;
+            }
+            updateShape();
+            startUpdate = true;
+        }
+    }
+},
+colorSliders = function(a, Fill){
+    var offset = Fill? 150: 330;
+    var ID;
+    
+    if(Fill){
+        ID = p.code[p.selected[0].c-1].fill;
+    }else{
+        ID = p.code[p.selected[0].c-1].stroke;
+    }
+    tempCol = p.colors[ID];
+    
+    var x = -40;
+    noStroke();
+    fill(currentTheme.colors.slider);
+    rect(610, 190 + offset, 180, 20);
+    rect(610, 220 + offset, 180, 20);
+    rect(610, 250 + offset, 180, 20);
+    rect(610, 280 + offset, 180, 20);
+    fill(currentTheme.colors.button);
+    rect(map(red(tempCol), 0, 255, 610, 770), 190 + offset, 20, 20);
+    rect(map(green(tempCol), 0, 255, 610, 770), 220 + offset, 20, 20);
+    rect(map(blue(tempCol), 0, 255, 610, 770), 250 + offset, 20, 20);
+    rect(map(alpha(tempCol), 0, 255, 610, 770), 280 + offset, 20, 20);
+
+    fill(red(tempCol), green(tempCol), blue(tempCol));
+    rect(650+x, 310+offset, 20, 20);
+    fill(0);
+    rect(630, 310+offset, 5, 5); //grid for transparency
+    rect(640, 310+offset, 5, 5);
+    rect(635, 315+offset, 5, 5);
+    rect(645, 315+offset, 5, 5);
+    rect(630, 320+offset, 5, 5);
+    rect(640, 320+offset, 5, 5);
+    rect(635, 325+offset, 5, 5);
+    rect(645, 325+offset, 5, 5);
+    if(alpha(tempCol) > 0){
+        fill(tempCol);
+        rect(630, 310+offset, 20, 20);
+    }
+    
+    if(mouseX > map(red(tempCol), 0, 255, 610, 770)-10 && mouseX < map(red(tempCol), 0, 255, 630, 790)+10 && mouseY > 190 + offset && mouseY < 210 + offset){ //if the user clicks on the red channel
+        Cursor = "pointer";
+        if(pressed()){
+            selectedDrag = Fill? "fill red": "stroke red";
+        }
+    }
+    if(__mousePressed && selectedDrag === (Fill? "fill red": "stroke red")){ //if the user drags the red channel
+        Cursor = "pointer";
+        p.colors[ID] = color(constrain(map(mouseX-10, 650, 810, 0, 255)-2*x, 0, 255), green(tempCol), blue(tempCol), alpha(tempCol));
+        startUpdate = true;
+    }
+    
+    if(mouseX > map(green(tempCol), 0, 255, 610, 770)-10 && mouseX < map(green(tempCol), 0, 255, 630, 790)+10 && mouseY > 220 + offset && mouseY < 240 + offset){ //if the user clicks on the green channel
+        Cursor = "pointer";
+        if(pressed()){
+            selectedDrag = Fill? "fill green": "stroke green";
+        }
+    }
+    if(__mousePressed && selectedDrag === (Fill? "fill green": "stroke green")){ //if the user drags the green channel
+        Cursor = "pointer";
+        p.colors[ID] = color(red(tempCol), constrain(map(mouseX-10, 650, 810, 0, 255)-2*x, 0, 255), blue(tempCol), alpha(tempCol));
+        startUpdate = true;
+    }
+    
+    if(mouseX > map(blue(tempCol), 0, 255, 610, 770)-10 && mouseX < map(blue(tempCol), 0, 255, 630, 790)+10 && mouseY > 250 + offset && mouseY < 270 + offset){ //if the user clicks on the blue channel
+        Cursor = "pointer";
+        if(pressed()){
+            selectedDrag = Fill? "fill blue": "stroke blue";
+        }        
+    }
+    if(__mousePressed && selectedDrag === (Fill? "fill blue": "stroke blue")){ //if the user drags the blue channel
+        Cursor = "pointer";
+        p.colors[ID] = color(red(tempCol), green(tempCol), constrain(map(mouseX-10, 650, 810, 0, 255)-2*x, 0, 255), alpha(tempCol));
+        startUpdate = true;
+    }
+
+    if(mouseX > map(alpha(tempCol), 0, 255, 610, 770)-10 && mouseX < map(alpha(tempCol), 0, 255, 630, 790)+10 && mouseY > 280 + offset && mouseY < 300 + offset){ //if the user clicks on the blue channel
+        Cursor = "pointer";
+        if(pressed()){
+            selectedDrag = Fill? "fill alpha": "stroke alpha";
+        }        
+    }
+    if(__mousePressed && selectedDrag === (Fill? "fill alpha": "stroke alpha")){ //if the user drags the blue channel
+        Cursor = "pointer";
+        p.colors[ID] = color(red(tempCol), green(tempCol), blue(tempCol), constrain(map(mouseX-10, 650, 810, 0, 255)-2*x, 0, 255));
+        startUpdate = true;
+    }
+    
+    textAlign(LEFT);
+    fill(currentTheme.colors.text);
+    textSize(20);
+    text(Fill? "Fill:": "Stroke:", 650+x, 180 + offset);
+    textSize(16);
+    text(red(tempCol) + ", " + green(tempCol) + ", " + blue(tempCol) + ", " + alpha(tempCol), 660, 325 + offset);
+},
+weightSlider = function(offset){
+    offset += 60;
+    var temp = p.code[p.selected[0].c-1].strokeWeight;
+    
+    noStroke();
+    fill(currentTheme.colors.slider);
+    rect(610, 190 + offset, 180, 20);
+    fill(currentTheme.colors.button);
+    rect(map(temp, 0, 100, 610, 770), 190 + offset, 20, 20);
+    
+    if(mouseX > map(temp, 0, 100, 610, 770)-10 && mouseX < map(temp, 0, 100, 630, 790)+10 && mouseY > 190 + offset && mouseY < 210 + offset){
+        Cursor = "pointer";
+        if(pressed()){
+            selectedDrag = "strokeWeight";
+        }
+    }
+    if(__mousePressed && selectedDrag === "strokeWeight"){
+        p.code[p.selected[0].c-1].strokeWeight = round(constrain(map(mouseX-10, 610, 770, 0, 100), 0, 100));
+        startUpdate = true;
+    }
+    
+    textAlign(LEFT);
+    fill(currentTheme.colors.text);
+    text("StrokeWeight:", 610, 180 + offset);
+    text(p.code[p.selected[0].c-1].strokeWeight, 610, 250 + offset);
+},
+toggleBezierOpr = function(){
+    var s = p.selected[0].sh, //shape ID of selected shape (s for shape)
+    v = p.shapes[s].active, //vertex ID for the selected vertex (v for vertex)
+    points = p.shapes[s].points;
+    if(p.shapes[s].handle === "p"){
+        if(points[v].h1 !== undefined || points[v].h2 !== undefined){
+            p.shapes[s].points[v].h1 = undefined;
+            p.shapes[s].points[v].h2 = undefined;
+        }else{
+            p.shapes[s].points[v].h1 = {x: points[v].p.x*2/3 + points[(v+1)%points.length].p.x/3, y: points[v].p.y*2/3 + points[(v+1)%points.length].p.y/3};
+            p.shapes[s].points[v].h2 = {x: points[(v-1+points.length)%points.length].p.x/3 + points[v].p.x*2/3, y: points[(v-1+points.length)%points.length].p.y/3 + points[v].p.y*2/3};
+        
+            p.shapes[s].offset1.set(p.shapes[s].points[v].h1.x, p.shapes[s].points[v].h1.y);
+            p.shapes[s].offset1.sub(p.shapes[s].points[v].p.x, p.shapes[s].points[v].p.y);
+            p.shapes[s].offset2.set(p.shapes[s].points[v].h2.x, p.shapes[s].points[v].h2.y);
+            p.shapes[s].offset2.sub(p.shapes[s].points[v].p.x, p.shapes[s].points[v].p.y);
+        }
+    }else if(p.shapes[s].handle === "h1"){
+        if(points[v].h1 !== undefined){
+            p.shapes[s].points[v].h1 = undefined;
+            p.shapes[s].handle = "";
+        }else{
+            p.shapes[s].points[v].h1 = {x: points[v].p.x*2/3 + points[(v+1)%points.length].p.x/3, y: points[v].p.y*2/3 + points[(v+1)%points.length].p.y/3};
+        }
+    }else if(p.shapes[s].handle === "h2"){
+        if(points[v].h2 !== undefined){
+            p.shapes[s].points[v].h2 = undefined;
+            p.shapes[s].handle = "";
+        }else{
+            p.shapes[s].points[v].h2 = {x: points[(v-1+points.length)%points.length].p.x/3 + points[v].p.x*2/3, y: points[(v-1+points.length)%points.length].p.y/3 + points[v].p.y*2/3};
+        }
+    }
+
+    startUpdate = true;
+},
+toggleEditOpr = function(){
+    p.editMode = !p.editMode;
+    startUpdate = true;
+
+    if(!p.editMode){
+        updateShape();
+    }
+},
+
+loadSave = function(file){
+    p.shapes = []; //clear out `p`
+    p.editMode = false;
+    p.selected = [];
+    p.colors = [];
+    p.code = [];
+    p.exportT = "";
+    
+    tempLen = saveFiles[file].shapes.length;
+    var pointLen;
+    for(var sh = 0; sh < tempLen; sh ++){
+        if(saveFiles[file].shapes[sh].t === "cust"){
+            p.shapes.push(new_.call(customShape, []) );
+            
+            pointLen = saveFiles[file].shapes[sh].p.length; //I would use `tempLen`, but that was causing problems so I had to make a new variable
+            for(var i = 0; i < pointLen; i ++){
+                if(saveFiles[file].shapes[sh].p[i].length === 2){
+                    p.shapes[sh].points.push({
+                        p: {x: saveFiles[file].shapes[sh].p[i][0], y: saveFiles[file].shapes[sh].p[i][1]}
+                    });
+                }else{
+                    p.shapes[sh].points.push({
+                        h1: {x: saveFiles[file].shapes[sh].p[i][0], y: saveFiles[file].shapes[sh].p[i][1]},
+                        p: {x: saveFiles[file].shapes[sh].p[i][2], y: saveFiles[file].shapes[sh].p[i][3]},
+                        h2: {x: saveFiles[file].shapes[sh].p[i][4], y: saveFiles[file].shapes[sh].p[i][5]}
+                    });
+                }
+            }
+
+            if(saveFiles[file].shapes[sh].s !== undefined){
+                p.shapes[sh].close = true;
+            }
+        }else if(saveFiles[file].shapes[sh].t === "rect"){
+            if(!isNaN(Number(saveFiles[file].shapes[sh].h))){
+                p.shapes.push(new_.call(rectShape, saveFiles[file].shapes[sh].x, saveFiles[file].shapes[sh].y, saveFiles[file].shapes[sh].w, saveFiles[file].shapes[sh].h));
+            }else{
+                p.shapes.push(new_.call(rectShape, saveFiles[file].shapes[sh].x, saveFiles[file].shapes[sh].y, saveFiles[file].shapes[sh].w, saveFiles[file].shapes[sh].w));
+                p.shapes[sh].square = true;
+            }
+        }else if(saveFiles[file].shapes[sh].t === "ellipse"){
+            if(!isNaN(Number(saveFiles[file].shapes[sh].h))){
+                p.shapes.push(new_.call(ellipseShape, saveFiles[file].shapes[sh].x, saveFiles[file].shapes[sh].y, saveFiles[file].shapes[sh].w, saveFiles[file].shapes[sh].h));
+            }else{
+                p.shapes.push(new_.call(ellipseShape, saveFiles[file].shapes[sh].x, saveFiles[file].shapes[sh].y, saveFiles[file].shapes[sh].w, saveFiles[file].shapes[sh].w));
+                p.shapes[sh].circle = true;
+            }
+        }
+    }
+    
+    tempLen = saveFiles[file].colors.length;
+    for(var co = 0; co < tempLen; co ++){
+        p.colors.push(saveFiles[file].colors[co]);
+    }
+    
+    var tempCode;
+    tempLen = saveFiles[file].code.length;
+    for(var sc = 0; sc < tempLen; sc ++){
+        tempCode = saveFiles[file].code[sc].split(" ");
+        if(tempCode[0] === "t"){
+            p.code.push({
+                type: "style",
+                fill: tempCode[1] === "f"? false: Number(tempCode[1]),
+                stroke: tempCode[2] === "f"? false: Number(tempCode[2]),
+                strokeWeight: tempCode[3] === "f"? false: Number(tempCode[3]),
+            });
+        }
+        if(tempCode[0] === "h"){
+            p.code.push({
+                type: "shape",
+                ID: Number(tempCode[1])
+            });
+        }
+    }
+    
+    updateShape();
+    updateCache();
+};
+if(saveFiles.length > 0 && typeof currentFile === "number" && currentFile > -1 && currentFile < saveFiles.length){
+    loadSave(currentFile);
+}
+
+console.log("operation management made");
+}//operation management
+{
+var P = function(print){
+    if(typeof print === "string"){
+        if(this[print] !== undefined){
+            println(print + ": " + this[print]);
+        }else{
+            println(print);
+        }
+    }else if(print instanceof Array){
+        var Print = "";
+        for(var pr in print){
+            Print += print[pr];
+            if(pr <= print.length-2){
+                Print += ", ";
+            }
+        }
+        println(Print);
+    }else if(print !== undefined){
+        println(print);
+    }else{
+        println("Working");
+    }
+}; //smart println() function
+
+console.log("print function made");
+}//print management
+
+draw = function() {
+    if(prevShortcut === shortcut && shortcut.substr(3, 3) !== "000"){
+        shortcut = "000000";
+    }
+    switch(scene){
+        case "main": //[
+            //{
+            if(shortcut === currentMap.select && !p.editMode && mouseX < settings.canvas.w && mouseY < settings.canvas.h){ //select object
+                image(canvasRender.ID);
+                var curCol = canvasRender.ID.get(canSMouseX, canSMouseY); //the current color it's reading from canvasRender.ID
+                var colIsntEdge = function(x, y){
+                    if(x >= 0 && y >= 0){
+                        curCol = canvasRender.ID.get(x, y);
+                        return red(curCol) === green(curCol) && red(curCol) === blue(curCol) && 
+                        (red(curCol) === 0 || (red(curCol) > 0 && p.code[red(curCol) - 1].type === "shape")); //If color doesn't represent the edge of a shape (because edges act weird due to anti-aliasing). If the red, blue, and green values of a color equal each other (first half of the if statement), and if the value actually represents a shape (second half)
+                    }else{
+                        return false;
+                    }
+                };
+
+                if(colIsntEdge(canSMouseX, canSMouseY)){
+                    if(red(curCol) === 0){
+                        p.selected = [];
+                    }else{
+                        p.selected[0] = {
+                            c: red(curCol) - 1, //line of code the selected shape is on
+                            sh: p.code[red(curCol) - 1].ID //index of the shape in `p.shapes`
+                        };
+                    
+                    }
+                }else{
+                    var r = 1; //radius to search at
+                    var x = 0;
+                    while(r <= 3){ //test every pixel nearby the mouse, starting with the closest to the mouse (maxing out at radius 5)
+                        if(x < 2*r){
+                            if(colIsntEdge(canSMouseX-r+x, canSMouseY-r)){ //start at the top left, and go right
+                                if(red(curCol) === 0){
+                                    p.selected = [];
+                                }else{
+                                    p.selected[0] = {
+                                        c: red(curCol) - 1, //line of code the selected shape is on
+                                        sh: p.code[red(curCol) - 1].ID //index of the shape in `p.shapes`
+                                    };
+                                
+                                }
+                                break;
+                            }
+                            if(colIsntEdge(canSMouseX+r, canSMouseY-r+x)){ //start at the top right, and go down
+                                if(red(curCol) === 0){
+                                    p.selected = [];
+                                }else{
+                                    p.selected[0] = {
+                                        c: red(curCol) - 1, //line of code the selected shape is on
+                                        sh: p.code[red(curCol) - 1].ID //index of the shape in `p.shapes`
+                                    };
+                                
+                                }
+                                break;
+                            }
+
+                            if(colIsntEdge(canSMouseX+r-x, canSMouseY+r)){ //start at the botttom right, and go left
+                                if(red(curCol) === 0){
+                                    p.selected = [];
+                                }else{
+                                    p.selected[0] = {
+                                        c: red(curCol) - 1, //line of code the selected shape is on
+                                        sh: p.code[red(curCol) - 1].ID //index of the shape in `p.shapes`
+                                    };
+                                
+                                }
+                                break;
+                            }
+
+                            if(colIsntEdge(canSMouseX-r, canSMouseY+r-x)){ //start at the botttom left, and go up
+                                if(red(curCol) === 0){
+                                    p.selected = [];
+                                }else{
+                                    p.selected[0] = {
+                                        c: red(curCol) - 1, //line of code the selected shape is on
+                                        sh: p.code[red(curCol) - 1].ID //index of the shape in `p.shapes`
+                                    };
+                                
+                                }
+                                break;
+                            }
+                            x ++;
+                        }else{
+                            x = 0;
+                            r ++;
+                        }
+                    }
+                }
+            }
+            if(shortcut === currentMap.delShape && !p.editMode && p.selected.length > 0){
+                delShapeOpr();
+            }
+            if(p.shapes.length > 0 && p.editMode && p.shapes[p.selected[0].sh].type === "custom"){ //if in edit mode and the shape being edited is a custom shape
+                var points = p.shapes[p.selected[0].sh].points;
+                if(shortcut === currentMap.addVert && mouseX < settings.canvas.w && mouseY < settings.canvas.h){ //add a vertex in edit mode
+                    if(red(canvasRender.edge.get(canSMouseX, canSMouseY)) > 0 &&
+                    red(canvasRender.edge.get(canSMouseX, canSMouseY)) === green(canvasRender.edge.get(canSMouseX, canSMouseY)) && red(canvasRender.edge.get(canSMouseX, canSMouseY)) === blue(canvasRender.edge.get(canSMouseX, canSMouseY))){
+                        p.shapes[p.selected[0].sh].points.splice(red(canvasRender.edge.get(canSMouseX, canSMouseY))-1, 0, {p: {x: canSMouseX, y: canSMouseY}});
+                    }else if(!p.shapes[p.selected[0].sh].close){
+                        if(dist(canSMouseX, canSMouseY, points[0].p.x, points[0].p.y) < dist(canSMouseX, canSMouseY, points[points.length-1].p.x, points[points.length-1].p.y)){ //if the first point in the array is closer to the mouse than the last point
+                            p.shapes[p.selected[0].sh].points.unshift({p: {x: canSMouseX, y: canSMouseY}});
+                        }else{
+                            p.shapes[p.selected[0].sh].points.push({p: {x: canSMouseX, y: canSMouseY}});
+                        }
+                    }
+                }
+                if(shortcut === currentMap.delVert && p.shapes[p.selected[0].sh].active > -1 && p.shapes[p.selected[0].sh].points.length > 2){ //delete a vertex in edit mode
+                    p.shapes[p.selected[0].sh].points.splice(p.shapes[p.selected[0].sh].active, 1);
+                    p.shapes[p.selected[0].sh].active = -1;
+                    p.shapes[p.selected[0].sh].handle = "";
+
+                    startUpdate = true;
+                }
+                if(shortcut === currentMap.toggleBezier && p.shapes[p.selected[0].sh].active > -1){ //toggle between bezier vertex and regular vertex in edit mode
+                    toggleBezierOpr();
+                }
+            }
+            if(shortcut === currentMap.toggleEdit && p.selected.length > 0){ //toggle edit mode
+                toggleEditOpr();
+            }
+            if(mouseIsPressed && mouseButton === CENTER && mouseX < settings.canvas.w && mouseY < settings.canvas.h){
+                p.trans.pos.x = floor(constrain(p.trans.pos.x + (mouseX - pmouseX), (1-p.trans.scale)*settings.canvas.w, 0));
+                p.trans.pos.y = floor(constrain(p.trans.pos.y + (mouseY - pmouseY), (1-p.trans.scale)*settings.canvas.h, 0));
+            }
+            //}functionality
+
+            //{            
+            background(currentTheme.colors.back);
+            stroke(currentTheme.colors.stroke);
+            strokeWeight(currentTheme.numbers.mainWeight);
+            
+            if(startUpdate){
+                if(p.editMode && p.shapes[p.selected[0].sh].type === "custom"){
+                    updateEdge();
+                }
+                updateCache();                
+            }
+            startUpdate = false;
+            if(pressed() || shortcut !== "000000"){
+                updateCan();
+            }
+            image(canvasRender.full, p.trans.pos.x, p.trans.pos.y, p.trans.scale*settings.canvas.w, p.trans.scale*settings.canvas.h);
+            stroke(0);
+            strokeWeight(1);
+            noFill();
+            rect(0, 0, settings.canvas.w, settings.canvas.h);
+            
+            //{
+
+            if(p.editMode && p.selected.length > 0){ //handles
+                tempLen = p.selected.length;
+                pushMatrix();
+                translate(p.trans.pos.x, p.trans.pos.y);
+                scale(p.trans.scale);
+                for(var s = 0; s < tempLen; s ++){
+                    strokeWeight(1);
+                    p.shapes[p.selected[s].sh].handles();
+                }
+                popMatrix();
+            }
+            
+            if(p.selected.length > 0 && !p.editMode && ["fill red", "fill green", "fill blue", "fill alpha", "stroke red", "stroke green", "stroke blue", "stroke alpha", "strokeWeight"].indexOf(selectedDrag) < 0){ //highlight selected object(s). The last part of this if statement is basically "if the user isn't using the fill/stroke/strokeWeight settings"
+                curFill = color(255);
+                curStroke = color(0);
+                curStrokeW = 1;
+                tempLen = p.code.length;
+                pushMatrix();
+                translate(p.trans.pos.x, p.trans.pos.y);
+                scale(p.trans.scale);
+                for(var s = 0; s < tempLen; s ++){
+                    if(p.code[s].type === "style"){
+                        if(typeof p.code[s].strokeWeight !== "boolean"){
+                            strokeWeight(p.code[s].strokeWeight);
+                            curStrokeW = p.code[s].strokeWeight;
+                        }
+                        if(typeof p.code[s].fill !== "boolean"){
+                            curFill = p.colors[p.code[s].fill];
+                        }
+                        if(typeof p.code[s].stroke !== "boolean"){
+                            curStroke = p.colors[p.code[s].stroke];
+                        }
+                    }
+                    if(p.code[s].type === "shape" && p.selected[0].c === s){
+                        if(abs(red(currentTheme.colors.selectShape) - red(curFill) + green(currentTheme.colors.selectShape) - green(curFill) + blue(currentTheme.colors.selectShape) - blue(curFill))/3 < 40){ //if `currentTheme.colors.selectShape` and `curFill` are similar looking colors
+                            fill(lerpColor(currentTheme.colors.selectShape, color(128), SUBTRACT));
+                        }else{
+                            fill(currentTheme.colors.selectShape);
+                        }
+                        
+                        if(curStrokeW > 0){
+                            if(abs(red(currentTheme.colors.selectShape) - red(curStroke) + green(currentTheme.colors.selectShape) - green(curStroke) + blue(currentTheme.colors.selectShape) - blue(curStroke))/3 < 40){ //if `currentTheme.colors.selectShape` and `curStroke` are similar looking colors
+                                stroke(lerpColor(currentTheme.colors.selectShape, color(128), SUBTRACT));
+                            }else{
+                                stroke(currentTheme.colors.selectShape);
+                            }
+                        }else{
+                            noStroke();
+                        }
+
+                        p.shapes[p.code[s].ID].draw();
+                    }
+                }
+                popMatrix();
+            }
+            //}overlays
+            fill(currentTheme.colors.back);
+            fill(255); //rectangles to cover up where the graphic shouldn't show
+            noStroke();
+            rect(settings.canvas.w+1, 0, 800, 800);
+            rect(0, settings.canvas.h+1, 800, 800);
+
+            addCustShape.draw(function(){
+                p.shapes.push(new_.call(customShape, [{p: {x: 5, y: 5}},
+                                                      {p: {x: 300, y: 5}},
+                                                      {p: {x: 5, y: 300}}],
+                                                      {close: true}));
+                p.code.push({
+                    type: "shape",
+                    ID: p.shapes.length-1
+                });
+                updateShape();
+                p.editMode = true;
+                p.selected = [{
+                        c: p.code.length-1,
+                        sh: p.shapes.length-1}];
+                startUpdate = true;
+            });
+            addEllipse.draw(function(){
+                p.shapes.push(new_.call(ellipseShape, 20, 20, 40, 40));
+                p.code.push({
+                    type: "shape",
+                    ID: p.shapes.length-1
+                });
+                p.editMode = true;
+                p.selected = [{
+                        c: p.code.length-1,
+                        sh: p.shapes.length-1}];
+                startUpdate = true;
+            });
+            addRect.draw(function(){
+                p.shapes.push(new_.call(rectShape, 10, 10, 20, 20));
+                p.code.push({
+                    type: "shape",
+                    ID: p.shapes.length-1
+                });
+                p.editMode = true;
+                p.selected = [{
+                        c: p.code.length-1,
+                        sh: p.shapes.length-1}];
+                startUpdate = true;
+            });
+            if(p.selected.length > 0){
+                delShape.draw(delShapeOpr);
+                toggleClose.draw(function(){
+                    if(p.selected.length > 0 && p.shapes[p.selected[0].sh].type === "custom"){
+                        p.shapes[p.selected[0].sh].close = !p.shapes[p.selected[0].sh].close;
+                        startUpdate = true;
+                    }
+                });
+            }
+            if(p.selected.length > 0){
+                if(p.shapes[p.selected[0].sh].shape > 0){
+                    if(p.code[p.selected[0].c-1].type === "style"){
+                        if(p.code[p.selected[0].c-1].fill === false){
+                            addFill.draw(addFillOpr);
+                        }else{
+                            remFill.draw(remFillOpr);
+                        }
+                    }else{
+                        addFill.draw(addFillOpr);
+                    }
+                }else{
+                    addFill.draw(addFillOpr);
+                }
+                       
+                if(p.selected[0].c > 0){
+                    if(p.code[p.selected[0].c-1].type === "style"){
+                        if(p.code[p.selected[0].c-1].stroke === false){
+                            addStroke.draw(addStrokeOpr);
+                        }else{
+                            remStroke.draw(remStrokeOpr);
+                        }
+                    }else{
+                        addStroke.draw(addStrokeOpr);
+                    }
+                }else{
+                    addStroke.draw(addStrokeOpr);
+                }
+                
+                if(p.selected[0].c > 0){
+                    if(p.code[p.selected[0].c-1].type === "style"){
+                        if(p.code[p.selected[0].c-1].strokeWeight === false){
+                            addStrokeW.draw(addStrokeWOpr);
+                        }else{
+                            remStrokeW.draw(remStrokeWOpr);
+                        }
+                    }else{
+                        addStrokeW.draw(addStrokeWOpr);
+                    }
+                }else{
+                    addStrokeW.draw(addStrokeWOpr);
+                }
+            }
+            
+            if(p.trans.scale !== 1){
+                resetZoom.draw(function(){
+                    p.trans.pos.set(0, 0);
+                    p.trans.scale = 1;
+                });
+            }
+
+            exportGraphic.draw(function(){
+                if(determination){ //undertale reference
+                    println("(Your graphic is finally finished and ready to be seen outside Khanvas. It fills you with determination)\n\n");
+                }
+
+                p.exportT = "";
+                if(p.code.length > 0){
+                    p.exportT += "\n";
+                    tempLen = p.code.length;
+                    for(var c = 0; c < tempLen; c ++){
+                        if(p.code[c].type === "shape"){
+                            p.shapes[p.code[c].ID].exportG();
+                        }else if(p.code[c].type === "style"){
+                            var exportStyle = function(i){
+                                var tempStyle = p.code[c][settings.export.styleOrder[i]];
+                                if(tempStyle !== false){ //if there is a fill command in the "style group"
+                                    if(settings.export.styleOrder[i] === "fill"){
+                                        if(alpha(p.colors[tempStyle]) > 0 || (alpha(p.colors[tempStyle]) === 0 && !settings.export.noFill)){ //if the computer should use "fill" instead of "noFill"
+                                            if(red(p.colors[tempStyle]) === green(p.colors[tempStyle]) && red(p.colors[tempStyle]) === blue(p.colors[tempStyle]) && settings.export.graySimplify){ //if the color is white, black, or gray, and the user wants to simplify the function to "fill(r)" instead of "fill(r, g, b)"
+                                                p.exportT += settings.export.styleOrder[i] + "(" + red(p.colors[tempStyle]);
+                                            }else{
+                                                p.exportT += settings.export.styleOrder[i] + "(" + red(p.colors[tempStyle]) + ", " + green(p.colors[tempStyle]) + ", " + blue(p.colors[tempStyle]);
+                                            }
+
+                                            if(alpha(p.colors[tempStyle]) < 255){
+                                                p.exportT += ", " + alpha(p.colors[tempStyle]);
+                                            }
+                                            p.exportT += ");\n";
+                                        }else{
+                                            p.exportT += "noFill();\n";
+                                        }
+                                    }else if(settings.export.styleOrder[i] === "stroke"){
+                                        if((alpha(p.colors[tempStyle]) > 0 || (alpha(p.colors[tempStyle]) === 0 && !settings.export.noFill)) &&
+                                           (typeof p.code[c].strokeWeight === "boolean" || p.code[c].strokeWeight > 0)){ //if the computer should use "stroke" instead of "noStroke"
+                                            if(red(p.colors[tempStyle]) === green(p.colors[tempStyle]) && red(p.colors[tempStyle]) === blue(p.colors[tempStyle]) && settings.export.graySimplify){ //if the color is white, black, or gray, and the user wants to simplify the function to "fill(r)" instead of "fill(r, g, b)"
+                                                p.exportT += settings.export.styleOrder[i] + "(" + red(p.colors[tempStyle]);
+                                            }else{
+                                                p.exportT += settings.export.styleOrder[i] + "(" + red(p.colors[tempStyle]) + ", " + green(p.colors[tempStyle]) + ", " + blue(p.colors[tempStyle]);
+                                            }
+
+                                            if(alpha(p.colors[tempStyle]) < 255){
+                                                p.exportT += ", " + alpha(p.colors[tempStyle]);
+                                            }
+                                            p.exportT += ");\n";
+                                        }else{
+                                            p.exportT += "noStroke();\n";
+                                        }
+                                    }else if(settings.export.styleOrder[i] === "strokeWeight" && tempStyle > 0){
+                                        p.exportT += "strokeWeight(" + tempStyle + ");\n";
+                                    }
+                                }
+                            };
+                            
+                            exportStyle(0);
+                            exportStyle(1);
+                            exportStyle(2);
+                        }
+                    }
+                    p.exportT += "\nCopy code above ^\n";
+                    
+                    if(settings.export.println){
+                        println(p.exportT);
+                    }else{
+                        console.log(p.exportT);
+                    }
+                }else if(settings.export.println){
+                    println("\nExport... what? Add something to the canvas first");
+                }else{
+                    console.log("\nExport... what? Add something to the canvas first");
+                }
+            });
+            exportGraphicCtx.draw(function(){
+                p.exportT = "";
+                if(p.code.length === 0){
+                    println("put something on the screen first.");
+                    return;
+                }
+
+                p.exportT += "\n";
+                tempLen = p.code.length;
+                for(var c = 0; c < tempLen; c ++){
+                    if(p.code[c].type === "shape"){
+                        p.shapes[p.code[c].ID].exportGCtx();
+                    }else if(p.code[c].type === "style"){
+                        var stroke = p.colors[p.code[c].stroke];
+                        var strokeWeight = p.code[c].strokeWeight;
+
+                        p.exportT += "\n";
+                        if(p.code[c].fill !== false){
+                            var fill = p.colors[p.code[c].fill];
+                            p.exportT += "ctx.fillStyle = \"rgb(" + red(fill) + ", " + green(fill) + ", " + blue(fill) + ")\";\n";
+                        }
+                        if(p.code[c].stroke !== false){
+                            p.exportT += "ctx.strokeStyle = \"rgb(" + red(stroke) + ", " + green(stroke) + ", " + blue(stroke) + ")\";\n";
+                        }
+                        if(p.code[c].strokeWeight !== false){
+                            p.exportT += "ctx.lineWidth = " + strokeWeight + ";\n";
+                        }
+                    }
+                }
+                p.exportT += "\nCopy code above ^\n";
+                println(p.exportT);
+            });
+            saveProject.draw(function(){
+                p.exportT = "";
+                if(p.code.length > 0){
+                    p.exportT += "\n{\n";
+                    p.exportT += "    name: \"\",\n";
+                    p.exportT += "    shapes: [";
+                    tempLen = p.shapes.length;
+                    for(var sh = 0; sh < tempLen; sh ++){
+                        p.shapes[sh].exportP();
+
+                        if(sh < tempLen-1){
+                            p.exportT += ", ";
+                        }
+                    }
+                    p.exportT += "],\n";
+
+                    p.exportT += "    colors: [";
+                    tempLen = p.colors.length;
+                    for(var c = 0; c < tempLen; c ++){
+                        p.exportT += String(Number(p.colors[c]));
+                        if(c < tempLen-1){
+                            p.exportT += ", ";
+                        }
+                    }
+                    p.exportT += "],\n";
+
+                    p.exportT += "    code: [";
+                    tempLen = p.code.length;
+                    for(var c = 0; c < tempLen; c ++){
+                        if(p.code[c].type === "shape"){
+                            p.exportT += "\"h " + p.code[c].ID + "\"";
+                        }else if(p.code[c].type === "style"){
+                            p.exportT += "\"t " + ((typeof p.code[c].fill !== "boolean")? p.code[c].fill: "f") + " " +
+                                                ((typeof p.code[c].stroke !== "boolean")? p.code[c].stroke: "f") + " " +
+                                                ((typeof p.code[c].strokeWeight !== "boolean")? p.code[c].strokeWeight: "f") + "\"";
+                        }
+
+                        if(c < tempLen - 1){
+                            p.exportT += ", ";
+                        }
+                    }
+                    p.exportT += "],\n";
+                    p.exportT += "}";
+
+                    if(settings.export.println){
+                        println(p.exportT);
+                    }else{
+                        console.log(p.exportT);
+                    }
+                }else if(settings.export.println){
+                    println("\nExport... what? Add something to the canvas first");
+                }else{
+                    console.log("\nExport... what? Add something to the canvas first");
+                }
+            });
+            if(p.editMode){
+                if(p.shapes[p.selected[0].sh].active > -1 && p.shapes[p.selected[0].sh].type === "custom"){
+                    toggleBezier.draw(toggleBezierOpr);
+                }
+                if(p.shapes[p.selected[0].sh].type === "ellipse"){
+                    toggleCircle.draw(function(){
+                        p.shapes[p.selected[0].sh].circle = !p.shapes[p.selected[0].sh].circle;
+
+                        if(p.shapes[p.selected[0].sh].circle){
+                            p.shapes[p.selected[0].sh].size.w = p.shapes[p.selected[0].sh].size.h;
+                        }
+                        startUpdate = true;
+                    });
+                }
+                if(p.shapes[p.selected[0].sh].type === "rect"){
+                    toggleSquare.draw(function(){
+                        p.shapes[p.selected[0].sh].square = !p.shapes[p.selected[0].sh].square;
+
+                        if(p.shapes[p.selected[0].sh].square){
+                            p.shapes[p.selected[0].sh].size.w = p.shapes[p.selected[0].sh].size.h;
+                        }
+                        startUpdate = true;
+                    });
+                }
+            }
+            if(p.selected.length > 0){
+                toggleEdit.draw(toggleEditOpr);
+            }
+
+            if(p.selected.length > 0){
+                if(p.selected[0].c > 0){
+                    if(p.code[p.selected[0].c-1].type === "style"){ //if there is a `fill` command before the selected shape
+                        if(typeof p.code[p.selected[0].c-1].fill !== "boolean"){
+                            colorSliders(1, true);
+                        }
+                        if(typeof p.code[p.selected[0].c-1].stroke !== "boolean"){
+                            colorSliders(1, false);
+                        }
+                        if(typeof p.code[p.selected[0].c-1].strokeWeight !== "boolean"){
+                            weightSlider(450);
+                        }
+                    }
+                }
+            }
+
+            image(canvasRender.full, 420, 610, settings.canvas.w*0.3, settings.canvas.h*0.3);
+            stroke(0);
+            noFill();
+            rect(map(-p.trans.pos.x/p.trans.scale, 0, settings.canvas.w, 420, 420 + settings.canvas.w*0.3), map(-p.trans.pos.y/p.trans.scale, 0, settings.canvas.h, 610, 610 + settings.canvas.h*0.3), settings.canvas.w*0.3/p.trans.scale, settings.canvas.h*0.3/p.trans.scale);
+            rect(420, 610, settings.canvas.w*0.3, settings.canvas.h*0.3);
+            
+            fill(currentTheme.colors.text);
+            textSize(20);
+            textAlign(LEFT);
+            if(settings.debug){
+                if(visShortcut.charAt(6) === "k"){
+                    text(visShortcut + " (" + String.fromCharCode(Number(visShortcut.substr(3, 3))) + ") " + shortcut, 300, 620);
+                }else{
+                    text(visShortcut + " (" + (visShortcut.substr(3, 3) === "037"? "left": visShortcut.substr(3, 3) === "039"? "right": visShortcut.substr(3, 3) === "003"? "middle": "") + ") " + shortcut, 300, 620);
+                }
+                text(frameCount, 300, 650);
+                if(p.selected.length > 0){
+                    text("sh = " + p.selected[0].sh + "; c = " + p.selected[0].c, 300, 680);
+                }
+            }
+
+            text(floor(p.trans.scale*100) + "%", 10, 730);
+            text(p.editMode? "edit mode": "select mode", 10, 760);
+            text("v1.0", 10, 790);
+
+            if(saveCheckTimer > -1 && Sec(saveCheckTimer) > 1){
+                fill(128, 0, 0, 100);
+                rect(0, 0, 799, 799);
+
+                textSize(30);
+                fill(currentTheme.colors.text);
+                text("Oh Noes, save your project before leaving.", 100, 300);
+            }
+            //}drawing ui and canvas
+        break;//]
+        default: //[
+            background(255, 0, 0);
+        break;//]
+    }
+    stroke(0);
+    strokeWeight(1);
+    noFill();
+    rect(0, 0, 799, 799); //border around the entire canvas
+
+    prevPressed = __mousePressed;
+    prevShortcut = shortcut;
+    canSMouseX = floor((mouseX-p.trans.pos.x)/p.trans.scale);
+    canSMouseY = floor((mouseY-p.trans.pos.y)/p.trans.scale);
+
+    cursor(Cursor);
+    Cursor = "default";
+};
+keyPressed = function(){
+    keys[keyCode] = true;
+    KeyPressed = keyCode !== prevKeyCode;
+    
+    //{
+    if(KeyPressed){
+        if(keyCode === 17){ //ctrl
+            shortcut = (shortcut.charAt(0) === "1"? "0" : "1") + shortcut.substr(1); //toggle the first digit
+            visShortcut = shortcut;
+        }else if(keyCode === 16){ //shift
+            shortcut = shortcut.substr(0, 1) + (shortcut.charAt(1) === "1"? "0" : "1") + shortcut.substr(2); //toggle the second digit
+            visShortcut = shortcut;
+        }else if(keyCode === 18){ //alt
+            shortcut = shortcut.substr(0, 2) + (shortcut.charAt(2) === "1"? "0" : "1") + shortcut.substr(3); //toggle the third digit
+            visShortcut = shortcut;
+        }else if(shortcut.substr(3) === "000"){ //other buttons
+            shortcut = shortcut.substr(0, 3) + keyCode.toString().padStart(3, "0") + "k";
+            visShortcut = shortcut;
+        }else{
+            shortcut = "000000";
+
+        }
+    }
+    //}shortcut setup
+    prevKeyCode = keyCode;
+};
+keyReleased = function(){
+    keys[keyCode] = false;
+    prevKeyCode = 0;
+    
+    if((!keyPressed) || (keyCode === Number(visShortcut.substr(3, 3))) ){
+        visShortcut = "000000";
+    }
+};
+mousePressed = function(){
+    if(shortcut.substr(3) === "000"){ //other buttons
+        shortcut = shortcut.substr(0, 3) + mouseButton.toString().padStart(3, "0") + "m";
+        visShortcut = shortcut;
+    }else{
+        shortcut = "000000";
+        visShortcut = "000000";
+    }
+};
+mouseReleased = function(){
+    shortcut = "000000";
+    visShortcut = "000000";
+    selectedDrag = "";
+
+    if(p.editMode && p.shapes[p.selected[0].sh].type === "custom"){
+        if(p.shapes[p.selected[0].sh].active > -1){
+            startUpdate = true;
+        }
+
+        if(mouseX > settings.canvas.w || mouseY > settings.canvas.h){
+            p.shapes[p.selected[0].sh].active = -1;
+        }
+    }
+};
+mouseScrolled = function(){
+    shortcut = "000000"; //this is because you have to use shift when scrolling
+    visShortcut = shortcut;
+    if(constrain(p.trans.scale + mouseScroll, 1, 20) !== p.trans.scale && (!settings.offline? keys[SHIFT]: true)){ //if the Scale will change when scrolling and the user is holding down shift
+        p.trans.pScale = p.trans.scale;
+        p.trans.scale = constrain(p.trans.scale + mouseScroll, 1, 20);
+        p.trans.pos.set((p.trans.pos.x - mouseX)*p.trans.scale/p.trans.pScale + mouseX, (p.trans.pos.y - mouseY)*p.trans.scale/p.trans.pScale + mouseY);
+        p.trans.pos.x = constrain(p.trans.pos.x, (1-p.trans.scale)*settings.canvas.w, 0);
+        p.trans.pos.y = constrain(p.trans.pos.y, (1-p.trans.scale)*settings.canvas.h, 0);
+    }
+};
+mouseOver = function(){
+    saveCheckTimer = -1;
+};
+mouseOut = function(){
+    saveCheckTimer = millis();
+};
+
+}};
+
+var processingInstance = new Processing(document.getElementById("can"), sketchProc);
+ </script>
+</html>
